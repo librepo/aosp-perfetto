@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dd9e2f7_86e8fddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-01T10:54:17Z",
+      "side": 1,
+      "message": "This is looking good! The only behavioural thing I\u0027m not sure about now is the fact that the flow arrows do not show at all when a track group is collapsed. I can\u0027t remember what we discussed with regard to that but I think the behaviour feels a little surprising and a better experience might be the arrow pointing towards the closed track group. Technically I think this is possible by, if the trackId doesn\u0027t exist then looking up the parent track group id and checking that instead. For drawing this arrow you wouldn\u0027t need any depth value so you can just draw it using the time/x value that you already know.",
+      "revId": "2a37f3a3a7ffccb37d0f9779eb184ef54cf9e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

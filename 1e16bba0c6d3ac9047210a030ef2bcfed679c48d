@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "3460ae08_ccafbd91",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-01T10:54:17Z",
+      "side": 1,
+      "message": "Yeah a different color is fine",
+      "parentUuid": "34d6411b_99cd169e",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15765e5b_292a1e64",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 7
@@ -247,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "a9651f60_1cf0cd34",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-01T10:54:17Z",
+      "side": 1,
+      "message": "Oh that\u0027s great!! At some point I tried and it wasn\u0027t working like that but now it definitely does. I wonder if we should draw the arrows even if both sides are visible? Like in https://screenshot.googleplex.com/9qBV3mbxugJ2Zsh.png if you scroll to the right a little bit the blue arrow disappears, then further right and it will re-appear. I\u0027d suggest we just draw it the whole time anyway.",
+      "parentUuid": "0b008eb0_0add447b",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c853dcc1_34371e3c",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 7
@@ -376,6 +412,30 @@
       "side": 1,
       "message": "Oh, I meant \"slices\" here, something like\n\n\"Track types that support drawing something like slices (rectangle that has startTs, endTs and depth)\"\n\nOr should I change it to flows?",
       "parentUuid": "ec5317e5_3431e544",
+      "range": {
+        "startLine": 130,
+        "startChar": 39,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cdbd02e_9a645763",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-01T10:54:17Z",
+      "side": 1,
+      "message": "Oh I see, well not all slices will necessarily have flows so probably flows makes more sense here",
+      "parentUuid": "50efbc6a_4c3db6f6",
       "range": {
         "startLine": 130,
         "startChar": 39,
