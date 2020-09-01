@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "c400b696_90538c60",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-01T11:09:26Z",
+      "side": 1,
+      "message": "Added importing category and name to args table for v1 flows.",
+      "parentUuid": "4dcc8765_f1226972",
+      "range": {
+        "startLine": 1039,
+        "startChar": 19,
+        "endLine": 1040,
+        "endChar": 73
+      },
+      "revId": "e3189cc35184f565ffbb3110ab9f94bc94415e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf46c939_30a31993",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
