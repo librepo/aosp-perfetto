@@ -16,6 +16,24 @@
       "revId": "2a37f3a3a7ffccb37d0f9779eb184ef54cf9e084",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "095a00c2_29317d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T13:03:36Z",
+      "side": 1,
+      "message": "I had suggested we handle TrackGroups in a follow up CL to Andrew. Though we should add a TODO in the code or at least in the CL description to call that out.\n\nThe reason was I was thinking we could so something fancy if the track group did draw estimated slices (the little rectangles and such).\n\nBut figured it might make sense to keep the CL small and focused and handle it as a follow up since it shouldn\u0027t change the API much instead it would just be TrackGroupPanel implementing GetSliceRect if its going to draw a estimated slice.\n\nBut I could see it making sense to handle in this CL as well your call.",
+      "parentUuid": "2dd9e2f7_86e8fddf",
+      "revId": "2a37f3a3a7ffccb37d0f9779eb184ef54cf9e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

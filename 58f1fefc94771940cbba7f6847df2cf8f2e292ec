@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0007ce_fdb7c3a3",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-01T13:03:36Z",
+      "side": 1,
+      "message": "Why does this need the -2 now but didn\u0027t before?",
+      "range": {
+        "startLine": 173,
+        "startChar": 46,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "58f1fefc94771940cbba7f6847df2cf8f2e292ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
