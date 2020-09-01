@@ -56,6 +56,30 @@
       "revId": "949efeff46b9e960fc8dd64a533b011b642b2f20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a8b6132_27a7de31",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-01T08:39:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ce18b61_1ffd29fe",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 11
+      },
+      "revId": "949efeff46b9e960fc8dd64a533b011b642b2f20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
