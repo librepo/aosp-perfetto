@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b8a1af_3157fc3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-02T09:27:41Z",
+      "side": 1,
+      "message": "+Stephen and Sami FYI.\n\nStephen: Sid is looking at writing source locations for mojo SimpleWatcher events ([1] in particular). Might be worth syncing up about your efforts.\n\nSami: This would benefit from interning in typed macros. I think we said we could do something hacky to support interning in the meantime until client lib macros are available in Chrome.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:mojo/public/cpp/system/simple_watcher.cc;l\u003d250",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be9a6652_eaea752d",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-02T09:27:41Z",
+      "side": 1,
+      "message": "do we need this?",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c48f360_bda6f622",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-02T09:27:41Z",
+      "side": 1,
+      "message": "Can we add a comment to this calling out that (a) high frequency events very likely want to intern this (maybe +TODO?), and (b) it should only be used if the source location represents the code that executes during this event\u0027s slice. (e.g. posted_from locations and similar shouldn\u0027t go here because they have a different semantic).",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
