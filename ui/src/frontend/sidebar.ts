@@ -439,6 +439,7 @@ function navigateInfo(e: Event) {
 }
 
 function navigateViewer(e: Event) {
+  throw new Error('test');
   e.preventDefault();
   globals.dispatch(Actions.navigate({route: '/viewer'}));
 }
