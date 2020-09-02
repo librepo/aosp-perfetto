@@ -16,6 +16,92 @@
       "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bba1ef01_56b58a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T16:31:32Z",
+      "side": 1,
+      "message": "LGTM with some minor final comments. thanks!",
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c1239d5_a3c28ef0",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T16:31:32Z",
+      "side": 1,
+      "message": "nit 2020",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa2f7b5_3f78ec7e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T16:31:32Z",
+      "side": 1,
+      "message": "\\n on both sides? \\nTrace: ${url}\\n",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d40f5db2_3fed5a9a",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T16:31:32Z",
+      "side": 1,
+      "message": "shouldn\u0027t this go below? \nNot sure I can fully decode what \"checked\" is but... what if check \u003d\u003d true BUT engine is valid? Shoudln\u0027t yhou try the if (...) below first?\nAlso this doesn\u0027t see too different than the final else branch, so maybe just keep that?",
+      "range": {
+        "startLine": 165,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 4
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
