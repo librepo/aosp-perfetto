@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "df57141f_06609e6b",
+        "filename": "ui/src/common/upload_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-02T17:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c1239d5_a3c28ef0",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa2f7b5_3f78ec7e",
         "filename": "ui/src/frontend/error_dialog.ts",
         "patchSetId": 5
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "69b979c6_371d067e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-02T17:20:46Z",
+      "side": 1,
+      "message": "These \u0027\\n\u0027s are elsewhere - after the userDescription in createLink and in the return statement of this function.",
+      "parentUuid": "dfa2f7b5_3f78ec7e",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d40f5db2_3fed5a9a",
         "filename": "ui/src/frontend/error_dialog.ts",
         "patchSetId": 5
@@ -102,6 +150,30 @@
       "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "249ee530_14437e23",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-02T17:20:46Z",
+      "side": 1,
+      "message": "checked is whether the checkbox has been checked which can only happen iff the trace is a file, which was why I wasn\u0027t bothering to check the url first. So this is the situation where they checked the box but for some reason the trace did not upload. I agree there is minimal difference though, so I\u0027ll just keep the final else.",
+      "parentUuid": "d40f5db2_3fed5a9a",
+      "range": {
+        "startLine": 165,
+        "startChar": 22,
+        "endLine": 169,
+        "endChar": 4
+      },
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
