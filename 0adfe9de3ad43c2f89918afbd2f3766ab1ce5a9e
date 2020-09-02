@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a1d56fa_bdb7bd25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-02T18:52:53Z",
+      "side": 1,
+      "message": "Sorry, need to fix this on hwasan. Removing R for now.",
+      "revId": "0adfe9de3ad43c2f89918afbd2f3766ab1ce5a9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
