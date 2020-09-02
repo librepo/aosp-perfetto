@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5217a23a_db9a0235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-02T15:47:17Z",
+      "side": 1,
+      "message": "No rush on this, I realise it might no longer be a 5min review.\n\nWe generally had kept these modals static in the past, because they aren\u0027t a part of the usual render flow. But I agree it is nice to show the preview of what you will be uploading.\n\nI also decided it was kind of hacky to use the createPermalink() Action given it has extra side effects and if things have badly crashed it may not even work! So I separated the saveTrace method out to use that here. That way we also have a promise on which we can re-render the modal.\n\nWdyt?",
+      "revId": "a314a52ecf4bcd68a6da61bcd2ed114f45ca1013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
