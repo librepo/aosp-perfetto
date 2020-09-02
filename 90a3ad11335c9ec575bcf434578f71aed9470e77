@@ -67,6 +67,24 @@
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9e76ba_7ff3d4aa",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-02T11:29:57Z",
+      "side": 1,
+      "message": "Right, let\u0027s add a clear description saying what this represents and how it differs from the fields Eric pointed out.\n\nCould we also add source_location_iid as a parallel field at the same time?",
+      "parentUuid": "5c48f360_bda6f622",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
