@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4ba2698_f6757066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "Thanks a lot.\nSome minor comments but looks good overall.",
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a24f3563_26eba237",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "nit: for readability might be nicer to unnest this into a separate variable, so it\u0027s easier to follow what\u0027s conditioned by the isTraceShareable().\nI usually do something like:\n\nconst shareTraceSection \u003d [];\nif (isTraceShareable) {\nshareTraceSection.push(m(\u0027input[type.....));\n}\n\nshowModal({... m(..., shareTraceSection));",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b938c5_120d629e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "isTraceShareable() (or something like that).\nshowShareTrace() sounds like more the name of a function that would show a share dialog itself.",
+      "range": {
+        "startLine": 134,
+        "startChar": 9,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "689f007c_31b9ae16",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "just return (engine !\u003d\u003d undefuned \u0026\u0026 ... \u003d\u003d\u003d \u0027FILE) ?",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 15
+      },
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1932b192_f3061ba7",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "instead of doing this here just before the upload, can we append to the text area (i.e. append to errLog)?\nTHis is so the user sees what is being sent.\nIt also reduces the amount of encodeURIComponent you have to do here.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 3
+      },
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9fffe0_9632d578",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-02T09:47:20Z",
+      "side": 1,
+      "message": "\u0027User description:\\n\u0027 + userDescription + \u0027\\n\\n\u0027 ?",
+      "range": {
+        "startLine": 169,
+        "startChar": 31,
+        "endLine": 169,
+        "endChar": 46
+      },
+      "revId": "d6ecbbb27b1a1368c5ebdf071c3a783639f6a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
