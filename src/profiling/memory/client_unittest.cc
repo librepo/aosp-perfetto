@@ -16,9 +16,12 @@
 
 #include "src/profiling/memory/client.h"
 
+#include <signal.h>
+
 #include <thread>
 
 #include "perfetto/base/thread_utils.h"
+#include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "src/profiling/memory/wire_protocol.h"
 #include "test/gtest_and_gmock.h"
@@ -27,16 +30,50 @@ namespace perfetto {
 namespace profiling {
 namespace {
 
-TEST(ClientTest, GetThreadStackBase) {
+TEST(ClientTest, GetThreadStackRangeBase) {
   std::thread th([] {
-    const char* stackbase = GetThreadStackBase();
-    ASSERT_NE(stackbase, nullptr);
+    StackRange stackbase = GetThreadStackRange();
+    ASSERT_NE(stackbase.min, nullptr);
+    ASSERT_NE(stackbase.max, nullptr);
     // The implementation assumes the stack grows from higher addresses to
     // lower. We will need to rework once we encounter architectures where the
     // stack grows the other way.
-    EXPECT_GT(stackbase, __builtin_frame_address(0));
+    EXPECT_LT(stackbase.min, __builtin_frame_address(0));
+    EXPECT_GT(stackbase.max, __builtin_frame_address(0));
   });
   th.join();
+}
+
+TEST(ClientTest, GetSigaltStackRange) {
+  char stack[4096];
+  stack_t altstack{};
+  stack_t old_altstack{};
+  altstack.ss_sp = stack;
+  altstack.ss_size = sizeof(stack);
+  ASSERT_NE(sigaltstack(&altstack, &old_altstack), -1);
+
+  struct sigaction oldact;
+  struct sigaction newact {};
+
+  static StackRange stackrange;
+  static const char* stackptr;
+  newact.sa_handler = [](int) {
+    stackrange = GetSigAltStackRange();
+    stackptr = static_cast<char*>(__builtin_frame_address(0));
+  };
+  newact.sa_flags = SA_ONSTACK;
+  int res = sigaction(SIGUSR1, &newact, &oldact);
+  ASSERT_NE(res, -1);
+
+  raise(SIGUSR1);
+
+  sigaction(SIGUSR1, &oldact, nullptr);
+  ASSERT_NE(sigaltstack(&old_altstack, nullptr), -1);
+
+  ASSERT_EQ(stackrange.min, stack);
+  ASSERT_EQ(stackrange.max, &stack[4096]);
+  ASSERT_LT(stackrange.min, stackptr);
+  ASSERT_GT(stackrange.max, stackptr);
 }
 
 TEST(ClientTest, IsMainThread) {
