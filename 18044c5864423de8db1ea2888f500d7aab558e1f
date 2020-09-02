@@ -16,6 +16,24 @@
       "revId": "18044c5864423de8db1ea2888f500d7aab558e1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c50779f_1a00243b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-02T22:22:44Z",
+      "side": 1,
+      "message": "Also, I don\u0027t know if it\u0027s worth writing a test for this. I considered writing a usual trace processor diff test querying this table, but then it would change every time we add a new metric, so that feels brittle. If you have any opinions/ideas let me know.",
+      "parentUuid": "2c738156_ec4094bc",
+      "revId": "18044c5864423de8db1ea2888f500d7aab558e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
