@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "467b07f4_de08c66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-09-02T23:06:01Z",
+      "side": 1,
+      "message": "Tests were failing due to the wrong formatting for string_cells, all cleared up now.",
+      "revId": "0b427f78ca69a444065bbf76647da8301b6c8b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
