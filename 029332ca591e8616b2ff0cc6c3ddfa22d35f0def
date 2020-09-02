@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d177bad_7d52101b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-09-02T10:27:19Z",
+      "side": 1,
+      "message": "I forgot to change the paths to the tp and metric descriptors in the previous patch, all added now.",
+      "revId": "029332ca591e8616b2ff0cc6c3ddfa22d35f0def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
