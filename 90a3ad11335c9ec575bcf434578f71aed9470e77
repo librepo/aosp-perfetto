@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a3e96ac5_57da55f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-02T09:30:12Z",
+      "side": 1,
+      "message": "Sid: might also be worth whitelisting this in track_event_parser for import.",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be9a6652_eaea752d",
         "filename": "protos/perfetto/common/builtin_clock.proto",
         "patchSetId": 1
