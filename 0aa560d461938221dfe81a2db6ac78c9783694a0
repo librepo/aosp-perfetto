@@ -22,6 +22,30 @@
       "revId": "0aa560d461938221dfe81a2db6ac78c9783694a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fc5269_f0cdddfb",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-09-02T12:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60aa2b0_e5fcb9d6",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "0aa560d461938221dfe81a2db6ac78c9783694a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
