@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e60aa2b0_e5fcb9d6",
+        "filename": "src/trace_processor/python/trace_processor/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-02T10:44:34Z",
+      "side": 1,
+      "message": "I\u0027d move this if condition so that get_cell_list is not called at all for strings (it\u0027s in the else branch of this if).",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "0aa560d461938221dfe81a2db6ac78c9783694a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
