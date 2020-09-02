@@ -51,11 +51,14 @@ const GREY_COLOR: Color = {
   l: 62
 };
 
-function hash(s: string, max: number): number {
+function hash(s: string, max?: number): number {
   let hash = 0x811c9dc5 & 0xfffffff;
   for (let i = 0; i < s.length; i++) {
     hash ^= s.charCodeAt(i);
     hash = (hash * 16777619) & 0xffffffff;
+  }
+  if (max === undefined) {
+    return hash;
   }
   return Math.abs(hash) % max;
 }
@@ -126,6 +129,10 @@ export function textColorForState(stateCode: string): string {
 export function colorForTid(tid: number): Color {
   const colorIdx = hash(tid.toString(), MD_PALETTE.length);
   return Object.assign({}, MD_PALETTE[colorIdx]);
+}
+
+export function hueForSlice(sliceName: string): number {
+  return hash(sliceName) & 0xff;
 }
 
 export function colorForThread(thread: ThreadDesc|undefined): Color {
