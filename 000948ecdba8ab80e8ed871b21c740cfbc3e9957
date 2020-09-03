@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bb43f42_a0dc14dd",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-03T08:52:49Z",
+      "side": 0,
+      "message": "Dunno, I\u0027d have said maybe DLOG is fine for this. IIRC I added this because it did uncover a real issue somewhere.\n\nAlternatively, maybe we can emit it only the first time we encounter this?",
+      "revId": "000948ecdba8ab80e8ed871b21c740cfbc3e9957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
