@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de1d85b9_3781b51e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1718093
+      },
+      "writtenOn": "2020-09-03T11:21:01Z",
+      "side": 1,
+      "message": "Change order of string_index to return correct string",
+      "revId": "cd2514867e00a59f9974a3570163c4a2ff0a0227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
