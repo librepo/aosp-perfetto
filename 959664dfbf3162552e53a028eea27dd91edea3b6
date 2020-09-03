@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7be6f9dd_6afb0bbd",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-03T13:29:14Z",
+      "side": 1,
+      "message": "Should this be one map?\n\ntrackId -\u003e {TrackPanel, ystart}?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 67
+      },
+      "revId": "959664dfbf3162552e53a028eea27dd91edea3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
