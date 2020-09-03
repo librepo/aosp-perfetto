@@ -54,6 +54,23 @@
     },
     {
       "key": {
+        "uuid": "d293498f_e7b8151d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-03T05:40:19Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be9a6652_eaea752d",
         "filename": "protos/perfetto/common/builtin_clock.proto",
         "patchSetId": 1
@@ -136,6 +153,24 @@
       "side": 1,
       "message": "I think the argument meaning depends on the event we record. Most times it is sort of posted from locations because of from_here. it is hard to define it as \"the code that executes during this event\u0027s slice\"",
       "parentUuid": "5c48f360_bda6f622",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7216abab_fd25b125",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-03T05:40:19Z",
+      "side": 1,
+      "message": "The other event specifically shows \"task_execution.posted_from_iid\" whereas this says \"source_location\" which in general is just file and function name in code. Let me know if a comment here would help say that more clearly than just the field name.",
+      "parentUuid": "e6b87308_8898093c",
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
