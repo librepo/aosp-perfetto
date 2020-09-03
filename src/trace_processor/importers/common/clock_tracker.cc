@@ -209,9 +209,6 @@ base::Optional<int64_t> ClockTracker::ConvertSlowpath(ClockId src_clock_id,
 
   ClockPath path = FindPath(src_clock_id, target_clock_id);
   if (!path.valid()) {
-    PERFETTO_DLOG("No path from clock %" PRIu64 " to %" PRIu64
-                  " at timestamp %" PRId64,
-                  src_clock_id, target_clock_id, src_timestamp);
     context_->storage->IncrementStats(stats::clock_sync_failure);
     return base::nullopt;
   }
