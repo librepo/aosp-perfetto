@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d88278b_ce4c4243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-09-03T11:22:50Z",
+      "side": 1,
+      "message": "One comment, one remark. Otherwise LGTM, feel free to submit once the format strings are fixed up. Ping me on IM if the gerrit permissions don\u0027t let you do that (due to fallen off +2).\n\nThanks.",
+      "revId": "ba0dcb5641827adcf84b2b468f6c8fe3f0ab75ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb243287_09b2ccea",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-09-03T11:22:50Z",
+      "side": 1,
+      "message": "There\u0027s a mismatch between %d\u0027s and trailing args.\n\nsame comment below",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "ba0dcb5641827adcf84b2b468f6c8fe3f0ab75ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70316d4d_e5b7281c",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-09-03T11:22:50Z",
+      "side": 1,
+      "message": "opinion (you don\u0027t have to change this): stylistically, since all if branches are early returns, I would omit the \"else\" clauses, makes things a bit more regular, and thus easier to read.\n\nExample: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/perfetto_cmd/perfetto_cmd.cc;l\u003d414;drc\u003daaaaa9ae3745d85f69c7efe1d6dfce4af6aa6887",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 11
+      },
+      "revId": "ba0dcb5641827adcf84b2b468f6c8fe3f0ab75ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
