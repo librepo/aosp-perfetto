@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "2b933138_dc91d91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-03T03:46:23Z",
+      "side": 1,
+      "message": "\u003e +Stephen and Sami FYI.\n\u003e \n\u003e Stephen: Sid is looking at writing source locations for mojo SimpleWatcher events ([1] in particular). Might be worth syncing up about your efforts.\n\u003e \nYour other comment is right. I read through the code and the event i was looking at doesnt always record source location, it is sometimes mojo class name. So, i\u0027d need different arg for it. But, this is useful for scoped blocking call which recently came up as high priority event.\n\n\u003e Sami: This would benefit from interning in typed macros. I think we said we could do something hacky to support interning in the meantime until client lib macros are available in Chrome.\n\u003e \n\u003e [1] https://source.chromium.org/chromium/chromium/src/+/master:mojo/public/cpp/system/simple_watcher.cc;l\u003d250\n\n+1, I agree interning would be useful here. But I am unsure what is the hacky solution to interning is. Since this event is blocker for using the pipeline right now, if that hacky support is not available today, it is worth having this args not-interned till then.",
+      "parentUuid": "95b8a1af_3157fc3b",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be9a6652_eaea752d",
         "filename": "protos/perfetto/common/builtin_clock.proto",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2020-09-02T09:27:41Z",
       "side": 1,
       "message": "do we need this?",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af727a1_921c21c0",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-03T03:46:23Z",
+      "side": 1,
+      "message": "protoc parser does not recognize this. throws me an error everytime i run tools/gen_binary_descriptors\n\n```\nUsing protoc: /usr/local/google/code/chromium/old_code/src/third_party/perfetto/out/dist/gcc_like_host/protoc\nprotos/perfetto/config/perfetto_config.proto:239:12: Missing numeric value for enum constant.\nTraceback (most recent call last):\n  File \"tools/gen_binary_descriptors\", line 246, in \u003cmodule\u003e\n    exit(main())\n  File \"tools/gen_binary_descriptors\", line 237, in main\n    generate(source, target, protoc)\n  File \"tools/gen_binary_descriptors\", line 211, in generate\n    cwd\u003dROOT_DIR)\n  File \"/usr/lib/python2.7/subprocess.py\", line 190, in check_call\n    raise CalledProcessError(retcode, cmd)\nsubprocess.CalledProcessError: Command \u0027[\u0027/usr/local/google/code/chromium/old_code/src/third_party/perfetto/out/dist/gcc_like_host/protoc\u0027, \u0027--include_imports\u0027, \u0027--proto_path\u003d.\u0027, \u0027--proto_path\u003d/usr/local/google/code/chromium/old_code/src/third_party/perfetto/buildtools/protobuf/src\u0027, \u0027--descriptor_set_out\u003d/tmp/tmpCzZqrk\u0027, \u0027protos/perfetto/config/perfetto_config.proto\u0027]\u0027 returned non-zero exit status 1\n```",
+      "parentUuid": "be9a6652_eaea752d",
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -81,6 +117,24 @@
       "writtenOn": "2020-09-02T11:29:57Z",
       "side": 1,
       "message": "Right, let\u0027s add a clear description saying what this represents and how it differs from the fields Eric pointed out.\n\nCould we also add source_location_iid as a parallel field at the same time?",
+      "parentUuid": "5c48f360_bda6f622",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b87308_8898093c",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-03T03:46:23Z",
+      "side": 1,
+      "message": "I think the argument meaning depends on the event we record. Most times it is sort of posted from locations because of from_here. it is hard to define it as \"the code that executes during this event\u0027s slice\"",
       "parentUuid": "5c48f360_bda6f622",
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
