@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0861f12d_d4b28121",
+        "filename": "ui/src/frontend/colorizer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-03T08:24:52Z",
+      "side": 1,
+      "message": "Done,\nAnd as discussed changed max value to 360, because hue can be in range [0, 360)",
+      "parentUuid": "3460ae08_ccafbd91",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15765e5b_292a1e64",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 7
@@ -280,6 +298,24 @@
       "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f42f5b4_2c147ce8",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-03T08:24:52Z",
+      "side": 1,
+      "message": "Now arrows are always visible and they are not cropped.",
+      "parentUuid": "a9651f60_1cf0cd34",
+      "revId": "1e16bba0c6d3ac9047210a030ef2bcfed679c48d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
