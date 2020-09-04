@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec5c31ba_0414da4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-04T08:27:46Z",
+      "side": 1,
+      "message": "lgtm % one more struct",
+      "revId": "73556dd161a0adb1c454fed1a474bf5e7ca0f31a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ce2cdbe_d78f8c59",
+        "filename": "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-04T08:27:46Z",
+      "side": 1,
+      "message": "this one too 😊",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 11
+      },
+      "revId": "73556dd161a0adb1c454fed1a474bf5e7ca0f31a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
