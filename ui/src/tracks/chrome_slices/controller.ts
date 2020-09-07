@@ -97,8 +97,12 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
       endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
 
-      if (startNsQ === endNsQ) {
-        throw new Error('Should never happen');
+      if (startNsQ !== endNsQ) {
+        throw new Error(
+            'Expected startNsQ and endNsQ to differ (' +
+            `startNsQ: ${startNsQ}, startNs: ${startNs},` +
+            ` endNsQ: ${endNsQ}, durNs: ${durNs},` +
+            ` endNs: ${endNs}, bucketNs: ${bucketNs})`);
       }
 
       slices.starts[row] = fromNs(startNsQ);
