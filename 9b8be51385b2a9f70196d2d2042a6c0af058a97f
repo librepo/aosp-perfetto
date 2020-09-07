@@ -16,6 +16,52 @@
       "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b5703d4_6e89c6af",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:34:47Z",
+      "side": 1,
+      "message": "Is there a way that users can tell if there are multiple requests?\n\nIsn\u0027t the internal perfetto service single threaded?\n\nWhere is this restriction coming from? Why not make QueryServiceState blocking? Can we not just make it go on the queue like every other IPC method request? And be processed in order?",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "630924f5_fa9135a2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:34:47Z",
+      "side": 1,
+      "message": "Wait what, why are tests running in parallel? Aren\u0027t we running a in process service and only this test should be running? Do we not unregister our data sources between tests? Probably should.",
+      "range": {
+        "startLine": 2405,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 34
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
