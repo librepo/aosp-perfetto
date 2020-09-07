@@ -47,6 +47,7 @@
 // checks that the results are valid).
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/common/trace_stats.gen.h"
+#include "protos/perfetto/common/tracing_service_state.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.gen.h"
 #include "protos/perfetto/config/track_event/track_event_config.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
@@ -2374,6 +2375,50 @@ TEST_F(PerfettoApiTest, GetTraceStats) {
   EXPECT_TRUE(trace_stats.ParseFromArray(stats.trace_stats_data.data(),
                                          stats.trace_stats_data.size()));
   EXPECT_EQ(1, trace_stats.buffer_stats_size());
+
+  tracing_session->get()->StopBlocking();
+}
+
+TEST_F(PerfettoApiTest, QueryServiceState) {
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  // Asynchronous read.
+  WaitableTestEvent got_state;
+  tracing_session->get()->QueryServiceState(
+      [&got_state](
+          perfetto::TracingSession::QueryServiceStateCallbackArgs result) {
+        perfetto::protos::gen::TracingServiceState state;
+        EXPECT_TRUE(result.success);
+        EXPECT_TRUE(state.ParseFromArray(result.service_state_data.data(),
+                                         result.service_state_data.size()));
+        EXPECT_EQ(1, state.producers_size());
+        EXPECT_NE(std::string::npos,
+                  state.producers()[0].name().find("integrationtest"));
+        // Other tests may register additional data sources, but there should
+        // always be at least one.
+        EXPECT_GE(state.data_sources_size(), 1);
+        got_state.Notify();
+      });
+  got_state.Wait();
+
+  // Blocking read.
+  auto result = tracing_session->get()->QueryServiceStateBlocking();
+  perfetto::protos::gen::TracingServiceState state;
+  EXPECT_TRUE(result.success);
+  EXPECT_TRUE(state.ParseFromArray(result.service_state_data.data(),
+                                   result.service_state_data.size()));
+  EXPECT_EQ(1, state.producers_size());
+  EXPECT_NE(std::string::npos,
+            state.producers()[0].name().find("integrationtest"));
+  // Other tests may register additional data sources, but there should always
+  // be at least one.
+  EXPECT_GE(state.data_sources_size(), 1);
 
   tracing_session->get()->StopBlocking();
 }
