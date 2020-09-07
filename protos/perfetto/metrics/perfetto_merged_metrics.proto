@@ -125,6 +125,32 @@ message AndroidDisplayMetrics {
 }
 // End of protos/perfetto/metrics/android/display_metrics.proto
 
+// Begin of protos/perfetto/metrics/android/gpu_metric.proto
+
+message AndroidGpuMetric {
+  message Counter {
+    optional double max = 1;
+    optional double min = 2;
+    optional double avg = 3;
+  }
+
+  message Process {
+    // Process name.
+    optional string name = 1;
+
+    // max/min/avg GPU memory used by this process.
+    optional Counter memory = 2;
+  }
+
+  // GPU metric for processes using GPU.
+  repeated Process processes = 1;
+
+  // max/min/avg GPU memory used by the entire system.
+  optional Counter memory = 2;
+}
+
+// End of protos/perfetto/metrics/android/gpu_metric.proto
+
 // Begin of protos/perfetto/metrics/android/process_metadata.proto
 
 message AndroidProcessMetadata {
@@ -772,7 +798,7 @@ message TraceMetadata {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 26
+// Next id: 27
 message TraceMetrics {
   reserved 4, 10, 13, 14;
 
@@ -837,6 +863,9 @@ message TraceMetrics {
 
   // Metric associated with surfaceflinger.
   optional AndroidSurfaceflingerMetric android_surfaceflinger = 25;
+
+  // GPU metrics on Android.
+  optional AndroidGpuMetric android_gpu = 26;
 
   // Demo extensions.
   extensions 450 to 499;
