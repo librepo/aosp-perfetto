@@ -1,0 +1,23 @@
+android_gpu {
+  processes {
+    name: "app_1"
+    memory {
+      max: 4.000000
+      min: 2.000000
+      avg: 3.000000
+    }
+  }
+  processes {
+    name: "app_2"
+    memory {
+      max: 8.000000
+      min: 6.000000
+      avg: 7.000000
+    }
+  }
+  memory {
+    max: 3.000000
+    min: 1.000000
+    avg: 2.000000
+  }
+}
