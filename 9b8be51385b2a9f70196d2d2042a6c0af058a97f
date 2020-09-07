@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "7f236def_ca5a670d",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T16:27:19Z",
+      "side": 1,
+      "message": "Ah so this is per consumer, I missed that this is a method on the TracingSession I thought this was a tracing service method. Can you update the comment to say that this is a snapshot of THIS tracing session\u0027s tracing service state. And only one request per session can be active at a time?\n\nI think that would make it clearer.",
+      "parentUuid": "ff470766_5663becd",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "630924f5_fa9135a2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -110,6 +134,30 @@
       "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60e3c374_a0af2556",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T16:27:19Z",
+      "side": 1,
+      "message": "Should we add some unique value to the data source name then? And make the tests actually check that a data source from this test is reflected?\n\nThough I would think adding support for Unregistering would be good enough as well, but out of scope of this CL.",
+      "parentUuid": "bae7f294_b68169b7",
+      "range": {
+        "startLine": 2405,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 34
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

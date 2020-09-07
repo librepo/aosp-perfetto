@@ -16,6 +16,23 @@
       "revId": "7ddc8ec4dd55eee2838b9bd84e6053dec7c8e22e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284f34af_5bdfd52c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T16:27:19Z",
+      "side": 1,
+      "message": "Is posting this pointer safe because muxer is a singleton that never gets torn down?",
+      "revId": "7ddc8ec4dd55eee2838b9bd84e6053dec7c8e22e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
