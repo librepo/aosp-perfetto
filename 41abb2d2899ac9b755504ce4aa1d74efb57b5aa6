@@ -16,6 +16,29 @@
       "revId": "41abb2d2899ac9b755504ce4aa1d74efb57b5aa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74bddf2d_8511f5c2",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "nit: Could we move this into common?",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "41abb2d2899ac9b755504ce4aa1d74efb57b5aa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

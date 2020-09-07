@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d75c1619_91957b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "Sorry for the slow review, looks good! Just a couple small things",
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbfb17a2_a28685d4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "Could we move this into common to prevent common depending on frontend?",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a941cf_5162ab97",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "nit: This could probably use a comment explaining when this can be set, if it\u0027s globally unique, what it means if it is unset,",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4fe3956_7299092d",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "Should this be in the else branch of below (if others override this)?",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 65
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa55927a_1025a80a",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "nit: small naming thing, maybe endSelection (to match editSelection) or onEndSelection to match onSelection/onZoomed etc",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c90542_6459a59d",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-07T11:17:26Z",
+      "side": 1,
+      "message": "I\u0027m confused about this, it seems like we make the selection and immediately deselect it again?",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
