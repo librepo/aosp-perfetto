@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2bea4034_ded558bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:49:55Z",
+      "side": 1,
+      "message": "Can you add a line to the unreleased UI CHANGELOG [0]\n\nFlow events are now drawn as arrows for the currently selected slice.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/CHANGELOG;l\u003d7;drc\u003d816506e1c600a93c19de1606998e010a05826154\n",
+      "revId": "959664dfbf3162552e53a028eea27dd91edea3b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7be6f9dd_6afb0bbd",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 12
