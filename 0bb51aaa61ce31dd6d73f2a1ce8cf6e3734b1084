@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0d2bd6e_05381eb6",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "Remove TODO, I think the doc had comments as well. We want something similar that describes what these fields need. I.E. flow_ids are global unless you use flow_eof, flow_eof is a bit mask where bit i means flow_ids[i] has ended and the ID can be reused etc.",
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2194ab39_4f4af94d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3697,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem related to your CL. Could you make a new clean CL and run gen_binary_descriptors and other gen_.*?\n\nI suspect someone forgot to run it and this is just stale.\n\nThanks!",
+      "range": {
+        "startLine": 3653,
+        "startChar": 0,
+        "endLine": 3697,
+        "endChar": 0
+      },
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa22d8fe_1aef2257",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "Lets combine this into\n\nMaybeParseFlowEvents\n\nwhich then calls\n```\nif (MaybeParseFlowEventV2()) {\n  return true;\n}\nreturn MaybeParseTrackEventFlows();\n```",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 0
+      },
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c6661f7_8be9cb51",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "Same",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 30
+      },
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0663f31c_c8aa0d21",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "end_of_flow_bitmask",
+      "range": {
+        "startLine": 658,
+        "startChar": 11,
+        "endLine": 658,
+        "endChar": 15
+      },
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e079c9e_1601b723",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "I don\u0027t recall what protozero has for accessors on repeated fields (is it just iterators or is there indexes as well?)\n\nSomething like.\n\n```\nfor (int64_t current_flow \u003d 0; current_flow \u003c\u003d event_.flow_ids().size(); ++current_flow) {\n  auto it \u003d event_.flow_ids()[current_flow];\n  bool end_of_flow \u003d mask \u0026 (1 \u003c\u003c current_flow_event);\n\n  if ... etc\n} \n```",
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be66f746_a283150b",
+        "filename": "test/trace_processor/parsing/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:26:16Z",
+      "side": 1,
+      "message": "Lets call this track_event_flows\n\nAnd maybe we should put them in test/trace_processor/track_event/? instead of parsing?",
+      "range": {
+        "startLine": 135,
+        "startChar": 47,
+        "endLine": 135,
+        "endChar": 67
+      },
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
