@@ -90,6 +90,30 @@
     },
     {
       "key": {
+        "uuid": "b109d2c1_ecd37d0e",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-07T17:24:47Z",
+      "side": 1,
+      "message": "Ah, right, I was actually thinking we should move this to Tracing instead of TracingSession, but turns out we need a consumer connection in order to make the query, so TracingSession make more sense in practice.\n\nAdded a comment.",
+      "parentUuid": "7f236def_ca5a670d",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "630924f5_fa9135a2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -158,6 +182,30 @@
       "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880b0f11_33770b0a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-07T17:24:47Z",
+      "side": 1,
+      "message": "Good idea, done.\n\nI\u0027ll consider exposing unregistration separately.",
+      "parentUuid": "60e3c374_a0af2556",
+      "range": {
+        "startLine": 2405,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 34
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

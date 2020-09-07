@@ -33,6 +33,24 @@
       "revId": "7ddc8ec4dd55eee2838b9bd84e6053dec7c8e22e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64be452_6517cf79",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-07T17:24:47Z",
+      "side": 1,
+      "message": "That\u0027s right. We follow this pattern in most of the other API entrypoints too.",
+      "parentUuid": "284f34af_5bdfd52c",
+      "revId": "7ddc8ec4dd55eee2838b9bd84e6053dec7c8e22e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
