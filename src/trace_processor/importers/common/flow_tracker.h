@@ -41,6 +41,8 @@ class FlowTracker {
 
   virtual void End(TrackId track_id, FlowId flow_id, bool bind_enclosing_slice);
 
+  bool IsActive(FlowId flow_id) const;
+
   FlowId GetFlowIdForV1Event(uint64_t source_id, StringId cat, StringId name);
 
   void ClosePendingEventsOnTrack(TrackId track_id, SliceId slice_id);

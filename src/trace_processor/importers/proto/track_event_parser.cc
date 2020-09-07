@@ -566,6 +566,7 @@ class TrackEventParser::EventImporter {
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
       MaybeParseFlowEventV2();
+      MaybeParseFlowEventV3();
     }
 
     return util::OkStatus();
@@ -612,6 +613,7 @@ class TrackEventParser::EventImporter {
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
       MaybeParseFlowEventV2();
+      MaybeParseFlowEventV3();
     }
 
     return util::OkStatus();
@@ -649,6 +651,25 @@ class TrackEventParser::EventImporter {
         break;
     }
     return util::OkStatus();
+  }
+
+  void MaybeParseFlowEventV3() {
+    if (event_.has_flow_ids()) {
+      auto mask = event_.flow_eof();
+      auto it = event_.flow_ids();
+      for (int bit = 0; it; it++, bit++) {
+        FlowId flow_id = *it;
+        if (!context_->flow_tracker->IsActive(flow_id)) {
+          context_->flow_tracker->Begin(track_id_, *it);
+        } else {
+          if (mask & (1 << bit)) {
+            context_->flow_tracker->End(track_id_, *it, true);
+          } else {
+            context_->flow_tracker->Step(track_id_, *it);
+          }
+        }
+      }
+    }
   }
 
   void MaybeParseFlowEventV2() {

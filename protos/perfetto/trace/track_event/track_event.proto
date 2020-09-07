@@ -88,7 +88,7 @@ package perfetto.protos;
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 13 (up to 15). Next id: 33.
+// Next reserved id: 13 (up to 15). Next id: 35.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -180,6 +180,8 @@ message TrackEvent {
   repeated int64 extra_counter_values = 12;
 
   // TODO(eseckler): Add flow event support.
+  repeated uint64 flow_ids = 33;
+  optional uint64 flow_eof = 34;
 
   // ---------------------------------------------------------------------------
   // TrackEvent arguments:
