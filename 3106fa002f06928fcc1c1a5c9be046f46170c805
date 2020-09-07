@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2aaad3a3_a1f07bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-07T13:39:59Z",
+      "side": 1,
+      "message": "For future readers this was superseded by aosp/1367160 \u0026 aosp/1374585 and should now be supported.",
+      "revId": "3106fa002f06928fcc1c1a5c9be046f46170c805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b177acf_d5654f27",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 2
