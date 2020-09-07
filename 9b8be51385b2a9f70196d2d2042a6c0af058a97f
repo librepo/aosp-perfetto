@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "ff470766_5663becd",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-07T14:36:53Z",
+      "side": 1,
+      "message": "1. The users are the ones making the requests, so they always know how many are in flight.\n\n2. Yes, it\u0027s single threaded.\n\n3. The restriction is there to avoid complicating the tracing service muxer internals. If we allowed more than one command to be queued, we\u0027d need to maintain a queue of commands and manage it according to the backends\u0027 connected states. Only allowing one query in flight at once helps with flow control too, since you really shouldn\u0027t be starting a new query before you get the previous results. (See also GetTraceStats()). IMO I don\u0027t think we should introduce a queue here for now.\n\n4. There\u0027s a QueryServiceStateBlocking version which will do the blocking for you as a convenience (with the associated downsides.)",
+      "parentUuid": "8b5703d4_6e89c6af",
+      "range": {
+        "startLine": 259,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 23
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "630924f5_fa9135a2",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bae7f294_b68169b7",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-07T14:36:53Z",
+      "side": 1,
+      "message": "The tests are running one after the other, but each reusing the same process. Since Perfetto can\u0027t be uninitialized for a process (by design), there\u0027s no easy way to reset the state between each individual test. The service has a way to unregister data sources, but that\u0027s not exposed to the client API yet.",
+      "parentUuid": "630924f5_fa9135a2",
+      "range": {
+        "startLine": 2405,
+        "startChar": 0,
+        "endLine": 2406,
+        "endChar": 34
+      },
+      "revId": "9b8be51385b2a9f70196d2d2042a6c0af058a97f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
