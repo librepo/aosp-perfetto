@@ -56,6 +56,30 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c456674d_8fc84e8d",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-08T21:28:02Z",
+      "side": 1,
+      "message": "It\u0027s event based counter from the raw perfetto trace. ebpf only provides the initial counter values, and all the later updates are emitted by ftrace directly.",
+      "parentUuid": "9bb1e7da_662e5fc2",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
