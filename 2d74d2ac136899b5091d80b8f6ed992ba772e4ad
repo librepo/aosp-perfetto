@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a2a3951_6b922fdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-08T11:01:32Z",
+      "side": 1,
+      "message": "The state itself is independent of the session even though we query it through a session, so technically I think this is right.",
+      "parentUuid": "30e3712c_42a61d44",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63774a54_139368cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -59,6 +83,24 @@
     },
     {
       "key": {
+        "uuid": "1324cbfc_89ddc59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-08T11:01:32Z",
+      "side": 1,
+      "message": "Whoops, I didn\u0027t realize you had more comments. Let me address these in a follow-up!",
+      "parentUuid": "2d5a38f9_4f6d4902",
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c595747_75eebee3",
         "filename": "CHANGELOG",
         "patchSetId": 5
@@ -79,6 +121,30 @@
       "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5dccc3e_c03d0f53",
+        "filename": "CHANGELOG",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-08T11:01:32Z",
+      "side": 1,
+      "message": "Similarly, the data sources\u0027 capabilities are service-wide and don\u0027t depend on the session, so I think this one is also right.",
+      "parentUuid": "2c595747_75eebee3",
+      "range": {
+        "startLine": 3,
+        "startChar": 57,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
