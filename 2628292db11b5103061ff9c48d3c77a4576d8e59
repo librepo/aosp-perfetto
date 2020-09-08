@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a20f70_7e480a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "After the problem I was talking to you about, I have revised the state to just have one version of the area. It definitely makes sense to not need to update the marked version every time the original is updated - but did require a few changes.\n\nOther changes included removing the timestamp field from the AreaNote (this was always equal to area.startSec). This was nice to have but is another field that needs be kept up to date when an area is edited, so I\u0027ve now removed it.",
+      "revId": "2628292db11b5103061ff9c48d3c77a4576d8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

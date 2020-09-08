@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "16987a07_081b35d9",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfb17a2_a28685d4",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62a941cf_5162ab97",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eda9736_7d36354e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a941cf_5162ab97",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "42c268bf_6dd7d21d",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4fe3956_7299092d",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 65
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa55927a_1025a80a",
         "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
         "patchSetId": 5
@@ -111,6 +183,30 @@
     },
     {
       "key": {
+        "uuid": "40bf4e8a_d56ffbff",
+        "filename": "ui/src/frontend/pan_and_zoom_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa55927a_1025a80a",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86c90542_6459a59d",
         "filename": "ui/src/frontend/viewer_page.ts",
         "patchSetId": 5
@@ -131,6 +227,30 @@
       "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3222afee_2a990c2c",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T12:55:29Z",
+      "side": 1,
+      "message": "I added a comment to explain. At this point the selection has ended so we store the final selection in the global state and remove it from the frontEndLocalState. This way the source of truth (when not currently selecting/editing) is always in the global state. And we just use the frontendLocalState for visual performance during the selecting/editing.",
+      "parentUuid": "86c90542_6459a59d",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 50
+      },
+      "revId": "a6f616026b3b049b688d023afd33d129f7d679da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
