@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004815546",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1421513?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb526a0f_4e3dcba1",
+        "filename": "docs/quickstart/heap-profiling.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-08T15:43:16Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 59,
+        "startChar": 65,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
