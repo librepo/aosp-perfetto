@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a990e96_07e528dc",
+        "filename": "docs/quickstart/heap-profiling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1588265
+      },
+      "writtenOn": "2020-09-08T14:41:54Z",
+      "side": 1,
+      "message": "I\u0027d add a step like:\n\nMake sure that the downloaded adb.exe is in the PATH:\n```bash\nset PATH\u003d%PATH%;%USERPROFILE%\\Downloads\\platform-tools\n\nadb devices -l\nList of devices attached\nSER123456              device product:blueline model:Pixel_3 device:blueline transport_id:1\n```\n\nIf more than one device or emulator is reported you must select one upfront as follows:\n```bash\nset ANDROID_SERIAL\u003dSER123456\n```",
+      "revId": "44820b6064f55a47915ff2ccf67561b7c6b54823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ce9012_b056aae6",
+        "filename": "docs/quickstart/heap-profiling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1588265
+      },
+      "writtenOn": "2020-09-08T14:41:54Z",
+      "side": 1,
+      "message": "With http://pastebin.com/SK4tu0Nh\n\nyou can just do\npython /path/to/heap_profile -n system_server \n\nChecked that",
+      "range": {
+        "startLine": 40,
+        "startChar": 63,
+        "endLine": 40,
+        "endChar": 75
+      },
+      "revId": "44820b6064f55a47915ff2ccf67561b7c6b54823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "445e7f59_1a91cc0c",
+        "filename": "docs/quickstart/heap-profiling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1588265
+      },
+      "writtenOn": "2020-09-08T14:41:54Z",
+      "side": 1,
+      "message": "and remove this",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 70
+      },
+      "revId": "44820b6064f55a47915ff2ccf67561b7c6b54823",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
