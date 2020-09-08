@@ -16,6 +16,23 @@
       "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "424798ef_6c87a0e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-08T21:20:38Z",
+      "side": 1,
+      "message": "It works, re-tested on win. my only comment is that the default sampling size is too high.\nWhen I copied your instructions in most cases I got an empty trace (just 40KB).\nIt works mroe reliably if I pass -i 128.\nIMHOO either:\n1. the getting started shoould suggest a lower -i so people don\u0027t get empty traces, which is frustrating for a getting started\n2. the default sampling size should be lowered",
+      "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
