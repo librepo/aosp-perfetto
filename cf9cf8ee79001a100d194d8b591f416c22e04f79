@@ -51,6 +51,24 @@
       "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c384cf01_e5096c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-08T22:05:57Z",
+      "side": 1,
+      "message": "yes I opened a bunch of apps but as I said with default sampling sometimes I get only a 40KB trace which has no heap profile\n\n(or maybe the sampling is a red herring and there\u0027s something else going on? can\u0027t tell)",
+      "parentUuid": "61784aa1_02c4b987",
+      "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
