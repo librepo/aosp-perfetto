@@ -105,9 +105,7 @@ void ProfileCallback(bool enabled) {
   }
 }
 
-uint32_t g_heap_id = AHeapProfile_registerHeap(
-    AHeapInfo_setCallback(AHeapInfo_create("com.android.malloc"),
-                          ProfileCallback));
+uint32_t g_heap_id;
 
 }  // namespace
 
@@ -124,6 +122,10 @@ uint32_t g_heap_id = AHeapProfile_registerHeap(
 bool HEAPPROFD_ADD_PREFIX(_initialize)(const MallocDispatch* malloc_dispatch,
                                        bool*,
                                        const char*) {
+  if (!g_heap_id) {
+    g_heap_id = AHeapProfile_registerHeap(AHeapInfo_setCallback(
+        AHeapInfo_create("com.android.malloc"), ProfileCallback));
+  }
   // Table of pointers to backing implementation.
   g_dispatch.store(malloc_dispatch);
   return AHeapProfile_initSession(malloc_dispatch->malloc,
