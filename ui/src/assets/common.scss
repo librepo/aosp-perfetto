@@ -640,3 +640,12 @@ button.query-ctrl {
     cursor: pointer;
   }
 }
+
+.chip {
+  font-size: smaller;
+  background: rgb(222, 222, 222);
+  color: rgb(60, 60, 60);
+  padding: 3px 6px;
+  margin: 1px;
+  border-radius: 9px;
+}
