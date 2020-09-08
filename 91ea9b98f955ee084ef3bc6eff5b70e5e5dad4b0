@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c6b9552_3636f0a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-08T21:05:23Z",
+      "side": 1,
+      "message": "FYI, here\u0027s the metric output from a sample trace: https://paste.googleplex.com/4738863441379328",
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
