@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-* A host running macOS or Linux.
+* [ADB](https://developer.android.com/studio/command-line/adb) installed.
 * A device running Android 10+.
 * A _Profileable_ or _Debuggable_ app. If you are running on a _"user"_ build of
   Android (as opposed to _"userdebug"_ or _"eng"_), your app needs to be marked
@@ -12,6 +12,8 @@
 [hdocs]: /docs/data-sources/native-heap-profiler.md#heapprofd-targets
 
 ## Capture a heap profile
+
+### Linux / macOS
 
 Download the `tools/heap_profile` (if you don't have a perfetto checkout) and
 run it as follows:
@@ -28,6 +30,17 @@ You may disconnect your device.
 Wrote profiles to /tmp/profile-1283e247-2170-4f92-8181-683763e17445 (symlink /tmp/heap_profile-latest)
 These can be viewed using pprof. Googlers: head to pprof/ and upload them.
 ```
+
+### Windows
+
+Download the
+[heap_profile](https://raw.githubusercontent.com/google/perfetto/master/tools/heap_profile) script.
+
+```bash
+python /path/to/heap_profile -n system_server --print-config | /path/to/adb shell perfetto --txt -c - -o /data/misc/perfetto-traces/raw-trace
+```
+
+Then adb pull `/data/misc/perfetto-traces/raw-trace` from your device.
 
 ## View profile
 
