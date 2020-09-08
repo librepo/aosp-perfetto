@@ -16,6 +16,46 @@
       "revId": "ddada36124cc6f4b8400846e96a0c666ae64473f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "773ddfcf_22e74cc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T10:11:13Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "ddada36124cc6f4b8400846e96a0c666ae64473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00ea4609_df7a835f",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-08T10:11:13Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 311,
+        "startChar": 17,
+        "endLine": 311,
+        "endChar": 21
+      },
+      "revId": "ddada36124cc6f4b8400846e96a0c666ae64473f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
