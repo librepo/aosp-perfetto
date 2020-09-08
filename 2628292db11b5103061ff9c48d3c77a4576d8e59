@@ -16,6 +16,52 @@
       "revId": "2628292db11b5103061ff9c48d3c77a4576d8e59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8619c783_a0ea6248",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-08T16:34:46Z",
+      "side": 1,
+      "message": "Do these need to be set back to undefined in onmouseup?",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "2628292db11b5103061ff9c48d3c77a4576d8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab00e23_d43cd2e0",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-08T16:34:46Z",
+      "side": 1,
+      "message": "nit: \n\n  } else if (area) {\n    // ..\n  }",
+      "range": {
+        "startLine": 194,
+        "startChar": 3,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "2628292db11b5103061ff9c48d3c77a4576d8e59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
