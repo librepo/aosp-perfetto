@@ -16,6 +16,29 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb1e7da_662e5fc2",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-09-08T21:19:56Z",
+      "side": 1,
+      "message": "How\u0027s such counter collected? Are we emitting the counter with a sampling rate? If so should we put the value of the counter at the time it\u0027s sampled? This looks like a duration sampled counter and can\u0027t be used for event based sample.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 3
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
