@@ -272,6 +272,9 @@ filegroup(
         "include/perfetto/base/task_runner.h",
         "include/perfetto/base/thread_utils.h",
         "include/perfetto/base/time.h",
+        "include/perfetto/base/md5.h",
+        "include/perfetto/base/md5_boringssl.h",
+        #"include/perfetto/base/md32_common.h",
     ],
 )
 
