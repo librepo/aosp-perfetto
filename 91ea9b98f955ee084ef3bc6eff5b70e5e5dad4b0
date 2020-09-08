@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "47194607_3ad21344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-09-08T21:21:13Z",
+      "side": 1,
+      "message": "my comment is eaten.\n\nI think this work needs a design doc given that we want to put all GPU metrics into this central place.",
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bb1e7da_662e5fc2",
         "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
         "patchSetId": 3
