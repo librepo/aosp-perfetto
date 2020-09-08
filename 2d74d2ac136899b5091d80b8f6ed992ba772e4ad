@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "30e3712c_42a61d44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T10:47:11Z",
+      "side": 1,
+      "message": "query a tracing session\u0027s service state.",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63774a54_139368cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -16,6 +39,46 @@
       "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5a38f9_4f6d4902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T10:47:11Z",
+      "side": 1,
+      "message": "Guess I was to slow 😄 no worries.",
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c595747_75eebee3",
+        "filename": "CHANGELOG",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T10:47:11Z",
+      "side": 1,
+      "message": "their capabilities in a session?",
+      "range": {
+        "startLine": 3,
+        "startChar": 57,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
