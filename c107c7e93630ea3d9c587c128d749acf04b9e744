@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7d65e2f_e6b73bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T10:49:24Z",
+      "side": 1,
+      "message": "+hjd because I believe you added this is aosp/1396473",
+      "revId": "c107c7e93630ea3d9c587c128d749acf04b9e744",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
