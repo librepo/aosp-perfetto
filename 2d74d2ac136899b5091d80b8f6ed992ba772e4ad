@@ -101,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "3fc07764_91380b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T11:04:20Z",
+      "side": 1,
+      "message": "Nah I LGTM\u0027d so its on me also I just forgot to read these in relation to our discussion about the comments. These aren\u0027t really important. The CHANGELOG gets summarized again by whoever does it anyway. And sounds like I didn\u0027t understand that the state is independent even though its through the tracing session. I would have thought you would only get data sources configured for that sessions.",
+      "parentUuid": "1324cbfc_89ddc59c",
+      "revId": "2d74d2ac136899b5091d80b8f6ed992ba772e4ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c595747_75eebee3",
         "filename": "CHANGELOG",
         "patchSetId": 5
