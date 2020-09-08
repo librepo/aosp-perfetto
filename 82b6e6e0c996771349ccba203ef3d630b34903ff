@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33edc0af_3175692f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-08T10:55:16Z",
+      "side": 1,
+      "message": "+ddrone since you are the roll sheriff this week, this might break the roll if people rely exactly on the output of flow events.\n\n+mikhail Since you might be contacted as TBMv2 metrics break if they rely exactly on flow events.\n\n",
+      "revId": "82b6e6e0c996771349ccba203ef3d630b34903ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
