@@ -84,7 +84,12 @@ void FlowTracker::End(TrackId track_id,
     return;
   }
   SliceId slice_out_id = flow_to_slice_map_[flow_id];
+  flow_to_slice_map_.erase(flow_to_slice_map_.find(flow_id));
   InsertFlow(slice_out_id, open_slice_id.value());
+}
+
+bool FlowTracker::IsActive(FlowId flow_id) const {
+  return flow_to_slice_map_.find(flow_id) != flow_to_slice_map_.end();
 }
 
 FlowId FlowTracker::GetFlowIdForV1Event(uint64_t source_id,
