@@ -43,7 +43,7 @@ bool StartIncidentReport(const char* dest_pkg,
 
   std::string pkg(dest_pkg);
   std::string cls(dest_class);
-  if (pkg.size() == 0 || cls.size() == 0) {
+  if (pkg.empty() || cls.empty()) {
     return false;
   }
   incidentReport.setReceiverPkg(pkg);
