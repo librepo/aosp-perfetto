@@ -69,6 +69,29 @@
       "revId": "4dc1a9b4327c014c3ccb6163cb889f354bcc45fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb7b0f64_b8327632",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-09T10:01:57Z",
+      "side": 1,
+      "message": "let\u0027s maybe make this info",
+      "range": {
+        "startLine": 38,
+        "startChar": 36,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "4dc1a9b4327c014c3ccb6163cb889f354bcc45fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
