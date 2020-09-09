@@ -219,9 +219,11 @@ void JsonTraceParser::MaybeAddFlow(TrackId track_id, const Json::Value& event) {
     bool flow_out = event.isMember("flow_out") && event["flow_out"].asBool();
     bool flow_in = event.isMember("flow_in") && event["flow_in"].asBool();
     if (flow_in && flow_out) {
-      flow_tracker->Step(track_id, opt_bind_id.value());
+      flow_tracker->Step(track_id, opt_bind_id.value(),
+                         /* multiplt_out = */ true);
     } else if (flow_out) {
-      flow_tracker->Begin(track_id, opt_bind_id.value());
+      flow_tracker->Begin(track_id, opt_bind_id.value(),
+                          /* multiplt_out = */ true);
     } else if (flow_in) {
       // bind_enclosing_slice is always true for v2 flow events
       flow_tracker->End(track_id, opt_bind_id.value(), true);

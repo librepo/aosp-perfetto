@@ -36,7 +36,7 @@ FlowTracker::~FlowTracker() = default;
   timestamps were equal. But because of our seqential processing of a trace
   it is a bit tricky to make it here.
   We suspect that this case is too rare or impossible */
-void FlowTracker::Begin(TrackId track_id, FlowId flow_id) {
+void FlowTracker::Begin(TrackId track_id, FlowId flow_id, bool multiple_out) {
   base::Optional<SliceId> open_slice_id =
       context_->slice_tracker->GetTopmostSliceOnTrack(track_id);
   if (!open_slice_id) {
@@ -47,10 +47,11 @@ void FlowTracker::Begin(TrackId track_id, FlowId flow_id) {
     context_->storage->IncrementStats(stats::flow_duplicate_id);
     return;
   }
+  flow_multiple_out_map_[flow_id] = multiple_out;
   flow_to_slice_map_[flow_id] = open_slice_id.value();
 }
 
-void FlowTracker::Step(TrackId track_id, FlowId flow_id) {
+void FlowTracker::Step(TrackId track_id, FlowId flow_id, bool multiple_out) {
   base::Optional<SliceId> open_slice_id =
       context_->slice_tracker->GetTopmostSliceOnTrack(track_id);
   if (!open_slice_id) {
@@ -63,6 +64,7 @@ void FlowTracker::Step(TrackId track_id, FlowId flow_id) {
   }
   SliceId slice_out_id = flow_to_slice_map_[flow_id];
   InsertFlow(slice_out_id, open_slice_id.value());
+  flow_multiple_out_map_[flow_id] = multiple_out;
   flow_to_slice_map_[flow_id] = open_slice_id.value();
 }
 
@@ -84,7 +86,15 @@ void FlowTracker::End(TrackId track_id,
     return;
   }
   SliceId slice_out_id = flow_to_slice_map_[flow_id];
+  if (!flow_multiple_out_map_[flow_id]) {
+    flow_to_slice_map_.erase(flow_to_slice_map_.find(flow_id));
+    flow_multiple_out_map_.erase(flow_multiple_out_map_.find(flow_id));
+  }
   InsertFlow(slice_out_id, open_slice_id.value());
+}
+
+bool FlowTracker::IsActive(FlowId flow_id) const {
+  return flow_to_slice_map_.find(flow_id) != flow_to_slice_map_.end();
 }
 
 FlowId FlowTracker::GetFlowIdForV1Event(uint64_t source_id,

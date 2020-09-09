@@ -565,7 +565,7 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
-      MaybeParseFlowEventV2();
+      MaybeParseFlowEvents();
     }
 
     return util::OkStatus();
@@ -611,7 +611,7 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
-      MaybeParseFlowEventV2();
+      MaybeParseFlowEvents();
     }
 
     return util::OkStatus();
@@ -651,6 +651,25 @@ class TrackEventParser::EventImporter {
     return ParseLegacyEventAsRawEvent();
   }
 
+  void MaybeParseTrackEventFlows() {
+    if (event_.has_flow_ids()) {
+      uint64_t end_of_flow_bitmask = event_.flow_eof();
+      auto it = event_.flow_ids();
+      for (int flow_idx = 0; it; it++, flow_idx++) {
+        FlowId flow_id = *it;
+        if (!context_->flow_tracker->IsActive(flow_id)) {
+          context_->flow_tracker->Begin(track_id_, flow_id);
+        } else {
+          if (end_of_flow_bitmask & (1 << flow_idx)) {
+            context_->flow_tracker->End(track_id_, flow_id, true);
+          } else {
+            context_->flow_tracker->Step(track_id_, flow_id);
+          }
+        }
+      }
+    }
+  }
+
   void MaybeParseFlowEventV2() {
     if (!legacy_event_.has_bind_id()) {
       return;
@@ -663,10 +682,12 @@ class TrackEventParser::EventImporter {
     auto bind_id = legacy_event_.bind_id();
     switch (legacy_event_.flow_direction()) {
       case LegacyEvent::FLOW_OUT:
-        context_->flow_tracker->Begin(track_id_, bind_id);
+        context_->flow_tracker->Begin(track_id_, bind_id,
+                                      /* multiplt_out = */ true);
         break;
       case LegacyEvent::FLOW_INOUT:
-        context_->flow_tracker->Step(track_id_, bind_id);
+        context_->flow_tracker->Step(track_id_, bind_id,
+                                     /* multiplt_out = */ true);
         break;
       case LegacyEvent::FLOW_IN:
         context_->flow_tracker->End(track_id_, bind_id,
@@ -675,6 +696,11 @@ class TrackEventParser::EventImporter {
       default:
         storage_->IncrementStats(stats::flow_without_direction);
     }
+  }
+
+  void MaybeParseFlowEvents() {
+    MaybeParseFlowEventV2();
+    MaybeParseTrackEventFlows();
   }
 
   util::Status ParseThreadInstantEvent() {
