@@ -192,6 +192,24 @@
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dadb1e99_6890973b",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-09T07:50:02Z",
+      "side": 1,
+      "message": "sounds good. The current event should be recording source of the caller in some way. So, this is fine. Added a comment.",
+      "parentUuid": "bb8f16db_fd65eb9c",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
