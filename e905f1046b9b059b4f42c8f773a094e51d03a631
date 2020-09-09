@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "c9330332_27c9ad13",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:41:45Z",
+      "side": 1,
+      "message": "I thought we would be adding TrackGroup in a follow up, but if we\u0027re doing it now shouldn\u0027t these just both be mapped by uiTrackId? So we can just look it up once?\n\nAnd then the code treats everything the same. We can easily store height for TrackPanel as well and than choose the line direction based on the type stored in panel no?",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e42f277_838c5d29",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -52,6 +75,29 @@
         "startChar": 0,
         "endLine": 48,
         "endChar": 51
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d595aa73_a4405dac",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:41:45Z",
+      "side": 1,
+      "message": "else if ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 49
       },
       "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -82,6 +128,29 @@
     },
     {
       "key": {
+        "uuid": "4ad802f7_7aa97e9a",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:41:45Z",
+      "side": 1,
+      "message": "Should this be called GetTrackPanelYCoordinate to be inline with below?\n\nAlso I think we should have a method\n\ngetYCoordinate that does this two stage look up.\n\nfirst try TrackPanel then try TrackGroup...\n\nSo its wrapped up in one function. Or calls one or the other based on the type of Panel if we do the comment above.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6faf879_7bc8c316",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -93,6 +162,29 @@
       "writtenOn": "2020-09-09T13:36:57Z",
       "side": 1,
       "message": "nit: extra space",
+      "range": {
+        "startLine": 81,
+        "startChar": 62,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00048f23_07d817d1",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:41:45Z",
+      "side": 1,
+      "message": "nit extra space. Would git cl format --js remove this?",
       "range": {
         "startLine": 81,
         "startChar": 62,
