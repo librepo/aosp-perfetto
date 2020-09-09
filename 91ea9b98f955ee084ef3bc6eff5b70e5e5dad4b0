@@ -169,6 +169,30 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e07dca3_12699f74",
+        "filename": "src/trace_processor/metrics/android/android_gpu.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-09T21:01:37Z",
+      "side": 1,
+      "message": "Thanks for the pointers, Ioannis! Awesome! I\u0027ll update the avg accordingly.",
+      "parentUuid": "57b4d53d_239b4c1a",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
