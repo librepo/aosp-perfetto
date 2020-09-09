@@ -16,6 +16,69 @@
       "revId": "7e5a9dd69e53545b2452a8bc21b3706e432e0f33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d689ad94_eff1ee16",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:25:28Z",
+      "side": 1,
+      "message": "nit: lets move Json::Value down to just before its used to keep locality.\n\nYou could move down thread_tracks too but its just a reference so isn\u0027t a big deal your call on that one.",
+      "revId": "7e5a9dd69e53545b2452a8bc21b3706e432e0f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d745e7be_cbe26df5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:25:28Z",
+      "side": 1,
+      "message": "Should we write out the event if only one side is valid? Is that even possible? Wouldn\u0027t that flow event not go anywhere and not show up in the UI?\n\nSo\n```\nif (!out_event || !in_event) {\n  return;\n}\n```\n?",
+      "range": {
+        "startLine": 1046,
+        "startChar": 5,
+        "endLine": 1049,
+        "endChar": 51
+      },
+      "revId": "7e5a9dd69e53545b2452a8bc21b3706e432e0f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2375d5_292a1961",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T13:25:28Z",
+      "side": 1,
+      "message": "This seems bug prone especially now that we have two maps.\n\nCan we do something like:\n\n```\nFlowId new_id \u003d v1_id_counter_++;\nflow_id_to_v1_flow_id_map_[new_id] \u003d v1_flow_id;\nv1_flow_id_to_flow_id_map_[v1_flow_id] \u003d new_id;\nreturn new_id;\n```\n\nWould love not to have the reverse map look up but probably fine since its just v1 events that need it and that should be limited by it being old.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "7e5a9dd69e53545b2452a8bc21b3706e432e0f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
