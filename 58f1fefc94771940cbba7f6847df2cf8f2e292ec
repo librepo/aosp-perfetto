@@ -22,6 +22,30 @@
       "revId": "58f1fefc94771940cbba7f6847df2cf8f2e292ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce0f441_dedca2a6",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-09T12:50:11Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "1b0007ce_fdb7c3a3",
+      "range": {
+        "startLine": 173,
+        "startChar": 46,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "58f1fefc94771940cbba7f6847df2cf8f2e292ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
