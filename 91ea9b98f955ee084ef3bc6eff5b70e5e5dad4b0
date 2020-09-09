@@ -145,6 +145,30 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57b4d53d_239b4c1a",
+        "filename": "src/trace_processor/metrics/android/android_gpu.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-09-09T17:33:25Z",
+      "side": 1,
+      "message": "Yes, sqlite has support for window functions so you can derive the durations. We have already had to do this for the existing memory metrics. You can reuse the existing implementations:\n\n- https://source.corp.google.com/android/external/perfetto/src/trace_processor/metrics/android/process_counter_span_view.sql will generate the view with durations that you need\n\n- You can subsequently use https://source.corp.google.com/android/external/perfetto/src/trace_processor/metrics/android/span_view_stats.sql to get the stats you want\n\nYou can take a look at android_mem.sql to see how they all fit together.",
+      "parentUuid": "4077e826_7626f6fd",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
