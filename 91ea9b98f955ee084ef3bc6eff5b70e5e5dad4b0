@@ -121,6 +121,30 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4077e826_7626f6fd",
+        "filename": "src/trace_processor/metrics/android/android_gpu.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-09T15:56:37Z",
+      "side": 1,
+      "message": "Yes, this is not the real avg because counter track doesn\u0027t have a duration with which to calculate the actual avg. However, from the regression monitoring pov, this should still be useful for monitor 1P apps in Crystalball since HWUI metrics themselves are calculating the same way from atrace counters: https://source.corp.google.com/android/external/perfetto/src/trace_processor/metrics/android/android_hwui_metric.sql;l\u003d142?q\u003dandroid_hwui_metric\n\nOr do you know if there\u0027s an easy way in this query to calculate the actual average directly?",
+      "parentUuid": "8a3a3cd5_0bf15baf",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
