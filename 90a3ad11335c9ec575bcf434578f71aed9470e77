@@ -210,6 +210,24 @@
       "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22dc9539_87d3f75a",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-09T10:24:09Z",
+      "side": 1,
+      "message": "Sounds like \"source_location\" (as in \"source code location\") is the right semantic here and clearly different from posted_from.\n\nThanks for adding the comment and interning id!",
+      "parentUuid": "dadb1e99_6890973b",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
