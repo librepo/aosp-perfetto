@@ -52,6 +52,24 @@
       "revId": "000948ecdba8ab80e8ed871b21c740cfbc3e9957",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d085cc45_b73e19e6",
+        "filename": "src/trace_processor/importers/common/clock_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-09T08:02:20Z",
+      "side": 0,
+      "message": "I couldnt find a way for disabling dlog for particular test. Tests running as presubmites normally enable the dlogs. disabling dlogs in general will disable for all google3 debug builds for all perfetto dlogs.\nReplaced with primiano\u0027s suggestion.",
+      "parentUuid": "80ae1295_abd54a9c",
+      "revId": "000948ecdba8ab80e8ed871b21c740cfbc3e9957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
