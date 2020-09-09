@@ -87,6 +87,29 @@
       "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a39a2ac_aaf68da1",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T10:49:14Z",
+      "side": 1,
+      "message": "Should these two fields be in a oneof?\n\nWould you ever want to set both? For example\n\n  oneof name_field {\n    // interned EventName.\n    uint64 name_iid \u003d 10;\n    // non-interned variant.\n    string name \u003d 23;\n  }\n\nabove seems like it makes sense here too.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 43
+      },
+      "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "fc8d505b_867970cb",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-09T10:49:14Z",
+      "side": 1,
+      "message": "Why is this suddenly an issue? Its been there for a long time and reserved isn\u0027t a new proto feature. Have you ran tools/install-build-depends recently?",
+      "parentUuid": "6af727a1_921c21c0",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c48f360_bda6f622",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 1
