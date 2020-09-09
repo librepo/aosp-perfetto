@@ -39,6 +39,30 @@
       "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefd3c1b_20a7e545",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 6120,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-09T10:25:37Z",
+      "side": 1,
+      "message": "it could be an instant event too. so timestamp would be more appropriate?",
+      "parentUuid": "dba35c29_534ba69e",
+      "range": {
+        "startLine": 6120,
+        "startChar": 34,
+        "endLine": 6120,
+        "endChar": 43
+      },
+      "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
