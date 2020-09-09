@@ -47,8 +47,13 @@ using NameAndBuildIdPair = std::pair<std::string, std::string>;
 
 std::string FromHex(const char* str, size_t size) {
   if (size % 2) {
-    PERFETTO_DFATAL_OR_ELOG("Failed to parse hex %s", str);
-    return "";
+    if (str[size - 1] != '0') {
+      PERFETTO_DFATAL_OR_ELOG("Failed to parse hex %s", str);
+      return "";
+    }
+    // Remove trailing '0', which gets incorrectly appended in Chrome traces.
+    // See b/168033466.
+    size--;
   }
   std::string result(size / 2, '\0');
   for (size_t i = 0; i < size; i += 2) {
