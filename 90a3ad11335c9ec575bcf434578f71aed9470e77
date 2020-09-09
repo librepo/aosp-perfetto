@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "a2c95256_1a42577b",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-09T14:31:22Z",
+      "side": 1,
+      "message": "I did run install-build-deps. cant seem to get this working.",
+      "parentUuid": "fc8d505b_867970cb",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c48f360_bda6f622",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 1
