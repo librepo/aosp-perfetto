@@ -69,6 +69,24 @@
       "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df5a13aa_a4f25397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-09T09:58:17Z",
+      "side": 1,
+      "message": "I think that is a red herring. I wouldn\u0027t expect nothing to show.\n\nDo you happen to have a logcat of these runs?",
+      "parentUuid": "c384cf01_e5096c25",
+      "revId": "cf9cf8ee79001a100d194d8b591f416c22e04f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
