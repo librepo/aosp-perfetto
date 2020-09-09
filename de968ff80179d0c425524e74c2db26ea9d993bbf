@@ -63,6 +63,30 @@
       "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e826d4_c259dfcd",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 6120,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-09T10:45:15Z",
+      "side": 1,
+      "message": "What I meant was that it\u0027s not meaningful to say \"during a timestamp\" because a timestamp doesn\u0027t have a duration. I think \"during this event\" works for instant events too.",
+      "parentUuid": "eefd3c1b_20a7e545",
+      "range": {
+        "startLine": 6120,
+        "startChar": 34,
+        "endLine": 6120,
+        "endChar": 43
+      },
+      "revId": "de968ff80179d0c425524e74c2db26ea9d993bbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
