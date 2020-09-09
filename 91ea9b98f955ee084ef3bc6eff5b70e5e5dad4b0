@@ -98,6 +98,29 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a3a3cd5_0bf15baf",
+        "filename": "src/trace_processor/metrics/android/android_gpu.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-09-09T09:54:40Z",
+      "side": 1,
+      "message": "Given these are event-based (and not emitted at regular intervals), this is probably not the average you want (weighted by the duration).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
