@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004835455",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1421520?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7ef4e68_e4e0be60",
+        "filename": "include/perfetto/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-09T09:28:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 93,
+        "startChar": 52,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "51d527c14bec96e218bdd0297adfd9b4a6309e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004835455",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1421520?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "46b5087f_9eda4424",
+        "filename": "src/base/md5_constexpr_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-09T09:28:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 69,
+        "startChar": 57,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "51d527c14bec96e218bdd0297adfd9b4a6309e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004835455",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1421520?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "037381bb_a03a4874",
+        "filename": "src/base/md5_constexpr_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-09T09:28:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 72,
+        "startChar": 65,
+        "endLine": 72,
+        "endChar": 68
+      },
+      "revId": "51d527c14bec96e218bdd0297adfd9b4a6309e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004835455",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1421520?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c7b3ef3f_33e661a0",
+        "filename": "src/base/md5_constexpr_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-09T09:28:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details.",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 61
+      },
+      "revId": "51d527c14bec96e218bdd0297adfd9b4a6309e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
