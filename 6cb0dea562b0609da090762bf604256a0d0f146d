@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94a9b4fd_6ce5c3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-10T02:45:55Z",
+      "side": 1,
+      "message": "This is the first CL in getting metric proto support in the UI. PTAL, thanks! ",
+      "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
