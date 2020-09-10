@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48e82d64_4f9a4cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2020-09-10T12:03:55Z",
+      "side": 1,
+      "message": "Bypass-Presubmit because trace process does not run on device",
+      "revId": "8b99d434404724695c35e9e53777098c5c3c271b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
