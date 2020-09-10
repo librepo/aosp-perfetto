@@ -34,6 +34,8 @@ source_set("base") {
     "subprocess.cc",
     "thread_checker.cc",
     "time.cc",
+    "metric_hashes.cc",
+    "md5_nacl.cc",
     "uuid.cc",
     "virtual_destructors.cc",
     "waitable_event.cc",
