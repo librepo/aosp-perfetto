@@ -33,6 +33,109 @@
       "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b7289b4_8e57ab7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:31:00Z",
+      "side": 1,
+      "message": "Neat! It will be so cool if we can get rid of the commit time generation! Still working though this but I had some quick questions",
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f53b1a7d_d5fcb1f0",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:31:00Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused about this, how come we need source_set in addition to descriptor?",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 7
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060ae4d6_9194f79e",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:31:00Z",
+      "side": 1,
+      "message": "nit: miss matched quotes",
+      "range": {
+        "startLine": 275,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9a52fc_1b8f777d",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:31:00Z",
+      "side": 1,
+      "message": "What\u0027s the plan for the rest? If we have the ability to generate them at build time it might be nice to get rid of this script altogether (not suggesting you should convert the rest in this CL just wondering what the long term plan is)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf2cddca_0ac1fc66",
+        "filename": "tools/touch_file.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:31:00Z",
+      "side": 1,
+      "message": "I think there is a gn builtin for this: https://source.corp.google.com/android/external/perfetto/gn/standalone/toolchain/BUILD.gn;l\u003d260?q\u003df:gn%20stamp\u0026sq\u003dpackage:android%20f:external%2Fperfetto I don\u0027t know if you can use that instead",
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
