@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "10c5d9d3_898f3be2",
+        "filename": "protos/perfetto/common/builtin_clock.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-10T12:07:19Z",
+      "side": 1,
+      "message": "This still strikes me as something not quite right. Why start failing now? Did you get this error even on a clean master branch? All very strange.",
+      "parentUuid": "a2c95256_1a42577b",
+      "revId": "90a3ad11335c9ec575bcf434578f71aed9470e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c48f360_bda6f622",
         "filename": "protos/perfetto/trace/track_event/track_event.proto",
         "patchSetId": 1
