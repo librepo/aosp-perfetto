@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13ab27d1_7372f2f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:44:45Z",
+      "side": 1,
+      "message": "lgtm % one question",
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81738a66_63a86226",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:44:45Z",
+      "side": 1,
+      "message": "nit: // namespace",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7a9e8a_bccff7e4",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:44:45Z",
+      "side": 1,
+      "message": "Does this handed gziped traces that themselves contain compressed packets?",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3858097_53002f30",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T09:44:45Z",
+      "side": 1,
+      "message": "nit: partial",
+      "range": {
+        "startLine": 205,
+        "startChar": 48,
+        "endLine": 205,
+        "endChar": 57
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
