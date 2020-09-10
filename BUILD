@@ -272,6 +272,15 @@ filegroup(
         "include/perfetto/base/task_runner.h",
         "include/perfetto/base/thread_utils.h",
         "include/perfetto/base/time.h",
+        "include/perfetto/base/md5.h",
+        "include/perfetto/base/base_export.h",
+        "include/perferro/base/metric_hashes.h",
+	#"include/perfetto/base/build_config.h",
+        #"include/perfetto/base/md5_boringssl.h",
+        #"include/perfetto/base/md5_constexpr.h",
+        #"include/perfetto/base/md5_constexpr_internal.h",
+        "include/perfetto/base/md5_nacl.h",
+        #"include/perfetto/base/md32_common.h",
     ],
 )
 
@@ -552,6 +561,7 @@ filegroup(
         "src/base/thread_checker.cc",
         "src/base/thread_task_runner.cc",
         "src/base/time.cc",
+        "src/base/metric_hashes.cc",
         "src/base/unix_task_runner.cc",
         "src/base/uuid.cc",
         "src/base/virtual_destructors.cc",
