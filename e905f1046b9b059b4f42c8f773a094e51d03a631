@@ -597,6 +597,30 @@
       "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84640034_1a561ee4",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T14:17:44Z",
+      "side": 1,
+      "message": "Maybe the save could be moveed directly before the ctx.translate() then? Then it would be clearer it\u0027s only for the translate.",
+      "parentUuid": "7256cad1_2d03b7a1",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 15
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
