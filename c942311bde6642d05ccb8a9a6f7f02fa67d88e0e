@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9d01ede_0ba56ced",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40630a78_8d6cbb83",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "c942311bde6642d05ccb8a9a6f7f02fa67d88e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc4dbb25_e4f8de17",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e3e30399_9b299145",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:12:59Z",
+      "side": 1,
+      "message": "Yes all of this is unchanged. It shows locally that the file branched but Gerrit doesn\u0027t seem to honor that.",
+      "parentUuid": "dc4dbb25_e4f8de17",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 63
+      },
+      "revId": "c942311bde6642d05ccb8a9a6f7f02fa67d88e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4aa76260_fa46a2de",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "c942311bde6642d05ccb8a9a6f7f02fa67d88e0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757839a5_287927aa",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4aa76260_fa46a2de",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c942311bde6642d05ccb8a9a6f7f02fa67d88e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
