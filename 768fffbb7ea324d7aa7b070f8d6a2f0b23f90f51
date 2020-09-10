@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "35f6b488_1d83ad30",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-10T21:46:42Z",
+      "side": 1,
+      "message": "Done changing even the avg to int64 since the unit is byte. The unit info is in the counter track\u0027s unit field along with the descriptions. I\u0027ll leave it out here in case there\u0027s a better way to couple them in perfetto later.",
+      "parentUuid": "7103fcfe_7227acbe",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b7472ff_0a430ddd",
         "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
         "patchSetId": 5
@@ -103,6 +127,30 @@
       "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a045ca71_24eed44f",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-10T21:46:42Z",
+      "side": 1,
+      "message": "Reducing a nested layer makes sense to me. It not only simplifies the query but also speed up a lot if sub queries crosses different layers. Updated!",
+      "parentUuid": "3b7472ff_0a430ddd",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
