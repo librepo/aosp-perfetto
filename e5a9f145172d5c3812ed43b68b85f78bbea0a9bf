@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a335d854_7aa3ae52",
+        "filename": "protos/perfetto/trace/profiling/deobfuscation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-10T15:25:56Z",
+      "side": 1,
+      "message": "How do we want to use this? Do we set the deobfuscated_name *and* deobfuscated_names for ambiguous? We could also make the optional above into a repeated. That is a valid change to do. Old clients will only see one of the values.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "e5a9f145172d5c3812ed43b68b85f78bbea0a9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
