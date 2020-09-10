@@ -263,11 +263,15 @@ perfetto_cc_library(
 filegroup(
     name = "include_perfetto_base_base",
     srcs = [
+        "include/perfetto/base/base_export.h",
         "include/perfetto/base/build_config.h",
         "include/perfetto/base/compiler.h",
         "include/perfetto/base/export.h",
         "include/perfetto/base/flat_set.h",
         "include/perfetto/base/logging.h",
+        "include/perfetto/base/md5.h",
+        "include/perfetto/base/md5_nacl.h",
+        "include/perferro/base/metrics_hashes.h",
         "include/perfetto/base/proc_utils.h",
         "include/perfetto/base/task_runner.h",
         "include/perfetto/base/thread_utils.h",
@@ -542,6 +546,7 @@ filegroup(
         "src/base/file_utils.cc",
         "src/base/logging.cc",
         "src/base/metatrace.cc",
+        "src/base/metrics_hashes.cc",
         "src/base/paged_memory.cc",
         "src/base/pipe.cc",
         "src/base/string_splitter.cc",
