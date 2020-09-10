@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "91693727_382f7345",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T12:52:37Z",
+      "side": 1,
+      "message": "So in GN and Android.bp, we don\u0027t need to specify dependencies of the root proto as the proto compiler will automatically follow imports and find the protos.\n\nUnfortunately, in Bazel, the compiler sandboxes the proto files to make sure imports are only allowed if there is a corresponding bazel dep on the protos. We need source_set targets so that, in the gen_bazel script there is a link between the descriptor target and the protos it depends on.",
+      "parentUuid": "f53b1a7d_d5fcb1f0",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 7
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "060ae4d6_9194f79e",
         "filename": "tools/gen_bazel",
         "patchSetId": 6
@@ -96,6 +120,30 @@
       "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0430f432_7c1222da",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T12:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "060ae4d6_9194f79e",
+      "range": {
+        "startLine": 275,
+        "startChar": 8,
+        "endLine": 275,
+        "endChar": 20
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "4d65795e_44e4668e",
+        "filename": "tools/gen_binary_descriptors",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T12:52:37Z",
+      "side": 1,
+      "message": "So eventually, in theory we can move all the descriptor.h files to the build time generation way of doing things. The .descriptor files are still needed for the Python API which we really do need to check in.",
+      "parentUuid": "4b9a52fc_1b8f777d",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 6
+      },
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf2cddca_0ac1fc66",
         "filename": "tools/touch_file.py",
         "patchSetId": 6
@@ -133,6 +205,24 @@
       "writtenOn": "2020-09-10T09:31:00Z",
       "side": 1,
       "message": "I think there is a gn builtin for this: https://source.corp.google.com/android/external/perfetto/gn/standalone/toolchain/BUILD.gn;l\u003d260?q\u003df:gn%20stamp\u0026sq\u003dpackage:android%20f:external%2Fperfetto I don\u0027t know if you can use that instead",
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e7d64a_b2e634dd",
+        "filename": "tools/touch_file.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T12:52:37Z",
+      "side": 1,
+      "message": "Had a look and unfortunately, actions do not have a way to use a toolcahin tool. They require a repo-local script to run (see https://gn.googlesource.com/gn/+/master/docs/reference.md#func_action)",
+      "parentUuid": "bf2cddca_0ac1fc66",
       "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
