@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "7d3f0d4a_cf405954",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81738a66_63a86226",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c7a9e8a_bccff7e4",
         "filename": "src/trace_processor/read_trace.cc",
         "patchSetId": 4
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "ee0485f0_23f80df8",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:40:19Z",
+      "side": 1,
+      "message": "Yes. Added a test to verify this.",
+      "parentUuid": "1c7a9e8a_bccff7e4",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3858097_53002f30",
         "filename": "src/trace_processor/read_trace.cc",
         "patchSetId": 4
@@ -85,6 +133,30 @@
       "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c959ac14_37cbc75c",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-10T13:40:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3858097_53002f30",
+      "range": {
+        "startLine": 205,
+        "startChar": 48,
+        "endLine": 205,
+        "endChar": 57
+      },
+      "revId": "077914716f6ba79f5d0a5e880b59efc50e85579d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
