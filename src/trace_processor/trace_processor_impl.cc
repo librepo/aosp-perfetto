@@ -19,8 +19,13 @@
 #include <inttypes.h>
 #include <algorithm>
 
+//#include <cryptopp/md5.h>
+//#include "base/metrics/metrics_hashes.h"
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
+#include "perfetto/base/metric_hashes.h"
+#include "perfetto/base/md5.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/dynamic/ancestor_slice_generator.h"
@@ -573,10 +578,36 @@ void ExtractArg(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   }
 }
 
+void ExtractArg2(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
+  if (argc != 1) {
+    sqlite3_result_error(ctx, "EXTRACT_ARG: 2 args required", -1);
+    return;
+  }
+  if (sqlite3_value_type(argv[0]) != SQLITE_TEXT) {
+    sqlite3_result_error(ctx, "EXTRACT_ARG: 1st argument should be arg set id",
+                         -1);
+    return;
+  }
+
+  std::string s = "tt";
+  s = base::MD5String(s);
+  PERFETTO_ELOG("[NUWANDA] %s \n", s.c_str());
+  sqlite3_result_int64(ctx, static_cast<int64_t>(base::HashMetricName(s)));
+}
+
 void CreateExtractArgFunction(TraceStorage* ts, sqlite3* db) {
   auto ret = sqlite3_create_function_v2(db, "EXTRACT_ARG", 2,
                                         SQLITE_UTF8 | SQLITE_DETERMINISTIC, ts,
                                         &ExtractArg, nullptr, nullptr, nullptr);
+  if (ret != SQLITE_OK) {
+    PERFETTO_FATAL("Error initializing EXTRACT_ARG: %s", sqlite3_errmsg(db));
+  }
+}
+
+void CreateExtractArg2Function(TraceStorage* ts, sqlite3* db) {
+  auto ret = sqlite3_create_function_v2(db, "EXTRACT_ARG2", 2,
+                                        SQLITE_UTF8 | SQLITE_DETERMINISTIC, ts,
+                                        &ExtractArg2, nullptr, nullptr, nullptr);
   if (ret != SQLITE_OK) {
     PERFETTO_FATAL("Error initializing EXTRACT_ARG: %s", sqlite3_errmsg(db));
   }
@@ -676,6 +707,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateDemangledNameFunction(db);
   CreateLastNonNullFunction(db);
   CreateExtractArgFunction(context_.storage.get(), db);
+  CreateExtractArg2Function(context_.storage.get(), db);
   CreateSourceGeqFunction(db);
   CreateValueAtMaxTsFunction(db);
 
