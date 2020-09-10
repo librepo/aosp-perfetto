@@ -193,6 +193,30 @@
       "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507d8e21_3d93e35d",
+        "filename": "src/trace_processor/metrics/android/android_gpu.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-10T17:41:15Z",
+      "side": 1,
+      "message": "Done. Also sent another CL fixing the global one. I\u0027d suggest adding some tests and documentations for those sqls ; )",
+      "parentUuid": "6e07dca3_12699f74",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "91ea9b98f955ee084ef3bc6eff5b70e5e5dad4b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
