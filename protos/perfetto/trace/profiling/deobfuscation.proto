@@ -27,6 +27,9 @@ message ObfuscatedMember {
   // deobfuscated field name relative to the class containing this
   // ObfuscatedMember.
   optional string deobfuscated_name = 2;
+  // Depending on the minifier configuration and the information available from
+  // the unwinding process, there can be ambiguity in the target mapping.
+  repeated string deobfuscated_names = 3;
 }
 
 message ObfuscatedClass {
