@@ -39,6 +39,53 @@
       "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7103fcfe_7227acbe",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-10T20:36:56Z",
+      "side": 1,
+      "message": "+1 for int64. Floats/doubles propagate through and cause a large number of problems.\nAs a general rule avoid them unless strictly necessary.",
+      "parentUuid": "bce010e7_7214ad71",
+      "range": {
+        "startLine": 23,
+        "startChar": 20,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b7472ff_0a430ddd",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-10T20:36:56Z",
+      "side": 1,
+      "message": "I might have missed some part of the conversation but what\u0027s the arugment for nesting those 3 integers in its own message vs just flattening it here, i.e.:\nProcess {\n string name;\n int64 mem_min;\n int64 mem_max;\n int64 mem_avg;\n}\n\nIt makes reading / queries / export in google3\u0027s PLX easier to deal with.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
