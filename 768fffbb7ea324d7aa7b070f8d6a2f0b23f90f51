@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cc23579c_c867c4ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-09-10T20:56:00Z",
+      "side": 1,
+      "message": "LGTM on metric definition",
+      "revId": "768fffbb7ea324d7aa7b070f8d6a2f0b23f90f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bce010e7_7214ad71",
         "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
         "patchSetId": 5
