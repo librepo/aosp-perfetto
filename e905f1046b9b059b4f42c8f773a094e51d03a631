@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "085b7736_50ad56e9",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Oups, yeah, right.\n\nWe could, but uiTrackId is really inefficient to use. Because when we call findUiTrackId, it loops over all the tracks that we have, and checks if id match.",
+      "parentUuid": "c9330332_27c9ad13",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e42f277_838c5d29",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -79,6 +103,30 @@
       "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95227dae_d625cb67",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e42f277_838c5d29",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 51
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "240b7d34_3b218548",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d595aa73_a4405dac",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d87faf_57facafd",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -128,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "e0b1f89b_f3c57976",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30d87faf_57facafd",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ad802f7_7aa97e9a",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -148,6 +244,30 @@
       "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9769d445_552107f8",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Yeah, make sense. Previously final coordinate was chosen depending on higher or lower it is relatively to the other coordinate.\n\nBut it should be ok to combine them. But still we need to know later, if we are connecting a flow to Track or TrackGroup",
+      "parentUuid": "4ad802f7_7aa97e9a",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +317,54 @@
     },
     {
       "key": {
+        "uuid": "cb327f72_d304836d",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6faf879_7bc8c316",
+      "range": {
+        "startLine": 81,
+        "startChar": 62,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07c8f207_aed64252",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Idk why, but git cl format --js doesn\u0027t work fir this line :/",
+      "parentUuid": "00048f23_07d817d1",
+      "range": {
+        "startLine": 81,
+        "startChar": 62,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47eb1c77_3a99d023",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
@@ -217,6 +385,30 @@
       "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14c29874_07e1e8ad",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47eb1c77_3a99d023",
+      "range": {
+        "startLine": 246,
+        "startChar": 18,
+        "endLine": 246,
+        "endChar": 56
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +458,54 @@
     },
     {
       "key": {
+        "uuid": "40b5a772_afd83111",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97a6562_b6a94665",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f705147b_4590530b",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0efbd96_1b1a6aaa",
+      "range": {
+        "startLine": 131,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 53
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cff3856_7ca92639",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 16
@@ -289,6 +529,30 @@
     },
     {
       "key": {
+        "uuid": "5f689483_1a442456",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cff3856_7ca92639",
+      "range": {
+        "startLine": 153,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 74
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34a25aa3_7a9417da",
         "filename": "ui/src/frontend/track_group_panel.ts",
         "patchSetId": 16
@@ -300,6 +564,30 @@
       "writtenOn": "2020-09-09T13:36:57Z",
       "side": 1,
       "message": "I think moving the fillStyle change before ctx.save may cause issues since now we\u0027ll override the previous fillStyle. Maybe we should either remove the ctx.save()/ctx.restore() pair or have a separate path for the collapsed and non-collapsed cases, e.g.:\n\n  if (!collapsed) {\n      ctx.fillStyle \u003d this.collapsedBackgroundColor;\n      ctx.fillRect(0, 0, size.width, size.height);\n      return;\n  }\n\n  ctx.save();\n  ctx.fillStyle \u003d this.collapsedBackgroundColor;\n  ctx.fillRect(0, 0, size.width, size.height);\n  // ...\n  ctx.restore();\n\n(of course this way we\u0027ll override in the !collapsed case)\n\nAlternatively we could move the ctx.save()/ctx.restore() pair into whatever calls renderCanvas()",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 15
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7256cad1_2d03b7a1",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-10T12:58:50Z",
+      "side": 1,
+      "message": "Well, yeah, but we have a lot of places where similar is happening. For example Line 206 (drawVerticalLineAtTime), we are changing strokeStyle inside the function.\n\nIt looks ok for me to change style here, because I think we can assume that people are defining style right before drawing, right?",
+      "parentUuid": "34a25aa3_7a9417da",
       "range": {
         "startLine": 183,
         "startChar": 0,
