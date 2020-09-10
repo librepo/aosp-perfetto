@@ -39,6 +39,30 @@
       "revId": "cfb0b2526c65023e33f0c7e445cdb8a4852b3b4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336e5b81_cfb8518a",
+        "filename": "protos/perfetto/metrics/android/gpu_metric.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-10T19:29:54Z",
+      "side": 1,
+      "message": "Your suggestion does make sense regardless of a doc. Updated, so not to affect later metrics integrations.",
+      "parentUuid": "f3407005_c0b801fc",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "cfb0b2526c65023e33f0c7e445cdb8a4852b3b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
