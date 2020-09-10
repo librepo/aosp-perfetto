@@ -1,0 +1,8 @@
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Build-Cop-Override+1: Xin Li <delphij@google.com>
+Bypass-Presubmit+1: Xin Li <delphij@google.com>
+Submitted-by: Xin Li <delphij@google.com>
+Submitted-at: Thu, 10 Sep 2020 17:21:09 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1421758
+Project: platform/external/perfetto
+Branch: refs/heads/master
