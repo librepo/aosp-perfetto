@@ -56,6 +56,30 @@
       "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64cf3e4_0dd4952a",
+        "filename": "ui/src/common/metrics.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-10T14:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a6cbf2_0bb49f75",
+      "range": {
+        "startLine": 133,
+        "startChar": 22,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
