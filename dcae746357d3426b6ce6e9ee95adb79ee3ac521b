@@ -16,6 +16,23 @@
       "revId": "dcae746357d3426b6ce6e9ee95adb79ee3ac521b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151d6762_8d787a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T11:04:14Z",
+      "side": 1,
+      "message": "nice! glad to finally get rid of this special case which caused so many problems",
+      "revId": "dcae746357d3426b6ce6e9ee95adb79ee3ac521b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
