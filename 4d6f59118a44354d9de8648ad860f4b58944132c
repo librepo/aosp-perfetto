@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f32855b_947d0a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2020-09-10T21:47:17Z",
+      "side": 1,
+      "message": "Here\u0027s also the latest paste on a real trace: https://paste.googleplex.com/4738863441379328",
+      "revId": "4d6f59118a44354d9de8648ad860f4b58944132c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
