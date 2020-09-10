@@ -16,6 +16,46 @@
       "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c39c1820_4474dbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T11:12:49Z",
+      "side": 1,
+      "message": "neat! lgtm % one nit",
+      "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93a6cbf2_0bb49f75",
+        "filename": "ui/src/common/metrics.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-10T11:12:49Z",
+      "side": 1,
+      "message": "nit: Descriptor",
+      "range": {
+        "startLine": 133,
+        "startChar": 22,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "6cb0dea562b0609da090762bf604256a0d0f146d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
