@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e46f1299_5bad3fde",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-10T13:54:10Z",
+      "side": 1,
+      "message": "Should we use begin.x if we are in a TrackGroup? Or find some other way to compute where to draw the circle? I could be convinced that below is okay, but it looks like a bug even though its the real ts...\n\n+taylori@ and +hjd@ for thoughts.\n\nLook at these two views:\n\ncollapsed: https://screenshot.googleplex.com/BjQLMAMFQd6NocN\n\nAnd expanded: https://screenshot.googleplex.com/AiDvegXLwTs7SSG\n\nBasically the circle looks like its floating off in the distance because the estimated slices are doing something weird.\n\nCould we get TrackGroupPanel to define getSliceRect? it draws the estimated slices using a track itself: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/track_group_panel.ts;l\u003d188;drc\u003d797f483876cafa64b998a6a5f514cd0b143e36f7\n\nThough it appears that it doesn\u0027t know slice id and uses instead CPU/slice utilization, which might be hard to map anything to. Could have the summary track figure out from the slice ts which quantum bucket it lands in (since we know their lengths) and then based on the utilization we can figure out where to draw the circle at?\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/tracks/process_summary/controller.ts;l\u003d95;drc\u003d5c92b8093f36bbfbdcf83e8f8ceb7f3004f49faa",
+      "range": {
+        "startLine": 253,
+        "startChar": 5,
+        "endLine": 258,
+        "endChar": 17
+      },
+      "revId": "177e2dcd60b8dd41d88a13a83da759e15d6b2e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
