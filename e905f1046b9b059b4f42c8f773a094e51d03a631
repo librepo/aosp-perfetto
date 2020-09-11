@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "88ed8506_a26fcf86",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-11T14:06:19Z",
+      "side": 1,
+      "message": "Sounds reasonable, might be something to think about. Since we only do this once it probably wouldn\u0027t be that bad, but then we\u0027d have to go backwards from the SQL data so fine as is.",
+      "parentUuid": "085b7736_50ad56e9",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "e905f1046b9b059b4f42c8f773a094e51d03a631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e42f277_838c5d29",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 16
