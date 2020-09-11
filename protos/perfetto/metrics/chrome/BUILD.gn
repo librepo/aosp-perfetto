@@ -15,9 +15,19 @@
 import("../../../../gn/proto_library.gni")
 
 perfetto_proto_library("@TYPE@") {
-  deps = [ "../metrics:@TYPE@" ]
+  deps = [
+    "..:@TYPE@",
+    "..:custom_options_@TYPE@",
+  ]
   sources = [
     "all_chrome_metrics.proto",
     "test_chrome_metric.proto",
   ]
+}
+
+perfetto_proto_library("descriptor") {
+  proto_generators = [ "descriptor" ]
+  generate_descriptor = "all_chrome_metrics.descriptor"
+  deps = [ ":source_set" ]
+  sources = [ "all_chrome_metrics.proto" ]
 }
