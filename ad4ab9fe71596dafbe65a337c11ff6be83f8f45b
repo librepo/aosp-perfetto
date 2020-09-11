@@ -16,6 +16,23 @@
       "revId": "ad4ab9fe71596dafbe65a337c11ff6be83f8f45b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e2ac9e_8d47e6ca",
+        "filename": "tools/gen_cc_proto_descriptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-11T11:22:13Z",
+      "side": 1,
+      "message": "nit: maybe drop the .py to match the other tools/gen_blah scripts.",
+      "revId": "ad4ab9fe71596dafbe65a337c11ff6be83f8f45b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

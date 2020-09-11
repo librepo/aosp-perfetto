@@ -226,6 +226,24 @@
       "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74dad2d1_72c5fb71",
+        "filename": "tools/touch_file.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-11T11:22:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3e7d64a_b2e634dd",
+      "revId": "69228e1785d64f330020cfd2edbf800d1b3a5440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
