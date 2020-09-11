@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d159681f_b833cc24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-11T10:12:16Z",
+      "side": 1,
+      "message": "what does this change about destructors?",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "79f15adb9365f6e9541e483e43c2341f592d6dc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f3c6d1bd_02bc7277",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
