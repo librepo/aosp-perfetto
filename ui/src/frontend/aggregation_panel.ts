@@ -44,7 +44,10 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
           m('table',
             m('tr',
               attrs.data.columns.map(
-                  col => this.formatColumnHeading(col, attrs.kind))))),
+                  col => this.formatColumnHeading(col, attrs.kind))),
+            m('tr.sum', attrs.data.columnSums.map(sum => {
+              return m('td', sum);
+            })))),
         m(
             '.details-table.aggregation',
             m('table', this.getRows(attrs.data)),
@@ -80,6 +83,7 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
       }
       rows.push(m('tr', row));
     }
+
     return rows;
   }
 
