@@ -80,6 +80,11 @@ export class AggregationPanel extends Panel<AggregationPanelAttrs> {
       }
       rows.push(m('tr', row));
     }
+    const sumRow = [];
+    for (const sum of data.columnSums) {
+      sumRow.push(m('td', sum !== -1 ? sum : ''));
+    }
+    rows.push(m('tr.sum', sumRow));
     return rows;
   }
 
