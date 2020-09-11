@@ -717,6 +717,11 @@ void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {
     context_->metadata_tracker->SetMetadata(metadata::unique_session_name,
                                             Variadic::String(id));
   }
+  PERFETTO_ELOG("%zu", blob.size);
+  StringId id = context_->storage->InternString(
+      base::StringView(reinterpret_cast<const char*>(blob.data), blob.size));
+  context_->metadata_tracker->SetMetadata(metadata::trace_config,
+                                          Variadic::String(id));
 }
 
 void ProtoTraceParser::ParseModuleSymbols(ConstBytes blob) {
