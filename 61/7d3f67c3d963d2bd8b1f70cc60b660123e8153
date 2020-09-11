@@ -1,0 +1,12 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: Yiwei Zhang <zzyiwei@google.com>
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Alec Mouri <alecmouri@google.com>
+Code-Review+1: Adithya Srinivasan <adsrini@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Yiwei Zhang <zzyiwei@google.com>
+Submitted-at: Fri, 11 Sep 2020 02:29:29 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1421268
+Project: platform/external/perfetto
+Branch: refs/heads/master
