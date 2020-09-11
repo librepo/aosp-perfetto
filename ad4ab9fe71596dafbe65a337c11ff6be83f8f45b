@@ -33,6 +33,24 @@
       "revId": "ad4ab9fe71596dafbe65a337c11ff6be83f8f45b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa47dbb_8362a856",
+        "filename": "tools/gen_cc_proto_descriptor.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-11T12:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e2ac9e_8d47e6ca",
+      "revId": "ad4ab9fe71596dafbe65a337c11ff6be83f8f45b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
