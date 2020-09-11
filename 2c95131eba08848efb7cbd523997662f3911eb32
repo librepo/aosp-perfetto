@@ -16,6 +16,46 @@
       "revId": "2c95131eba08848efb7cbd523997662f3911eb32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32aa94e7_17ac00d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-11T13:57:27Z",
+      "side": 1,
+      "message": "LGTM % adding a comment",
+      "revId": "2c95131eba08848efb7cbd523997662f3911eb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f4c4d3d_b81a86ad",
+        "filename": "ui/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-11T13:57:27Z",
+      "side": 1,
+      "message": "plz add a comment explaining why this is needed and linking to the bug, otherwise in few months i\u0027ll go \"what\u0027s this?\" and i\u0027ll remove it 😊",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "2c95131eba08848efb7cbd523997662f3911eb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
