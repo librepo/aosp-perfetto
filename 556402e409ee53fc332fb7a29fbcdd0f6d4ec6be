@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "901e3750_bdc7865a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T13:59:23Z",
+      "side": 1,
+      "message": "PTAQL, changed to log the usleeps instead. Sorry for the mid-way change of approach.",
+      "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
