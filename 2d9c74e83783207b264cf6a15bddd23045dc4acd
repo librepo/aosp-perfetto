@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "7d7741c2_d70f3593",
+        "filename": "protos/perfetto/metrics/chrome/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T12:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ab8d60_de48e1cf",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30d17dd2_f7592a38",
         "filename": "tools/gen_bazel",
         "patchSetId": 2
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "7b27ce7e_c1c11bd2",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T12:29:24Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "30d17dd2_f7592a38",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 5
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7166327_19cb2085",
         "filename": "tools/gn_utils.py",
         "patchSetId": 2
@@ -102,6 +150,30 @@
       "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac20dc6_65bc747e",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T12:29:24Z",
+      "side": 1,
+      "message": "Yes. Added a comment.",
+      "parentUuid": "b7166327_19cb2085",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 20
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
