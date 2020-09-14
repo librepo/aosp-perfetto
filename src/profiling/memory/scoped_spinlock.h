@@ -71,10 +71,12 @@ class ScopedSpinlock {
   }
 
   bool locked() const { return locked_; }
+  size_t retries() const { return retries_; }
 
  private:
   void LockSlow(Mode mode);
   std::atomic<bool>* lock_;
+  size_t retries_ = 0;
   bool locked_ = false;
 };
 
