@@ -16,6 +16,52 @@
       "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "745e928b_097c2bc4",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-14T19:06:05Z",
+      "side": 1,
+      "message": "P0: avoid dlsym in the allocator path. This is going to kill performance.\nP1: Avoid dlsym in general, trust me. It has an unlimited number of surprises depending on the glibc version.\n\nI spend months of my life to get this right on chromium on all the platforms you can imagine.\nI managed to get that pretty much dlsym-free.\n\nJust use __libc_malloc and the like.\nSee https://source.chromium.org/chromium/chromium/src/+/master:base/allocator/allocator_shim_default_dispatch_to_glibc.cc\n\nOne thing that it\u0027s tricky here is whether the process is using tcmalloc or a custom allocator.\ndlsym won\u0027t help you either here (it does only if the main executable exports the overridden \"malloc\", but not if tcmalloc.so or any other .so does).\n\nIf you want to use dlsym the only realiable way is to:\n1. create an eplicit global constructor (using __attribute__ constructor)\n2. Do the dlsym calls only once and store the pointers in global variables\n3. create a custom poor man\u0027s allocator to bootstrap the initial dlsym calls",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfbf4b9_474a9184",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-14T19:06:05Z",
+      "side": 1,
+      "message": "that\u0027s why you want to do it earlier and not here :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
