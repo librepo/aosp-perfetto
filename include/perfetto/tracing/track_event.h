@@ -290,6 +290,12 @@ constexpr bool IsStaticString(...) {
 #define TRACE_EVENT_CATEGORY_ENABLED(category) \
   PERFETTO_INTERNAL_CATEGORY_ENABLED(category)
 
+// Macro used only in tests.
+#define TRACE_EVENT_INSTANT_FOR_TESTING(category, name, ...) \
+  PERFETTO_INTERNAL_TRACK_EVENT_FOR_TESTING(                 \
+      category, PERFETTO_GET_STATIC_STRING(name),            \
+      ::perfetto::protos::pbzero::TrackEvent::TYPE_INSTANT, ##__VA_ARGS__)
+
 // TODO(skyostil): Add flow events.
 // TODO(skyostil): Add counters.
 
