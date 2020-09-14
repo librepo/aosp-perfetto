@@ -33,6 +33,75 @@
       "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ab8d60_de48e1cf",
+        "filename": "protos/perfetto/metrics/chrome/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T12:12:49Z",
+      "side": 1,
+      "message": "It is a bit confusing to depend on some target that is not explicitly listed. Can we add generate_descriptor to the rule above?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d17dd2_f7592a38",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T12:12:49Z",
+      "side": 1,
+      "message": "I do not understand this. Why do we need to depend on the protobuf_descriptor_proto if we find //buildtools/protobuf/src?",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 5
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7166327_19cb2085",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T12:12:49Z",
+      "side": 1,
+      "message": "This is for genrules / actions? If so, please document.",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 20
+      },
+      "revId": "2d9c74e83783207b264cf6a15bddd23045dc4acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
