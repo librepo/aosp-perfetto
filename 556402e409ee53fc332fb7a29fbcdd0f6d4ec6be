@@ -73,6 +73,30 @@
       "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6011267d_7ebbfa83",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T20:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d93124_0e6be151",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
