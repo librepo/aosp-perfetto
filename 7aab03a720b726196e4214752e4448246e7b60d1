@@ -16,6 +16,24 @@
       "revId": "7aab03a720b726196e4214752e4448246e7b60d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9330539d_f07ccf86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T18:59:46Z",
+      "side": 1,
+      "message": "If LTO goes wrong, we can always move it into the header so it inlines, so that\u0027s not a huge deal.\n\nThe wrap_ layer is to generalise logic for the LD_PRELOADed Linux version, and the Bionic hooked version.",
+      "parentUuid": "1edffdc2_8256b8f9",
+      "revId": "7aab03a720b726196e4214752e4448246e7b60d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
