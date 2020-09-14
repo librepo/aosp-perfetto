@@ -33,6 +33,46 @@
       "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d394517_df72ac40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T18:43:52Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1d93124_0e6be151",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T18:43:52Z",
+      "side": 1,
+      "message": "Update the comment for the new code?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "556402e409ee53fc332fb7a29fbcdd0f6d4ec6be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
