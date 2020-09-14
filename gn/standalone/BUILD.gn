@@ -85,7 +85,7 @@ config("default") {
   cflags_c = []
   cflags_cc = []
   defines = []
-  ldflags = []
+  ldflags = [ "-Wl,--build-id" ]
   libs = []
 
   cflags += [
