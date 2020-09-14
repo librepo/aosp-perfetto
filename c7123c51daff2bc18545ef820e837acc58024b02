@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "bb4116fc_be8edd15",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T19:08:27Z",
+      "side": 1,
+      "message": "The dlsym is initializing a static variable, it\u0027s not in the allocator path.",
+      "parentUuid": "745e928b_097c2bc4",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cfbf4b9_474a9184",
         "filename": "src/profiling/memory/malloc_preload.cc",
         "patchSetId": 6
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-14T19:06:05Z",
       "side": 1,
       "message": "that\u0027s why you want to do it earlier and not here :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "542e0442_da61c664",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T19:08:27Z",
+      "side": 1,
+      "message": "Doing it earlier doesn\u0027t really help. You still need special logic in the calloc, because it will always use the wrapped one.",
+      "parentUuid": "6cfbf4b9_474a9184",
       "range": {
         "startLine": 52,
         "startChar": 6,
