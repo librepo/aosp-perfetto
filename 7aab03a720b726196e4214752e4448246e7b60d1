@@ -52,6 +52,24 @@
       "revId": "7aab03a720b726196e4214752e4448246e7b60d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c58f22c7_329b6037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T19:12:18Z",
+      "side": 1,
+      "message": "\u003e why the LD_PRELOAD can\u0027t call the bionic names?\nBecause that uses the MallocDispatch from Bionic and has code that calls android_mallopt.\n\n\u003e If LTO goes wrong you will never notice.\nIt\u0027s also not the end of the world. We have bigger performance improvements we could do.",
+      "parentUuid": "3567fa72_7795e916",
+      "revId": "7aab03a720b726196e4214752e4448246e7b60d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
