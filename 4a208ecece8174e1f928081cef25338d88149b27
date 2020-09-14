@@ -16,6 +16,24 @@
       "revId": "4a208ecece8174e1f928081cef25338d88149b27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71452585_68baebd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-14T18:50:07Z",
+      "side": 1,
+      "message": "I am not sure this is applicable with LD_PRELOAD. This puts our library first in the search order. And libc should come before ld-loader in that order.",
+      "parentUuid": "49159153_26c0d8b8",
+      "revId": "4a208ecece8174e1f928081cef25338d88149b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
