@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49159153_26c0d8b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-14T18:10:37Z",
+      "side": 1,
+      "message": "Seems like we can run into some really subtle bugs with RTLD_NEXT [1] - is it worth guarding against this? \n\n[1] http://optumsoft.com/dangers-of-using-dlsym-with-rtld_next/",
+      "revId": "4a208ecece8174e1f928081cef25338d88149b27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
