@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1462bf4_d59235bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-14T22:27:24Z",
+      "side": 1,
+      "message": "Thank you both for the comments on this. I\u0027ve addressed them and have added a test (although I am open to alternatives to the way I am exposing *ForTesting functions/macros).",
+      "revId": "1ed5490499befec865b33d41e6bf09c545250f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
