@@ -33,8 +33,9 @@ namespace perfetto {
 namespace profiling {
 
 void ScopedSpinlock::LockSlow(Mode mode) {
-  for (size_t attempt = 0; mode == Mode::Blocking ||
-                           attempt < kLockAttemptsPerSleep * kSleepAttempts;
+  size_t attempt;
+  for (attempt = 0; mode == Mode::Blocking ||
+                    attempt < kLockAttemptsPerSleep * kSleepAttempts;
        attempt++) {
     if (!lock_->load(std::memory_order_relaxed) &&
         PERFETTO_LIKELY(!lock_->exchange(true, std::memory_order_acquire))) {
@@ -44,6 +45,8 @@ void ScopedSpinlock::LockSlow(Mode mode) {
     if (attempt && attempt % kLockAttemptsPerSleep == 0)
       usleep(kSleepDurationUs);
   }
+  // +1 because we are already in LockSlow, so the fastpath lock failed.
+  retries_ = attempt + 1;
 }
 
 }  // namespace profiling
