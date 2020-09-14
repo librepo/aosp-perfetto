@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1edffdc2_8256b8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-14T18:57:59Z",
+      "side": 1,
+      "message": "Out of curiosity what\u0027s the deal with the wrap_ layer? How is this going to work end-to-end from Android?\nI\u0027m always a bit wary of depending on LTO to do the right thing. There can be more determnistic ways to achieve this (E.g. __attribute__((alias)) depends on the cases)\n\nThere\u0027s a bunch of possibly-related prior art in https://source.chromium.org/chromium/chromium/src/+/master:base/allocator/?q\u003df:allocator\u0026ss\u003dchromium",
+      "revId": "7aab03a720b726196e4214752e4448246e7b60d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
