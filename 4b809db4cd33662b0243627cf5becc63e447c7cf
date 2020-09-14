@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e57caec_c73c1065",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-14T19:27:09Z",
+      "side": 1,
+      "message": "this is already present below under is_android.\nCan you:\n1. remove that one\n2. Make this conditional to is_android || is_linux || is_mac",
+      "revId": "4b809db4cd33662b0243627cf5becc63e447c7cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
