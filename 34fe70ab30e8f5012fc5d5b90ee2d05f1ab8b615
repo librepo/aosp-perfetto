@@ -16,6 +16,46 @@
       "revId": "34fe70ab30e8f5012fc5d5b90ee2d05f1ab8b615",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b8e62bd_f6f3ed90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-15T09:37:16Z",
+      "side": 1,
+      "message": "lgtm % one question",
+      "revId": "34fe70ab30e8f5012fc5d5b90ee2d05f1ab8b615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7edfa950_e74a514d",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-15T09:37:16Z",
+      "side": 1,
+      "message": "Can this be:\n\n  const columnSums \u003d await Promise.all(defs.map(def \u003d\u003e this.getSum(def));\n\n?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "34fe70ab30e8f5012fc5d5b90ee2d05f1ab8b615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
