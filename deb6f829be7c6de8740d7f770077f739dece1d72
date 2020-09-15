@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00a6928f_2a47c478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-15T09:41:24Z",
+      "side": 1,
+      "message": "LGTM with some notes.\nAlso plz update the CHANGELOG ?",
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0254d3f3_6060a60e",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-15T09:41:24Z",
+      "side": 1,
+      "message": "maybe add a comment saying that this is intended to be used by Android/Bionic and the other for LDPRELOAD",
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4af9ffd_f8c6907d",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-15T09:41:24Z",
+      "side": 1,
+      "message": "out of curiosity why do you need this? Shouldn\u0027t you get the same by building with default-visibility\u003dhidden (which is our default) and then manually making the symbosl you care about visible? This seems harder to keep in sync.\nI can see somebody adding some new symbol to preload.cc but then not realizing that they should have edited the .txt file also",
+      "range": {
+        "startLine": 136,
+        "startChar": 17,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f4ef799_710bf68b",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-15T09:41:24Z",
+      "side": 1,
+      "message": "the #ifdef is useless in .cc files. There is no way you can build this file with a C (non C++) compiler because it pulls c++-only headers.\n\nThe ifdef is needed only in .h files that might be included both by C and C++ sources.\n\nThe extern C instead makes sense because you want both for the externs and the defnitions\n\n(TBH I have a slight preference for manually adding  __attribute__((visibility(\"default\"))) or a macro to each method to prevent accidental creep but up to you)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96eb1f27_4a4d2869",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-15T09:41:24Z",
+      "side": 1,
+      "message": "add a comment explaining that glibc exports also these symbols and they are intended precisely for this use case (overriding malloc but having a way to call back into the original one)",
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
