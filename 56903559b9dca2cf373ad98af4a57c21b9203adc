@@ -16,6 +16,115 @@
       "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b142ec19_b1b18d30",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-15T12:08:22Z",
+      "side": 1,
+      "message": "Version 3 can\u0027t have multiple flow outs for a given flow ID. And a different CL imports V1 \u0026 V2 events which can have multiple out so why do we need this now?",
+      "range": {
+        "startLine": 35,
+        "startChar": 46,
+        "endLine": 35,
+        "endChar": 73
+      },
+      "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fed9849_a8d59f6b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-15T12:08:22Z",
+      "side": 1,
+      "message": "Lets early continue here to prevent deep nesting.\n\nif (!IsActive(flow_id)) {\n  Begin(...);\n  continue;\n}\n...",
+      "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0b4d6d_a3a8987f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-15T12:08:22Z",
+      "side": 1,
+      "message": "Lets make this a boolean so we can give it a nice name and people can tell without reasoning.\n\nconst bool end_of_flow \u003d end_of_flow_bitmask \u0026 (1 \u003c\u003c flow_idx);\nif (end of flow) {\n  End(...);\n} else {\n\n}",
+      "range": {
+        "startLine": 663,
+        "startChar": 14,
+        "endLine": 663,
+        "endChar": 51
+      },
+      "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f194d4_5d66c903",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-15T12:08:22Z",
+      "side": 1,
+      "message": "nit: spelling",
+      "range": {
+        "startLine": 686,
+        "startChar": 41,
+        "endLine": 686,
+        "endChar": 53
+      },
+      "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c4b8bc_1025d779",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-15T12:08:22Z",
+      "side": 1,
+      "message": "nit: spelling here too.",
+      "range": {
+        "startLine": 690,
+        "startChar": 40,
+        "endLine": 690,
+        "endChar": 52
+      },
+      "revId": "56903559b9dca2cf373ad98af4a57c21b9203adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
