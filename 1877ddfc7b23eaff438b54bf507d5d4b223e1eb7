@@ -16,6 +16,23 @@
       "revId": "1877ddfc7b23eaff438b54bf507d5d4b223e1eb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed33e993_81eb75dd",
+        "filename": "protos/perfetto/config/chrome/chrome_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-09-15T06:20:59Z",
+      "side": 1,
+      "message": "should we have a priority for telemetry? sometimes if we miss the config file and start telemetry, the tracing session overlaps.",
+      "revId": "1877ddfc7b23eaff438b54bf507d5d4b223e1eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
