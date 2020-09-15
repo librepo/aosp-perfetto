@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8bf61045_5444cd81",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T10:00:56Z",
+      "side": 1,
+      "message": "Hmm, not exactly. This one is used for custom allocators, the other one for LD_PRELOAD hooking of malloc. Added comment to that effect.",
+      "parentUuid": "0254d3f3_6060a60e",
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4af9ffd_f8c6907d",
         "filename": "src/profiling/memory/BUILD.gn",
         "patchSetId": 7
@@ -56,6 +74,30 @@
       "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad52dbf3_990a3fea",
+        "filename": "src/profiling/memory/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T10:00:56Z",
+      "side": 1,
+      "message": "It makes it easier to prevent symbols from other files we are compiling in from leaking. For instance, this way we can decide whether we want heapprofd_preload to expose the AHeapProfile_* functions, or not.",
+      "parentUuid": "a4af9ffd_f8c6907d",
+      "range": {
+        "startLine": 136,
+        "startChar": 17,
+        "endLine": 136,
+        "endChar": 34
+      },
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "e5690128_5622b768",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T10:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4ef799_710bf68b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96eb1f27_4a4d2869",
         "filename": "src/profiling/memory/malloc_preload.cc",
         "patchSetId": 7
@@ -96,6 +162,24 @@
       "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a3dc72_bffab468",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T10:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96eb1f27_4a4d2869",
+      "revId": "deb6f829be7c6de8740d7f770077f739dece1d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
