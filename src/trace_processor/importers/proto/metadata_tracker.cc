@@ -81,6 +81,9 @@ void MetadataTracker::WriteValue(uint32_t row, Variadic value) {
     case Variadic::Type::kString:
       metadata_table->mutable_str_value()->Set(row, value.string_value);
       break;
+    case Variadic::Type::kBlob:
+      metadata_table->mutable_str_value()->Set(row, value.string_value);
+      break;
     case Variadic::Type::kJson:
     case Variadic::Type::kBool:
     case Variadic::Type::kPointer:

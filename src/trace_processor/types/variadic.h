@@ -31,12 +31,13 @@ struct Variadic {
     kReal,
     kPointer,
     kBool,
+    kBlob,
     kJson,
     kMaxType = kJson,
   };
 
   static constexpr const char* const kTypeNames[] = {
-      "int", "uint", "string", "real", "pointer", "bool", "json"};
+      "int", "uint", "string", "real", "pointer", "bool", "blob", "json"};
 
   static Variadic Integer(int64_t int_value) {
     Variadic variadic;
@@ -86,6 +87,13 @@ struct Variadic {
     return variadic;
   }
 
+  static Variadic Blob(StringPool::Id id) {
+    Variadic variadic;
+    variadic.type = Type::kBlob;
+    variadic.string_value = id;
+    return variadic;
+  }
+
   // This variadic type is used to distinguish between regular string and JSON
   // string values for correct JSON export of TrackEvent arguments.
   static Variadic Json(StringPool::Id json_value) {
@@ -104,6 +112,8 @@ struct Variadic {
         case kUint:
           return uint_value == other.uint_value;
         case kString:
+          return string_value == other.string_value;
+        case kBlob:
           return string_value == other.string_value;
         case kReal:
           return std::equal_to<double>()(real_value, other.real_value);

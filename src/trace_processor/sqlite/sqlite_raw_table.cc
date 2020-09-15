@@ -446,6 +446,11 @@ void ArgsSerializer::WriteValue(const Variadic& value) {
       writer_->AppendString(str.c_str(), str.size());
       break;
     }
+    case Variadic::kBlob: {
+      const auto& str = storage_->GetString(value.string_value);
+      writer_->AppendString(str.c_str(), str.size());
+      break;
+    }
     case Variadic::kReal:
       writer_->AppendDouble(value.real_value);
       break;

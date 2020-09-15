@@ -669,6 +669,11 @@ class TraceStorage {
         v.string_value = opt_value ? *opt_value : kNullStringId;
         break;
       }
+      case Variadic::Type::kBlob: {
+        auto opt_value = arg_table_.string_value()[row];
+        v.string_value = opt_value ? *opt_value : kNullStringId;
+        break;
+      }
       case Variadic::Type::kPointer:
         v.pointer_value = static_cast<uint64_t>(*arg_table_.int_value()[row]);
         break;

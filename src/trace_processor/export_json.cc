@@ -568,6 +568,9 @@ class JsonExporter {
           return Json::UInt64(variadic.uint_value);
         case Variadic::kString:
           return GetNonNullString(storage_, variadic.string_value);
+        case Variadic::kBlob:
+          // XXX
+          return GetNonNullString(storage_, variadic.string_value);
         case Variadic::kReal:
           if (std::isnan(variadic.real_value)) {
             return nan_value_;

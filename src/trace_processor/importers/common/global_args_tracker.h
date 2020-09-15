@@ -61,6 +61,9 @@ class GlobalArgsTracker {
         case Variadic::Type::kString:
           hash.Update(arg.value.string_value);
           break;
+        case Variadic::Type::kBlob:
+          hash.Update(arg.value.string_value);
+          break;
         case Variadic::Type::kReal:
           hash.Update(arg.value.real_value);
           break;
@@ -136,6 +139,10 @@ class GlobalArgsTracker {
           row.int_value = static_cast<int64_t>(arg.value.uint_value);
           break;
         case Variadic::Type::kString:
+          row.string_value = arg.value.string_value;
+          break;
+        case Variadic::Type::kBlob:
+          // XXX
           row.string_value = arg.value.string_value;
           break;
         case Variadic::Type::kReal:

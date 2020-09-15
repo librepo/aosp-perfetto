@@ -575,6 +575,12 @@ void ExtractArg(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
       sqlite3_result_text(
           ctx, storage->GetString(opt_value->string_value).data(), -1, nullptr);
       break;
+    case Variadic::kBlob: {
+      auto str = storage->GetString(opt_value->string_value);
+      sqlite3_result_blob(ctx, str.data(), static_cast<int>(str.size()),
+                          nullptr);
+      break;
+    }
     case Variadic::kReal:
       sqlite3_result_double(ctx, opt_value->real_value);
       break;
