@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "4f13ec9c_0194729c",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T08:39:20Z",
+      "side": 1,
+      "message": "Changed to use __libc_X instead.",
+      "parentUuid": "bb4116fc_be8edd15",
+      "range": {
+        "startLine": 43,
+        "startChar": 36,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cfbf4b9_474a9184",
         "filename": "src/profiling/memory/malloc_preload.cc",
         "patchSetId": 6
@@ -110,6 +134,30 @@
       "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dfd22ae_e1c8fe51",
+        "filename": "src/profiling/memory/malloc_preload.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-15T08:39:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "542e0442_da61c664",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "c7123c51daff2bc18545ef820e837acc58024b02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
