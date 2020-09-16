@@ -16,6 +16,46 @@
       "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e9aadbd_94a7fd12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-16T16:47:24Z",
+      "side": 1,
+      "message": "+2 with a question on shared_lib vs static_lib",
+      "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "035ffb84_ac028eaf",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-16T16:47:24Z",
+      "side": 1,
+      "message": "out of curiosity why are we making shared now?\nBefore this was working only on the host and was using shared_lib.\nHow come the change?",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 22
+      },
+      "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
