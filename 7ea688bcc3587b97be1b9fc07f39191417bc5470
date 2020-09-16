@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1ed405e_45eda522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-16T09:16:31Z",
+      "side": 1,
+      "message": "jreck@ could you please NDK-API-Review rubber stamp this. This is not part of the NDK.",
+      "revId": "7ea688bcc3587b97be1b9fc07f39191417bc5470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
