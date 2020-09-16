@@ -53,6 +53,29 @@
     },
     {
       "key": {
+        "uuid": "535a5aa3_40cfc266",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-16T13:23:21Z",
+      "side": 1,
+      "message": "Is it intentional that the circle on a collapsed track group does not change colour/highlight? \n\nI don\u0027t think its necessarily a problem, but its the first thing my eye noticed when I hovered.  since it basically because the we\u0027re bouncing from lighter to darker when highlighted but it stays the same.\n\nNo hover: https://screenshot.googleplex.com/5RDGFfjotTnczt3\nWith hover: https://screenshot.googleplex.com/AWq78ncPA8GsPMC\n\nMore noticeable when you see it transition then in the screenshots.",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 46
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3939855_e704484f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 2
@@ -117,6 +140,29 @@
         "startChar": 2,
         "endLine": 72,
         "endChar": 20
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1c1924_61e908fc",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-16T13:23:21Z",
+      "side": 1,
+      "message": "This highlights just the destination (https://screenshot.googleplex.com/NKVvmYfmgcnmfD8), I think that is fine but wanted to call out this looks a bit different that when you hover.\n\nWhen you hover the flows also get highlighted but since the name (titleId) matches, the source AND destination slice gets highlighted (https://screenshot.googleplex.com/8dnhvdxiGRWWcyZ). So it seems like a curious quirk that it doesn\u0027t look the same in the UI. Perhaps we should actually store both slices to be highlighted?\n\nAgain I don\u0027t say which is better just a different I noticed so more ascetically minded people can chime in.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 68
       },
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
