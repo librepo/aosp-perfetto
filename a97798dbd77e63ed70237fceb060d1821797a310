@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "9b23d192_7f461a18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-16T17:02:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "035ffb84_ac028eaf",
         "filename": "tools/gen_android_bp",
         "patchSetId": 1
@@ -56,6 +73,30 @@
       "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b3b061_3d36614b",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-16T17:02:09Z",
+      "side": 1,
+      "message": "So I think this has actually been broken for a long time but we just never noticed. This is because the only thing using libprotobuf-cpp-full before was trace_to_text and that was never tested in Android tree.\n\nThis change actually fixes the logic to be correct such that host targets get it as a static lib and android targets as a shared lib.",
+      "parentUuid": "035ffb84_ac028eaf",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 22
+      },
+      "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
