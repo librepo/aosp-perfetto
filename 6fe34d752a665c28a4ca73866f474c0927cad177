@@ -73,6 +73,30 @@
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "370b8522_f09e17e2",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-16T12:54:50Z",
+      "side": 1,
+      "message": "I just thought that it can be confusing when we are setting this from FlowDetailsPanel, then the slice (slice rect) is not really hovered by mouse, we just want to highlight it.",
+      "parentUuid": "a3939855_e704484f",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
