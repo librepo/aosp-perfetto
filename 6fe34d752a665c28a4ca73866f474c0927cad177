@@ -167,6 +167,30 @@
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea71f2c_c64a54e7",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-16T15:47:59Z",
+      "side": 1,
+      "message": "I think it makes sense that if you hover destination it just highlights the destination so I wouldn\u0027t want to change that. The hovering of the flows behaviour is a little confusing I guess but it still works for the fact that if you hover a slice, some other slices that you might also be interested in are highlighted. So it\u0027s still helpful behaviour.",
+      "parentUuid": "da1c1924_61e908fc",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
