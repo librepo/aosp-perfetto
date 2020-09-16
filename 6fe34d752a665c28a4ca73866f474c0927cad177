@@ -16,6 +16,63 @@
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ada03da_d6a2b65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-16T12:46:27Z",
+      "side": 1,
+      "message": "Just 2 comments, then LGTM",
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4093097c_e6fda591",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-16T12:46:27Z",
+      "side": 1,
+      "message": "maybe add:\nconst color \u003d `hsl(${hue}, 50%, 65%)`;\nconst highlightedColor \u003d `hsl(${hue}, 50%, 75%)`;\n\nand use those throughout",
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3939855_e704484f",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-16T12:46:27Z",
+      "side": 1,
+      "message": "Perhaps name it hoveredSliceId to match the others.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
