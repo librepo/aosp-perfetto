@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b34ee806_d8f4062c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T15:01:31Z",
+      "side": 1,
+      "message": "Nice! Added a comment about binary size (which I don\u0027t think should be an issue after all) as well as the new overload for passing in a timestamp together with a clock id.",
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54bb9eae_0e0eaf1e",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T15:01:31Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure we need these comments naming the parameters, since they\u0027re fairly obvious from the values that get passed in.",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7caa8fde_2763ecea",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T15:01:31Z",
+      "side": 1,
+      "message": "Like we discussed, if this function call ends up being repeated for every TRACE_EVENT, it might be better in terms of binary size to replace it with a literal constant (e.g., 0) which later gets replaced with the real clock id later.\n\nIn theory the NO_INLINE flag should keep this in the common code and not get pulled int into the outer TRACE_EVENT layer.",
+      "range": {
+        "startLine": 205,
+        "startChar": 21,
+        "endLine": 205,
+        "endChar": 36
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94b309bf_1fa8d59b",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T15:01:31Z",
+      "side": 1,
+      "message": "This overload here is just so that we can specify the clock id explicitly, right? I think being able to do that would be generally useful, so maybe we should make it into a real API? Instead of adding two arguments, it may be better to add a new struct that contains both the clock domain and the value and parameterize these templates by the timestamp type (retaining the option to use uint64_t for backward compatibility).",
+      "range": {
+        "startLine": 433,
+        "startChar": 14,
+        "endLine": 433,
+        "endChar": 40
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013fddd6_429098da",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T15:01:31Z",
+      "side": 1,
+      "message": "Could we match chrome here? I think micros against a nanosecond reference point could be a reasonably accurate default.",
+      "range": {
+        "startLine": 315,
+        "startChar": 44,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
