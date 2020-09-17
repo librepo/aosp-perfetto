@@ -16,6 +16,24 @@
       "revId": "c8ee44cda12bae1489c141f4d76ef4e88f2b8f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46b80f3e_50a1893c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-17T13:16:45Z",
+      "side": 1,
+      "message": "Point against the android: it makes it a bit more confusing if using the standalone version in Linux, BUT the functions in there are called AHeapProfile (which I guess people might not realise the A stands for Android).",
+      "parentUuid": "762b681e_2a4762eb",
+      "revId": "c8ee44cda12bae1489c141f4d76ef4e88f2b8f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
