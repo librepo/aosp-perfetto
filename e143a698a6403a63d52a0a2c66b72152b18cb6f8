@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c34634f_d0d308e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-17T14:57:30Z",
+      "side": 1,
+      "message": "Rebased one more time, now without conflicts :)",
+      "revId": "e143a698a6403a63d52a0a2c66b72152b18cb6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
