@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22334230_0a6e17e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T17:11:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "69ef623f39a5f4fa1cb45185c1e3e5a346afefa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb3fff3e_2f2f3720",
+        "filename": "protos/perfetto/trace/track_event/chrome_message_pump.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-17T17:11:18Z",
+      "side": 1,
+      "message": "typo: Message",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "69ef623f39a5f4fa1cb45185c1e3e5a346afefa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
