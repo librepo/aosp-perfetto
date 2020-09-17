@@ -16,6 +16,23 @@
       "revId": "6d77dc8be5994ebdec418d8065fd8ce9dac5840b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25693ebe_b9e60d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T12:37:39Z",
+      "side": 1,
+      "message": "thanks for fixing this!",
+      "revId": "6d77dc8be5994ebdec418d8065fd8ce9dac5840b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
