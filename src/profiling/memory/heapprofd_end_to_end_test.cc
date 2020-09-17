@@ -69,14 +69,14 @@ using ::testing::Values;
 std::string AllocatorName(AllocatorMode mode) {
   switch (mode) {
     case AllocatorMode::kMalloc:
-      return "com.android.malloc";
+      return "libc.malloc";
     case AllocatorMode::kCustom:
       return "test";
   }
 }
 
 AllocatorMode AllocatorModeFromNameOrDie(std::string s) {
-  if (s == "com.android.malloc")
+  if (s == "libc.malloc")
     return AllocatorMode::kMalloc;
   if (s == "test")
     return AllocatorMode::kCustom;
@@ -456,9 +456,7 @@ class HeapprofdEndToEnd
     for (const protos::gen::TracePacket& packet : packets) {
       for (const protos::gen::InternedString& fn :
            packet.interned_data().function_names()) {
-        if (fn.str().find("ERROR ") == 0) {
           out.push_back(fn.str());
-        }
       }
     }
     return out;
@@ -475,7 +473,9 @@ class HeapprofdEndToEnd
     }
     std::vector<std::string> errors = GetUnwindingErrors(helper);
     for (const std::string& err : errors) {
-      PERFETTO_LOG("Unwinding error: %s", err.c_str());
+      if (fn.str().find("ERROR ") == 0) {
+        PERFETTO_LOG("Unwinding error: %s", err.c_str());
+      }
     }
   }
 
