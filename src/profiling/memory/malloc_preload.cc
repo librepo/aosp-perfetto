@@ -17,8 +17,8 @@
 #include <malloc.h>
 #include <unistd.h>
 
+#include "android/heap_profile.h"
 #include "perfetto/base/logging.h"
-#include "perfetto/profiling/memory/client_ext.h"
 #include "src/profiling/memory/wrap_allocators.h"
 
 namespace {

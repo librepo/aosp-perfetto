@@ -17,8 +17,8 @@
 #include <inttypes.h>
 #include <stdlib.h>
 
+#include "android/heap_profile.h"
 #include "perfetto/ext/base/utils.h"
-#include "perfetto/profiling/memory/client_ext.h"
 #include "src/profiling/memory/wrap_allocators.h"
 
 namespace perfetto {
