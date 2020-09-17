@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "518fb83b_4e3c1f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-17T12:16:29Z",
+      "side": 1,
+      "message": "This is a speculative fix since I seem unable to reproduce the error, but I think it makes sense that we area accidentally setting the key to null for these panels.",
+      "revId": "6d77dc8be5994ebdec418d8065fd8ce9dac5840b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
