@@ -21,9 +21,9 @@
 
 #include <atomic>
 
+#include "android/heap_profile.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
-#include "perfetto/profiling/memory/client_ext.h"
 
 #include "src/profiling/memory/wrap_allocators.h"
 

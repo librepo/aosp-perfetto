@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "perfetto/profiling/memory/client_ext.h"
+#include "android/heap_profile.h"
 
 #include <unistd.h>
 

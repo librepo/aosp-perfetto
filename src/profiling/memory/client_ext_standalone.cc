@@ -16,13 +16,13 @@
 
 #include "src/profiling/memory/client_ext_factory.h"
 
+#include "android/heap_profile.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/watchdog.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
-#include "perfetto/profiling/memory/client_ext.h"
 #include "src/profiling/common/proc_utils.h"
 #include "src/profiling/memory/heapprofd_producer.h"
 
