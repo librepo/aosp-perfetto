@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8abe0331_fa48dd08",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-17T14:19:05Z",
+      "side": 1,
+      "message": "+static",
+      "range": {
+        "startLine": 517,
+        "startChar": 38,
+        "endLine": 517,
+        "endChar": 41
+      },
+      "revId": "13b078ef0b1d5c491f6e7ba6abaa9ac4a02988fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d22bda7a_49091494",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-17T14:19:05Z",
+      "side": 1,
+      "message": "+shared",
+      "range": {
+        "startLine": 526,
+        "startChar": 38,
+        "endLine": 526,
+        "endChar": 41
+      },
+      "revId": "13b078ef0b1d5c491f6e7ba6abaa9ac4a02988fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
