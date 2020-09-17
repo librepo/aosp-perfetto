@@ -37,7 +37,12 @@ class FlowTracker {
 
   virtual void Step(TrackId track_id, FlowId flow_id);
 
-  virtual void End(TrackId track_id, FlowId flow_id, bool bind_enclosing_slice);
+  void End(TrackId track_id,
+           FlowId flow_id,
+           bool bind_enclosing_slice,
+           bool delete_origin = false);
+
+  bool IsActive(FlowId flow_id) const;
 
   FlowId GetFlowIdForV1Event(uint64_t source_id, StringId cat, StringId name);
 
