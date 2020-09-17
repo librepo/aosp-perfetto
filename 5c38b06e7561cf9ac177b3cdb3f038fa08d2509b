@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76e4f539_bbddd891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-17T14:48:51Z",
+      "side": 1,
+      "message": "Rebased, had to change proto ids due to merge conflict",
+      "revId": "5c38b06e7561cf9ac177b3cdb3f038fa08d2509b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
