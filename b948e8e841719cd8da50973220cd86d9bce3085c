@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9b0232d_c0837fc1",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-17T15:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cbbd4b2_199d3668",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4557fe08_0a185d67",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f805f772_da9a9483",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-17T15:07:28Z",
+      "side": 1,
+      "message": "The stack always grows from highest address to lowest.",
+      "parentUuid": "4557fe08_0a185d67",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 63
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1e8e99ac_c5ac6739",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-17T15:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ccb307_6181510f",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 64
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ece8c702_92a21a57",
         "filename": "src/profiling/memory/client.cc",
         "patchSetId": 10
@@ -91,6 +163,30 @@
       "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085716f3_14a5f5f3",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-17T15:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece8c702_92a21a57",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 67
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
