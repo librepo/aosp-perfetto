@@ -281,6 +281,30 @@
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c74e79_f7f6fa94",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-17T11:02:41Z",
+      "side": 1,
+      "message": "I think this is fine as is. I was just pointing out that I noticed the difference and wanted more UI/UX minded folks to make sure this was a conscientious decision rather than just a side effect.",
+      "parentUuid": "382db92f_a6d9faf6",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
