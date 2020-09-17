@@ -191,6 +191,30 @@
       "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "382db92f_a6d9faf6",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-17T09:47:54Z",
+      "side": 1,
+      "message": "It was intentional to highlight only one slice. Because when we are hovering over the slice in FlowDetailsPanel, it should not highlight all the slices with this name, because it doesn\u0027t give us the information what slice this is.\n\nI think we can come with another solution here: we can make 2 levels of highlighting, directly highlighted, and similar highlighted",
+      "parentUuid": "fea71f2c_c64a54e7",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 68
+      },
+      "revId": "6fe34d752a665c28a4ca73866f474c0927cad177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
