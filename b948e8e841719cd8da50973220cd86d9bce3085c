@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cbbd4b2_199d3668",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T13:57:49Z",
+      "side": 1,
+      "message": "If this is a half open range this should be \u003c",
+      "range": {
+        "startLine": 67,
+        "startChar": 29,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4557fe08_0a185d67",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T13:57:49Z",
+      "side": 1,
+      "message": "Does the stack grow up or down here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 109,
+        "endChar": 63
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2ccb307_6181510f",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T13:57:49Z",
+      "side": 1,
+      "message": "ni: Can these be on one line?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 64
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece8c702_92a21a57",
+        "filename": "src/profiling/memory/client.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T13:57:49Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 67
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7796631d_65b5c122",
+        "filename": "src/profiling/memory/client.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-17T13:57:49Z",
+      "side": 1,
+      "message": "Is this inclusive or one past the end?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "b948e8e841719cd8da50973220cd86d9bce3085c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
