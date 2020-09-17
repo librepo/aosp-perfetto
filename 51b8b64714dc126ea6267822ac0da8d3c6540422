@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "2fa69a7c_62a39c2e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-17T12:55:12Z",
+      "side": 1,
+      "message": "The libs are only present on the Android system image so should not be depended on by host tools. Changed to raise an exception instead now.",
+      "parentUuid": "514ce688_43691d65",
+      "range": {
+        "startLine": 517,
+        "startChar": 6,
+        "endLine": 517,
+        "endChar": 10
+      },
+      "revId": "51b8b64714dc126ea6267822ac0da8d3c6540422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3406925c_a833b088",
         "filename": "tools/gen_android_bp",
         "patchSetId": 3
@@ -53,6 +77,30 @@
       "writtenOn": "2020-09-17T12:43:08Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 526,
+        "startChar": 6,
+        "endLine": 526,
+        "endChar": 10
+      },
+      "revId": "51b8b64714dc126ea6267822ac0da8d3c6540422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67541676_9987f50e",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-17T12:55:12Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "3406925c_a833b088",
       "range": {
         "startLine": 526,
         "startChar": 6,

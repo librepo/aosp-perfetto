@@ -22,6 +22,30 @@
       "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d461f882_d86df304",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-17T12:55:12Z",
+      "side": 0,
+      "message": "We now use protobuf_full instead (after aosp/1428868)",
+      "parentUuid": "27ed870d_41d17a39",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 68
+      },
+      "revId": "a97798dbd77e63ed70237fceb060d1821797a310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
