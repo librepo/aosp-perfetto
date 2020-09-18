@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "48511e9b_c8e078f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-18T16:50:17Z",
+      "side": 1,
+      "message": "Adding a further comment here from our offline chat.\nlri@ found an issue with an overly-aggressive check in the service that might need to be softened (it\u0027s a bug, we just never hit that before).\nThe tricky part is that now that bug is there in production in old services and we need to be ABI compatible.\nWhich means that we should use this producer-side patching only if the service advertises \"I fixed that bug and can support direct patching\".\nIn any case let\u0027s do that in a separate CL. \n\nThis is the offline discussion:\n----\nThe heavy stress test (heavy.cfg) sometimes triggers this check [1]. The sequence of events leading to it is subtle, but bottomline that check doesn\u0027t account for trying to scrape a completed and patched chunk a second time, when that chunk has also been fully read and also read-past after the first scrape. In more detail: \n\nThe check gets triggered when we try to re-scrape a chunk which has already been read-past (i.e. we have read the chunk after it). With many chunks (\u003e95%) needing patching in this test, and us doing the patching locally, it is way more likely than on master that we read a patched completed chunk and the chunk after it during one scrape. And then, during another scrape within the same batching period, we try to re-scrape that chunk. In my opinion, there is no real problem, since every time we read past a chunk, we\u0027ve still fully read that chunk as well (i.e. the chunk was completed and patched in order for the reading logic to read past it). I spent some time verifying this is always the case. And, there are several ways to modify that check in order to make it more accurate. Even moving the check right after it [2] to come before, fixes that issue, because the chunk we are trying to re-scrape is exactly the same the second time we try to scrape it. Because again, to be read-past the first time, it must have been completed and patched, and that was indeed what I was seeing. \n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/trace_buffer.cc;l\u003d188\n\n[2] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/trace_buffer.cc;l\u003d198\n---",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
