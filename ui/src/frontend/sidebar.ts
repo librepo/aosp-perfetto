@@ -48,6 +48,7 @@ from
 join process using(upid)
 order by cpu_sec desc limit 100;`;
 
+
 const CYCLES_PER_P_STATE_PER_CPU = `
 select
   cpu,
@@ -109,6 +110,18 @@ function createCannedQuery(query: string): (_: Event) => void {
       queryId: 'command',
       query,
     }));
+  };
+}
+
+function showDebugTrack(): (_: Event) => void {
+  // TODO: Don't add duplicate debug tracks.
+  return (e: Event) => {
+    e.preventDefault();
+    globals.dispatch(Actions.addDebugTrack({
+      engineId: Object.keys(globals.state.engines)[0],
+      name: 'Debug Slices',
+    }));
+    globals.rafScheduler.scheduleFullRedraw();
   };
 }
 
@@ -180,6 +193,11 @@ const SECTIONS = [
     title: 'Metrics and auditors',
     summary: 'Compute summary statistics',
     items: [
+      {
+        t: 'Show Debug Track',
+        a: showDebugTrack(),
+        i: 'view_day',
+      },
       {
         t: 'All Processes',
         a: createCannedQuery(ALL_PROCESSES_QUERY),
