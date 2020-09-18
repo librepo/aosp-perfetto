@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "66d49301_35a34425",
+        "filename": "ui/src/tracks/debug_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-18T13:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf25d0d_3721aa4d",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34485224_ad431c7e",
         "filename": "ui/src/tracks/debug_slices/controller.ts",
         "patchSetId": 5
@@ -70,6 +94,30 @@
       "writtenOn": "2020-09-18T13:29:16Z",
       "side": 1,
       "message": "I\u0027m not sure we want to do this here... Seems a bit off compared to every other track.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f5f2e01_cb898af2",
+        "filename": "ui/src/tracks/debug_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-18T13:40:44Z",
+      "side": 1,
+      "message": "I wanted to change the height of the track when someone inserted new slices with higher depth, and this was the easiest thing I could do.\n \nWould it be better if I can change the height when user clicks the reload button? I could add a \u0027reload\u0027 hook to track controllers (similar to \u0027setup\u0027) where it can do one some one-off work and dispatch options.",
+      "parentUuid": "34485224_ad431c7e",
       "range": {
         "startLine": 88,
         "startChar": 0,
