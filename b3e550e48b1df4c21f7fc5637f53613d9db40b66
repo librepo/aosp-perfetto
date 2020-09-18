@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8db54bc4_6d4d0367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-18T15:23:23Z",
+      "side": 1,
+      "message": "Hey!\n\nhjd@ for Perfetto changes.\njreck@ do these changes look OK for you for possible inclusion into the NDK later on?",
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
