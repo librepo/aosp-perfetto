@@ -765,15 +765,16 @@ void FindPathFromRoot(const TraceStorage& storage,
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
                                   const UniquePid current_upid) {
-  auto it = roots_.find(std::make_pair(current_upid, current_ts));
-  if (it == roots_.end())
-    return nullptr;
-
-  const std::set<tables::HeapGraphObjectTable::Id>& roots = it->second;
-
   std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> tbl(
       new tables::ExperimentalFlamegraphNodesTable(
           context_->storage->mutable_string_pool(), nullptr));
+
+  auto it = roots_.find(std::make_pair(current_upid, current_ts));
+  if (it == roots_.end())
+    return tbl;
+
+  const std::set<tables::HeapGraphObjectTable::Id>& roots = it->second;
+
 
   PathFromRoot init_path;
   for (tables::HeapGraphObjectTable::Id root : roots) {
