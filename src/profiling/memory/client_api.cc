@@ -49,11 +49,16 @@ using perfetto::profiling::UnhookedAllocator;
 struct AHeapInfo {
   // Fields set by user.
   char heap_name[HEAPPROFD_HEAP_NAME_SZ];
-  void (*callback)(bool enabled);
+  void (*enabled_callback)(const AHeapProfileSessionInfo*);
+  void (*disabled_callback)();
 
   // Internal fields.
   std::atomic<bool> ready;
   std::atomic<bool> enabled;
+};
+
+struct AHeapProfileSessionInfo {
+  uint64_t sampling_interval;
 };
 
 namespace {
@@ -141,8 +146,8 @@ void DisableAllHeaps() {
       continue;
     if (info.enabled.load(std::memory_order_acquire)) {
       info.enabled.store(false, std::memory_order_release);
-      if (info.callback)
-        info.callback(false);
+      if (info.disabled_callback)
+        info.disabled_callback();
     }
   }
 }
@@ -211,6 +216,12 @@ void AtForkChild() {
 
 }  // namespace
 
+__attribute__((visibility("default"))) uint64_t
+AHeapProfileSessionInfo_getSamplingInterval(
+    const AHeapProfileSessionInfo* session_info) {
+  return session_info->sampling_interval;
+}
+
 __attribute__((visibility("default"))) AHeapInfo* AHeapInfo_create(
     const char* heap_name) {
   size_t len = strlen(heap_name);
@@ -231,14 +242,25 @@ __attribute__((visibility("default"))) AHeapInfo* AHeapInfo_create(
   return &info;
 }
 
-__attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setCallback(
+__attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setEnabledCallback(
     AHeapInfo* info,
-    void (*callback)(bool enabled)) {
+    void (*callback)(const AHeapProfileSessionInfo*)) {
   if (info == nullptr)
     return nullptr;
   if (info->ready.load(std::memory_order_relaxed))
     return nullptr;
-  info->callback = callback;
+  info->enabled_callback = callback;
+  return info;
+}
+
+__attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setDisabledCallback(
+    AHeapInfo* info,
+    void (*callback)()) {
+  if (info == nullptr)
+    return nullptr;
+  if (info->ready.load(std::memory_order_relaxed))
+    return nullptr;
+  info->disabled_callback = callback;
   return info;
 }
 
@@ -280,6 +302,35 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
   }                          // unlock
 
   if (!client->RecordMalloc(heap_id, sampled_alloc_sz, size, id)) {
+    ShutdownLazy(client);
+  }
+  return true;
+}
+
+__attribute__((visibility("default"))) bool
+AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
+  const AHeapInfo& heap = GetHeap(heap_id);
+  if (!heap.enabled.load(std::memory_order_acquire)) {
+    return false;
+  }
+  std::shared_ptr<perfetto::profiling::Client> client;
+  {
+    ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
+    if (PERFETTO_UNLIKELY(!s.locked()))
+      AbortOnSpinlockTimeout();
+
+    auto* g_client_ptr = GetClientLocked();
+    if (!*g_client_ptr)  // no active client (most likely shutting down)
+      return false;
+
+    if (s.blocked_us()) {
+      (*g_client_ptr)->AddClientSpinlockBlockedUs(s.blocked_us());
+    }
+
+    client = *g_client_ptr;  // owning copy
+  }                          // unlock
+
+  if (!client->RecordMalloc(heap_id, size, size, id)) {
     ShutdownLazy(client);
   }
   return true;
@@ -363,6 +414,8 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
   const perfetto::profiling::ClientConfiguration& cli_config =
       client->client_config();
 
+  AHeapProfileSessionInfo session_info{cli_config.interval};
+
   for (uint32_t i = kMinHeapId; i < g_next_heap_id.load(); ++i) {
     AHeapInfo& heap = GetHeap(i);
     if (!heap.ready.load(std::memory_order_acquire))
@@ -380,15 +433,16 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
       }
     }
     if (matched) {
-      if (!heap.enabled.load(std::memory_order_acquire) && heap.callback)
-        heap.callback(true);
+      if (!heap.enabled.load(std::memory_order_acquire) &&
+          heap.enabled_callback)
+        heap.enabled_callback(&session_info);
       heap.enabled.store(true, std::memory_order_release);
       client->RecordHeapName(i, &heap.heap_name[0]);
     }
     if (!matched && heap.enabled.load(std::memory_order_acquire)) {
       heap.enabled.store(false, std::memory_order_release);
-      if (heap.callback)
-        heap.callback(false);
+      if (heap.disabled_callback)
+        heap.disabled_callback();
     }
   }
   PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
