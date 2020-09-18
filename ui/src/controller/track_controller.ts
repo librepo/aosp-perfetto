@@ -41,6 +41,7 @@ export abstract class TrackController<
   private requestingData = false;
   private queuedRequest = false;
   private isSetup = false;
+  private lastReloadRequestHandled = 0;
 
   // We choose 100000 as the table size to cache as this is roughly the point
   // where SQLite sorts start to become expensive.
@@ -115,6 +116,12 @@ export abstract class TrackController<
 
   shouldRequestData(traceTime: TraceTime): boolean {
     if (this.data === undefined) return true;
+    const {lastTrackReloadRequest} = globals.state;
+    if (lastTrackReloadRequest &&
+        this.lastReloadRequestHandled < lastTrackReloadRequest) {
+      this.lastReloadRequestHandled = lastTrackReloadRequest;
+      return true;
+    }
 
     // If at the limit only request more data if the view has moved.
     const atLimit = this.data.length === LIMIT;
