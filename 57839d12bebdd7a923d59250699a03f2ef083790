@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77b14af7_d6754512",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-09-18T15:04:40Z",
+      "side": 1,
+      "message": "Is there a reason not to put it in the UI directly? Ultimately an empty flamechart can only mean that there are no heap roots",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 16
+      },
+      "revId": "57839d12bebdd7a923d59250699a03f2ef083790",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
