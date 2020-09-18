@@ -16,6 +16,23 @@
       "revId": "8b14ed3b82dad2666a9b843ff2e64aa0e750b40a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1782963e_a414589d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-18T10:25:22Z",
+      "side": 1,
+      "message": "Sad times, but thanks",
+      "revId": "8b14ed3b82dad2666a9b843ff2e64aa0e750b40a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
