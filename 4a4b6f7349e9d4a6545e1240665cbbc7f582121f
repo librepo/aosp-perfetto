@@ -16,6 +16,69 @@
       "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2d68e1e_718aea29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-18T13:29:16Z",
+      "side": 1,
+      "message": "Some small thoughts.",
+      "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cf25d0d_3721aa4d",
+        "filename": "ui/src/tracks/debug_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-18T13:29:16Z",
+      "side": 1,
+      "message": "nit: can we just use `` quotes so we can do multiline queries.",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34485224_ad431c7e",
+        "filename": "ui/src/tracks/debug_slices/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-18T13:29:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure we want to do this here... Seems a bit off compared to every other track.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "4a4b6f7349e9d4a6545e1240665cbbc7f582121f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
