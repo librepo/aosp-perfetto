@@ -6,6 +6,8 @@
     AHeapProfile_initSession;
     AHeapProfile_reportAllocation;
     AHeapProfile_reportFree;
+    AHeapProfile_reportSample;
+    AHeapSession_getSamplingInterval;
   local:
     *;
 };

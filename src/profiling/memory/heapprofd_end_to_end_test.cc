@@ -289,7 +289,8 @@ void __attribute__((constructor(1024))) RunAccurateMalloc() {
 
   static std::atomic<bool> initialized{false};
   static uint32_t heap_id = AHeapProfile_registerHeap(AHeapInfo_setCallback(
-      AHeapInfo_create("test"), [](bool) { initialized = true; }));
+      AHeapInfo_create("test"),
+      [](bool, const AHeapProfileSessionInfo*) { initialized = true; }));
 
   ChildFinishHandshake();
 

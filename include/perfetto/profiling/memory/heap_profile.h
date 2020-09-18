@@ -78,6 +78,10 @@ extern "C" {
 #endif
 
 typedef struct AHeapInfo AHeapInfo;
+typedef struct AHeapProfileSessionInfo AHeapProfileSessionInfo;
+
+uint64_t AHeapProfileSessionInfo_getSamplingInterval(
+    const AHeapProfileSessionInfo* _Nonnull session_info);
 
 // Create new AHeapInfo, a struct describing a heap.
 //
@@ -102,7 +106,9 @@ AHeapInfo* _Nullable AHeapInfo_create(const char* _Nonnull heap_name);
 // this callback is called when profiling of the heap is requested.
 AHeapInfo* _Nullable AHeapInfo_setCallback(
     AHeapInfo* _Nullable info,
-    void (*_Nonnull callback)(bool enabled));
+    void (*_Nonnull callback)(
+        bool enabled,
+        const AHeapProfileSessionInfo* _Nullable session_info));
 
 // Register heap described in AHeapInfo.
 //
@@ -130,6 +136,16 @@ bool AHeapProfile_initSession(void* _Nullable (*_Nonnull malloc_fn)(size_t),
 bool AHeapProfile_reportAllocation(uint32_t heap_id,
                                    uint64_t alloc_id,
                                    uint64_t size);
+
+// Reports an allocation of |size| on the given |heap_id|.
+//
+// If a profiling session is active, this function associates the sample with
+// the current callstack in the profile.
+//
+// Returns whether the profiling session was active..
+bool AHeapProfile_reportSample(uint32_t heap_id,
+                               uint64_t alloc_id,
+                               uint64_t size);
 
 // Report allocation was freed on the given heap.
 //
