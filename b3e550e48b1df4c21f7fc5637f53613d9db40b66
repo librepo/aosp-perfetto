@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "a7536196_7a9d637e",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-21T18:24:26Z",
+      "side": 1,
+      "message": "I do think having two functions makes the API easier to use. That way, the getter functions are complete. Every AHeapProfileSessionInfo* you can get is valid for AHeapProfileSessionInfo_getSamplingInterval.\n\nI am not sure which race you are trying to prevent, could you elaborate on that?",
+      "parentUuid": "2572aca8_c1ddfb32",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
