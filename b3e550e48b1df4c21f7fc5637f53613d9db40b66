@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "b915777a_c07dea01",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-21T18:34:09Z",
+      "side": 1,
+      "message": "This not register a callback, see the documentation.\n\n  // After this AHeapInfo is registered via AHeapProfile_registerHeap,\n  // this callback is called when profiling of the heap ends.\n\nThis sets the callback that is then registered when the AHeapInfo is. There is no race condition that can happen.",
+      "parentUuid": "69927009_02a65b99",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
