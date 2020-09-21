@@ -18,14 +18,25 @@
 
 #include <inttypes.h>
 
+__attribute__((visibility("default"))) uint64_t
+AHeapProfileSessionInfo_getSamplingInterval(const AHeapProfileSessionInfo*) {
+  return 0;
+}
+
 __attribute__((visibility("default"))) AHeapInfo* AHeapInfo_create(
     const char*) {
   return nullptr;
 }
 
-__attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setCallback(
+__attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setEnabledCallback(
     AHeapInfo*,
-    void (*)(bool enabled)) {
+    void (*)(void*, const AHeapProfileSessionInfo*),
+    void*) {
+  return nullptr;
+}
+
+__attribute__((visibility("default"))) AHeapInfo*
+AHeapInfo_setDisabledCallback(AHeapInfo*, void (*)(void*), void*) {
   return nullptr;
 }
 
@@ -36,6 +47,11 @@ __attribute__((visibility("default"))) uint32_t AHeapProfile_registerHeap(
 
 __attribute__((visibility("default"))) bool
 AHeapProfile_reportAllocation(uint32_t, uint64_t, uint64_t) {
+  return false;
+}
+
+__attribute__((visibility("default"))) bool
+AHeapProfile_reportSample(uint32_t, uint64_t, uint64_t) {
   return false;
 }
 
