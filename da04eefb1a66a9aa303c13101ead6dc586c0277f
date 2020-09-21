@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bef3e8d_a79b9e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T20:30:56Z",
+      "side": 1,
+      "message": "Thank you for reviewing. Just a couple of questions on some of the suggestions before I go ahead and implement them.",
+      "revId": "da04eefb1a66a9aa303c13101ead6dc586c0277f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

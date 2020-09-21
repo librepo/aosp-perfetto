@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "bd3abed8_688b2d61",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T20:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bb9eae_0e0eaf1e",
+      "range": {
+        "startLine": 184,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7caa8fde_2763ecea",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 6
@@ -88,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "e39b29dd_75d366cf",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T20:30:56Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the purpose of the overload.\n\nMy understanding is that at the moment we support only the trace clock id (GetTraceClockId()) when emitting ClockSnapshots. That\u0027s why the users of the API in track_event_data_source.h are allowed to specify explicit timestamps only in the trace clock domain. What use case were you envisaging, where users would specify a timestamp in another clock domain? Or am I missing your point here?\n\nThanks for the struct suggestion, I will implement it once we agree on the above point.",
+      "parentUuid": "94b309bf_1fa8d59b",
+      "range": {
+        "startLine": 433,
+        "startChar": 14,
+        "endLine": 433,
+        "endChar": 40
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "013fddd6_429098da",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 6
@@ -99,6 +147,30 @@
       "writtenOn": "2020-09-17T15:01:31Z",
       "side": 1,
       "message": "Could we match chrome here? I think micros against a nanosecond reference point could be a reasonably accurate default.",
+      "range": {
+        "startLine": 315,
+        "startChar": 44,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483a5e6c_71d9ea88",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T20:30:56Z",
+      "side": 1,
+      "message": "To confirm, are you suggesting that only the incremental clock should emit microsecond timestamps?",
+      "parentUuid": "013fddd6_429098da",
       "range": {
         "startLine": 315,
         "startChar": 44,
