@@ -203,6 +203,30 @@
     },
     {
       "key": {
+        "uuid": "dc67991f_bae826a7",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-21T20:20:21Z",
+      "side": 1,
+      "message": "But let\u0027s hold off on that, because depending on how I want to introduce drawing the sampling interval from a distribution, that point might become moot.\n\nWill see how to do that tomorrow.",
+      "parentUuid": "3c7f65ff_edb95541",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
