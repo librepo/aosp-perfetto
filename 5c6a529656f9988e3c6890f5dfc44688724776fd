@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "6d251419_e6d1cfa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Thanks for posting this, Primiano! Can you point me to an example cl with similar functionality on the service side?\n\nEric, Sami asked me to bring this issue to your attention, as you added the scraping logic, so PTAL. Thanks!",
+      "parentUuid": "48511e9b_c8e078f7",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -73,6 +91,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f362093_47160f86",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e89d31c_3ac1bb2d",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 51
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "b525ebf4_a53e9d02",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed4e3824_c540a604",
+      "range": {
+        "startLine": 300,
+        "startChar": 49,
+        "endLine": 300,
+        "endChar": 67
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88da70a8_54a267f0",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -110,6 +176,30 @@
       "writtenOn": "2020-09-18T15:41:48Z",
       "side": 1,
       "message": "we discussed this a bit offline, not sure we need this guarantee.\nThe only thing that you need to rely on is the fact that patches are stored back-to-back for the sme chunk id. but that is, in my mind, completely orthogonal to wrapping.\nIt\u0027s just a property that derives from the fact that protos are written in a stacked fashion (parent -\u003e child1 -\u003e child1_1 -\u003e (pop) - child1_2 -\u003e (pop) -\u003e child2).",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f4f65c_31ee4d36",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Yes, I agree that the two concepts are orthogonal. My goal (as suggested by Sami) was to add a DCHECK that checks that all the patches for a chunk are back-to-back (as you pointed out). But, I don\u0027t see an efficient way of doing just this. For each patch with a chunk_id different from the previous, we would have to either iterate through all the previous patches to check that chunk_id has not appeared before (O(n^2)) or, to avoid the second iteration, we would have to keep those previous chunk_ids in a set. \n\nSo, I decided to assert that the chunk ids in the patches are non-decreasing (%wrapping), which is obviously a stronger assertion that assumes too much about the order of the patches. But, it also implies the originally-intended assertion.\n\nOn a second thought, I am also not too happy about making this stronger assertion here, because we hinder changes to completely unrelated parts of the codebase. I could also remove the DCHECK altogether - the back-to-back chunks in the patch list were already being assumed before, without any DCHECKs [1]. What do you think?\n\n[1] https://android.googlesource.com/platform/external/perfetto/+/refs/heads/master/src/tracing/core/shared_memory_arbiter_impl.cc#306",
+      "parentUuid": "88da70a8_54a267f0",
       "range": {
         "startLine": 324,
         "startChar": 4,
@@ -145,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "09e0edeb_3a51de95",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c78c56_2daf32a2",
+      "range": {
+        "startLine": 331,
+        "startChar": 10,
+        "endLine": 331,
+        "endChar": 43
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a18b16a7_263958e5",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -165,6 +279,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d923c397_1fe8a134",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a18b16a7_263958e5",
+      "range": {
+        "startLine": 333,
+        "startChar": 51,
+        "endLine": 334,
+        "endChar": 24
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "8ba979ec_a7023a68",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Made obsolete, as this DCHECK happens right before patching in TryDirectPatch.",
+      "parentUuid": "09ee8f1c_e40037d3",
+      "range": {
+        "startLine": 335,
+        "startChar": 8,
+        "endLine": 335,
+        "endChar": 9
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a4c3a9c_3eb4d662",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -214,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "1233b542_0b00d39e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "0a4c3a9c_3eb4d662",
+      "range": {
+        "startLine": 380,
+        "startChar": 9,
+        "endLine": 380,
+        "endChar": 23
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c689cd87_aee50ec2",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -228,6 +414,24 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f733a6a9_3bebb6eb",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c689cd87_aee50ec2",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -254,6 +458,30 @@
     },
     {
       "key": {
+        "uuid": "fd5b46b9_d083c356",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Good point, thanks for the rationale!",
+      "parentUuid": "b304f978_a6a4d513",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 75
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3337af27_d4fd8aad",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -274,6 +502,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107ba69e_b8cf7a85",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3337af27_d4fd8aad",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 61
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -300,6 +552,30 @@
     },
     {
       "key": {
+        "uuid": "32270ab2_e7b2a2e7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c76bf86_efbb9eb6",
+      "range": {
+        "startLine": 424,
+        "startChar": 21,
+        "endLine": 424,
+        "endChar": 38
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f503feb_d9d780b7",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -320,6 +596,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79489dc_c82b548d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Good point, moved. The DCHECK on the state (originally requested by Eric) cannot be performed anymore here, though, because we need access to the abi and the page_idx for that. I am not sure how necessary it is, but if you believe there should be some form of checking on the state here, feel free to suggest an alternative. Thanks.",
+      "parentUuid": "5f503feb_d9d780b7",
+      "range": {
+        "startLine": 458,
+        "startChar": 15,
+        "endLine": 458,
+        "endChar": 59
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -346,6 +646,30 @@
     },
     {
       "key": {
+        "uuid": "68faab23_7c057f04",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f53e0ca9_e89b7ddd",
+      "range": {
+        "startLine": 520,
+        "startChar": 54,
+        "endLine": 520,
+        "endChar": 73
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f81870a4_6faa1cf5",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -366,6 +690,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ddb5cc_5f10e1d1",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-21T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81870a4_6faa1cf5",
+      "range": {
+        "startLine": 521,
+        "startChar": 19,
+        "endLine": 522,
+        "endChar": 69
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
