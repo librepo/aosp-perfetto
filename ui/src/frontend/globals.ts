@@ -63,6 +63,8 @@ export interface FlowPoint {
 export interface Flow {
   begin: FlowPoint;
   end: FlowPoint;
+
+  category: string;
 }
 
 export interface CounterDetails {

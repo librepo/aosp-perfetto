@@ -53,7 +53,8 @@ export class FlowEventsController extends Controller<'main'> {
     const query = `
       select
         f.slice_out, t1.track_id, t1.name, t1.ts, (t1.ts+t1.dur), t1.depth,
-        f.slice_in, t2.track_id, t2.name, t2.ts, (t2.ts+t2.dur), t2.depth
+        f.slice_in, t2.track_id, t2.name, t2.ts, (t2.ts+t2.dur), t2.depth,
+        coalesce(extract_arg(f.arg_set_id, 'cat'), t1.category)
       from flow f
       join slice t1 on f.slice_out = t1.slice_id
       join slice t2 on f.slice_in = t2.slice_id
@@ -76,6 +77,7 @@ export class FlowEventsController extends Controller<'main'> {
         const endSliceStartTs = fromNs(res.columns[9].longValues![i]);
         const endSliceEndTs = fromNs(res.columns[10].longValues![i]);
         const endDepth = res.columns[11].longValues![i];
+        const category = res.columns[12].stringValues![i];
 
         flows.push({
           begin: {
@@ -93,7 +95,8 @@ export class FlowEventsController extends Controller<'main'> {
             sliceStartTs: endSliceStartTs,
             sliceEndTs: endSliceEndTs,
             depth: endDepth
-          }
+          },
+          category
         });
       }
       globals.publish('BoundFlows', flows);

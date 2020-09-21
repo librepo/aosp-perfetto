@@ -45,7 +45,10 @@ export class FlowEventsPanel extends Panel {
       m(
           '.flow-events-table',
           m('table.half-width',
-            m('tr', m('th', 'Source Slice ID'), m('th', 'Source Slice Name')),
+            m('tr',
+              m('th', 'Source Slice ID'),
+              m('th', 'Source Slice Name'),
+              m('th', 'Flow Category')),
             flowsIn.map(flow => {
               const args = {
                 onclick: () =>
@@ -59,7 +62,8 @@ export class FlowEventsPanel extends Panel {
               return m(
                   'tr',
                   m('td.flow-link', args, flow.begin.sliceId.toString()),
-                  m('td.flow-link', args, flow.begin.sliceName));
+                  m('td.flow-link', args, flow.begin.sliceName),
+                  m('td.flow-info', flow.category));
             })),
           )
     ];
@@ -70,7 +74,8 @@ export class FlowEventsPanel extends Panel {
           m('table.half-width',
             m('tr',
               m('th', 'Destination Slice ID'),
-              m('th', 'Destination Slice Name')),
+              m('th', 'Destination Slice Name'),
+              m('th', 'Flow Category')),
             flowsOut.map(flow => {
               const args = {
                 onclick: () =>
@@ -84,7 +89,8 @@ export class FlowEventsPanel extends Panel {
               return m(
                   'tr',
                   m('td.flow-link', args, flow.end.sliceId.toString()),
-                  m('td.flow-link', args, flow.end.sliceName));
+                  m('td.flow-link', args, flow.end.sliceName),
+                  m('td.flow-info', flow.category));
             })),
           )
     ];
