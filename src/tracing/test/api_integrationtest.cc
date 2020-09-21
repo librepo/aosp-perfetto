@@ -50,6 +50,7 @@
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.gen.h"
 #include "protos/perfetto/config/track_event/track_event_config.gen.h"
+#include "protos/perfetto/trace/clock_snapshot.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/gpu/gpu_render_stage_event.gen.h"
 #include "protos/perfetto/trace/gpu/gpu_render_stage_event.pbzero.h"
@@ -701,7 +702,6 @@ TEST_F(PerfettoApiTest, TrackEvent) {
   std::map<uint64_t, std::string> event_names;
   ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
 
-  auto now = perfetto::TrackEvent::GetTraceTimeNs();
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   auto clock_id = perfetto::protos::pbzero::BUILTIN_CLOCK_BOOTTIME;
@@ -762,17 +762,7 @@ TEST_F(PerfettoApiTest, TrackEvent) {
       }
     }
 
-    EXPECT_GT(packet.timestamp(), 0u);
-    EXPECT_LE(packet.timestamp(), now);
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
     EXPECT_FALSE(packet.has_timestamp_clock_id());
-#else
-    constexpr auto kClockMonotonic =
-        perfetto::protos::pbzero::ClockSnapshot::Clock::MONOTONIC;
-    EXPECT_EQ(packet.timestamp_clock_id(),
-              static_cast<uint32_t>(kClockMonotonic));
-#endif
     if (track_event.type() ==
         perfetto::protos::gen::TrackEvent::TYPE_SLICE_BEGIN) {
       EXPECT_FALSE(begin_found);
@@ -796,6 +786,84 @@ TEST_F(PerfettoApiTest, TrackEvent) {
 
   // Dummy instantiation of test template.
   TestTrackEventInsideTemplate(true);
+}
+
+TEST_F(PerfettoApiTest, TrackEventWithIncrementalTimestamp) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"bar"});
+  tracing_session->get()->StartBlocking();
+
+  // Custom track.
+  perfetto::Track track(789);
+  std::map<uint64_t, std::string> event_names;
+
+  auto empty_lambda = [](perfetto::EventContext) {};
+
+  uint64_t kInstantEvent1Time = perfetto::TrackEvent::GetTraceTimeNs();
+  TRACE_EVENT_INSTANT_FOR_TESTING(
+      "bar", "InstantEvent1", track, kInstantEvent1Time,
+      perfetto::internal::TrackEventIncrementalState::kClockIdIncremental,
+      empty_lambda);
+
+  uint64_t kInstantEvent2Time = perfetto::TrackEvent::GetTraceTimeNs();
+  TRACE_EVENT_INSTANT_FOR_TESTING(
+      "bar", "InstantEvent2", track, kInstantEvent2Time,
+      perfetto::internal::TrackEventIncrementalState::kClockIdIncremental,
+      empty_lambda);
+
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  uint64_t absolute_timestamp = 0;
+  int event_count = 0;
+  // Go through the packets and add the timestamps of those packets that use the
+  // incremental clock - in order to get the absolute timestamps of the track
+  // events.
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_clock_snapshot()) {
+      for (auto& clock : packet.clock_snapshot().clocks()) {
+        if (clock.is_incremental()) {
+          absolute_timestamp = clock.timestamp();
+        }
+      }
+    } else if (!packet.has_timestamp_clock_id()) {
+      // Packets that don't have a timestamp_clock_id default to the incremental
+      // clock.
+      absolute_timestamp += packet.timestamp();
+    }
+
+    if (packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+      event_names.clear();
+    }
+
+    if (!packet.has_track_event())
+      continue;
+
+    // Update incremental state.
+    if (packet.has_interned_data()) {
+      const auto& interned_data = packet.interned_data();
+      for (const auto& it : interned_data.event_names()) {
+        EXPECT_EQ(event_names.find(it.iid()), event_names.end());
+        event_names[it.iid()] = it.name();
+      }
+    }
+
+    if (event_names[packet.track_event().name_iid()] == "InstantEvent1") {
+      event_count++;
+      ASSERT_EQ(absolute_timestamp, kInstantEvent1Time);
+    } else if (event_names[packet.track_event().name_iid()] ==
+               "InstantEvent2") {
+      event_count++;
+      ASSERT_EQ(absolute_timestamp, kInstantEvent2Time);
+    }
+  }
+
+  ASSERT_EQ(event_count, 2);
 }
 
 TEST_F(PerfettoApiTest, TrackEventCategories) {
@@ -1296,6 +1364,9 @@ TEST_F(PerfettoApiTest, TrackEventCustomTrackAndTimestamp) {
   for (const auto& packet : trace.packet()) {
     if (!packet.has_track_event())
       continue;
+
+    EXPECT_EQ(packet.timestamp_clock_id(),
+              static_cast<uint32_t>(perfetto::TrackEvent::GetTraceClockId()));
     event_count++;
     switch (packet.track_event().type()) {
       case perfetto::protos::gen::TrackEvent::TYPE_SLICE_BEGIN:

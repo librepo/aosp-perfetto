@@ -56,6 +56,11 @@ class BaseTrackEventInternedDataIndex {
 struct TrackEventIncrementalState {
   static constexpr size_t kMaxInternedDataFields = 32;
 
+  // Packet-sequence-scoped clock that encodes nanosecond timestamps in the
+  // domain of the clock returned by GetClockId() as delta values - see
+  // Clock::is_incremental in perfetto/trace/clock_snapshot.proto.
+  static constexpr uint32_t kClockIdIncremental = 64;
+
   bool was_cleared = true;
 
   // A heap-allocated message for storing newly seen interned data while we are
@@ -87,6 +92,11 @@ struct TrackEventIncrementalState {
   // this tracing session. The value in the map indicates whether the category
   // is enabled or disabled.
   std::unordered_map<std::string, bool> dynamic_categories;
+
+  // The latest reference timestamp that was used in a TracePacket or in a
+  // ClockSnapshot. The increment between this timestamp and the current trace
+  // time (GetTimeNs) is a value in kClockIncremental's domain.
+  uint64_t last_timestamp_ = 0;
 };
 
 // The backend portion of the track event trace point implemention. Outlined to
@@ -113,7 +123,8 @@ class PERFETTO_EXPORT TrackEventInternal {
       const Category* category,
       const char* name,
       perfetto::protos::pbzero::TrackEvent::Type,
-      uint64_t timestamp = GetTimeNs());
+      uint64_t timestamp,
+      uint32_t clock_id);
 
   template <typename T>
   static void AddDebugAnnotation(perfetto::EventContext* event_ctx,
@@ -134,19 +145,25 @@ class PERFETTO_EXPORT TrackEventInternal {
     auto it_and_inserted = incr_state->seen_tracks.insert(track.uuid);
     if (PERFETTO_LIKELY(!it_and_inserted.second))
       return;
-    WriteTrackDescriptor(track, trace_writer);
+    WriteTrackDescriptor(track, trace_writer, incr_state);
   }
 
   // Unconditionally write a track descriptor into the trace.
   template <typename TrackType>
-  static void WriteTrackDescriptor(const TrackType& track,
-                                   TraceWriterBase* trace_writer) {
+  static void WriteTrackDescriptor(
+      const TrackType& track,
+      TraceWriterBase* trace_writer,
+      TrackEventIncrementalState* incr_state,
+      uint64_t timestamp = GetTimeNs(),
+      uint32_t clock_id = TrackEventIncrementalState::kClockIdIncremental) {
     TrackRegistry::Get()->SerializeTrack(
-        track, NewTracePacket(trace_writer, GetTimeNs()));
+        track, NewTracePacket(trace_writer, incr_state, timestamp, clock_id));
   }
 
   // Get the current time in nanoseconds in the trace clock timebase.
   static uint64_t GetTimeNs();
+
+  static uint64_t GetBootTimeNs();
 
   // Get the clock used by GetTimeNs().
   static constexpr protos::pbzero::BuiltinClock GetClockId() {
@@ -159,10 +176,15 @@ class PERFETTO_EXPORT TrackEventInternal {
   }
 
  private:
-  static void ResetIncrementalState(TraceWriterBase*, uint64_t timestamp);
+  static void ResetIncrementalState(TraceWriterBase* trace_writer,
+                                    TrackEventIncrementalState* incr_state,
+                                    uint64_t timestamp);
+
   static protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket(
       TraceWriterBase*,
+      TrackEventIncrementalState*,
       uint64_t timestamp,
+      uint32_t clock_id,
       uint32_t seq_flags =
           protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
   static protos::pbzero::DebugAnnotation* AddDebugAnnotation(

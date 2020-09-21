@@ -122,6 +122,28 @@
     }                                                                     \
   } while (false)
 
+#define PERFETTO_INTERNAL_TRACK_EVENT_FOR_TESTING(category, ...)              \
+  do {                                                                        \
+    namespace tns = ::PERFETTO_TRACK_EVENT_NAMESPACE;                         \
+    /* Compute the category index outside the lambda to work around a */      \
+    /* GCC 7 bug */                                                           \
+    constexpr auto PERFETTO_UID(kCatIndex) =                                  \
+        PERFETTO_GET_CATEGORY_INDEX(category);                                \
+    if (tns::internal::IsDynamicCategory(category)) {                         \
+      tns::TrackEvent::CallIfEnabled([&](uint32_t instances) {                \
+        tns::TrackEvent::TraceForCategoryForTesting<PERFETTO_UID(kCatIndex)>( \
+            instances, category, ##__VA_ARGS__);                              \
+      });                                                                     \
+    } else {                                                                  \
+      tns::TrackEvent::CallIfCategoryEnabled<PERFETTO_UID(                    \
+          kCatIndex)>([&](uint32_t instances) {                               \
+        /* TODO(skyostil): Get rid of the category name parameter. */         \
+        tns::TrackEvent::TraceForCategoryForTesting<PERFETTO_UID(kCatIndex)>( \
+            instances, nullptr, ##__VA_ARGS__);                               \
+      });                                                                     \
+    }                                                                         \
+  } while (false)
+
 #define PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(category, name, ...)             \
   struct PERFETTO_UID(ScopedEvent) {                                          \
     struct EventFinalizer {                                                   \
