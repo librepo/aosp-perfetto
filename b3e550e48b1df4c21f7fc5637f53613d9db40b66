@@ -83,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "69927009_02a65b99",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-09-21T18:29:24Z",
+      "side": 1,
+      "message": "Upon initialization the current state is needed, is it not? That means there\u0027s then a race between setting the callback \u0026 configuring for the current state.\n\nIt\u0027s generally recommended that if you have a state-driven callback, that registering invokes it with the current state. This avoids any possibility for a race, and keeps the client code cleaner.\n\n2 functions does not make this easier because the state is now spread out over 2 implicit parameters + a state object (by \"implicit\" I mean the function pointer is now the boolean parameter - I _need_ 2 heap-allocated functions now to track this). As a user I need to recombine these callbacks into a single state machine anyway. But more importantly it doesn\u0027t scale. Every new state addition now multiplies out. Arguably \"enabled\" is a strong enough one to warrant being it\u0027s own thing, but why make it more special than any other parameter like the sampling interval?\n\nAlso if you\u0027re going to have multiple callbacks like this, they should be taking a void* that\u0027s then passed back for the user context. This is the recommendation anyway.",
+      "parentUuid": "a7536196_7a9d637e",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
