@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "703cef20_5f791a82",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-21T18:45:24Z",
+      "side": 1,
+      "message": "And currently, only heaps registered when the profile is started are considered for being enabled. This means either AHeapProfile_registerHeap happens before, or after. Both are working as intended with the current semantics.\n\nThat will possibly change, but is unrelated to this change.\n\n\n\u003e Upon initialization the current state is needed, is it not?\n\nI am afraid I do not fully follow. EnableCallback  gets called when a profile is requested. The default state is that no profile is requested.\n\n\u003e  I _need_ 2 heap-allocated functions now to track this)\n\nWhy heap allocated? These functions generally modify global state.\n\n\u003e  but why make it more special than any other parameter like the sampling interval?\n\nBecause it is a state, not an argument to a state. Profiling is enabled with a sampling interval. Sampling interval itself isn\u0027t a state.",
+      "parentUuid": "b915777a_c07dea01",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
