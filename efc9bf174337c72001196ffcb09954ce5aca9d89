@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2cf9bea_2a33afef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-21T23:48:46Z",
+      "side": 1,
+      "message": "Hello Eric,\n\nCould you please take a look? Hopefully this is more readable. Please let me know if having browser+renderer sum in the output would be useful as well.\n\nExample of output:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"org.chromium.webview_shell\",\n        \"webview_browser_slices_mas\": 171.907475,\n        \"webview_only_usage\": {\n          \"little_cores_mas\": 11.221660,\n          \"big_cores_mas\": 280.873574,\n          \"total_mas\": 292.095234\n        },\n        \"total_app_usage\": {\n          \"little_cores_mas\": 13.630092,\n          \"big_cores_mas\": 352.201149,\n          \"total_mas\": 365.831241\n        },\n        \"renderer_usage\": {\n          \"little_cores_mas\": 17.874655,\n          \"big_cores_mas\": 223.252985,\n          \"total_mas\": 241.127640\n        }\n      }\n    ],\n    \"total_device_power_mas\": 700.616769\n  }\n}\n\nThanks!",
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
