@@ -16,6 +16,92 @@
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8529ff7a_b06330e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-21T13:27:05Z",
+      "side": 1,
+      "message": "lgtm! module maybe drawing from the distro should be exposed rather than the mean interval",
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc350a1_57b02fbd",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-21T13:27:05Z",
+      "side": 1,
+      "message": "nit: Might be good to put people off this one with a scary comment, seems like 90% of users should stick to AHeapProfile_reportAllocation+AHeapProfile_reportFree and AHeapProfile_reportAllocation should just be for this very niche usecase",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 2
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed9b3ae_74c93f76",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-21T13:27:05Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 154,
+        "startChar": 52,
+        "endLine": 154,
+        "endChar": 53
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e41fa9_7a160943",
+        "filename": "src/profiling/memory/client_api_noop.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-21T13:27:05Z",
+      "side": 1,
+      "message": "As you mentioned over chat exposing something to draw from the distribution might be better than exposing the mean.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
