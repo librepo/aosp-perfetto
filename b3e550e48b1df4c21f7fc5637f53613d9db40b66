@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "2572aca8_c1ddfb32",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2020-09-21T16:41:39Z",
+      "side": 1,
+      "message": "This doesn\u0027t really scale super well. How about instead keep the single setCallback, and put the \"enabled\" state on the session_info instead. Then the entire current state is passed in a single callback.\n\nThen also invoke the callback immediately upon registering the heap, so the heap is immediately initialized with the current state as well without any TOCTOU races as well as the heap then gets to have a single \"update heap profiling state\" function.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
         "patchSetId": 7
