@@ -39,6 +39,30 @@
       "revId": "69ef623f39a5f4fa1cb45185c1e3e5a346afefa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d932cc11_226c2523",
+        "filename": "protos/perfetto/trace/track_event/chrome_message_pump.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-09-22T20:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3fff3e_2f2f3720",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "69ef623f39a5f4fa1cb45185c1e3e5a346afefa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
