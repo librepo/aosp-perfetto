@@ -33,6 +33,23 @@
       "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a2d22c5_4db1006f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1048684
+      },
+      "writtenOn": "2020-09-22T16:38:38Z",
+      "side": 1,
+      "message": "Unfortunately, those webview Java threads are not named.\n\nSee https://bugs.chromium.org/p/chromium/issues/list?q\u003dblocking%3Ab%2F139733281%20\u0026can\u003d2\nfor more context. Please feel free to take them over if necessary.",
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
