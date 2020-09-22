@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "897d58ee_2feec340",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-22T06:51:57Z",
+      "side": 1,
+      "message": "Haven\u0027t added the name column because the name column is the same as  slice.name (for v2) so it does not add any useful information. Probably will add this in the following CL, maybe we should determine if we use v1 flows then it can make sense to show flow\u0027s name",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
