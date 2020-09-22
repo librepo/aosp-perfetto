@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "cad002dd_023bb5a7",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:22:27Z",
+      "side": 1,
+      "message": "Don\u0027t you need the category from the destination slice as well? It appears category doesn\u0027t have to be the same for v2 flow events. This is leading to a bunch of incorrect labeling example below:\n\nhttps://screenshot.googleplex.com/3XjmgDuJxrYkVxg\nhttps://screenshot.googleplex.com/uLJ6iLxu4bc3HBg\nhttps://screenshot.googleplex.com/5LtvfNixKGbyzga\nhttps://screenshot.googleplex.com/93ZriBkzpvAeJMN",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a833a4d_a5dfb60f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 1
