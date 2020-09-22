@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532af2f6_b517105d",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-22T08:56:00Z",
+      "side": 1,
+      "message": "Note to self: this is wrong. One thread per sampler enters this.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "e6a49999702ae49f65b05497a5ee93c09456bd93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363c79e8_3bf7533e",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-22T08:56:00Z",
+      "side": 1,
+      "message": "This doesn\u0027t work as-is, as multiple samplers can enter this and collide on the RNG.",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "e6a49999702ae49f65b05497a5ee93c09456bd93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
