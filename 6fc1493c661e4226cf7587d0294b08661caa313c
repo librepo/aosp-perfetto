@@ -16,6 +16,207 @@
       "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49ed7de5_6642f898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "Overall looks great! Some comments below to improve the readability and type safety of the main algorithm.",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3078fa4a_011a600d",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "I\u0027d verify here that the id is valid for the slice table. You can do this using IndexOf on the slice_table.id() column to check if you get a valid row back.\n\nIf you don\u0027t just ELOG and return nullptr.",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79604f2e_4806ab83",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "To make this a bit clearer, I think you should make this a SliceId type instead which saves you from unwrapping the uint32 using .value below.",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08046d9_267dda94",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 67,
+        "startChar": 13,
+        "endLine": 67,
+        "endChar": 21
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5cb2e9d_eb50191a",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "I\u0027d specify the type (Column) here because it makes this a bit clearer.",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7fd123_06e2979f",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 12
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dad6d8_dbe5966a",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "I\u0027d add an \"it\" somewhere in this var because this is an iterator.",
+      "range": {
+        "startLine": 81,
+        "startChar": 14,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2810d82_7ac0c17d",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "I\u0027d invert this condition and continue to reduce indentation here.",
+      "range": {
+        "startLine": 82,
+        "startChar": 56,
+        "endLine": 83,
+        "endChar": 77
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab9b6b2d_0ae30c07",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:36:20Z",
+      "side": 1,
+      "message": "This line should just be:\nPERFETTO_FATAL(\"For GCC\")",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
