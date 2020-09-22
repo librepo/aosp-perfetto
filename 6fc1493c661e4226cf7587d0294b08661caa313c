@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f97a58a7_e23f2192",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "Lets describe what these tables/operators do and how you call them in a second paragraph.",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c48a681a_74b8eadc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -30,6 +47,23 @@
       "writtenOn": "2020-09-22T15:36:20Z",
       "side": 1,
       "message": "Overall looks great! Some comments below to improve the readability and type safety of the main algorithm.",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad4f1345_15bfb506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "two things I think we should add to this CL.\n\n1) Lets add a trace processor diff test to ensure these keep working.\n\n2) Can you add documentation for these operators here: https://perfetto.dev/docs/analysis/trace-processor#operator-tables ",
       "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -197,6 +231,23 @@
     },
     {
       "key": {
+        "uuid": "85de2f16_437ee8d0",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "Could we do this append as we\u0027re inserting into result_rows? Saving the extra loop?",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab9b6b2d_0ae30c07",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
         "patchSetId": 1
@@ -214,6 +265,80 @@
         "endLine": 119,
         "endChar": 25
       },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72ce5584_178c3483",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "Lalitm@ Andrew and I were talking about this and wondering if we should add one more. \n\nCONNECTED which is both FOLLOWING and PRECEEDING.\n\nIn essence the UI needs to do a \n\nSELECT * FROM PRECEEDING_FLOW(selected_slice)\nUNION ALL\nSELECT * FROM FOLLOWING_FLOW(selected_slice)\n\nAnd it seems trivial to factor out the search and allow someone to request the search by just doing\n\nSELECT * FROM CONNECTED_FLOW(selected_slice)",
+      "range": {
+        "startLine": 29,
+        "startChar": 31,
+        "endLine": 29,
+        "endChar": 60
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec4945e6_311e23f1",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "I think this Enum makes more sense inside the class, and then you can drop the ConnectedFlow part and name it something like\n\nConnectedFlowGenerator::Direction?",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d111237_56521f52",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "Can we add some class level comments. Just above that describes what it will produce when ComputeTable is called, what the output format looks like etc.",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a48502_94bb8010",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:14:28Z",
+      "side": 1,
+      "message": "nit: remove extra line.",
       "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
