@@ -542,6 +542,8 @@ message HeapprofdConfig {
   // "malloc". Introduced in Android 12.
   repeated string heaps = 20;
 
+  repeated uint64 heap_sampling_intervals = 22;
+
   // Sample all heaps registered by target process. Introduced in Android 12.
   optional bool all_heaps = 21;
 
