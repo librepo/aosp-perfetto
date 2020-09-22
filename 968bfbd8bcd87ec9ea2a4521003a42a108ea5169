@@ -16,6 +16,92 @@
       "revId": "968bfbd8bcd87ec9ea2a4521003a42a108ea5169",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e718f676_aaec03a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "LGTM with some final minor comments. However I\u0027d ask we don\u0027t land this as-is and instead add a CL on top that deals with feature detection and land them together.\n\nAlso would appreciate if somebody else can have another pass here.\nI\u0027ll spend some time later today to reason on the CHECKs in trace_bufffer\nI am convinced about the problem just trying to figure out what\u0027s the best thing we should check for in trace_buffer.cc\n",
+      "revId": "968bfbd8bcd87ec9ea2a4521003a42a108ea5169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21e7cca5_77a25851",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "small nit: multi-line if-s require curly braces:\nif (long \u0026\u0026\n    condition)  {\n  break;\n}\n\n( no braces is fine only for cases where the if/for fit in one line)",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 12
+      },
+      "revId": "968bfbd8bcd87ec9ea2a4521003a42a108ea5169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5fc8ad_fc2ae3f7",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "this seems a bit fragile w.r.t future edits.\nI\u0027d much rather add an explicit boolean (e.g. chunk_found), which you set to true just before the break;",
+      "range": {
+        "startLine": 431,
+        "startChar": 6,
+        "endLine": 431,
+        "endChar": 37
+      },
+      "revId": "968bfbd8bcd87ec9ea2a4521003a42a108ea5169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9d67cc_d633b019",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "also CHECK(ptr \u003c\u003d chunk.end() - SharedMemoryABI::kPacketHeaderSize);",
+      "range": {
+        "startLine": 444,
+        "startChar": 43,
+        "endLine": 444,
+        "endChar": 44
+      },
+      "revId": "968bfbd8bcd87ec9ea2a4521003a42a108ea5169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

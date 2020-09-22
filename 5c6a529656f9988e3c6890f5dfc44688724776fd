@@ -89,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f442b8dd_db4066b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "My proposal here would be to add a flag to \nInitializeConnectionResponse, next to using_shmem_provided_by_producer of the form:\n\nbool direct_smb_patching_supported;\n\nand plumb that back through ProducerIPCClientImpl::OnConnectionInitialized()\nsetting in a bool in shared_memory_arbiter_.\n\n+eseckler / +skyostil thoughts?",
+      "parentUuid": "6d251419_e6d1cfa8",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -218,6 +236,30 @@
       "side": 1,
       "message": "Yes, I agree that the two concepts are orthogonal. My goal (as suggested by Sami) was to add a DCHECK that checks that all the patches for a chunk are back-to-back (as you pointed out). But, I don\u0027t see an efficient way of doing just this. For each patch with a chunk_id different from the previous, we would have to either iterate through all the previous patches to check that chunk_id has not appeared before (O(n^2)) or, to avoid the second iteration, we would have to keep those previous chunk_ids in a set. \n\nSo, I decided to assert that the chunk ids in the patches are non-decreasing (%wrapping), which is obviously a stronger assertion that assumes too much about the order of the patches. But, it also implies the originally-intended assertion.\n\nOn a second thought, I am also not too happy about making this stronger assertion here, because we hinder changes to completely unrelated parts of the codebase. I could also remove the DCHECK altogether - the back-to-back chunks in the patch list were already being assumed before, without any DCHECKs [1]. What do you think?\n\n[1] https://android.googlesource.com/platform/external/perfetto/+/refs/heads/master/src/tracing/core/shared_memory_arbiter_impl.cc#306",
       "parentUuid": "88da70a8_54a267f0",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a21f83_e86d3314",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T10:58:49Z",
+      "side": 1,
+      "message": "I\u0027d just remove the DCHECK.\nIIRC if for any reason the patches are not back-to-back even the existing code (regardless of your cls) would break",
+      "parentUuid": "36f4f65c_31ee4d36",
       "range": {
         "startLine": 324,
         "startChar": 4,
