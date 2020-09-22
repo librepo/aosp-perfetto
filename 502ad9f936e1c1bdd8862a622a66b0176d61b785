@@ -16,6 +16,46 @@
       "revId": "502ad9f936e1c1bdd8862a622a66b0176d61b785",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09735185_1f600c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T14:48:05Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "502ad9f936e1c1bdd8862a622a66b0176d61b785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3c14725_6a422182",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T14:48:05Z",
+      "side": 1,
+      "message": "An alternative to initialized is to have a null object implementation of the Analytics class, something like:\n\nexport class NullAnalytics {\n  updatePath(path: string) {\n  }\n  // etc\n}\n\nThat lets you separate the work of how to log to GA from the decision of whether or not to log to GA. This can be useful if we ever want to add tests for the Analytics or there is more stuff that should be gated by the window location. I guess the downside is it\u0027s a few more lines overall. Up to you though.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "502ad9f936e1c1bdd8862a622a66b0176d61b785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
