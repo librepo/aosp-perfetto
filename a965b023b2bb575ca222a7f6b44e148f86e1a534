@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "d1d150c6_3279c36f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:09:59Z",
+      "side": 1,
+      "message": "Considering the all_heaps problem I take that back - maybe this should stay forever as \"default_sampling_interval_bytes\" or something which can get overridden by heap_sampling_intervals?",
+      "parentUuid": "8b9f768f_04c04ac4",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 46
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e70e12aa_1a8618f0",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 5
