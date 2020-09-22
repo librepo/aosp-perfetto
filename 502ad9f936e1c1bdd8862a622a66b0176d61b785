@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9a54c8_5bbf7bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-22T11:10:44Z",
+      "side": 1,
+      "message": "Unsure if there is a cleaner way to do this, ptal!",
+      "revId": "502ad9f936e1c1bdd8862a622a66b0176d61b785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
