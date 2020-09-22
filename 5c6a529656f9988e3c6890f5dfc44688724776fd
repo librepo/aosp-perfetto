@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "8c758a99_81e7289a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-22T13:59:42Z",
+      "side": 1,
+      "message": "sgtm, it would be hidden from the public producer interface this way...\n\nI guess this way we\u0027re making it part of the IPC layer, so if we would end up needing the bit somewhere where we don\u0027t use the perfetto IPC (or a non-posix platform down the line) we\u0027d need to handle it again separately there (maybe that\u0027s fine).",
+      "parentUuid": "f442b8dd_db4066b8",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
