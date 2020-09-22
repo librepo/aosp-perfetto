@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "b1bcb980_d1e55a8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-22T14:32:05Z",
+      "side": 1,
+      "message": "yeah ideally we should have made the IPC layer as \"trivial\" as possible back then. \nAs a matter of facts, however, today it already takes car all sorts of binary compatibility. This is mainly because the IPC layer is the place that can detect that a given IPC method is not implemented and fall back on other things (e.g. when we introduced StartTracing on top of EnabledTracing).\n\nPragmatically speaking, our IPC layer should be the only case where we can have version skews. In all other cases (which really is only chrome mojo) we should be guaranteed to have the same version on client \u0026 service.\n\nAt this point anybody else implementing another IPC layer on top of the Producer/COnsumer classes needs to take care of ABI stability on their own.",
+      "parentUuid": "8c758a99_81e7289a",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
