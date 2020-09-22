@@ -16,6 +16,23 @@
       "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a833a4d_a5dfb60f",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-22T17:16:15Z",
+      "side": 1,
+      "message": "This was just a copy paste error from before? Or is it somehow related which seems unlikely?",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
