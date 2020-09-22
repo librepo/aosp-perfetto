@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6943beb_18704da3",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:04:14Z",
+      "side": 1,
+      "message": "Is this \"malloc\" or \"linux.malloc\" or \"libc.malloc\" the docs for heaps say one this and this another and the code also mentions \"libc.malloc\".",
+      "range": {
+        "startLine": 524,
+        "startChar": 27,
+        "endLine": 524,
+        "endChar": 39
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9f768f_04c04ac4",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:04:14Z",
+      "side": 1,
+      "message": "Should this just be deprecated % setting it to something for \u003c12? Reading this iff heap_sampling_intervals is empty seems complicated.",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 46
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70e12aa_1a8618f0",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:04:14Z",
+      "side": 1,
+      "message": "If I leave heaps empty (so just malloc) and I set one element here is does that determine the sampling rate?",
+      "range": {
+        "startLine": 555,
+        "startChar": 46,
+        "endLine": 555,
+        "endChar": 51
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92176a16_6956c1b8",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:04:14Z",
+      "side": 1,
+      "message": "If I select all_heaps and heap_sampling_intervals what happens?",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 31
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48bd568d_33781c48",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-22T15:04:14Z",
+      "side": 1,
+      "message": "I think heaps.empty() will never be true here due to line 116",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 52
+      },
+      "revId": "a965b023b2bb575ca222a7f6b44e148f86e1a534",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
