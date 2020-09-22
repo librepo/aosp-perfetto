@@ -375,9 +375,9 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
     for (uint32_t j = 0; !matched && j < cli_config.num_heaps; ++j) {
       static_assert(sizeof(g_heaps[0].heap_name) == HEAPPROFD_HEAP_NAME_SZ,
                     "correct heap name size");
-      static_assert(sizeof(cli_config.heaps[0]) == HEAPPROFD_HEAP_NAME_SZ,
+      static_assert(sizeof(cli_config.heaps[0].name) == HEAPPROFD_HEAP_NAME_SZ,
                     "correct heap name size");
-      if (strncmp(&cli_config.heaps[j][0], &heap.heap_name[0],
+      if (strncmp(&cli_config.heaps[j].name[0], &heap.heap_name[0],
                   HEAPPROFD_HEAP_NAME_SZ) == 0) {
         matched = true;
       }
@@ -408,7 +408,7 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
     for (uint32_t i = kMinHeapId; i < max_heap; ++i) {
       AHeapInfo& heap = GetHeap(i);
       if (matched_heaps[i]) {
-        heap.sampler.SetSamplingInterval(cli_config.interval);
+        heap.sampler.SetSamplingInterval(cli_config.heaps[i].interval);
       }
     }
 
