@@ -18,11 +18,20 @@ type TraceCategories = 'Trace Actions'|'Record Trace'|'User Actions';
 const ANALYTICS_ID = 'UA-137828855-1';
 
 export class Analytics {
+  private initialized = false;
+
   constructor() {
-    gtag('js', new Date());
+    // Only initalize logging on prod or staging
+    if (window.location.origin.endsWith('.perfetto.dev') ||
+        window.location.origin.endsWith(
+            'staging-dot-perfetto-ui.appspot.com')) {
+      this.initialized = true;
+      gtag('js', new Date());
+    }
   }
 
   updatePath(path: string) {
+    if (!this.initialized) return;
     gtag('config', ANALYTICS_ID, {
       'anonymize_ip': true,
       'page_path': path,
@@ -32,10 +41,12 @@ export class Analytics {
   }
 
   logEvent(category: TraceCategories|null, event: string) {
+    if (!this.initialized) return;
     gtag('event', event, {'event_category': category});
   }
 
   logError(description: string, fatal = true) {
+    if (!this.initialized) return;
     gtag('event', 'exception', {description, fatal});
   }
 }

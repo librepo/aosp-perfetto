@@ -16,6 +16,7 @@ import {dingus} from 'dingusjs';
 
 import {Actions, DeferredAction} from '../common/actions';
 
+import {Analytics} from './analytics';
 import {Router} from './router';
 
 const mockComponent = {
@@ -24,11 +25,7 @@ const mockComponent = {
 
 const fakeDispatch = () => {};
 
-const mockLogging = {
-  updatePath(_: string) {},
-  logEvent(_x: null, _y: string) {},
-  logError(_x: string) {}
-};
+const logging = new Analytics();
 
 beforeEach(() => {
   window.onhashchange = null;
@@ -36,21 +33,18 @@ beforeEach(() => {
 });
 
 test('Default route must be defined', () => {
-  expect(
-      () => new Router('/a', {'/b': mockComponent}, fakeDispatch, mockLogging))
+  expect(() => new Router('/a', {'/b': mockComponent}, fakeDispatch, logging))
       .toThrow();
 });
 
 test('Resolves empty route to default component', () => {
-  const router =
-      new Router('/a', {'/a': mockComponent}, fakeDispatch, mockLogging);
+  const router = new Router('/a', {'/a': mockComponent}, fakeDispatch, logging);
   expect(router.resolve('')).toBe(mockComponent);
   expect(router.resolve(null)).toBe(mockComponent);
 });
 
 test('Parse route from hash', () => {
-  const router =
-      new Router('/', {'/': mockComponent}, fakeDispatch, mockLogging);
+  const router = new Router('/', {'/': mockComponent}, fakeDispatch, logging);
   window.location.hash = '#!/foobar?s=42';
   expect(router.getRouteFromHash()).toBe('/foobar');
 
@@ -67,7 +61,7 @@ test('Set valid route on hash', () => {
         '/a': mockComponent,
       },
       dispatch,
-      mockLogging);
+      logging);
   const prevHistoryLength = window.history.length;
 
   router.setRouteOnHash('/a');
@@ -81,7 +75,7 @@ test('Redirects to default for invalid route in setRouteOnHash ', () => {
   const dispatch = dingus<(a: DeferredAction) => void>();
   // const dispatch = () => {console.log("action received")};
 
-  const router = new Router('/', {'/': mockComponent}, dispatch, mockLogging);
+  const router = new Router('/', {'/': mockComponent}, dispatch, logging);
   router.setRouteOnHash('foo');
   expect(dispatch.calls.length).toBe(1);
   expect(dispatch.calls[0][1].length).toBeGreaterThanOrEqual(1);
@@ -100,7 +94,7 @@ test('Navigate on hash change', done => {
         '/viewer': mockComponent,
       },
       mockDispatch,
-      mockLogging);
+      logging);
   window.location.hash = '#!/viewer';
 });
 
@@ -117,7 +111,7 @@ test('Redirects to default when invalid route set in window location', done => {
         '/viewer': mockComponent,
       },
       mockDispatch,
-      mockLogging);
+      logging);
 
   window.location.hash = '#invalid';
 });
@@ -126,7 +120,7 @@ test('navigateToCurrentHash with valid current route', () => {
   const dispatch = dingus<(a: DeferredAction) => void>();
   window.location.hash = '#!/b';
   const router = new Router(
-      '/', {'/': mockComponent, '/b': mockComponent}, dispatch, mockLogging);
+      '/', {'/': mockComponent, '/b': mockComponent}, dispatch, logging);
   router.navigateToCurrentHash();
   expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({route: '/b'}));
 });
@@ -134,7 +128,7 @@ test('navigateToCurrentHash with valid current route', () => {
 test('navigateToCurrentHash with invalid current route', () => {
   const dispatch = dingus<(a: DeferredAction) => void>();
   window.location.hash = '#!/invalid';
-  const router = new Router('/', {'/': mockComponent}, dispatch, mockLogging);
+  const router = new Router('/', {'/': mockComponent}, dispatch, logging);
   router.navigateToCurrentHash();
   expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({route: '/'}));
 });
