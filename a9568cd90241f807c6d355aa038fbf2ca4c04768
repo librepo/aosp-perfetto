@@ -16,6 +16,23 @@
       "revId": "a9568cd90241f807c6d355aa038fbf2ca4c04768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bc9b2bd_9a94035c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-22T15:51:54Z",
+      "side": 1,
+      "message": "LGTM but I think you also need to remove the import in src/perfetto_cmd/perfetto_cmd_android.cc",
+      "revId": "a9568cd90241f807c6d355aa038fbf2ca4c04768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
