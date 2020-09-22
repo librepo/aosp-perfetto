@@ -136,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "c4f552f8_81a63b03",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-22T12:21:08Z",
+      "side": 1,
+      "message": "That\u0027s right, the use case would be allow people to emit events with explicit timestamps using a different clock domain than the default one. For example Chrome has cases where we translate events between different systems (e.g., touch events timestamps from the system) where it\u0027s cumbersome to manually adjust clocks when writing the event, especially when the trace clock might be different depending on the platform.",
+      "parentUuid": "e39b29dd_75d366cf",
+      "range": {
+        "startLine": 433,
+        "startChar": 14,
+        "endLine": 433,
+        "endChar": 40
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "013fddd6_429098da",
         "filename": "src/tracing/internal/track_event_internal.cc",
         "patchSetId": 6
@@ -171,6 +195,30 @@
       "side": 1,
       "message": "To confirm, are you suggesting that only the incremental clock should emit microsecond timestamps?",
       "parentUuid": "013fddd6_429098da",
+      "range": {
+        "startLine": 315,
+        "startChar": 44,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d76a1d92_801cadb8",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-09-22T12:21:08Z",
+      "side": 1,
+      "message": "That\u0027s right, that should match what Chrome is doing as far as I can tell.",
+      "parentUuid": "483a5e6c_71d9ea88",
       "range": {
         "startLine": 315,
         "startChar": 44,
