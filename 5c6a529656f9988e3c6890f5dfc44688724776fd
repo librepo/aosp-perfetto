@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "6789848b_b1fae97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-22T09:44:35Z",
+      "side": 1,
+      "message": "Yeah this makes sense. AFAIU we\u0027re now hitting this check because:\n- We\u0027re scraping more \"complete + no-need-for-patches\" chunks.\n- Which means when we read from the buffer while committing chunks, we\u0027re more likely to read past such scraped chunks.\n- Thus, when the chunks are later committed (or re-scraped?), they\u0027ve already been read past. At this point, the to-be-written chunk is identical to the one in the buffer already (check at line 198). Nevertheless, we hit the check at line 188.\n\nSo if that\u0027s the case, moving the check in line 198 above the one in line 188 makes sense to me. This would make it OK to request a rewrite of an identical chunk at any point (which becomes a no-op), but still makes it an ABI violation to request rewrite of a changed chunk that was read past.\n\nAs Primiano mentioned, we probably need to add some feature detection logic for this after fixing it, so the producers can know whether the service supports client-side patching. Regarding that, I know we have capability detection for consumers [1], but do we have it for producers yet? If not, we might need to add something similar.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/ext/tracing/core/tracing_service.h;l\u003d224",
+      "parentUuid": "6d251419_e6d1cfa8",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
