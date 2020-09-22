@@ -52,6 +52,7 @@ struct AHeapInfo {
   void (*callback)(bool enabled);
 
   // Internal fields.
+  perfetto::profiling::Sampler sampler;
   std::atomic<bool> ready;
   std::atomic<bool> enabled;
 };
@@ -252,7 +253,7 @@ __attribute__((visibility("default"))) uint32_t AHeapProfile_registerHeap(
 
 __attribute__((visibility("default"))) bool
 AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
-  const AHeapInfo& heap = GetHeap(heap_id);
+  AHeapInfo& heap = GetHeap(heap_id);
   if (!heap.enabled.load(std::memory_order_acquire)) {
     return false;
   }
@@ -271,8 +272,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
       (*g_client_ptr)->AddClientSpinlockBlockedUs(s.blocked_us());
     }
 
-    sampled_alloc_sz =
-        (*g_client_ptr)->GetSampleSizeLocked(static_cast<size_t>(size));
+    sampled_alloc_sz = heap.sampler.SampleSize(static_cast<size_t>(size));
     if (sampled_alloc_sz == 0)  // not sampling
       return false;
 
@@ -380,6 +380,7 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
       }
     }
     if (matched) {
+      heap.sampler.SetSamplingInterval(cli_config.interval);
       if (!heap.enabled.load(std::memory_order_acquire) && heap.callback)
         heap.callback(true);
       heap.enabled.store(true, std::memory_order_release);
