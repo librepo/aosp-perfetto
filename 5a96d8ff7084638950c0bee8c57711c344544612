@@ -16,6 +16,92 @@
       "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a00b0aba_06a61fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T14:27:28Z",
+      "side": 1,
+      "message": "So cool! Couple small things",
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a54e6b7_e408c5c1",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T14:27:28Z",
+      "side": 1,
+      "message": "Could this be an integer that we increment rather than a string? The 1.X would imply we do something special for the minor version bumps which I don\u0027t think we do at the moment and there is an obvious ordering to the versions (you never have to worry what order 1, 1.0, 1.2, 1.21, 1.2beta should be put in)",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa0aa13_ce99d0f1",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T14:27:28Z",
+      "side": 1,
+      "message": "Is it possible to surface this to the user via     PermalinkController.updateStatus(...);?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cf2d50d_154d71a8",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T14:27:28Z",
+      "side": 1,
+      "message": "Maybe this could go above near where loadState is used (line 74)? and even be its own static method (validateState()/upgradeState() or something, matching validateRecordConfig()) that way it would be possible to test just the upgrading logic (I suspect it is one of those things that will grow in complexity over time) and this method stays only dealing with the fetch+convert to json.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
