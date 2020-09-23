@@ -36,6 +36,47 @@
     },
     {
       "key": {
+        "uuid": "23c7518c_396c508e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T13:03:00Z",
+      "side": 1,
+      "message": "Also should add documentation about the operators and how to use them to the docs.",
+      "parentUuid": "1a4fbac6_e8880f5c",
+      "revId": "85b4e4c08bf0fd2b307ca700dd45739cb8151fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffe8b5c_df7196be",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T13:03:00Z",
+      "side": 1,
+      "message": "make this a ConnectedFlowGenerator::Direction dir,\n\nand than\n\nPERFETTO_DCHECK(dir !\u003d ConnectedFlowGenerator::Direction::Both);\n\nThen you don\u0027t need comments in calls to this function.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "85b4e4c08bf0fd2b307ca700dd45739cb8151fa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d2376b0_e968d785",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
         "patchSetId": 2
