@@ -98,6 +98,7 @@ void ConvertProtoTypeToFieldAndValueString(const FieldDescriptor& fd,
                 std::to_string(field.as_float()));
       return;
     case FieldDescriptorProto::TYPE_STRING:
+    case FieldDescriptorProto::TYPE_BYTES:
       StrAppend(out, separator, indent, fd.name(), ": ", field.as_std_string());
       return;
     case FieldDescriptorProto::TYPE_ENUM: {
@@ -147,6 +148,7 @@ void ProtozeroToText(const std::string& type,
   protozero::ProtoDecoder decoder(protobytes.data, protobytes.size);
   for (auto field = decoder.ReadField(); field.valid();
        field = decoder.ReadField()) {
+    // TODO: Update this comment.
     // Since this is only used in debugging or tests we should always have a
     // valid compiled in binary descriptor.
     auto opt_field_descriptor_idx =
@@ -183,28 +185,36 @@ void ProtozeroToText(const std::string& type,
   PERFETTO_DCHECK(decoder.bytes_left() == 0);
 }
 
-std::string ProtozeroToText(const std::string& type,
+}  // namespace
+
+std::string ProtozeroToText(DescriptorPool* pool,
+                            const std::string& type,
                             protozero::ConstBytes protobytes,
                             bool include_new_lines) {
   std::string indent = "";
   std::string final_result;
+  ProtozeroToText(type, protobytes, include_new_lines, pool, &indent,
+                  &final_result);
+  return final_result;
+}
+
+std::string DebugProtozeroToText(const std::string& type,
+                                 protozero::ConstBytes protobytes) {
   DescriptorPool pool;
   auto status = pool.AddFromFileDescriptorSet(kTrackEventDescriptor.data(),
                                               kTrackEventDescriptor.size());
   PERFETTO_DCHECK(status.ok());
-  ProtozeroToText(type, protobytes, include_new_lines, &pool, &indent,
-                  &final_result);
-  return final_result;
-}
-}  // namespace
-
-std::string DebugProtozeroToText(const std::string& type,
-                                 protozero::ConstBytes protobytes) {
-  return ProtozeroToText(type, protobytes, /* include_new_lines = */ true);
+  return ProtozeroToText(&pool, type, protobytes,
+                         /* include_new_lines = */ true);
 }
 std::string ShortDebugProtozeroToText(const std::string& type,
                                       protozero::ConstBytes protobytes) {
-  return ProtozeroToText(type, protobytes, /* include_new_lines = */ false);
+  DescriptorPool pool;
+  auto status = pool.AddFromFileDescriptorSet(kTrackEventDescriptor.data(),
+                                              kTrackEventDescriptor.size());
+  PERFETTO_DCHECK(status.ok());
+  return ProtozeroToText(&pool, type, protobytes,
+                         /* include_new_lines = */ false);
 }
 
 std::string ProtozeroEnumToText(const std::string& type, int32_t enum_value) {
