@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bef464f3_f4abdf4d",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T04:20:40Z",
+      "side": 1,
+      "message": "Will add json here later.",
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f81eade_0a27bdc6",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T04:20:40Z",
+      "side": 1,
+      "message": "Noticed bytes were not covered before. Figured it\u0027s worth it to output bytes fields as string as opposed to silently omitting.",
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
