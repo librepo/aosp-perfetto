@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ae17e0e_886eecaa",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-23T08:20:46Z",
+      "side": 1,
+      "message": "If I do that then I need a cast around (kMaxConcurrentTracingSessionsPerUid * kUids) which makes the for-loop less readable.\nThis seems a bit more legible",
+      "parentUuid": "9c54fee4_72e8f9e5",
+      "range": {
+        "startLine": 3328,
+        "startChar": 7,
+        "endLine": 3328,
+        "endChar": 10
+      },
+      "revId": "e20db982b8e7e00260ec3a7349bcb9fd4be4317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "330f9d89_e0d4692e",
         "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e20db982b8e7e00260ec3a7349bcb9fd4be4317c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a3bf92_42d22f7e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-23T08:20:46Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "330f9d89_e0d4692e",
+      "range": {
+        "startLine": 3333,
+        "startChar": 7,
+        "endLine": 3333,
+        "endChar": 10
+      },
+      "revId": "e20db982b8e7e00260ec3a7349bcb9fd4be4317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
