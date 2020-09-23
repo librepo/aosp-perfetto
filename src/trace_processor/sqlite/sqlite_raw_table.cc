@@ -43,6 +43,8 @@ namespace trace_processor {
 
 namespace {
 
+#define CALL_MEMBER_FN(object, fn) ((object).*(fn))
+
 struct FtraceTime {
   FtraceTime(int64_t ns)
       : secs(ns / 1000000000LL), micros((ns - secs * 1000000000LL) / 1000) {}
@@ -63,6 +65,7 @@ class ArgsSerializer {
 
  private:
   using ValueWriter = std::function<void(const Variadic&)>;
+  using SerializerValueWriter = void (ArgsSerializer::*)(const Variadic&);
 
   void WriteArgForField(uint32_t field_id) {
     WriteArgForField(field_id,
@@ -71,6 +74,12 @@ class ArgsSerializer {
 
   void WriteArgForField(uint32_t field_id, ValueWriter writer) {
     WriteArgAtRow(FieldIdToRow(field_id), writer);
+  }
+
+  void WriteArgForField(uint32_t field_id, SerializerValueWriter writer) {
+    WriteArgForField(field_id, [this, writer](const Variadic& variadic) {
+      CALL_MEMBER_FN(*this, writer)(variadic);
+    });
   }
 
   void WriteValueForField(uint32_t field_id) {
@@ -82,6 +91,12 @@ class ArgsSerializer {
     writer(storage_->GetArgValue(FieldIdToRow(field_id)));
   }
 
+  void WriteValueForField(uint32_t field_id, SerializerValueWriter writer) {
+    WriteValueForField(field_id, [this, writer](const Variadic& variadic) {
+      CALL_MEMBER_FN(*this, writer)(variadic);
+    });
+  }
+
   void WriteArgAtRow(uint32_t arg_index) {
     WriteArgAtRow(arg_index,
                   [this](const Variadic& v) { return WriteValue(v); });
@@ -90,6 +105,16 @@ class ArgsSerializer {
   void WriteArgAtRow(uint32_t arg_index, ValueWriter writer);
 
   void WriteValue(const Variadic& variadic);
+
+  void WriteKernelFnValue(const Variadic& value) {
+    if (value.type == Variadic::Type::kUint) {
+      writer_->AppendHexInt(value.uint_value);
+    } else if (value.type == Variadic::Type::kString) {
+      WriteValue(value);
+    } else {
+      PERFETTO_DFATAL("Invalid field type");
+    }
+  }
 
   uint32_t FieldIdToRow(uint32_t field_id) {
     PERFETTO_DCHECK(field_id > 0);
@@ -322,10 +347,8 @@ void ArgsSerializer::SerializeArgs() {
     using SBR = protos::pbzero::SchedBlockedReasonFtraceEvent;
     WriteArgForField(SBR::kPidFieldNumber);
     WriteArgForField(SBR::kIoWaitFieldNumber);
-    WriteArgForField(SBR::kCallerFieldNumber, [this](const Variadic& value) {
-      PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
-      writer_->AppendHexInt(value.uint_value);
-    });
+    WriteArgForField(SBR::kCallerFieldNumber,
+                     &ArgsSerializer::WriteKernelFnValue);
     return;
   } else if (event_name_ == "workqueue_activate_work") {
     using WAW = protos::pbzero::WorkqueueActivateWorkFtraceEvent;
@@ -344,10 +367,7 @@ void ArgsSerializer::SerializeArgs() {
     });
     writer_->AppendString(": function ");
     WriteValueForField(WES::kFunctionFieldNumber,
-                       [this](const Variadic& value) {
-                         PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
-                         writer_->AppendHexInt(value.uint_value);
-                       });
+                       &ArgsSerializer::WriteKernelFnValue);
     return;
   } else if (event_name_ == "workqueue_execute_end") {
     using WE = protos::pbzero::WorkqueueExecuteEndFtraceEvent;
@@ -364,10 +384,8 @@ void ArgsSerializer::SerializeArgs() {
       PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
       writer_->AppendHexInt(value.uint_value);
     });
-    WriteArgForField(WQW::kFunctionFieldNumber, [this](const Variadic& value) {
-      PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
-      writer_->AppendHexInt(value.uint_value);
-    });
+    WriteArgForField(WQW::kFunctionFieldNumber,
+                     &ArgsSerializer::WriteKernelFnValue);
     WriteArgForField(WQW::kWorkqueueFieldNumber, [this](const Variadic& value) {
       PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
       writer_->AppendHexInt(value.uint_value);

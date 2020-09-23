@@ -154,6 +154,7 @@ class FtraceParser {
   const StringId gpu_mem_total_proc_desc_id_;
   const StringId sched_blocked_reason_id_;
   const StringId io_wait_id_;
+  const StringId function_id_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).

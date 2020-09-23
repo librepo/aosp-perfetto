@@ -64,6 +64,19 @@ using protozero::ProtoDecoder;
 const uint32_t kKthreaddPid = 2;
 const char kKthreaddName[] = "kthreadd";
 
+struct FtraceEventAndFieldId {
+  uint32_t event_id;
+  uint32_t field_id;
+};
+
+// Contains a list of all the proto fields in ftrace events which represent
+// kernel functions. This list is used to convert the iids in these fields to
+// proper kernel symbols.
+constexpr auto kKernelFunctionFields =
+    std::array<FtraceEventAndFieldId, 1>{FtraceEventAndFieldId{
+        protos::pbzero::FtraceEvent::kSchedBlockedReasonFieldNumber,
+        protos::pbzero::SchedBlockedReasonFtraceEvent::kCallerFieldNumber}};
+
 }  // namespace
 
 FtraceParser::FtraceParser(TraceProcessorContext* context)
@@ -99,7 +112,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
           "Total GPU memory used by this process")),
       sched_blocked_reason_id_(
           context->storage->InternString("sched_blocked_reason")),
-      io_wait_id_(context->storage->InternString("io_wait")) {
+      io_wait_id_(context->storage->InternString("io_wait")),
+      function_id_(context->storage->InternString("Function")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -537,14 +551,36 @@ void FtraceParser::ParseTypedFtraceToRaw(uint32_t ftrace_id,
   auto inserter = context_->args_tracker->AddArgsTo(id);
 
   for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
-    if (PERFETTO_UNLIKELY(fld.id() >= kMaxFtraceEventFields)) {
+    uint16_t field_id = fld.id();
+    if (PERFETTO_UNLIKELY(field_id >= kMaxFtraceEventFields)) {
       PERFETTO_DLOG(
           "Skipping ftrace arg - proto field id is too large (%" PRIu16 ")",
-          fld.id());
+          field_id);
       continue;
     }
-    ProtoSchemaType type = m->fields[fld.id()].type;
-    StringId name_id = message_strings.field_name_ids[fld.id()];
+
+    ProtoSchemaType type = m->fields[field_id].type;
+    StringId name_id = message_strings.field_name_ids[field_id];
+
+    // Check if this field represents a kernel function.
+    auto it = std::find_if(
+        kKernelFunctionFields.begin(), kKernelFunctionFields.end(),
+        [ftrace_id, field_id](const FtraceEventAndFieldId& ev) {
+          return ev.event_id == ftrace_id && ev.field_id == field_id;
+        });
+    if (it != kKernelFunctionFields.end()) {
+      PERFETTO_CHECK(type == ProtoSchemaType::kUint64);
+
+      // TODO(lalitm): implement this once the parent patch is ready.
+      // auto* interned_string = seq_state->LookupInternedMessage<
+      //     protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+      //     protos::pbzero::InternedString>(caller_iid);
+      // StringId str_id = context_->storage->InternString(
+      //   base::StringView(interned_string->str()));
+      // inserter.AddArg(name_id, Variadic::String(str_id));
+      // return;
+    }
+
     switch (type) {
       case ProtoSchemaType::kInt32:
       case ProtoSchemaType::kInt64:
@@ -1185,6 +1221,16 @@ void FtraceParser::ParseSchedBlockedReason(int64_t timestamp,
 
   auto args_tracker = context_->args_tracker->AddArgsTo(id);
   args_tracker.AddArg(io_wait_id_, Variadic::Boolean(evt.io_wait()));
+
+  // TODO(lalitm): add this code in.
+  // uint32_t caller_iid = static_cast<uint32_t>(sbr.caller());
+  // auto* interned_string = seq_state->LookupInternedMessage<
+  //     protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
+  //     protos::pbzero::InternedString>(caller_iid);
+  // StringId str_id = context_->storage->InternString(
+  //   base::StringView(interned_string->str()));
+  // inserter.AddArg(name_id, Variadic::String(str_id));
+  // args_tracker.AddArg(function_id_, Variadic::String());
 }
 
 }  // namespace trace_processor
