@@ -16,6 +16,29 @@
       "revId": "cba55cb85cba3598e689bffba2800ce72689d0b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9778ea91_8f4d59eb",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-23T15:42:56Z",
+      "side": 1,
+      "message": "Document what this means now (because it is sometimes used with -1).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "cba55cb85cba3598e689bffba2800ce72689d0b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
