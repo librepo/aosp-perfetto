@@ -87,7 +87,7 @@ export abstract class Engine {
    * Shorthand for sending a SQL query to the engine.
    * Deals with {,un}marshalling of request/response args.
    */
-  async query(sqlQuery: string, userQuery = false): Promise<RawQueryResult> {
+  async query(sqlQuery: string, throwError = true): Promise<RawQueryResult> {
     this.loadingTracker.beginLoading();
     try {
       const args = new RawQueryArgs();
@@ -96,12 +96,22 @@ export abstract class Engine {
       const argsEncoded = RawQueryArgs.encode(args).finish();
       const respEncoded = await this.rawQuery(argsEncoded);
       const result = RawQueryResult.decode(respEncoded);
-      if (!result.error || userQuery) return result;
+      if (!result.error || !throwError) return result;
       // Query failed, throw an error since it was not a user query
       throw new Error(`Query error "${sqlQuery}": ${result.error}`);
     } finally {
       this.loadingTracker.endLoading();
     }
+  }
+
+  // This method is for noncritical queries that shouldn't throw an error
+  // on failure. The caller must handle the failure.
+  async uncheckedQuery(sqlQuery: string): Promise<RawQueryResult> {
+    const result = await this.query(sqlQuery, false);
+    if (result.error) {
+      console.error(`Query error "${sqlQuery}": ${result.error}`);
+    }
+    return result;
   }
 
   /**

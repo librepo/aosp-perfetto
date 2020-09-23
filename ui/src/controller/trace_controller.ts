@@ -468,7 +468,10 @@ export class TraceController extends Controller<States> {
       // We don't care about the actual result of metric here as we are just
       // interested in the annotation tracks.
       const metricResult = await engine.computeMetric([metric]);
-      assertTrue(metricResult.error.length === 0);
+      if (metricResult.error.length !== 0) {
+        console.error(`Metric error: ${metricResult.error}`);
+        continue;
+      }
 
       const exists = await engine.query(
           `SELECT name FROM sqlite_master WHERE (type='table' OR type='view')
@@ -476,8 +479,10 @@ export class TraceController extends Controller<States> {
       if (exists.numRecords === 0) continue;
 
       this.updateStatus(`Inserting data for ${metric} metric`);
-      const result = await engine.query(`
+      const result = await engine.uncheckedQuery(`
         SELECT * FROM ${metric}_event LIMIT 1`);
+
+      if (result.error) continue;
 
       const hasSliceName =
           result.columnDescriptors.some(x => x.name === 'slice_name');
@@ -487,7 +492,7 @@ export class TraceController extends Controller<States> {
       const upidColumnSelect = hasUpid ? 'upid' : '0 AS upid';
       const upidColumnWhere = hasUpid ? 'upid' : '0';
       if (hasSliceName && hasDur) {
-        await engine.query(`
+        await engine.uncheckedQuery(`
           INSERT INTO annotation_slice_track(name, __metric_name, upid)
           SELECT DISTINCT
             track_name,
@@ -496,7 +501,7 @@ export class TraceController extends Controller<States> {
           FROM ${metric}_event
           WHERE track_type = 'slice'
         `);
-        await engine.query(`
+        await engine.uncheckedQuery(`
           INSERT INTO annotation_slice(track_id, ts, dur, depth, cat, name)
           SELECT
             t.id AS track_id,
@@ -514,13 +519,14 @@ export class TraceController extends Controller<States> {
 
       const hasValue = result.columnDescriptors.some(x => x.name === 'value');
       if (hasValue) {
-        const minMax = await engine.query(`
+        const minMax = await engine.uncheckedQuery(`
           SELECT MIN(value) as min_value, MAX(value) as max_value
           FROM ${metric}_event
           WHERE ${upidColumnWhere} != 0`);
+        if (minMax.error) continue;
         const min = minMax.columns[0].longValues![0];
         const max = minMax.columns[1].longValues![0];
-        await engine.query(`
+        await engine.uncheckedQuery(`
           INSERT INTO annotation_counter_track(
             name, __metric_name, min_value, max_value, upid)
           SELECT DISTINCT
@@ -532,7 +538,7 @@ export class TraceController extends Controller<States> {
           FROM ${metric}_event
           WHERE track_type = 'counter'
         `);
-        await engine.query(`
+        await engine.uncheckedQuery(`
           INSERT INTO annotation_counter(id, track_id, ts, value)
           SELECT
             -1 as id,
