@@ -363,12 +363,13 @@ void ProtoTraceParser::ParseDeobfuscationMapping(int64_t,
   if (deobfuscation_mapping.package_name().size == 0)
     return;
 
-  StringPool::Id package_name_id;
   auto opt_package_name_id = context_->storage->string_pool().GetId(
       deobfuscation_mapping.package_name());
   if (!opt_package_name_id)
     return;
-  package_name_id = *opt_package_name_id;
+  StringPool::Id package_name_id = *opt_package_name_id;
+
+  auto opt_jit_cache_id = context_->storage->string_pool().GetId("jit-cache");
 
   for (auto class_it = deobfuscation_mapping.obfuscated_classes(); class_it;
        ++class_it) {
@@ -385,12 +386,24 @@ void ProtoTraceParser::ParseDeobfuscationMapping(int64_t,
       std::string merged_deobfuscated =
           FullyQualifiedDeobfuscatedName(cls, member);
 
-      const std::vector<tables::StackProfileFrameTable::Id>* frames =
+      std::vector<tables::StackProfileFrameTable::Id> frames;
+      const std::vector<tables::StackProfileFrameTable::Id>* pkg_frames =
           context_->global_stack_profile_tracker->JavaFramesForName(
               {*merged_obfuscated_id, package_name_id});
-      if (!frames)
-        continue;
-      for (tables::StackProfileFrameTable::Id frame_id : *frames) {
+
+      if (pkg_frames) {
+        frames.insert(frames.end(), pkg_frames->begin(), pkg_frames->end());
+      }
+      if (opt_jit_cache_id) {
+        const std::vector<tables::StackProfileFrameTable::Id>* jit_frames =
+            context_->global_stack_profile_tracker->JavaFramesForName(
+                {*merged_obfuscated_id, *opt_jit_cache_id});
+        if (jit_frames) {
+          frames.insert(frames.end(), jit_frames->begin(), jit_frames->end());
+        }
+      }
+
+      for (tables::StackProfileFrameTable::Id frame_id : frames) {
         auto* frames_tbl =
             context_->storage->mutable_stack_profile_frame_table();
         frames_tbl->mutable_deobfuscated_name()->Set(

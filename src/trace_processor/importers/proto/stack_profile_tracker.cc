@@ -194,6 +194,11 @@ base::Optional<FrameId> SequenceStackProfileTracker::AddFrame(
                                         base::StringView(*package))};
           context_->global_stack_profile_tracker->InsertJavaFrameForName(
               nip, *cur_id);
+        } else if (mapping_name == "/memfd:jit-cache (deleted)") {
+          NameInPackage nip{str_id,
+                            context_->storage->InternString("jit-cache")};
+          context_->global_stack_profile_tracker->InsertJavaFrameForName(
+              nip, *cur_id);
         }
       }
     }
