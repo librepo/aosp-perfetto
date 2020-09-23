@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bda7a438_c215b3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:25:08Z",
+      "side": 1,
+      "message": "Thanks! Addressed comments.",
+      "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc7bb272_65b0d4c1",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:25:08Z",
+      "side": 1,
+      "message": "New in latest patchset: Added this namespace.",
+      "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7852f23_b2a7cb3e",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:25:08Z",
+      "side": 1,
+      "message": "New in latest patchset: Added this enum to make things more readable (go/totw/94)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
