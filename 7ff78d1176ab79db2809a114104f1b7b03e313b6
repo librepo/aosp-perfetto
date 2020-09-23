@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6061b56e_8d752c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-23T16:57:31Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "02428839_7232efcd",
+      "revId": "7ff78d1176ab79db2809a114104f1b7b03e313b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4692930_826291bd",
         "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "7ff78d1176ab79db2809a114104f1b7b03e313b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9112e902_7db82710",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-23T16:57:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4692930_826291bd",
+      "range": {
+        "startLine": 197,
+        "startChar": 19,
+        "endLine": 197,
+        "endChar": 62
+      },
+      "revId": "7ff78d1176ab79db2809a114104f1b7b03e313b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
