@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1a64a0_f84a226a",
+        "filename": "src/trace_processor/metrics/chrome/test_chrome_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T16:35:13Z",
+      "side": 1,
+      "message": "This is not the standard android copyright, any reason why it isn\u0027t?\n\nShouldn\u0027t it be\n\n```\n--\n-- Copyright 2020 The Android Open Source Project\n--\n-- Licensed under the Apache License, Version 2.0 (the \"License\");\n-- you may not use this file except in compliance with the License.\n-- You may obtain a copy of the License at\n--\n--     https://www.apache.org/licenses/LICENSE-2.0\n--\n-- Unless required by applicable law or agreed to in writing, software\n-- distributed under the License is distributed on an \"AS IS\" BASIS,\n-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n-- See the License for the specific language governing permissions and\n-- limitations under the License.\n``\n\nI suppose they both point to apache v2 just seems strange to be different.",
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be1b5749_22e474d3",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T16:35:13Z",
+      "side": 1,
+      "message": "optional: A switch statement might be more readable here.",
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e96e4b5a_6e711c71",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T16:35:13Z",
+      "side": 1,
+      "message": "nit update comment. sounds like this comment was before it became a enum?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
