@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70488304_0b9c1029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-23T14:06:06Z",
+      "side": 1,
+      "message": "Thanks for everyone\u0027s effort and feedback here! I believe this CL should be complete now, its merge depending on the suggested feature detection CL (I will land them together as suggested).",
+      "revId": "f642097e31b446b21828e3f5d3b1b875fe2caae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

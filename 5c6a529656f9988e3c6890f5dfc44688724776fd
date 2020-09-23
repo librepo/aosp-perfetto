@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "18b5e736_f2216164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-23T14:06:06Z",
+      "side": 1,
+      "message": "Thank you both for the suggestions of how to do this and for the rationale! I will implement the agreed upon solution in a follow-up CL (without submitting this one yet).",
+      "parentUuid": "b1bcb980_d1e55a8e",
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e89d31c_3ac1bb2d",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 14
@@ -305,6 +323,30 @@
       "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e397603_973f727f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-09-23T14:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a21f83_e86d3314",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 329,
+        "endChar": 0
+      },
+      "revId": "5c6a529656f9988e3c6890f5dfc44688724776fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
