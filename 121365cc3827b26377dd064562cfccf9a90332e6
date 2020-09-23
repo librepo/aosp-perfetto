@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "44b690d1_97bb1300",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T17:17:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc7bb272_65b0d4c1",
+      "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7852f23_b2a7cb3e",
         "filename": "src/trace_processor/util/protozero_to_text.h",
         "patchSetId": 3
@@ -56,6 +74,30 @@
       "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e58268e4_b2348988",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T17:17:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7852f23_b2a7cb3e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "121365cc3827b26377dd064562cfccf9a90332e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
