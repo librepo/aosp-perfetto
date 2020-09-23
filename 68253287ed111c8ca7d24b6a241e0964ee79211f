@@ -16,6 +16,75 @@
       "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e096d0b_7907484e",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T17:26:15Z",
+      "side": 1,
+      "message": "I think adding this new method is a great change!\nI\u0027m wondering if it might make sense now to implement query in terms of uncheckedQuery. At the moment that there are two ways to do an uncheckedQuery, you either pass throwError \u003d false to query() or call uncheckedQuery.\n\nIf instead query was something like:\n\n  query(sqlQuery) {\n    const result \u003d await this.uncheckedQuery(sqlQuery);\n    if (result.error) {\n      console.error(`Query error \"${sqlQuery}\": ${result.error}`);\n    }\n    return result;\n  }\n\nI think you could get rid of throwError \u003d true completely and callers wouldn\u0027t be able to get it wrong.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce99c6aa_0f28e360",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T17:26:15Z",
+      "side": 1,
+      "message": "Rather than having to individually write some error handling for each unchecked query we do below in the metrics code I\u0027m wondering if it would be simpler to do something like:\n\n  for (const metric of [...]) {\n    try {\n      await this.computeMetric(metric);\n    } catch (e) {\n      if (e instanceof QueryError*) {\n        console.error(`Metric error: ${metricResult.error}`);\n      } else {\n        // Error in our typescript:\n        throw e;\n      }\n    }\n  }\n\nthat way people can put whatever in the computeMetric function and we\u0027ll gracefully handle any query exceptions.\n\n*We would have to make the exception query() throws a subclass.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4fbf72_9b821d52",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-23T17:26:15Z",
+      "side": 1,
+      "message": "Should we check if this (and below) failed? Would be nice if we could show something on the UI, otherwise I worry these will break and it will take us a while to notice.",
+      "range": {
+        "startLine": 529,
+        "startChar": 8,
+        "endLine": 529,
+        "endChar": 37
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
