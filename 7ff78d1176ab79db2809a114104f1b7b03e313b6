@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02428839_7232efcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-09-23T16:43:28Z",
+      "side": 1,
+      "message": "Thanks! Maybe add a test for this special case?",
+      "revId": "7ff78d1176ab79db2809a114104f1b7b03e313b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4692930_826291bd",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-09-23T16:43:28Z",
+      "side": 1,
+      "message": "Should this be a bit more liberal?",
+      "range": {
+        "startLine": 197,
+        "startChar": 19,
+        "endLine": 197,
+        "endChar": 62
+      },
+      "revId": "7ff78d1176ab79db2809a114104f1b7b03e313b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
