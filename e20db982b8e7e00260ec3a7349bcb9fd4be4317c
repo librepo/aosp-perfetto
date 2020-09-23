@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c54fee4_72e8f9e5",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-23T08:11:07Z",
+      "side": 1,
+      "message": "nit: i think this could be uid_t instead.",
+      "range": {
+        "startLine": 3328,
+        "startChar": 7,
+        "endLine": 3328,
+        "endChar": 10
+      },
+      "revId": "e20db982b8e7e00260ec3a7349bcb9fd4be4317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330f9d89_e0d4692e",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3333,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-23T08:11:07Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 3333,
+        "startChar": 7,
+        "endLine": 3333,
+        "endChar": 10
+      },
+      "revId": "e20db982b8e7e00260ec3a7349bcb9fd4be4317c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
