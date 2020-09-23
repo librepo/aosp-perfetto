@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b3f1784f_90320bdd",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-23T16:37:42Z",
+      "side": 1,
+      "message": "Well I think this comes down to that for v2 this is the slice category. This is really the same problem as the flow name/slice name.\n\nWe should say slice category perhaps? And than for v1 flows append two new columns of flow category and slice category?",
+      "parentUuid": "072fb1ca_d95661f6",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a833a4d_a5dfb60f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 1
