@@ -42,7 +42,7 @@
 SELECT RUN_METRIC('android/android_cpu_agg.sql');
 SELECT RUN_METRIC('android/power_profile_data.sql');
 
-CREATE VIEW device AS
+CREATE VIEW IF NOT EXISTS device AS
 WITH
   after_first_slash(str) AS (
       SELECT SUBSTR(str_value, INSTR(str_value, '/') + 1)
@@ -55,7 +55,7 @@ WITH
   )
 SELECT str AS name FROM before_second_slash;
 
-CREATE VIEW power_view AS
+CREATE VIEW IF NOT EXISTS power_view AS
 SELECT
   cpu_freq_view.cpu AS cpu,
   ts,
@@ -70,10 +70,10 @@ JOIN power_profile ON (
 
 -- utid = 0 is a reserved value used to mark sched slices where CPU was idle.
 -- It doesn't correspond to any real thread.
-CREATE VIEW sched_real_threads AS
+CREATE VIEW IF NOT EXISTS sched_real_threads AS
 SELECT *
 FROM sched
 WHERE utid != 0;
 
-CREATE VIRTUAL TABLE power_per_thread
+CREATE VIRTUAL TABLE IF NOT EXISTS power_per_thread
 USING SPAN_LEFT_JOIN(sched_real_threads PARTITIONED cpu, power_view PARTITIONED cpu);
