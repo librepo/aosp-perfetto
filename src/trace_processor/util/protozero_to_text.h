@@ -24,15 +24,29 @@
 namespace perfetto {
 namespace trace_processor {
 
+class DescriptorPool;
+
 // Given a protozero message |protobytes| which is of fully qualified name
-// |type|. We will convert this into a text proto format string.
+// |type| within TrackEvent proto messages, we will convert this into a text
+// proto format string.
 //
-// DebugProtozeroToText will use new lines between fields, and
-// ShortDebugProtozeroToText will use only a single space.
-std::string DebugProtozeroToText(const std::string& type,
-                                 protozero::ConstBytes protobytes);
-std::string ShortDebugProtozeroToText(const std::string& type,
-                                      protozero::ConstBytes protobytes);
+// DebugTrackEventProtozeroToText will use new lines between fields, and
+// ShortDebugTrackEventProtozeroToText will use only a single space.
+std::string DebugTrackEventProtozeroToText(const std::string& type,
+                                           protozero::ConstBytes protobytes);
+std::string ShortDebugTrackEventProtozeroToText(
+    const std::string& type,
+    protozero::ConstBytes protobytes);
+
+// Given a protozero message |protobytes| which is of fully qualified name
+// |type|, convert this into a text proto format string. All types used
+// in message definition of |type| must be available in |pool|. If
+// |include_new_lines| is true, new lines will be used between fields, otherwise
+// only a space will be used.
+std::string ProtozeroToText(DescriptorPool* pool,
+                            const std::string& type,
+                            protozero::ConstBytes protobytes,
+                            bool include_new_lines);
 
 // Allow the conversion from a protozero enum to a string. The template is just
 // to allow easy enum passing since we will do the explicit cast to a int32_t

@@ -36,13 +36,14 @@ TEST(ProtozeroToTextTest, TrackEventBasic) {
   msg->set_track_uuid(4);
   msg->set_timestamp_delta_us(3);
   auto binary_proto = msg.SerializeAsArray();
-  EXPECT_EQ("track_uuid: 4\ntimestamp_delta_us: 3",
-            DebugProtozeroToText(".perfetto.protos.TrackEvent",
-                                 protozero::ConstBytes{binary_proto.data(),
-                                                       binary_proto.size()}));
+  EXPECT_EQ(
+      "track_uuid: 4\ntimestamp_delta_us: 3",
+      DebugTrackEventProtozeroToText(
+          ".perfetto.protos.TrackEvent",
+          protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
   EXPECT_EQ(
       "track_uuid: 4 timestamp_delta_us: 3",
-      ShortDebugProtozeroToText(
+      ShortDebugTrackEventProtozeroToText(
           ".perfetto.protos.TrackEvent",
           protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
 }
@@ -60,7 +61,8 @@ TEST(ProtozeroToTextTest, TrackEventNestedMsg) {
   msg->set_timestamp_delta_us(3);
   auto binary_proto = msg.SerializeAsArray();
 
-  EXPECT_EQ(R"(track_uuid: 4
+  EXPECT_EQ(
+      R"(track_uuid: 4
 cc_scheduler_state: {
   deadline_us: 7
   state_machine: {
@@ -71,15 +73,15 @@ cc_scheduler_state: {
   observing_begin_frame_source: true
 }
 timestamp_delta_us: 3)",
-            DebugProtozeroToText(".perfetto.protos.TrackEvent",
-                                 protozero::ConstBytes{binary_proto.data(),
-                                                       binary_proto.size()}));
+      DebugTrackEventProtozeroToText(
+          ".perfetto.protos.TrackEvent",
+          protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
 
   EXPECT_EQ(
       "track_uuid: 4 cc_scheduler_state: { deadline_us: 7 state_machine: { "
       "minor_state: { commit_count: 8 } } observing_begin_frame_source: true } "
       "timestamp_delta_us: 3",
-      ShortDebugProtozeroToText(
+      ShortDebugTrackEventProtozeroToText(
           ".perfetto.protos.TrackEvent",
           protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
 }
@@ -89,14 +91,16 @@ TEST(ProtozeroToTextTest, TrackEventEnumNames) {
   protozero::HeapBuffered<TrackEvent> msg{kChunkSize, kChunkSize};
   msg->set_type(TrackEvent::TYPE_SLICE_BEGIN);
   auto binary_proto = msg.SerializeAsArray();
-  EXPECT_EQ("type: TYPE_SLICE_BEGIN",
-            DebugProtozeroToText(".perfetto.protos.TrackEvent",
-                                 protozero::ConstBytes{binary_proto.data(),
-                                                       binary_proto.size()}));
-  EXPECT_EQ("type: TYPE_SLICE_BEGIN",
-            DebugProtozeroToText(".perfetto.protos.TrackEvent",
-                                 protozero::ConstBytes{binary_proto.data(),
-                                                       binary_proto.size()}));
+  EXPECT_EQ(
+      "type: TYPE_SLICE_BEGIN",
+      DebugTrackEventProtozeroToText(
+          ".perfetto.protos.TrackEvent",
+          protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
+  EXPECT_EQ(
+      "type: TYPE_SLICE_BEGIN",
+      DebugTrackEventProtozeroToText(
+          ".perfetto.protos.TrackEvent",
+          protozero::ConstBytes{binary_proto.data(), binary_proto.size()}));
 }
 
 TEST(ProtozeroToTextTest, EnumToString) {
