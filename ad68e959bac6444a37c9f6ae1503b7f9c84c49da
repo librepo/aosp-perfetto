@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9dd605f2_4173fbcf",
+        "filename": "src/trace_processor/metrics/chrome/test_chrome_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:49:26Z",
+      "side": 1,
+      "message": "Done. I think I copied it off a very old sql file.",
+      "parentUuid": "6d1a64a0_f84a226a",
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be1b5749_22e474d3",
         "filename": "src/trace_processor/rpc/rpc.cc",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a730d05_31852e68",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be1b5749_22e474d3",
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "add6ef73_105a1181",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-23T16:49:26Z",
+      "side": 1,
+      "message": "Done, thanks for catching!",
+      "parentUuid": "e96e4b5a_6e711c71",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "ad68e959bac6444a37c9f6ae1503b7f9c84c49da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
