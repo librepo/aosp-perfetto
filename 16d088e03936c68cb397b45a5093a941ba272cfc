@@ -19,6 +19,69 @@
     },
     {
       "key": {
+        "uuid": "e69ffe31_b590e7ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "Overall looks good - some comments below.",
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "491e61ce_2e6513e4",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "nit: I\u0027d maybe call this ComputeMetricText - Formatted doesn\u0027t quite feel right to me as a name.",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76035366_d8e67ca3",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "I\u0027d make clear this is binary protobuf in this name.",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 9
+      },
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bef464f3_f4abdf4d",
         "filename": "protos/perfetto/trace_processor/trace_processor.proto",
         "patchSetId": 2
@@ -36,6 +99,52 @@
     },
     {
       "key": {
+        "uuid": "e020be81_02ef22bf",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "nit: textproto for consistency.",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b842c042_2e8457bc",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "I\u0027d maybe call this metrics_text and reuse this for both json and textproto for consistency with the underlying API method.",
+      "range": {
+        "startLine": 164,
+        "startChar": 11,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f81eade_0a27bdc6",
         "filename": "src/trace_processor/util/protozero_to_text.cc",
         "patchSetId": 2
@@ -50,6 +159,64 @@
       "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0e55cba_ceed1d85",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "I\u0027d prefer to make this a hard error for now isntead of silently making it a string. A bytes field is unlikely to produce valid utf8 and we\u0027d end up getting obscure errors somewhere else inn the pipeline rather than the more obvious place here.",
+      "parentUuid": "8f81eade_0a27bdc6",
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17de769e_de0883f2",
+        "filename": "src/trace_processor/util/protozero_to_text.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "I thinkn this can be const DescriptorPool\u0026 - you shouldn\u0027t need to modify the pool.",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 48
+      },
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41a6e7a4_36336193",
+        "filename": "src/trace_processor/util/protozero_to_text_unittests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-23T12:15:39Z",
+      "side": 1,
+      "message": "Can we add a test here for the ProtozeroToText function?",
+      "revId": "16d088e03936c68cb397b45a5093a941ba272cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
