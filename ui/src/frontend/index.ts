@@ -202,6 +202,11 @@ class FrontendApi {
     this.redraw();
   }
 
+  publishMetricError(error: string) {
+    globals.setMetricError(error);
+    this.redraw();
+  }
+
   publishAggregateData(args: {data: AggregateData, kind: string}) {
     globals.setAggregateData(args.kind, args.data);
     this.redraw();
