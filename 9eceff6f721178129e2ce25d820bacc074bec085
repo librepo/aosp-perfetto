@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "111448d4_9bf4691b",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-24T13:47:58Z",
+      "side": 1,
+      "message": "Do we want all letters here?",
+      "range": {
+        "startLine": 288,
+        "startChar": 44,
+        "endLine": 288,
+        "endChar": 54
+      },
+      "revId": "9eceff6f721178129e2ce25d820bacc074bec085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb27f94_4261f08c",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-24T13:47:58Z",
+      "side": 1,
+      "message": "Is this because of the Math.trunc above? Otherwise this is \u003d maxWidth.",
+      "range": {
+        "startLine": 413,
+        "startChar": 23,
+        "endLine": 413,
+        "endChar": 45
+      },
+      "revId": "9eceff6f721178129e2ce25d820bacc074bec085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
