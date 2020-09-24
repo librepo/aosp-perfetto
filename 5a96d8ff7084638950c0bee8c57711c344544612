@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "b4250834_e52585fa",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T10:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a54e6b7_e408c5c1",
+      "range": {
+        "startLine": 54,
+        "startChar": 29,
+        "endLine": 54,
+        "endChar": 34
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "caa0aa13_ce99d0f1",
         "filename": "ui/src/controller/permalink_controller.ts",
         "patchSetId": 1
@@ -70,6 +94,30 @@
       "writtenOn": "2020-09-23T14:27:28Z",
       "side": 1,
       "message": "Is it possible to surface this to the user via     PermalinkController.updateStatus(...);?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f3659cf_d609ac6b",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T10:42:30Z",
+      "side": 1,
+      "message": "Done - However it is not visible for long enough for the user to read. How important do you think it is that the users knows what has happened? I could add some kind of pop-up if necessary.",
+      "parentUuid": "caa0aa13_ce99d0f1",
       "range": {
         "startLine": 146,
         "startChar": 0,
@@ -102,6 +150,30 @@
       "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37af4b3a_ef279ddb",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T10:42:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf2d50d_154d71a8",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "5a96d8ff7084638950c0bee8c57711c344544612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
