@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cb87c1a_1bbe54ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-24T13:01:23Z",
+      "side": 1,
+      "message": "ptal, thanks!\n\nBefore the whole stack of cls:\nhttps://screenshot.googleplex.com/4TSsf8m3NWfaqFQ\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20200924104016--cls-1434145-2--ui-clang-x86_64-release/ui/index.html#!/viewer\n\nAfter the whole stack of cls:\nhttps://screenshot.googleplex.com/4qYPuWttfdWtwCv\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20200924121131--cls-1436238-1--ui-clang-x86_64-release/ui/index.html#!/viewer",
+      "revId": "edcbee6289b04102fdc7ebca74fc35f67eee8d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
