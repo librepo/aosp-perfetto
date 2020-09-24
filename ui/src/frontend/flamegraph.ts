@@ -333,7 +333,7 @@ export class Flamegraph {
     this.hoveredCallsite = undefined;
   }
 
-  onMouseClick({x, y}: {x: number, y: number}): CallsiteInfo|undefined {
+  getCallsite({x, y}: {x: number, y: number}): CallsiteInfo|undefined {
     const clickedCallsite = this.findSelectedCallsite(x, y);
     // TODO(b/148596659): Allow to expand [merged] callsites. Currently,
     // this expands to the biggest of the nodes that were merged, which
