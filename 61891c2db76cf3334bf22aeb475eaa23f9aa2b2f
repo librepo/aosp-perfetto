@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8b1da4_407e049f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-24T14:55:31Z",
+      "side": 1,
+      "message": "lgtm % one thing",
+      "revId": "61891c2db76cf3334bf22aeb475eaa23f9aa2b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d0d0e6a_fcd41a02",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-24T14:55:31Z",
+      "side": 1,
+      "message": "This will be called on every draw of the ui which could be quite a lot, maybe this should go in publishMetricError instead?",
+      "revId": "61891c2db76cf3334bf22aeb475eaa23f9aa2b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
