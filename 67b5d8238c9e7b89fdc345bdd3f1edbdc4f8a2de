@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3975ef53_ad03a17b",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T11:54:08Z",
+      "side": 1,
+      "message": "I was talking about the details panel we should have a column and call it slice category and you should display the correct flow based on preceding or following for v2.\n\nFor v1 we should consider actually adding a flow category/name column that only shows on V1 flows.\n\nSo \"destination slice category\" \u0026 \"source slice category\"\n\nThe old UI filtered chooses the source slice category for the \"category\" in the details panel: https://screenshot.googleplex.com/98iTRsPLuFZP8ye and for filtering: https://screenshot.googleplex.com/Y3rwWvMMpQBhu7n\n\nBut currently we can\u0027t \"select\" a flow so don\u0027t have to make this choice yet.\n\nI think we should try to display the data as it is, if we can. We\u0027ll just have to make a judgement call if we need a flow category but I don\u0027t think we currently need it.",
+      "parentUuid": "bcd78480_ac985d04",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a833a4d_a5dfb60f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 1
