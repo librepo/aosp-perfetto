@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2f8c965_776b75cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T16:27:35Z",
+      "side": 1,
+      "message": "I needed this for my own thing, and I know you guys are looking at this you might want to use this metric rather than querying slice.",
+      "revId": "55827ebe97741377f8e1071025bcad163ba0e26b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
