@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe6d167d_3cebd801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T14:19:53Z",
+      "side": 1,
+      "message": "We only publish one error, so the latest will be displayed. I feel like that is enough to at least show there is a problem. ptal",
+      "revId": "e09fd34b87c5b074759d1c92c0b680dd4b108212",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

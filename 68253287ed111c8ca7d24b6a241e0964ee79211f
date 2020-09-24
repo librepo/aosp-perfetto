@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "bf0e427d_29b1526c",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T14:19:53Z",
+      "side": 1,
+      "message": "I think we still want to throw an error for query() rather than just console.error but yes, this makes sense.",
+      "parentUuid": "1e096d0b_7907484e",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce99c6aa_0f28e360",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 2
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "032a62f5_b24b1a25",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T14:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce99c6aa_0f28e360",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4fbf72_9b821d52",
         "filename": "ui/src/controller/trace_controller.ts",
         "patchSetId": 2
@@ -85,6 +133,30 @@
       "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "679d2ba0_5436d03a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T14:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4fbf72_9b821d52",
+      "range": {
+        "startLine": 529,
+        "startChar": 8,
+        "endLine": 529,
+        "endChar": 37
+      },
+      "revId": "68253287ed111c8ca7d24b6a241e0964ee79211f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
