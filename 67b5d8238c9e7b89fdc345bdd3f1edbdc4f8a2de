@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "bcd78480_ac985d04",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-24T11:04:05Z",
+      "side": 1,
+      "message": "Wait, but for v2 we can access only slice category (there is no category in args as for v1), and we have it for both sides of the flow. Should I merge them?\n\nFlow{ Slice{ cat: A, B} -\u003e Slice {cat: B, C} }\n\nshould we display A,B,C ?",
+      "parentUuid": "b3f1784f_90320bdd",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a833a4d_a5dfb60f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 1
