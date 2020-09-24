@@ -33,6 +33,24 @@
       "revId": "00fa0a948bc42c530b401d44f75e9588a49986d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ddba9f8_04c22737",
+        "filename": "ui/src/controller/permalink_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T13:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad4fdc70_654a9364",
+      "revId": "00fa0a948bc42c530b401d44f75e9588a49986d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
