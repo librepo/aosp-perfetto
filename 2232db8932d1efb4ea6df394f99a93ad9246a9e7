@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94400095_98000d3b",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T11:11:57Z",
+      "side": 1,
+      "message": "Mention that |dir| should not be BOTH.",
+      "revId": "2232db8932d1efb4ea6df394f99a93ad9246a9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23c04764_54efce89",
+        "filename": "test/trace_processor/dynamic/connected_flow.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T11:11:57Z",
+      "side": 1,
+      "message": "nit: INNER JOIN is the default. I believe this can just be JOIN. here and below.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "2232db8932d1efb4ea6df394f99a93ad9246a9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "170180c0_0f90f614",
+        "filename": "test/trace_processor/dynamic/connected_flow_data.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T11:11:57Z",
+      "side": 1,
+      "message": "Can we give these names that make it apparent where they are in the flow? Since there are so many of them could we name them Slice1Flow1 Slice2Flow1, Slice1Flow2 etc?\n\nI believe that should make immediately clear if we ever see a higher number go to a lower number. Obviously with forked you might have to do slice5.1Flow1 if you wanted it to always be obvious.\n\nThen you should be able to look at the out file and go ah there is the bug.",
+      "revId": "2232db8932d1efb4ea6df394f99a93ad9246a9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -70,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "aa194bcb_8315ca2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-24T11:11:57Z",
+      "side": 1,
+      "message": "Just noticed this was marked resolved by me, this should be open until we add docs on the operator-tables.",
+      "parentUuid": "ad4f1345_15bfb506",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3078fa4a_011a600d",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
         "patchSetId": 1
