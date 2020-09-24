@@ -30,6 +30,7 @@ import {
   WasmEngineProxy
 } from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
+
 import {
   CounterAggregationController
 } from './aggregation/counter_aggregation_controller';
@@ -58,6 +59,7 @@ import {
 } from './heap_profile_controller';
 import {LoadingManager} from './loading_manager';
 import {LogsController} from './logs_controller';
+import {MetricsController} from './metrics_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
 import {SearchController} from './search_controller';
 import {
@@ -188,6 +190,7 @@ export class TraceController extends Controller<States> {
         }));
         childControllers.push(
             Child('traceError', TraceErrorController, {engine}));
+        childControllers.push(Child('metrics', MetricsController, {engine}));
         return childControllers;
 
       default:
