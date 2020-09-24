@@ -23,6 +23,7 @@ import {
 } from '../common/flamegraph_util';
 import {HeapProfileFlamegraphViewingOption} from '../common/state';
 import {timeToCode} from '../common/time';
+import {copyToClipboard} from './clipboard';
 
 import {PerfettoMouseEvent} from './events';
 import {Flamegraph, NodeRendering} from './flamegraph';
@@ -91,6 +92,12 @@ export class HeapProfileDetailsPanel extends
             onclick: (e: PerfettoMouseEvent) => {
               if (this.flamegraph !== undefined) {
                 this.onMouseClick({y: e.layerY, x: e.layerX});
+              }
+              return false;
+            },
+            ondblclick: (e: PerfettoMouseEvent) => {
+              if (this.flamegraph !== undefined) {
+                this.onMouseDoubleClick({y: e.layerY, x: e.layerX});
               }
               return false;
             },
@@ -262,15 +269,20 @@ export class HeapProfileDetailsPanel extends
     this.flamegraph.draw(ctx, size.width, size.height, 0, HEADER_HEIGHT, unit);
   }
 
-  onMouseClick({x, y}: {x: number, y: number}): boolean {
-    const expandedCallsite = this.flamegraph.onMouseClick({x, y});
+  onMouseClick({x, y}: {x: number, y: number}): void {
+    const expandedCallsite = this.flamegraph.getCallsite({x, y});
     globals.dispatch(Actions.expandHeapProfileFlamegraph({expandedCallsite}));
-    return true;
   }
 
-  onMouseMove({x, y}: {x: number, y: number}): boolean {
+  onMouseDoubleClick({x, y}: {x: number, y: number}): void {
+    const expandedCallsite = this.flamegraph.getCallsite({x, y});
+    if (expandedCallsite !== undefined && expandedCallsite.name !== undefined) {
+      copyToClipboard(expandedCallsite.name);
+    }
+  }
+
+  onMouseMove({x, y}: {x: number, y: number}): void {
     this.flamegraph.onMouseMove({x, y});
-    return true;
   }
 
   onMouseOut() {
