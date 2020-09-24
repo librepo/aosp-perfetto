@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "01b9802b_75074aad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-24T14:29:13Z",
+      "side": 1,
+      "message": "LGTM % Stephen\u0027s comment and one unresolved one from earlier.",
+      "revId": "2232db8932d1efb4ea6df394f99a93ad9246a9e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94400095_98000d3b",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
         "patchSetId": 6
