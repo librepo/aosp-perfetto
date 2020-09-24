@@ -33,6 +33,24 @@
       "revId": "61891c2db76cf3334bf22aeb475eaa23f9aa2b2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b14149ec_a3a4377a",
+        "filename": "ui/src/frontend/trace_info_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-09-24T15:05:13Z",
+      "side": 1,
+      "message": "Yeah thanks, I did not think that through",
+      "parentUuid": "6d0d0e6a_fcd41a02",
+      "revId": "61891c2db76cf3334bf22aeb475eaa23f9aa2b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
