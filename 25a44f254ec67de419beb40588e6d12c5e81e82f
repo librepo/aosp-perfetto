@@ -16,6 +16,24 @@
       "revId": "25a44f254ec67de419beb40588e6d12c5e81e82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7bba027_0aa17032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-25T12:26:25Z",
+      "side": 1,
+      "message": "Well, it reduces the 60s which we added for random overhead (like writing to the file etc) if you have a long data source stop timeout. So either that was too long without the stop timeout, or we should add the stop timeout here.\n\nIf you see the attached bug, we want to set a quite long data source stop timeout, to give perfetto hprof as much time as it needs to do the dump.",
+      "parentUuid": "52c0fd31_a96da9d6",
+      "revId": "25a44f254ec67de419beb40588e6d12c5e81e82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
