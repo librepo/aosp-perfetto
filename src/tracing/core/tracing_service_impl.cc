@@ -2102,14 +2102,11 @@ void TracingServiceImpl::UnregisterDataSource(ProducerID producer_id,
     for (auto it = ds_instances.begin(); it != ds_instances.end();) {
       if (it->first == producer_id && it->second.data_source_name == name) {
         DataSourceInstanceID ds_inst_id = it->second.instance_id;
-        if (it->second.state != DataSourceInstance::STOPPED) {
-          if (it->second.state != DataSourceInstance::STOPPING)
-            StopDataSourceInstance(producer, &kv.second, &it->second,
-                                   /* disable_immediately = */ false);
-          // Mark the instance as stopped immediately, since we are
-          // unregistering it below.
-          if (it->second.state == DataSourceInstance::STOPPING)
-            NotifyDataSourceStopped(producer_id, ds_inst_id);
+        if (it->second.state == DataSourceInstance::STOPPING) {
+          NotifyDataSourceStopped(producer_id, ds_inst_id);
+        } else if (it->second.state != DataSourceInstance::STOPPED) {
+          StopDataSourceInstance(producer, &kv.second, &it->second,
+                                 /* disable_immediately = */ false);
         }
         it = ds_instances.erase(it);
         removed = true;
