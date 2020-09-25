@@ -16,6 +16,92 @@
       "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5157a28_adbfb749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-25T18:30:42Z",
+      "side": 1,
+      "message": "Seems reasonable - just a comment on the implementation. Also I think you\u0027re going to need to add a line in the android generator to add the descriptor header target there.",
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f89ab68b_f122d67e",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-25T18:30:42Z",
+      "side": 1,
+      "message": "Was this intentional?",
+      "range": {
+        "startLine": 64,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf32fcf_d3b48cc9",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-25T18:30:42Z",
+      "side": 1,
+      "message": "I would just create the pool and add the descriptor here rather than storing in the context. That pool is really for the metrics and nothing else.",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 43
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17cb70b4_c138da40",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-25T18:30:42Z",
+      "side": 1,
+      "message": "not needed anymore?",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 0
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
