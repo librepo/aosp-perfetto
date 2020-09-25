@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18b41cbc_36d6aed2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-25T12:06:44Z",
+      "side": 1,
+      "message": "I\u0027d remove the NB: doesn\u0027t really add anything. Every comment is a note :)",
+      "range": {
+        "startLine": 2114,
+        "startChar": 13,
+        "endLine": 2114,
+        "endChar": 15
+      },
+      "revId": "9225e35f6e17823de4c967bd06c078e30e6db6f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
