@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bce25366_9fb76ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-25T12:29:23Z",
+      "side": 1,
+      "message": "lgtm, though there may be some performance advantages of converting some of the nested queries into joins in the last step. Not sure if we need those though.",
+      "revId": "f079fe7cd9800f4d0840b9086111ea81b3df43ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
