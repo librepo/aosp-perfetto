@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24bc283e_cc75ed38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-25T11:54:05Z",
+      "side": 1,
+      "message": "discussed offline, this is changing the semantic because StopDataSourceInstance() changes the state.\n\nif the DS is in the STARTED state you first hit:\n\n if (it-\u003esecond.state !\u003d DataSourceInstance::STOPPING)\n            StopDataSourceInstance(producer, \u0026kv.second, \u0026it-\u003esecond,\n                                   /* disable_immediately \u003d */ false);\n\nWhich might put it in the STOPPING state\nand thenn immediately you\u0027ll hit the\n          if (it-\u003esecond.state \u003d\u003d DataSourceInstance::STOPPING)\n            NotifyDataSourceStopped(producer_id, ds_inst_id);\n\nSo in some cases this code would force two state evolutions in one go.\nI guess a comment would help but wouln\u0027t change the logic.",
+      "revId": "a39521e49f89dac9214c48fed2fd230229c00cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
