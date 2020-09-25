@@ -16,6 +16,69 @@
       "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e90574fe_029f70d6",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-25T14:43:48Z",
+      "side": 1,
+      "message": "This example query wouldn\u0027t work because slice_id isn\u0027t defined. Could we make a valid one?\n\n```\nSELECT COUNT(*) FROM FOLLOWING_FLOW((SELECT id FROM slice limit 1)); \n```\n\nOr\n\n```\nSELECT flows.* FROM slice JOIN FOLLOWING_FLOW(slice.id) AS flows; \n```",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 74
+      },
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d094426_2461396d",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-25T14:43:48Z",
+      "side": 1,
+      "message": "We don\u0027t need this to be ordered right? Could this be a unordered_set? Though this might not work depending on how well this acts like a integer for hashing...\n\nIf this does work I think unordered_set is a better choice, if it doesn\u0027t no worries probably not worth defining a hash function.",
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebe5eddf_c9c3cbfe",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-25T14:43:48Z",
+      "side": 1,
+      "message": "nit: dir could not ... -\u003e IMPORTANT: dir must not be set to BOTH.\n\nWe check fail if it is.",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
