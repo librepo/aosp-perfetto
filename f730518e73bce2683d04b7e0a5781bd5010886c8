@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "1c3d746a_60cd36d5",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-25T22:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac5756a_61d68852",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74a6ee87_c0b3222b",
         "filename": "ui/src/controller/metrics_controller.ts",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80bc9d4b_8938c875",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-25T22:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74a6ee87_c0b3222b",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "cae096cc_71e547d9",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-25T22:08:50Z",
+      "side": 1,
+      "message": "Publish is probably best. Done. I was feeling lazy and forgot how to make publish work.",
+      "parentUuid": "328fd89d_e5d6c870",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71a1bc6a_dc1c5627",
         "filename": "ui/src/frontend/metrics_page.ts",
         "patchSetId": 2
@@ -102,6 +174,24 @@
       "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f98c2b_5088f836",
+        "filename": "ui/src/frontend/metrics_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-25T22:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a1bc6a_dc1c5627",
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +215,30 @@
       "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56125f15_a1a34cb0",
+        "filename": "ui/src/frontend/metrics_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-25T22:08:50Z",
+      "side": 1,
+      "message": "Ah aosp/1434141 landed yesterday which made metric errors throw in JS and I didn\u0027t rebase. Fixed now.",
+      "parentUuid": "2d87d272_eb1ea169",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
