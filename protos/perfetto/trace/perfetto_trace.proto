@@ -6793,6 +6793,8 @@ message HeapGraphObject {
   // Bytes occupied by this objects.
   optional uint64 self_size = 3;
 
+  optional uint64 reference_field_id_base = 6;
+
   // Indices for InternedData.field_names for the name of the field referring
   // to the object. For Android S+ and for instances of normal classes (e.g.
   // not instances of java.lang.Class or arrays), this is instead set in the
