@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2bfdbf_f2a258c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "Awesome this seems really cool!",
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac5756a_61d68852",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a6ee87_c0b3222b",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you use i here",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328fd89d_e5d6c870",
+        "filename": "ui/src/controller/metrics_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "Should these be published rather than set on the state? Maybe there is a good reason I don\u0027t understand yet.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71a1bc6a_dc1c5627",
+        "filename": "ui/src/frontend/metrics_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d87d272_eb1ea169",
+        "filename": "ui/src/frontend/metrics_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-25T17:58:46Z",
+      "side": 1,
+      "message": "There seems to be some bug around this, if I open the example Android trace I hit the following crash: https://screenshot.googleplex.com/7E4GeWTQa2MX9f8",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 76
+      },
+      "revId": "f730518e73bce2683d04b7e0a5781bd5010886c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
