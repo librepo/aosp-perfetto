@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c0fd31_a96da9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-25T12:24:28Z",
+      "side": 1,
+      "message": "LGTM but i doubt this can cause any bug unless you have a data source stop timeout \u003e 60s ?",
+      "revId": "25a44f254ec67de419beb40588e6d12c5e81e82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
