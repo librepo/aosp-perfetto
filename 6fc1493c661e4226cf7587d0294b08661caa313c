@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0d4ca18b_489feb65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-25T14:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97a58a7_e23f2192",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c48a681a_74b8eadc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -85,6 +103,24 @@
       "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ebaabd_b4eb6d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-25T14:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa194bcb_8315ca2c",
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +240,30 @@
       "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5ba4be_acb993ba",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-25T14:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9cfab4c_0afd5b6d",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "6fc1493c661e4226cf7587d0294b08661caa313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
