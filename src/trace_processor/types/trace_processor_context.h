@@ -48,6 +48,7 @@ class TraceStorage;
 class TrackTracker;
 class JsonTracker;
 class ProtoToArgsTable;
+class DescriptorPool;
 
 class TraceProcessorContext {
  public:
@@ -113,6 +114,8 @@ class TraceProcessorContext {
   std::vector<ProtoImporterModule*> modules_by_field;
   std::vector<std::unique_ptr<ProtoImporterModule>> modules;
   FtraceModule* ftrace_module = nullptr;
+
+  DescriptorPool* pool;
 };
 
 }  // namespace trace_processor
