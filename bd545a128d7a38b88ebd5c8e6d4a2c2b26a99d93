@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "191bab27_f4e25876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-09-28T14:00:14Z",
+      "side": 1,
+      "message": "LGTM thanks for the fix,\n\nregistered_data_sources_ is defined as std::bitset\u003ckMaxDataSources\u003e, so this seems the right thing to do.\n",
+      "revId": "bd545a128d7a38b88ebd5c8e6d4a2c2b26a99d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
