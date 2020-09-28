@@ -16,6 +16,24 @@
       "revId": "b14efd3c9da1f5db4fcd76cc06875529c1df0a5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1a61d8_c1cf397a",
+        "filename": "test/trace_processor/track_event/track_event_chrome_histogram_sample_args.out",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1760251
+      },
+      "writtenOn": "2020-09-28T13:53:13Z",
+      "side": 1,
+      "message": "chrome histogram samples are added into args table here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/args_table_utils.cc;l\u003d44;drc\u003dcce44dc1cb55c77f63f2ebec5e7015b8dc851c82.\n\nHere we have field\u003d\"chrome_histogram_sample\": https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/args_table_utils.cc;l\u003d67;drc\u003dcce44dc1cb55c77f63f2ebec5e7015b8dc851c82.\n\nThen we call InternFieldIntoArgsTable (https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/args_table_utils.cc;l\u003d91;drc\u003dcce44dc1cb55c77f63f2ebec5e7015b8dc851c82) which, as I understand, adds all the fields from the corresponding proto into args table.\n\nTo avoid writing name_iid into args table, we will have to add a custom way of adding ChromeHistogramSample fields into args table. For example, we could remove 28 (corresponding to ChromeHistogramSample) from kReflectFields here https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.h;l\u003d42;drc\u003dcce44dc1cb55c77f63f2ebec5e7015b8dc851c82, this way chrome_histogram_samples won\u0027t be processed and added to args table the generic way, and we can add them manually.\n\nI think, if this field does not affect anything, we should keep it and save the universal logic.",
+      "parentUuid": "ac5fd977_b95b03cc",
+      "revId": "b14efd3c9da1f5db4fcd76cc06875529c1df0a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
