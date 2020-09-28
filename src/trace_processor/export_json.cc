@@ -143,6 +143,10 @@ class JsonExporter {
     if (!status.ok())
       return status;
 
+    status = ExportMemorySnapshotNodes();
+    if (!status.ok())
+      return status;
+
     return util::OkStatus();
   }
 
@@ -1338,6 +1342,169 @@ class JsonExporter {
       }
     }
 
+    return util::OkStatus();
+  }
+
+  util::Status ExportMemorySnapshotNodes() {
+    const auto& snapshot_nodes = storage_->memory_snapshot_node_table();
+    for (uint32_t i = 0; i < snapshot_nodes.row_count(); ++i) {
+      Json::Value event;
+
+      event["path"] = GetNonNullString(storage_, snapshot_nodes.path()[i]);
+      event["size"] = Json::Int64(snapshot_nodes.size()[i]);
+      event["effective_size"] = Json::Int64(snapshot_nodes.effective_size()[i]);
+
+      base::Optional<UniqueTid> legacy_utid;
+
+      event["args"] = args_builder_.GetArgs(snapshot_nodes.arg_set_id()[i]);
+      if (event["args"].isMember(kLegacyEventArgsKey)) {
+        ConvertLegacyFlowEventArgs(event["args"][kLegacyEventArgsKey], &event);
+
+        if (event["args"][kLegacyEventArgsKey].isMember(
+                kLegacyEventPassthroughUtidKey)) {
+          legacy_utid =
+              event["args"][kLegacyEventArgsKey][kLegacyEventPassthroughUtidKey]
+                  .asUInt();
+        }
+        event["args"].removeMember(kLegacyEventArgsKey);
+      }
+
+      const auto& process_snapshots = storage_->process_memory_snapshot_table();
+
+      ProcessMemorySnapshotId process_snapshot_id =
+          snapshot_nodes.process_snapshot_id()[i];
+      uint32_t process_row =
+          *process_snapshots.id().IndexOf(process_snapshot_id);
+      // UniquePid upid = process_snapshots.upid()[process_row];
+      // event["pid"] = Json::UInt(UpidToPid(upid));
+
+      const auto& memory_snapshots = storage_->memory_snapshot_table();
+
+      MemorySnapshotId memory_snapshot_id =
+          process_snapshots.snapshot_id()[process_row];
+      uint32_t memory_row = *memory_snapshots.id().IndexOf(memory_snapshot_id);
+      event["ts"] =
+          Json::Int64(memory_snapshots.timestamp()[memory_row] / 1000);
+      event["detail_level"] = GetNonNullString(
+          storage_, memory_snapshots.detail_level()[memory_row]);
+      TrackId track_id = memory_snapshots.track_id()[memory_row];
+
+      const auto& track_table = storage_->track_table();
+
+      uint32_t track_row = *track_table.id().IndexOf(track_id);
+      auto track_args_id = track_table.source_arg_set_id()[track_row];
+      const Json::Value* track_args = nullptr;
+      bool legacy_chrome_track = false;
+      bool is_child_track = false;
+      if (track_args_id) {
+        track_args = &args_builder_.GetArgs(*track_args_id);
+        legacy_chrome_track = (*track_args)["source"].asString() == "chrome";
+        is_child_track = track_args->isMember("parent_track_id");
+      }
+
+      const auto& thread_track = storage_->thread_track_table();
+      const auto& process_track = storage_->process_track_table();
+
+      auto opt_thread_track_row = thread_track.id().IndexOf(track_id);
+
+      if (opt_thread_track_row && !is_child_track) {
+        // Synchronous (thread) slice or instant event.
+        UniqueTid utid = thread_track.utid()[*opt_thread_track_row];
+        auto pid_and_tid = UtidToPidAndTid(utid);
+        event["pid"] = Json::Int(pid_and_tid.first);
+        event["tid"] = Json::Int(pid_and_tid.second);
+        event["ph"] = "I";
+        event["s"] = "t";
+        writer_.WriteCommonEvent(event);
+      } else if (is_child_track ||
+                 (legacy_chrome_track && track_args->isMember("source_id"))) {
+        // Async event slice.
+        auto opt_process_row = process_track.id().IndexOf(TrackId{track_id});
+        if (legacy_chrome_track) {
+          // Legacy async tracks are always process-associated and have args.
+          PERFETTO_DCHECK(opt_process_row);
+          PERFETTO_DCHECK(track_args);
+          uint32_t upid = process_track.upid()[*opt_process_row];
+          uint32_t exported_pid = UpidToPid(upid);
+          event["pid"] = Json::Int(exported_pid);
+          event["tid"] =
+              Json::Int(legacy_utid ? UtidToPidAndTid(*legacy_utid).second
+                                    : exported_pid);
+
+          // Preserve original event IDs for legacy tracks. This is so that e.g.
+          // memory dump IDs show up correctly in the JSON trace.
+          PERFETTO_DCHECK(track_args->isMember("source_id"));
+          PERFETTO_DCHECK(track_args->isMember("source_id_is_process_scoped"));
+          PERFETTO_DCHECK(track_args->isMember("source_scope"));
+          uint64_t source_id =
+              static_cast<uint64_t>((*track_args)["source_id"].asInt64());
+          std::string source_scope = (*track_args)["source_scope"].asString();
+          if (!source_scope.empty())
+            event["scope"] = source_scope;
+          bool source_id_is_process_scoped =
+              (*track_args)["source_id_is_process_scoped"].asBool();
+          if (source_id_is_process_scoped) {
+            event["id2"]["local"] = PrintUint64(source_id);
+          } else {
+            // Some legacy importers don't understand "id2" fields, so we use
+            // the "usually" global "id" field instead. This works as long as
+            // the event phase is not in {'N', 'D', 'O', '(', ')'}, see
+            // "LOCAL_ID_PHASES" in catapult.
+            event["id"] = PrintUint64(source_id);
+          }
+        } else {
+          if (opt_thread_track_row) {
+            UniqueTid utid = thread_track.utid()[*opt_thread_track_row];
+            auto pid_and_tid = UtidToPidAndTid(utid);
+            event["pid"] = Json::Int(pid_and_tid.first);
+            event["tid"] = Json::Int(pid_and_tid.second);
+            event["id2"]["local"] = PrintUint64(track_id.value);
+          } else if (opt_process_row) {
+            uint32_t upid = process_track.upid()[*opt_process_row];
+            uint32_t exported_pid = UpidToPid(upid);
+            event["pid"] = Json::Int(exported_pid);
+            event["tid"] =
+                Json::Int(legacy_utid ? UtidToPidAndTid(*legacy_utid).second
+                                      : exported_pid);
+            event["id2"]["local"] = PrintUint64(track_id.value);
+          } else {
+            if (legacy_utid) {
+              auto pid_and_tid = UtidToPidAndTid(*legacy_utid);
+              event["pid"] = Json::Int(pid_and_tid.first);
+              event["tid"] = Json::Int(pid_and_tid.second);
+            }
+
+            // Some legacy importers don't understand "id2" fields, so we use
+            // the "usually" global "id" field instead. This works as long as
+            // the event phase is not in {'N', 'D', 'O', '(', ')'}, see
+            // "LOCAL_ID_PHASES" in catapult.
+            event["id"] = PrintUint64(track_id.value);
+          }
+        }
+        event["ph"] = "n";
+        writer_.AddAsyncInstantEvent(event);
+      } else {
+        // Global or process-scoped instant event.
+        PERFETTO_DCHECK(legacy_chrome_track || !is_child_track);
+        // Use "I" instead of "i" phase for backwards-compat with old
+        // consumers.
+        event["ph"] = "I";
+
+        auto opt_process_row = process_track.id().IndexOf(TrackId{track_id});
+        if (opt_process_row.has_value()) {
+          uint32_t upid = process_track.upid()[*opt_process_row];
+          uint32_t exported_pid = UpidToPid(upid);
+          event["pid"] = Json::Int(exported_pid);
+          event["tid"] =
+              Json::Int(legacy_utid ? UtidToPidAndTid(*legacy_utid).second
+                                    : exported_pid);
+          event["s"] = "p";
+        } else {
+          event["s"] = "g";
+        }
+        writer_.WriteCommonEvent(event);
+      }
+    }
     return util::OkStatus();
   }
 
