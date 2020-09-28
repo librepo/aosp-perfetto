@@ -34,6 +34,24 @@
       "revId": "b14efd3c9da1f5db4fcd76cc06875529c1df0a5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06fb9b0_01919333",
+        "filename": "test/trace_processor/track_event/track_event_chrome_histogram_sample_args.out",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-09-28T13:55:53Z",
+      "side": 1,
+      "message": "Thanks for the investigation! Keeping the field SGTM.",
+      "parentUuid": "ec1a61d8_c1cf397a",
+      "revId": "b14efd3c9da1f5db4fcd76cc06875529c1df0a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
