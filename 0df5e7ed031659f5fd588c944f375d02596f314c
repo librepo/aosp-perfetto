@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "738e5ce1_5a584123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019050
+      },
+      "writtenOn": "2020-09-28T18:23:34Z",
+      "side": 1,
+      "message": "I believe Florian is out, so putting on a couple of other owners.",
+      "revId": "0df5e7ed031659f5fd588c944f375d02596f314c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
