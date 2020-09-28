@@ -47,6 +47,11 @@ class ServiceDescriptor;
 class ClientImpl : public Client, public base::UnixSocket::EventListener {
  public:
   ClientImpl(const char* socket_name, bool socket_retry, base::TaskRunner*);
+  ClientImpl(int fd,
+             uint32_t peer_uid,
+             uint32_t peer_pid,
+             bool socket_retry,
+             base::TaskRunner*);
   ~ClientImpl() override;
 
   // Client implementation.

@@ -74,6 +74,21 @@ class PERFETTO_EXPORT ProducerIPCClient {
       std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr,
       ConnectionFlags = ConnectionFlags::kDefault);
 
+  static std::unique_ptr<TracingService::ProducerEndpoint> AdoptConnection(
+      int fd,
+      uint32_t peer_uid,
+      uint32_t peer_pid,
+      Producer*,
+      const std::string& producer_name,
+      base::TaskRunner*,
+      TracingService::ProducerSMBScrapingMode smb_scraping_mode =
+          TracingService::ProducerSMBScrapingMode::kDefault,
+      size_t shared_memory_size_hint_bytes = 0,
+      size_t shared_memory_page_size_hint_bytes = 0,
+      std::unique_ptr<SharedMemory> shm = nullptr,
+      std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr,
+      ConnectionFlags = ConnectionFlags::kDefault);
+
  protected:
   ProducerIPCClient() = delete;
 };

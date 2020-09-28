@@ -219,6 +219,14 @@ class UnixSocket {
                                                     TaskRunner*,
                                                     SockFamily,
                                                     SockType);
+  // Constructs a UnixSocket using the given connected socket.
+  static std::unique_ptr<UnixSocket> AdoptConnected(ScopedFile,
+                                                    uint32_t,
+                                                    uint32_t,
+                                                    EventListener*,
+                                                    TaskRunner*,
+                                                    SockFamily,
+                                                    SockType);
 
   UnixSocket(const UnixSocket&) = delete;
   UnixSocket& operator=(const UnixSocket&) = delete;
@@ -307,6 +315,14 @@ class UnixSocket {
   UnixSocket(EventListener*,
              TaskRunner*,
              ScopedFile,
+             State,
+             SockFamily,
+             SockType);
+  UnixSocket(EventListener*,
+             TaskRunner*,
+             ScopedFile,
+             uint32_t,
+             uint32_t,
              State,
              SockFamily,
              SockType);

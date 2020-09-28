@@ -45,6 +45,17 @@ std::unique_ptr<Client> Client::CreateInstance(const char* socket_name,
   return client;
 }
 
+// static
+std::unique_ptr<Client> Client::CreateInstance(int fd,
+                                               uint32_t peer_uid,
+                                               uint32_t peer_pid,
+                                               bool socket_retry,
+                                               base::TaskRunner* task_runner) {
+  std::unique_ptr<Client> client(
+      new ClientImpl(fd, peer_uid, peer_pid, socket_retry, task_runner));
+  return client;
+}
+
 ClientImpl::ClientImpl(const char* socket_name,
                        bool socket_retry,
                        base::TaskRunner* task_runner)
@@ -53,6 +64,20 @@ ClientImpl::ClientImpl(const char* socket_name,
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
   TryConnect();
+}
+
+ClientImpl::ClientImpl(int fd,
+                       uint32_t peer_uid,
+                       uint32_t peer_pid,
+                       bool socket_retry,
+                       base::TaskRunner* task_runner)
+    : socket_name_(nullptr),
+      socket_retry_(socket_retry),
+      task_runner_(task_runner),
+      weak_ptr_factory_(this) {
+  sock_ = base::UnixSocket::AdoptConnected(
+      base::ScopedFile(fd), peer_uid, peer_pid, this, task_runner_,
+      base::SockFamily::kUnix, base::SockType::kStream);
 }
 
 ClientImpl::~ClientImpl() {

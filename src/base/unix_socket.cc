@@ -507,6 +507,20 @@ std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
                      State::kConnected, sock_family, sock_type));
 }
 
+// static
+std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
+    ScopedFile fd,
+    uint32_t peer_uid,
+    uint32_t peer_pid,
+    EventListener* event_listener,
+    TaskRunner* task_runner,
+    SockFamily sock_family,
+    SockType sock_type) {
+  return std::unique_ptr<UnixSocket>(
+      new UnixSocket(event_listener, task_runner, std::move(fd), peer_uid,
+                     peer_pid, State::kConnected, sock_family, sock_type));
+}
+
 UnixSocket::UnixSocket(EventListener* event_listener,
                        TaskRunner* task_runner,
                        SockFamily sock_family,
@@ -524,7 +538,26 @@ UnixSocket::UnixSocket(EventListener* event_listener,
                        State adopt_state,
                        SockFamily sock_family,
                        SockType sock_type)
-    : event_listener_(event_listener),
+    : UnixSocket(event_listener,
+                 task_runner,
+                 std::move(adopt_fd),
+                 0,
+                 0,
+                 adopt_state,
+                 sock_family,
+                 sock_type) {}
+
+UnixSocket::UnixSocket(EventListener* event_listener,
+                       TaskRunner* task_runner,
+                       ScopedFile adopt_fd,
+                       uint32_t peer_uid,
+                       uint32_t peer_pid,
+                       State adopt_state,
+                       SockFamily sock_family,
+                       SockType sock_type)
+    : peer_uid_(peer_uid),
+      peer_pid_(peer_pid),
+      event_listener_(event_listener),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
   state_ = State::kDisconnected;
@@ -621,6 +654,9 @@ void UnixSocket::DoConnect(const std::string& socket_name) {
 }
 
 void UnixSocket::ReadPeerCredentials() {
+  if (peer_uid_ || peer_pid_)
+    return;
+
   // Peer credentials are supported only on AF_UNIX sockets.
   if (sock_raw_.family() != SockFamily::kUnix)
     return;

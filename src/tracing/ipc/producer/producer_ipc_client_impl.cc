@@ -57,6 +57,29 @@ std::unique_ptr<TracingService::ProducerEndpoint> ProducerIPCClient::Connect(
           std::move(shm_arbiter), conn_flags));
 }
 
+// static. (Declared in include/tracing/ipc/producer_ipc_client.h).
+std::unique_ptr<TracingService::ProducerEndpoint>
+ProducerIPCClient::AdoptConnection(
+    int fd,
+    uint32_t peer_uid,
+    uint32_t peer_pid,
+    Producer* producer,
+    const std::string& producer_name,
+    base::TaskRunner* task_runner,
+    TracingService::ProducerSMBScrapingMode smb_scraping_mode,
+    size_t shared_memory_size_hint_bytes,
+    size_t shared_memory_page_size_hint_bytes,
+    std::unique_ptr<SharedMemory> shm,
+    std::unique_ptr<SharedMemoryArbiter> shm_arbiter,
+    ConnectionFlags conn_flags) {
+  return std::unique_ptr<TracingService::ProducerEndpoint>(
+      new ProducerIPCClientImpl(
+          fd, peer_uid, peer_pid, producer, producer_name, task_runner,
+          smb_scraping_mode, shared_memory_size_hint_bytes,
+          shared_memory_page_size_hint_bytes, std::move(shm),
+          std::move(shm_arbiter), conn_flags));
+}
+
 ProducerIPCClientImpl::ProducerIPCClientImpl(
     const char* service_sock_name,
     Producer* producer,
@@ -72,6 +95,50 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       task_runner_(task_runner),
       ipc_channel_(ipc::Client::CreateInstance(
           service_sock_name,
+          conn_flags == ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable,
+          task_runner)),
+      producer_port_(this /* event_listener */),
+      shared_memory_(std::move(shm)),
+      shared_memory_arbiter_(std::move(shm_arbiter)),
+      name_(producer_name),
+      shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
+      shared_memory_size_hint_bytes_(shared_memory_size_hint_bytes),
+      smb_scraping_mode_(smb_scraping_mode) {
+  // Check for producer-provided SMB (used by Chrome for startup tracing).
+  if (shared_memory_) {
+    // We also expect a valid (unbound) arbiter. Bind it to this endpoint now.
+    PERFETTO_CHECK(shared_memory_arbiter_);
+    shared_memory_arbiter_->BindToProducerEndpoint(this, task_runner_);
+
+    // If the service accepts our SMB, then it must match our requested page
+    // layout. The protocol doesn't allow the service to change the size and
+    // layout when the SMB is provided by the producer.
+    shared_buffer_page_size_kb_ = shared_memory_page_size_hint_bytes_ / 1024;
+  }
+
+  ipc_channel_->BindService(producer_port_.GetWeakPtr());
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+}
+
+ProducerIPCClientImpl::ProducerIPCClientImpl(
+    int fd,
+    uint32_t peer_uid,
+    uint32_t peer_pid,
+    Producer* producer,
+    const std::string& producer_name,
+    base::TaskRunner* task_runner,
+    TracingService::ProducerSMBScrapingMode smb_scraping_mode,
+    size_t shared_memory_size_hint_bytes,
+    size_t shared_memory_page_size_hint_bytes,
+    std::unique_ptr<SharedMemory> shm,
+    std::unique_ptr<SharedMemoryArbiter> shm_arbiter,
+    ProducerIPCClient::ConnectionFlags conn_flags)
+    : producer_(producer),
+      task_runner_(task_runner),
+      ipc_channel_(ipc::Client::CreateInstance(
+          fd,
+          peer_uid,
+          peer_pid,
           conn_flags == ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable,
           task_runner)),
       producer_port_(this /* event_listener */),
