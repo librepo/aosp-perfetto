@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "124f7f5d_e86c0a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-09-28T13:46:35Z",
+      "side": 1,
+      "message": "Hi,\n\nThis is an initial implementation of extended JSON exporter for Perfetto trace processor. Not really sure if the output is what supposed to be. Please review and comment.",
+      "revId": "d3b3bbbe276424e2027c0c5abccedbd444292745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
