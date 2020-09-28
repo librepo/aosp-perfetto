@@ -128,6 +128,30 @@
     },
     {
       "key": {
+        "uuid": "220238d8_9245ba2e",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-28T19:00:54Z",
+      "side": 1,
+      "message": "Yes, CrBrowserMain and CrRendererMain are two examples I could think of (used https://source.chromium.org/chromium/chromium/src/+/master:content/common/android/cpu_time_metrics.cc;drc\u003dc2207a776c60d45f0b0e943ad8ef176ab30ededa;l\u003d189 as a reference)",
+      "parentUuid": "26c79e1c_6bb4a83d",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47267fdc_39440705",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -151,6 +175,30 @@
     },
     {
       "key": {
+        "uuid": "58f3d2d5_5ebc5881",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-28T19:00:54Z",
+      "side": 1,
+      "message": "Thank you for catching this! It looks like this is an Android-specific thread:\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/libs/hwui/renderthread/RenderThread.cpp;drc\u003db624af3dca0f80a8b6e924920d6c6054bbffdd31;l\u003d137\n\nAfter removing it from the list, the new results for the same trace file are:\n\n{\n  \"perfetto.protos.webview_power_usage_metric\": {\n    \"estimated_webview_app_power_usage\": [\n      {\n        \"app_name\": \"org.chromium.webview_shell\",\n        \"webview_browser_slices_mas\": 171.907475,\n        \"webview_only_usage\": {\n          \"little_cores_mas\": 9.058313, // -~2 \n          \"big_cores_mas\": 221.470467, // -~60\n          \"total_mas\": 230.528780 // -~62\n        },\n        ...\n  }\n}",
+      "parentUuid": "47267fdc_39440705",
+      "range": {
+        "startLine": 183,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 15
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f0182c4_39b63e82",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -162,6 +210,30 @@
       "writtenOn": "2020-09-28T12:24:35Z",
       "side": 1,
       "message": "This only includes the browser process threads right?",
+      "range": {
+        "startLine": 255,
+        "startChar": 12,
+        "endLine": 255,
+        "endChar": 37
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b4e51c_06a55689",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-28T19:00:54Z",
+      "side": 1,
+      "message": "Yes, the host app (browser and in-process renderer threads). I added a clarifying comment on line 187 of PS3:\n\nhttps://r.android.com/c/platform/external/perfetto/+/1433151/3/src/trace_processor/metrics/webview/webview_power_usage.sql#187\n\nDo you think another comment here would be helpful?",
+      "parentUuid": "5f0182c4_39b63e82",
       "range": {
         "startLine": 255,
         "startChar": 12,
