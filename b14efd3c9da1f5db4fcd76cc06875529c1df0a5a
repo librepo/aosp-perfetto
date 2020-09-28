@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac5fd977_b95b03cc",
+        "filename": "test/trace_processor/track_event/track_event_chrome_histogram_sample_args.out",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-09-28T12:14:50Z",
+      "side": 1,
+      "message": "It probably doesn\u0027t make sense to expose interning indices in the args table, since we already de-interned the strings. Not sure though is it worth adding extra logic to hide them.\n\nI leave this for your consideration, I\u0027m fine with both options.",
+      "revId": "b14efd3c9da1f5db4fcd76cc06875529c1df0a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
