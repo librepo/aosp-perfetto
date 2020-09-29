@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cf10c02_dae95284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "Looking good. Couple of comments/questions below 😊",
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa1446de_a0422e1e",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "I think these should all be root tables.\n\nPARENT(..) is used for table hierarchies (think of it like a \"subclass\"). A child table inherits all the columns from its parents. That\u0027s not necessary here (or for any of the tables below).",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1357ef1_aa67d39e",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "Did you figure out a way to fill this during import? If not, are we going to use the counter table instead? I\u0027m referring to this chat on discord:\n\n---\n\nSylwek Błaszczyk (Mobica)09/21/2020\nHi,\n\nCould you please help me with understanding how to get data to fill column arg_set_id in table table process_memory_snapshot (e.g value for vm_size_kb from ProcessStats) that will conrespond to currently parsed memory snaphot?\nhttps://docs.google.com/document/d/1PEoBxhfle2-IVkwjKJm50mo3-TyBPJ2uKrq9BQ4PMKE/edit#heading\u003dh.jh9q9yfs5qt0\nGoogle Docs\nA32 Memory-infra Migration to Perfetto\nMemory-infra Migration to Perfetto Authors: {ssid,primiano,eseckler}@chromium.org Last edit: Jun 2020 Status: Final Status: Final Work Tracking Background Related Docs: Memory-Infra Service Chrometto Introduction (sorry for the lack of public docs) Clients Current state Memor...\n\nOr maybe the example from another class that is similar to that case, it would be also helpful :slight_smile:\n\neseckler09/21/2020\nHey :slight_smile: You can use ArgsTracker to intern argument tuples and it\u0027ll set the arg_set_id column for you: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27;bpv\u003d1;bpt\u003d1;l\u003d569\n\nSylwek Błaszczyk (Mobica)09/21/2020\nThanks for quick replay! But what I am curious is how to get the data for this method AddArg :)\nAt the time when I am parsing table for memory snapshot how to get also data ProcessStats\ne.g. for vm_size_kb\nI registered parsing method for packet TracePacket::kMemoryTrackerSnapshotFieldNumber in module MemoryTrackerSnapshotModule. And at the moment of parsing the data from message MemoryTrackerSnapshot I need to get also data from ProcessStats\nOf course if I understand this task correctly :slight_smile:\n\neseckler09/21/2020\nSorry :slight_smile: I think this depends a little on the order in which MemoryTrackerSnapshot and ProcessStats packets appear.\nif snapshot before ProcessStats, you could just find the matching process_memory_snapshot row and update its args when you parse the ProcessStats packet\notherwise, you would have to store the ProcessStats data temporarily in a (new) tracker and query it from there when the snapshot packet is seen later\n\neseckler09/21/2020\nthe alternative is that we parse these values as counter tracks (instead of putting them into an arg set), by extending the existing code for ProcessStats: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/system_probes_parser.cc;l\u003d325;drc\u003dee9e7e404e5a3f75a3ca0489aaf80490f625ca27\nAFAICT that would amount to extending this list of counter names to include the new chrome ones: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/system_probes_parser.cc;l\u003d100\nplus parsing the is_peak_rss_resettable value into the process\u0027s args via this: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/common/process_tracker.cc;l\u003d441\nduring JSON export of the snapshot, we\u0027d then have to read from these places to reconstruct the json.",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6d61cf_a9425489",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "root table 😊",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cf021fa_0f6935e5",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "sadly SQLite doesn\u0027t support uint64_t (on SQL level, all ints are int64), so we avoid uint64_t in table definitions. Instead, use int64_t.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc100d1_0c423058",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "int64_t",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 12
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a0da1bd_4228170a",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T09:12:24Z",
+      "side": 1,
+      "message": "root table 😊",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
