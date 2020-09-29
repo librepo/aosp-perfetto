@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d1c592a_ba9b4ca5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-09-29T08:09:13Z",
+      "side": 1,
+      "message": "size data type has been changed to uint64",
+      "range": {
+        "startLine": 1354,
+        "startChar": 28,
+        "endLine": 1354,
+        "endChar": 33
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dfedeb_36aa7073",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-09-29T08:09:13Z",
+      "side": 1,
+      "message": "effective_size data type has been changed to uint64",
+      "range": {
+        "startLine": 1355,
+        "startChar": 38,
+        "endLine": 1355,
+        "endChar": 43
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
