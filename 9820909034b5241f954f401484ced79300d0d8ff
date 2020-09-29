@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fc267fa_a6d8e7c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-29T19:15:32Z",
+      "side": 1,
+      "message": "Lalit I don\u0027t think this is working quite how I would normally want the \"Yes, use loaded trace\", and \"yes, but reset state\".\n\nCould you please let me know if I\u0027m off track here? Wondering if I should be doing something else.",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "699fc5c4_960645ac",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-29T19:15:32Z",
+      "side": 1,
+      "message": "This seems to use the trace but reset all of the state is this intentional? Seems like you would want the tables to maintain. I.E:\n\n```\n[331.019] httpd.cc:274            [HTTP] 0000 POST /restore_initial_tables (body: 0 bytes)\n[331.020] e_processor_impl.cc:860 Resetting DB to initial state, deleting table/views: annotation_counter_track annotation_slice_track annotation_counter annotation_slice annotation_slice launching_events activity_intent_received activity_intent_launch_successful activity_intent_recv_spans launch_partitions launches launch_processes unsched_state task_state process_metadata frame_times functions hsc_based_startup_times zygote_fork_slice zygote_forks_by_id launch_main_threads main_thread_state launch_by_thread_state main_process_slice to_event_protos startup_view android_startup_event android_startup_output ion_timeline ion_heap_stats ion_raw_allocs ion_alloc_stats android_ion_event android_ion_output cluster_core_type device_power_profile core_cluster_per_cpu core_type_per_cpu cpu_cluster_power uid_package_count process_metadata_table android_thread_time_in_state_base android_thread_time_in_state_raw android_thread_time_in_state_counters android_thread_time_in_state_thread_metrics android_thread_time_in_state_threads android_thread_time_in_state_process_metrics android_thread_time_in_state_output android_thread_time_in_state_event_clock android_thread_time_in_state_event_raw android_thread_time_in_state_event_thread android_thread_time_in_state_event_global android_thread_time_in_state_event frame_missed hwc_frame_missed gpu_frame_missed android_surfaceflinger_event android_surfaceflinger_output battery_view android_batt_wakelocks_merged suspend_slice_ screen_state_span screen_state_span_with_suspend android_batt_event android_batt_output search_summary_window window_6f920f6c_f06b_4cd4_9e63_b97a174de317 window_658f9cbd_c491_4d25_985c_58dc6ebae123 window_6221b022_c42f_46c3_b648_eb1129548523 window_ee8ba25f_6958_4f0a_a317_76cf388b086e search_summary_sched_span search_summary_slice_span process_slice_view_6f920f6c_f06b_4cd4_9e63_b97a174de317 process_slice_view_658f9cbd_c491_4d25_985c_58dc6ebae123 process_slice_view_6221b022_c42f_46c3_b648_eb1129548523 process_slice_view_ee8ba25f_6958_4f0a_a317_76cf388b086e span_6f920f6c_f06b_4cd4_9e63_b97a174de317 span_658f9cbd_c491_4d25_985c_58dc6ebae123 span_6221b022_c42f_46c3_b648_eb1129548523 span_ee8ba25f_6958_4f0a_a317_76cf388b086e\n```",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56766219_79d9d7b5",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-29T19:15:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t work, if you click reset state, the trace doesn\u0027t get loaded... Something broken here.\n\nWhat should I do to reset the trace_processor_shell --httpd and then load the trace?",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29f05791_726b0486",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-29T19:15:32Z",
+      "side": 1,
+      "message": "This works, if you select force_builtin_wasm you see the UI connect to the trace_processor but it doesn\u0027t load the trace and leaves it alone and then loads the trace in WASM. Working as fixed.",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fdb79e2_c7348016",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-09-29T19:15:32Z",
+      "side": 1,
+      "message": "This works, if no trace processor exists then it loads the trace working as intended.",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
