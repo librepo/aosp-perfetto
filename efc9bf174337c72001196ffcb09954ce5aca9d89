@@ -176,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "f19fd63c_95841b24",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-29T22:32:39Z",
+      "side": 1,
+      "message": "Good point (I think I was looking at threads from both the browser and the renderer processes for some reason, and I didn\u0027t realize the main thread sharing)! Removed Cr*Main.\n\nRe: in-process renderer/GPU main threads - as far as I understand, this should be covered by the wider \u0027Chrome%\u0027 condition. In my testing, it included the following threads from the host app process:\n\nChrome_ChildIOThread\nChrome_DevToolsHandlerThread\nChrome_IOThread\nChrome_InProcGp\nChrome_InProcGpuThread",
+      "parentUuid": "5a7340a8_ed4e97c1",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47267fdc_39440705",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
