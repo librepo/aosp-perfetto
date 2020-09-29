@@ -1,0 +1,10 @@
+Code-Review+2: Mikhail Khokhlov <khokhlov@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Deep Roy <dproy@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Deep Roy <dproy@google.com>
+Submitted-at: Tue, 29 Sep 2020 15:32:03 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1438933
+Project: platform/external/perfetto
+Branch: refs/heads/master
