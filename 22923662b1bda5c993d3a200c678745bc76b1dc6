@@ -33,6 +33,23 @@
       "revId": "22923662b1bda5c993d3a200c678745bc76b1dc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02a9f12c_5a3d0e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-29T15:16:16Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Code-Review-1\n\u003e \n\u003e FAIL:\n\u003e  https://ci.perfetto.dev/#!/logs/20200929103014--cls-1441552-1--ui-clang-x86_64-release (FAILED)\n\u003e  https://ci.perfetto.dev/#!/logs/20200929103014--cls-1441552-1--ui-clang-x86_64-debug (FAILED)\n\nWe\u0027ll also have to revert https://android-review.googlesource.com/c/platform/external/perfetto/+/1424068. ",
+      "revId": "22923662b1bda5c993d3a200c678745bc76b1dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
