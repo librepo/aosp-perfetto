@@ -59,6 +59,30 @@
     },
     {
       "key": {
+        "uuid": "4074ad0b_61da3d28",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-29T18:05:37Z",
+      "side": 1,
+      "message": "nope, thanks!",
+      "parentUuid": "f89ab68b_f122d67e",
+      "range": {
+        "startLine": 64,
+        "startChar": 47,
+        "endLine": 66,
+        "endChar": 55
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bf32fcf_d3b48cc9",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
         "patchSetId": 3
@@ -82,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "2e81a9b3_afc9a40f",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-29T18:05:37Z",
+      "side": 1,
+      "message": "sounds good, moved.",
+      "parentUuid": "9bf32fcf_d3b48cc9",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 43
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17cb70b4_c138da40",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
         "patchSetId": 3
@@ -102,6 +150,30 @@
       "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf3e5d8a_c83aab15",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-29T18:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17cb70b4_c138da40",
+      "range": {
+        "startLine": 738,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 0
+      },
+      "revId": "cff10c6cc872d403313a6d520048d4cfa9e0b195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
