@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "8e9331d0_90f4e059",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-09-29T12:54:49Z",
+      "side": 1,
+      "message": "Type changed back to int64.",
+      "parentUuid": "1d1c592a_ba9b4ca5",
+      "range": {
+        "startLine": 1354,
+        "startChar": 28,
+        "endLine": 1354,
+        "endChar": 33
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08dfedeb_36aa7073",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "d4331884_6b64bdb4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-09-29T12:54:49Z",
+      "side": 1,
+      "message": "Type changed back to int64.",
+      "parentUuid": "08dfedeb_36aa7073",
+      "range": {
+        "startLine": 1355,
+        "startChar": 38,
+        "endLine": 1355,
+        "endChar": 43
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4df653c_9e58917f",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 2
@@ -105,6 +153,30 @@
       "writtenOn": "2020-09-29T09:49:33Z",
       "side": 1,
       "message": "Hm, I think you don\u0027t really care about the track here. The code below this point seems to try to recreate a trace event on different tracks / with different trace event phases. That\u0027s not necessary. Memory dumps always have phase TRACE_EVENT_PHASE_MEMORY_DUMP (\u0027v\u0027): https://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer.cc;l\u003d127\n\nYou\u0027ll need to try to recreate these trace events here. AFAICT, that means:\n\n A. One event for each process_memory_snapshot, with phase \"v\" and pid/tid of the process (using UpidToPid(upid)), category \"disabled-by-default-memory-infra\", name depending on the dump type, global scope, memory_snapshot ID as event ID, and a single argument \"dumps\" with a JSON object corresponding to the TracedValue created by TracingObserver for Chrome process dumps: https://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer.cc;l\u003d143\n\n B. One event for the OS level dump (based on data from memory_snapshot / counter tracks), with same phase, category, name, scope, event ID. And with pid/tid of one of the processes (originally it was the browser process - you could try using the one in the first row from process_snapshot), and a single argument \"dumps\" with a JSON object corresponding to the TracedValue created by TracingObserver for OS dumps:\nhttps://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer.cc;l\u003d158;drc\u003dc83ae1d48c762639e626be9be0c77a209fdea359\n\nThe \"dumps\" arg for A and B both also contain the \"level_of_detail\" added here: https://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer.cc;l\u003d119\n\nHere\u0027s an example trace with a memory snapshot - might give you some idea as to what the events would need to look like (search for \"dumps\" in the JSON to find the events): https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1116359#c4\n\nDoes that make sense? 😊",
+      "range": {
+        "startLine": 1390,
+        "startChar": 14,
+        "endLine": 1390,
+        "endChar": 22
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41b2f2a8_286fad67",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-09-29T12:54:49Z",
+      "side": 1,
+      "message": "Yes, this should help a lot. Getting on with it.",
+      "parentUuid": "c4df653c_9e58917f",
       "range": {
         "startLine": 1390,
         "startChar": 14,
