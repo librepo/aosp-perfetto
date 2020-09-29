@@ -152,6 +152,30 @@
     },
     {
       "key": {
+        "uuid": "5a7340a8_ed4e97c1",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T15:56:13Z",
+      "side": 1,
+      "message": "CrBrowserMain would usually be shared with the host app though, right (since it\u0027s the main thread of the app)?\n\nDo we cover in-process renderer/GPU main threads correctly? see:\nhttps://source.chromium.org/chromium/chromium/src/+/master:content/common/android/cpu_time_metrics.cc;l\u003d239?q\u003dChrome_InProc*\n\n(I think e.g. CrRendererMain wouldn\u0027t usually show up as a thread in the browser process either).",
+      "parentUuid": "220238d8_9245ba2e",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47267fdc_39440705",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -199,6 +223,30 @@
     },
     {
       "key": {
+        "uuid": "15900c66_3e1529be",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T15:56:13Z",
+      "side": 1,
+      "message": "sg 😊",
+      "parentUuid": "58f3d2d5_5ebc5881",
+      "range": {
+        "startLine": 183,
+        "startChar": 3,
+        "endLine": 183,
+        "endChar": 15
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f0182c4_39b63e82",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
@@ -243,6 +291,30 @@
       "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b5fb1c_4505b71b",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-29T15:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b4e51c_06a55689",
+      "range": {
+        "startLine": 255,
+        "startChar": 12,
+        "endLine": 255,
+        "endChar": 37
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
