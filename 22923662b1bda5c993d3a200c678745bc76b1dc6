@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096fa06e_fae2ad95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-09-29T11:49:40Z",
+      "side": 1,
+      "message": "Primiano mentioned maybe we should remove this if we don\u0027t need it in the new approach, does that sound good?",
+      "revId": "22923662b1bda5c993d3a200c678745bc76b1dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
