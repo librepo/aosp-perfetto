@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "75be876d_7b4c383f",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-29T07:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e90574fe_029f70d6",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 74
+      },
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d094426_2461396d",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
         "patchSetId": 8
@@ -56,6 +80,24 @@
       "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c13110_81be28aa",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-29T07:16:11Z",
+      "side": 1,
+      "message": "Yeah, we need a hash function. But added a todo, we can change this in future",
+      "parentUuid": "1d094426_2461396d",
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +121,30 @@
       "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d747067b_b16e45ce",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-09-29T07:16:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe5eddf_c9c3cbfe",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 14
+      },
+      "revId": "12146415acbe8700d546a569b0ae32f0d060705c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
