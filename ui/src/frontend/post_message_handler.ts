@@ -14,10 +14,11 @@
 
 import * as m from 'mithril';
 
-import {Actions, PostedTrace} from '../common/actions';
+import {PostedTrace} from '../common/actions';
 
 import {globals} from './globals';
 import {showModal} from './modal';
+import {CheckHttpRpcConnection} from './rpc_http_dialog';
 
 interface PostedTraceWrapped {
   perfetto: PostedTrace;
@@ -88,7 +89,7 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     // For external traces, we need to disable other features such as
     // downloading and sharing a trace.
     globals.frontendLocalState.localOnlyMode = true;
-    globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
+    CheckHttpRpcConnection(postedTrace);
   };
 
   // If the origin is trusted open the trace directly.

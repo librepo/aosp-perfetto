@@ -15,7 +15,7 @@
 import '../tracks/all_frontend';
 import * as m from 'mithril';
 
-import {Actions} from '../common/actions';
+import {Actions, PostedTrace} from '../common/actions';
 import {HttpRpcEngine, RPC_URL} from '../common/http_rpc_engine';
 
 import {globals} from './globals';
@@ -50,7 +50,8 @@ too old. Get the latest version from get.perfetto.dev/trace_processor.
 // trying to load a new trace. We do this ahead of time just to have a
 // consistent UX (i.e. so that the user can tell if the RPC is working without
 // having to open a trace).
-export async function CheckHttpRpcConnection(): Promise<void> {
+export async function CheckHttpRpcConnection(postedTrace?: PostedTrace):
+    Promise<void> {
   const state = await HttpRpcEngine.checkConnection();
   globals.frontendLocalState.setHttpRpcState(state);
 
@@ -76,7 +77,11 @@ export async function CheckHttpRpcConnection(): Promise<void> {
           text: 'YES, but reset state',
           primary: false,
           id: 'rpc_reset',
-          action: () => {}
+          action: () => {
+            if (postedTrace !== undefined) {
+              globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
+            }
+          }
         },
         {
           text: 'NO, Use builtin WASM',
@@ -85,9 +90,14 @@ export async function CheckHttpRpcConnection(): Promise<void> {
           action: () => {
             globals.dispatch(
                 Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}));
+            if (postedTrace !== undefined) {
+              globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
+            }
           }
         },
       ],
     });
+  } else if (postedTrace !== undefined) {
+    globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
   }
 }
