@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "834820fd_25ad9a94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-09-30T10:47:18Z",
+      "side": 1,
+      "message": "I\u0027ll defer to Hector here since I\u0027m not super confident in my understanding of the subtleties of the UI side of the communication with trace processor.",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "699fc5c4_960645ac",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
