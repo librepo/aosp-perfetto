@@ -43,6 +43,7 @@ source_set("common") {
     "../../base",
     "../storage",
     "../types",
+    "memory_tracker:graph_processor",
   ]
 }
 

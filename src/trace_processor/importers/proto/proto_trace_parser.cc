@@ -785,7 +785,6 @@ void ProtoTraceParser::ParseModuleSymbols(ConstBytes blob) {
       context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
       continue;
     }
-
   }
 }
 
@@ -820,7 +819,9 @@ void ProtoTraceParser::ParseSmapsPacket(int64_t ts, ConstBytes blob) {
         {upid, ts, context_->storage->InternString(e.path()),
          static_cast<int64_t>(e.size_kb()),
          static_cast<int64_t>(e.private_dirty_kb()),
-         static_cast<int64_t>(e.swap_kb())});
+         static_cast<int64_t>(e.swap_kb()),
+         static_cast<int64_t>(e.start_address()),
+         static_cast<int64_t>(e.module_timestamp())});
   }
 }
 
