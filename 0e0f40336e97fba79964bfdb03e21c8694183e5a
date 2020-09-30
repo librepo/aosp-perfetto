@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ab3d64a_d1333dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-09-30T20:01:08Z",
+      "side": 1,
+      "message": "Potential additional fix for b/169672907, PTAL!",
+      "revId": "0e0f40336e97fba79964bfdb03e21c8694183e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
