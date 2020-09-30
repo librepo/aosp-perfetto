@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "57569dd1_4c971366",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-30T15:58:24Z",
+      "side": 1,
+      "message": "Given Sylweks\u0027 change, I think we should remove this column - I updated the doc as well: https://docs.google.com/document/d/1PEoBxhfle2-IVkwjKJm50mo3-TyBPJ2uKrq9BQ4PMKE/edit#bookmark\u003did.wsum8tgaq1qn",
+      "parentUuid": "a1357ef1_aa67d39e",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "f5e3886c8fec34368c3c9c9caaacbba1cca29eb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e6d61cf_a9425489",
         "filename": "src/trace_processor/tables/memory_tables.h",
         "patchSetId": 1
