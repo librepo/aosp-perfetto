@@ -200,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "31112cf7_3c48af60",
+        "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2020-09-30T15:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f19fd63c_95841b24",
+      "range": {
+        "startLine": 178,
+        "startChar": 19,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "efc9bf174337c72001196ffcb09954ce5aca9d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47267fdc_39440705",
         "filename": "src/trace_processor/metrics/webview/webview_power_usage.sql",
         "patchSetId": 2
