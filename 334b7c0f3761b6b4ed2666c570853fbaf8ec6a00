@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03e509c9_048e9a4d",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-30T15:37:00Z",
+      "side": 1,
+      "message": "We probably also need columns for the other new fields from SmapsEntry:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/profiling/smaps.proto;l\u003d28?q\u003dSmapsEntry\nhttps://docs.google.com/document/d/1PEoBxhfle2-IVkwjKJm50mo3-TyBPJ2uKrq9BQ4PMKE/edit#bookmark\u003did.a788vellequc",
+      "revId": "334b7c0f3761b6b4ed2666c570853fbaf8ec6a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
