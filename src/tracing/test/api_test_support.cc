@@ -18,13 +18,68 @@
 
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/temp_file.h"
+#include "perfetto/ext/base/thread_task_runner.h"
+#include "perfetto/ext/tracing/ipc/service_ipc_host.h"
+#include "test/test_helper.h"
+
+#include <sstream>
 
 namespace perfetto {
 namespace test {
+namespace {
+
+class InProcessSystemService {
+ public:
+  InProcessSystemService() : socket_dir_(perfetto::base::TempDir::Create()) {
+    std::stringstream producer_path;
+    producer_path << socket_dir_.path() << "/traced_producer";
+    producer_path_ = producer_path.str();
+    setenv("PERFETTO_PRODUCER_SOCK_NAME", producer_path_.c_str(),
+           /*overwrite=*/true);
+
+    std::stringstream consumer_path;
+    consumer_path << socket_dir_.path() << "/traced_consumer";
+    consumer_path_ = consumer_path.str();
+    setenv("PERFETTO_CONSUMER_SOCK_NAME", consumer_path_.c_str(),
+           /*overwrite=*/true);
+
+    service_thread_.reset(new perfetto::ServiceThread(
+        producer_path.str().c_str(), consumer_path_.c_str()));
+    service_thread_->Start();
+  }
+  /*
+    ~InProcessSystemService() {
+      service_thread_.reset();
+      unlink(producer_path_.c_str());
+      unlink(consumer_path_.c_str());
+    }
+  */
+ private:
+  perfetto::base::TempDir socket_dir_;
+  std::string producer_path_;
+  std::string consumer_path_;
+  std::unique_ptr<perfetto::ServiceThread> service_thread_;
+};
+
+InProcessSystemService* g_system_service;
+
+}  // namespace
 
 int32_t GetCurrentProcessId() {
   return static_cast<int32_t>(base::GetProcessId());
 }
+
+void StartSystemService() {
+  if (g_system_service)
+    return;
+  g_system_service = new InProcessSystemService();
+}
+
+/*
+void StopSystemService() {
+  delete g_system_service;
+}*/
 
 }  // namespace test
 }  // namespace perfetto
