@@ -32,7 +32,7 @@ export interface TrackCreator {
 
   // We need the |create| method because the stored value in the registry is an
   // abstract class, and we cannot call 'new' on an abstract class.
-  create(TrackState: TrackState): Track;
+  create(TrackId: string): Track;
 }
 
 export interface SliceRect {
@@ -48,8 +48,8 @@ export interface SliceRect {
  */
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   private trackId: string;
-  constructor(trackState: TrackState) {
-    this.trackId = trackState.id;
+  constructor(trackId: string) {
+    this.trackId = trackId;
   }
   protected abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
 

@@ -15,7 +15,6 @@
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {hueForCpu} from '../../common/colorizer';
-import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
@@ -33,8 +32,8 @@ const RECT_HEIGHT = 20;
 
 class CpuFreqTrack extends Track<Config, Data> {
   static readonly kind = CPU_FREQ_TRACK_KIND;
-  static create(trackState: TrackState): CpuFreqTrack {
-    return new CpuFreqTrack(trackState);
+  static create(trackId: string): CpuFreqTrack {
+    return new CpuFreqTrack(trackId);
   }
 
   private mouseXpos = 0;
@@ -43,8 +42,8 @@ class CpuFreqTrack extends Track<Config, Data> {
   private hoveredTsEnd: number|undefined = undefined;
   private hoveredIdle: number|undefined = undefined;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight() {

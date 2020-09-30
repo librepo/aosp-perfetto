@@ -16,7 +16,6 @@ import {search} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
 import {cropText} from '../../common/canvas_utils';
 import {colorForState} from '../../common/colorizer';
-import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
@@ -34,12 +33,12 @@ const EXCESS_WIDTH = 10;
 
 class ThreadStateTrack extends Track<Config, Data> {
   static readonly kind = THREAD_STATE_TRACK_KIND;
-  static create(trackState: TrackState): ThreadStateTrack {
-    return new ThreadStateTrack(trackState);
+  static create(trackId: string): ThreadStateTrack {
+    return new ThreadStateTrack(trackId);
   }
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight(): number {

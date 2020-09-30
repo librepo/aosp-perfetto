@@ -277,12 +277,21 @@ interface TrackPanelAttrs {
 
 export class TrackPanel extends Panel<TrackPanelAttrs> {
   private track: Track;
-  private trackState: TrackState;
+  private trackId: string;
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
-    this.trackState = globals.state.tracks[vnode.attrs.id];
-    const trackCreator = trackRegistry.get(this.trackState.kind);
-    this.track = trackCreator.create(this.trackState);
+    const {id} = vnode.attrs;
+    if (!Object.keys(globals.state.tracks).includes(id)) {
+      throw Error(`Attemped to create track with non-existent id ${id}`);
+    }
+    this.trackId = vnode.attrs.id;
+    const trackState = globals.state.tracks[vnode.attrs.id];
+    const trackCreator = trackRegistry.get(trackState.kind);
+    this.track = trackCreator.create(id);
+  }
+
+  get trackState() {
+    return globals.state.tracks[this.trackId];
   }
 
   view() {

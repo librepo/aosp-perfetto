@@ -14,7 +14,6 @@
 
 import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
-import {TrackState} from '../../common/state';
 import {fromNs, toNs} from '../../common/time';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
@@ -31,16 +30,16 @@ const CPU_PROFILE_HOVERED_COLOR = 'hsl(350, 45%, 55%)';
 
 class CpuProfileTrack extends Track<Config, Data> {
   static readonly kind = CPU_PROFILE_TRACK_KIND;
-  static create(trackState: TrackState): CpuProfileTrack {
-    return new CpuProfileTrack(trackState);
+  static create(trackId: string): CpuProfileTrack {
+    return new CpuProfileTrack(trackId);
   }
 
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
   private hoveredTs: number|undefined = undefined;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight() {

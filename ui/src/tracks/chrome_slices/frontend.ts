@@ -15,7 +15,6 @@
 import {Actions} from '../../common/actions';
 import {cropText, drawIncompleteSlice} from '../../common/canvas_utils';
 import {hueForSlice} from '../../common/colorizer';
-import {TrackState} from '../../common/state';
 import {toNs} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
@@ -32,14 +31,14 @@ const HALF_CHEVRON_WIDTH_PX = CHEVRON_WIDTH_PX / 2;
 
 export class ChromeSliceTrack extends Track<Config, Data> {
   static readonly kind: string = SLICE_TRACK_KIND;
-  static create(trackState: TrackState): Track {
-    return new ChromeSliceTrack(trackState);
+  static create(trackId: string): Track {
+    return new ChromeSliceTrack(trackId);
   }
 
   private hoveredTitleId = -1;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D): void {

@@ -14,7 +14,6 @@
 
 import {searchSegment} from '../../base/binary_search';
 import {Actions} from '../../common/actions';
-import {TrackState} from '../../common/state';
 import {fromNs, toNs} from '../../common/time';
 import {HEAP_PROFILE_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
@@ -32,16 +31,16 @@ const RECT_HEIGHT = 30.5;
 
 class HeapProfileTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_TRACK_KIND;
-  static create(trackState: TrackState): HeapProfileTrack {
-    return new HeapProfileTrack(trackState);
+  static create(trackId: string): HeapProfileTrack {
+    return new HeapProfileTrack(trackId);
   }
 
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
   private hoveredTs: number|undefined = undefined;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight() {

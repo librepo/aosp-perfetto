@@ -15,7 +15,6 @@
 import {searchEq, searchRange, searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {colorForThread} from '../../common/colorizer';
-import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
@@ -33,15 +32,15 @@ const TRACK_HEIGHT = MARGIN_TOP * 2 + RECT_HEIGHT;
 
 class ProcessSchedulingTrack extends Track<Config, Data> {
   static readonly kind = PROCESS_SCHEDULING_TRACK_KIND;
-  static create(trackState: TrackState): ProcessSchedulingTrack {
-    return new ProcessSchedulingTrack(trackState);
+  static create(trackId: string): ProcessSchedulingTrack {
+    return new ProcessSchedulingTrack(trackId);
   }
 
   private mouseXpos?: number;
   private utidHoveredInThisTrack = -1;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight(): number {

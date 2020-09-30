@@ -17,7 +17,6 @@ import * as m from 'mithril';
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
-import {TrackState} from '../../common/state';
 import {toNs} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
@@ -37,8 +36,8 @@ const RECT_HEIGHT = 24.5;
 
 class CounterTrack extends Track<Config, Data> {
   static readonly kind = COUNTER_TRACK_KIND;
-  static create(trackState: TrackState): CounterTrack {
-    return new CounterTrack(trackState);
+  static create(trackId: string): CounterTrack {
+    return new CounterTrack(trackId);
   }
 
   private mouseXpos = 0;
@@ -46,8 +45,8 @@ class CounterTrack extends Track<Config, Data> {
   private hoveredTs: number|undefined = undefined;
   private hoveredTsEnd: number|undefined = undefined;
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight() {

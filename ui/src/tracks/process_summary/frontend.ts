@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {colorForTid} from '../../common/colorizer';
-import {TrackState} from '../../common/state';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {Track} from '../../frontend/track';
@@ -32,12 +31,12 @@ const SUMMARY_HEIGHT = TRACK_HEIGHT - MARGIN_TOP;
 
 class ProcessSummaryTrack extends Track<Config, Data> {
   static readonly kind = PROCESS_SUMMARY_TRACK;
-  static create(trackState: TrackState): ProcessSummaryTrack {
-    return new ProcessSummaryTrack(trackState);
+  static create(trackId: string): ProcessSummaryTrack {
+    return new ProcessSummaryTrack(trackId);
   }
 
-  constructor(trackState: TrackState) {
-    super(trackState);
+  constructor(trackId: string) {
+    super(trackId);
   }
 
   getHeight(): number {
