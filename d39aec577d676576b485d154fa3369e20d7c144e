@@ -22,6 +22,30 @@
       "revId": "d39aec577d676576b485d154fa3369e20d7c144e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da9a995d_cbd063d7",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-09-30T16:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b05d2ac9_afcf272b",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 64
+      },
+      "revId": "d39aec577d676576b485d154fa3369e20d7c144e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
