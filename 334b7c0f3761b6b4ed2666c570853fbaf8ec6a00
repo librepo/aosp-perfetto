@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "e8ef21f6_37c85000",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-09-30T16:02:12Z",
+      "side": 1,
+      "message": "just noticed that we probably also need to register these new tables here: \nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/trace_processor_impl.cc;l\u003d811",
+      "revId": "334b7c0f3761b6b4ed2666c570853fbaf8ec6a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e509c9_048e9a4d",
         "filename": "src/trace_processor/tables/profiler_tables.h",
         "patchSetId": 2
