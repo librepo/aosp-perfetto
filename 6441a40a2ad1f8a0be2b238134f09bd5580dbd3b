@@ -16,6 +16,69 @@
       "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6afb32e8_28ab10a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T14:31:00Z",
+      "side": 1,
+      "message": "lgtm % few small things",
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "047814a1_1f2f0ccd",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T14:31:00Z",
+      "side": 1,
+      "message": "nit: PyPi is the index I think",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49dcb08a_56ca71bb",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T14:31:00Z",
+      "side": 1,
+      "message": "I think both of these ended up reverted and I didn\u0027t manage to re-land either yet",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
