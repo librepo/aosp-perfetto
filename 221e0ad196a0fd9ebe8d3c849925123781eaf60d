@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "94f9b421_a4fd81bb",
+        "filename": "src/trace_processor/metrics/android/android_cpu_agg.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2020-10-01T12:44:51Z",
+      "side": 1,
+      "message": "Maybe DROP IF EXISTS and then CREATE? I\u0027d expect that running the metric for the second time will re-calculate it (might be useful for debugging for example).",
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1415d1b_852cc181",
         "filename": "src/trace_processor/metrics/android/power_drain_in_watts.sql",
         "patchSetId": 4
