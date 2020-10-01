@@ -1,12 +1,47 @@
 Unreleased:
   Tracing service and probes:
-    * Added API for querying registered data sources and their capabilities.
-    * Support malloc heap profiles from GLibc Linux using LD_PRELOAD.
+    *
   Trace Processor:
     *
   UI:
-    * Flow events are now drawn as arrows for the currently selected slice.
     *
+
+v8.0 - 2020-10-01:
+  Tracing service and probes:
+    * Added API for querying registered data sources and their capabilities.
+    * Support malloc heap profiles from GLibc Linux using LD_PRELOAD.
+    * Fix possible race when initializing the consumer library.
+    * Fix subtle bugs on systems with 16KB system pages.
+  Trace Processor:
+    * Added a table which lists available metrics.
+    * Add support for retrieving metric results as prototext from the trace
+      processor library.
+    * Publish Python bindings on PyPi in the 'perfetto' package.
+    * Add support for building trace processor shell on Android.
+    * Added metrics for GPU events.
+    * Added support for exporting flow events to JSON.
+    * Add dynamic tables for navigating between slices of flows.
+    * Move generation of metric descriptors to compile time.
+  UI:
+    * Implement new way of marking regions of a trace.
+    * Added initial support for running metrics from the UI.
+    * Added initial support for displaying flow event arrows.
+    * Flow events are now drawn as arrows for the currently selected slice.
+    * Add prototype of the 'debug_slice' track. The UI draws any slice
+      inserted into this table on a special track; this is useful for debugging
+      and prototyping.
+    * Improved ordering of all thread tracks under process grouping.
+    * Improved analytics, bug reporting and error handing to increase
+      debuggability of crashes.
+    * Enabled incremental compilations for Typescript code.
+    * Added error handling for running metrics to avoid crashing the UI.
+    * Various UI and UX improvements around heap profile flamegraphs.
+    * Fix selection of thread state slices.
+    * Fix exponential memory usage on async slice tracks in rare cases.
+  Misc:
+    * Merge of rvc into master. Commits which relied on changes in other
+      Android projects are now integrated into master.
+    * Update clang, libcxx and related dependencies.
 
 
 v7.0 - 2020-09-01:
