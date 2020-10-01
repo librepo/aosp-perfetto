@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97fa27d6_86f895b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T18:03:18Z",
+      "side": 1,
+      "message": "Is this join needed or can I delete it? My expectation is every slice is attached to some track so it won\u0027t do anything.",
+      "revId": "0f5e39c577546c0c92fa1039ee7372944877db88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
