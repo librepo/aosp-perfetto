@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6d57b8b_daa0be87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-01T10:45:16Z",
+      "side": 1,
+      "message": "lgtm % comment.\n\nSid, +Lalit, mind giving this a sanity check as well please? 😊",
+      "revId": "3e5463ee480bfdd3583b9b2623199098a20e9a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19601f0c_6c6aae6e",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-01T10:45:16Z",
+      "side": 1,
+      "message": "These would only be needed on proto level (if we ever wanted to intern the name/path within a trace file). Let\u0027s remove these two columns here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "3e5463ee480bfdd3583b9b2623199098a20e9a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
