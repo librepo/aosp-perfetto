@@ -16,6 +16,437 @@
       "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e90b1d4d_ecced008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "Thanks! some notes",
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "304ce54b_49706c90",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "?? this has been there since a long while",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 76
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69dc5843_804151bd",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "nit: Fixed plz let\u0027s be consistent with the rest (added, fixed, changed)\nhere and below",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccf61436_8e23fd68",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "seems too low level, i\u0027d drop",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7530e3d3_489c6b3f",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "running (or building *for*), otherwise sounds like yhou can adb shell ninja...",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820852e7_9bf5572e",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "trace_processor_shell",
+      "range": {
+        "startLine": 20,
+        "startChar": 31,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b92d64_60877357",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "a bit generic. some more details?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7020ce57_06c29160",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "too low level, irrelevant for most users",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a5a54e_3d75f121",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "doesn\u0027t say to much, this should be something like:\n\nChanged time marking: horizontal selection doesn\u0027t gray out anymore, pressing \u0027m\u0027 marks the range.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9f14bcf_2241f2cd",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "is it there or wip (Didn\u0027t see that)? if wip  keep it for next (move up to unreleased)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1c6918_d03db405",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "same here: does it work? if not move up",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257d9585_fd983184",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "ditto. also imho too low level",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49cbe455_68b1979c",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "irrelevant for users",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f393199_c5872225",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "ditto (irrelevant for users)",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 59
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8b2d9c_2dc46880",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "* Fixed: metric errors no longer cause a UI crash",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 72
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b317451e_9f9a56fd",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "irrelevant, remove. The \"Various improvements\" never say anything.\nCode gets always improved in various ways, not worth an entry.",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb1063d_2a95996b",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "too rare, remove",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 71
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07c7ae0_9d645b4c",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "remove: there was only one commit (the incidentd api change) and was irrelevant for 99.9% of people",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "464f6870_8f7a615a",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T14:46:26Z",
+      "side": 1,
+      "message": "irrelevant, this happens all the time.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
