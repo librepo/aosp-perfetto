@@ -16,6 +16,92 @@
       "revId": "1e1c0d786fd684edde3ea3211e73231c2f00822b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "766d6359_cd5393f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T15:40:41Z",
+      "side": 1,
+      "message": "Thanks, LG with some final notes",
+      "revId": "1e1c0d786fd684edde3ea3211e73231c2f00822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cda86de_8754b5a1",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T15:40:41Z",
+      "side": 1,
+      "message": "Added support for profiling heap allocations on Linux via LD_PRELOAD",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 69
+      },
+      "revId": "1e1c0d786fd684edde3ea3211e73231c2f00822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d3e644_aa0d8776",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T15:40:41Z",
+      "side": 1,
+      "message": "Added, just to keep the format: Added/Fixed/Changed/Removed",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "1e1c0d786fd684edde3ea3211e73231c2f00822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48a7162e_f5f9c443",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T15:40:41Z",
+      "side": 1,
+      "message": "remove: e.g.\nFixed UI crashes due to metric errors",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "1e1c0d786fd684edde3ea3211e73231c2f00822b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
