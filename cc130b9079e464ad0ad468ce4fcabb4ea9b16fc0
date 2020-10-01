@@ -39,6 +39,30 @@
       "revId": "cc130b9079e464ad0ad468ce4fcabb4ea9b16fc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7479f06_829d1210",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-01T15:20:19Z",
+      "side": 1,
+      "message": "Agree, done. Added name column too. It is displayed for v1 only so why not",
+      "parentUuid": "9f3c52c6_7ff182ce",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "cc130b9079e464ad0ad468ce4fcabb4ea9b16fc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
