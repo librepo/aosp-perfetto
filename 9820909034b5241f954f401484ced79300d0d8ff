@@ -88,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "ea118e74_9a9bd385",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T15:54:34Z",
+      "side": 1,
+      "message": "So the problem I noticed is it kiils views that I\u0027ve added. Like if I\u0027ve RUN_METRIC and then attempt to query after saying \"use loaded trace\" I need to run it again, and the old tab (if any connected) will also lose the view because they share the TraceProcessorShell Instance.\n\nI guess to me \"use loaded trace\" implied that use the trace processor shell as is, not play around with resetting views and the like. Imagine you had the new debug_track set up in the trace processor and you close the tab by mistake, I\u0027d want to restore it withouot having to redefine the debug_track view.",
+      "parentUuid": "bb7bf8a8_353bebd0",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
@@ -117,6 +135,24 @@
       "side": 1,
       "message": "That should be done by this bit of code: https://source.corp.google.com/android/external/perfetto/src/trace_processor/rpc/rpc.cc;l\u003d48. I would first work out if the problem is in C++ or Typescript. Do you see the http requests for parse/notify_eof? If so then the issue is in C++. If not then the issue is somewhere near here: https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d201",
       "parentUuid": "56766219_79d9d7b5",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1107a642_bb1e7e82",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T15:54:34Z",
+      "side": 1,
+      "message": "Will take a look.",
+      "parentUuid": "31bcc467_a08c6ec6",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
