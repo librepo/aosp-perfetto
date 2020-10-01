@@ -16,6 +16,23 @@
       "revId": "41f52452b1d2404799d101e47411b167b4a8c0f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5630c38e_7c8e9030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-01T19:29:23Z",
+      "side": 1,
+      "message": "Query wise LGTM but do we maybe want a different UI flow for this? Maybe opening the details panel and highlighting the arg? It may be unclear to the user why a slice was chosen otherwise.",
+      "revId": "41f52452b1d2404799d101e47411b167b4a8c0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
