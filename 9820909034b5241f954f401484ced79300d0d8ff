@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "6051d93b_ec9606af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T15:26:35Z",
+      "side": 1,
+      "message": "t s",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "699fc5c4_960645ac",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
@@ -53,6 +70,24 @@
     },
     {
       "key": {
+        "uuid": "bb7bf8a8_353bebd0",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T15:26:35Z",
+      "side": 1,
+      "message": "Afaik this isn\u0027t resetting the actual data we imported but the metrics tables + any tables a previously connected UI might have defined.\n\nFor example many of those are created by the UI during the \"track discovery phase\" after loading the trace so this button is more \"connect to TP with a loaded trace, possibly destroying any previous UI state\" than it is \"re-connect to a long lived session exactly where I left off\".\n\nAs for whether that is desirable ...it\u0027s a bit of a grey area, it depends what you are trying to do using the httpd mode I guess. If you\u0027re using it to iterate on the UI then you want this behaviour. If you\u0027re doing trace analysis that should persist across the Chrome tab closing you want the other behaviour.\n\nIn practical terms I think we have to keep this behaviour at least for now since the other way won\u0027t work at all currently.",
+      "parentUuid": "699fc5c4_960645ac",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
@@ -64,6 +99,24 @@
       "writtenOn": "2020-09-29T19:15:32Z",
       "side": 1,
       "message": "This doesn\u0027t work, if you click reset state, the trace doesn\u0027t get loaded... Something broken here.\n\nWhat should I do to reset the trace_processor_shell --httpd and then load the trace?",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bcc467_a08c6ec6",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T15:26:35Z",
+      "side": 1,
+      "message": "That should be done by this bit of code: https://source.corp.google.com/android/external/perfetto/src/trace_processor/rpc/rpc.cc;l\u003d48. I would first work out if the problem is in C++ or Typescript. Do you see the http requests for parse/notify_eof? If so then the issue is in C++. If not then the issue is somewhere near here: https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d201",
+      "parentUuid": "56766219_79d9d7b5",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
