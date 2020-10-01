@@ -16,6 +16,29 @@
       "revId": "cc130b9079e464ad0ad468ce4fcabb4ea9b16fc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f3c52c6_7ff182ce",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T14:39:19Z",
+      "side": 1,
+      "message": "Now that this is conditional should we do the same for v1 flow name while here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "cc130b9079e464ad0ad468ce4fcabb4ea9b16fc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
