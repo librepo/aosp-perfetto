@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "082c5916_7c7a9d82",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-01T13:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3975ef53_ad03a17b",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a833a4d_a5dfb60f",
         "filename": "ui/src/frontend/frontend_local_state.ts",
         "patchSetId": 1
@@ -122,6 +140,24 @@
       "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203b9d05_195af70c",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-01T13:19:10Z",
+      "side": 1,
+      "message": "With full redraw it was working weird sometimes, when I was trying to hover over rows of the table. I think it is because FullRedraw rebuilds all details panels? I\u0027m not sure, but I do not see this behaviour anymore, after I changed it to just scheduleRedraw",
+      "parentUuid": "1a833a4d_a5dfb60f",
+      "revId": "67b5d8238c9e7b89fdc345bdd3f1edbdc4f8a2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
