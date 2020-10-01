@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fefa3aa0_1477007c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-01T11:03:02Z",
+      "side": 1,
+      "message": "Looks alright to me! +Mika, can you have a look too please?",
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1415d1b_852cc181",
+        "filename": "src/trace_processor/metrics/android/power_drain_in_watts.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-01T11:03:02Z",
+      "side": 1,
+      "message": "Should we put this into a separate file so that the TBMv3-copy could use it too? (Or does it require the counters too?)",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
