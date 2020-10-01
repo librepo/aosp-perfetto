@@ -87,7 +87,7 @@ void PerfettoCmd::SaveOutputToIncidentTraceOrCrash() {
   off_t offset = 0;
   size_t remaining = static_cast<size_t>(bytes_written_);
 
-  base::TimeNanos start = base::GetBootTimeNs();
+  base::TimeNanos start = base::GetWallTimeNs();
   for (;;) {
     errno = 0;
     PERFETTO_DCHECK(static_cast<size_t>(offset) + remaining == bytes_written_);
@@ -102,11 +102,12 @@ void PerfettoCmd::SaveOutputToIncidentTraceOrCrash() {
     if (remaining == 0) {
       break;
     }
-    if ((base::GetBootTimeNs() - start).count() > kSendfileTimeoutNs) {
+    base::TimeNanos now = base::GetWallTimeNs();
+    if (now < start || (now - start).count() > kSendfileTimeoutNs) {
       PERFETTO_FATAL("sendfile() timed out wsize=%zd, off=%" PRId64
-                     ", initial=%" PRIu64 ", remaining=%zu",
+                     ", initial=%" PRIu64 ", remaining=%zu, start=%zu, now=%zu",
                      wsize, static_cast<int64_t>(offset), bytes_written_,
-                     remaining);
+                     remaining, start.count(), now.count());
     }
   }
 
