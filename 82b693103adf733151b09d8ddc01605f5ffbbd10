@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42bd181e_85955289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T14:10:11Z",
+      "side": 1,
+      "message": "Realized I needed a few additional changes in pbzero to text for the pbconfig in metadata changes, ptal, thanks!",
+      "revId": "82b693103adf733151b09d8ddc01605f5ffbbd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
