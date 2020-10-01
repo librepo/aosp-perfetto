@@ -33,6 +33,33 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1443454?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "c5da3301_51424793",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-01T14:22:35Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005290496",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1443454?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "45737849_58f55578",
         "filename": "CHANGELOG",
         "patchSetId": 1
@@ -42,6 +69,33 @@
         "id": 1757831
       },
       "writtenOn": "2020-10-01T14:22:17Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 44,
+        "startChar": 47,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005290496",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1443454?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a91e727d_8eb4c4bd",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-01T14:22:35Z",
       "side": 1,
       "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
       "range": {
