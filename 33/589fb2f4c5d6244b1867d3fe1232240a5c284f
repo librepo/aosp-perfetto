@@ -1,0 +1,9 @@
+Bypass-Presubmit+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Thu, 01 Oct 2020 20:43:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1444430
+Project: platform/external/perfetto
+Branch: refs/heads/releases/v8.x
