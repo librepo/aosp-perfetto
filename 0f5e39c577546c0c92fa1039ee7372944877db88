@@ -16,6 +16,23 @@
       "revId": "0f5e39c577546c0c92fa1039ee7372944877db88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8586709f_8ba55ae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-01T19:28:43Z",
+      "side": 1,
+      "message": "Yes a slice should always have a track so this change is safe. LGTM.",
+      "revId": "0f5e39c577546c0c92fa1039ee7372944877db88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
