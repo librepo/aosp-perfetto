@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6dff2381_483d93c0",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-01T12:27:26Z",
+      "side": 1,
+      "message": "What happens if we get moved between threads? Could this mess up the calculation?",
+      "range": {
+        "startLine": 106,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 50
+      },
+      "revId": "c53d4dae14410027fd232af6bc9a9ae29b5d7125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
