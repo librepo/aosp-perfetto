@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a448011b_05ca4cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-01T12:36:08Z",
+      "side": 1,
+      "message": "Sanity check LGTM",
+      "revId": "3e5463ee480bfdd3583b9b2623199098a20e9a19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19601f0c_6c6aae6e",
         "filename": "src/trace_processor/tables/profiler_tables.h",
         "patchSetId": 3
