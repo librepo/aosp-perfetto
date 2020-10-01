@@ -16,6 +16,23 @@
       "revId": "9d9b75905eec4a27c36081654e8576d0176d500c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58aabe6b_fb526927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-01T09:01:39Z",
+      "side": 1,
+      "message": "Ah thanks, makes sense. LGTM",
+      "revId": "9d9b75905eec4a27c36081654e8576d0176d500c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
