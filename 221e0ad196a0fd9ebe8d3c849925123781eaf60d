@@ -39,6 +39,30 @@
       "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd29d14a_a8c7288e",
+        "filename": "src/trace_processor/metrics/android/power_drain_in_watts.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-10-01T11:56:34Z",
+      "side": 1,
+      "message": "power_counters and drain_in_watts are both copied over from the TBMv3 version.\n\nBut I just realised I need to change that version as it currently stands to use IF NOT EXISTS/OR IGNORE INTO so that it doesn\u0027t fail when this lands in perfetto.\n\nThen once this is landed and in use we can remove those versions.\n\nI\u0027ll resolve this when the first bit is done.",
+      "parentUuid": "a1415d1b_852cc181",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
