@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "effc9cb7_327c41f1",
+        "filename": "src/trace_processor/metrics/android/android_cpu_agg.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-10-01T15:02:37Z",
+      "side": 1,
+      "message": "It\u0027s a view rather than a table so I don\u0027t think it will calculate anything until you access it and then it will recalculate the values each time you do. On the other hand if the CREATE VIEW line changed while then dropping and recreating would cause it to have the new changes so I\u0027ve made the change.",
+      "parentUuid": "94f9b421_a4fd81bb",
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1415d1b_852cc181",
         "filename": "src/trace_processor/metrics/android/power_drain_in_watts.sql",
         "patchSetId": 4
