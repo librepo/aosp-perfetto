@@ -46,6 +46,30 @@
       "revId": "c53d4dae14410027fd232af6bc9a9ae29b5d7125",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15289197_c23be5c3",
+        "filename": "src/perfetto_cmd/perfetto_cmd_android.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-01T12:52:15Z",
+      "side": 1,
+      "message": "afaik from the man pages CLOCK_THREAD_CPUTIME_ID is \u0027how long has this thread spent running on cpus for?\u0027 not \u0027current time on the clock from the cpu which happens to be running the thread\u0027 so I don\u0027t think moving between CPUs effects this (except in the sense that not all CPUs are created equal,  so 5s of big core is more work than 5s of small core but they\u0027ll both count for the same amount of time according to CLOCK_THREAD_CPUTIME_ID).",
+      "parentUuid": "f834800d_f6486ae3",
+      "range": {
+        "startLine": 106,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 50
+      },
+      "revId": "c53d4dae14410027fd232af6bc9a9ae29b5d7125",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
