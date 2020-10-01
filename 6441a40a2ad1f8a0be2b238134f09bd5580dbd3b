@@ -106,6 +106,30 @@
     },
     {
       "key": {
+        "uuid": "b9b50346_1da6c9f7",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-01T14:35:31Z",
+      "side": 1,
+      "message": "I was saying different things earlier in these two but I reworded and they both sound the same now. Merged these two now.",
+      "parentUuid": "922a8951_eb7a7e6a",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 75
+      },
+      "revId": "6441a40a2ad1f8a0be2b238134f09bd5580dbd3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49dcb08a_56ca71bb",
         "filename": "CHANGELOG",
         "patchSetId": 1
