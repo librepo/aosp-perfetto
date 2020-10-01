@@ -266,6 +266,30 @@
     },
     {
       "key": {
+        "uuid": "9ab2ed8e_711344f7",
+        "filename": "CHANGELOG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T14:49:32Z",
+      "side": 1,
+      "message": "yes this is released in the current public perfetto UI: https://screenshot.googleplex.com/8d7mGAP7aDiEZN9",
+      "parentUuid": "7d1c6918_d03db405",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "4ac165d44b0978b36d66ffef9d8fede816e60e98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "257d9585_fd983184",
         "filename": "CHANGELOG",
         "patchSetId": 3
