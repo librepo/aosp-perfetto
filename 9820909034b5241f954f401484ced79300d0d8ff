@@ -124,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "b24b6d6c_fa0810d3",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T21:57:08Z",
+      "side": 1,
+      "message": "Actually this reset acts differently if we are loading from a PostMessage, it should perhaps say \"Yes, but use new trace\". Should I make the text for \"YES, but reset state\" change to \"Yes, but use new trace\" if postedTrace !\u003d\u003d undefined?",
+      "parentUuid": "f711f6d3_50274cf8",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
