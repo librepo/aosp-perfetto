@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e08f8460_4f6fc3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-01T13:03:39Z",
+      "side": 1,
+      "message": "Refactored code in flow details panel. Made it as one table, and added direction column.\nAdded category column for traces where it is actually present.\nFor others - no changes. We do not have information about slice category directly from flow object. But we can always see it in slice details panel (we have \"category\" field there)",
+      "revId": "cc130b9079e464ad0ad468ce4fcabb4ea9b16fc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
