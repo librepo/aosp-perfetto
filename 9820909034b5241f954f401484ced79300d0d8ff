@@ -106,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "f711f6d3_50274cf8",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T17:54:30Z",
+      "side": 1,
+      "message": "So if this is intended feel free to close this but really feels like you want separate buttons for that. \"Yes, use loaded trace but reset sql\", and \"Yes, use trace \u0026 processor state\".",
+      "parentUuid": "ea118e74_9a9bd385",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
@@ -156,6 +174,24 @@
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0e1d0c8_da4abec7",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-01T17:54:30Z",
+      "side": 1,
+      "message": "Nothing gets printed out at all.\n\nyou see:\n\n```\n[250.988] httpd.cc:274            [HTTP] 0000 POST /status (body: 0 bytes)\n```\n\nWhen the UI opens, but no logs are printed after you click \"Yes, but reset\".\n\n\nHmm this was using the Perfetto CI UI... but when I do it with the run-dev-server it works.\n\nVery strange. And it works as expected the trace gets loaded and tables are cleared. Any reason why that would be the case?",
+      "parentUuid": "1107a642_bb1e7e82",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
