@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b852c10_dd7a119f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-02T18:29:10Z",
+      "side": 1,
+      "message": "This even has no arguments, its trace name is a static string of the mojo interface. Are you sure you linked the right trace event?",
+      "revId": "291b17d7474d77fa0b4df4b2f94f8d9ef35e9f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
