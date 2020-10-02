@@ -177,6 +177,7 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
   }
   std::vector<unwindstack::FrameData> frames = unwinder.ConsumeFrames();
   size_t i = 0;
+  out->frames.reserve(frames.size() + 1);
   for (unwindstack::FrameData& fd : frames) {
     if (out->frames.size() > i)
       out->frames[i] = metadata->AnnotateFrame(std::move(fd));
