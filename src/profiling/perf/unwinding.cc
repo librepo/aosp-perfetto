@@ -368,9 +368,10 @@ CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
     unwind = attempt_unwind();
   }
 
-  ret.frames.reserve(unwind.frames.size());
-  for (unwindstack::FrameData& frame : unwind.frames) {
-    ret.frames.emplace_back(unwind_state->AnnotateFrame(std::move(frame)));
+  ret.frames = std::move(unwind.frames);
+  ret.build_ids.reserve(ret.frames.size());
+  for (unwindstack::FrameData& frame : ret.frames) {
+    ret.build_ids.emplace_back(unwind_state->GetBuildId(frame));
   }
 
   // In case of an unwinding error, add a synthetic error frame (which will
@@ -382,7 +383,8 @@ CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
     frame_data.function_name =
         "ERROR " + StringifyLibUnwindstackError(unwind.error_code);
     frame_data.map_name = "ERROR";
-    ret.frames.emplace_back(std::move(frame_data), /*build_id=*/"");
+    ret.frames.emplace_back(std::move(frame_data));
+    ret.build_ids.emplace_back("");
     ret.unwind_error = unwind.error_code;
   }
 
