@@ -260,6 +260,24 @@
     },
     {
       "key": {
+        "uuid": "9d2a3db1_85159547",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-02T10:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1875a664_5c7faacc",
+      "revId": "0bb51aaa61ce31dd6d73f2a1ce8cf6e3734b1084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be66f746_a283150b",
         "filename": "test/trace_processor/parsing/index",
         "patchSetId": 1
