@@ -39,8 +39,6 @@ namespace profiling {
 
 // libunwindstack's FrameData annotated with the build_id.
 struct FrameData {
-  FrameData() = default;
-
   FrameData(unwindstack::FrameData f, std::string id)
       : frame(std::move(f)), build_id(std::move(id)) {}
 
