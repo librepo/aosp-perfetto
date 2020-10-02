@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "654a4d34_e878c244",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:28:12Z",
+      "side": 1,
+      "message": "nit: Add memory snapshot processing to Perfetto TP",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b1a28b1_ad35d95c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -59,6 +82,23 @@
       "writtenOn": "2020-10-01T09:36:59Z",
       "side": 1,
       "message": "Thanks, Sylwek! Looks pretty good already. Mostly nits % some questions on the recursive traversal / inserting into the node table 😊\n\nAs discussed offline, we should add one or more diff tests as well 😊",
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dfdbe09_826ce3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:28:12Z",
+      "side": 1,
+      "message": "Overall design looks good. I will go over nits once the existing issues are resolved. thanks Sylwester and Eric.",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -150,6 +190,29 @@
         "startChar": 6,
         "endLine": 82,
         "endChar": 24
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536d1154_b63b36a6",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:28:12Z",
+      "side": 1,
+      "message": "nit: unit \u003d UNSPECIFIED",
+      "range": {
+        "startLine": 95,
+        "startChar": 30,
+        "endLine": 95,
+        "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -356,6 +419,52 @@
         "startChar": 7,
         "endLine": 53,
         "endChar": 24
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b1f0c98_6c1aeddb",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:28:12Z",
+      "side": 1,
+      "message": "parameters are passed by pointers when they need to be updated, if not passed as const ref.",
+      "range": {
+        "startLine": 54,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c073922_81fe8bd8",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:28:12Z",
+      "side": 1,
+      "message": "base::StringView is passed by value, unlike normal parameters, because it is more efficient i believe.",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 35
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
