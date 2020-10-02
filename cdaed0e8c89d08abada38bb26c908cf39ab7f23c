@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abd895e3_d6048f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T18:03:51Z",
+      "side": 1,
+      "message": "sorry for being late. lgtm.",
+      "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c09eba94_9c7f055d",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T18:03:51Z",
+      "side": 1,
+      "message": "maybe these should be removed.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
