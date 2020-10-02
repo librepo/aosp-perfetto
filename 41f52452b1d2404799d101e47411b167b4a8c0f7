@@ -33,6 +33,24 @@
       "revId": "41f52452b1d2404799d101e47411b167b4a8c0f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1410d6b_f52559dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-02T09:11:07Z",
+      "side": 1,
+      "message": "We do open the details panel already as you go through the search events so the text that matches is normally on the screen. I agree highlighting the match would be nice (would be nice to highlight the name even ignoring this new behaviour with args). I think I\u0027ll land this for now so it at least works for Chrome the way it works in catapult but I will bear this mind when do the upcoming refactor of the search system.",
+      "parentUuid": "5630c38e_7c8e9030",
+      "revId": "41f52452b1d2404799d101e47411b167b4a8c0f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
