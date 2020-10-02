@@ -46,6 +46,30 @@
       "revId": "2e66e500622a31640e7635d7beba406bb6089a64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856e9234_5286b25c",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-02T18:15:07Z",
+      "side": 0,
+      "message": "got it thanks!",
+      "parentUuid": "5a71a061_2ab8fd33",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "2e66e500622a31640e7635d7beba406bb6089a64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

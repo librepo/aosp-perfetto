@@ -36,6 +36,23 @@
     },
     {
       "key": {
+        "uuid": "0b15459b_a815e941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-02T18:15:07Z",
+      "side": 1,
+      "message": "lgtm thanks!",
+      "revId": "9d06f190db2419dbc36ad5482410ac63b892cd9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0763c5d_b85c1cf6",
         "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
         "patchSetId": 1
@@ -80,6 +97,30 @@
       "revId": "9d06f190db2419dbc36ad5482410ac63b892cd9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ed3252b_ba4559eb",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-02T18:15:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3a56001_b2b49982",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "9d06f190db2419dbc36ad5482410ac63b892cd9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
