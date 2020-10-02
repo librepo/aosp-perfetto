@@ -51,6 +51,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/thread_task_runner.h"
 
+#include "src/profiling/memory/unwound_messages.h"
 #include "src/profiling/memory/wire_protocol.h"
 
 namespace perfetto {
@@ -66,6 +67,7 @@ constexpr size_t kMaxFrames = 1000;
 // saturates this thread.
 constexpr size_t kUnwindBatchSize = 1000;
 constexpr size_t kRecordBatchSize = 1024;
+constexpr size_t kMaxAllocRecordArenaSize = 2 * kRecordBatchSize;
 
 #pragma GCC diagnostic push
 // We do not care about deterministic destructor order.
@@ -174,9 +176,16 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
     }
   }
   std::vector<unwindstack::FrameData> frames = unwinder.ConsumeFrames();
+  size_t i = 0;
   for (unwindstack::FrameData& fd : frames) {
-    out->frames.emplace_back(metadata->AnnotateFrame(std::move(fd)));
+    if (out->frames.size() > i)
+      out->frames[i] = metadata->AnnotateFrame(std::move(fd));
+    else
+      out->frames.emplace_back(metadata->AnnotateFrame(std::move(fd)));
+    ++i;
   }
+  PERFETTO_CHECK(out->frames.size() >= i);
+  out->frames.resize(i);
 
   if (error_code != unwindstack::ERROR_NONE) {
     PERFETTO_DLOG("Unwinding error %" PRIu8, error_code);
@@ -204,11 +213,11 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   SharedRingBuffer& shmem = client_data.shmem;
 
   if (!client_data.alloc_records.empty()) {
-    delegate_->PostAllocRecord(std::move(client_data.alloc_records));
+    delegate_->PostAllocRecord(this, std::move(client_data.alloc_records));
     client_data.alloc_records.clear();
   }
   if (!client_data.free_records.empty()) {
-    delegate_->PostFreeRecord(std::move(client_data.free_records));
+    delegate_->PostFreeRecord(this, std::move(client_data.free_records));
     client_data.free_records.clear();
   }
 
@@ -225,7 +234,7 @@ void UnwindingWorker::OnDisconnect(base::UnixSocket* self) {
   client_data_.erase(it);
   // The erase invalidates the self pointer.
   self = nullptr;
-  delegate_->PostSocketDisconnected(ds_id, peer_pid, stats);
+  delegate_->PostSocketDisconnected(this, ds_id, peer_pid, stats);
 }
 
 void UnwindingWorker::OnDataAvailable(base::UnixSocket* self) {
@@ -293,17 +302,17 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
   }
 
   if (msg.record_type == RecordType::Malloc) {
-    AllocRecord rec;
-    rec.alloc_metadata = *msg.alloc_header;
-    rec.pid = peer_pid;
-    rec.data_source_instance_id = data_source_instance_id;
+    std::unique_ptr<AllocRecord> rec = BorrowAllocRecord();
+    rec->alloc_metadata = *msg.alloc_header;
+    rec->pid = peer_pid;
+    rec->data_source_instance_id = data_source_instance_id;
     auto start_time_us = base::GetWallTimeNs() / 1000;
-    DoUnwind(&msg, unwinding_metadata, &rec);
-    rec.unwinding_time_us = static_cast<uint64_t>(
+    DoUnwind(&msg, unwinding_metadata, rec.get());
+    rec->unwinding_time_us = static_cast<uint64_t>(
         ((base::GetWallTimeNs() / 1000) - start_time_us).count());
     client_data->alloc_records.emplace_back(std::move(rec));
     if (client_data->alloc_records.size() == kRecordBatchSize) {
-      delegate->PostAllocRecord(std::move(client_data->alloc_records));
+      delegate->PostAllocRecord(this, std::move(client_data->alloc_records));
       client_data->alloc_records.clear();
       client_data->alloc_records.reserve(kRecordBatchSize);
     }
@@ -315,7 +324,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     memcpy(&rec.entry, msg.free_header, sizeof(*msg.free_header));
     client_data->free_records.emplace_back(std::move(rec));
     if (client_data->free_records.size() == kRecordBatchSize) {
-      delegate->PostFreeRecord(std::move(client_data->free_records));
+      delegate->PostFreeRecord(this, std::move(client_data->free_records));
       client_data->free_records.clear();
       client_data->free_records.reserve(kRecordBatchSize);
     }
@@ -325,7 +334,7 @@ void UnwindingWorker::HandleBuffer(const SharedRingBuffer::Buffer& buf,
     rec.data_source_instance_id = data_source_instance_id;
     memcpy(&rec.entry, msg.heap_name_header, sizeof(*msg.heap_name_header));
     rec.entry.heap_name[sizeof(rec.entry.heap_name) - 1] = '\0';
-    delegate->PostHeapNameRecord(std::move(rec));
+    delegate->PostHeapNameRecord(this, std::move(rec));
   } else {
     PERFETTO_DFATAL_OR_ELOG("Invalid record type.");
   }
@@ -382,6 +391,22 @@ void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
   ClientData& client_data = it->second;
   // Shutdown and call OnDisconnect handler.
   client_data.sock->Shutdown(/* notify= */ true);
+}
+
+std::unique_ptr<AllocRecord> UnwindingWorker::BorrowAllocRecord() {
+  std::lock_guard<std::mutex> l(*alloc_records_mutex_);
+  if (!alloc_records_.empty()) {
+    std::unique_ptr<AllocRecord> result = std::move(alloc_records_.back());
+    alloc_records_.pop_back();
+    return result;
+  }
+  return std::unique_ptr<AllocRecord>(new AllocRecord());
+}
+
+void UnwindingWorker::ReturnAllocRecord(std::unique_ptr<AllocRecord> record) {
+  std::lock_guard<std::mutex> l(*alloc_records_mutex_);
+  if (record && alloc_records_.size() < kMaxAllocRecordArenaSize)
+    alloc_records_.emplace_back(std::move(record));
 }
 
 UnwindingWorker::Delegate::~Delegate() = default;
