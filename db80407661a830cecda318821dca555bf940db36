@@ -186,6 +186,30 @@
       "revId": "db80407661a830cecda318821dca555bf940db36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204e0638_f659d9bc",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:33:03Z",
+      "side": 1,
+      "message": "I think you also need to parse the process stats and smaps stats table and add them to the json trace.",
+      "parentUuid": "41b2f2a8_286fad67",
+      "range": {
+        "startLine": 1390,
+        "startChar": 14,
+        "endLine": 1390,
+        "endChar": 22
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
