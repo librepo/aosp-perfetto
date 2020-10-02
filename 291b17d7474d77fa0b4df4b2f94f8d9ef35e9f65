@@ -16,6 +16,24 @@
       "revId": "291b17d7474d77fa0b4df4b2f94f8d9ef35e9f65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc09871_49a4384c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-02T23:34:08Z",
+      "side": 1,
+      "message": "The idea is to move the event name to the argument. this event causes lo of noise in the dashboard because of file names as event name.",
+      "parentUuid": "2b852c10_dd7a119f",
+      "revId": "291b17d7474d77fa0b4df4b2f94f8d9ef35e9f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
