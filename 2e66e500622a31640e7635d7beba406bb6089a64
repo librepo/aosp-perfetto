@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87f33b84_a8052aed",
+        "filename": "src/trace_processor/importers/gzip/gzip_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-02T15:46:38Z",
+      "side": 0,
+      "message": "I\u0027m confused about how this used to work, seems like it could end up throwing away buffer with some relevant data.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 5
+      },
+      "revId": "2e66e500622a31640e7635d7beba406bb6089a64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
