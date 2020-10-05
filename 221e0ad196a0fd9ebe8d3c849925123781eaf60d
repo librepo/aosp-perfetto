@@ -98,6 +98,30 @@
       "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "173f9b77_6aea6a83",
+        "filename": "src/trace_processor/metrics/android/power_drain_in_watts.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-10-05T08:27:27Z",
+      "side": 1,
+      "message": "Done now.",
+      "parentUuid": "bd29d14a_a8c7288e",
+      "range": {
+        "startLine": 19,
+        "startChar": 27,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "221e0ad196a0fd9ebe8d3c849925123781eaf60d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
