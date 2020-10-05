@@ -16,6 +16,92 @@
       "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "147838bb_a54e39e5",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T15:00:50Z",
+      "side": 1,
+      "message": "This would be good using an enum, so its self commenting at the call sites.\n\nFlow::Forward\nFlow::Backward\n\nor\n\nFlow::Previous\nFlow::Next",
+      "range": {
+        "startLine": 381,
+        "startChar": 13,
+        "endLine": 381,
+        "endChar": 29
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc3b5c4d_216e75c8",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T15:00:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t this question mark in typescript mean we are asserting that it is set? Is this safe? Should we check first?",
+      "range": {
+        "startLine": 382,
+        "startChar": 22,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdba801d_f605957a",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T15:00:50Z",
+      "side": 1,
+      "message": "Then if we use an enum this can become\n```\nswitch (direction)\n  case forward:\n    if (flow.begin.sliceId \u003d\u003d\u003d sliceId)\n...\n```",
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1006cccd_547a6bc2",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T15:00:50Z",
+      "side": 1,
+      "message": "If you press \u0027?\u0027 you get a helpful pop-up with all the current hotkeys.\n\nThis seems to be controlled by ui/src/frontend/help_modal.ts\n\nShould we add this?\n\nhttps://screenshot.googleplex.com/3S6AhtDMuKijqKb\n\nSomething in navigation like:\n\n```\n\u0027[\u0027 / \u0027]\u0027 goto next slice if connected by a flow.\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
