@@ -111,6 +111,7 @@ source_set("api_test_support") {
   testonly = true
   deps = [
     "../../../gn:default_deps",
+    "../../../test:test_helper",
     "../../base",
   ]
   sources = [
