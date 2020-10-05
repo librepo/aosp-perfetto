@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f61d7967_ef189848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-05T14:41:11Z",
+      "side": 1,
+      "message": "Uploaded a simple version. Without choosing of next flow.\n\nDidn\u0027t find a fancy way to do it. Track ids could be unsorted by Y coordinate I guess? Then if we want to implement \"choose flow\" key, we will have a problem that flow selection jumps unpredictably. I think we can try to sort them? Or find a fancy way to how to detect \"next flow in Y order\".",
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
