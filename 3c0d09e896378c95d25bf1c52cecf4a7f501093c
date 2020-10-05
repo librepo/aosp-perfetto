@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ccd316_c0335fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-05T11:54:45Z",
+      "side": 1,
+      "message": "AFter a very long offline discussion on units between me and ilkos, this LGTM :)",
+      "revId": "3c0d09e896378c95d25bf1c52cecf4a7f501093c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
