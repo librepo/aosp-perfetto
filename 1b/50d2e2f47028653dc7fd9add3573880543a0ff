@@ -1,0 +1,9 @@
+Autosubmit+1: Andrii Borziak <andrewbb@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Stephen Nusko <nuskos@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 05 Oct 2020 15:59:33 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1420949
+Project: platform/external/perfetto
+Branch: refs/heads/master
