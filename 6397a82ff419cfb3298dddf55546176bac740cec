@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "344cefc3_576b9d8a",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T13:09:16Z",
+      "side": 1,
+      "message": "nit: remove extra space.",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "6397a82ff419cfb3298dddf55546176bac740cec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
