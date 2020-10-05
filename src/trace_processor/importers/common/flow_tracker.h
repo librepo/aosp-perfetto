@@ -37,7 +37,17 @@ class FlowTracker {
 
   virtual void Step(TrackId track_id, FlowId flow_id);
 
-  virtual void End(TrackId track_id, FlowId flow_id, bool bind_enclosing_slice);
+  // bind_enclosing_slice - true to bind to the enclosing slice,
+  // and false to bind to the next slice (most recent).
+  // close_flow - true if we want to close flow here,
+  // and false if we want to make a "fork" (one begin and multiple end)
+  // Both parameters are only needed for v1 flow events support
+  virtual void End(TrackId track_id,
+                   FlowId flow_id,
+                   bool bind_enclosing_slice,
+                   bool close_flow);
+
+  bool IsActive(FlowId flow_id) const;
 
   FlowId GetFlowIdForV1Event(uint64_t source_id, StringId cat, StringId name);
 
