@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86aa6ab2_3ec2cdad",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T12:35:07Z",
+      "side": 1,
+      "message": "nit: When |bind_enclosing_slice| is true we will connect the flow to the currently open slice on the track, when false we will connect the flow to the next slice to be opened on the track.",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "ae9e29c3b8d51ca859facf7bb59aa410aaef0ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d0fd41_35947dce",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-05T12:35:07Z",
+      "side": 1,
+      "message": "nit: |close_flow| will mark this as the singular end of the flow, however if there are multiple  end points this should be set to false.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "ae9e29c3b8d51ca859facf7bb59aa410aaef0ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
