@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "02ffa447_8b68a7b2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-05T15:37:07Z",
+      "side": 1,
+      "message": "Absolutely make sense, just didn\u0027t want to add something if we gonna use it in one place. But sounds reasonable.",
+      "parentUuid": "147838bb_a54e39e5",
+      "range": {
+        "startLine": 381,
+        "startChar": 13,
+        "endLine": 381,
+        "endChar": 29
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc3b5c4d_216e75c8",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 1
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "fdb2a661_abfd396d",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-05T15:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3b5c4d_216e75c8",
+      "range": {
+        "startLine": 382,
+        "startChar": 22,
+        "endLine": 382,
+        "endChar": 39
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdba801d_f605957a",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 1
@@ -76,6 +124,24 @@
       "writtenOn": "2020-10-05T15:00:50Z",
       "side": 1,
       "message": "Then if we use an enum this can become\n```\nswitch (direction)\n  case forward:\n    if (flow.begin.sliceId \u003d\u003d\u003d sliceId)\n...\n```",
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40964dec_64760df7",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-05T15:37:07Z",
+      "side": 1,
+      "message": "I think it will just add more nested scopes. I don\u0027t think that we will have any other type of directions here? (for flow events)",
+      "parentUuid": "fdba801d_f605957a",
       "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -102,6 +168,30 @@
       "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a32abad_066482b1",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-05T15:37:07Z",
+      "side": 1,
+      "message": "Oh, definitely. Forgot about this pop-up window.",
+      "parentUuid": "1006cccd_547a6bc2",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
