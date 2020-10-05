@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "302eb5cf_d19aec2f",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-05T08:10:06Z",
+      "side": 1,
+      "message": "Beware, this is not true anymore, Google + Chromium style guide was recently updated to prefer passing by ref if the argument can\u0027t be nullptr:\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\nhttps://groups.google.com/a/chromium.org/g/blink-dev/c/Yc2yxw4wU9c/m/vyALO93BBAAJ",
+      "parentUuid": "2b1f0c98_6c1aeddb",
+      "range": {
+        "startLine": 54,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c073922_81fe8bd8",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
         "patchSetId": 1
