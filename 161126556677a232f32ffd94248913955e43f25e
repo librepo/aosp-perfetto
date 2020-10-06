@@ -99,6 +99,30 @@
     },
     {
       "key": {
+        "uuid": "3046555c_cd4f2360",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-06T09:26:40Z",
+      "side": 1,
+      "message": "Yes, there is |object_count|. But I don\u0027t see |peak_size|. What it could be?",
+      "parentUuid": "218272f6_9fc698bf",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0014c7cc_64253776",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 2
