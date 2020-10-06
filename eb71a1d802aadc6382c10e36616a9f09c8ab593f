@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6f04176f_06fe19e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T16:07:13Z",
+      "side": 1,
+      "message": "If we picked I would say either earliest slice timestamp OR if they aren\u0027t all END flow events we pick the non-end one.",
+      "parentUuid": "f61d7967_ef189848",
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "147838bb_a54e39e5",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 1
