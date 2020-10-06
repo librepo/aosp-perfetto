@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85e37d82_3880bea2",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-06T12:19:38Z",
+      "side": 1,
+      "message": "It just feels better to highlight the slice and the flow when this column is hovered by mouse",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
