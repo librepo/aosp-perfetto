@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "48dd2031_4035f2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T09:04:45Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2:\n\u003e \n\u003e Yes, I can edit commit message. But after saving my changes they are not visible.\n\u003e \n\nThat\u0027s very surprising. Let\u0027s follow up on discord so we can share some screenshots 😊",
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "057184c3_0b79be35",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 2
