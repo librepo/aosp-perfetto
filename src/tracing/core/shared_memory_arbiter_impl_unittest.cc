@@ -167,6 +167,7 @@ TEST_P(SharedMemoryArbiterImplTest, BatchCommits) {
   // batching duration to a very large value and call
   // FlushPendingCommitDataRequests to manually trigger the commit.
   arbiter_->SetBatchCommitsDuration(UINT32_MAX);
+  arbiter_->SetShouldPerformDirectSMBPatching();
 
   // First chunk that will be batched. CommitData should not be called
   // immediately this time.

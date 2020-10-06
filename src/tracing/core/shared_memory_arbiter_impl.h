@@ -150,6 +150,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
 
   void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms) override;
 
+  void SetShouldPerformDirectSMBPatching() override;
+
   void FlushPendingCommitDataRequests(
       std::function<void()> callback = {}) override;
 
@@ -253,8 +255,11 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // reservation was unbound.
   std::vector<std::function<void()>> pending_flush_callbacks_;
 
-  // See SharedMemoryArbiter.SetBatchCommitsDuration.
+  // See SharedMemoryArbiter::SetBatchCommitsDuration.
   uint32_t batch_commits_duration_ms_ = 0;
+
+  // See SharedMemoryArbiter::SetShouldPerformDirectSMBPatching.
+  bool should_perform_direct_smb_patching_ = false;
 
   // Indicates whether we have already scheduled a delayed flush for the
   // purposes of batching. Set to true at the beginning of a batching period and
