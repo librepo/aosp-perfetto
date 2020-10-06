@@ -123,6 +123,30 @@
     },
     {
       "key": {
+        "uuid": "f12dd840_9335f850",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T09:43:28Z",
+      "side": 1,
+      "message": "It may simply not be present for every node.",
+      "parentUuid": "3046555c_cd4f2360",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0014c7cc_64253776",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 2
