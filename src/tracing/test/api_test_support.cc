@@ -18,12 +18,20 @@
 
 #include "perfetto/base/proc_utils.h"
 #include "perfetto/base/time.h"
+#include "src/tracing/internal/tracing_muxer_impl.h"
 
 namespace perfetto {
 namespace test {
 
 int32_t GetCurrentProcessId() {
   return static_cast<int32_t>(base::GetProcessId());
+}
+
+void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms) {
+  perfetto::internal::TracingMuxer* internal_muxer =
+      perfetto::internal::TracingMuxer::Get();
+  auto* muxer_impl = static_cast<internal::TracingMuxerImpl*>(internal_muxer);
+  muxer_impl->SetBatchCommitsDurationForTesting(batch_commits_duration_ms);
 }
 
 }  // namespace test
