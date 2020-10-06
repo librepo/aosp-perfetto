@@ -16,6 +16,23 @@
       "message": "I\u0027ve added a few ",
       "revId": "9597601682051880c752d8385014a1cd18cb97d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df30e1e_af56ea9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-10-06T23:11:37Z",
+      "side": 1,
+      "message": "Hi guys,\n\nThis is the CL that fixes the failing service-side check (based on the discussion on the parent CL) and enables producer-side patching in a backward-compatible way.\n\nIn addition, I changed the tests to make sure that both direct and remote patching happen during batching - depending on whether the chunk was committed or not. These tests used to only exercise direct patching during batching.\n\nPTAL, thanks!",
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
