@@ -138,6 +138,10 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   // DataSourceDescriptor.will_notify_on_stop=true).
   virtual void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms) = 0;
 
+  // If called, the producer will attempt direct patching of chunks that have
+  // not yet been committed to the service.
+  virtual void SetShouldPerformDirectSMBPatching() = 0;
+
   // Forces an immediate commit of the completed packets, without waiting for
   // the next task or for a batching period to end. Should only be called while
   // bound.
