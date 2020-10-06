@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "52553d67_ead32775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T15:14:27Z",
+      "side": 1,
+      "message": "I\u0027m not sure, if thats the right call because it hides information no? I think its fine as you have it currently. I was just calling it out so that it gets seen and its a conscious decision.",
+      "parentUuid": "a9cde55c_e48aa054",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85e37d82_3880bea2",
