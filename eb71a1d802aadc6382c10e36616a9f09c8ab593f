@@ -148,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "5108d5e9_b5a97836",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T13:03:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40964dec_64760df7",
+      "revId": "eb71a1d802aadc6382c10e36616a9f09c8ab593f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1006cccd_547a6bc2",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 1
