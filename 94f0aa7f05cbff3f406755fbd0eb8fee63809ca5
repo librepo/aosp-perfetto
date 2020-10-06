@@ -16,6 +16,24 @@
       "message": "Hi guys,\n\nThis is the CL that fixes the failing service-side check (based on the discussion on the parent CL) and enables producer-side patching in a backward-compatible way.\n\nIn addition, I changed the tests to make sure that both direct and remote patching happen during batching - depending on whether the chunk was committed or not. These tests used to only exercise direct patching during batching.\n\nPTAL, thanks! ",
       "revId": "94f0aa7f05cbff3f406755fbd0eb8fee63809ca5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3796dac_cfa9a738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-10-06T23:00:20Z",
+      "side": 1,
+      "message": "Apologies for the additional patches after my initial request for review. I realised that I had missed a place where the logic should be gated by the service flag in order release chunks as complete in a more timely fashion. I also added a test which verifies that we default to service-side patching when the service doesn\u0027t support producer-side patching. Fyi, all tests pass now.",
+      "parentUuid": "90882b44_210dd3c8",
+      "revId": "94f0aa7f05cbff3f406755fbd0eb8fee63809ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
