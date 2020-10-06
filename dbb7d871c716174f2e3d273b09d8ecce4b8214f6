@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f1f9a989_7eaf4ecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T13:14:11Z",
+      "side": 1,
+      "message": "More weirdness with collapsed TrackGroups: https://screenshot.googleplex.com/r78D3hNZv2XHYSo\n\nI suppose once you are familiar with it this actually gives you information. If you have a loop that means there was a hop, but if there is just a gap between two circles this means thats how long the slice took at that point?\n\nJust calling it so people notice it. +@hjd ",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85e37d82_3880bea2",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 1
@@ -16,6 +33,24 @@
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af585fdd_2ea306fe",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T13:14:11Z",
+      "side": 1,
+      "message": "Yeah seems reasonable behavior. Curious about your thoughts for the v1 extra columns?\n\nAlso this doesn\u0027t seem to highlight the same as the other columns\n\nHovering over sliceId: https://screenshot.googleplex.com/AKKrcxkMwSzAJhM\n\nHovering over direction: https://screenshot.googleplex.com/jyb2cYhpjH2FPsY\n\nDo we need to pass |args| to this column?",
+      "parentUuid": "85e37d82_3880bea2",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
