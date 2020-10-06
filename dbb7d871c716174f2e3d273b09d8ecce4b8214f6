@@ -1,7 +1,6 @@
 {
   "comments": [
     {
-      "unresolved": false,
       "key": {
         "uuid": "f1f9a989_7eaf4ecb",
         "filename": "/PATCHSET_LEVEL",
@@ -15,10 +14,10 @@
       "side": 1,
       "message": "More weirdness with collapsed TrackGroups: https://screenshot.googleplex.com/r78D3hNZv2XHYSo\n\nI suppose once you are familiar with it this actually gives you information. If you have a loop that means there was a hop, but if there is just a gap between two circles this means thats how long the slice took at that point?\n\nJust calling it so people notice it. +@hjd ",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
-      "unresolved": false,
       "key": {
         "uuid": "a9cde55c_e48aa054",
         "filename": "/PATCHSET_LEVEL",
@@ -33,10 +32,10 @@
       "message": "I can make so that flow events that are started and ended on collapsed track will not be shown",
       "parentUuid": "f1f9a989_7eaf4ecb",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
-      "unresolved": true,
       "key": {
         "uuid": "52553d67_ead32775",
         "filename": "/PATCHSET_LEVEL",
@@ -51,10 +50,10 @@
       "message": "I\u0027m not sure, if thats the right call because it hides information no? I think its fine as you have it currently. I was just calling it out so that it gets seen and its a conscious decision.",
       "parentUuid": "a9cde55c_e48aa054",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
-      "unresolved": false,
       "key": {
         "uuid": "85e37d82_3880bea2",
         "filename": "ui/src/frontend/flow_events_panel.ts",
@@ -68,10 +67,10 @@
       "side": 1,
       "message": "It just feels better to highlight the slice and the flow when this column is hovered by mouse",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
-      "unresolved": true,
       "key": {
         "uuid": "af585fdd_2ea306fe",
         "filename": "ui/src/frontend/flow_events_panel.ts",
@@ -86,10 +85,10 @@
       "message": "Yeah seems reasonable behavior. Curious about your thoughts for the v1 extra columns?\n\nAlso this doesn\u0027t seem to highlight the same as the other columns\n\nHovering over sliceId: https://screenshot.googleplex.com/AKKrcxkMwSzAJhM\n\nHovering over direction: https://screenshot.googleplex.com/jyb2cYhpjH2FPsY\n\nDo we need to pass |args| to this column?",
       "parentUuid": "85e37d82_3880bea2",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
-      "unresolved": false,
       "key": {
         "uuid": "5f4dd3ae_ef813656",
         "filename": "ui/src/frontend/flow_events_panel.ts",
@@ -104,7 +103,26 @@
       "message": "Oh, yes. Done",
       "parentUuid": "af585fdd_2ea306fe",
       "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "322962d5_e42fe521",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T15:16:14Z",
+      "side": 1,
+      "message": "Should we hover based on v1 category/name as well? Could be convinced either way.",
+      "parentUuid": "5f4dd3ae_ef813656",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
