@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4035e71_528b09cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-10-06T23:14:33Z",
+      "side": 1,
+      "message": "The dependent CL which enables direct patching in a backward-compatible way has been submitted for review.",
+      "revId": "502122c737f568bbd8ea28e35f2146b7933cc026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
