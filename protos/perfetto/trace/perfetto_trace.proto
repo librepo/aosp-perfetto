@@ -7077,6 +7077,7 @@ message SmapsEntry {
   // for field upload (instead of path).
   optional string file_name = 5;
 
+
   // TODO(crbug.com/1098746): Consider encoding this as incremental values.
   optional uint64 start_address = 6;
   optional uint64 module_timestamp = 7;
