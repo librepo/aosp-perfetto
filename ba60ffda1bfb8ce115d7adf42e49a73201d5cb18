@@ -177,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "2a8ac26a_98d311b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T09:00:32Z",
+      "side": 1,
+      "message": "Un-resolving this thread for tests.",
+      "parentUuid": "f56370be_c12ae17c",
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee0b69a_4a3d064e",
         "filename": "src/trace_processor/importers/BUILD.gn",
         "patchSetId": 1
