@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ec3e909_27b123a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "Nice, thanks for addressing the comments! Just one comment on the parsing of entries and a few more nits. Sid should have another look as well 😊",
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "057184c3_0b79be35",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "nit: remove empty line \u0026 reformat",
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddc1028c_272d3288",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "nit: just \"Emit\", not \"Emits\", same below for Emits..Recursively 😊",
+      "range": {
+        "startLine": 152,
+        "startChar": 34,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218272f6_9fc698bf",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "Hm, I think object_count and peak_size etc. are key/value entries within entries(). But I could be wrong, so Sid should confirm.\n\nThus, I think we should iterate the entries instead. Something like:\n\n  auto* node_table \u003d context_-\u003estorage-\u003emutable_memory_snapshot_node_table();\n  ...\n  // At this point, node_row.{size,effective_size} are set to 0. They are updated below.\n  tables::MemorySnapshotNodeTable::Id node_row_id \u003d node_table-\u003eInsert(node_row).id;\n  uint32_t node_row_index \u003d node_table-\u003eid().IndexOf(node_row_id);\n  BoundInserter args \u003d context_-\u003eargs_tracker-\u003eAddArgsTo(node_row_id);\n\n  for (const auto\u0026 entry : it_children.second-\u003eentries()) {\n    switch(entry.second.type) {\n      case Type::kUint64:\n        int64_t value_int \u003d static_cast\u003cint64_t\u003e(entry.second.value_uint64);\n        if (entry.first \u003d\u003d \"size\") {\n          node_table-\u003emutable_size()-\u003eSet(node_row_index, value_int);\n        } else if (entry.first \u003d\u003d \"effective_size\") {\n          node_table-\u003emutable_effective_size()-\u003eSet(node_row_index, value_int);\n        } else {\n          // Here, entry.first could be \"object_count\" or \"peak_size\" or something else.\n          args.AddArg(context_-\u003estorage-\u003eInternString(entry.first),\n                      Variadic::Integer(value_int));\n        }\n        break;\n      case Type::kString:\n        args.AddArg(\n            context_-\u003estorage-\u003eInternString(entry.first),\n            Variadic::String(context_-\u003estorage-\u003eInternString(entry.second.value_string)));\n        break;\n    }\n  }",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0014c7cc_64253776",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "nit: {}\n\nWe use braces around if statement bodies if (1) the condition doesn\u0027t fit on one line or (2) the body doesn\u0027t fit on 1 line or (3) there\u0027s an else condition as well.",
+      "range": {
+        "startLine": 344,
+        "startChar": 76,
+        "endLine": 345,
+        "endChar": 17
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

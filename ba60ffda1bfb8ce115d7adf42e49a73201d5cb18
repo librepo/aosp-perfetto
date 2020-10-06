@@ -834,6 +834,30 @@
     },
     {
       "key": {
+        "uuid": "3eb11a9a_5a13839d",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:59:47Z",
+      "side": 1,
+      "message": "Reopening for \"ReadProtoSnapshot\" and method comments 😊",
+      "parentUuid": "2014fcfb_82387951",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b1f0c98_6c1aeddb",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
         "patchSetId": 1
