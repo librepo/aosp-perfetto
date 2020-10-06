@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f6c723b0_ea015c8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-06T08:21:44Z",
+      "side": 1,
+      "message": "You should be able to tap the \"Edit\" button underneath the patch description to change this (below the \"Reply\" button).",
+      "parentUuid": "d9a004ba_6d9ccdef",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b1a28b1_ad35d95c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
