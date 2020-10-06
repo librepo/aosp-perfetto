@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "aedbd8b3_9a60d9ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-06T10:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c723b0_ea015c8a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b1a28b1_ad35d95c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -120,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "0e85b580_2c3cbfd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-06T10:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87411ab_b1356e82",
+      "range": {
+        "startLine": 9,
+        "startChar": 162,
+        "endLine": 9,
+        "endChar": 169
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08b8b35b_6d9e1102",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -140,6 +188,30 @@
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d31855de_2be44c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-06T10:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b8b35b_6d9e1102",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
