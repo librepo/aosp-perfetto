@@ -112,6 +112,7 @@ source_set("api_test_support") {
   deps = [
     "../../../gn:default_deps",
     "../../base",
+    "../../tracing:client_api_without_backends",
   ]
   sources = [
     "api_test_support.cc",

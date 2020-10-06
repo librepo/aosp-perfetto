@@ -33,6 +33,8 @@ namespace test {
 
 int32_t GetCurrentProcessId();
 
+void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms);
+
 }  // namespace test
 }  // namespace perfetto
 
