@@ -233,7 +233,7 @@ export class DetailsPanel implements m.ClassComponent {
       detailsPanels.set('android_logs', m(LogPanel, {key: 'logs_panel'}));
     }
 
-    if (globals.boundFlows.length > 0) {
+    if (globals.connectedFlows.length > 0) {
       detailsPanels.set(
           'bound_flows', m(FlowEventsPanel, {key: 'flow_events'}));
     }
