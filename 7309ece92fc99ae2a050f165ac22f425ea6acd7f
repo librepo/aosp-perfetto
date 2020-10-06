@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ccc7a74_e2e19564",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-06T13:04:17Z",
+      "side": 1,
+      "message": "Should this be \"event\" rather than \"slice\" for consistency?",
+      "range": {
+        "startLine": 69,
+        "startChar": 61,
+        "endLine": 69,
+        "endChar": 66
+      },
+      "revId": "7309ece92fc99ae2a050f165ac22f425ea6acd7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
