@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09ee147_4dce21a5",
+        "filename": "protos/third_party/chromium/chrome_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-07T13:36:18Z",
+      "side": 1,
+      "message": "This might become a bit funny. Do we have to (make our script) translate imports when copying these? 😊",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 82
+      },
+      "revId": "69ebef4518453764ab460bc5d8bf80f919bfdf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
