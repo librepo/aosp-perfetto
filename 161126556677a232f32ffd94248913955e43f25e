@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "6ec3e909_27b123a1",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Nice, thanks for addressing the comments! Just one comment on the parsing of entries and a few more nits. Sid should have another look as well 😊",
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "48dd2031_4035f2c6",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "\u003e Patch Set 2:\n\u003e \n\u003e Yes, I can edit commit message. But after saving my changes they are not visible.\n\u003e \n\nThat\u0027s very surprising. Let\u0027s follow up on discord so we can share some screenshots 😊",
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "057184c3_0b79be35",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -48,10 +49,28 @@
       "side": 1,
       "message": "nit: remove empty line \u0026 reformat",
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "309f15d4_0be8818c",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057184c3_0b79be35",
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "ddc1028c_272d3288",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -71,10 +90,34 @@
         "endChar": 39
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52fe325f_a34581ef",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc1028c_272d3288",
+      "range": {
+        "startLine": 152,
+        "startChar": 34,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "218272f6_9fc698bf",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -94,10 +137,10 @@
         "endChar": 56
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3046555c_cd4f2360",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -118,10 +161,10 @@
         "endChar": 56
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f12dd840_9335f850",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -142,10 +185,34 @@
         "endChar": 56
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b40e0c_dcc97552",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12dd840_9335f850",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0014c7cc_64253776",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -165,8 +232,7 @@
         "endChar": 17
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

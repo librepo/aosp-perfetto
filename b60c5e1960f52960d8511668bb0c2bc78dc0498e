@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955171e9_630b5ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:34Z",
+      "side": 1,
+      "message": "Changes for Patchset 5.",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

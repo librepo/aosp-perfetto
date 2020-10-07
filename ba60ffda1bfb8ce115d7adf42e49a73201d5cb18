@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "654a4d34_e878c244",
         "filename": "/COMMIT_MSG",
@@ -20,10 +21,10 @@
         "endChar": 28
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d9a004ba_6d9ccdef",
         "filename": "/COMMIT_MSG",
@@ -44,10 +45,10 @@
         "endChar": 28
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f6c723b0_ea015c8a",
         "filename": "/COMMIT_MSG",
@@ -68,10 +69,10 @@
         "endChar": 28
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "aedbd8b3_9a60d9ed",
         "filename": "/COMMIT_MSG",
@@ -92,10 +93,10 @@
         "endChar": 28
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1b1a28b1_ad35d95c",
         "filename": "/COMMIT_MSG",
@@ -115,10 +116,10 @@
         "endChar": 169
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b87411ab_b1356e82",
         "filename": "/COMMIT_MSG",
@@ -139,10 +140,10 @@
         "endChar": 169
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "0e85b580_2c3cbfd4",
         "filename": "/COMMIT_MSG",
@@ -163,10 +164,10 @@
         "endChar": 169
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "08b8b35b_6d9e1102",
         "filename": "/COMMIT_MSG",
@@ -186,10 +187,10 @@
         "endChar": 12
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d31855de_2be44c33",
         "filename": "/COMMIT_MSG",
@@ -210,10 +211,10 @@
         "endChar": 12
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f56370be_c12ae17c",
         "filename": "/PATCHSET_LEVEL",
@@ -227,10 +228,10 @@
       "side": 1,
       "message": "Thanks, Sylwek! Looks pretty good already. Mostly nits % some questions on the recursive traversal / inserting into the node table 😊\n\nAs discussed offline, we should add one or more diff tests as well 😊",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "3dfdbe09_826ce3aa",
         "filename": "/PATCHSET_LEVEL",
@@ -244,10 +245,10 @@
       "side": 1,
       "message": "Overall design looks good. I will go over nits once the existing issues are resolved. thanks Sylwester and Eric.",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2a8ac26a_98d311b9",
         "filename": "/PATCHSET_LEVEL",
@@ -262,10 +263,10 @@
       "message": "Un-resolving this thread for tests.",
       "parentUuid": "f56370be_c12ae17c",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cee0b69a_4a3d064e",
         "filename": "src/trace_processor/importers/BUILD.gn",
@@ -285,10 +286,10 @@
         "endChar": 37
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "4894c998_9a2bf412",
         "filename": "src/trace_processor/importers/BUILD.gn",
@@ -309,10 +310,10 @@
         "endChar": 37
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1834de3f_7c13fd0e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -332,10 +333,10 @@
         "endChar": 20
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "765543b8_bafd454a",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -356,10 +357,10 @@
         "endChar": 20
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7ccc7447_7f44ebc3",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -379,10 +380,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "126ed39a_a9448fc4",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -403,10 +404,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "efb36ae0_2aeec2e8",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -426,10 +427,10 @@
         "endChar": 24
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e598c55e_333b9e12",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -450,10 +451,10 @@
         "endChar": 24
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "536d1154_b63b36a6",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -473,10 +474,10 @@
         "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6601ebbf_43c2929e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -497,10 +498,10 @@
         "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "06b94035_c170d44d",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -520,10 +521,10 @@
         "endChar": 15
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "0c3e4434_4092aee8",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -544,10 +545,10 @@
         "endChar": 15
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c43f16b4_9c4f8fc2",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -567,10 +568,10 @@
         "endChar": 42
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "4e20c44b_ce90fc76",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -591,10 +592,10 @@
         "endChar": 42
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "46315b52_2a30bfd7",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -614,10 +615,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "a458aa83_19ecdc99",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -638,10 +639,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d03ac5c4_f1d018de",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -661,10 +662,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "c2aac297_82e8bc5e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -685,10 +686,10 @@
         "endChar": 33
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8f4d0064_1ceac0d4",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -708,10 +709,10 @@
         "endChar": 58
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6e9aca30_817b43ad",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -732,10 +733,10 @@
         "endChar": 58
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e2a8ab74_5fca437f",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -749,10 +750,10 @@
       "side": 1,
       "message": "We\u0027ll also have to add the other entries [1] as arguments [2] to the node row here.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h;l\u003d186?q\u003dGlobalNodeGraph\n[2] https://docs.google.com/document/d/1PEoBxhfle2-IVkwjKJm50mo3-TyBPJ2uKrq9BQ4PMKE/edit#bookmark\u003did.bs8vkp67677",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "923308c2_ea6f6a48",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
@@ -767,10 +768,10 @@
       "message": "I assume that \u0027peak_size\u0027 is the value of \u0027node_row.size\u0027. Please correct me if I am wrong.",
       "parentUuid": "e2a8ab74_5fca437f",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a662f884_b523a9f0",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -784,10 +785,10 @@
       "side": 1,
       "message": "nit: remove empty line",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "34b0a696_d337f57c",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -802,10 +803,10 @@
       "message": "Done",
       "parentUuid": "a662f884_b523a9f0",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "efcd8938_6d2886bf",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -819,10 +820,10 @@
       "side": 1,
       "message": "can this be private?",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ff2c7953_aba218d1",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -837,10 +838,10 @@
       "message": "Done",
       "parentUuid": "efcd8938_6d2886bf",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2714f4b2_fea6a244",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -854,10 +855,10 @@
       "side": 1,
       "message": "nit: empty line after",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fc3bcf59_4e64d486",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -872,10 +873,10 @@
       "message": "Done",
       "parentUuid": "2714f4b2_fea6a244",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5bdddf8d_ea5a08af",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -895,10 +896,10 @@
         "endChar": 24
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "2014fcfb_82387951",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -919,10 +920,10 @@
         "endChar": 24
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3eb11a9a_5a13839d",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -943,10 +944,34 @@
         "endChar": 24
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "650147b8_252fe41d",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb11a9a_5a13839d",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "2b1f0c98_6c1aeddb",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -966,10 +991,10 @@
         "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "302eb5cf_d19aec2f",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -990,10 +1015,10 @@
         "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "e7ad6153_13ddee30",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1014,10 +1039,10 @@
         "endChar": 41
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9c073922_81fe8bd8",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1037,10 +1062,10 @@
         "endChar": 35
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d9544822_1d1bb0e4",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1061,10 +1086,10 @@
         "endChar": 35
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a3586f63_49c8248e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1084,10 +1109,10 @@
         "endChar": 52
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "cf88a019_1072047b",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1108,10 +1133,10 @@
         "endChar": 52
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b6749576_8167880c",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1125,10 +1150,10 @@
       "side": 1,
       "message": "nit: empty line before",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "2ceb4f39_79e44cd2",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
@@ -1143,10 +1168,10 @@
       "message": "Done",
       "parentUuid": "b6749576_8167880c",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c440194f_852b2450",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
@@ -1160,10 +1185,10 @@
       "side": 1,
       "message": "We probably also need to add + parse columns for the other new fields from SmapsEntry:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/protos/perfetto/trace/profiling/smaps.proto;l\u003d28?q\u003dSmapsEntry\nhttps://docs.google.com/document/d/1PEoBxhfle2-IVkwjKJm50mo3-TyBPJ2uKrq9BQ4PMKE/edit#bookmark\u003did.a788vellequc",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f69c3bfa_794ff5cd",
         "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
@@ -1178,10 +1203,10 @@
       "message": "Done",
       "parentUuid": "c440194f_852b2450",
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b1ae420c_da923820",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1201,10 +1226,10 @@
         "endChar": 29
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "3441327c_b69ef1a1",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1225,10 +1250,10 @@
         "endChar": 29
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cbc53439_079c0d14",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1248,10 +1273,10 @@
         "endChar": 69
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9d1e0a85_ed6f7814",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1272,10 +1297,10 @@
         "endChar": 69
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4f424f7d_1d3e444a",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1295,10 +1320,10 @@
         "endChar": 69
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "5ee6c2b9_fb783985",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1319,10 +1344,10 @@
         "endChar": 69
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8c2f99f4_9c06e74a",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1342,10 +1367,10 @@
         "endChar": 34
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "b387c442_0cd66378",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1366,10 +1391,10 @@
         "endChar": 34
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1cbc588f_7306e349",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1389,10 +1414,10 @@
         "endChar": 38
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "11c39378_4f4ccd38",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1413,10 +1438,10 @@
         "endChar": 38
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7735e395_22658d68",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1436,10 +1461,10 @@
         "endChar": 19
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d6096f28_6b7b6aa2",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1460,10 +1485,10 @@
         "endChar": 19
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1c7c5fbe_c5cc70a7",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1483,10 +1508,10 @@
         "endChar": 21
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "787957e8_e3632683",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1507,10 +1532,10 @@
         "endChar": 21
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3600022c_0c5aa7ee",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1530,10 +1555,10 @@
         "endChar": 7
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "211f4d5e_56eb5a86",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
@@ -1554,8 +1579,7 @@
         "endChar": 7
       },
       "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
