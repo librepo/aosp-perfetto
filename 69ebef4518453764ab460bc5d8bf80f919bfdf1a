@@ -22,6 +22,30 @@
       },
       "revId": "69ebef4518453764ab460bc5d8bf80f919bfdf1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148a4b7e_d5bbd22f",
+        "filename": "protos/third_party/chromium/chrome_track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-10-07T14:07:39Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve realized that this might be a problem as I was doing the copying; I\u0027ll think about the options that we have for this, e.g. I would prefer this to be a build step as opposed to rewrite on rolling the files\n\nFor now I\u0027ll just keep a verbatim copy",
+      "parentUuid": "a09ee147_4dce21a5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 82
+      },
+      "revId": "69ebef4518453764ab460bc5d8bf80f919bfdf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
