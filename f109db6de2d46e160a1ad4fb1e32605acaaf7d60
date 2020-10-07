@@ -104,6 +104,30 @@
       },
       "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f72e912_c7fc2137",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-07T15:56:04Z",
+      "side": 1,
+      "message": "(Note that I didn\u0027t think this hard about it, I like adding these sort of DCHECKs because it clarifies that not checking for this case wasn\u0027t just an oversight.)",
+      "parentUuid": "c202d023_8b672e9c",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 73
+      },
+      "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
