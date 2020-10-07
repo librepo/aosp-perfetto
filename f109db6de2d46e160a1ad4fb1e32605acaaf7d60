@@ -200,6 +200,30 @@
       },
       "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3436e4_6b8a002c",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-07T16:01:15Z",
+      "side": 1,
+      "message": "In theory yes but in practice, I\u0027ve just observed it crashes as if a null pointer was derefed - also in TP when we are about to do undefined behaviour, we usually PERFETTO_CHECK to guard against it :D",
+      "parentUuid": "088dc4f6_e510aee7",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 73
+      },
+      "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
