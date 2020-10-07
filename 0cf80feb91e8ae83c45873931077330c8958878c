@@ -16,6 +16,69 @@
       "message": "ptal, thanks!",
       "revId": "0cf80feb91e8ae83c45873931077330c8958878c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8e68dd_62706ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-07T12:17:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0cf80feb91e8ae83c45873931077330c8958878c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8913480_8d3499ce",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-07T12:17:06Z",
+      "side": 1,
+      "message": "nit: if we put https://perfetto.dev here lets use it for buildUrl also.",
+      "range": {
+        "startLine": 950,
+        "startChar": 20,
+        "endLine": 950,
+        "endChar": 41
+      },
+      "revId": "0cf80feb91e8ae83c45873931077330c8958878c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da92000f_e2ec8f20",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-07T12:17:06Z",
+      "side": 1,
+      "message": "nit: I think in this case we want to link to the doc page which explains how to run the perfetto command (//docs.perfetto.dev/docs/quickstart/android-tracing#perfetto-cmdline) \nI attempted to do that in https://android-review.googlesource.com/c/platform/external/perfetto/+/1450675 but I think I messed it up.",
+      "range": {
+        "startLine": 970,
+        "startChar": 0,
+        "endLine": 974,
+        "endChar": 65
+      },
+      "revId": "0cf80feb91e8ae83c45873931077330c8958878c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
