@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc2c2a1_cdbc213b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-07T12:09:38Z",
+      "side": 1,
+      "message": "lgtm % small nit",
+      "revId": "b10a673db9947d3f6029eb9e308eec563eb87785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a45c50_c33edbd7",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-07T12:09:38Z",
+      "side": 1,
+      "message": "nit:\n\n  for (const flow of this.boundFlows)\n\nor even\n     \n  for (const {begin, end} of this.boundFlows)\n\navoids the index variable",
+      "range": {
+        "startLine": 395,
+        "startChar": 9,
+        "endLine": 395,
+        "endChar": 51
+      },
+      "revId": "b10a673db9947d3f6029eb9e308eec563eb87785",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
