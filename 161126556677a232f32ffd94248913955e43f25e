@@ -233,6 +233,30 @@
       },
       "revId": "161126556677a232f32ffd94248913955e43f25e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba9a71b_92861cf4",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-07T23:52:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0014c7cc_64253776",
+      "range": {
+        "startLine": 344,
+        "startChar": 76,
+        "endLine": 345,
+        "endChar": 17
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
