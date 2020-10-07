@@ -16,6 +16,46 @@
       "message": "Lalit, PTAL",
       "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5ffc4e_b9a7df6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-07T14:22:35Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4394953c_62c84889",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-07T14:22:35Z",
+      "side": 1,
+      "message": "This DCHECK is not super useful because the if check just below would abort even on release if reservation_it \u003d\u003d reserved_descriptor_tracks_.end()",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 73
+      },
+      "revId": "f109db6de2d46e160a1ad4fb1e32605acaaf7d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
