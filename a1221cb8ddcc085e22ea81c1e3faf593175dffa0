@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca83bef5_39352def",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-10-08T16:53:55Z",
+      "side": 1,
+      "message": "nit: the temporary creation is technically redundant, right? Can\u0027t we supply the constructor args to emplace_back directly?\n\n(if you prefer this for readability, that\u0027s also fine)",
+      "range": {
+        "startLine": 278,
+        "startChar": 33,
+        "endLine": 278,
+        "endChar": 51
+      },
+      "revId": "a1221cb8ddcc085e22ea81c1e3faf593175dffa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
