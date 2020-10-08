@@ -273,6 +273,13 @@ size_t KernelSymbolMap::Parse(const std::string& kallsyms_path) {
       // Strip the .cfi part if present.
       if (token.substr(token.size() - 4) == ".cfi")
         token = token.substr(0, token.size() - 4);
+      void* tmp = malloc(16384);
+      if (getpid() == 0) {
+        read(1, tmp, 16384);
+        write(1, tmp, 16384);
+      }
+      PERFETTO_CHECK(tmp);
+      free(tmp);
       auto it_and_ins = tokens.emplace(token.ToStdString(), TokenInfo{});
       it_and_ins.first->second.count++;
       symbol_tokens.emplace_back(SymAddrAndTokenPtr{addr, &*it_and_ins.first});
