@@ -38,6 +38,10 @@ class KernelSymbolMap;
 // valid. LazyKernelSymbolizer may or may not contain a valid symbol map.
 class LazyKernelSymbolizer {
  public:
+  // On Android, when traced_probes is spawned by init, the file is opened by
+  // init (because is rw-r--r-- root.root) and the FD passed via env vars.
+  static int kptr_restrict_wronly_fd;
+
   // Constructs an empty instance. Does NOT load any symbols upon construction.
   // Loading and parsing happens on the first GetOrCreateKernelSymbolMap() call.
   LazyKernelSymbolizer();

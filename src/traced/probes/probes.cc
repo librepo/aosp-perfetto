@@ -20,12 +20,15 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include <algorithm>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/traced/traced.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer.h"
 #include "src/traced/probes/probes_producer.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_VERSION_GEN)
@@ -35,6 +38,25 @@
 #endif
 
 namespace perfetto {
+
+namespace {
+int GetFileOpenedByInit(const char* path) {
+  char env_name[128];
+  int len = sprintf(env_name, "ANDROID_FILE_%s", path);
+  std::replace(env_name, env_name + len, '/', '_');
+  const char* env = getenv(env_name);
+  if (!env)
+    return -1;
+  int fd = atoi(env);
+  if (fd == 0)
+    return -1;
+  // The file descriptor passed by init doesn't have the FD_CLOEXEC bit set.
+  // Set it so we don't leak this fd while invoking atrace.
+  int cloexec_res = fcntl(fd, F_SETFD, FD_CLOEXEC);
+  PERFETTO_DCHECK(cloexec_res == 0);
+  return fd;
+}
+}  // namespace
 
 int __attribute__((visibility("default"))) ProbesMain(int argc, char** argv) {
   enum LongOption {
@@ -79,14 +101,10 @@ int __attribute__((visibility("default"))) ProbesMain(int argc, char** argv) {
   // This environment variable is set by Android's init to a fd to /dev/kmsg
   // opened for writing (see perfetto.rc). We cannot open the file directly
   // due to permissions.
-  const char* env = getenv("ANDROID_FILE__dev_kmsg");
-  if (env) {
-    FtraceProcfs::g_kmesg_fd = atoi(env);
-    // The file descriptor passed by init doesn't have the FD_CLOEXEC bit set.
-    // Set it so we don't leak this fd while invoking atrace.
-    int res = fcntl(FtraceProcfs::g_kmesg_fd, F_SETFD, FD_CLOEXEC);
-    PERFETTO_DCHECK(res == 0);
-  }
+
+  FtraceProcfs::g_kmesg_fd = GetFileOpenedByInit("/dev/kmsg");
+  LazyKernelSymbolizer::kptr_restrict_wronly_fd =
+      GetFileOpenedByInit("/proc/sys/kernel/kptr_restrict");
 
   base::UnixTaskRunner task_runner;
   ProbesProducer producer;

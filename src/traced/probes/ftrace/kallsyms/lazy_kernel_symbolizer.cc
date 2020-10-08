@@ -23,6 +23,9 @@
 
 namespace perfetto {
 
+// static
+int LazyKernelSymbolizer::kptr_restrict_wronly_fd = -1;
+
 LazyKernelSymbolizer::LazyKernelSymbolizer() = default;
 LazyKernelSymbolizer::~LazyKernelSymbolizer() = default;
 
@@ -40,8 +43,14 @@ KernelSymbolMap* LazyKernelSymbolizer::GetOrCreateKernelSymbolMap() {
   // traced_probes is run as a privileged user).
   if (fd && base::ReadFileDescriptor(*fd, &kptr_restrict)) {
     if (kptr_restrict.empty() || kptr_restrict[0] != '0') {
-      fd = base::OpenFile(kPath, O_WRONLY);  // Just O_RDWR once doesn't work.
-      base::WriteAll(*fd, "0", 1);
+      int wrfd;
+      if (kptr_restrict_wronly_fd >= 0) {
+        wrfd = kptr_restrict_wronly_fd;
+      } else {
+        fd = base::OpenFile(kPath, O_WRONLY);  // Just O_RDWR once doesn't work.
+        wrfd = *fd;
+      }
+      base::WriteAll(wrfd, "0", 1);
       fd.reset();
     }
   }
@@ -50,8 +59,14 @@ KernelSymbolMap* LazyKernelSymbolizer::GetOrCreateKernelSymbolMap() {
 
   // Restore kptr_restrict to the old value.
   if (!kptr_restrict.empty()) {
-    fd = base::OpenFile(kPath, O_WRONLY);
-    base::WriteAll(*fd, kptr_restrict.data(), kptr_restrict.size());
+    int wrfd;
+    if (kptr_restrict_wronly_fd >= 0) {
+      wrfd = kptr_restrict_wronly_fd;
+    } else {
+      fd = base::OpenFile(kPath, O_WRONLY);
+      wrfd = *fd;
+    }
+    base::WriteAll(wrfd, kptr_restrict.data(), kptr_restrict.size());
   }
 
   return symbol_map_.get();

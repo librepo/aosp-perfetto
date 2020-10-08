@@ -33,6 +33,7 @@ service traced_probes /system/bin/traced_probes
     # unexpectedly.
     onrestart exec_background - nobody shell -- /system/bin/traced_probes --cleanup-after-crash
     file /dev/kmsg w
+    file /proc/sys/kernel/kptr_restrict w
     capabilities DAC_READ_SEARCH
 
 on property:persist.device_config.global_settings.sys_traced=1
