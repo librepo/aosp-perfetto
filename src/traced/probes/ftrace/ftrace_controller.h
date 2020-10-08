@@ -34,12 +34,14 @@
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "src/traced/probes/ftrace/cpu_reader.h"
 #include "src/traced/probes/ftrace/ftrace_config_utils.h"
+#include "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer.h"
 
 namespace perfetto {
 
 class FtraceConfigMuxer;
 class FtraceDataSource;
 class FtraceProcfs;
+class LazyKernelSymbolizer;
 class ProtoTranslationTable;
 struct FtraceStats;
 
@@ -114,6 +116,7 @@ class FtraceController {
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
   base::PagedMemory parsing_mem_;
+  std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
   std::unique_ptr<ProtoTranslationTable> table_;
   std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
