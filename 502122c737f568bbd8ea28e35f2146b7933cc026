@@ -16,6 +16,23 @@
       "message": "The dependent CL which enables direct patching in a backward-compatible way has been submitted for review.",
       "revId": "502122c737f568bbd8ea28e35f2146b7933cc026",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6704dc_27d34e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T08:11:21Z",
+      "side": 1,
+      "message": "LG assuming gets submitted with the other patch on top.\nThanks for all the work here.",
+      "revId": "502122c737f568bbd8ea28e35f2146b7933cc026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
