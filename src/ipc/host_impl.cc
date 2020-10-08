@@ -88,6 +88,7 @@ void HostImpl::OnNewIncomingConnection(
     std::unique_ptr<base::UnixSocket> new_conn) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   std::unique_ptr<ClientConnection> client(new ClientConnection());
+  printf("OnNewIncomingConnection\n");
   ClientID client_id = ++last_client_id_;
   clients_by_socket_[new_conn.get()] = client.get();
   client->id = client_id;

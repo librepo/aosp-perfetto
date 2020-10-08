@@ -3301,6 +3301,12 @@ bool TracingServiceImpl::ProducerEndpointImpl::IsShmemProvidedByProducer()
   return is_shmem_provided_by_producer_;
 }
 
+std::tuple<std::unique_ptr<SharedMemory>, std::unique_ptr<SharedMemoryArbiter>>
+TracingServiceImpl::ProducerEndpointImpl::ReleaseSharedMemory() {
+  // Not meaningful with the in-process endpoint.
+  return {nullptr, nullptr};
+}
+
 // Can be called on any thread.
 std::unique_ptr<TraceWriter>
 TracingServiceImpl::ProducerEndpointImpl::CreateTraceWriter(

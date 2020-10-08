@@ -81,6 +81,9 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
       BufferExhaustedPolicy) override;
   SharedMemoryArbiter* MaybeSharedMemoryArbiter() override;
   bool IsShmemProvidedByProducer() const override;
+  std::tuple<std::unique_ptr<SharedMemory>,
+             std::unique_ptr<SharedMemoryArbiter>>
+  ReleaseSharedMemory() override;
   void NotifyFlushComplete(FlushRequestID) override;
   SharedMemory* shared_memory() const override;
   size_t shared_buffer_page_size_kb() const override;

@@ -119,6 +119,16 @@ class PERFETTO_EXPORT ProducerEndpoint {
   // producer.
   virtual bool IsShmemProvidedByProducer() const = 0;
 
+  // If the producer disconnects unexpectedly from the service, there may still
+  // be active trace writers using the underlying shared memory. This method
+  // allows the producer to extend the lifetime of the shared memory arbiter
+  // and its underlying memory until all trace writers have finished. This call
+  // is only meaningful when an IPC layer is used; other implementations may
+  // return null objets.
+  virtual std::tuple<std::unique_ptr<SharedMemory>,
+                     std::unique_ptr<SharedMemoryArbiter>>
+  ReleaseSharedMemory() = 0;
+
   // Called in response to a Producer::Flush(request_id) call after all data
   // for the flush request has been committed.
   virtual void NotifyFlushComplete(FlushRequestID) = 0;

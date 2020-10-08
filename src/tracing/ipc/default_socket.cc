@@ -40,6 +40,7 @@ const char* GetProducerSocket() {
 
 const char* GetConsumerSocket() {
   static const char* name = getenv("PERFETTO_CONSUMER_SOCK_NAME");
+  printf("*** GET SOCK NAME: %s\n", name);
   if (name == nullptr) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     name = "/dev/socket/traced_consumer";

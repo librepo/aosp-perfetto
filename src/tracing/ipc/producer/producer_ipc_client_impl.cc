@@ -171,8 +171,8 @@ void ProducerIPCClientImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DLOG("Tracing service connection failure");
   connected_ = false;
-  producer_->OnDisconnect();
   data_sources_setup_.clear();
+  producer_->OnDisconnect();  // Note: may delete |this|.
 }
 
 void ProducerIPCClientImpl::OnConnectionInitialized(
@@ -438,6 +438,15 @@ SharedMemoryArbiter* ProducerIPCClientImpl::MaybeSharedMemoryArbiter() {
 
 bool ProducerIPCClientImpl::IsShmemProvidedByProducer() const {
   return is_shmem_provided_by_producer_;
+}
+
+std::tuple<std::unique_ptr<SharedMemory>, std::unique_ptr<SharedMemoryArbiter>>
+ProducerIPCClientImpl::ReleaseSharedMemory() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  // Should only be called after disconnection.
+  PERFETTO_DCHECK(!connected_);
+  return std::make_tuple(std::move(shared_memory_),
+                         std::move(shared_memory_arbiter_));
 }
 
 void ProducerIPCClientImpl::NotifyFlushComplete(FlushRequestID req_id) {

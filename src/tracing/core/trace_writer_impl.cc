@@ -55,12 +55,16 @@ TraceWriterImpl::TraceWriterImpl(SharedMemoryArbiterImpl* shmem_arbiter,
   // TODO(primiano): we could handle the case of running out of TraceWriterID(s)
   // more gracefully and always return a no-op TracePacket in NewTracePacket().
   PERFETTO_CHECK(id_ != 0);
+  printf("TraceWriterImpl: arbiter %p\n",
+         reinterpret_cast<void*>(shmem_arbiter));
 
   cur_packet_.reset(new protozero::RootMessage<protos::pbzero::TracePacket>());
   cur_packet_->Finalize();  // To avoid the DCHECK in NewTracePacket().
 }
 
 TraceWriterImpl::~TraceWriterImpl() {
+  printf("~TraceWriterImpl: arbiter %p\n",
+         reinterpret_cast<void*>(shmem_arbiter_));
   if (cur_chunk_.is_valid()) {
     cur_packet_->Finalize();
     Flush();

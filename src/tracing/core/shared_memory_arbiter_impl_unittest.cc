@@ -57,6 +57,11 @@ class MockProducerEndpoint : public TracingService::ProducerEndpoint {
   }
   SharedMemoryArbiter* MaybeSharedMemoryArbiter() override { return nullptr; }
   bool IsShmemProvidedByProducer() const override { return false; }
+  std::tuple<std::unique_ptr<SharedMemory>,
+             std::unique_ptr<SharedMemoryArbiter>>
+  ReleaseSharedMemory() override {
+    return {nullptr, nullptr};
+  }
 
   MOCK_METHOD2(CommitData, void(const CommitDataRequest&, CommitDataCallback));
   MOCK_METHOD2(RegisterTraceWriter, void(uint32_t, uint32_t));

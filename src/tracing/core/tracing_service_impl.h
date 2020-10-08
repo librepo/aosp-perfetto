@@ -98,6 +98,9 @@ class TracingServiceImpl : public TracingService {
         BufferExhaustedPolicy) override;
     SharedMemoryArbiter* MaybeSharedMemoryArbiter() override;
     bool IsShmemProvidedByProducer() const override;
+    std::tuple<std::unique_ptr<SharedMemory>,
+               std::unique_ptr<SharedMemoryArbiter>>
+    ReleaseSharedMemory() override;
     void NotifyFlushComplete(FlushRequestID) override;
     void NotifyDataSourceStarted(DataSourceInstanceID) override;
     void NotifyDataSourceStopped(DataSourceInstanceID) override;

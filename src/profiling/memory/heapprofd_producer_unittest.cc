@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
+#include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/base/test/test_task_runner.h"
 #include "test/gtest_and_gmock.h"
@@ -43,6 +44,9 @@ class MockProducerEndpoint : public TracingService::ProducerEndpoint {
                std::unique_ptr<TraceWriter>(BufferID, BufferExhaustedPolicy));
   MOCK_METHOD0(MaybeSharedMemoryArbiter, SharedMemoryArbiter*());
   MOCK_CONST_METHOD0(IsShmemProvidedByProducer, bool());
+  MOCK_METHOD0(ReleaseSharedMemory,
+               std::tuple<std::unique_ptr<SharedMemory>,
+                          std::unique_ptr<SharedMemoryArbiter>>());
   MOCK_METHOD1(ActivateTriggers, void(const std::vector<std::string>&));
 
   MOCK_METHOD1(RegisterDataSource, void(const DataSourceDescriptor&));

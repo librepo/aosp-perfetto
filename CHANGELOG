@@ -1,6 +1,7 @@
 Unreleased:
   Tracing service and probes:
-    *
+    * Added support for recording traces from a system service through the
+      client API.
   Trace Processor:
     *
   UI:

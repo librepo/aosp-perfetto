@@ -87,7 +87,9 @@ SharedMemoryArbiterImpl::SharedMemoryArbiterImpl(
       shmem_abi_(reinterpret_cast<uint8_t*>(start), size, page_size),
       active_writer_ids_(kMaxWriterID),
       fully_bound_(initially_bound_),
-      weak_ptr_factory_(this) {}
+      weak_ptr_factory_(this) {
+  printf("SharedMemoryArbiter %p\n", reinterpret_cast<void*>(this));
+}
 
 Chunk SharedMemoryArbiterImpl::GetNewChunk(
     const SharedMemoryABI::ChunkHeader& header,
