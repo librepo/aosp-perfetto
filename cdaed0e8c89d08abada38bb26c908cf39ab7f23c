@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "abd895e3_d6048f40",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,33 @@
       "side": 1,
       "message": "sorry for being late. lgtm.",
       "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9a5a47_994dcd25",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-08T06:33:03Z",
+      "side": 1,
+      "message": "Not \"optional\" in documentation. Is this needed?",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c09eba94_9c7f055d",
         "filename": "src/trace_processor/tables/profiler_tables.h",
@@ -37,8 +61,7 @@
         "endChar": 0
       },
       "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
