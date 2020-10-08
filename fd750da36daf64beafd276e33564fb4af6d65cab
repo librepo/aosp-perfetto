@@ -16,6 +16,29 @@
       "message": "Sorry for the breakage",
       "revId": "fd750da36daf64beafd276e33564fb4af6d65cab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c13585e_8150c6d2",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-08T20:33:41Z",
+      "side": 1,
+      "message": "HostToBE16",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "fd750da36daf64beafd276e33564fb4af6d65cab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
