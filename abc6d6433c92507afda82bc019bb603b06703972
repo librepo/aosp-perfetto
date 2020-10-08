@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6247c204_b318a675",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-08T13:46:25Z",
+      "side": 1,
+      "message": "accidentally changed \"event\" to \"slice\", fixed",
+      "revId": "abc6d6433c92507afda82bc019bb603b06703972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
