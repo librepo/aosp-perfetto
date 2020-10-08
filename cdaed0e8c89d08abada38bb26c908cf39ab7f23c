@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf625d4_005cf233",
+        "filename": "src/trace_processor/tables/memory_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-08T08:19:02Z",
+      "side": 1,
+      "message": "We should only add args to those nodes that have a non-empty set of args, thus optional is fine here 😊",
+      "parentUuid": "ff9a5a47_994dcd25",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "cdaed0e8c89d08abada38bb26c908cf39ab7f23c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c09eba94_9c7f055d",
