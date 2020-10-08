@@ -142,6 +142,12 @@ class PERFETTO_EXPORT ProducerEndpoint {
   // seen and processed all the requests sent by this producer prior to the
   // Sync() call. Used mainly in tests.
   virtual void Sync(std::function<void()> callback) = 0;
+
+  // If the producer disconnects unexpectedly from the service, there may still
+  // be active trace writers using the underlying shared memory. This method
+  // allows the producer to extend the lifetime of the shared memory arbiter and
+  // the underlying memory allocation until all trace writers are terminated.
+  virtual std::tuple<std::unique_ptr<SharedMemory>, std::unique_ptr<SharedMemoryArbiter>> AdoptSharedMemory() = 0;
 };  // class ProducerEndpoint.
 
 // The API for the Consumer port of the Service.

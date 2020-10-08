@@ -464,12 +464,15 @@ std::unique_ptr<UnixSocket> UnixSocket::Listen(const std::string& socket_name,
                                                SockFamily sock_family,
                                                SockType sock_type) {
   auto sock_raw = UnixSocketRaw::CreateMayFail(sock_family, sock_type);
+  printf("LISTENING ON %s\n", socket_name.c_str());
   if (!sock_raw || !sock_raw.Bind(socket_name))
     return nullptr;
 
   // Forward the call to the Listen() overload below.
-  return Listen(sock_raw.ReleaseFd(), event_listener, task_runner, sock_family,
+  auto s =  Listen(sock_raw.ReleaseFd(), event_listener, task_runner, sock_family,
                 sock_type);
+  printf("UnixSocket listen %p\n", reinterpret_cast<void*>(s.get()));
+  return s;
 }
 
 // static
@@ -491,6 +494,8 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(const std::string& socket_name,
                                                 SockType sock_type) {
   std::unique_ptr<UnixSocket> sock(
       new UnixSocket(event_listener, task_runner, sock_family, sock_type));
+  printf("UnixSocket conn %p\n", reinterpret_cast<void*>(sock.get()));
+  printf("CONNECTING TO %s\n", socket_name.c_str());
   sock->DoConnect(socket_name);
   return sock;
 }
@@ -527,6 +532,7 @@ UnixSocket::UnixSocket(EventListener* event_listener,
     : event_listener_(event_listener),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
+  printf("UnixSocket %p\n", reinterpret_cast<void*>(this));
   state_ = State::kDisconnected;
   if (adopt_state == State::kDisconnected) {
     PERFETTO_DCHECK(!adopt_fd);
@@ -574,6 +580,7 @@ UnixSocket::UnixSocket(EventListener* event_listener,
 }
 
 UnixSocket::~UnixSocket() {
+  printf("~UnixSocket %p\n", reinterpret_cast<void*>(this));
   // The implicit dtor of |weak_ptr_factory_| will no-op pending callbacks.
   Shutdown(true);
 }
@@ -592,11 +599,14 @@ void UnixSocket::DoConnect(const std::string& socket_name) {
   PERFETTO_DCHECK(state_ == State::kDisconnected);
 
   // This is the only thing that can gracefully fail in the ctor.
-  if (!sock_raw_)
+  if (!sock_raw_) {
+    printf("NotifyConnectionState false %d\n", __LINE__);
     return NotifyConnectionState(false);
+  }
 
   if (!sock_raw_.Connect(socket_name)) {
     last_error_ = errno;
+    printf("NotifyConnectionState false %d: %s\n", __LINE__, strerror(errno));
     return NotifyConnectionState(false);
   }
 
@@ -657,6 +667,7 @@ void UnixSocket::OnEvent() {
     socklen_t err_len = sizeof(sock_err);
     int res =
         getsockopt(sock_raw_.fd(), SOL_SOCKET, SO_ERROR, &sock_err, &err_len);
+    printf("connecting %d: %d: %s\n", __LINE__, res, strerror(sock_err));
 
     if (res == 0 && sock_err == EINPROGRESS)
       return;  // Not connected yet, just a spurious FD watch wakeup.
@@ -680,6 +691,7 @@ void UnixSocket::OnEvent() {
       socklen_t size = sizeof(cli_addr);
       ScopedFile new_fd(PERFETTO_EINTR(accept(
           sock_raw_.fd(), reinterpret_cast<sockaddr*>(&cli_addr), &size)));
+      printf("accept %d: %d\n", __LINE__, new_fd.get());
       if (!new_fd)
         return;
       std::unique_ptr<UnixSocket> new_sock(new UnixSocket(
@@ -789,8 +801,10 @@ void UnixSocket::NotifyConnectionState(bool success) {
 
   WeakPtr<UnixSocket> weak_ptr = weak_ptr_factory_.GetWeakPtr();
   task_runner_->PostTask([weak_ptr, success] {
+    printf("NotifyConnectionState begin %p\n", reinterpret_cast<void*>(weak_ptr.get()));
     if (weak_ptr)
       weak_ptr->event_listener_->OnConnect(weak_ptr.get(), success);
+    printf("NotifyConnectionState end %p\n", reinterpret_cast<void*>(weak_ptr.get()));
   });
 }
 

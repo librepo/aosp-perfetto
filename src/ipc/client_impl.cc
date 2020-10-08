@@ -52,10 +52,12 @@ ClientImpl::ClientImpl(const char* socket_name,
       socket_retry_(socket_retry),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
+  printf("ClientImpl %p\n", reinterpret_cast<void*>(this));
   TryConnect();
 }
 
 ClientImpl::~ClientImpl() {
+  printf("~ClientImpl %p\n", reinterpret_cast<void*>(this));
   // Ensure we are not destroyed in the middle of invoking a reply.
   PERFETTO_DCHECK(!invoking_method_reply_);
   OnDisconnect(
@@ -63,6 +65,7 @@ ClientImpl::~ClientImpl() {
 }
 
 void ClientImpl::TryConnect() {
+  printf("TryConnect %s\n", socket_name_);
   sock_ = base::UnixSocket::Connect(socket_name_, this, task_runner_,
                                     base::SockFamily::kUnix,
                                     base::SockType::kStream);
@@ -140,7 +143,9 @@ bool ClientImpl::SendFrame(const Frame& frame, int fd) {
 }
 
 void ClientImpl::OnConnect(base::UnixSocket*, bool connected) {
+  printf("ClientImpl::OnConnect %p %d\n", reinterpret_cast<void*>(this), connected);
   if (!connected && socket_retry_) {
+    printf("ClientImpl::OnConnect %d\n", __LINE__);
     socket_backoff_ms_ =
         (socket_backoff_ms_ < 10000) ? socket_backoff_ms_ + 1000 : 30000;
     PERFETTO_DLOG(
@@ -153,19 +158,26 @@ void ClientImpl::OnConnect(base::UnixSocket*, bool connected) {
             static_cast<ClientImpl&>(*weak_this).TryConnect();
         },
         socket_backoff_ms_);
+    printf("ClientImpl::OnConnect %d\n", __LINE__);
     return;
   }
 
-  // Drain the BindService() calls that were queued before establishig the
-  // connection with the host.
-  for (base::WeakPtr<ServiceProxy>& service_proxy : queued_bindings_) {
+  // Drain the BindService() calls that were queued before establishing the
+  // connection with the host. Note that if we got disconnected, the call to
+  // OnConnect below might delete |this|, so move everything on the stack first.
+  auto queued_bindings = std::move(queued_bindings_);
+  queued_bindings_.clear();
+  printf("ClientImpl::OnConnect %d\n", __LINE__);
+  for (base::WeakPtr<ServiceProxy>& service_proxy : queued_bindings) {
+    printf("ClientImpl::OnConnect %d\n", __LINE__);
     if (connected) {
       BindService(service_proxy);
     } else if (service_proxy) {
       service_proxy->OnConnect(false /* success */);
     }
   }
-  queued_bindings_.clear();
+  // Don't access |this| below here.
+  printf("ClientImpl::OnConnect %d\n", __LINE__);
 }
 
 void ClientImpl::OnDisconnect(base::UnixSocket*) {
