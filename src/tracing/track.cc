@@ -86,6 +86,9 @@ void TrackRegistry::InitializeInstance() {
   Track::process_uuid = static_cast<uint64_t>(base::Uuidv4().lsb());
 }
 
+// static
+TrackRegistry* TrackRegistry::Get() { return instance_; }
+
 void TrackRegistry::UpdateTrack(Track track,
                                 const std::string& serialized_desc) {
   std::lock_guard<std::mutex> lock(mutex_);

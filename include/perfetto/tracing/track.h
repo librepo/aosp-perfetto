@@ -171,7 +171,7 @@ class PERFETTO_EXPORT TrackRegistry {
   ~TrackRegistry();
 
   static void InitializeInstance();
-  static TrackRegistry* Get() { return instance_; }
+  static TrackRegistry* Get();
 
   void EraseTrack(Track);
 
