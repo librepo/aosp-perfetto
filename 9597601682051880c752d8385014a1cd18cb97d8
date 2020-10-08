@@ -68,6 +68,132 @@
       "parentUuid": "24f97946_31a502e3",
       "revId": "9597601682051880c752d8385014a1cd18cb97d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b74a3dc_38e543cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "Cool, thanks a lot for sorting this out. Code LGTM % the opt-in.\nI agree with starting as an opt-in.\nI would add another optonal bool to `virtual std::unique_ptr\u003cProducerEndpoint\u003e ConnectProducer(` (in tracing_service.h) and plumb it in the same way we do for scraping.\n\n",
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c234e36_d12b2abf",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "micro-naming nit: EnableDirectSMBPatching()",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4510fe74_36c372a8",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "Add: This field has been introduced in Android S.",
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5200721a_cf94294b",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "small naming thing: direct_patching_enabled_",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 45
+      },
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6244236d_39598c45",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3244,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "why are we implicitly enabling it here?\nCan this be some config that the embedder needs to opt-in for now?",
+      "range": {
+        "startLine": 3244,
+        "startChar": 0,
+        "endLine": 3244,
+        "endChar": 63
+      },
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20d8a360_157f37d4",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T07:50:49Z",
+      "side": 1,
+      "message": "ditto, can we make this an optional opt-in for now ?",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 68
+      },
+      "revId": "9597601682051880c752d8385014a1cd18cb97d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
