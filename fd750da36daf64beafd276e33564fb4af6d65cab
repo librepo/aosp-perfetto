@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b04233_ac5fbaf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T20:54:25Z",
+      "side": 1,
+      "message": "ah nw at all, was easy to fix",
+      "parentUuid": "26552bd7_799121ee",
+      "revId": "fd750da36daf64beafd276e33564fb4af6d65cab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c13585e_8150c6d2",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-08T20:33:41Z",
       "side": 1,
       "message": "HostToBE16",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 29
+      },
+      "revId": "fd750da36daf64beafd276e33564fb4af6d65cab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6170df_0746dacb",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T20:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c13585e_8150c6d2",
       "range": {
         "startLine": 64,
         "startChar": 19,
