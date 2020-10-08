@@ -51,6 +51,8 @@ class ServiceThread {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.svc");
     runner_->PostTaskAndWaitForTesting([this]() {
       svc_ = ServiceIPCHost::CreateInstance(runner_->get());
+      printf(">>> START %s, %s\n", producer_socket_.c_str(),
+             consumer_socket_.c_str());
       unlink(producer_socket_.c_str());
       unlink(consumer_socket_.c_str());
 
