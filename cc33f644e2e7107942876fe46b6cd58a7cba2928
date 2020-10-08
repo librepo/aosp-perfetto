@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c9065f_f3277ae9",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-08T11:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35da4c9f_4f4cf556",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c32bcc4_a2ef2b62",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T11:05:23Z",
       "side": 1,
       "message": "https://cs.android.com/android/platform/superproject/+/master:art/tools/ahat/src/main/com/android/ahat/heapdump/Parser.java",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 103
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fe6cdb_5f13c98c",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-08T11:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c32bcc4_a2ef2b62",
       "range": {
         "startLine": 33,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "195a2db1_bab13353",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-08T11:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52035761_80a55ae7",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcbdb3cb_3dcb08c4",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-08T11:05:23Z",
       "side": 1,
       "message": "This will be very clumsy to use from a CLI perspective. We should have a way to just convert all (usually the single one) to hprof. TODO is fine.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 3
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a38c4c0_34120c5b",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-08T11:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcbdb3cb_3dcb08c4",
       "range": {
         "startLine": 175,
         "startChar": 0,
