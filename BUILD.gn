@@ -28,7 +28,10 @@ import("gn/test.gni")
 # target that happens to be defined in the same BUILD.gn that contains targets
 # incompatible with the chromium build will cause build/roll failures.
 
-all_targets = [ "protos/perfetto/trace:perfetto_trace_protos" ]
+all_targets = [
+  "protos/perfetto/trace:perfetto_trace_protos",
+  "protos/third_party/chromium:chrome_extension",
+]
 
 if (enable_perfetto_platform_services) {
   all_targets += [
