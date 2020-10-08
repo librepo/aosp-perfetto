@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "11909fbf_4b9b6b62",
         "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
@@ -20,10 +21,10 @@
         "endChar": 45
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b7992d92_3dd0012e",
         "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
@@ -43,10 +44,34 @@
         "endChar": 44
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a874f37_54b79eb0",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T15:09:40Z",
+      "side": 1,
+      "message": "No, this is till true. In order to avoid incremental state wrapping issues here we effectively reset the interning state on every new bundle. So every new bundle restarts numbering ids from 1.",
+      "parentUuid": "b7992d92_3dd0012e",
+      "range": {
+        "startLine": 98,
+        "startChar": 51,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "8e0911d4_ca802cdf",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -66,10 +91,34 @@
         "endChar": 32
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e76463_0904f248",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T15:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e0911d4_ca802cdf",
+      "range": {
+        "startLine": 315,
+        "startChar": 5,
+        "endLine": 315,
+        "endChar": 32
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "9f5053a7_a394be3f",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -89,10 +138,10 @@
         "endChar": 33
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0b05816e_332091e8",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -112,10 +161,10 @@
         "endChar": 69
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "adf5ae66_1171da17",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -135,10 +184,34 @@
         "endChar": 37
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27e23fa_e711ac72",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T15:09:40Z",
+      "side": 1,
+      "message": "Discussed offline, we do this only if there are any symbols (we are in the for loop)",
+      "parentUuid": "adf5ae66_1171da17",
+      "range": {
+        "startLine": 353,
+        "startChar": 14,
+        "endLine": 353,
+        "endChar": 37
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0b9c62e0_31322ced",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -158,10 +231,34 @@
         "endChar": 74
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efb6661_abc00788",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T15:09:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b9c62e0_31322ced",
+      "range": {
+        "startLine": 355,
+        "startChar": 45,
+        "endLine": 355,
+        "endChar": 74
+      },
+      "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "03cf1f69_a081d65d",
         "filename": "src/traced/probes/ftrace/cpu_reader.cc",
@@ -181,8 +278,7 @@
         "endChar": 19
       },
       "revId": "57ec96265c1f3be24c394ae9c115bcb61117793e",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

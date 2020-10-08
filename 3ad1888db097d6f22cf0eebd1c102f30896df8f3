@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0171e7f_e974890e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T15:09:40Z",
+      "side": 1,
+      "message": "This is ready to go, mind another pass +rsavitski ?",
+      "revId": "3ad1888db097d6f22cf0eebd1c102f30896df8f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
