@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb2f3e0_b07a3e14",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T09:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ca466de_eb266668",
+      "range": {
+        "startLine": 282,
+        "startChar": 26,
+        "endLine": 283,
+        "endChar": 51
+      },
+      "revId": "7d0ccb3cfd9f395fbc16dac3fdee8a1eadae2784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc25df5_2aeccf81",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T08:29:17Z",
       "side": 1,
       "message": "This can be a constref instead.",
+      "range": {
+        "startLine": 343,
+        "startChar": 6,
+        "endLine": 343,
+        "endChar": 61
+      },
+      "revId": "7d0ccb3cfd9f395fbc16dac3fdee8a1eadae2784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ca090f_ff49e627",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T09:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc25df5_2aeccf81",
       "range": {
         "startLine": 343,
         "startChar": 6,
