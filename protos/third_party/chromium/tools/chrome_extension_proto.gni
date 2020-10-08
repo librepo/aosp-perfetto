@@ -1,0 +1,43 @@
+# Copyright (C) 2020 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Just a proto_library, but with imported rewritten in the .proto files, as
+# they have to include third_party/perfetto prefix.
+
+import("//gn/proto_library.gni")
+
+template("chrome_extension_proto") {
+  output_name = target_gen_dir + "/" +
+                string_replace(invoker.source, ".proto", ".out.proto")
+  print(output_name)
+
+  action(target_name + "_gen") {
+    script = "//protos/third_party/chromium/tools/change_imports.py"
+    inputs = [ invoker.source ]
+    outputs = [ output_name ]
+    args = [
+      invoker.source,
+      output_name,
+    ]
+  }
+
+  perfetto_proto_library(target_name) {
+    sources = [ output_name ]
+    forward_variables_from(invoker,
+                           [
+                             "proto_generators",
+                             "deps",
+                           ])
+  }
+}

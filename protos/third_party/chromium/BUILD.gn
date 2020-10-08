@@ -1,0 +1,5 @@
+import("//protos/third_party/chromium/tools/chrome_extension_proto.gni")
+
+chrome_extension_proto("chrome_extension") {
+  source = "chrome_track_event.proto"
+}
