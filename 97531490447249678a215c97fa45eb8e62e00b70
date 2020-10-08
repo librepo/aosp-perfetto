@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf296048_bb3bdd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-10-08T17:11:34Z",
+      "side": 1,
+      "message": "One remark, otherwise LGTM",
+      "revId": "97531490447249678a215c97fa45eb8e62e00b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f13510_62556300",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-10-08T17:11:34Z",
+      "side": 1,
+      "message": "as mentioned during chat: this looks like it\u0027ll end up forcing the kallsyms parse on the first packet\u0027s finalization, which is an awkward time to be doing extra work (not sure of the full ramifications). Let\u0027s try to avoid that, and instead trigger the creation at the session\u0027s setup/start.",
+      "range": {
+        "startLine": 323,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 64
+      },
+      "revId": "97531490447249678a215c97fa45eb8e62e00b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
