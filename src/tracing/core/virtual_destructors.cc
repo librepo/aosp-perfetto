@@ -34,6 +34,8 @@ ConsumerEndpoint::~ConsumerEndpoint() = default;
 ProducerEndpoint::~ProducerEndpoint() = default;
 SharedMemory::~SharedMemory() = default;
 SharedMemory::Factory::~Factory() = default;
-SharedMemoryArbiter::~SharedMemoryArbiter() = default;
+SharedMemoryArbiter::~SharedMemoryArbiter() {
+  printf("SharedMemoryArbiter %p\n", reinterpret_cast<void*>(this));
+}
 
 }  // namespace perfetto

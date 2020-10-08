@@ -144,6 +144,14 @@ class PERFETTO_EXPORT SharedMemoryArbiter {
   virtual void FlushPendingCommitDataRequests(
       std::function<void()> callback = {}) = 0;
 
+  // Check if this arbiter has any associated trace writers. Arbiters with
+  // active trace writers should not be destroyed, because the writers might try
+  // to write or commit more data in the future. Note that because trace writers
+  // can be created on any thread, this check can be racy unless new writer
+  // creation has been disabled through other means (e.g., by stopping the
+  // tracing session).
+  virtual bool HasActiveTraceWriters() = 0;
+
   // Create a bound arbiter instance. Args:
   // |SharedMemory|: the shared memory buffer to use.
   // |page_size|: a multiple of 4KB that defines the granularity of tracing

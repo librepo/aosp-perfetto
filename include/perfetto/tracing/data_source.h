@@ -313,6 +313,8 @@ class DataSource : public DataSourceBase {
     //   guarantee on the global atomicity of the stop. In the worst case the
     //   service will reject the data commit if this arrives too late.
 
+    printf("GENERATION CHECK! %d == %d\n", tls_state_->root_tls->generation,
+           tracing_impl->generation(std::memory_order_relaxed));
     if (PERFETTO_UNLIKELY(
             tls_state_->root_tls->generation !=
             tracing_impl->generation(std::memory_order_relaxed))) {
@@ -361,7 +363,10 @@ class DataSource : public DataSourceBase {
         if (!instance_state || !instance_state->trace_lambda_enabled)
           return;
         tls_inst.backend_id = instance_state->backend_id;
+        tls_inst.backend_connection_id = instance_state->backend_connection_id;
         tls_inst.buffer_id = instance_state->buffer_id;
+        tls_inst.data_source_instance_id =
+            instance_state->data_source_instance_id;
         tls_inst.trace_writer = tracing_impl->CreateTraceWriter(
             instance_state, DataSourceType::kBufferExhaustedPolicy);
         CreateIncrementalState(
@@ -372,7 +377,12 @@ class DataSource : public DataSourceBase {
         // Even in the case of out-of-IDs, SharedMemoryArbiterImpl returns a
         // NullTraceWriter. The returned pointer should never be null.
         assert(tls_inst.trace_writer);
+        printf("Created TraceWriter %p, conn %d\n",
+               reinterpret_cast<void*>(tls_inst.trace_writer.get()),
+               tls_inst.backend_connection_id);
       }
+      printf("Writing with TraceWriter %p\n",
+             reinterpret_cast<void*>(tls_inst.trace_writer.get()));
 
       tracing_fn(TraceContext(&tls_inst, i));
     }

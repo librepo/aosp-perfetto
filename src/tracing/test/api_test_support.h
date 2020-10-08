@@ -32,6 +32,9 @@ namespace perfetto {
 namespace test {
 
 int32_t GetCurrentProcessId();
+void StartSystemService();
+void StopSystemService();
+void SyncProducers();
 
 }  // namespace test
 }  // namespace perfetto
