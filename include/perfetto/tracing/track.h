@@ -230,7 +230,7 @@ class PERFETTO_EXPORT TrackRegistry {
   std::mutex mutex_;
   std::map<uint64_t /* uuid */, SerializedTrackDescriptor> tracks_;
 
-  static TrackRegistry* instance_;
+  static PERFETTO_EXPORT TrackRegistry* instance_;
 };
 
 }  // namespace internal
