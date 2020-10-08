@@ -143,6 +143,10 @@ class JsonExporter {
     if (!status.ok())
       return status;
 
+    status = ExportMemorySnapshots();
+    if (!status.ok())
+      return status;
+
     return util::OkStatus();
   }
 
@@ -1338,6 +1342,154 @@ class JsonExporter {
       }
     }
 
+    return util::OkStatus();
+  }
+
+  util::Status ExportMemorySnapshots() {
+    const auto& memory_snapshots = storage_->memory_snapshot_table();
+    for (uint32_t i = 0; i < memory_snapshots.row_count(); ++i) {
+      Json::Value event;
+
+      event["ph"] = "v";
+      event["cat"] = "disabled-by-default-memory-infra";
+      event["id"] = PrintUint64(memory_snapshots.id()[i].value);
+      event["ts"] = Json::Int64(memory_snapshots.timestamp()[i] / 1000);
+      event["name"] = "periodic_interval";  // TODO dump_type
+      event["args"]["dumps"]["level_of_detail"] =
+          GetNonNullString(storage_, memory_snapshots.detail_level()[i]);
+
+      // Find upid of first process snapshot matching current memory snapshot id
+      const auto& process_snapshots = storage_->process_memory_snapshot_table();
+      uint32_t j = 0;
+      while (memory_snapshots.id()[i].value !=
+             process_snapshots.snapshot_id()[j].value) {
+        ++j;
+      }
+      UniquePid upid = process_snapshots.upid()[j];
+      event["pid"] = Json::Int(UpidToPid(upid));
+      event["tid"] = Json::Int(-1);
+
+      TrackId track_id = memory_snapshots.track_id()[i];
+      const auto& track_table = storage_->track_table();
+      uint32_t track_row = *track_table.id().IndexOf(track_id);
+      auto track_args_id = track_table.source_arg_set_id()[track_row];
+      const Json::Value* track_args = nullptr;
+      if (track_args_id) {
+        track_args = &args_builder_.GetArgs(*track_args_id);
+        // TODO
+      }
+
+      // TODO event["args"]["dumps"]["process_totals"]
+
+      const auto& smaps_table = storage_->profiler_smaps_table();
+      for (j = 0; j < smaps_table.row_count(); ++j) {
+        if (upid == smaps_table.upid()[j] &&
+            memory_snapshots.timestamp()[i] == smaps_table.ts()[j]) {
+          Json::Value region;
+          region["mf"] =
+              std::string(GetNonNullString(storage_, smaps_table.path()[j])) +
+              GetNonNullString(storage_, smaps_table.file_name()[j]);
+          region["pf"] = Json::Int64(smaps_table.protection_flags()[j]);
+          region["sa"] = std::to_string(smaps_table.start_address()[j]);
+          region["sz"] = std::to_string(smaps_table.size_kb()[j]);
+          region["bs"]["pc"] =
+              std::to_string(smaps_table.private_clean_resident_kb()[j]);
+          region["bs"]["pd"] =
+              std::to_string(smaps_table.private_dirty_kb()[j]);
+          region["bs"]["pss"] =
+              std::to_string(smaps_table.proportional_resident_kb()[j]);
+          region["bs"]["sc"] =
+              std::to_string(smaps_table.shared_clean_resident_kb()[j]);
+          region["bs"]["sd"] =
+              std::to_string(smaps_table.shared_dirty_resident_kb()[j]);
+          region["bs"]["sw"] = std::to_string(smaps_table.swap_kb()[j]);
+          event["args"]["dumps"]["process_mmaps"]["vm_regions"].append(region);
+        }
+      }
+
+      writer_.WriteCommonEvent(event);
+
+      // Export process snapshots for current memory snapshot
+      for (j = 0; j < process_snapshots.row_count(); ++j) {
+        if (memory_snapshots.id()[i].value ==
+            process_snapshots.snapshot_id()[j].value) {
+          Json::Value pevent;
+
+          pevent["ph"] = "v";
+          pevent["cat"] = "disabled-by-default-memory-infra";
+          upid = process_snapshots.upid()[j];
+          pevent["pid"] = Json::Int(UpidToPid(upid));
+          pevent["tid"] = Json::Int(-1);
+
+          pevent["id"] = event["id"];
+          pevent["ts"] = event["ts"];
+          pevent["name"] = event["name"];
+          pevent["args"]["dumps"]["level_of_detail"] =
+              event["args"]["dumps"]["level_of_detail"];
+
+          const auto& snapshot_nodes = storage_->memory_snapshot_node_table();
+
+          for (uint32_t k = 0; k < snapshot_nodes.row_count(); ++k) {
+            if (process_snapshots.id()[j].value ==
+                snapshot_nodes.process_snapshot_id()[k].value) {
+              std::string path =
+                  GetNonNullString(storage_, snapshot_nodes.path()[k]);
+              pevent["args"]["dumps"]["allocators"][path]["guid"] =
+                  std::to_string(snapshot_nodes.id()[k].value);
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]["size"]
+                    ["value"] = std::to_string(snapshot_nodes.size()[k]);
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]["size"]
+                    ["type"] = "scalar";
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]["size"]
+                    ["units"] = "bytes";
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]
+                    ["effective_size"]["value"] =
+                        std::to_string(snapshot_nodes.effective_size()[k]);
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]
+                    ["effective_size"]["type"] = "scalar";
+              pevent["args"]["dumps"]["allocators"][path]["attrs"]
+                    ["effective_size"]["units"] = "bytes";
+
+              auto node_args_id = snapshot_nodes.arg_set_id()[k];
+              const Json::Value* node_args = nullptr;
+              if (node_args_id) {
+                node_args = &args_builder_.GetArgs(node_args_id.value());
+                for (const auto& arg : node_args->getMemberNames()) {
+                  pevent["args"]["dumps"]["allocators"][path]["attrs"][arg]
+                        ["value"] = (*node_args)[arg].asString();
+                  // TODO
+                  // pevent["args"]["dumps"]["allocators"][path]["attrs"][arg]["type"]
+                  // = "scalar"/"string";
+                  // pevent["args"]["dumps"]["allocators"][path]["attrs"][arg]["units"]
+                  // = "objects"/"bytes"/"id"/"";
+                }
+              }
+            }
+          }
+
+          const auto& snapshot_edges = storage_->memory_snapshot_edge_table();
+
+          for (uint32_t k = 0; k < snapshot_edges.row_count(); ++k) {
+            SnapshotNodeId source_node_id = snapshot_edges.source_node_id()[k];
+            uint32_t source_node_row =
+                *snapshot_nodes.id().IndexOf(source_node_id);
+
+            if (process_snapshots.id()[j].value ==
+                snapshot_nodes.process_snapshot_id()[source_node_row].value) {
+              Json::Value edge;
+              edge["source"] =
+                  std::to_string(snapshot_edges.source_node_id()[k].value);
+              edge["target"] =
+                  std::to_string(snapshot_edges.target_node_id()[k].value);
+              edge["importance"] = Json::Int(snapshot_edges.importance()[k]);
+              edge["type"] = "ownership";
+              pevent["args"]["dumps"]["allocators_graph"].append(edge);
+            }
+          }
+          writer_.WriteCommonEvent(pevent);
+        }
+      }
+    }
     return util::OkStatus();
   }
 
