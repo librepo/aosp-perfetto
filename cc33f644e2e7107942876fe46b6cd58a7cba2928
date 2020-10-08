@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35da4c9f_4f4cf556",
+        "filename": "tools/trace_to_text/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-08T11:05:23Z",
+      "side": 1,
+      "message": "remove this until this is done",
+      "range": {
+        "startLine": 50,
+        "startChar": 55,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c32bcc4_a2ef2b62",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-08T11:05:23Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:art/tools/ahat/src/main/com/android/ahat/heapdump/Parser.java",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 103
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52035761_80a55ae7",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-08T11:05:23Z",
+      "side": 1,
+      "message": "ts as in timestamp? should we take the graph_sample_ts from the db? fine to add as todo",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbdb3cb_3dcb08c4",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-08T11:05:23Z",
+      "side": 1,
+      "message": "This will be very clumsy to use from a CLI perspective. We should have a way to just convert all (usually the single one) to hprof. TODO is fine.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 3
+      },
+      "revId": "cc33f644e2e7107942876fe46b6cd58a7cba2928",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
