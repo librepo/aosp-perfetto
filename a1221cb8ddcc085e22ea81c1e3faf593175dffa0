@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "699fd9f1_f77ee6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T17:10:09Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "a1221cb8ddcc085e22ea81c1e3faf593175dffa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca83bef5_39352def",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-08T16:53:55Z",
       "side": 1,
       "message": "nit: the temporary creation is technically redundant, right? Can\u0027t we supply the constructor args to emplace_back directly?\n\n(if you prefer this for readability, that\u0027s also fine)",
+      "range": {
+        "startLine": 278,
+        "startChar": 33,
+        "endLine": 278,
+        "endChar": 51
+      },
+      "revId": "a1221cb8ddcc085e22ea81c1e3faf593175dffa0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5818cf2f_47402384",
+        "filename": "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-08T17:10:09Z",
+      "side": 1,
+      "message": "I didn\u0027t find an alternative way to make it work TBH. I think it\u0027s beacuse the struct doesn\u0027t have an explicit ctor.\nneither\nsymbol_tokens.emplace_back({addr, \u0026*it_and_ins.first});\nnor\nsymbol_tokens.emplace_back(addr, \u0026*it_and_ins.first);\nwork.\nMaybe It could work with some forward_as_tuple, piecewise_constructor yada yada, but this seems easier to read.",
+      "parentUuid": "ca83bef5_39352def",
       "range": {
         "startLine": 278,
         "startChar": 33,
