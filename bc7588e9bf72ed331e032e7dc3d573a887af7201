@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/1454884?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "3504e816_f63f38e8",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-09T10:51:39Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "bc7588e9bf72ed331e032e7dc3d573a887af7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005441530",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1454884?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "4568c28a_9decbcf9",
         "filename": "ui/src/controller/flow_events_controller.ts",
         "patchSetId": 1
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2020-10-09T10:46:32Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 9
+      },
+      "revId": "bc7588e9bf72ed331e032e7dc3d573a887af7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005441530",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1454884?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5f26e43_7750bad9",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-09T10:51:39Z",
       "side": 1,
       "message": "Please remove the trailing whitespace.",
       "range": {
