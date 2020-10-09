@@ -49,9 +49,9 @@ class MockTraceParser : public ProtoTraceParser {
                          int64_t timestamp,
                          TimestampedTracePiece ttp) override {
     bool isNonCompact = ttp.type == TimestampedTracePiece::Type::kFtraceEvent;
-    MOCK_ParseFtracePacket(cpu, timestamp,
-                           isNonCompact ? ttp.ftrace_event.data() : nullptr,
-                           isNonCompact ? ttp.ftrace_event.length() : 0);
+    MOCK_ParseFtracePacket(
+        cpu, timestamp, isNonCompact ? ttp.ftrace_event.packet.data() : nullptr,
+        isNonCompact ? ttp.ftrace_event.packet.length() : 0);
   }
 
   MOCK_METHOD3(MOCK_ParseTracePacket,
@@ -96,7 +96,7 @@ TEST_F(TraceSorterTest, TestFtrace) {
   TraceBlobView view = test_buffer_.slice(0, 1);
   EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(0, 1000, view.data(), 1));
   context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view));
+                                   std::move(view), nullptr);
   context_.sorter->FinalizeFtraceEventBatch(0);
   context_.sorter->ExtractEventsForced();
 }
@@ -126,12 +126,12 @@ TEST_F(TraceSorterTest, Ordering) {
 
   context_.sorter->SetWindowSizeNs(200);
   context_.sorter->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/,
-                                   std::move(view_4));
+                                   std::move(view_4), nullptr);
   context_.sorter->FinalizeFtraceEventBatch(2);
   context_.sorter->PushTracePacket(1001, &state, std::move(view_2));
   context_.sorter->PushTracePacket(1100, &state, std::move(view_3));
   context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view_1));
+                                   std::move(view_1), nullptr);
 
   context_.sorter->FinalizeFtraceEventBatch(0);
   context_.sorter->ExtractEventsForced();
@@ -159,13 +159,13 @@ TEST_F(TraceSorterTest, SetWindowSize) {
 
   context_.sorter->SetWindowSizeNs(200);
   context_.sorter->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/,
-                                   std::move(view_4));
+                                   std::move(view_4), nullptr);
   context_.sorter->FinalizeFtraceEventBatch(2);
   context_.sorter->PushTracePacket(1001, &state, std::move(view_2));
   context_.sorter->PushTracePacket(1100, &state, std::move(view_3));
 
   context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view_1));
+                                   std::move(view_1), nullptr);
   context_.sorter->FinalizeFtraceEventBatch(0);
 
   // At this point, we should just flush the 1000 and 1001 packets.
@@ -215,7 +215,8 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
     for (int j = 0; j < num_cpus; j++) {
       uint32_t cpu = static_cast<uint32_t>(rnd_engine() % 32);
       expectations[ts].push_back(cpu);
-      context_.sorter->PushFtraceEvent(cpu, ts, TraceBlobView(nullptr, 0, 0));
+      context_.sorter->PushFtraceEvent(cpu, ts, TraceBlobView(nullptr, 0, 0),
+                                       nullptr);
       context_.sorter->FinalizeFtraceEventBatch(cpu);
     }
   }
