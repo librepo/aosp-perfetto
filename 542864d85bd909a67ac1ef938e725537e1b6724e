@@ -16,6 +16,23 @@
       "message": "Fixed the CI error in PS2.\n\n+primiano who has set up the client library build.",
       "revId": "542864d85bd909a67ac1ef938e725537e1b6724e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb301434_8f134281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-09T10:32:22Z",
+      "side": 1,
+      "message": "Are you sure this is fixes it?\nIf I look at the diff in Android.bp, it only moved the already-existing liblog section within the target (i.e. we were already setting that).\nAm I misreading something?",
+      "revId": "542864d85bd909a67ac1ef938e725537e1b6724e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
