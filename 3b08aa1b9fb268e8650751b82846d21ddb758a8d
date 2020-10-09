@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1eb43e5_3a2a2b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-09T14:37:17Z",
+      "side": 1,
+      "message": "We might want to consider our performance here, and what we can do to avoid. Should we simplify the arrows so we don\u0027t need to draw complex curves?\n\nSelecting two scrolls caused the UI to freeze for 10+s and after the freeze was super janky: https://screenshot.googleplex.com/AG9rKc459QkrgWs\n\n\n1 scroll result in janky scrolling without the freeze: https://screenshot.googleplex.com/AG9rKc459QkrgWs\n\nEven selecting it with the TrackGroups closed caused my laptop fan to turn on: https://screenshot.googleplex.com/9A8SjDy8ZBNzrtL\n\nIf we do go with this we might want to allow people to turn of flows (category selection for flows?) Or have a warning if the number of flows exceed some number?",
+      "revId": "3b08aa1b9fb268e8650751b82846d21ddb758a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
