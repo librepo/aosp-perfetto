@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
-import {FlowPoint, globals} from './globals';
+import {Flow, FlowPoint, globals} from './globals';
 import {PanelVNode} from './panel';
 import {findUiTrackId} from './scroll_helper';
 import {SliceRect} from './track';
@@ -141,44 +141,54 @@ export class FlowEventsRenderer {
     ctx.clip();
 
     globals.boundFlows.forEach(flow => {
-      const beginSliceRect = this.getSliceRect(args, flow.begin);
-      const endSliceRect = this.getSliceRect(args, flow.end);
+      this.drawFlow(ctx, args, flow, 10);
+    });
 
-      const beginYConnection =
-          this.getYConnection(args, flow.begin.trackId, beginSliceRect);
-      const endYConnection =
-          this.getYConnection(args, flow.end.trackId, endSliceRect);
-
-      if (!beginYConnection || !endYConnection) {
-        return;
-      }
-
-      let beginDir: LineDirection = 'LEFT';
-      let endDir: LineDirection = 'RIGHT';
-      if (beginYConnection.connection === 'TRACK_GROUP') {
-        beginDir = beginYConnection.y > endYConnection.y ? 'DOWN' : 'UP';
-      }
-      if (endYConnection.connection === 'TRACK_GROUP') {
-        endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
-      }
-
-      const begin = {
-        x: this.getXCoordinate(flow.begin.sliceEndTs),
-        y: beginYConnection.y,
-        dir: beginDir
-      };
-      const end = {
-        x: this.getXCoordinate(flow.end.sliceStartTs),
-        y: endYConnection.y,
-        dir: endDir
-      };
-      const highlighted =
-          flow.end.sliceId === globals.frontendLocalState.highlightedSliceId ||
-          flow.begin.sliceId === globals.frontendLocalState.highlightedSliceId;
-      this.drawFlowArrow(ctx, begin, end, 10, highlighted);
+    globals.selectedFlows.forEach(flow => {
+      this.drawFlow(ctx, args, flow, 210);
     });
 
     ctx.restore();
+  }
+
+  private drawFlow(
+      ctx: CanvasRenderingContext2D, args: FlowEventsRendererArgs, flow: Flow,
+      hue: number) {
+    const beginSliceRect = this.getSliceRect(args, flow.begin);
+    const endSliceRect = this.getSliceRect(args, flow.end);
+
+    const beginYConnection =
+        this.getYConnection(args, flow.begin.trackId, beginSliceRect);
+    const endYConnection =
+        this.getYConnection(args, flow.end.trackId, endSliceRect);
+
+    if (!beginYConnection || !endYConnection) {
+      return;
+    }
+
+    let beginDir: LineDirection = 'LEFT';
+    let endDir: LineDirection = 'RIGHT';
+    if (beginYConnection.connection === 'TRACK_GROUP') {
+      beginDir = beginYConnection.y > endYConnection.y ? 'DOWN' : 'UP';
+    }
+    if (endYConnection.connection === 'TRACK_GROUP') {
+      endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
+    }
+
+    const begin = {
+      x: this.getXCoordinate(flow.begin.sliceEndTs),
+      y: beginYConnection.y,
+      dir: beginDir
+    };
+    const end = {
+      x: this.getXCoordinate(flow.end.sliceStartTs),
+      y: endYConnection.y,
+      dir: endDir
+    };
+    const highlighted =
+        flow.end.sliceId === globals.frontendLocalState.highlightedSliceId ||
+        flow.begin.sliceId === globals.frontendLocalState.highlightedSliceId;
+    this.drawFlowArrow(ctx, begin, end, hue, highlighted);
   }
 
   private getDeltaX(dir: LineDirection, offset: number): number {
