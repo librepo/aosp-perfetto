@@ -143,6 +143,7 @@ class Globals {
   private _sliceDetails?: SliceDetails = undefined;
   private _threadStateDetails?: ThreadStateDetails = undefined;
   private _boundFlows?: Flow[] = undefined;
+  private _selectedFlows?: Flow[] = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -189,6 +190,7 @@ class Globals {
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
     this._boundFlows = [];
+    this._selectedFlows = [];
     this._counterDetails = {};
     this._threadStateDetails = {};
     this._heapProfileDetails = {};
@@ -262,6 +264,14 @@ class Globals {
 
   set boundFlows(boundFlows: Flow[]) {
     this._boundFlows = assertExists(boundFlows);
+  }
+
+  get selectedFlows() {
+    return assertExists(this._selectedFlows);
+  }
+
+  set selectedFlows(selectedFlows: Flow[]) {
+    this._selectedFlows = assertExists(selectedFlows);
   }
 
   get counterDetails() {
