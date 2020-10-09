@@ -15,13 +15,89 @@
  */
 
 #include "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer.h"
+#include <string>
 
+#include "perfetto/base/build_config.h"
+#include "perfetto/base/compiler.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <sys/system_properties.h>
+#endif
+
 namespace perfetto {
+
+namespace {
+
+const char kPtrRestrictPath[] = "/proc/sys/kernel/kptr_restrict";
+const char kLowerPtrRestrictAndroidProp[] = "security.lower_kptr_restrict";
+
+class ScopedKptrUnrestrict {
+ public:
+  ScopedKptrUnrestrict();
+  ~ScopedKptrUnrestrict();
+
+ private:
+  void WriteKptrRestrict(const std::string&);
+
+  static const bool kUseAndroidProperty;
+  std::string initial_value_;
+};
+
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+// In the in-tree builds, traced_probes runs as nobody and cannot change
+// kptr_restrict itself. Instead it does by setting a property and letting
+// init lower kptr_restrict.
+const bool ScopedKptrUnrestrict::kUseAndroidProperty = true;
+#else
+const bool ScopedKptrUnrestrict::kUseAndroidProperty = false;
+#endif
+
+ScopedKptrUnrestrict::ScopedKptrUnrestrict() {
+  if (kUseAndroidProperty) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    __system_property_set(kLowerPtrRestrictAndroidProp, "1");
+#endif
+    return;
+  }
+  if (!base::ReadFile(kPtrRestrictPath, &initial_value_)) {
+    PERFETTO_PLOG("Failed to read %s", kPtrRestrictPath);
+    return;
+  }
+
+  // If kptr_restrict is already 0, avoid touching it on dtor.
+  if (!initial_value_.empty() && initial_value_[0] == '0') {
+    initial_value_.clear();
+    return;
+  }
+
+  WriteKptrRestrict("0");
+  base::ignore_result(kLowerPtrRestrictAndroidProp);
+}
+
+ScopedKptrUnrestrict::~ScopedKptrUnrestrict() {
+  if (kUseAndroidProperty) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    __system_property_set(kLowerPtrRestrictAndroidProp, "0");
+#endif
+  } else if (!initial_value_.empty()) {
+    WriteKptrRestrict(initial_value_);
+  }
+}
+
+void ScopedKptrUnrestrict::WriteKptrRestrict(const std::string& value) {
+  // Note: kptr_restrict requires O_WRONLY. O_RDWR won't work.
+  PERFETTO_DCHECK(!value.empty());
+  base::ScopedFile fd = base::OpenFile(kPtrRestrictPath, O_WRONLY);
+  auto wsize = write(*fd, value.c_str(), value.size());
+  if (wsize <= 0)
+    PERFETTO_PLOG("Failed to set %s to %s", kPtrRestrictPath, value.c_str());
+}
+
+}  // namespace
 
 LazyKernelSymbolizer::LazyKernelSymbolizer() = default;
 LazyKernelSymbolizer::~LazyKernelSymbolizer() = default;
@@ -32,28 +108,11 @@ KernelSymbolMap* LazyKernelSymbolizer::GetOrCreateKernelSymbolMap() {
     return symbol_map_.get();
 
   symbol_map_.reset(new KernelSymbolMap());
-  std::string kptr_restrict;
-  static const char kPath[] = "/proc/sys/kernel/kptr_restrict";
-  base::ScopedFile fd = base::OpenFile(kPath, O_RDONLY);
 
   // If kptr_restrict is set, try temporarily lifting it (it works only if
   // traced_probes is run as a privileged user).
-  if (fd && base::ReadFileDescriptor(*fd, &kptr_restrict)) {
-    if (kptr_restrict.empty() || kptr_restrict[0] != '0') {
-      fd = base::OpenFile(kPath, O_WRONLY);  // Just O_RDWR once doesn't work.
-      base::WriteAll(*fd, "0", 1);
-      fd.reset();
-    }
-  }
-
+  ScopedKptrUnrestrict kptr_unrestrict;
   symbol_map_->Parse("/proc/kallsyms");
-
-  // Restore kptr_restrict to the old value.
-  if (!kptr_restrict.empty()) {
-    fd = base::OpenFile(kPath, O_WRONLY);
-    base::WriteAll(*fd, kptr_restrict.data(), kptr_restrict.size());
-  }
-
   return symbol_map_.get();
 }
 
