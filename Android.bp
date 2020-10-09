@@ -769,6 +769,9 @@ cc_library_static {
     "-DGOOGLE_PROTOBUF_NO_RTTI",
     "-DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER",
   ],
+  shared_libs: [
+    "liblog",
+  ],
   apex_available: [
     "//apex_available:platform",
     "com.android.art.debug",
