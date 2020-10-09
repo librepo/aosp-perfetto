@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012df609_94074e77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-09T10:51:30Z",
+      "side": 1,
+      "message": "Added area selection for flow events.\n\nFor large traces where we have a lot of flows we still have a problem of \"wall of flows\" when we are\nselecting a big region. I will add dynamic opacity/width/curvature for arrows in the following CLs.",
+      "revId": "bc7588e9bf72ed331e032e7dc3d573a887af7201",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
