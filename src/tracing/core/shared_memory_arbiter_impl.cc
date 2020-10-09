@@ -414,6 +414,11 @@ void SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(
   }
 }
 
+bool SharedMemoryArbiterImpl::HasActiveTraceWriters() {
+  std::lock_guard<std::mutex> scoped_lock(lock_);
+  return active_writer_count_ > 0;
+}
+
 std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriter(
     BufferID target_buffer,
     BufferExhaustedPolicy buffer_exhausted_policy) {
@@ -641,6 +646,7 @@ std::unique_ptr<TraceWriter> SharedMemoryArbiterImpl::CreateTraceWriterInternal(
 
     if (!id)
       return std::unique_ptr<TraceWriter>(new NullTraceWriter());
+    active_writer_count_++;
 
     PERFETTO_DCHECK(!pending_writers_.count(id));
 
@@ -687,7 +693,9 @@ void SharedMemoryArbiterImpl::ReleaseWriterID(WriterID id) {
   base::TaskRunner* task_runner = nullptr;
   {
     std::lock_guard<std::mutex> scoped_lock(lock_);
+    PERFETTO_DCHECK(active_writer_count_ > 0);
     active_writer_ids_.Free(id);
+    active_writer_count_--;
 
     auto it = pending_writers_.find(id);
     if (it != pending_writers_.end()) {
