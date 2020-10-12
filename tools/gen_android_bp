@@ -231,6 +231,7 @@ additional_args = {
         }),
     ],
     'libperfetto_client_experimental': [
+<<<<<<< HEAD   (fe68c7 Merge "[Fuchsia] Set perfetto_unittests for CFv1")
         ('apex_available', {
             '//apex_available:platform', 'com.android.art',
             'com.android.art.debug'
@@ -238,13 +239,27 @@ additional_args = {
         ('min_sdk_version', 'S'),
         ('shared_libs', {'liblog'}),
         ('export_include_dirs', {'include', buildflags_dir}),
+=======
+      ('apex_available', {
+        '//apex_available:platform',
+        'com.android.art',
+        'com.android.art.debug'}),
+      ('shared_libs', {'liblog'}),
+>>>>>>> CHANGE (0b8c54 Rename ART release APEX to com.android.art.)
     ],
     'perfetto_trace_protos': [
+<<<<<<< HEAD   (fe68c7 Merge "[Fuchsia] Set perfetto_unittests for CFv1")
         ('apex_available', {
             '//apex_available:platform', 'com.android.art',
             'com.android.art.debug'
         }),
         ('min_sdk_version', 'S'),
+=======
+      ('apex_available', {
+        '//apex_available:platform',
+        'com.android.art',
+        'com.android.art.debug'}),
+>>>>>>> CHANGE (0b8c54 Rename ART release APEX to com.android.art.)
     ],
     'libperfetto': [('export_include_dirs', {'include', buildflags_dir}),],
 }
