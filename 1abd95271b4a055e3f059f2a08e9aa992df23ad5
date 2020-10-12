@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bc1814_958d34dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "Cool, thanks! Added a few comments on the TODOs as best I could follow 😊",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067e55ce_3fb439e6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "Maybe mention that we use this one here because the snapshot-global event still requires a valid \"pid\" in the json format.",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e848c04_61ac671a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "You probably don\u0027t need this track.",
+      "range": {
+        "startLine": 1372,
+        "startChar": 6,
+        "endLine": 1380,
+        "endChar": 7
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01e3955_4bcf27ac",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "These would have to be read from the counter table (and the, as that is where Sylwek\u0027s code imports them to: https://android-review.googlesource.com/c/platform/external/perfetto/+/1442935/6/src/trace_processor/importers/proto/system_probes_parser.cc\n\nThat is, you\u0027ll have to look through storage_-\u003eprocess_counter_track_table() to find the right track, then look through the storage_-\u003ecounter_table() to find the value of the counter with that track_id at the time of the dump. Might be worth adding a helper function to do that for you (linear search through the process_counter_track_table() and binary search by timestamp in counter_table(), probably -- you may be able to use FilterInto() on the timestamp column: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/db/column.h;l\u003d229).\n\nFor is_peak_rss_resettable, you\u0027ll additionally have to look up the arg_set_id of the process in process_table(), then find its \"is_peak_rss_resettable\" arg via args_builder_.",
+      "range": {
+        "startLine": 1382,
+        "startChar": 38,
+        "endLine": 1382,
+        "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2247da_7dbf063d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "You should be able to derive this from the type of the json value in (*node_args)[arg], e.g. check if (*node_args)[arg].isString() and if not, assume it\u0027s \"scalar\".",
+      "range": {
+        "startLine": 1461,
+        "startChar": 80,
+        "endLine": 1461,
+        "endChar": 84
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46d4606_b2b29a79",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:55:22Z",
+      "side": 1,
+      "message": "we\u0027ll probably have to import these into an additional arg next to each of the \"regular\" args.\n\ni.e. for a node named \"mylist_size\" with unit \"bytes\", we should import args:\n\n \"mylist_size.value\" \u003d\u003e 1234\n \"mylist_size.unit\" \u003d\u003e \"bytes\"\n\nand then here split/match those args based on the \".value\"/\".unit\" suffix.",
+      "range": {
+        "startLine": 1463,
+        "startChar": 80,
+        "endLine": 1463,
+        "endChar": 85
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
