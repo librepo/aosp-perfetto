@@ -74,15 +74,19 @@ TracingMuxerImpl::ProducerImpl::ProducerImpl(
     : muxer_(muxer),
       backend_id_(backend_id),
       shmem_batch_commits_duration_ms_(shmem_batch_commits_duration_ms) {}
-TracingMuxerImpl::ProducerImpl::~ProducerImpl() = default;
+
+TracingMuxerImpl::ProducerImpl::~ProducerImpl() {
+  SweepZombieServices();
+  PERFETTO_DCHECK(zombie_services_.empty());
+}
 
 void TracingMuxerImpl::ProducerImpl::Initialize(
     std::unique_ptr<ProducerEndpoint> endpoint) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!connected_);
-  PERFETTO_DCHECK(!service_);
   connection_id_++;
-  service_ = std::move(endpoint);
+  auto service = std::shared_ptr<ProducerEndpoint>(endpoint.release());
+  std::atomic_store(&service_, std::move(service));
 }
 
 void TracingMuxerImpl::ProducerImpl::OnConnect() {
@@ -96,15 +100,13 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   connected_ = false;
-  // TODO: handle more gracefully. Right now we only handle the case of retrying
-  // when not being able to reach the service in the first place (this is
-  // handled transparently by ProducerIPCClientImpl).
-  // If the connection is dropped afterwards (e.g., traced crashes), instead, we
-  // don't recover from that. In order to handle that we would have to reconnect
-  // and re-register all the data sources.
-  PERFETTO_ELOG(
-      "The connection to the tracing service dropped. Tracing will no longer "
-      "work until this process is restarted");
+  registered_data_sources_.reset();
+  // Keep the old service around as a zombie in case it has active trace
+  // writers.
+  std::shared_ptr<ProducerEndpoint> service = std::atomic_load(&service_);
+  zombie_services_.push_back(std::move(service));
+  // Try reconnecting the producer.
+  muxer_->OnProducerDisconnected(this);
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
@@ -147,6 +149,19 @@ void TracingMuxerImpl::ProducerImpl::ClearIncrementalState(
   // TODO(skyostil): Mark each affected data source's incremental state as
   // needing to be cleared.
 }
+
+void TracingMuxerImpl::ProducerImpl::SweepZombieServices() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
+    std::shared_ptr<ProducerEndpoint> service = std::atomic_load(&endpoint);
+    auto* arbiter = service->MaybeSharedMemoryArbiter();
+    return !arbiter || !arbiter->HasActiveTraceWriters();
+  };
+  zombie_services_.erase(std::remove_if(zombie_services_.begin(),
+                                        zombie_services_.end(), is_unused),
+                         zombie_services_.end());
+}
+
 // ----- End of TracingMuxerImpl::ProducerImpl methods.
 
 // ----- Begin of TracingMuxerImpl::ConsumerImpl
@@ -511,13 +526,14 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     rb.type = type;
     rb.producer.reset(new ProducerImpl(this, backend_id,
                                        args.shmem_batch_commits_duration_ms));
-    TracingBackend::ConnectProducerArgs conn_args;
-    conn_args.producer = rb.producer.get();
-    conn_args.producer_name = platform_->GetCurrentProcessName();
-    conn_args.task_runner = task_runner_.get();
-    conn_args.shmem_size_hint_bytes = args.shmem_size_hint_kb * 1024;
-    conn_args.shmem_page_size_hint_bytes = args.shmem_page_size_hint_kb * 1024;
-    rb.producer->Initialize(rb.backend->ConnectProducer(conn_args));
+    rb.producer_conn_args.producer = rb.producer.get();
+    rb.producer_conn_args.producer_name = platform_->GetCurrentProcessName();
+    rb.producer_conn_args.task_runner = task_runner_.get();
+    rb.producer_conn_args.shmem_size_hint_bytes =
+        args.shmem_size_hint_kb * 1024;
+    rb.producer_conn_args.shmem_page_size_hint_bytes =
+        args.shmem_page_size_hint_kb * 1024;
+    rb.producer->Initialize(rb.backend->ConnectProducer(rb.producer_conn_args));
   };
 
   if (args.backends & kSystemBackend) {
@@ -749,12 +765,15 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   // |backends_| is append-only, Backend instances are always valid.
   PERFETTO_CHECK(backend_id < backends_.size());
   ProducerImpl* producer = backends_[backend_id].producer.get();
-  if (producer && producer->connected_) {
+  if (!producer)
+    return;
+  if (producer->connected_) {
     // Flush any commits that might have been batched by SharedMemoryArbiter.
     producer->service_->MaybeSharedMemoryArbiter()
         ->FlushPendingCommitDataRequests();
     producer->service_->NotifyDataSourceStopped(instance_id);
   }
+  producer->SweepZombieServices();
 }
 
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
@@ -1016,6 +1035,25 @@ void TracingMuxerImpl::OnConsumerDisconnected(ConsumerImpl* consumer) {
   }
 }
 
+void TracingMuxerImpl::OnProducerDisconnected(ProducerImpl* producer) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  // Increment the generation counter to atomically ensure that:
+  // 1. Old trace writers from the severed connection eventually get cleaned up
+  //    by DestroyStoppedTraceWritersForCurrentThread().
+  // 2. No new trace writers can be created for the SharedMemoryArbiter from the
+  //    old connection.
+  TracingMuxer::generation_++;
+
+  for (RegisteredBackend& backend : backends_) {
+    if (backend.producer.get() != producer)
+      continue;
+    // Try reconnecting the disconnected producer. If the connection succeeds,
+    // all the data sources will be automatically re-registered.
+    backend.producer->Initialize(
+        backend.backend->ConnectProducer(backend.producer_conn_args));
+  }
+}
+
 TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::FindDataSource(
     TracingBackendId backend_id,
     DataSourceInstanceID instance_id) {
@@ -1038,8 +1076,15 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
     DataSourceState* data_source,
     BufferExhaustedPolicy buffer_exhausted_policy) {
   ProducerImpl* producer = backends_[data_source->backend_id].producer.get();
-  return producer->service_->CreateTraceWriter(data_source->buffer_id,
-                                               buffer_exhausted_policy);
+  // Atomically load the current service endpoint. This shared pointer must be
+  // kept on the stack while the trace writer is being created to avoid the
+  // service from getting deleted from underneath us (e.g, by
+  // SweepZombieServices). We use an atomic pointer instead of holding a lock
+  // because CreateTraceWriter posts tasks under the hood.
+  std::shared_ptr<ProducerEndpoint> service =
+      std::atomic_load(&producer->service_);
+  return service->CreateTraceWriter(data_source->buffer_id,
+                                    buffer_exhausted_policy);
 }
 
 // This is called via the public API Tracing::NewTrace().
