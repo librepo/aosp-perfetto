@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd4b0fa_01194943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-12T18:55:52Z",
+      "side": 1,
+      "message": "Not sure how much this is related, but I think the root problem here might be the fact that we remove from backends_ in the first place.\nI found a comment that says\n\nfrom tracing_muxer_impl.cc:742\n// |backends_| is append-only, Backend instances are always valid.\n\nSo it seems we have some code that assumes backends_ never shrinks.\nIf that was true, backend_id would be fine here I think.\nmaybe before adding something else we should figure out what else are we breaking by removing backends?",
+      "revId": "ff40e95a539c77ce13a211022375995f88699cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
