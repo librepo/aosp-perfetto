@@ -114,6 +114,7 @@ class TracingMuxerImpl : public TracingMuxer {
   void StartDataSource(TracingBackendId, DataSourceInstanceID);
   void StopDataSource_AsyncBegin(TracingBackendId, DataSourceInstanceID);
   void StopDataSource_AsyncEnd(TracingBackendId, DataSourceInstanceID);
+  void SyncProducersForTesting();
 
   // Consumer-side bookkeeping methods.
   void SetupTracingSession(TracingSessionGlobalID,
@@ -181,17 +182,12 @@ class TracingMuxerImpl : public TracingMuxer {
     // arbitrary threads might continue writing data to disconnected services,
     // we keep the old services around and periodically try to clean up ones
     // that no longer have any writers (see SweepZombieServices).
-    std::vector<std::unique_ptr<ProducerEndpoint>> zombie_services_;
+    std::vector<std::shared_ptr<ProducerEndpoint>> zombie_services_;
 
-    // Protect the value of |service_| with a read-write lock. Note that the
-    // endpoint object itself is thread safe and can be used without holding
-    // locks.
-    // TODO(skyostil): Use std::shared_mutex in C++17.
-    std::mutex service_read_lock_;
-    std::mutex service_write_lock_;
-    size_t num_service_readers_{0};
-
-    std::unique_ptr<ProducerEndpoint> service_;  // Keep last.
+    // The currently active service endpoint is maintained as an atomic shared
+    // pointer so it won't get deleted from underneath threads that are creating
+    // trace writers.
+    std::shared_ptr<ProducerEndpoint> service_;  // Keep last.
   };
 
   // For each TracingSession created by the API client (Tracing::NewTrace() we

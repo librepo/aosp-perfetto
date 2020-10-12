@@ -77,23 +77,16 @@ TracingMuxerImpl::ProducerImpl::ProducerImpl(
 
 TracingMuxerImpl::ProducerImpl::~ProducerImpl() {
   SweepZombieServices();
-  {
-    std::unique_lock<std::mutex> lock(service_write_lock_);
-    PERFETTO_DCHECK(zombie_services_.empty());
-    service_.reset();
-  }
+  PERFETTO_DCHECK(zombie_services_.empty());
 }
 
 void TracingMuxerImpl::ProducerImpl::Initialize(
     std::unique_ptr<ProducerEndpoint> endpoint) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!connected_);
-  PERFETTO_DCHECK(!service_);
   connection_id_++;
-  {
-    std::unique_lock<std::mutex> lock(service_write_lock_);
-    service_ = std::move(endpoint);
-  }
+  auto service = std::shared_ptr<ProducerEndpoint>(endpoint.release());
+  std::atomic_store(&service_, std::move(service));
 }
 
 void TracingMuxerImpl::ProducerImpl::OnConnect() {
@@ -110,10 +103,8 @@ void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   registered_data_sources_.reset();
   // Keep the old service around as a zombie in case it has active trace
   // writers.
-  {
-    std::unique_lock<std::mutex> lock(service_write_lock_);
-    zombie_services_.push_back(std::move(service_));
-  }
+  std::shared_ptr<ProducerEndpoint> service = std::atomic_load(&service_);
+  zombie_services_.push_back(std::move(service));
   // Try reconnecting the producer.
   muxer_->OnProducerDisconnected(this);
 }
@@ -161,9 +152,9 @@ void TracingMuxerImpl::ProducerImpl::ClearIncrementalState(
 
 void TracingMuxerImpl::ProducerImpl::SweepZombieServices() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  std::unique_lock<std::mutex> lock(service_write_lock_);
-  auto is_unused = [](const std::unique_ptr<ProducerEndpoint>& endpoint) {
-    auto* arbiter = endpoint->MaybeSharedMemoryArbiter();
+  auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
+    std::shared_ptr<ProducerEndpoint> service = std::atomic_load(&endpoint);
+    auto* arbiter = service->MaybeSharedMemoryArbiter();
     return !arbiter || !arbiter->HasActiveTraceWriters();
   };
   zombie_services_.erase(std::remove_if(zombie_services_.begin(),
@@ -785,6 +776,31 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   producer->SweepZombieServices();
 }
 
+void TracingMuxerImpl::SyncProducersForTesting() {
+  std::mutex mutex;
+  std::condition_variable cv;
+  size_t countdown = std::numeric_limits<size_t>::max();
+
+  task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+    {
+      std::unique_lock<std::mutex> lock(mutex);
+      countdown = backends_.size();
+    }
+    for (auto& backend : backends_) {
+      backend.producer->service_->Sync([&mutex, &cv, &countdown] {
+        std::unique_lock<std::mutex> lock(mutex);
+        countdown--;
+        cv.notify_one();
+      });
+    }
+  });
+
+  {
+    std::unique_lock<std::mutex> lock(mutex);
+    cv.wait(lock, [&countdown] { return !countdown; });
+  }
+}
+
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   // Iterate across all possible data source types.
   auto cur_generation = generation_.load(std::memory_order_acquire);
@@ -1084,25 +1100,16 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::FindDataSource(
 std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
     DataSourceState* data_source,
     BufferExhaustedPolicy buffer_exhausted_policy) {
-  // We use a read-write lock pair to avoid holding a lock while creating the
-  // trace writer. The writer lock protects against the service from getting
-  // concurrently deleted by SweepZombieServices().
   ProducerImpl* producer = backends_[data_source->backend_id].producer.get();
-  ProducerEndpoint* service;
-  {
-    std::unique_lock<std::mutex> lock(producer->service_read_lock_);
-    if (producer->num_service_readers_++ == 0)
-      producer->service_write_lock_.lock();
-    service = producer->service_.get();
-  }
-  auto result = service->CreateTraceWriter(data_source->buffer_id,
-                                           buffer_exhausted_policy);
-  {
-    std::unique_lock<std::mutex> lock(producer->service_read_lock_);
-    if (--producer->num_service_readers_ == 0)
-      producer->service_write_lock_.unlock();
-  }
-  return std::move(result);
+  // Atomically load the current service endpoint. This shared pointer must be
+  // kept on the stack while the trace writer is being created to avoid the
+  // service from getting deleted from underneath us (e.g, by
+  // SweepZombieServices). We use an atomic pointer instead of holding a lock
+  // because CreateTraceWriter posts tasks under the hood.
+  std::shared_ptr<ProducerEndpoint> service =
+      std::atomic_load(&producer->service_);
+  return service->CreateTraceWriter(data_source->buffer_id,
+                                    buffer_exhausted_policy);
 }
 
 // This is called via the public API Tracing::NewTrace().
