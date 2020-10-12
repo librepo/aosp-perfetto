@@ -33,6 +33,63 @@
       "message": "Changes for Patchset 6.",
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3adcd7_c1ceb321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:57:28Z",
+      "side": 1,
+      "message": "Two small nits that I came across while looking at Tomasz\u0027s exporter patch 😊\n\nMight be worth for the two of you to cross-check your understanding of the import \u0026 export to make sure they match up 😊\n\nI\u0027ll have another look tomorrow morning, if Sid doesn\u0027t get around to it.\n\nDid you have any luck with the diff tests, Sylwek? 😊",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89109872_50ceaf53",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:57:28Z",
+      "side": 1,
+      "message": "we\u0027ll also have to import entries that are named differently than \"size\" and \"effective_size\" into the args table 😊\n\nIn those cases, we should also import the unit of this entry into the args table too, i.e. for a node named \"mylist_size\" with unit \"bytes\", import args:\n\n \"mylist_size.value\" \u003d\u003e 1234\n \"mylist_size.unit\" \u003d\u003e \"bytes\"",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac6c3f75_594fdd3c",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-12T17:57:28Z",
+      "side": 1,
+      "message": "make this entry.first + \".value\" to match above",
+      "range": {
+        "startLine": 208,
+        "startChar": 63,
+        "endLine": 208,
+        "endChar": 74
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
