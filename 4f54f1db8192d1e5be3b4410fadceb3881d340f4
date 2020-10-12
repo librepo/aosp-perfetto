@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca0a355_0018f2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-12T17:47:11Z",
+      "side": 1,
+      "message": "The memory fencing in this one is a little subtle so please take a close look 😊",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
