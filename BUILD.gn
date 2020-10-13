@@ -206,6 +206,8 @@ if (enable_perfetto_platform_services) {
     }
     deps = [
       "gn:default_deps",
+      "src/protozero",
+      "src/ipc:perfetto_ipc",
       "src/traced/probes",
       "src/traced/service",
       "src/tracing/consumer_api_deprecated",
