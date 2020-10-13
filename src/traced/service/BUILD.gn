@@ -24,6 +24,8 @@ executable("traced") {
     # built into libperfetto and the executables are just tiny shells that call
     # into the xxx_main() defined in the library.
     "../../../:libperfetto",
+    "../../protozero:libprotozero",
+    "../../ipc:perfetto_ipc",
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/traced",
   ]
