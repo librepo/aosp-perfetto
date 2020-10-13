@@ -34,6 +34,24 @@
       "parentUuid": "5fd4b0fa_01194943",
       "revId": "ff40e95a539c77ce13a211022375995f88699cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1702213a_369f5b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-13T10:17:12Z",
+      "side": 1,
+      "message": "That\u0027s exactly it -- a reconnected backend looks identical to an earlier one without an extra id to disambiguate.\n\nN.B. I\u0027m not sure why we didn\u0027t have data_source_instance_id here before, but it seems like we need that too guarantee uniqueness across sessions.",
+      "parentUuid": "23980cc5_1d58092d",
+      "revId": "ff40e95a539c77ce13a211022375995f88699cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
