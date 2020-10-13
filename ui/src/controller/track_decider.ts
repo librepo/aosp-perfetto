@@ -358,12 +358,17 @@ export async function decideTracks(
         group by thread_track.id
       `);
 
-  const utidToThreadTrack = new Map<number, ThreadSliceTrack>();
+  const utidToThreadTrack = new Map<number, ThreadSliceTrack[]>();
   for (let i = 0; i < maxDepthQuery.numRecords; i++) {
     const utid = maxDepthQuery.columns[0].longValues![i];
     const trackId = maxDepthQuery.columns[1].longValues![i];
     const maxDepth = maxDepthQuery.columns[2].longValues![i];
-    utidToThreadTrack.set(utid, {maxDepth, trackId});
+    const tracks = utidToThreadTrack.get(utid);
+    if (tracks) {
+      tracks.push({maxDepth, trackId});
+    } else {
+      utidToThreadTrack.set(utid, [{maxDepth, trackId}]);
+    }
   }
 
   // For backwards compatability with older TP versions where
@@ -440,8 +445,9 @@ export async function decideTracks(
     const threadHasCpuSamples = !!row.hasCpuSamples;
     const isMainThread = tid === pid;
 
-    const threadTrack = utid === null ? undefined : utidToThreadTrack.get(utid);
-    if (threadTrack === undefined &&
+    const threadTracks =
+        utid === null ? undefined : utidToThreadTrack.get(utid);
+    if (threadTracks === undefined &&
         (upid === null || counterUpids.get(upid) === undefined) &&
         counterUtids.get(utid) === undefined && !threadHasSched &&
         (upid === null || upid !== null && !heapUpids.has(upid))) {
@@ -586,16 +592,18 @@ export async function decideTracks(
       });
     }
 
-    if (threadTrack !== undefined) {
+    if (threadTracks !== undefined) {
       const kind = SLICE_TRACK_KIND;
-      tracksToAdd.push({
-        engineId,
-        kind,
-        name: getTrackName({utid, tid, threadName, kind}),
-        trackGroup: pUuid,
-        isMainThread,
-        config: {maxDepth: threadTrack.maxDepth, trackId: threadTrack.trackId},
-      });
+      for (const config of threadTracks) {
+        tracksToAdd.push({
+          engineId,
+          kind,
+          name: getTrackName({utid, tid, threadName, kind}),
+          trackGroup: pUuid,
+          isMainThread,
+          config,
+        });
+      }
     }
   }
 
