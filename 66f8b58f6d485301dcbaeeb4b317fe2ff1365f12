@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60220bbb_ae85aad8",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-13T15:57:26Z",
+      "side": 1,
+      "message": "Should we move this out of this repo?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "66f8b58f6d485301dcbaeeb4b317fe2ff1365f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
