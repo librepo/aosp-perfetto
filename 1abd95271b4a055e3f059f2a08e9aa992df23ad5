@@ -18,6 +18,92 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a5b258_88caa692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8df571b_f7996453",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "since it is a large loop, please provide names for the loop indices:\nsnapshot_row_index or similar.\n\nand the loops below too.",
+      "range": {
+        "startLine": 1350,
+        "startChar": 18,
+        "endLine": 1350,
+        "endChar": 19
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9175816c_dcbec7bb",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "looking at a trace, this seems to be \"tts\". Can you double check?",
+      "range": {
+        "startLine": 1356,
+        "startChar": 13,
+        "endLine": 1356,
+        "endChar": 15
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c7eb3d_02dc1185",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "just add a comment here:\n// TODO(crbug:...): Add dump type to the snapshot proto.\n\nI don\u0027t think it\u0027s a big deal if we marked the dump type differently.",
+      "range": {
+        "startLine": 1357,
+        "startChar": 44,
+        "endLine": 1357,
+        "endChar": 61
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067e55ce_3fb439e6",
@@ -76,6 +162,230 @@
         "startChar": 38,
         "endLine": 1382,
         "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf999e8e_e2336d16",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "slightly confused here. please correct me if i am wrong. upid is the pid of the process that recorded the snapshot, or the first process that recorded process_snapshot in the current memory_snapshot.\nthis means we only add vm_regions for the one process from the memory snapshot, and not all.\n\nI believe what we should do here is add one event per process:\nstd::map\u003cupid, Json::Value\u003e regions_for_process;\nfor (smaps_region) {\n  if (ts \u003d\u003d snapshot.ts()) {\n    regions_for_process[smaps_table.upid()[j]].append(region);\n  }\n}\n// create event for each pid and write to trace.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 12,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0717ad_5670f160",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "@eseckler please help here. how do we get the timestamp for memory snapshot and smaps table to be equal?\nwe do not add timestamp in the chrome side writer:\nhttps://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc;l\u003d97",
+      "range": {
+        "startLine": 1387,
+        "startChar": 12,
+        "endLine": 1387,
+        "endChar": 66
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b9fc3c_c8c83082",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "reference:\nhttps://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_traced_value.cc;l\u003d107\n\nyou are missing fields: ts, id, df\n\nwe should already have these in the smaps_table from Sylwester\u0027s cl:\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1442935/6/src/trace_processor/importers/proto/proto_trace_parser.cc",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6575c911_9bd51889",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "we should print this as hex string, not decimal. Something like PrintUint64() but without \"0x\".\nsnprintf(\"%\" PRIx64, value);",
+      "range": {
+        "startLine": 1393,
+        "startChar": 25,
+        "endLine": 1393,
+        "endChar": 39
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2782c2_80ef1111",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "same, hex string. and the ones below too.",
+      "range": {
+        "startLine": 1394,
+        "startChar": 25,
+        "endLine": 1394,
+        "endChar": 39
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a640d35_2a24f3f4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "event[\"ph\"]?",
+      "range": {
+        "startLine": 1418,
+        "startChar": 25,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f6909c_6817caa4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "could you please create a function to fill in this part of the snapshot event:\nFillInSnapshotEventDetails(memory_snapshot, pid);",
+      "range": {
+        "startLine": 1419,
+        "startChar": 10,
+        "endLine": 1426,
+        "endChar": 0
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0875a4_0aa2ec88",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "its not important, but still better to print as hex string for consistency",
+      "range": {
+        "startLine": 1438,
+        "startChar": 18,
+        "endLine": 1438,
+        "endChar": 32
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f97cd7_72e90157",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "hex here as well and below",
+      "range": {
+        "startLine": 1440,
+        "startChar": 32,
+        "endLine": 1440,
+        "endChar": 46
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16ffe35_0984ca10",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T21:06:31Z",
+      "side": 1,
+      "message": "could you please add a function to fill this attr:\n\nAddAttributesToMemoryNode(pevent[\"args\"][\"dumps\"][\"allocators\"][path], \"effective_size\", snapshot_nodes.effective_size()[k], \"scalar\", \"bytes\");",
+      "range": {
+        "startLine": 1445,
+        "startChar": 14,
+        "endLine": 1451,
+        "endChar": 58
       },
       "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
