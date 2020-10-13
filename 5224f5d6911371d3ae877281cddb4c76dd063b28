@@ -16,6 +16,92 @@
       "message": "Thanks!",
       "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e9e86c_7364e031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T19:09:10Z",
+      "side": 1,
+      "message": "Woot thanks a lot. LGTM although I didn\u0027t test it works e2e with my cl yet (but the test is convincing, thanks for that).\nWouln\u0027t mind if eseckler can do a pass as well here, i am a bit rusty on the interning state code.",
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5e9539_f4cb624d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T19:09:10Z",
+      "side": 1,
+      "message": "does it mean that processing any ftrace event now does a O(n) lookup in this array (which for now is N\u003d1) ?\nwe could have a vector\u003cbool\u003e to skip events that don\u0027t need any walk in the array.\nmaybe add a todo next to that arry on the top as we\u0027ll forget about this",
+      "range": {
+        "startLine": 570,
+        "startChar": 19,
+        "endLine": 570,
+        "endChar": 26
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5188861d_f6fad699",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T19:09:10Z",
+      "side": 1,
+      "message": "not sure this make things much different in terms of readability.\nImho you can achieve the same if you call SerializerValueWriter -\u003e ValueWriterFunction (or SomethingWhatter**Function**)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec54e37_f500db74",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T19:09:10Z",
+      "side": 1,
+      "message": "i guess this is \"event\" not packet",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
