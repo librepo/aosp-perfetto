@@ -78,6 +78,20 @@ perfetto_cc_library(
     linkstatic = True,
 )
 
+perfetto_cc_library(
+    name = "perfetto_ipc_hdronly",
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_ext_ipc_ipc",
+        ":include_perfetto_protozero_protozero",
+    ],
+    deps = [
+        ":protos_perfetto_ipc_wire_protocol_cpp",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //src/protozero/protoc_plugin:cppgen_plugin
 perfetto_cc_binary(
     name = "cppgen_plugin",
@@ -111,6 +125,16 @@ perfetto_cc_library(
         ":src_base_base",
         ":src_protozero_protozero",
     ],
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_protozero_protozero",
+    ],
+    linkstatic = True,
+)
+
+perfetto_cc_library(
+    name = "libprotozero_hdronly",
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
