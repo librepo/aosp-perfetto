@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6007535_39887177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T10:30:52Z",
+      "side": 1,
+      "message": "I don\u0027t know what autosubmit does with dependent patches, so you only get +1 from me here 😊",
+      "revId": "04d40a72e99d29271a24734c43a72b9d56103cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
