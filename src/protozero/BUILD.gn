@@ -47,6 +47,12 @@ static_library("libprotozero") {
   deps = [ ":protozero" ]
 }
 
+if (build_with_chromium) {
+  shared_library("libprotozero_shared") {
+    deps = [ ":protozero" ]
+  }
+}
+
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [

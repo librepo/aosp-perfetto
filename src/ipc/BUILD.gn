@@ -128,3 +128,13 @@ static_library("perfetto_ipc") {
     "../../gn:default_deps",
   ]
 }
+
+if (build_with_chromium) {
+  shared_library("perfetto_ipc_shared") {
+    deps = [
+      ":client",
+      ":host",
+      "../../gn:default_deps",
+    ]
+  }
+}
