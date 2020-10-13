@@ -16,6 +16,46 @@
       "message": "Added tests for both the systrace conversion code and insertion into args table (for the UI).",
       "revId": "51d54dfe6ef81481adda3a09012341f4abc61b31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9941fb_0baff0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T07:48:46Z",
+      "side": 1,
+      "message": "still lgtm!",
+      "revId": "51d54dfe6ef81481adda3a09012341f4abc61b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56912010_3589faf5",
+        "filename": "test/trace_processor/parsing/sched_blocked_reason_symbolized.textproto",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T07:48:46Z",
+      "side": 1,
+      "message": "FWIW I noticed this field name (and its comment) doesn\u0027t really indicate that it refers to an interned kernel symbol.. might be worth adding a comment in the .proto (I presume renaming to caller_iid is out of the question).",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "51d54dfe6ef81481adda3a09012341f4abc61b31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
