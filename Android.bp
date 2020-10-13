@@ -8749,7 +8749,12 @@ cc_binary {
 cc_binary {
   name: "traced_probes",
   srcs: [
+    ":perfetto_include_perfetto_base_base",
+    ":perfetto_include_perfetto_ext_base_base",
     ":perfetto_include_perfetto_ext_traced_traced",
+    ":perfetto_include_perfetto_protozero_protozero",
+    ":perfetto_src_base_base",
+    ":perfetto_src_protozero_protozero",
     "src/traced/probes/main.cc",
   ],
   shared_libs: [
