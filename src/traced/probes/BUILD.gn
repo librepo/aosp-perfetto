@@ -22,6 +22,10 @@ executable("traced_probes") {
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/traced",
   ]
+  if (!perfetto_build_with_android) {
+    deps += [ "../../protozero:libprotozero" ]
+  }
+
   sources = [ "main.cc" ]
   assert_no_deps = [ "//gn:protobuf_lite" ]
 }
