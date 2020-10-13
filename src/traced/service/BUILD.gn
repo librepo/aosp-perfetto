@@ -26,6 +26,8 @@ executable("traced") {
     "../../../:libperfetto",
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/traced",
+    "../../protozero",
+    "../../ipc:perfetto_ipc",
   ]
   sources = [ "main.cc" ]
   assert_no_deps = [ "//gn:protobuf_lite" ]

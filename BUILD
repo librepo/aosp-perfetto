@@ -78,6 +78,20 @@ perfetto_cc_library(
     linkstatic = True,
 )
 
+perfetto_cc_library(
+    name = "perfetto_ipc_hdronly",
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_ext_ipc_ipc",
+        ":include_perfetto_protozero_protozero",
+    ],
+    deps = [
+        ":protos_perfetto_ipc_wire_protocol_cpp",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //src/protozero/protoc_plugin:cppgen_plugin
 perfetto_cc_binary(
     name = "cppgen_plugin",
@@ -119,15 +133,28 @@ perfetto_cc_library(
     linkstatic = True,
 )
 
+perfetto_cc_library(
+    name = "libprotozero_hdronly",
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_protozero_protozero",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //test:client_api_example
 perfetto_cc_binary(
     name = "client_api_example",
     srcs = [
         "test/client_api_example.cc",
         ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
         ":include_perfetto_protozero_protozero",
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
+        ":src_base_base",
+        ":src_protozero_protozero",
     ],
     deps = [
         ":libperfetto_client_experimental",
@@ -3199,7 +3226,12 @@ perfetto_cc_binary(
     name = "traced_probes",
     srcs = [
         "src/traced/probes/main.cc",
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_traced_traced",
+        ":include_perfetto_protozero_protozero",
+        ":src_base_base",
+        ":src_protozero_protozero",
     ],
     visibility = [
         "//visibility:public",
@@ -3214,13 +3246,19 @@ perfetto_cc_binary(
     name = "traced",
     srcs = [
         "src/traced/service/main.cc",
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_traced_traced",
+        ":include_perfetto_protozero_protozero",
+        ":src_base_base",
+        ":src_protozero_protozero",
     ],
     visibility = [
         "//visibility:public",
     ],
     deps = [
         ":libperfetto",
+        ":perfetto_ipc",
     ],
 )
 

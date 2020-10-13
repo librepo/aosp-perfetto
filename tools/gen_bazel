@@ -396,7 +396,14 @@ def gen_target(gn_target):
 
   label.deps = sorted(label.deps)
   label.hdrs = sorted(label.hdrs)
-  return [label]
+  result = [label]
+  if label.name == "libprotozero" or label.name == "perfetto_ipc":
+    label_linkonly = BazelLabel(label.name + "_hdronly", bazel_type)
+    label_linkonly.hdrs = label.hdrs
+    label_linkonly.deps = label.deps
+    label_linkonly.__dict__['linkstatic'] = True
+    result = [label, label_linkonly]
+  return result
 
 
 def gen_target_str(gn_target):
