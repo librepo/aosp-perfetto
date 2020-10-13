@@ -78,6 +78,20 @@ perfetto_cc_library(
     linkstatic = True,
 )
 
+perfetto_cc_library(
+    name = "perfetto_ipc_hdronly",
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_ext_ipc_ipc",
+        ":include_perfetto_protozero_protozero",
+    ],
+    deps = [
+        ":protos_perfetto_ipc_wire_protocol_cpp",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //src/protozero/protoc_plugin:cppgen_plugin
 perfetto_cc_binary(
     name = "cppgen_plugin",
@@ -119,6 +133,16 @@ perfetto_cc_library(
     linkstatic = True,
 )
 
+perfetto_cc_library(
+    name = "libprotozero_hdronly",
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_protozero_protozero",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //test:client_api_example
 perfetto_cc_binary(
     name = "client_api_example",
@@ -131,6 +155,7 @@ perfetto_cc_binary(
     ],
     deps = [
         ":libperfetto_client_experimental",
+        ":libprotozero",
         ":protos_perfetto_common_cpp",
         ":protos_perfetto_common_zero",
         ":protos_perfetto_config_android_zero",
@@ -602,6 +627,28 @@ filegroup(
     ],
 )
 
+# GN target: //src/ipc:perfetto_ipc_shared
+perfetto_cc_library(
+    name = "src_ipc_perfetto_ipc_shared",
+    srcs = [
+        ":src_base_base",
+        ":src_base_unix_socket",
+        ":src_ipc_client",
+        ":src_ipc_common",
+        ":src_ipc_host",
+    ],
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_ext_ipc_ipc",
+        ":include_perfetto_protozero_protozero",
+    ],
+    deps = [
+        ":protos_perfetto_ipc_wire_protocol_cpp",
+    ],
+    linkstatic = True,
+)
+
 # GN target: //src/perfetto_cmd:perfetto_atoms
 filegroup(
     name = "src_perfetto_cmd_perfetto_atoms",
@@ -663,6 +710,21 @@ filegroup(
     srcs = [
         "src/profiling/deobfuscator.cc",
     ],
+)
+
+# GN target: //src/protozero:libprotozero_shared
+perfetto_cc_library(
+    name = "src_protozero_libprotozero_shared",
+    srcs = [
+        ":src_base_base",
+        ":src_protozero_protozero",
+    ],
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_protozero_protozero",
+    ],
+    linkstatic = True,
 )
 
 # GN target: //src/protozero:protozero
@@ -3206,6 +3268,7 @@ perfetto_cc_binary(
     ],
     deps = [
         ":libperfetto",
+        ":src_protozero_libprotozero_shared",
     ],
 )
 
@@ -3221,6 +3284,8 @@ perfetto_cc_binary(
     ],
     deps = [
         ":libperfetto",
+        ":src_ipc_perfetto_ipc_shared",
+        ":src_protozero_libprotozero_shared",
     ],
 )
 

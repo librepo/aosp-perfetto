@@ -128,3 +128,11 @@ static_library("perfetto_ipc") {
     "../../gn:default_deps",
   ]
 }
+
+static_library("perfetto_ipc_shared") {
+  deps = [
+    ":client",
+    ":host",
+    "../../gn:default_deps",
+  ]
+}
