@@ -69,6 +69,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7854db9b_99f487c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "All the logic looks great. Just some nits. Thanks Eric for the reviews. Sorry, I didn\u0027t get to it earlier since I do not have enough knowledge about the sql tables.",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dbcbb1f_4e47f016",
@@ -168,6 +185,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9dd5303_082082b0",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 15
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f21a52a_6ca8030a",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 6
@@ -184,6 +224,52 @@
         "startChar": 25,
         "endLine": 163,
         "endChar": 41
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a43b1c7_da6483d2",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "nit: node.children-\u003eempty()",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcf58e4_958809fd",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "nit: it_children -\u003e name_and_child",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 30
       },
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -214,6 +300,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a89a882_56487e12",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "nit: easier to read if you write\nstd::string child_path;\nif (path.empty()) {\n  child_path \u003d name_and_child.first;\n} else {\n  child_path \u003d path + \"/\" + name_and_child.first;\n  ...\n}",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 29
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb5e77de_1ec6ea91",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 6
@@ -225,6 +334,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "nit: value_int (the _t suffix is for types only)",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 29
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6daf63_124b2234",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "i thought we get a compile warning (error) for declaring variables inside switch cases. please check",
+      "parentUuid": "eb5e77de_1ec6ea91",
       "range": {
         "startLine": 197,
         "startChar": 18,
@@ -293,6 +426,29 @@
         "startChar": 65,
         "endLine": 215,
         "endChar": 69
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a80b01_15c64e08",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "can you remove this? local_path is local to the for loop.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 23
       },
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

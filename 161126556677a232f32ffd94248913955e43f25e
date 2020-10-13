@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e3028f_0175a380",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-13T18:51:22Z",
+      "side": 1,
+      "message": "Eric\u0027s suggestion is correct here.",
+      "parentUuid": "09b40e0c_dcc97552",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 202,
+        "endChar": 56
+      },
+      "revId": "161126556677a232f32ffd94248913955e43f25e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0014c7cc_64253776",
