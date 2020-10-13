@@ -52,6 +52,189 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d480dc6b_91b311fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "Nice work! A few more nits and one more comment on the recursive method 😊\n\nLooking excellent overall though!",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbcbb1f_4e47f016",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 7080,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: please revert",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70a116a_ea22fa46",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "I believe these should be part of storage_minimal (same for the added dep), so that we can use them for proto-\u003eJSON conversion in Chrome.\n\n(Chrome builds storage_minimal + export_json targets, trace_processor_shell and Perfetto UI build the full target.)",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1aa27ee_dc2da1de",
+        "filename": "src/trace_processor/importers/additional_modules.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "put this into default_modules.cc, so it\u0027s available also in Chrome (see also comment in BUILD.gn)",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08728e1_a73e725f",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "let\u0027s just use an empty string for default values, that seems to be what happens in Chrome, i.e.\n\n  std::string unit;\n\nshould be enough",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d25e30_3ab7226f",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "I have one request for this function. Right now, it takes in the parent node and iterates all children, and emits one row for each child before recursing.\n\nCould we instead make it emit the row for the passed node, and then recurse once for each child?\n\ni.e. instead of:\n\n  for (child) {\n    EmitChild(child, path + child_path);\n    Recurse(child, path + child_path);\n  }\n\ndo:\n\n  if (path)\n    EmitNode(node, path);\n  for (child and child_path)\n    Recurse(child, path + child_path);\n\nYou\u0027ll need the \"if (path)\" to skip the root node.\n\nThis would make it a bit easier to follow which params and variables refer to what node, because you emit the row for the node that is passed to the function - and you don\u0027t need to bother with local_path.clear() and similar later.",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f21a52a_6ca8030a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "let\u0027s name this parent_node_row_id 😊",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 41
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f062cf6_dd29d31a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: maybe \"child_path\" instead?",
+      "range": {
+        "startLine": 173,
+        "startChar": 16,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5e77de_1ec6ea91",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: value_int (the _t suffix is for types only)",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 29
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89109872_50ceaf53",
@@ -87,6 +270,299 @@
         "startChar": 63,
         "endLine": 208,
         "endChar": 74
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcf9a2b_b59b9db2",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "shouldn\u0027t we pass local_path here?",
+      "range": {
+        "startLine": 215,
+        "startChar": 65,
+        "endLine": 215,
+        "endChar": 69
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fede9eed_d1fd9a6e",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deed52fe_5fa381ed",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: missing period",
+      "range": {
+        "startLine": 59,
+        "startChar": 71,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55935df6_8aa8d0f5",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: missing period",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 60,
+        "endChar": 60
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da794045_89d2f948",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: missing period",
+      "range": {
+        "startLine": 65,
+        "startChar": 74,
+        "endLine": 65,
+        "endChar": 75
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1aaa4e_1b07ea51",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: Fills",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb12ce6_ea24ece0",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: remove unnecessary whitespace",
+      "range": {
+        "startLine": 69,
+        "startChar": 59,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d682182_9961fc62",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: missing period",
+      "range": {
+        "startLine": 70,
+        "startChar": 64,
+        "endLine": 70,
+        "endChar": 65
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90e417d_e64ab65b",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: Fills",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbc898f_58adee5d",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "ubernit: missing period",
+      "range": {
+        "startLine": 76,
+        "startChar": 72,
+        "endLine": 76,
+        "endChar": 73
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fa7f20_37f49ad5",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: generate",
+      "range": {
+        "startLine": 84,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 72
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640018ac_d36d8c22",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "nit: traverses",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f444f62d_beeb5066",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T08:27:52Z",
+      "side": 1,
+      "message": "typo: through",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 32
       },
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
