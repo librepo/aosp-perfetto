@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c2236f_e861c26e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T10:28:13Z",
+      "side": 1,
+      "message": "Looks good, but this time I\u0027ll give Primiano a chance to peek at it too 😊",
+      "revId": "3cc6acd2bf764ecb2656b2b8697209537d1d3ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
