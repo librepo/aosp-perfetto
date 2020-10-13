@@ -16,6 +16,46 @@
       "message": "I know I need to get the chromium CL/privacy review, but just wanted to send this out now to check basic structure is right.",
       "revId": "3dac2a0573c7d0c522f04dde6817ae33fcbc6945",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e176805_af1aeca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-13T15:51:25Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "3dac2a0573c7d0c522f04dde6817ae33fcbc6945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3936920_e103f291",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 6045,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-13T15:51:25Z",
+      "side": 1,
+      "message": "nit: I guess we call this load according to https://web.dev/rail/ (could also link to this in the comment above).",
+      "range": {
+        "startLine": 6045,
+        "startChar": 2,
+        "endLine": 6045,
+        "endChar": 19
+      },
+      "revId": "3dac2a0573c7d0c522f04dde6817ae33fcbc6945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
