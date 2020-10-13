@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa40017_9b826a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-13T21:21:52Z",
+      "side": 1,
+      "message": "Hi Primiano, here is the change for enabling compiling in shared libraries.\nLet me know if I got the CL updated correctly.",
+      "revId": "893999a50174f16c73f084ea1c0526d9d83b87f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
