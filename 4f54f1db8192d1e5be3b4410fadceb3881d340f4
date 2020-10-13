@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38a9ca24_c01c5128",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "a though: in order to avoid the race would be nice if the semantic of this function was a little bit different, something like:\n\n1. Call this bool TryShutdown(). Returns true if the count is 0, false otherwise.\n2. On top of that, while you hold the lock, set a bool shutdown_ field.\n3. If somebody tries to call CreateTraceWriter() after shutdown_ \u003d\u003d true,  return a NullTraceWriter (or CHECK if you think you can be 100% race free)\n\nthe code is similar but imho reduces the chances to get it wrong.",
+      "range": {
+        "startLine": 153,
+        "startChar": 15,
+        "endLine": 153,
+        "endChar": 36
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f0c2ed_182cb839",
         "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
         "patchSetId": 2
@@ -83,6 +106,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "183899e0_62909592",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "instead of another state field can we just extend IdAllocator with a function like IsEmpty()? IIRC IdAllocator is just a vector\u003cbool\u003e",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8e8742c_b121dbaa",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 2
@@ -94,6 +140,93 @@
       "writtenOn": "2020-10-13T11:00:21Z",
       "side": 1,
       "message": "Mind adding a comment why this is safe? (I assume destruction only happens in tests?)",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ed56c3_45624e4c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "+1 a comment that says \"this happens only in tests\" would help.",
+      "parentUuid": "b8e8742c_b121dbaa",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ca609d_f5e66771",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "small nit: I think you can directly std::move a unique ptr into a shared_ptr, i.e. std::shared_ptr\u003cPE\u003e(std::move(endpoint))",
+      "range": {
+        "startLine": 88,
+        "startChar": 51,
+        "endLine": 88,
+        "endChar": 69
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b9a40b_f235b35c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "as discussed offline this should have a custom dtor to ensure we always destroyg on the right thread",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd885b6b_1d1ad4af",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "mind adding a comment explaining that the reason of the atomic store is becaue in one case (CreateTraceWriter) another thread might be acquiring this?",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 19
+      },
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -146,6 +279,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd2069cf_515fbff0",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "do we need the atomic load here? IIUC service_ is only modified on this thread we are on. should be a problemonly for CreateTraceWriter.\nIf not then my question is: how come all the other service-\u003exxx() accesses are safe?",
+      "range": {
+        "startLine": 106,
+        "startChar": 51,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a6c0ac_9743d0ca",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "ditto here, I don\u0027t think we need the atomic load because we are on the right thread?",
+      "range": {
+        "startLine": 156,
+        "startChar": 53,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4626bb0_93157d05",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 2
@@ -157,6 +336,70 @@
       "writtenOn": "2020-10-13T11:00:21Z",
       "side": 1,
       "message": "Should we add an exponential back-off to the reconnection attempts? IIRC we do that in chrome\u0027s system producer.",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9820c4_5fc5c1da",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "+1.\nWhat we do elsewhere is something like: try after 1s for 10s, then try every 30s (it\u0027s not really exponential, more bimodal). whatever works really.\nOr are you relying on ConnectProducer to handle the reconnection ?\nDoes it happen with all backends though? I think i recently fixed the system one, not sure about the other (the real one left is chrome\u0027s own backend i suppose)",
+      "parentUuid": "a4626bb0_93157d05",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7221bc6e_dc81882d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "I\u0027d be a bit more eplicit here and clarify the race, something about \"our task_runner thread might be overwriting this in ::Initialize()\"",
+      "range": {
+        "startLine": 1079,
+        "startChar": 0,
+        "endLine": 1083,
+        "endChar": 58
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ce6e05_0c6838b4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "naming-bikeshed: zombie_connections_ / dead_connections_?",
+      "range": {
+        "startLine": 184,
+        "startChar": 51,
+        "endLine": 184,
+        "endChar": 67
+      },
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -179,6 +422,53 @@
         "startChar": 38,
         "endLine": 189,
         "endChar": 46
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f859b960_922c0f98",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "Good Q. I guess the ProducerImpl instance never really goes away?",
+      "parentUuid": "7a0847e4_ef4f9269",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0555a0_1d7b42f8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T16:08:13Z",
+      "side": 1,
+      "message": "would be nice to clarify in the comment who else is having a shared_ptr to this object.",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 19
       },
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
