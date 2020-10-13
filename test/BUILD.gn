@@ -62,6 +62,7 @@ executable("client_api_example") {
   sources = [ "client_api_example.cc" ]
   deps = [
     "..:libperfetto_client_experimental",
+    "../src/protozero",
     "../gn:default_deps",
     "../include/perfetto/tracing",
     "../protos/perfetto/config/gpu:zero",
