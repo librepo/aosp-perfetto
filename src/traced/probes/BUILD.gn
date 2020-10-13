@@ -19,6 +19,7 @@ import("../../../gn/test.gni")
 executable("traced_probes") {
   deps = [
     "../../../:libperfetto",
+    "../../protozero:libprotozero",
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/traced",
   ]
