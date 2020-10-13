@@ -37,6 +37,92 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a9b759da_4c810245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T18:16:48Z",
+      "side": 1,
+      "message": "Nice I like how everything composes together. LGTM with minor comments",
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cc4f46_10206ad7",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T18:16:48Z",
+      "side": 1,
+      "message": "is this ever nullptr? ConsumerIPCClient::Connect seems to always return a valid instance.\nWhy the error is android-specific?\nI mean this could still work on android if you build a command that runs from the shell under the shell.te domain. \nEventually the error should be on the OnConnect(false) side?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239202ad_6c03454f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T18:16:48Z",
+      "side": 1,
+      "message": "minor nit can you call this countdown_lock?\nFor a while I thought: \"how come you need a mutex for calling .size() but not for iterating over backends_?\" turns out the mutex was for assigning countdown lvalue, not for calling size on the rvalue",
+      "range": {
+        "startLine": 786,
+        "startChar": 35,
+        "endLine": 786,
+        "endChar": 39
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bccf319_496753fd",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T18:16:48Z",
+      "side": 1,
+      "message": "micro nit: /*BackendType\u003d*/ just because otherwise GetParam() is very mysterious :)",
+      "range": {
+        "startLine": 372,
+        "startChar": 49,
+        "endLine": 372,
+        "endChar": 50
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c0461611_f84a0121",
         "filename": "src/tracing/test/api_test_support.cc",
         "patchSetId": 13
@@ -48,6 +134,30 @@
       "writtenOn": "2020-10-13T11:45:30Z",
       "side": 1,
       "message": "I\u0027m impressed that this works (having two services on the same socket at the same time).",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7659ba_a5589dcb",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T18:16:48Z",
+      "side": 1,
+      "message": "this is reliably subtle :)\nThis is because in the test we are using linked sockets (/tmp/xxx.sock). \nThe way it works is like the case of \"removing files when they are in use\":\n\n- the new service will call bind() on the same socket path. effectively that should ahve the same semantic of unlink(/tmp/sock) and re-creating one\n- because this has only filesystem semantics, the existing clients keep being connected to the existing service, because they have a FD already.\n- any new client that is started after this point will use the new socket.\n\nmaybe can be a bit more explicit if we unlink() the sockets, lukewarm on that I\u0027m fine both ways. Should be a well-defined behavior. Not the sort of behavior i\u0027d encourage in general for production code but imho socially acceptable for tests. 😊",
+      "parentUuid": "c0461611_f84a0121",
       "range": {
         "startLine": 52,
         "startChar": 13,
