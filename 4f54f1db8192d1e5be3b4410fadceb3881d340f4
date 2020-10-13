@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9658e7f3_bcd30ff7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "something is weird with this sentence :)\n\nmaybe: \"writing into a given producer\u0027s shared memory remain (and no new..\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af23206f_30d3fae7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "ubernit: line wrap",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "dca0a355_0018f2cd",
@@ -14,6 +54,132 @@
       "writtenOn": "2020-10-12T17:47:11Z",
       "side": 1,
       "message": "The memory fencing in this one is a little subtle so please take a close look 😊",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f0c2ed_182cb839",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "might be worth adding a comment in ~TraceWriterImpl that the call to this may result in parallel SMB destruction",
+      "range": {
+        "startLine": 692,
+        "startChar": 30,
+        "endLine": 692,
+        "endChar": 45
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e8742c_b121dbaa",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "Mind adding a comment why this is safe? (I assume destruction only happens in tests?)",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45aecb9d_cad45db9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "How do the data sources get stopped in this case?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ba8460_a44b6748",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "should we clear this, and if not, can we add a comment why?",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4626bb0_93157d05",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "Should we add an exponential back-off to the reconnection attempts? IIRC we do that in chrome\u0027s system producer.",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0847e4_ef4f9269",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-13T11:00:21Z",
+      "side": 1,
+      "message": "Is there some way to ensure we don\u0027t accidentally access this without std::atomic_load/store in the future?",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 46
+      },
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
