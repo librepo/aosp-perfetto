@@ -73,6 +73,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d5b728ee_96bc7923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T13:36:58Z",
+      "side": 1,
+      "message": "LGTM anyways :)",
+      "revId": "ff40e95a539c77ce13a211022375995f88699cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8ce8c9d_06c74673",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 2
@@ -84,6 +101,30 @@
       "writtenOn": "2020-10-13T10:23:00Z",
       "side": 1,
       "message": "optional: wondering if we should extract a method ds_tls.MatchesInstanceState(ds_state) or alike for this",
+      "range": {
+        "startLine": 777,
+        "startChar": 22,
+        "endLine": 780,
+        "endChar": 77
+      },
+      "revId": "ff40e95a539c77ce13a211022375995f88699cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dd71fd_aa9a6328",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-13T13:36:58Z",
+      "side": 1,
+      "message": "not a huge fan of functions that are used only in one place, they make code harder to read in the end. IMHO this is more practical. would refactor if we need in more places but not as-is.",
+      "parentUuid": "a8ce8c9d_06c74673",
       "range": {
         "startLine": 777,
         "startChar": 22,
