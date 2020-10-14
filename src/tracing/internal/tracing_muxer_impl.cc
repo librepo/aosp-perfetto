@@ -181,9 +181,13 @@ void TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
 
 // ----- Begin of TracingMuxerImpl::ConsumerImpl
 TracingMuxerImpl::ConsumerImpl::ConsumerImpl(TracingMuxerImpl* muxer,
+                                             BackendType backend_type,
                                              TracingBackendId backend_id,
                                              TracingSessionGlobalID session_id)
-    : muxer_(muxer), backend_id_(backend_id), session_id_(session_id) {}
+    : muxer_(muxer),
+      backend_type_(backend_type),
+      backend_id_(backend_id),
+      session_id_(session_id) {}
 
 TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() = default;
 
@@ -225,6 +229,15 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
 
 void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (!connected_ && backend_type_ == kSystemBackend) {
+    PERFETTO_ELOG(
+        "Unable to connect to the system tracing service as a consumer. On "
+        "Android, use the \"perfetto\" command line tool instead to start "
+        "system-wide tracing sessions");
+  }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+
   // It shouldn't be necessary to call StopTracingSession. If we get this call
   // it means that the service did shutdown before us, so there is no point
   // trying it to ask it to stop the session. We should just remember to cleanup
@@ -793,6 +806,31 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   producer->SweepDeadServices();
 }
 
+void TracingMuxerImpl::SyncProducersForTesting() {
+  std::mutex mutex;
+  std::condition_variable cv;
+  size_t countdown = std::numeric_limits<size_t>::max();
+
+  task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+    {
+      std::unique_lock<std::mutex> countdown_lock(mutex);
+      countdown = backends_.size();
+    }
+    for (auto& backend : backends_) {
+      backend.producer->service_->Sync([&mutex, &cv, &countdown] {
+        std::unique_lock<std::mutex> countdown_lock(mutex);
+        countdown--;
+        cv.notify_one();
+      });
+    }
+  });
+
+  {
+    std::unique_lock<std::mutex> countdown_lock(mutex);
+    cv.wait(countdown_lock, [&countdown] { return !countdown; });
+  }
+}
+
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   // Iterate across all possible data source types.
   auto cur_generation = generation_.load(std::memory_order_acquire);
@@ -1128,7 +1166,7 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
         continue;
 
       backend.consumers.emplace_back(
-          new ConsumerImpl(this, backend.id, session_id));
+          new ConsumerImpl(this, backend.type, backend.id, session_id));
       auto& consumer = backend.consumers.back();
       TracingBackend::ConnectConsumerArgs conn_args;
       conn_args.consumer = consumer.get();
