@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ad8a44_5e91d475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T08:34:37Z",
+      "side": 1,
+      "message": "Bypass-Presubmit rationale: TH failures here are unrelated and pre-existing. see b/170698864",
+      "revId": "34f7ad3c638bba4978ed7eae62f2fa24a02e9391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
