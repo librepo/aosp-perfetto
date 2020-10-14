@@ -181,9 +181,13 @@ void TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
 
 // ----- Begin of TracingMuxerImpl::ConsumerImpl
 TracingMuxerImpl::ConsumerImpl::ConsumerImpl(TracingMuxerImpl* muxer,
+                                             BackendType backend_type,
                                              TracingBackendId backend_id,
                                              TracingSessionGlobalID session_id)
-    : muxer_(muxer), backend_id_(backend_id), session_id_(session_id) {}
+    : muxer_(muxer),
+      backend_type_(backend_type),
+      backend_id_(backend_id),
+      session_id_(session_id) {}
 
 TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() = default;
 
@@ -199,6 +203,7 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!connected_);
   connected_ = true;
+  printf("connect %p\n", reinterpret_cast<void*>(this));
 
   // Observe data source instance events so we get notified when tracing starts.
   service_->ObserveEvents(ObservableEvents::TYPE_DATA_SOURCES_INSTANCES);
@@ -225,6 +230,21 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
 
 void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (!connected_ && backend_type_ == kSystemBackend) {
+    PERFETTO_ELOG(
+        "Unable to connect to the system tracing service as a consumer. On "
+        "Android, use the \"perfetto\" command line tool instead to start "
+        "system-wide tracing sessions");
+  }
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  printf("on disconnect %p\n", reinterpret_cast<void*>(this));
+
+  // Make sure the client doesn't hang in a blocking start/stop because of the
+  // disconnection.
+  NotifyStartComplete();
+  NotifyStopComplete();
+
   // It shouldn't be necessary to call StopTracingSession. If we get this call
   // it means that the service did shutdown before us, so there is no point
   // trying it to ask it to stop the session. We should just remember to cleanup
@@ -251,12 +271,14 @@ void TracingMuxerImpl::ConsumerImpl::Disconnect() {
   // ConsumerEndpoint |service_|. Eventually this will call
   // ConsumerImpl::OnDisconnect and we will inform the muxer it is safe to
   // call the destructor of |this|.
+  printf("disconnect %p\n", reinterpret_cast<void*>(this));
   service_.reset();
 }
 
 void TracingMuxerImpl::ConsumerImpl::OnTracingDisabled() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   PERFETTO_DCHECK(!stopped_);
+  printf("on tracing disabled %p\n", reinterpret_cast<void*>(this));
   stopped_ = true;
   // If we're still waiting for the start event, fire it now. This may happen if
   // there are no active data sources in the session.
@@ -266,6 +288,7 @@ void TracingMuxerImpl::ConsumerImpl::OnTracingDisabled() {
 
 void TracingMuxerImpl::ConsumerImpl::NotifyStartComplete() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  printf("notify start complete %p\n", reinterpret_cast<void*>(this));
   if (start_complete_callback_) {
     muxer_->task_runner_->PostTask(std::move(start_complete_callback_));
     start_complete_callback_ = nullptr;
@@ -279,6 +302,7 @@ void TracingMuxerImpl::ConsumerImpl::NotifyStartComplete() {
 
 void TracingMuxerImpl::ConsumerImpl::NotifyStopComplete() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  printf("notify stop complete %p\n", reinterpret_cast<void*>(this));
   if (stop_complete_callback_) {
     muxer_->task_runner_->PostTask(std::move(stop_complete_callback_));
     stop_complete_callback_ = nullptr;
@@ -418,15 +442,24 @@ void TracingMuxerImpl::TracingSessionImpl::StartBlocking() {
   auto* muxer = muxer_;
   auto session_id = session_id_;
   base::WaitableEvent tracing_started;
+  printf("start blocking enter %p\n", reinterpret_cast<void*>(this));
   muxer->task_runner_->PostTask([muxer, session_id, &tracing_started] {
     auto* consumer = muxer->FindConsumer(session_id);
+    if (!consumer) {
+      tracing_started.Notify();
+      return;
+    }
+    printf("start blocking set cb %p\n", reinterpret_cast<void*>(consumer));
     PERFETTO_DCHECK(!consumer->blocking_start_complete_callback_);
     consumer->blocking_start_complete_callback_ = [&] {
+      printf("start blocking cb %p\n", reinterpret_cast<void*>(consumer));
       tracing_started.Notify();
     };
     muxer->StartTracingSession(session_id);
   });
+  printf("start blocking wait %p\n", reinterpret_cast<void*>(this));
   tracing_started.Wait();
+  printf("start blocking wait ok %p\n", reinterpret_cast<void*>(this));
 }
 
 // Can be called from any thread.
@@ -443,15 +476,24 @@ void TracingMuxerImpl::TracingSessionImpl::StopBlocking() {
   auto* muxer = muxer_;
   auto session_id = session_id_;
   base::WaitableEvent tracing_stopped;
+  printf("stop blocking enter %p\n", reinterpret_cast<void*>(this));
   muxer->task_runner_->PostTask([muxer, session_id, &tracing_stopped] {
     auto* consumer = muxer->FindConsumer(session_id);
+    if (!consumer) {
+      tracing_stopped.Notify();
+      return;
+    }
+    printf("stop blocking set cb %p\n", reinterpret_cast<void*>(consumer));
     PERFETTO_DCHECK(!consumer->blocking_stop_complete_callback_);
     consumer->blocking_stop_complete_callback_ = [&] {
+      printf("stop blocking cb %p\n", reinterpret_cast<void*>(consumer));
       tracing_stopped.Notify();
     };
     muxer->StopTracingSession(session_id);
   });
+  printf("stop blocking wait %p\n", reinterpret_cast<void*>(this));
   tracing_stopped.Wait();
+  printf("stop blocking wait ok %p\n", reinterpret_cast<void*>(this));
 }
 
 // Can be called from any thread.
@@ -793,6 +835,31 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   producer->SweepDeadServices();
 }
 
+void TracingMuxerImpl::SyncProducersForTesting() {
+  std::mutex mutex;
+  std::condition_variable cv;
+  size_t countdown = std::numeric_limits<size_t>::max();
+
+  task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+    {
+      std::unique_lock<std::mutex> countdown_lock(mutex);
+      countdown = backends_.size();
+    }
+    for (auto& backend : backends_) {
+      backend.producer->service_->Sync([&mutex, &cv, &countdown] {
+        std::unique_lock<std::mutex> countdown_lock(mutex);
+        countdown--;
+        cv.notify_one();
+      });
+    }
+  });
+
+  {
+    std::unique_lock<std::mutex> countdown_lock(mutex);
+    cv.wait(countdown_lock, [&countdown] { return !countdown; });
+  }
+}
+
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   // Iterate across all possible data source types.
   auto cur_generation = generation_.load(std::memory_order_acquire);
@@ -972,8 +1039,12 @@ void TracingMuxerImpl::ReadTracingSessionData(
     std::function<void(TracingSession::ReadTraceCallbackArgs)> callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto* consumer = FindConsumer(session_id);
-  if (!consumer)
+  if (!consumer) {
+    // TODO(skyostil): Signal an error to the user.
+    TracingSession::ReadTraceCallbackArgs callback_arg{};
+    callback(callback_arg);
     return;
+  }
   PERFETTO_DCHECK(!consumer->read_trace_callback_);
   consumer->read_trace_callback_ = std::move(callback);
   consumer->service_->ReadBuffers();
@@ -1128,7 +1199,7 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
         continue;
 
       backend.consumers.emplace_back(
-          new ConsumerImpl(this, backend.id, session_id));
+          new ConsumerImpl(this, backend.type, backend.id, session_id));
       auto& consumer = backend.consumers.back();
       TracingBackend::ConnectConsumerArgs conn_args;
       conn_args.consumer = consumer.get();

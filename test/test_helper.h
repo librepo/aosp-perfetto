@@ -44,7 +44,10 @@ class ServiceThread {
   ~ServiceThread() {
     if (!runner_)
       return;
-    runner_->PostTaskAndWaitForTesting([this]() { svc_.reset(); });
+    runner_->PostTaskAndWaitForTesting([this]() {
+      printf("svc %p stop\n", reinterpret_cast<void*>(svc_.get()));
+      svc_.reset();
+    });
   }
 
   void Start() {
@@ -56,6 +59,7 @@ class ServiceThread {
 
       bool res =
           svc_->Start(producer_socket_.c_str(), consumer_socket_.c_str());
+      printf("svc %p start\n", reinterpret_cast<void*>(svc_.get()));
       PERFETTO_CHECK(res);
     });
   }
