@@ -22,6 +22,30 @@
       },
       "revId": "34cf19cd195ab5bb8fe40628571001da80eba77f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0b3964_b4098a2c",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2020-10-14T07:09:11Z",
+      "side": 1,
+      "message": "oops, I mean 775.",
+      "parentUuid": "75b1ee9c_8fb53ac5",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "34cf19cd195ab5bb8fe40628571001da80eba77f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
