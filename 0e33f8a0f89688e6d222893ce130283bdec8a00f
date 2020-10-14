@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "170ce3f3_8bfcf50d",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T16:52:05Z",
+      "side": 1,
+      "message": "Heh, I like when keeping it simple comes out on top :D",
+      "parentUuid": "0ccfb3e5_b6dd256b",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4587228_db2370d3",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-14T14:22:51Z",
       "side": 1,
       "message": "EXPECT_EQ(writer2.writer_id(), 0);  (NullTraceWriter seems to always return 0)",
+      "range": {
+        "startLine": 287,
+        "startChar": 14,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe323083_a7ea9c6f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T16:52:05Z",
+      "side": 1,
+      "message": "Thanks, was looking for a way to check that!",
+      "parentUuid": "b4587228_db2370d3",
       "range": {
         "startLine": 287,
         "startChar": 14,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70128282_fc6d931d",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T16:52:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24039868_0c618c9d",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0749a7c1_2848f1bd",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-14T14:22:51Z",
       "side": 1,
       "message": "very minor thing but a list spews less code and I think is drop-in replaceable here (ignore if it\u0027s not)\nvector: https://godbolt.org/z/EfGT1h\nlist: https://godbolt.org/z/3hzhGY\n\nLately I am a bit bummed by how much code std::vector spits out. For things that are not perf sensitive here feels a more predictable/compact option.\nTBH for reasons I don\u0027t fully understand doing a manual-equivalent of erase_if emits even less code (https://godbolt.org/z/ccvoqz) but not sure it\u0027s worth going there.",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 15
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40deb549_5afce96a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T16:52:05Z",
+      "side": 1,
+      "message": "Hmm, interesting, I guess the moves needed by resizes add up or something. Not sure why the hand-written remove_if is smaller than the real thing. Maybe a missing noexpect specifier or something like that somewhere?\n\nI went with the hand-written version with std::list and checked that it was actually smaller on Android (by about 900 bytes).",
+      "parentUuid": "0749a7c1_2848f1bd",
       "range": {
         "startLine": 184,
         "startChar": 9,
