@@ -22,6 +22,30 @@
       },
       "revId": "66f8b58f6d485301dcbaeeb4b317fe2ff1365f12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b132602a_d39046ee",
+        "filename": "src/trace_processor/metrics/android/android_batt.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-10-14T12:55:45Z",
+      "side": 1,
+      "message": "As discussed earlier today, let\u0027s leave it here.",
+      "parentUuid": "60220bbb_ae85aad8",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "66f8b58f6d485301dcbaeeb4b317fe2ff1365f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
