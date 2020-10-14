@@ -43,6 +43,48 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aec64e27_39f71672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9658e7f3_bcd30ff7",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f2822c_423fef06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af23206f_30d3fae7",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dca0a355_0018f2cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d055af1_a1ba5aba",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_arbiter.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Good idea, done. I don\u0027t think we can fully avoid races here, so went with returning a null writer.",
+      "parentUuid": "38a9ca24_c01c5128",
+      "range": {
+        "startLine": 153,
+        "startChar": 15,
+        "endLine": 153,
+        "endChar": 36
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37f0c2ed_182cb839",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e61b50_f8d3bf0c",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f0c2ed_182cb839",
+      "range": {
+        "startLine": 692,
+        "startChar": 30,
+        "endLine": 692,
+        "endChar": 45
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "183899e0_62909592",
@@ -117,6 +207,30 @@
       "writtenOn": "2020-10-13T16:08:13Z",
       "side": 1,
       "message": "instead of another state field can we just extend IdAllocator with a function like IsEmpty()? IIRC IdAllocator is just a vector\u003cbool\u003e",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 34
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a704aaa1_8c3831a5",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183899e0_62909592",
       "range": {
         "startLine": 228,
         "startChar": 0,
@@ -158,6 +272,24 @@
       "side": 1,
       "message": "+1 a comment that says \"this happens only in tests\" would help.",
       "parentUuid": "b8e8742c_b121dbaa",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13d381b_d4312469",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Actually thinking about this more, I don\u0027t think we need this guarantee even in tests: TracingMuxerImpl is never torn down, and hence ProducerImpl will survive forever. Reverting back to the default destructor.",
+      "parentUuid": "a1ed56c3_45624e4c",
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -208,6 +340,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555af82f_e844a684",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b9a40b_f235b35c",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b1779d_420aabad",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Thanks for the tip! Looks like this doesn\u0027t work together with setting the deleter function  however :\\",
+      "parentUuid": "e5ca609d_f5e66771",
+      "range": {
+        "startLine": 88,
+        "startChar": 51,
+        "endLine": 88,
+        "endChar": 69
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd885b6b_1d1ad4af",
@@ -231,6 +411,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14953180_e6a74133",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd885b6b_1d1ad4af",
+      "range": {
+        "startLine": 89,
+        "startChar": 7,
+        "endLine": 89,
+        "endChar": 19
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45aecb9d_cad45db9",
@@ -244,6 +448,30 @@
       "writtenOn": "2020-10-13T11:00:21Z",
       "side": 1,
       "message": "How do the data sources get stopped in this case?",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c528c0ec_ab2c7546",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Since we bump the connection_id_ in Initialize() (which is called immediately below), the old data sources won\u0027t match the new connection (even before it has finished connecting) and will be swept by DestroyStoppedTraceWritersForCurrentThread(). Added a comment.",
+      "parentUuid": "45aecb9d_cad45db9",
       "range": {
         "startLine": 103,
         "startChar": 2,
@@ -300,6 +528,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ef9167_02c26fb7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "We can\u0027t clear it since other threads might be concurrently creating new trace writers, so the pointer has to always remain valid. Added a comment.",
+      "parentUuid": "43ba8460_a44b6748",
+      "range": {
+        "startLine": 106,
+        "startChar": 64,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23ca1bf_b09e2a56",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "You\u0027re right, the atomic pairing is only needed when writing to this in Initialize() and reading it from CreateTraceWriter(). Fixed.",
+      "parentUuid": "bd2069cf_515fbff0",
+      "range": {
+        "startLine": 106,
+        "startChar": 51,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7a6c0ac_9743d0ca",
@@ -313,6 +589,30 @@
       "writtenOn": "2020-10-13T16:08:13Z",
       "side": 1,
       "message": "ditto here, I don\u0027t think we need the atomic load because we are on the right thread?",
+      "range": {
+        "startLine": 156,
+        "startChar": 53,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad5dc8e_653e2e2a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a6c0ac_9743d0ca",
       "range": {
         "startLine": 156,
         "startChar": 53,
@@ -358,6 +658,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd2a39e_6a6a806f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Right, this is relying on the backoff that\u0027s already implemented by ipc::ClientImpl (which is basically what Primiano described). The in-process backend won\u0027t disconnect, so we don\u0027t need anything special for that. Chrome\u0027s client API backend always talks via mojo, and if mojo is somehow failing to connect I don\u0027t think we\u0027re going to space today anyway :) To recap, I think we\u0027ve got backoff already working here for the backends that need it.",
+      "parentUuid": "1f9820c4_5fc5c1da",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7221bc6e_dc81882d",
@@ -381,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8c1abe_23cb57df",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7221bc6e_dc81882d",
+      "range": {
+        "startLine": 1079,
+        "startChar": 0,
+        "endLine": 1083,
+        "endChar": 58
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ce6e05_0c6838b4",
@@ -394,6 +736,30 @@
       "writtenOn": "2020-10-13T16:08:13Z",
       "side": 1,
       "message": "naming-bikeshed: zombie_connections_ / dead_connections_?",
+      "range": {
+        "startLine": 184,
+        "startChar": 51,
+        "endLine": 184,
+        "endChar": 67
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a464a857_bc7af93b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "I went with zombie since these aren\u0027t *quite* dead, but I guess strictly speaking the connection to the service is dead even if other parts are still warm :) Renamed.",
+      "parentUuid": "71ce6e05_0c6838b4",
       "range": {
         "startLine": 184,
         "startChar": 51,
@@ -469,6 +835,54 @@
         "startChar": 9,
         "endLine": 189,
         "endChar": 19
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856a3a36_ccf115f7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b0555a0_1d7b42f8",
+      "range": {
+        "startLine": 189,
+        "startChar": 9,
+        "endLine": 189,
+        "endChar": 19
+      },
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43836951_2b4427de",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T10:47:26Z",
+      "side": 1,
+      "message": "The atomic_{load,store} pairing is only needed when writing to |service_| or when reading it from another thread. Added a big comment to that effect. Added a big scary comment to that effect. I don\u0027t think we\u0027re likely to add other arbitrary thread reads for this field, and the existing comments should be good enough to make it obvious that care must be taken if we do.",
+      "parentUuid": "f859b960_922c0f98",
+      "range": {
+        "startLine": 189,
+        "startChar": 38,
+        "endLine": 189,
+        "endChar": 46
       },
       "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
