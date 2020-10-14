@@ -311,6 +311,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b44d7833_a7d7d64a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-14T09:32:14Z",
+      "side": 1,
+      "message": "The way I imagine this would work is:\n\n  base::Optional\u003cMemorySnapshotNodeId\u003e node_id;\n  // Skip emitting a row for the root node of the snapshot.\n  if (path)\n    node_id \u003d EmitNode(node, path, parent_node_id);\n  for (child and child_path)\n    Recurse(child, path + child_path, /*parent_node_id\u003d*/node_id);",
+      "parentUuid": "063bf8b6_4c2f01a8",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9dd5303_082082b0",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 6
