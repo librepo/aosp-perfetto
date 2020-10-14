@@ -123,7 +123,9 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
     this.requestMethods.set(requestId, method);
     this.sendFrame(frame);
 
-    if (method === 'EnableTracing') this.setDurationStatus(argsProto);
+    if (method === 'EnableTracing') {
+      this.setDurationStatus(argsProto);
+    }
   }
 
   static generateFrameBufferToSend(frame: Frame): Uint8Array {

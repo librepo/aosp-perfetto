@@ -16,6 +16,8 @@
 export interface Adb {
   connect(device: USBDevice): Promise<void>;
   disconnect(): Promise<void>;
+  releaseInterface(): Promise<void>;
+  reclaimInterface(): Promise<void>;
   // Executes a shell command non-interactively.
   shell(cmd: string): Promise<AdbStream>;
   // Waits until the shell get closed, and returns all the output.
@@ -37,6 +39,14 @@ export interface AdbStream {
 
 export class MockAdb implements Adb {
   connect(_: USBDevice): Promise<void> {
+    return Promise.resolve();
+  }
+
+  releaseInterface(): Promise<void> {
+    return Promise.resolve();
+  }
+
+  reclaimInterface(): Promise<void> {
     return Promise.resolve();
   }
 

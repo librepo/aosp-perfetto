@@ -31,6 +31,7 @@ export enum AdbState {
   AUTH_STEP3 = 3,
 
   CONNECTED = 2,
+  INTERFACE_NOT_CLAIMED = 4,
 }
 
 enum AuthCmd {
@@ -75,6 +76,7 @@ export class AdbOverWebUsb implements Adb {
   private dev: USBDevice|undefined;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
+  private usbInterfaceNumber = -1;
   private filter = {
     classCode: 255,    // USB vendor specific code
     subclassCode: 66,  // Android vendor specific subclass
@@ -112,7 +114,6 @@ export class AdbOverWebUsb implements Adb {
     this.dev = device;
     this.useChecksum = true;
     this.key = await AdbOverWebUsb.initKey();
-
     await this.dev.open();
     await this.dev.reset();  // The reset is done so that we can claim the
                              // device before adb server can.
@@ -126,6 +127,7 @@ export class AdbOverWebUsb implements Adb {
     console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
 
     await this.dev.selectConfiguration(configValue);
+    this.usbInterfaceNumber = usbInterfaceNumber;
     await this.dev.claimInterface(usbInterfaceNumber);
 
     await this.startAuthentication();
@@ -134,6 +136,24 @@ export class AdbOverWebUsb implements Adb {
     this.receiveDeviceMessages();
     // The promise will be resolved after the handshake.
     return new Promise<void>((resolve, _) => this.onConnected = resolve);
+  }
+
+  async reclaimInterface() {
+    console.log('reclaim interface');
+    console.log(this.state);
+
+    if (!this.dev || this.state !== AdbState.INTERFACE_NOT_CLAIMED) return;
+
+    await this.dev.claimInterface(this.usbInterfaceNumber);
+    this.receiveDeviceMessages();
+    this.state = AdbState.CONNECTED;
+  }
+
+  async releaseInterface() {
+    console.log('release interface');
+    if (!this.dev) return;
+    this.dev.releaseInterface(this.usbInterfaceNumber);
+    this.state = AdbState.INTERFACE_NOT_CLAIMED;
   }
 
   async disconnect(): Promise<void> {
@@ -186,6 +206,8 @@ export class AdbOverWebUsb implements Adb {
   }
 
   receiveDeviceMessages() {
+    console.log(this.state);
+    if (this.state === AdbState.INTERFACE_NOT_CLAIMED) return;
     this.recv()
         .then(msg => {
           this.onMessage(msg);
@@ -202,6 +224,7 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async onMessage(msg: AdbMsg) {
+    console.log(msg.cmd);
     if (!this.key) throw Error('ADB key not initialized');
 
     if (msg.cmd === 'AUTH' && msg.arg0 === AuthCmd.TOKEN) {
@@ -211,11 +234,10 @@ export class AdbOverWebUsb implements Adb {
           [AdbState.AUTH_STEP2, AdbState.AUTH_STEP3].includes(this.state));
       this.state = AdbState.CONNECTED;
       this.handleConnectedMessage(msg);
-    } else if (this.state === AdbState.CONNECTED && [
-                 'OKAY',
-                 'WRTE',
-                 'CLSE'
-               ].indexOf(msg.cmd) >= 0) {
+    } else if (
+        (this.state === AdbState.CONNECTED ||
+         this.state === AdbState.INTERFACE_NOT_CLAIMED) &&
+        ['OKAY', 'WRTE', 'CLSE'].indexOf(msg.cmd) >= 0) {
       const stream = this.streams.get(msg.arg1);
       if (!stream) {
         console.warn(`Received message ${msg} for unknown stream ${msg.arg1}`);
@@ -329,6 +351,7 @@ export class AdbOverWebUsb implements Adb {
     const res = await this.recvRaw(ADB_MSG_SIZE);
     console.assert(res.status === 'ok');
     const msg = AdbMsgImpl.decodeHeader(res.data!);
+    console.log(msg);
 
     if (msg.dataLen > 0) {
       const resp = await this.recvRaw(msg.dataLen);
