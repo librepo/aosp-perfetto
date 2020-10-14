@@ -18,6 +18,52 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccfb3e5_b6dd256b",
+        "filename": "src/tracing/core/id_allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:22:51Z",
+      "side": 1,
+      "message": "fun fact: this code as-is seems to spew way less code than std::none_of\n(https://godbolt.org/z/YT5E7e vs https://godbolt.org/z/738TzM)\nI didn\u0027t profile it but the none_of code doesn\u0027t seem particularly clever (I would have expected some quad-word comparisons or something like but but nay).\nKeep it this way I guess :D",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4587228_db2370d3",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:22:51Z",
+      "side": 1,
+      "message": "EXPECT_EQ(writer2.writer_id(), 0);  (NullTraceWriter seems to always return 0)",
+      "range": {
+        "startLine": 287,
+        "startChar": 14,
+        "endLine": 287,
+        "endChar": 21
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24039868_0c618c9d",
@@ -36,6 +82,29 @@
         "startChar": 9,
         "endLine": 70,
         "endChar": 12
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0749a7c1_2848f1bd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:22:51Z",
+      "side": 1,
+      "message": "very minor thing but a list spews less code and I think is drop-in replaceable here (ignore if it\u0027s not)\nvector: https://godbolt.org/z/EfGT1h\nlist: https://godbolt.org/z/3hzhGY\n\nLately I am a bit bummed by how much code std::vector spits out. For things that are not perf sensitive here feels a more predictable/compact option.\nTBH for reasons I don\u0027t fully understand doing a manual-equivalent of erase_if emits even less code (https://godbolt.org/z/ccvoqz) but not sure it\u0027s worth going there.",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 15
       },
       "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

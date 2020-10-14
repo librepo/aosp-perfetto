@@ -676,6 +676,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea54809_758d6890",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:22:51Z",
+      "side": 1,
+      "message": "Only one request here: can we have a fallback mechanism to detect if this goes wrong and CHECK or ELOG / stop responding.\nThis is the scenario I fear:\n- You land this and everything works.\n- In few weeks somebody reverts my patch in IpcClientImpl for a random unrelated reason.\n- We forget about this dependency here. All good as long as nothing disconnects\n- Later on something disconnects. Because of the revert now here we start spinning and burning the CPU forever.\n\nMaybe something as simple as a connection_attempts_ which is reset on OnConnect\u003dtrue and which CHECKS/bails out after the 100th connection might be enough.\nWDYT?",
+      "parentUuid": "bdd2a39e_6a6a806f",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7221bc6e_dc81882d",
