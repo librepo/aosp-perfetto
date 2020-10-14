@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9ed840_9fc7dddf",
+        "filename": "Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8630,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:45:41Z",
+      "side": 1,
+      "message": "hmm this is not good, it\u0027s now creating an ODR in this process.\ntraced used to be a slim binary that has only a main() that calls into libperfetto.so, now is re-linking some other targets.",
+      "range": {
+        "startLine": 8625,
+        "startChar": 0,
+        "endLine": 8630,
+        "endChar": 40
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18cb5480_2bba20cd",
+        "filename": "Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8792,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:45:41Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 8792,
+        "startChar": 9,
+        "endLine": 8792,
+        "endChar": 22
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e1e4e3_075a74c8",
+        "filename": "src/traced/probes/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:45:41Z",
+      "side": 1,
+      "message": "any idea why this is needed? this causes the ODR-violation i spotted in Android.bp (and I think you have the same in bazel).\nThis executable should only depend on main.cc which in turn calls \n\nint main(int argc, char** argv) {\n  return perfetto::ServiceMain(argc, argv);\n}\n\nwhat happens if you remove this?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7408e2c_6348d9f1",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T14:45:41Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
