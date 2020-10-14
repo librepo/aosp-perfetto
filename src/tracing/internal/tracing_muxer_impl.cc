@@ -793,6 +793,31 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
   producer->SweepDeadServices();
 }
 
+void TracingMuxerImpl::SyncProducersForTesting() {
+  std::mutex mutex;
+  std::condition_variable cv;
+  size_t countdown = std::numeric_limits<size_t>::max();
+
+  task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+    {
+      std::unique_lock<std::mutex> lock(mutex);
+      countdown = backends_.size();
+    }
+    for (auto& backend : backends_) {
+      backend.producer->service_->Sync([&mutex, &cv, &countdown] {
+        std::unique_lock<std::mutex> lock(mutex);
+        countdown--;
+        cv.notify_one();
+      });
+    }
+  });
+
+  {
+    std::unique_lock<std::mutex> lock(mutex);
+    cv.wait(lock, [&countdown] { return !countdown; });
+  }
+}
+
 void TracingMuxerImpl::DestroyStoppedTraceWritersForCurrentThread() {
   // Iterate across all possible data source types.
   auto cur_generation = generation_.load(std::memory_order_acquire);
