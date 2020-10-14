@@ -287,6 +287,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "063bf8b6_4c2f01a8",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-14T09:28:47Z",
+      "side": 1,
+      "message": "You could work around that by passing a base::Optional\u003cMemorySnapshotNodeId\u003e as parent_node_row_id. That would also clarify that, in some calls, parent_node_row_id is invalid (currently it is when you call it for the root node).\n\nWith \"base::Optional\u003cMemorySnapshotNodeId\u003e parent_node_row_id\" you should be able to simply:\n  node_row.parent_node_id \u003d parent_node_row_id;\n\nbecause node_row.parent_node_id is a base::Optional\u003cMemorySnapshotNodeId\u003e as well.\n\nEdit: I realized just now that node_row.parent_node_id is NOT currently a base::Optional\u003c..\u003e, but it really should be because some nodes don\u0027t have a parent (and node ID 0 is a valid node id). We should update the column definition to make it a base::Optional.",
+      "parentUuid": "922228f2_fb7b12a6",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9dd5303_082082b0",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 6
