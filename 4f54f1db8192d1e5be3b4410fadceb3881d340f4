@@ -694,6 +694,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dce5161_85f4c959",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T17:16:23Z",
+      "side": 1,
+      "message": "Oops, missed this on the last patch. I agree, having a fixed limit is good to guard against cases where reconnection fails before we get to the back-off portion for some reason and we just spin forever. Added a limit of 100 attempts.",
+      "parentUuid": "eea54809_758d6890",
+      "revId": "4f54f1db8192d1e5be3b4410fadceb3881d340f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7221bc6e_dc81882d",
