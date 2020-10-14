@@ -103,6 +103,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8887c7_f70b799c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 7080,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbcbb1f_4e47f016",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e70a116a_ea22fa46",
@@ -116,6 +134,24 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "I believe these should be part of storage_minimal (same for the added dep), so that we can use them for proto-\u003eJSON conversion in Chrome.\n\n(Chrome builds storage_minimal + export_json targets, trace_processor_shell and Perfetto UI build the full target.)",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65809bf6_08721790",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70a116a_ea22fa46",
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +173,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8aebe3_a0960acb",
+        "filename": "src/trace_processor/importers/additional_modules.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1aa27ee_dc2da1de",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f08728e1_a73e725f",
@@ -150,6 +204,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "let\u0027s just use an empty string for default values, that seems to be what happens in Chrome, i.e.\n\n  std::string unit;\n\nshould be enough",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0201e65_e528e0f4",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08728e1_a73e725f",
       "range": {
         "startLine": 97,
         "startChar": 26,
@@ -206,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb240576_93f7fd5c",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9dd5303_082082b0",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 15
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f21a52a_6ca8030a",
@@ -219,6 +321,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "let\u0027s name this parent_node_row_id 😊",
+      "range": {
+        "startLine": 163,
+        "startChar": 25,
+        "endLine": 163,
+        "endChar": 41
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd15095_5eb3c2d7",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f21a52a_6ca8030a",
       "range": {
         "startLine": 163,
         "startChar": 25,
@@ -252,6 +378,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfe89d3_c90d425a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a43b1c7_da6483d2",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fcf58e4_958809fd",
@@ -265,6 +415,30 @@
       "writtenOn": "2020-10-13T18:51:22Z",
       "side": 1,
       "message": "nit: it_children -\u003e name_and_child",
+      "range": {
+        "startLine": 170,
+        "startChar": 19,
+        "endLine": 170,
+        "endChar": 30
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410051c4_a6f3e687",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcf58e4_958809fd",
       "range": {
         "startLine": 170,
         "startChar": 19,
@@ -298,6 +472,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c88c58_0c798f0d",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f062cf6_dd29d31a",
+      "range": {
+        "startLine": 173,
+        "startChar": 16,
+        "endLine": 173,
+        "endChar": 26
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a89a882_56487e12",
@@ -311,6 +509,30 @@
       "writtenOn": "2020-10-13T18:51:22Z",
       "side": 1,
       "message": "nit: easier to read if you write\nstd::string child_path;\nif (path.empty()) {\n  child_path \u003d name_and_child.first;\n} else {\n  child_path \u003d path + \"/\" + name_and_child.first;\n  ...\n}",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 29
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52684e7d_12f0720a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a89a882_56487e12",
       "range": {
         "startLine": 175,
         "startChar": 4,
@@ -392,6 +614,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f74ed4_472a09d7",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6daf63_124b2234",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 29
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89109872_50ceaf53",
@@ -409,6 +655,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "639ab6fc_d9679c41",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89109872_50ceaf53",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1db2468_dc4e8a08",
@@ -422,6 +686,30 @@
       "writtenOn": "2020-10-14T07:54:34Z",
       "side": 1,
       "message": "nit: move the break; into the {} of the case block",
+      "range": {
+        "startLine": 205,
+        "startChar": 9,
+        "endLine": 205,
+        "endChar": 16
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbc6095_9106b9f4",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1db2468_dc4e8a08",
       "range": {
         "startLine": 205,
         "startChar": 9,
@@ -455,6 +743,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb94930_d2e5f4a5",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7a655a_2f739276",
+      "range": {
+        "startLine": 206,
+        "startChar": 56,
+        "endLine": 206,
+        "endChar": 57
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac6c3f75_594fdd3c",
@@ -468,6 +780,30 @@
       "writtenOn": "2020-10-12T17:57:28Z",
       "side": 1,
       "message": "make this entry.first + \".value\" to match above",
+      "range": {
+        "startLine": 208,
+        "startChar": 63,
+        "endLine": 208,
+        "endChar": 74
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6963224_8a75b125",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac6c3f75_594fdd3c",
       "range": {
         "startLine": 208,
         "startChar": 63,
@@ -501,6 +837,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30ed692_67ca0209",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfcf9a2b_b59b9db2",
+      "range": {
+        "startLine": 215,
+        "startChar": 65,
+        "endLine": 215,
+        "endChar": 69
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a80b01_15c64e08",
@@ -514,6 +874,30 @@
       "writtenOn": "2020-10-13T18:51:22Z",
       "side": 1,
       "message": "can you remove this? local_path is local to the for loop.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 23
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e1b127_f72a84c4",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a80b01_15c64e08",
       "range": {
         "startLine": 218,
         "startChar": 4,
@@ -541,6 +925,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2d9905_d1fbe1b5",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fede9eed_d1fd9a6e",
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deed52fe_5fa381ed",
@@ -554,6 +956,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "ubernit: missing period",
+      "range": {
+        "startLine": 59,
+        "startChar": 71,
+        "endLine": 59,
+        "endChar": 72
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20f6d80_8be48906",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deed52fe_5fa381ed",
       "range": {
         "startLine": 59,
         "startChar": 71,
@@ -587,6 +1013,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3101ffb_cc390ade",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55935df6_8aa8d0f5",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 60,
+        "endChar": 60
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da794045_89d2f948",
@@ -600,6 +1050,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "ubernit: missing period",
+      "range": {
+        "startLine": 65,
+        "startChar": 74,
+        "endLine": 65,
+        "endChar": 75
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a424aa64_95f8a020",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da794045_89d2f948",
       "range": {
         "startLine": 65,
         "startChar": 74,
@@ -633,6 +1107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa7d42d_7a3d82aa",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb1aaa4e_1b07ea51",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb12ce6_ea24ece0",
@@ -646,6 +1144,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "ubernit: remove unnecessary whitespace",
+      "range": {
+        "startLine": 69,
+        "startChar": 59,
+        "endLine": 69,
+        "endChar": 60
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ef92cf_5a6b8912",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb12ce6_ea24ece0",
       "range": {
         "startLine": 69,
         "startChar": 59,
@@ -679,6 +1201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67767c1d_43b94758",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d682182_9961fc62",
+      "range": {
+        "startLine": 70,
+        "startChar": 64,
+        "endLine": 70,
+        "endChar": 65
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b90e417d_e64ab65b",
@@ -702,6 +1248,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19960592_87a351f4",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90e417d_e64ab65b",
+      "range": {
+        "startLine": 75,
+        "startChar": 5,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbc898f_58adee5d",
@@ -715,6 +1285,30 @@
       "writtenOn": "2020-10-13T08:27:52Z",
       "side": 1,
       "message": "ubernit: missing period",
+      "range": {
+        "startLine": 76,
+        "startChar": 72,
+        "endLine": 76,
+        "endChar": 73
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335b0c54_69aea09b",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dbc898f_58adee5d",
       "range": {
         "startLine": 76,
         "startChar": 72,
@@ -789,6 +1383,78 @@
         "startChar": 26,
         "endLine": 84,
         "endChar": 32
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb868382_9224c197",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91fa7f20_37f49ad5",
+      "range": {
+        "startLine": 84,
+        "startChar": 63,
+        "endLine": 84,
+        "endChar": 72
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e430d5d_82f122f5",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f444f62d_beeb5066",
+      "range": {
+        "startLine": 84,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13af09f_439df8bd",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-14T08:28:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "640018ac_d36d8c22",
+      "range": {
+        "startLine": 84,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 25
       },
       "revId": "b60c5e1960f52960d8511668bb0c2bc78dc0498e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
