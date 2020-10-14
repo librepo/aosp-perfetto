@@ -1,0 +1,8 @@
+Presubmit-Ready+1: Isabelle Taylor <taylori@google.com>
+Bypass-Presubmit+1: Isabelle Taylor <taylori@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Submitted-by: Isabelle Taylor <taylori@google.com>
+Submitted-at: Wed, 14 Oct 2020 15:45:18 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1460622
+Project: platform/external/perfetto
+Branch: refs/heads/master
