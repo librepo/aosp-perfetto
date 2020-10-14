@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10664e6_f5e35d13",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T17:41:47Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right, the endpoint is always valid. Moved the logging to when we notice a disconnect (and never were connected in the first place).",
+      "parentUuid": "f2cc4f46_10206ad7",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "239202ad_6c03454f",
@@ -98,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b85d61_a07fe2ab",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T17:41:47Z",
+      "side": 1,
+      "message": "That\u0027s right. Done.",
+      "parentUuid": "239202ad_6c03454f",
+      "range": {
+        "startLine": 786,
+        "startChar": 35,
+        "endLine": 786,
+        "endChar": 39
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bccf319_496753fd",
@@ -111,6 +159,30 @@
       "writtenOn": "2020-10-13T18:16:48Z",
       "side": 1,
       "message": "micro nit: /*BackendType\u003d*/ just because otherwise GetParam() is very mysterious :)",
+      "range": {
+        "startLine": 372,
+        "startChar": 49,
+        "endLine": 372,
+        "endChar": 50
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cb53b8_274fe8b1",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T17:41:47Z",
+      "side": 1,
+      "message": "Agreed :) Done.",
+      "parentUuid": "4bccf319_496753fd",
       "range": {
         "startLine": 372,
         "startChar": 49,
@@ -158,6 +230,30 @@
       "side": 1,
       "message": "this is reliably subtle :)\nThis is because in the test we are using linked sockets (/tmp/xxx.sock). \nThe way it works is like the case of \"removing files when they are in use\":\n\n- the new service will call bind() on the same socket path. effectively that should ahve the same semantic of unlink(/tmp/sock) and re-creating one\n- because this has only filesystem semantics, the existing clients keep being connected to the existing service, because they have a FD already.\n- any new client that is started after this point will use the new socket.\n\nmaybe can be a bit more explicit if we unlink() the sockets, lukewarm on that I\u0027m fine both ways. Should be a well-defined behavior. Not the sort of behavior i\u0027d encourage in general for production code but imho socially acceptable for tests. 😊",
       "parentUuid": "c0461611_f84a0121",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "18e8bf7a38a93c18c7952be967052fb17542223c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe706b80_c7c8db00",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-14T17:41:47Z",
+      "side": 1,
+      "message": "Yeah, this is definitely a bit of a shortcut but IMO one we can live with for testing. However if and when we port this stuff to Windows it\u0027s going to be a problem since in-use files can\u0027t be unlinked (not sure if that applies to named pipes or whatever we end up using for IPC).",
+      "parentUuid": "4d7659ba_a5589dcb",
       "range": {
         "startLine": 52,
         "startChar": 13,
