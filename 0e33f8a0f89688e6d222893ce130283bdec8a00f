@@ -16,6 +16,29 @@
       "message": "\\o/",
       "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24039868_0c618c9d",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-14T12:55:45Z",
+      "side": 1,
+      "message": "nit: duplicate \"the\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "0e33f8a0f89688e6d222893ce130283bdec8a00f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
