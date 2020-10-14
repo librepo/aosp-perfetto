@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5f4e7aa_098c691c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-14T09:20:51Z",
+      "side": 1,
+      "message": "Ah, I was hoping that Chrome would set the timestamps to be equal. Can we update it to do that?\n\nIn general, not setting any timestamp on a trace packet isn\u0027t a good idea (trace processor will import it with the max timestamp seen so far, which can be much larger than the packet\u0027s context), so we should update Chrome to set one either way.",
+      "parentUuid": "1f0717ad_5670f160",
+      "range": {
+        "startLine": 1387,
+        "startChar": 12,
+        "endLine": 1387,
+        "endChar": 66
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8b9fc3c_c8c83082",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
