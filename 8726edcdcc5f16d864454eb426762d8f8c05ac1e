@@ -56,6 +56,30 @@
       },
       "revId": "8726edcdcc5f16d864454eb426762d8f8c05ac1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93981908_5320dd3a",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/fastrpc/fastrpc_dma_stat/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-14T10:29:06Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "78802c85_d9ca36f4",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 8
+      },
+      "revId": "8726edcdcc5f16d864454eb426762d8f8c05ac1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
