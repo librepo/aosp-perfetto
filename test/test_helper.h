@@ -53,7 +53,10 @@ class ServiceThread {
       svc_ = ServiceIPCHost::CreateInstance(runner_->get());
       unlink(producer_socket_.c_str());
       unlink(consumer_socket_.c_str());
-
+      setenv("PERFETTO_PRODUCER_SOCK_NAME", producer_socket_.c_str(),
+             /*overwrite=*/true);
+      setenv("PERFETTO_CONSUMER_SOCK_NAME", consumer_socket_.c_str(),
+             /*overwrite=*/true);
       bool res =
           svc_->Start(producer_socket_.c_str(), consumer_socket_.c_str());
       PERFETTO_CHECK(res);
