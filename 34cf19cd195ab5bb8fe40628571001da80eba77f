@@ -46,6 +46,30 @@
       },
       "revId": "34cf19cd195ab5bb8fe40628571001da80eba77f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6a74bc_a8fb60e8",
+        "filename": "perfetto.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-14T08:11:31Z",
+      "side": 1,
+      "message": "Oh true. I did 777 because I thought that adbd was running under a different group (for adb push ...), but thankfully that seems to be shell.shell as well. my bad, well spotted. Done.",
+      "parentUuid": "9d0b3964_b4098a2c",
+      "range": {
+        "startLine": 59,
+        "startChar": 38,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "34cf19cd195ab5bb8fe40628571001da80eba77f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
