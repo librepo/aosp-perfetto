@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb872db_b3eede1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-15T17:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdbfdbdb_5d03ffeb",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "ff8ef33302dd976175bf49542649d92c9897e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a761c47f_904762ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-15T11:15:23Z",
       "side": 1,
       "message": "FWIW, I think this may be an unlikely reason to end up here, because this would only happen if the anonymous namespace is in a header (where you want to avoid anonymous namespaces in general).\n\nI imagine the more common reason why you may end up here is that there are two translation units with copy/pasted interning code. May be worth mentioning that here (too/instead?).",
+      "range": {
+        "startLine": 221,
+        "startChar": 15,
+        "endLine": 221,
+        "endChar": 40
+      },
+      "revId": "ff8ef33302dd976175bf49542649d92c9897e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d557f78_584d305c",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-15T17:14:09Z",
+      "side": 1,
+      "message": "I think Sid\u0027s example was precisely an anonymous namespace in a header. A named (or global) namespace should work because the linker will merge the weak symbols into one consistent definition, whereas things on anonymous namespace are completely independent and can be optimized differently.\n\nAnyway, clarified the anonymous namespace issue and mentioned the possibility of copy-pasted code too.",
+      "parentUuid": "a761c47f_904762ca",
       "range": {
         "startLine": 221,
         "startChar": 15,
