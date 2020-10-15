@@ -956,6 +956,11 @@ def main():
   gn = gn_utils.GnParser(desc)
   blueprint = create_blueprint_for_targets(gn, desc, args.targets or
                                            default_targets)
+
+  # Check for ODR violations
+  for target_name in default_targets:
+    checker = gn_utils.ODRChecker(gn, target_name)
+
   output = [
       """// Copyright (C) 2017 The Android Open Source Project
 //
