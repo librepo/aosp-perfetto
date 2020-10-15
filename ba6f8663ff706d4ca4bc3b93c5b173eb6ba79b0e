@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c81e97e_d78db6ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-15T01:00:58Z",
+      "side": 1,
+      "message": "PTAL, it should now be cleaner (and has no changes to Android)",
+      "revId": "ba6f8663ff706d4ca4bc3b93c5b173eb6ba79b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

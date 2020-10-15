@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3eeac2_35d5d525",
+        "filename": "Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8630,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-15T01:00:58Z",
+      "side": 1,
+      "message": "removed all changes to Android.bp",
+      "parentUuid": "2d9ed840_9fc7dddf",
+      "range": {
+        "startLine": 8625,
+        "startChar": 0,
+        "endLine": 8630,
+        "endChar": 40
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18cb5480_2bba20cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-14T14:45:41Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 8792,
+        "startChar": 9,
+        "endLine": 8792,
+        "endChar": 22
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2af5d7a_9e23ab93",
+        "filename": "Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 8792,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-15T01:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18cb5480_2bba20cd",
       "range": {
         "startLine": 8792,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "072a6bd7_82b31e46",
+        "filename": "src/traced/probes/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-15T01:00:58Z",
+      "side": 1,
+      "message": "If I remove this, then it compiles, but I guess it will no longer do anything.\nIt seems that somewhere in the service, symbols from protozero are used, and they need to be linked in. For some reason, these are not included in the shared libperfetto.\n\nI changed the inclusion so that it is only done for bazel, and not android. I don\u0027t think there is ODR in bazel (or at least everything compiles fine). Bazel has a more static approach, and needs to bring in all the libraries. Given that the source code of protozero and ipc_perfetto are no longer included in the target (as they are now included as headers-only), the dependency should bring in the only definition of the code.",
+      "parentUuid": "d5e1e4e3_075a74c8",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7408e2c_6348d9f1",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-14T14:45:41Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "b31d2052f93122ea3535b9d3b666eb5057753021",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7c7603_58f70688",
+        "filename": "src/traced/service/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1781376
+      },
+      "writtenOn": "2020-10-15T01:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7408e2c_6348d9f1",
       "range": {
         "startLine": 29,
         "startChar": 3,
