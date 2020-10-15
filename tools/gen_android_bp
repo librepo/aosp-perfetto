@@ -93,6 +93,7 @@ target_initrc = {
 target_host_supported = [
     '//:libperfetto',
     '//protos/perfetto/trace:perfetto_trace_protos',
+    '//src/base:base(%s)' % gn_utils.HOST_TOOLCHAIN,
     '//src/trace_processor:trace_processor_shell',
 ]
 
@@ -956,6 +957,11 @@ def main():
   gn = gn_utils.GnParser(desc)
   blueprint = create_blueprint_for_targets(gn, desc, args.targets or
                                            default_targets)
+
+  # Check for ODR violations
+  for target_name in default_targets:
+    checker = gn_utils.ODRChecker(gn, target_name)
+
   output = [
       """// Copyright (C) 2017 The Android Open Source Project
 //
