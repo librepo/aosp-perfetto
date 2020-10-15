@@ -935,139 +935,129 @@ class HeapprofdEndToEnd : public ::testing::Test {
   }
 };
 
-// TODO(b/118428762): look into unwinding issues on x86.
-#if defined(__i386__) || defined(__x86_64__)
-#define MAYBE_SKIP(x) DISABLED_##x
-#else
-#define MAYBE_SKIP(x) x
-#endif
-
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(Smoke_Central)) {
+TEST_F(HeapprofdEndToEnd, Smoke_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   Smoke();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(TwoProcesses_Fork)) {
+TEST_F(HeapprofdEndToEnd, TwoProcesses_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   TwoProcesses();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(TwoProcesses_Central)) {
+TEST_F(HeapprofdEndToEnd, TwoProcesses_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   TwoProcesses();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(Smoke_Fork)) {
+TEST_F(HeapprofdEndToEnd, Smoke_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   Smoke();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(FinalFlush_Central)) {
+TEST_F(HeapprofdEndToEnd, FinalFlush_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   FinalFlush();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(FinalFlush_Fork)) {
+TEST_F(HeapprofdEndToEnd, FinalFlush_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   FinalFlush();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(NativeStartup_Central)) {
+TEST_F(HeapprofdEndToEnd, NativeStartup_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   NativeStartup();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(NativeStartup_Fork)) {
+TEST_F(HeapprofdEndToEnd, NativeStartup_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   NativeStartup();
 }
 
-TEST_F(HeapprofdEndToEnd,
-       MAYBE_SKIP(NativeStartupDenormalizedCmdline_Central)) {
+TEST_F(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   NativeStartupDenormalizedCmdline();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(NativeStartupDenormalizedCmdline_Fork)) {
+TEST_F(HeapprofdEndToEnd, NativeStartupDenormalizedCmdline_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   NativeStartupDenormalizedCmdline();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(DiscoverByName_Central)) {
+TEST_F(HeapprofdEndToEnd, DiscoverByName_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   DiscoverByName();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(DiscoverByName_Fork)) {
+TEST_F(HeapprofdEndToEnd, DiscoverByName_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   DiscoverByName();
 }
 
-TEST_F(HeapprofdEndToEnd,
-       MAYBE_SKIP(DiscoverByNameDenormalizedCmdline_Central)) {
+TEST_F(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   DiscoverByNameDenormalizedCmdline();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(DiscoverByNameDenormalizedCmdline_Fork)) {
+TEST_F(HeapprofdEndToEnd, DiscoverByNameDenormalizedCmdline_Fork) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   DiscoverByNameDenormalizedCmdline();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(ReInit_Central)) {
+TEST_F(HeapprofdEndToEnd, ReInit_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   ReInit();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(ReInit_Fork)) {
+TEST_F(HeapprofdEndToEnd, ReInit_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   ReInit();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(ConcurrentSession_Central)) {
+TEST_F(HeapprofdEndToEnd, ConcurrentSession_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   ConcurrentSession();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(ConcurrentSession_Fork)) {
+TEST_F(HeapprofdEndToEnd, ConcurrentSession_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
   ConcurrentSession();
 }
 
-TEST_F(HeapprofdEndToEnd,
-       MAYBE_SKIP(NativeProfilingActiveAtProcessExit_Central)) {
+TEST_F(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit_Central) {
   auto prop = DisableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "");
   NativeProfilingActiveAtProcessExit();
 }
 
-TEST_F(HeapprofdEndToEnd, MAYBE_SKIP(NativeProfilingActiveAtProcessExit_Fork)) {
+TEST_F(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit_Fork) {
   // RAII handle that resets to central mode when out of scope.
   auto prop = EnableFork();
   ASSERT_EQ(ReadProperty(kHeapprofdModeProperty, ""), "fork");
