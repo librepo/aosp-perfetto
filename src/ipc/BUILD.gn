@@ -14,6 +14,7 @@
 
 import("../../gn/fuzzer.gni")
 import("../../gn/perfetto.gni")
+import("../../gn/perfetto_component.gni")
 import("../../gn/proto_library.gni")
 import("../../gn/test.gni")
 
@@ -120,8 +121,7 @@ perfetto_proto_library("test_messages_@TYPE@") {
 }
 
 # This is used by Bazel BUILD rules.
-static_library("perfetto_ipc") {
-  complete_static_lib = true
+perfetto_component("perfetto_ipc") {
   deps = [
     ":client",
     ":host",

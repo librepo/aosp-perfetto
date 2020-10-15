@@ -16,6 +16,7 @@
 # projects.
 
 from __future__ import print_function
+import collections
 import errno
 import filecmp
 import json
@@ -188,6 +189,48 @@ def check_or_commit_generated_files(tmp_files, check):
     else:
       os.rename(tmp_file, target_file)
   return res
+
+
+class ODRChecker(object):
+  """Detects ODR violations in linker units
+
+  When we turn GN source sets into Soong & Bazel file groups, there is the risk
+  to create ODR violations by including the same file group into different
+  linker unit (this is because other build systems don't have a concept
+  equivalent to GN's source_set). This class navigates the transitive
+  dependencies (mostly static libraries) of a target and detects if multiple
+  paths end up including the same file group. This is to avoid situations like:
+
+  traced.exe -> base(file group)
+  traced.exe -> libperfetto(static lib) -> base(file group)
+  """
+
+  def __init__(self, gn, target_name):
+    self.gn = gn
+    self.root = gn.get_target(target_name)
+    self.source_sets = collections.defaultdict(set)
+    self.deps_visited = set()
+    self._visit(target_name)
+    for sset, paths in self.source_sets.items():
+      # Multiple inclusions of //include targets are fine, they are header-only.
+      if sset.startswith('//include/'):
+        continue
+      if len(paths) != 1:
+        print('ODR violation in target %s, multiple paths include %s:\n  %s' %
+              (target_name, sset, '\n  '.join(paths)))
+
+  def _visit(self, target_name, parent_path=''):
+    target = self.gn.get_target(target_name)
+    path = ((parent_path + ' > ') if parent_path else '') + target_name
+    if not target:
+      raise Error('Cannot find target %s' % target_name)
+    # print('\n\n--', target.type, target.name)
+    for ssdep in target.source_set_deps:
+      name_and_path = '%s (via %s)' % (target_name, path)
+      self.source_sets[ssdep].add(name_and_path)
+    for dep_name in set(target.deps) - self.deps_visited:
+      self.deps_visited.add(dep_name)
+      self._visit(dep_name, path)
 
 
 class GnParser(object):

@@ -21,6 +21,7 @@ executable("traced_probes") {
     "../../../:libperfetto",
     "../../../gn:default_deps",
     "../../../include/perfetto/ext/traced",
+    "../../protozero",  # DNS removeme
   ]
   sources = [ "main.cc" ]
   assert_no_deps = [ "//gn:protobuf_lite" ]
