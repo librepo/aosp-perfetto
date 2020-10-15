@@ -161,6 +161,74 @@ uint64_t ConvertTimestampToTraceTimeNs(const MyTimestamp& timestamp) {
 }  // namespace legacy
 }  // namespace perfetto
 
+struct InternedLogMessageBody
+    : public perfetto::TrackEventInternedDataIndex<
+          InternedLogMessageBody,
+          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
+          std::string> {
+  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
+                  size_t iid,
+                  const std::string& value) {
+    auto l = interned_data->add_log_message_body();
+    l->set_iid(iid);
+    l->set_body(value.data(), value.size());
+    commit_count++;
+  }
+
+  static int commit_count;
+};
+
+int InternedLogMessageBody::commit_count = 0;
+
+struct InternedLogMessageBodySmall
+    : public perfetto::TrackEventInternedDataIndex<
+          InternedLogMessageBodySmall,
+          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
+          const char*,
+          perfetto::SmallInternedDataTraits> {
+  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
+                  size_t iid,
+                  const char* value) {
+    auto l = interned_data->add_log_message_body();
+    l->set_iid(iid);
+    l->set_body(value);
+  }
+};
+
+struct InternedLogMessageBodyHashed
+    : public perfetto::TrackEventInternedDataIndex<
+          InternedLogMessageBodyHashed,
+          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
+          std::string,
+          perfetto::HashedInternedDataTraits> {
+  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
+                  size_t iid,
+                  const std::string& value) {
+    auto l = interned_data->add_log_message_body();
+    l->set_iid(iid);
+    l->set_body(value.data(), value.size());
+  }
+};
+
+struct InternedSourceLocation
+    : public perfetto::TrackEventInternedDataIndex<
+          InternedSourceLocation,
+          perfetto::protos::pbzero::InternedData::kSourceLocationsFieldNumber,
+          SourceLocation> {
+  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
+                  size_t iid,
+                  const SourceLocation& value) {
+    auto l = interned_data->add_source_locations();
+    auto file_name = std::get<0>(value);
+    auto function_name = std::get<1>(value);
+    auto line_number = std::get<2>(value);
+    l->set_iid(iid);
+    l->set_file_name(file_name);
+    l->set_function_name(function_name);
+    l->set_line_number(line_number);
+  }
+};
+
 namespace {
 
 using ::testing::_;
@@ -1437,25 +1505,6 @@ TEST_F(PerfettoApiTest, TrackEventTypedArgs) {
   EXPECT_TRUE(found_args);
 }
 
-struct InternedLogMessageBody
-    : public perfetto::TrackEventInternedDataIndex<
-          InternedLogMessageBody,
-          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
-          std::string> {
-  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
-                  size_t iid,
-                  const std::string& value) {
-    auto l = interned_data->add_log_message_body();
-    l->set_iid(iid);
-    l->set_body(value.data(), value.size());
-    commit_count++;
-  }
-
-  static int commit_count;
-};
-
-int InternedLogMessageBody::commit_count = 0;
-
 TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterning) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"foo"});
@@ -1508,21 +1557,6 @@ TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterning) {
                           "I knew him, Horatio"));
 }
 
-struct InternedLogMessageBodySmall
-    : public perfetto::TrackEventInternedDataIndex<
-          InternedLogMessageBodySmall,
-          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
-          const char*,
-          perfetto::SmallInternedDataTraits> {
-  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
-                  size_t iid,
-                  const char* value) {
-    auto l = interned_data->add_log_message_body();
-    l->set_iid(iid);
-    l->set_body(value);
-  }
-};
-
 TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterningByValue) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"foo"});
@@ -1547,21 +1581,6 @@ TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterningByValue) {
   auto log_messages = ReadLogMessagesFromTrace(tracing_session->get());
   EXPECT_THAT(log_messages, ElementsAre("This above all:"));
 }
-
-struct InternedLogMessageBodyHashed
-    : public perfetto::TrackEventInternedDataIndex<
-          InternedLogMessageBodyHashed,
-          perfetto::protos::pbzero::InternedData::kLogMessageBodyFieldNumber,
-          std::string,
-          perfetto::HashedInternedDataTraits> {
-  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
-                  size_t iid,
-                  const std::string& value) {
-    auto l = interned_data->add_log_message_body();
-    l->set_iid(iid);
-    l->set_body(value.data(), value.size());
-  }
-};
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterningByHashing) {
   // Create a new trace session.
@@ -1590,25 +1609,6 @@ TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterningByHashing) {
   auto log_messages = ReadLogMessagesFromTrace(tracing_session->get());
   EXPECT_THAT(log_messages, ElementsAre("Though this be madness,"));
 }
-
-struct InternedSourceLocation
-    : public perfetto::TrackEventInternedDataIndex<
-          InternedSourceLocation,
-          perfetto::protos::pbzero::InternedData::kSourceLocationsFieldNumber,
-          SourceLocation> {
-  static void Add(perfetto::protos::pbzero::InternedData* interned_data,
-                  size_t iid,
-                  const SourceLocation& value) {
-    auto l = interned_data->add_source_locations();
-    auto file_name = std::get<0>(value);
-    auto function_name = std::get<1>(value);
-    auto line_number = std::get<2>(value);
-    l->set_iid(iid);
-    l->set_file_name(file_name);
-    l->set_function_name(function_name);
-    l->set_line_number(line_number);
-  }
-};
 
 TEST_F(PerfettoApiTest, TrackEventTypedArgsWithInterningComplexValue) {
   // Create a new trace session.

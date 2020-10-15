@@ -219,6 +219,19 @@ class TrackEventInternedDataIndex
         entry.second.reset(new InternedDataType());
 #if PERFETTO_DCHECK_IS_ON()
         entry.second->type_id_ = PERFETTO_DEBUG_FUNCTION_IDENTIFIER();
+        // If an interned data index is defined in an anonymous namespace, we
+        // can end up with multiple copies of it in the same program. Because
+        // they will all share a memory address through TLS, this can lead to
+        // subtle data corruption if all the copies aren't exactly identical.
+        // Try to detect this by looking at the type id signature.
+        if (std::string(entry.second->type_id_)
+                .find("InternedDataType = (anonymous namespace)::") !=
+            std::string::npos) {
+          PERFETTO_FATAL(
+              "Interned data defined in an anonymous namespace. This can lead "
+              "to memory corruption! Type id: %s",
+              entry.second->type_id_);
+        }
 #endif  // PERFETTO_DCHECK_IS_ON()
         return reinterpret_cast<InternedDataType*>(entry.second.get());
       }
