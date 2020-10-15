@@ -33,6 +33,24 @@
       "message": "Hm, this means we also prevent users from defining an index in an anonymous namespace within a single .cc, right? (e.g. if there\u0027s only a single trace event that needs it.) Does that make sense?\n\nI guess there might be an argument that, by doing so, you\u0027d risk later defining the same index in another .cc, which may (or not?) risk causing iid clashes?",
       "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4095e6a_9d441a70",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-15T10:03:00Z",
+      "side": 1,
+      "message": "\u003e I guess there might be an argument that, by doing so, you\u0027d risk later defining the same index in another .cc, which may (or not?) risk causing iid clashes?\n\nThat said, I\u0027m not sure if this warning makes sense in that case, because a simple solution would be to just remove the anonymous namespace from the .cc (similar to what you did in the test 😊). Still wouldn\u0027t prevent you from defining the same index in another .cc later (again outside an anonymous namespace).",
+      "parentUuid": "2d6108ce_6e552adc",
+      "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
