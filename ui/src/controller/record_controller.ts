@@ -53,6 +53,7 @@ import {ChromeExtensionConsumerPort} from './chrome_proxy_record_controller';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
+  isDisableTracingResponse,
   isEnableTracingResponse,
   isGetTraceStatsResponse,
   isReadBuffersResponse,
@@ -614,10 +615,16 @@ export class RecordController extends Controller<'main'> implements Consumer {
     }
   }
 
-  startRecordTrace(traceConfig: TraceConfig) {
+  async startRecordTrace(traceConfig: TraceConfig) {
     this.scheduleBufferUpdateRequests();
     this.traceBuffer = [];
-    this.consumerPort.enableTracing({traceConfig});
+    await this.adb.reclaimInterface();
+    console.log("startRecordTrace ++");
+    setTimeout(() => {
+      console.log("startRecordTrace actually");
+      this.consumerPort.enableTracing({traceConfig});
+    }, 3000);
+    console.log("startRecordTrace --");
   }
 
   stopRecordTrace() {
@@ -651,6 +658,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
       if (percentage) {
         globals.publish('BufferUsage', {percentage});
       }
+    } else if (isDisableTracingResponse(data)) {
+      console.log('disable tracing');
+      this.adb.releaseInterface();
     } else {
       console.error('Unrecognized consumer port response:', data);
     }

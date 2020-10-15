@@ -105,6 +105,7 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
   }
 
   private invokeInternal(method: string, argsProto: Uint8Array) {
+    console.log("invokeInternal", method);
     // Socket is bound in invoke().
     console.assert(this.socketState === SocketState.BOUND);
     const requestId = this.requestId++;
@@ -123,7 +124,9 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
     this.requestMethods.set(requestId, method);
     this.sendFrame(frame);
 
-    if (method === 'EnableTracing') this.setDurationStatus(argsProto);
+    if (method === 'EnableTracing') {
+      this.setDurationStatus(argsProto);
+    }
   }
 
   static generateFrameBufferToSend(frame: Frame): Uint8Array {
