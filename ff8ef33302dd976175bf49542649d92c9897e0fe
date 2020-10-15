@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbfdbdb_5d03ffeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-15T11:15:23Z",
+      "side": 1,
+      "message": ".. in a header",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "ff8ef33302dd976175bf49542649d92c9897e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a761c47f_904762ca",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-15T11:15:23Z",
+      "side": 1,
+      "message": "FWIW, I think this may be an unlikely reason to end up here, because this would only happen if the anonymous namespace is in a header (where you want to avoid anonymous namespaces in general).\n\nI imagine the more common reason why you may end up here is that there are two translation units with copy/pasted interning code. May be worth mentioning that here (too/instead?).",
+      "range": {
+        "startLine": 221,
+        "startChar": 15,
+        "endLine": 221,
+        "endChar": 40
+      },
+      "revId": "ff8ef33302dd976175bf49542649d92c9897e0fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "e4095e6a_9d441a70",
       "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db50824e_44afc823",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-15T11:15:23Z",
+      "side": 1,
+      "message": "Cool, yeah checking the function pointer makes sense to me 😊",
+      "parentUuid": "25e6b215_3d229e72",
+      "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
