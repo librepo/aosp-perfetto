@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0c6231_df4a1848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-15T16:19:55Z",
+      "side": 1,
+      "message": "Thanks! Eric already gave LGTM on previous patch so submitting this now.",
+      "revId": "69c951133b69675becbc32000c847bc60d13d3ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

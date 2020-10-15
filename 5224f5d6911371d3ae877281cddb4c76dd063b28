@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a95a85_23ec6365",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-15T16:19:55Z",
+      "side": 1,
+      "message": "Yes but I didn\u0027t want to over-complicate it right now. I would expect this map to be \u003c10 elements for quite a while and a linear scan for that few elements would be the fastest way.\n\nAdded a TODO.",
+      "parentUuid": "1f5e9539_f4cb624d",
+      "range": {
+        "startLine": 570,
+        "startChar": 19,
+        "endLine": 570,
+        "endChar": 26
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5188861d_f6fad699",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7e6b47_35e317da",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-15T16:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5188861d_f6fad699",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec54e37_f500db74",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-10-13T19:09:10Z",
       "side": 1,
       "message": "i guess this is \"event\" not packet",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "5224f5d6911371d3ae877281cddb4c76dd063b28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f365e94_2a1ef8d8",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-15T16:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec54e37_f500db74",
       "range": {
         "startLine": 62,
         "startChar": 16,
