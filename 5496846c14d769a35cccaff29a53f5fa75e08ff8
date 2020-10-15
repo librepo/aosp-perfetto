@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b326fb7_552235fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-15T14:42:02Z",
+      "side": 1,
+      "message": "Sami: PTAL\ngioachin: can I ask you to check if this fixes b/154625868 ?",
+      "revId": "5496846c14d769a35cccaff29a53f5fa75e08ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
