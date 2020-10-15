@@ -51,6 +51,24 @@
       "parentUuid": "2d6108ce_6e552adc",
       "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e6b215_3d229e72",
+        "filename": "include/perfetto/tracing/track_event_interned_data_index.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-15T11:02:45Z",
+      "side": 1,
+      "message": "I think you\u0027re right: just the fact that the definition is in an anonymous namespace is fine; the problem is trying to mix different definitions for the same field. I think we could do that by checking that the definition is the same as before, e.g., through the address of the Add() function. I manually checked it catches the situation where the same index is defined in two separate compilation units. PTAL.",
+      "parentUuid": "e4095e6a_9d441a70",
+      "revId": "8b2cb57412618d94d8acf3746e39d5d8025da5a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
