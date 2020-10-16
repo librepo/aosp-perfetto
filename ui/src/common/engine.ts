@@ -115,7 +115,10 @@ export abstract class Engine {
     args.metricNames = metrics;
     args.format = ComputeMetricArgs.ResultFormat.TEXTPROTO;
     const argsEncoded = ComputeMetricArgs.encode(args).finish();
+    await this.query('SAVEPOINT ui_compute_metric');
     const respEncoded = await this.rawComputeMetric(argsEncoded);
+    await this.query('ROLLBACK TO SAVEPOINT ui_compute_metric');
+    await this.query('RELEASE ui_compute_metric');
     const result = ComputeMetricResult.decode(respEncoded);
     if (result.error.length > 0) {
       throw new QueryError(result.error);
