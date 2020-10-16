@@ -36,7 +36,11 @@ source_set("service") {
     "../../../../gn:default_deps",
     "../../../../protos/perfetto/ipc",
     "../../../base",
-    "../../../ipc:host",
     "../../core:service",
   ]
+  if (is_perfetto_build_generator) {
+    deps += [ "../../../ipc:perfetto_ipc" ]
+  } else {
+    deps += [ "../../../ipc:host" ]
+  }
 }

@@ -32,6 +32,10 @@ source_set("consumer") {
     "..:common",
     "../../../../gn:default_deps",
     "../../../base",
-    "../../../ipc:client",
   ]
+  if (is_perfetto_build_generator) {
+    deps += [ "../../../ipc:perfetto_ipc" ]
+  } else {
+    deps += [ "../../../ipc:client" ]
+  }
 }
