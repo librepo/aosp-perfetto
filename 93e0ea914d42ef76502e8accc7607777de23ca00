@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1b34ce_990ef2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-16T14:07:40Z",
+      "side": 1,
+      "message": "Nice, thanks for adding the checker too!",
+      "revId": "93e0ea914d42ef76502e8accc7607777de23ca00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10412089_b43ca3bd",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-16T14:07:40Z",
+      "side": 1,
+      "message": "nit: Could simplify to:\n\nres \u003d all(src.endswith(\u0027.h\u0027) for src in target.sources)",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 67
+      },
+      "revId": "93e0ea914d42ef76502e8accc7607777de23ca00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
