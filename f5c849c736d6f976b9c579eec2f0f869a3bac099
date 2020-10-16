@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bb660b_d0b51151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-16T19:32:10Z",
+      "side": 1,
+      "message": "Hey,\n\nThere a few smaller things missing:\n- std::unique_ptr support\n- TRACE_EVENT([\u0026](OutputContext){}) support\n- support for a few standard containers\n- a way to dump DebugAnnotation into JSON and test it.\n- a better name than OutputContext\n\nBut overall I think it\u0027s in a shape where a meaningful review can start. Please take a look :)  ",
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
