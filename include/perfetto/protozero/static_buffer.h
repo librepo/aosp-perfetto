@@ -93,6 +93,8 @@ class StackBuffered : public StaticBuffered<T> {
  public:
   StackBuffered() : StaticBuffered<T>(&buf_[0], N) {}
 
+  const uint8_t* data() const { return buf_; }
+
  private:
   uint8_t buf_[N];  // Deliberately not initialized.
 };
