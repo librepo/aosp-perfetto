@@ -39,6 +39,30 @@
       },
       "revId": "93e0ea914d42ef76502e8accc7607777de23ca00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac7d1f4_5474e97f",
+        "filename": "tools/gn_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-16T14:21:23Z",
+      "side": 1,
+      "message": "Oooh you are right. I didn\u0027t do that because I originally though that wouldn\u0027t have worked in the empty case (a bunch of source sets can end up being empty because of other GN conditionals not hi in the generator)\nBut I just realized that all([]) returns True, so still works.\nIt\u0027s very funny:\nall([]) -\u003e True\nany([]) -\u003e False",
+      "parentUuid": "10412089_b43ca3bd",
+      "range": {
+        "startLine": 261,
+        "startChar": 4,
+        "endLine": 261,
+        "endChar": 67
+      },
+      "revId": "93e0ea914d42ef76502e8accc7607777de23ca00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
