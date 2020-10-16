@@ -16,6 +16,7 @@
 export interface Adb {
   connect(device: USBDevice): Promise<void>;
   disconnect(): Promise<void>;
+  isDisconnected(): boolean;
   // Executes a shell command non-interactively.
   shell(cmd: string): Promise<AdbStream>;
   // Waits until the shell get closed, and returns all the output.
@@ -42,6 +43,10 @@ export class MockAdb implements Adb {
 
   disconnect(): Promise<void> {
     return Promise.resolve();
+  }
+
+  isDisconnected(): boolean {
+    return false;
   }
 
   shell(_: string): Promise<AdbStream> {

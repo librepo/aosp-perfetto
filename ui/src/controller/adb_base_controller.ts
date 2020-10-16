@@ -50,8 +50,10 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
   async handleCommand(method: string, params: Uint8Array) {
     try {
       this.commandQueue.push({method, params});
-      if (this.state === AdbAuthState.DISCONNECTED ||
+      if (this.adb.isDisconnected() ||
+          this.state === AdbAuthState.DISCONNECTED ||
           this.deviceDisconnected()) {
+        console.log('reconnecting device');
         this.state = AdbAuthState.AUTH_IN_PROGRESS;
         this.device = await this.findDevice();
         if (!this.device) {

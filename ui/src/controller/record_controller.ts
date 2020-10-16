@@ -53,6 +53,7 @@ import {ChromeExtensionConsumerPort} from './chrome_proxy_record_controller';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
+  isDisableTracingResponse,
   isEnableTracingResponse,
   isGetTraceStatsResponse,
   isReadBuffersResponse,
@@ -651,6 +652,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
       if (percentage) {
         globals.publish('BufferUsage', {percentage});
       }
+    } else if (isDisableTracingResponse(data)) {
+      this.adb.disconnect();
     } else {
       console.error('Unrecognized consumer port response:', data);
     }
