@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89d4175_7a06cf23",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8df571b_f7996453",
+      "range": {
+        "startLine": 1350,
+        "startChar": 18,
+        "endLine": 1350,
+        "endChar": 19
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9175816c_dcbec7bb",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "looking at a trace, this seems to be \"tts\". Can you double check?",
+      "range": {
+        "startLine": 1356,
+        "startChar": 13,
+        "endLine": 1356,
+        "endChar": 15
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6ee011_40fef879",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Checked, it\u0027s \"ts\" for dumps (at least in the example Eric sent) and \"tts\" stands for thread_ts AFAIU.",
+      "parentUuid": "9175816c_dcbec7bb",
       "range": {
         "startLine": 1356,
         "startChar": 13,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b0cb707_85d715ac",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s missing or just I don\u0027t know how to find it.",
+      "parentUuid": "98c7eb3d_02dc1185",
+      "range": {
+        "startLine": 1357,
+        "startChar": 44,
+        "endLine": 1357,
+        "endChar": 61
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "067e55ce_3fb439e6",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -117,6 +189,24 @@
       "writtenOn": "2020-10-12T17:55:22Z",
       "side": 1,
       "message": "Maybe mention that we use this one here because the snapshot-global event still requires a valid \"pid\" in the json format.",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100a2d21_cb3118ce",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067e55ce_3fb439e6",
       "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -134,6 +224,30 @@
       "writtenOn": "2020-10-12T17:55:22Z",
       "side": 1,
       "message": "You probably don\u0027t need this track.",
+      "range": {
+        "startLine": 1372,
+        "startChar": 6,
+        "endLine": 1380,
+        "endChar": 7
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d26deca_027010bf",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e848c04_61ac671a",
       "range": {
         "startLine": 1372,
         "startChar": 6,
@@ -169,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4026eb41_f44e9b29",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "\u003e That is, you\u0027ll have to look through storage_-\u003eprocess_counter_track_table() to find the right track (...)\n\nMy main question is: What is the definition of the \"right track\" for a given memory snapshot?\n\n\u003e (...) look up the arg_set_id of the process in process_table() (...)\n\nThe same here: Which process should I look up for a given memory snapshot?",
+      "parentUuid": "b01e3955_4bcf27ac",
+      "range": {
+        "startLine": 1382,
+        "startChar": 38,
+        "endLine": 1382,
+        "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf999e8e_e2336d16",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -180,6 +318,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "slightly confused here. please correct me if i am wrong. upid is the pid of the process that recorded the snapshot, or the first process that recorded process_snapshot in the current memory_snapshot.\nthis means we only add vm_regions for the one process from the memory snapshot, and not all.\n\nI believe what we should do here is add one event per process:\nstd::map\u003cupid, Json::Value\u003e regions_for_process;\nfor (smaps_region) {\n  if (ts \u003d\u003d snapshot.ts()) {\n    regions_for_process[smaps_table.upid()[j]].append(region);\n  }\n}\n// create event for each pid and write to trace.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 12,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aebd8d0_c8c6e44d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "You are correct, this upid was only of the first process_snapshot in the current memory_snapshot.\n\nThough I\u0027m not sure what do you mean by \"one event per process\". AFAIU a memory_snapshot event can (or even should) have multiple vm_regions included (in JSON format vm_regions is an array of objects).\n\nI added export of smaps for all upids for current memory_snapshot. Please let me know what do you think about it.",
+      "parentUuid": "bf999e8e_e2336d16",
       "range": {
         "startLine": 1386,
         "startChar": 12,
@@ -254,6 +416,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7df0e9b_97a8ec22",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b9fc3c_c8c83082",
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6575c911_9bd51889",
@@ -267,6 +447,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "we should print this as hex string, not decimal. Something like PrintUint64() but without \"0x\".\nsnprintf(\"%\" PRIx64, value);",
+      "range": {
+        "startLine": 1393,
+        "startChar": 25,
+        "endLine": 1393,
+        "endChar": 39
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266fb7f8_dcfcd632",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6575c911_9bd51889",
       "range": {
         "startLine": 1393,
         "startChar": 25,
@@ -300,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccc20a6_0bbd774d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2782c2_80ef1111",
+      "range": {
+        "startLine": 1394,
+        "startChar": 25,
+        "endLine": 1394,
+        "endChar": 39
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a640d35_2a24f3f4",
@@ -313,6 +541,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "event[\"ph\"]?",
+      "range": {
+        "startLine": 1418,
+        "startChar": 25,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a34943_5086c982",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a640d35_2a24f3f4",
       "range": {
         "startLine": 1418,
         "startChar": 25,
@@ -346,6 +598,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea041ef_ee07b2b9",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f6909c_6817caa4",
+      "range": {
+        "startLine": 1419,
+        "startChar": 10,
+        "endLine": 1426,
+        "endChar": 0
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0875a4_0aa2ec88",
@@ -359,6 +635,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "its not important, but still better to print as hex string for consistency",
+      "range": {
+        "startLine": 1438,
+        "startChar": 18,
+        "endLine": 1438,
+        "endChar": 32
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c442feb7_61e9803b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0875a4_0aa2ec88",
       "range": {
         "startLine": 1438,
         "startChar": 18,
@@ -392,6 +692,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401106a2_98fb7c9c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f97cd7_72e90157",
+      "range": {
+        "startLine": 1440,
+        "startChar": 32,
+        "endLine": 1440,
+        "endChar": 46
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16ffe35_0984ca10",
@@ -405,6 +729,30 @@
       "writtenOn": "2020-10-13T21:06:31Z",
       "side": 1,
       "message": "could you please add a function to fill this attr:\n\nAddAttributesToMemoryNode(pevent[\"args\"][\"dumps\"][\"allocators\"][path], \"effective_size\", snapshot_nodes.effective_size()[k], \"scalar\", \"bytes\");",
+      "range": {
+        "startLine": 1445,
+        "startChar": 14,
+        "endLine": 1451,
+        "endChar": 58
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "677187ae_23774d4e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16ffe35_0984ca10",
       "range": {
         "startLine": 1445,
         "startChar": 14,
@@ -438,6 +786,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678606d2_579c19e6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2247da_7dbf063d",
+      "range": {
+        "startLine": 1461,
+        "startChar": 80,
+        "endLine": 1461,
+        "endChar": 84
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46d4606_b2b29a79",
@@ -451,6 +823,30 @@
       "writtenOn": "2020-10-12T17:55:22Z",
       "side": 1,
       "message": "we\u0027ll probably have to import these into an additional arg next to each of the \"regular\" args.\n\ni.e. for a node named \"mylist_size\" with unit \"bytes\", we should import args:\n\n \"mylist_size.value\" \u003d\u003e 1234\n \"mylist_size.unit\" \u003d\u003e \"bytes\"\n\nand then here split/match those args based on the \".value\"/\".unit\" suffix.",
+      "range": {
+        "startLine": 1463,
+        "startChar": 80,
+        "endLine": 1463,
+        "endChar": 85
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6181f88_4e11b16b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46d4606_b2b29a79",
       "range": {
         "startLine": 1463,
         "startChar": 80,

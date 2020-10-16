@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "0275c593_3d88e5a2",
         "filename": "src/trace_processor/export_json.cc",
@@ -20,10 +21,34 @@
         "endChar": 43
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a6ebd6_cd9fb394",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0275c593_3d88e5a2",
+      "range": {
+        "startLine": 1350,
+        "startChar": 29,
+        "endLine": 1350,
+        "endChar": 43
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "920ee2c4_94722fed",
         "filename": "src/trace_processor/export_json.cc",
@@ -43,10 +68,34 @@
         "endChar": 17
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29e7c3c_cf957b68",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-16T12:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920ee2c4_94722fed",
+      "range": {
+        "startLine": 1353,
+        "startChar": 13,
+        "endLine": 1353,
+        "endChar": 17
+      },
+      "revId": "db80407661a830cecda318821dca555bf940db36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "1d1c592a_ba9b4ca5",
         "filename": "src/trace_processor/export_json.cc",
@@ -66,10 +115,10 @@
         "endChar": 33
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "8e9331d0_90f4e059",
         "filename": "src/trace_processor/export_json.cc",
@@ -90,10 +139,10 @@
         "endChar": 33
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "08dfedeb_36aa7073",
         "filename": "src/trace_processor/export_json.cc",
@@ -113,10 +162,10 @@
         "endChar": 43
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "d4331884_6b64bdb4",
         "filename": "src/trace_processor/export_json.cc",
@@ -137,10 +186,10 @@
         "endChar": 43
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c4df653c_9e58917f",
         "filename": "src/trace_processor/export_json.cc",
@@ -160,10 +209,10 @@
         "endChar": 22
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "41b2f2a8_286fad67",
         "filename": "src/trace_processor/export_json.cc",
@@ -184,10 +233,10 @@
         "endChar": 22
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "204e0638_f659d9bc",
         "filename": "src/trace_processor/export_json.cc",
@@ -208,8 +257,7 @@
         "endChar": 22
       },
       "revId": "db80407661a830cecda318821dca555bf940db36",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
