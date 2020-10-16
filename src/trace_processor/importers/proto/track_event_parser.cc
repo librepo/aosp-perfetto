@@ -939,7 +939,7 @@ class TrackEventParser::EventImporter {
     log_errors(
         parser_->context_->proto_to_args_table_->InternProtoFieldsIntoArgsTable(
             blob_, ".perfetto.protos.TrackEvent", &parser_->reflect_fields_,
-            inserter, sequence_state_));
+            inserter, sequence_state_.get()));
 
     if (legacy_passthrough_utid_) {
       inserter->AddArg(parser_->legacy_event_passthrough_utid_id_,
@@ -1159,7 +1159,7 @@ class TrackEventParser::EventImporter {
   TrackEventParser* parser_;
   int64_t ts_;
   TrackEventData* event_data_;
-  PacketSequenceStateGeneration* sequence_state_;
+  std::shared_ptr<PacketSequenceStateGeneration> sequence_state_;
   ConstBytes blob_;
   TrackEvent::Decoder event_;
   LegacyEvent::Decoder legacy_event_;
