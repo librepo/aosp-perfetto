@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c1b575_ea4d743e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474872
+      },
+      "writtenOn": "2020-10-16T04:05:51Z",
+      "side": 1,
+      "message": "skyostil: PTAL",
+      "revId": "7b1caaa32202a64aaefa4242136dfc8587fb911c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
