@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "837bb6c9_60a9c434",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-16T17:10:42Z",
+      "side": 1,
+      "message": "I believe this is missing from the proto itself. you can add a new field if you like. but it is ok to leave it as is since it is not a big deal to name it differently.",
+      "parentUuid": "1b0cb707_85d715ac",
+      "range": {
+        "startLine": 1357,
+        "startChar": 44,
+        "endLine": 1357,
+        "endChar": 61
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "067e55ce_3fb439e6",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -437,6 +461,30 @@
       "side": 1,
       "message": "Ah, I was hoping that Chrome would set the timestamps to be equal. Can we update it to do that?\n\nIn general, not setting any timestamp on a trace packet isn\u0027t a good idea (trace processor will import it with the max timestamp seen so far, which can be much larger than the packet\u0027s context), so we should update Chrome to set one either way.",
       "parentUuid": "1f0717ad_5670f160",
+      "range": {
+        "startLine": 1387,
+        "startChar": 12,
+        "endLine": 1387,
+        "endChar": 66
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a6f942_1f55eef2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-16T17:10:42Z",
+      "side": 1,
+      "message": "Ah, I thought perfetto fixed that by adding default timestamps to all packets.\n\nTomasz would you be able to update the chrome side to set the same timestamp so that we can parse the snapshots correctly? The code is here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc;l\u003d97\n\nAll the places where we create a NewTracePacket, we would have to set the same timestamp. the actual value of ts should not matter too much.",
+      "parentUuid": "f5f4e7aa_098c691c",
       "range": {
         "startLine": 1387,
         "startChar": 12,
