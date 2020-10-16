@@ -702,6 +702,7 @@ export function getBuiltinChromeCategoryList(): string[] {
     'disabled-by-default-viz.surface_id_flow',
     'disabled-by-default-viz.surface_lifetime',
     'disabled-by-default-viz.triangles',
+    'disabled-by-default-viz.gpu_composite_time',
     'disabled-by-default-worker.scheduler',
   ];
 }
