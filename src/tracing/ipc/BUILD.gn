@@ -13,6 +13,7 @@
 # limitations under the License.
 
 import("../../../gn/perfetto.gni")
+import("../../../gn/perfetto_component.gni")
 import("../../../gn/test.gni")
 
 assert(enable_perfetto_ipc)
@@ -21,7 +22,7 @@ assert(enable_perfetto_ipc)
 # depend on ipc/{producer, consumer, service}. This is to avoid binary bloat
 # by always linking everything.
 
-source_set("common") {
+perfetto_component("common") {
   public_deps = [
     "../../../include/perfetto/ext/tracing/core",
     "../../../include/perfetto/ext/tracing/ipc",

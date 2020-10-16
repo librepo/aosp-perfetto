@@ -14,10 +14,11 @@
 
 import("../../../gn/fuzzer.gni")
 import("../../../gn/perfetto.gni")
+import("../../../gn/perfetto_component.gni")
 import("../../../gn/test.gni")
 
 # Core tracing library, platform independent, no IPC layer, no service.
-source_set("core") {
+perfetto_component("core") {
   public_deps = [
     "../../../include/perfetto/ext/tracing/core",
     "../../protozero",
@@ -45,7 +46,7 @@ source_set("core") {
   ]
 }
 
-source_set("service") {
+perfetto_component("service") {
   public_deps = [
     "..:common",
     "../../../include/perfetto/ext/base",

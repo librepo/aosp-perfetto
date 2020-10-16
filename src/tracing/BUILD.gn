@@ -15,6 +15,7 @@
 import("//build_overrides/build.gni")
 import("../../gn/fuzzer.gni")
 import("../../gn/perfetto.gni")
+import("../../gn/perfetto_component.gni")
 import("../../gn/test.gni")
 
 # Full version of the client API. Supports both the in-process backend and the
@@ -76,7 +77,7 @@ source_set("platform_fake") {
 # src/tracing/core) need to depend on. It cannot be in the root :tracing target
 # otherwise there would be a cyclic dependency because public itself needs to
 # depend on tracing.
-source_set("common") {
+perfetto_component("common") {
   deps = [
     "../../gn:default_deps",
     "../../include/perfetto/tracing",
