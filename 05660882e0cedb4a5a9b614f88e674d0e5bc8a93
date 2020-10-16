@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63238dab_5ae836f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-16T15:44:41Z",
+      "side": 1,
+      "message": "Quick comments on your questions, I can take a closer look again on Monday if you\u0027d like or after you updated the code based on the answers below - let me know 😊",
+      "revId": "05660882e0cedb4a5a9b614f88e674d0e5bc8a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

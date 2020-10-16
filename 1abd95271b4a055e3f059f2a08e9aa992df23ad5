@@ -307,6 +307,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76da8ef7_697cc89e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-16T15:44:41Z",
+      "side": 1,
+      "message": "I believe you have to emit one event per process, for each process that you have data for. So, probably something like:\n\n StringId private_footprint_id \u003d storage_-\u003eInternString(\"chrome.private_footprint_kb\");\n StringId peak_resident_set_id \u003d storage_-\u003eInternString(\"chrome.peak_resident_set_kb\");\n for (upid in process_table) {\n   Json::Value event;\n   event[\"pid\"] \u003d process_table.pid()[upid];\n\n   ... // Fill other event keys.\n\n   Json::Value\u0026 totals \u003d event[\"args\"][\"dumps\"][\"process_totals\"];\n   for (track_id in process_counter_table) {\n     if (process_counter_table.upid()[track_id] !\u003d upid)\n       continue;\n     if (process_counter_table.name()[track_id] \u003d\u003d private_footprint_id) {\n       totals[\"private_footprint_bytes\"] \u003d GetCounterValue(track_id, dump_ts);\n     } else if (process_counter_table.name()[track_id] \u003d\u003d private_footprint_id) {\n       totals[\"peak_resident_set_size\"] \u003d GetCounterValue(track_id, dump_ts);\n     }\n   }\n\n   .. process_args \u003d GetArgs(process_table.arg_set_id()[upid]);\n   if (\"is_peak_rss_resettable\" in process_args)\n     totals[\"is_peak_rss_resettable\"] \u003d process_args[\"is_peak_rss_resettable\"];\n\n   // Similarly, fill event[\"args\"][\"dumps\"][\"process_mmaps\"] with entries for |upid|.\n\n   if (!(totals is empty) || !(smaps is empty))\n     WriteCommonEvent(event);\n }",
+      "parentUuid": "4026eb41_f44e9b29",
+      "range": {
+        "startLine": 1382,
+        "startChar": 38,
+        "endLine": 1382,
+        "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf999e8e_e2336d16",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
@@ -342,6 +366,30 @@
       "side": 1,
       "message": "You are correct, this upid was only of the first process_snapshot in the current memory_snapshot.\n\nThough I\u0027m not sure what do you mean by \"one event per process\". AFAIU a memory_snapshot event can (or even should) have multiple vm_regions included (in JSON format vm_regions is an array of objects).\n\nI added export of smaps for all upids for current memory_snapshot. Please let me know what do you think about it.",
       "parentUuid": "bf999e8e_e2336d16",
+      "range": {
+        "startLine": 1386,
+        "startChar": 12,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f18bd7_3915f624",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-16T15:44:41Z",
+      "side": 1,
+      "message": "This ties back to the common above - we want to emit one event for each process.\n\ne.g.\nThe 1st event is for process A and specifies the pid, process_totals, and smaps for process A.\nThe 2nd event is for process B and specifies the pid, process_totals, and smaps for process B.\n...",
+      "parentUuid": "9aebd8d0_c8c6e44d",
       "range": {
         "startLine": 1386,
         "startChar": 12,
