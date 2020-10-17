@@ -7680,6 +7680,7 @@ filegroup {
     "src/tracing/event_context.cc",
     "src/tracing/internal/tracing_muxer_impl.cc",
     "src/tracing/internal/track_event_internal.cc",
+    "src/tracing/output_context.cc",
     "src/tracing/platform.cc",
     "src/tracing/tracing.cc",
     "src/tracing/track.cc",
@@ -7807,6 +7808,14 @@ filegroup {
   ],
 }
 
+// GN: //src/tracing:platform_fake
+filegroup {
+  name: "perfetto_src_tracing_platform_fake",
+  srcs: [
+    "src/tracing/platform_fake.cc",
+  ],
+}
+
 // GN: //src/tracing:platform_posix
 filegroup {
   name: "perfetto_src_tracing_platform_posix",
@@ -7858,6 +7867,14 @@ filegroup {
   name: "perfetto_src_tracing_test_tracing_integration_test",
   srcs: [
     "src/tracing/test/tracing_integration_test.cc",
+  ],
+}
+
+// GN: //src/tracing:unittests
+filegroup {
+  name: "perfetto_src_tracing_unittests",
+  srcs: [
+    "src/tracing/output_context_unittest.cc",
   ],
 }
 
@@ -8112,6 +8129,7 @@ cc_test {
     ":perfetto_protos_perfetto_trace_system_info_cpp_gen",
     ":perfetto_protos_perfetto_trace_system_info_zero_gen",
     ":perfetto_protos_perfetto_trace_track_event_cpp_gen",
+    ":perfetto_protos_perfetto_trace_track_event_lite_gen",
     ":perfetto_protos_perfetto_trace_track_event_zero_gen",
     ":perfetto_src_android_internal_headers",
     ":perfetto_src_android_internal_lazy_library_loader",
@@ -8222,6 +8240,7 @@ cc_test {
     ":perfetto_src_traced_probes_unittests",
     ":perfetto_src_traced_service_service",
     ":perfetto_src_traced_service_unittests",
+    ":perfetto_src_tracing_client_api_without_backends",
     ":perfetto_src_tracing_common",
     ":perfetto_src_tracing_core_core",
     ":perfetto_src_tracing_core_service",
@@ -8232,8 +8251,10 @@ cc_test {
     ":perfetto_src_tracing_ipc_producer_producer",
     ":perfetto_src_tracing_ipc_service_service",
     ":perfetto_src_tracing_ipc_unittests",
+    ":perfetto_src_tracing_platform_fake",
     ":perfetto_src_tracing_test_test_support",
     ":perfetto_src_tracing_test_tracing_integration_test",
+    ":perfetto_src_tracing_unittests",
     ":perfetto_tools_sanitizers_unittests_sanitizers_unittests",
   ],
   shared_libs: [
@@ -8311,6 +8332,7 @@ cc_test {
     "perfetto_protos_perfetto_trace_system_info_cpp_gen_headers",
     "perfetto_protos_perfetto_trace_system_info_zero_gen_headers",
     "perfetto_protos_perfetto_trace_track_event_cpp_gen_headers",
+    "perfetto_protos_perfetto_trace_track_event_lite_gen_headers",
     "perfetto_protos_perfetto_trace_track_event_zero_gen_headers",
     "perfetto_src_ipc_test_messages_cpp_gen_headers",
     "perfetto_src_ipc_test_messages_ipc_gen_headers",

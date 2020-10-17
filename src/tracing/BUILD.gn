@@ -105,6 +105,7 @@ source_set("client_api_without_backends") {
     "internal/tracing_muxer_impl.cc",
     "internal/tracing_muxer_impl.h",
     "internal/track_event_internal.cc",
+    "output_context.cc",
     "platform.cc",
     "tracing.cc",
     "track.cc",
@@ -119,6 +120,19 @@ source_set("client_api_without_backends") {
       "ipc/common",
     ]
   }
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    ":client_api_without_backends",
+    ":platform_fake",
+    "../../protos/perfetto/trace/track_event:lite",
+    "../base",
+    "../base:test_support",
+    "test:test_support",
+  ]
+  sources = [ "output_context_unittest.cc" ]
 }
 
 # System backend: connects to an external "traced" instance via a UNIX socket.

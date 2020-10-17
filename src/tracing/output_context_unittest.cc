@@ -1,0 +1,347 @@
+#include "perfetto/tracing/output_context.h"
+
+#include <sstream>
+
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/tracing/debug_annotation.h"
+#include "protos/perfetto/trace/perfetto_trace.pb.h"
+#include "protos/perfetto/trace/track_event/debug_annotation.gen.h"
+#include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
+#include "test/gtest_and_gmock.h"
+
+namespace perfetto {
+
+namespace {
+
+void Write(const protos::DebugAnnotation::NestedValue& value,
+           std::stringstream& ss) {
+  if (value.nested_type() ==
+      protos::DebugAnnotation_NestedValue_NestedType_DICT) {
+    ss << "{";
+    for (int i = 0; i < value.dict_keys_size() && i < value.dict_values_size();
+         ++i) {
+      if (i > 0)
+        ss << ",";
+      ss << value.dict_keys(i);
+      ss << ":";
+      Write(value.dict_values(i), ss);
+    }
+    ss << "}";
+    return;
+  } else if (value.nested_type() ==
+             protos::DebugAnnotation_NestedValue_NestedType_ARRAY) {
+    ss << "[";
+    for (int i = 0; i < value.array_values_size(); ++i) {
+      if (i > 0)
+        ss << ",";
+      Write(value.array_values(i), ss);
+    }
+    ss << "]";
+    return;
+  } else if (value.has_int_value()) {
+    ss << value.int_value();
+    return;
+  } else if (value.has_double_value()) {
+    ss << value.double_value();
+    return;
+  } else if (value.has_bool_value()) {
+    ss << static_cast<bool>(value.bool_value());
+    return;
+  } else if (value.has_string_value()) {
+    ss << value.string_value();
+    return;
+  }
+}
+
+void Write(const protos::DebugAnnotation& value, std::stringstream& ss) {
+  if (value.has_bool_value()) {
+    ss << static_cast<bool>(value.bool_value());
+    return;
+  } else if (value.has_uint_value()) {
+    ss << value.uint_value();
+    return;
+  } else if (value.has_int_value()) {
+    ss << value.int_value();
+    return;
+  } else if (value.has_double_value()) {
+    ss << value.double_value();
+    return;
+  } else if (value.has_string_value()) {
+    ss << value.string_value();
+    return;
+  } else if (value.has_pointer_value()) {
+    ss << value.pointer_value();
+    return;
+  } else if (value.has_nested_value()) {
+    Write(value.nested_value(), ss);
+    return;
+  } else if (value.has_legacy_json_value()) {
+    ss << value.legacy_json_value();
+    return;
+  }
+}
+
+std::string MessageToJSON(const std::string& data) {
+  std::stringstream ss;
+  protos::DebugAnnotation result;
+  result.ParseFromString(data);
+  Write(result, ss);
+  return ss.str();
+}
+
+}  // namespace
+
+TEST(OutputContextTest, FlatDictionary_Explicit) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto dict = OutputContext::CreateForTest(message.get()).WriteDictionary();
+    dict.AddItem("bool").WriteBoolean(true);
+    dict.AddItem("double").WriteDouble(0.0);
+    dict.AddItem("int").WriteInteger(2014);
+    dict.AddItem("string").WriteString("string");
+    dict.AddItem("ptr").WritePointer(reinterpret_cast<void*>(0x1234));
+  }
+  EXPECT_EQ("{bool:1,double:0,int:2014,string:string,ptr:4660}",
+            MessageToJSON(message.SerializeAsString()));
+}
+
+TEST(OutputContextTest, FlatDictionary_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto dict = OutputContext::CreateForTest(message.get()).WriteDictionary();
+    dict.Add("bool", true);
+    dict.Add("double", 0.0);
+    dict.Add("int", 2014);
+    dict.Add("string", "string");
+    dict.Add("ptr", reinterpret_cast<void*>(0x1234));
+  }
+  EXPECT_EQ("{bool:1,double:0,int:2014,string:string,ptr:4660}",
+            MessageToJSON(message.SerializeAsString()));
+}
+
+TEST(OutputContextTest, Hierarchy_Explicit) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto root_dict =
+        OutputContext::CreateForTest(message.get()).WriteDictionary();
+    {
+      auto array = root_dict.AddItem("a1").WriteArray();
+      array.AppendItem().WriteInteger(1);
+      array.AppendItem().WriteBoolean(true);
+      {
+        auto dict = array.AppendItem().WriteDictionary();
+        dict.AddItem("i2").WriteInteger(3);
+      }
+    }
+    root_dict.AddItem("b0").WriteBoolean(true);
+    root_dict.AddItem("d0").WriteDouble(0.0);
+    {
+      auto dict1 = root_dict.AddItem("dict1").WriteDictionary();
+      {
+        auto dict2 = dict1.AddItem("dict2").WriteDictionary();
+        dict2.AddItem("b2").WriteBoolean(false);
+      }
+      dict1.AddItem("i1").WriteInteger(2014);
+      dict1.AddItem("s1").WriteString("foo");
+    }
+    root_dict.AddItem("i0").WriteInteger(2014);
+    root_dict.AddItem("s0").WriteString("foo");
+  }
+
+  EXPECT_EQ(
+      "{"
+      "a1:[1,1,{i2:3}],"
+      "b0:1,"
+      "d0:0,"
+      "dict1:{dict2:{b2:0},i1:2014,s1:foo},"
+      "i0:2014,"
+      "s0:foo}",
+      MessageToJSON(message.SerializeAsString()));
+}
+
+TEST(OutputContextTest, Hierarchy_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto root_dict =
+        OutputContext::CreateForTest(message.get()).WriteDictionary();
+    {
+      auto array = root_dict.AddArray("a1");
+      array.Append(1);
+      array.Append(true);
+      {
+        auto dict = array.AppendDictionary();
+        dict.Add("i2", 3);
+      }
+    }
+    root_dict.Add("b0", true);
+    root_dict.Add("d0", 0.0);
+    {
+      auto dict1 = root_dict.AddDictionary("dict1");
+      {
+        auto dict2 = dict1.AddDictionary("dict2");
+        dict2.Add("b2", false);
+      }
+      dict1.Add("i1", 2014);
+      dict1.Add("s1", "foo");
+    }
+    root_dict.Add("i0", 2014);
+    root_dict.Add("s0", "foo");
+  }
+
+  EXPECT_EQ(
+      "{"
+      "a1:[1,1,{i2:3}],"
+      "b0:1,"
+      "d0:0,"
+      "dict1:{dict2:{b2:0},i1:2014,s1:foo},"
+      "i0:2014,"
+      "s0:foo}",
+      MessageToJSON(message.SerializeAsString()));
+}
+
+namespace {
+
+class HasConvertorMember {
+ public:
+  void ConvertToTraceFormat(OutputContext context) const {
+    auto dict = std::move(context).WriteDictionary();
+    dict.Add("int", 42);
+    dict.Add("bool", false);
+  }
+};
+
+class HasOstreamOperator {};
+
+std::ostream& operator<<(std::ostream& os, const HasOstreamOperator&) {
+  os << "magic!";
+  return os;
+}
+
+class HasExternalConvertor {};
+
+class HasAllConversionMethods {
+ public:
+  void ConvertToTraceFormat(OutputContext context) const {
+    std::move(context).WriteString("method1");
+  }
+};
+
+std::ostream& operator<<(std::ostream& os, const HasAllConversionMethods&) {
+  os << "method4";
+  return os;
+}
+
+class NoConversions {};
+
+}  // namespace
+
+template <>
+struct TraceFormatTraits<HasExternalConvertor> {
+  inline static void Convert(const HasExternalConvertor&,
+                             OutputContext context) {
+    std::move(context).WriteString("foo");
+  }
+};
+
+template <>
+struct TraceFormatTraits<HasAllConversionMethods> {
+  inline static void Convert(const HasAllConversionMethods&,
+                             OutputContext context) {
+    std::move(context).WriteString("method3");
+  }
+};
+
+template <class T>
+std::string ToString(T&& value) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  Write(std::forward<T>(value), OutputContext::CreateForTest(message.get()));
+  return MessageToJSON(message.SerializeAsString());
+}
+
+TEST(OutputContextTest, UserDefinedConvertors) {
+  HasConvertorMember value1;
+  EXPECT_EQ(ToString(value1), "{int:42,bool:0}");
+  EXPECT_EQ(ToString(&value1), "{int:42,bool:0}");
+
+  HasOstreamOperator value2;
+  EXPECT_EQ(ToString(value2), "magic!");
+
+  HasExternalConvertor value3;
+  EXPECT_EQ(ToString(value3), "foo");
+  EXPECT_EQ(ToString(&value3), "foo");
+
+  HasAllConversionMethods value4;
+  EXPECT_EQ(ToString(value4), "method1");
+  EXPECT_EQ(ToString(&value4), "method1");
+
+  // Force usage to prevent compiler from complaning about unused operator<<.
+  std::stringstream ss;
+  ss << value4;
+}
+
+TEST(OutputContextTest, WriteAsLambda) {
+  int answer = 42;
+
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  Write([&](OutputContext ctx) { std::move(ctx).WriteInteger(answer); },
+        OutputContext::CreateForTest(message.get()));
+  EXPECT_EQ("42", MessageToJSON(message.SerializeAsString()));
+}
+
+TEST(OutputContextTest, FailOnIncorrectUsage) {
+  // A new call to AddItem is not allowed before the previous result is
+  // consumed.
+  EXPECT_DEATH(
+
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto dict =
+            OutputContext::CreateForTest(message.get()).WriteDictionary();
+        auto scope1 = dict.AddItem("key1");
+        auto scope2 = dict.AddItem("key2");
+        std::move(scope1).WriteInteger(1);
+        std::move(scope2).WriteInteger(2);
+      },
+      "");
+
+  // A new call to AppendItem is not allowed before the previous result is
+  // consumed.
+  EXPECT_DEATH(
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto array = OutputContext::CreateForTest(message.get()).WriteArray();
+        auto scope1 = array.AppendItem();
+        auto scope2 = array.AppendItem();
+        std::move(scope1).WriteInteger(1);
+        std::move(scope2).WriteInteger(2);
+      },
+      "");
+
+  // Writing to parent scope is not allowed.
+  EXPECT_DEATH(
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto outer_dict =
+            OutputContext::CreateForTest(message.get()).WriteDictionary();
+        {
+          auto inner_dict = outer_dict.AddDictionary("inner");
+          outer_dict.Add("key", "value");
+        }
+      },
+      "");
+}
+
+TEST(OutputContextTest, UniquePtrSupport) {
+  std::unique_ptr<int> value1;
+  EXPECT_EQ("0", ToString(value1));
+
+  std::unique_ptr<int> value2(new int(4));
+  EXPECT_EQ("4", ToString(value2));
+}
+
+TEST(OutputContextTest, ContainerSupport) {
+  std::vector<std::list<int>> value1{{1, 2}, {3, 4}};
+  EXPECT_EQ("[[1,2],[3,4]]", ToString(value1));
+}
+
+}  // namespace perfetto

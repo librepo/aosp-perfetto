@@ -21,6 +21,7 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/debug_annotation.h"
+#include "perfetto/tracing/output_context.h"
 #include "perfetto/tracing/trace_writer_base.h"
 #include "perfetto/tracing/track.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -121,7 +122,7 @@ class PERFETTO_EXPORT TrackEventInternal {
                                  const char* name,
                                  T&& value) {
     auto annotation = AddDebugAnnotation(event_ctx, name);
-    WriteDebugAnnotation(annotation, value);
+    Write(std::forward<T>(value), OutputContext::CreateForTest(annotation));
   }
 
   // If the given track hasn't been seen by the trace writer yet, write a
