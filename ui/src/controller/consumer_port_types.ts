@@ -24,6 +24,8 @@ export interface EnableTracingResponse extends
     Typed, perfetto.protos.IEnableTracingResponse {}
 export interface GetTraceStatsResponse extends
     Typed, perfetto.protos.IGetTraceStatsResponse {}
+export interface DisableTracingResponse extends
+    Typed, perfetto.protos.IDisableTracingResponse {}
 export interface GetCategoriesResponse extends Typed {}
 
 export type ConsumerPortResponse = EnableTracingResponse|ReadBuffersResponse|
@@ -36,6 +38,11 @@ export function isReadBuffersResponse(obj: Typed): obj is ReadBuffersResponse {
 export function isEnableTracingResponse(obj: Typed):
     obj is EnableTracingResponse {
   return obj.type === 'EnableTracingResponse';
+}
+
+export function isDisableTracingResponse(obj: Typed):
+    obj is DisableTracingResponse {
+  return obj.type === 'DisableTracingResponse';
 }
 
 export function isGetTraceStatsResponse(obj: Typed):

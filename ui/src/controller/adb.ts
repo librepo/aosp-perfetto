@@ -81,6 +81,10 @@ export class AdbOverWebUsb implements Adb {
     protocolCode: 1    // Adb protocol
   };
 
+  isDisconnected() {
+    return this.state === AdbState.DISCONNECTED;
+  }
+
   async findDevice() {
     if (!('usb' in navigator)) {
       throw new Error('WebUSB not supported by the browser (requires HTTPS)');
@@ -132,6 +136,7 @@ export class AdbOverWebUsb implements Adb {
 
     // This will start a message handler loop.
     this.receiveDeviceMessages();
+
     // The promise will be resolved after the handshake.
     return new Promise<void>((resolve, _) => this.onConnected = resolve);
   }
@@ -143,6 +148,7 @@ export class AdbOverWebUsb implements Adb {
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
+    await this.dev.close();
     this.dev = undefined;
   }
 
@@ -186,15 +192,15 @@ export class AdbOverWebUsb implements Adb {
   }
 
   receiveDeviceMessages() {
+    if (this.state === AdbState.DISCONNECTED) return;
     this.recv()
         .then(msg => {
           this.onMessage(msg);
           this.receiveDeviceMessages();
         })
         .catch(e => {
-          // Ignore error with "DEVICE_NOT_SET_ERROR" message since it is always
-          // thrown after the device disconnects.
-          if (e.message !== DEVICE_NOT_SET_ERROR) {
+          // Ignore errors after the device has disconnected.
+          if (this.state !== AdbState.DISCONNECTED) {
             console.error(`Exception in recv: ${e.name}. error: ${e.message}`);
           }
           this.disconnect();
@@ -218,7 +224,11 @@ export class AdbOverWebUsb implements Adb {
                ].indexOf(msg.cmd) >= 0) {
       const stream = this.streams.get(msg.arg1);
       if (!stream) {
-        console.warn(`Received message ${msg} for unknown stream ${msg.arg1}`);
+        // A CLSE message for an unknown stream can safely be ignored.
+        if (msg.cmd !== 'CLSE') {
+          console.warn(
+              `Received message ${msg} for unknown stream ${msg.arg1}`);
+        }
         return;
       }
       stream.onMessage(msg);
@@ -423,7 +433,6 @@ export class AdbStreamImpl implements AdbStream {
           this.writeQueue.length} queued messages due to stream closing.`);
       this.writeQueue = [];
     }
-
     this.adb.send('CLSE', this.localStreamId, this.remoteStreamId);
   }
 

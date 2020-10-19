@@ -43,7 +43,6 @@ export class AdbConsumerPort extends AdbBaseConsumerPort {
   async invoke(method: string, params: Uint8Array) {
     // ADB connection & authentication is handled by the superclass.
     console.assert(this.state === AdbAuthState.CONNECTED);
-
     switch (method) {
       case 'EnableTracing':
         this.enableTracing(params);
@@ -131,6 +130,7 @@ export class AdbConsumerPort extends AdbBaseConsumerPort {
   }
 
   async disableTracing() {
+    this.sendMessage({type: 'DisableTracingResponse'});
     if (!this.recordShell) return;
     try {
       // We are not using 'pidof perfetto' so that we can use more filters. 'ps
