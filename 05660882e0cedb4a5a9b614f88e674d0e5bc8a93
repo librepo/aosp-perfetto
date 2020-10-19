@@ -16,6 +16,29 @@
       "message": "Quick comments on your questions, I can take a closer look again on Monday if you\u0027d like or after you updated the code based on the answers below - let me know 😊",
       "revId": "05660882e0cedb4a5a9b614f88e674d0e5bc8a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e37f243_86e19462",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:54:49Z",
+      "side": 1,
+      "message": "While you\u0027re here, would you mind moving these into base/string_utils.cc, next to IntToHexString(): https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/base/string_utils.cc;l\u003d131\n\nI\u0027d name them Int64ToHexString / Uint64ToHexString and use the same std::string allocation \u0026 resizing mechanism that IntToHexString() uses.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "05660882e0cedb4a5a9b614f88e674d0e5bc8a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
