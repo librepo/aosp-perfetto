@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "8bd7da555f9387062ff8731b9bf30bec7f341963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e4a455_20944e1b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T10:41:12Z",
+      "side": 1,
+      "message": "would a raw pointer be enough here?",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 65
+      },
+      "revId": "8bd7da555f9387062ff8731b9bf30bec7f341963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cf1f4f_4c5f52a1",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T10:41:12Z",
+      "side": 1,
+      "message": "I presume this means you decided std::shared_ptr is low overhead enough to fit here? (as opposed to some custom single-thread refcounted pointer thing)",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "8bd7da555f9387062ff8731b9bf30bec7f341963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
