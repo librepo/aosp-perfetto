@@ -1,0 +1,520 @@
+/*
+ * Copyright (C) 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef INCLUDE_PERFETTO_TRACING_OUTPUT_CONTEXT_H_
+#define INCLUDE_PERFETTO_TRACING_OUTPUT_CONTEXT_H_
+
+#include "perfetto/base/compiler.h"
+#include "perfetto/base/export.h"
+#include "perfetto/base/template_util.h"
+#include "perfetto/tracing/output_context_forward.h"
+#include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
+
+#include <ostream>
+#include <sstream>
+#include <type_traits>
+#include <utility>
+
+namespace perfetto {
+
+class DebugAnnotation;
+
+// Type-safe helper to fill DebugAnnotation protos in a user-friendly way.
+// Allows easy composition of user-defined types.
+// - Foo::ConvertToTraceFormat(OutputContext) const
+// - perfetto::TraceFormatTraits<T>::Convert(T value, OutputContext);
+//
+// Examples:
+//
+// template <class T>
+// TraceFormatTraits<std::optional<T>>::Convert(
+//    const std::optional<T>& value, OutputContext context) {
+//  if (!value) {
+//    std::move(context).WritePointer(nullptr);
+//    return;
+//  }
+//  perfetto::Write(*value, std::move(context));
+// }
+//
+// template <class T>
+// TraceFormatTraits<std::vector<T>>::Convert(
+//    const std::array<T>& value, OutputContext context) {
+//  auto array = std::move(context).WriteArray();
+//  for (const auto& item: value) {
+//    array_scope.Append(item);
+//  }
+// }
+//
+// class Foo {
+//   void ConvertToTraceFormat(OutputContext context) const {
+//     auto dict = std::move(context).WriteDictionary();
+//     dict->Set("key", 42);
+//     dict->Set("foo", "bar");
+//     dict->Set("member", member_);
+//   }
+// }
+//
+// After definiting a conversion method, the object can be used directly as a
+// TRACE_EVENT argument: Foo foo; TRACE_EVENT("cat", "Event", "arg", foo);
+class PERFETTO_EXPORT OutputContext {
+ public:
+  OutputContext(const OutputContext&) = delete;
+  OutputContext& operator=(const OutputContext&) = delete;
+  OutputContext& operator=(OutputContext&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
+  OutputContext(OutputContext&&) = default;
+  ~OutputContext() = default;
+#else
+  OutputContext(OutputContext&&);
+  ~OutputContext();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+  void WriteInteger(int64_t value) &&;
+  void WriteUnsignedInteger(uint64_t value) &&;
+  void WriteDouble(double value) &&;
+  void WriteBoolean(bool value) &&;
+  void WriteString(const char*) &&;
+  void WriteString(const char*, size_t len) &&;
+  void WriteString(const std::string&) &&;
+  void WritePointer(const void* value) &&;
+
+  // Rules for writing nested dictionaries and arrays:
+  // - Only one scope (ArrayScope, DictionaryScope or OutputContext) can be
+  // active at the same time. It's only allowed to call methods on the active
+  // scope.
+  // - When a scope creates a nested scope, the new scope becomes active.
+  // - When a scope is destroyed, it's parent scope becomes active again.
+  //
+  // Typically users will have to create a scope only at the beginning of a
+  // conversion function and this scope should be destroyed at the end of it.
+  // ArrayScope::Append and DictionaryScope::Add create, write and complete
+  // inner scopes automatically.
+
+  // Scope which allows multiple values to be appended.
+  class ArrayScope;
+  ArrayScope WriteArray() && PERFETTO_WARN_UNUSED_RESULT;
+
+  // Scope which allows multiple key-value pairs to be added.
+  class DictionaryScope;
+  DictionaryScope WriteDictionary() && PERFETTO_WARN_UNUSED_RESULT;
+
+  class ArrayScope {
+   public:
+    ArrayScope(const ArrayScope&) = delete;
+    ArrayScope& operator=(const ArrayScope&) = delete;
+    ArrayScope& operator=(ArrayScope&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
+    ArrayScope(ArrayScope&&) = default;
+    ~ArrayScope() { value_->Finalize(); }
+#else
+    ArrayScope(ArrayScope&&);
+    ~ArrayScope();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+    OutputContext AppendItem();
+
+    template <class T>
+    void Append(const T& value) {
+      Write(value, AppendItem());
+    }
+
+    DictionaryScope AppendDictionary() PERFETTO_WARN_UNUSED_RESULT;
+    ArrayScope AppendArray();
+
+   private:
+    friend class OutputContext;
+
+#if !PERFETTO_DCHECK_IS_ON()
+    inline explicit ArrayScope(
+        protos::pbzero::DebugAnnotation::NestedValue* value)
+        : value_(value) {}
+#else
+    ArrayScope(protos::pbzero::DebugAnnotation::NestedValue* value,
+               bool* parent_is_active);
+    void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+    protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+    bool is_active_ = true;
+    bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
+  };
+
+  class DictionaryScope {
+   public:
+    DictionaryScope(const DictionaryScope&) = delete;
+    DictionaryScope& operator=(const DictionaryScope&) = delete;
+    DictionaryScope& operator=(DictionaryScope&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
+    DictionaryScope(DictionaryScope&&) = default;
+    ~DictionaryScope() { value_->Finalize(); }
+#else
+    DictionaryScope(DictionaryScope&&);
+    ~DictionaryScope();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+    OutputContext AddItem(const char* key);
+    OutputContext AddItemWithCopiedName(const std::string& key);
+
+    template <class T>
+    void Add(const char* key, const T& value) {
+      Write(value, AddItem(key));
+    }
+
+    template <class T>
+    void AddWithCopiedName(const std::string& key, const T& value) {
+      Write(value, AddItemWithCopiedName(key));
+    }
+
+    DictionaryScope AddDictionary(const char* key);
+    ArrayScope AddArray(const char* key);
+
+    DictionaryScope AddDictionaryWithCopiedName(const std::string& key);
+    ArrayScope AddArrayWithCopiedName(const std::string& key);
+
+   private:
+    friend class OutputContext;
+
+#if !PERFETTO_DCHECK_IS_ON()
+    inline explicit DictionaryScope(
+        protos::pbzero::DebugAnnotation::NestedValue* value)
+        : value_(value) {}
+#else
+    DictionaryScope(protos::pbzero::DebugAnnotation::NestedValue* value,
+                    bool* parent_is_active);
+    void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+    protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+    bool is_active_ = true;
+    bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
+  };
+
+  static OutputContext CreateForTest(protos::pbzero::DebugAnnotation*);
+
+ private:
+#if !PERFETTO_DCHECK_IS_ON()
+  inline explicit OutputContext(protos::pbzero::DebugAnnotation* root_context)
+      : root_context_(root_context) {}
+  inline explicit OutputContext(
+      protos::pbzero::DebugAnnotation::NestedValue* nested_context)
+      : nested_context_(nested_context) {}
+#else
+  OutputContext(protos::pbzero::DebugAnnotation*, bool* parent_is_active);
+  OutputContext(protos::pbzero::DebugAnnotation::NestedValue*,
+                bool* parent_is_active);
+  void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
+
+  // Temporary support for perfetto::DebugAnnotation.
+  // TODO(altimin): Convert v8 to use OutputContext directly and delete it.
+  friend class DebugAnnotation;
+
+  // Only one of them can be null.
+  // TODO(altimin): replace DebugAnnotation with something that doesn't require
+  // this duplication.
+  protos::pbzero::DebugAnnotation* root_context_ = nullptr;
+  protos::pbzero::DebugAnnotation::NestedValue* nested_context_ = nullptr;
+
+#if PERFETTO_DCHECK_IS_ON()
+  bool is_active_ = true;
+  bool* const parent_is_active_ = nullptr;
+#endif  // PERFETTO_DCHECK_IS_ON()
+};
+
+// Forward-declare write support checker to allow it to be used when matching.
+template <class T, class ResultType = void, class = void>
+struct check_write_support;
+
+namespace internal {
+
+// SFINAE helpers for finding a right overload to convert a given class to
+// trace-friendly form.
+
+constexpr int kMaxWriteImplPriority = 5;
+
+// If T has ConvertToTraceFormat member function, call it.
+template <typename T>
+decltype(std::declval<T>().ConvertToTraceFormat(std::declval<OutputContext>()),
+         void())
+WriteImpl(base::priority_tag<5>, T&& value, OutputContext context) {
+  value.ConvertToTraceFormat(std::move(context));
+}
+
+// If base::trace_event::TraceFormatTraits::ConvertToTraceFormat(const T&,
+// OutputContext) is available, use it.
+template <typename T>
+decltype(TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::Convert(
+             std::declval<T>(),
+             std::declval<OutputContext>()),
+         void())
+WriteImpl(base::priority_tag<4>, T&& value, OutputContext context) {
+  TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::Convert(
+      std::forward<T>(value), std::move(context));
+}
+
+// If T has operator(), which takes OutputContext, use it.
+// Very useful for lambda resolutions.
+template <typename T>
+decltype(std::declval<T>()(std::declval<OutputContext>()), void())
+WriteImpl(base::priority_tag<3>, T&& value, OutputContext context) {
+  std::forward<T>(value)(std::move(context));
+}
+
+// If T is a container with tracing support, use it.
+template <typename T>
+typename std::enable_if<check_write_support<base::remove_cvref_t<
+    base::decay_t<decltype(*std::begin(std::declval<T>()))>>>::value>::type
+WriteImpl(base::priority_tag<2>, const T& value, OutputContext context) {
+  auto array = std::move(context).WriteArray();
+  for (const auto& item : value) {
+    array.Append(item);
+  }
+}
+
+// Use |T::operator<<| if applicable.
+//
+// However, do not use it for std::unique_ptr, which uses it to output raw value
+// of a pointer, which is most often is not the right thing to do. In rare cases
+// when a raw value of the pointer is needed, users should
+// explicitly convert the pointer to void* before passing to TRACE_EVENT or
+// DictionaryScope::Add or ArrayScope::Append to prevent accidental loss of data
+// for classes which do not support being written into a trace.
+template <typename T>
+decltype(operator<<(std::declval<std::ostream&>(), std::declval<T>()),
+         std::declval<typename std::enable_if<
+             !base::is_specialization<T, std::unique_ptr>::value>::type>(),
+         void())
+WriteImpl(base::priority_tag<1>, T&& value, OutputContext context) {
+  std::stringstream ss;
+  ss << value;
+  std::move(context).WriteString(ss.str());
+}
+
+// std::underlying_type can't be used with non-enum types, so we need this
+// indirection.
+template <typename T, bool = std::is_enum<T>::value>
+struct safe_underlying_type {
+  using type = typename std::underlying_type<T>::type;
+};
+
+template <typename T>
+struct safe_underlying_type<T, false> {
+  using type = T;
+};
+
+}  // namespace internal
+
+template <class T>
+struct HasWriteSupport;
+
+template <class T>
+void Write(T&& value, OutputContext context) {
+  static_assert(HasWriteSupport<T>::value, R"(
+    The provided type (passed to TRACE_EVENT argument / DictionaryScope::Add / ArrayScope::Append) does not support being written in a trace format.
+
+    Please use one of these two ways to specify how a given object should be written into a trace: 
+    - Define `T::ConvertToTraceFormat(perfetto::OutputContext) const` method.
+      Note: const is optional, but strongly recommended: otherwise Write() will fail when called on a const T&. If you have defined this method and this assert fails for you, that's probably the reason. 
+    - Override `::perfetto::TraceFormatTraits<T>` struct and define `static void Convert(perfetto::OutputContext, const T& value)` in it.
+      Similar to above, const reference is optional, but recommended.
+      Another common mistake is to forget to mark `Convert` method is static.
+    
+    Write() also supports a few composite types (for example, iterables), however they are supported only when the underlying type(s) can be written into a trace. 
+
+    Before adding your own converter, ensure that one doesn't exist already and just wasn't included by the given translation unit. Perfetto contains perfetto/tracing/standard_trace_converters.h with support for a few STL types like maps and std::bitmap, it's possible that your project also has one.
+  )");
+  // Should be kept in sync with check_write_support_t!
+  internal::WriteImpl(base::priority_tag<internal::kMaxWriteImplPriority>(),
+                      std::forward<T>(value), std::move(context));
+}
+
+template <class T>
+typename std::enable_if<HasWriteSupport<T>::value>::type
+WriteWithFallback(T&& value, OutputContext context, std::string) {
+  Write(std::forward<T>(value), std::move(context));
+}
+
+template <class T>
+typename std::enable_if<!HasWriteSupport<T>::value>::type
+WriteWithFallback(T&&, OutputContext context, std::string fallback) {
+  std::move(context).WriteString(fallback);
+}
+
+// Helper macros to determine if a given type has perfetto::Write support.
+// These macros will fail to resolve if the class does not have it support,
+// so they are useful in SFINAE and in producing helpful compiler results.
+template <class T, class Result = void>
+using check_write_support_t = decltype(
+    internal::WriteImpl(
+        std::declval<base::priority_tag<internal::kMaxWriteImplPriority>>(),
+        std::declval<T>(),
+        std::declval<OutputContext>()),
+    std::declval<Result>());
+
+template <class T, class Result>
+struct check_write_support<T, Result, check_write_support_t<T, Result>> {
+  static constexpr bool value = true;
+  using type = Result;
+};
+
+#if defined(__cpp_variable_templates)
+template <class T>
+constexpr bool check_write_support_v =
+    std::is_same<check_write_support_t<T, void>, void>::value;
+#endif
+
+// Helper class to check if a given type has perfetto::Write support.
+// This template will always resolve (with |value| being set to either true or
+// false depending on presence of the support, so this macro is useful in the
+// situation when you want to e.g. OR the result with some other conditions.
+//
+// In this case, compiler will not give you the full deduction chain, so, for
+// example, use check_write_support_v for writing positive static_asserts and
+// HasWriteSupport for writing negative.
+template <class T>
+struct HasWriteSupport {
+  struct Yes {};
+  struct No {};
+
+  template <typename V>
+  static Yes check(check_write_support_t<V, int>);
+  template <typename V>
+  static No check(char);
+
+ public:
+  static constexpr bool value = std::is_same<Yes, decltype(check<T>(0))>::value;
+};
+
+// ConvertToTraceFormat implementations for primitive types.
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_integral<T>::value &&
+                            !std::is_same<T, bool>::value &&
+                            std::is_signed<T>::value>::type> {
+  inline static void Convert(T value, OutputContext context) {
+    std::move(context).WriteInteger(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_integral<T>::value &&
+                            !std::is_same<T, bool>::value &&
+                            std::is_unsigned<T>::value>::type> {
+  inline static void Convert(T value, OutputContext context) {
+    std::move(context).WriteUnsignedInteger(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<bool> {
+  inline static void Convert(bool value, OutputContext context) {
+    std::move(context).WriteBoolean(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_floating_point<T>::value>::type> {
+  inline static void Convert(T value, OutputContext context) {
+    std::move(context).WriteDouble(static_cast<double>(value));
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<
+        std::is_enum<T>::value &&
+        std::is_signed<
+            typename internal::safe_underlying_type<T>::type>::value>::type> {
+  inline static void Convert(T value, OutputContext context) {
+    std::move(context).WriteInteger(static_cast<int64_t>(value));
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<
+        std::is_enum<T>::value &&
+        std::is_unsigned<
+            typename internal::safe_underlying_type<T>::type>::value>::type> {
+  inline static void Convert(T value, OutputContext context) {
+    std::move(context).WriteUnsignedInteger(static_cast<uint64_t>(value));
+  }
+};
+
+template <>
+struct TraceFormatTraits<const char*> {
+  inline static void Convert(const char* value, OutputContext context) {
+    std::move(context).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<std::string> {
+  inline static void Convert(const std::string& value, OutputContext context) {
+    std::move(context).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<void*> {
+  inline static void Convert(const void* value, OutputContext context) {
+    std::move(context).WritePointer(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<std::unique_ptr<T>, check_write_support_t<T*>> {
+  inline static void Convert(const std::unique_ptr<T>& value,
+                             OutputContext context) {
+    Write(value.get(), std::move(context));
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<T*, check_write_support_t<base::remove_cvref_t<T>>> {
+  inline static void Convert(T* value, OutputContext context) {
+    if (!value) {
+      std::move(context).WritePointer(nullptr);
+      return;
+    }
+    Write(*value, std::move(context));
+  }
+};
+
+template <>
+struct TraceFormatTraits<nullptr_t> {
+  inline static void Convert(nullptr_t, OutputContext context) {
+    std::move(context).WritePointer(nullptr);
+  }
+};
+
+}  // namespace perfetto
+
+#endif  // INCLUDE_PERFETTO_TRACING_OUTPUT_CONTEXT_H_

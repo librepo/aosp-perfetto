@@ -41,6 +41,8 @@ source_set("tracing") {
     "internal/track_event_internal.h",
     "internal/track_event_macros.h",
     "locked_handle.h",
+    "output_context.h",
+    "output_context_forward.h",
     "platform.h",
     "trace_writer_base.h",
     "tracing.h",
