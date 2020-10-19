@@ -200,8 +200,14 @@ export class SearchController extends Controller<'main'> {
       }
       if (track.kind === 'ChromeSliceTrack' ||
           track.kind === 'AsyncSliceTrack') {
-        engineTrackIdToTrackId.set(
-            (track.config as {trackId: number}).trackId, track.id);
+        const config = (track.config as {trackId: number, trackIds: number[]});
+        if (config.trackIds != null) {
+          for (const trackId of config.trackIds) {
+            engineTrackIdToTrackId.set(trackId, track.id);
+          }
+        } else {
+          engineTrackIdToTrackId.set(config.trackId, track.id);
+        }
         continue;
       }
     }
