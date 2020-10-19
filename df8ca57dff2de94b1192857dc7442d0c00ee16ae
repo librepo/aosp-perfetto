@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b24dab_c5cd6807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "Neat. This lgtm, modulo adding some tests :)\n\nSid might want to have another look too.",
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21371bc9_43ae6bfe",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_module.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a61721_f04c2e7f",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "you shouldn\u0027t need this cast anymore 😊",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 40
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17355e13_4ed94186",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "Let\u0027s intern these at construction similar to level_of_detail_ids_, i.e. have a:\n\n  unit_ids_{{context_-\u003estorage-\u003eInternString(\"objects\"),\n             context_-\u003estorage-\u003eInternString(\"bytes\")}}\n\nthen we should be able to do instead of the switch:\n\n  if (entry.second.units \u003c unit_ids_.size()) {\n    args.AddArg(context_-\u003estorage-\u003eInternString(\n                    base::StringView(entry.first + \".unit\")),\n                Variadic::String(unit_ids_[entry.second.units]));\n  }",
+      "range": {
+        "startLine": 198,
+        "startChar": 43,
+        "endLine": 199,
+        "endChar": 69
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c628782_38d919dc",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "nit: objects",
+      "range": {
+        "startLine": 199,
+        "startChar": 60,
+        "endLine": 199,
+        "endChar": 66
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c12a5f_3ecacab0",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "add comment above the if:\n// Skip emitting the root node into the tables - it is not a real node.",
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641ecf83_d740287a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "maybe instead:\n\n  if (!child_path.empty())\n    child_path +\u003d \"/\";\n  child_path +\u003d name_and_child.first;",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b5f085_2a4b0cf9",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "nit: /*parent_node_id\u003d*/node_id\n(to clarify that this is the id of the parent that we\u0027re passing here)",
+      "range": {
+        "startLine": 249,
+        "startChar": 42,
+        "endLine": 249,
+        "endChar": 49
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe34c81_f9e476eb",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "Let\u0027s move this into \"private:\" as well",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a66f8b_01dea592",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "typo: Recursively",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4ac304_00258c83",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "Let\u0027s use base::Optional\u003cMemorySnapshotNodeId\u003e in the method signatures (see comment in trace_storage.h).",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6807c996_079f9047",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "nit: empty line before members block",
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878221b6_685487e7",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-19T08:36:28Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer if this stayed a simple alias for tables::MemorySnapshotNodeTable::Id.\n\nWe can use\n  base::Optional\u003cMemorySnapshotNodeId\u003e\n\nin the method signatures instead. - That way, it\u0027s clear that the argument can be nullopt.",
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
