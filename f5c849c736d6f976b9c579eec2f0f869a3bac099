@@ -16,6 +16,230 @@
       "message": "Hey,\n\nThere a few smaller things missing:\n- std::unique_ptr support\n- TRACE_EVENT([\u0026](OutputContext){}) support\n- support for a few standard containers\n- a way to dump DebugAnnotation into JSON and test it.\n- a better name than OutputContext\n\nBut overall I think it\u0027s in a shape where a meaningful review can start. Please take a look :)  ",
       "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b862924_d66683fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "Exciting! Mostly looked at the tests/API so far.",
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee8196e_3783a56f",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "Is this going to be commonly useful elsewhere? It seems simple enough that we can define it where it\u0027s needed instead of in base.",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8e2954_b7c12965",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "I guess this is still WIP, but here\u0027s a reminder to switch this to production code.",
+      "range": {
+        "startLine": 125,
+        "startChar": 49,
+        "endLine": 125,
+        "endChar": 62
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2267cd08_8859a2f5",
+        "filename": "include/perfetto/tracing/output_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "nit: dedupe with debug_annotation.h?",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 27
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e37d549_eaaf49ce",
+        "filename": "include/perfetto/tracing/output_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "It feels like most of these could be plain overloaded functions with standard C++ rules for selecting the most appropriate one. Maybe we only need more fancy templates for the custom conversion operators?",
+      "range": {
+        "startLine": 284,
+        "startChar": 23,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f83c79_f50b2dc9",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure why we need both AddItem and Add? Could we unify the two somehow? (Random idea: Add() could take lambda if you need to do something fancier than just passing a value).",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dfbce4f_c97dfc4e",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "We seem to be using write/add somewhat inconsistently. Are these actually different things or could we use the same term for both operations?",
+      "range": {
+        "startLine": 40,
+        "startChar": 60,
+        "endLine": 40,
+        "endChar": 65
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab9f2350_1261f07a",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "Unused on purpose? I\u0027d expect a build error if you try to trace something like this. Is that right?",
+      "range": {
+        "startLine": 146,
+        "startChar": 6,
+        "endLine": 146,
+        "endChar": 19
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df914c9a_13812430",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "Can we make perfetto::DebugAnnotation work here automatically?",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0578b9b1_679ba0db",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-20T12:00:44Z",
+      "side": 1,
+      "message": "What for?",
+      "range": {
+        "startLine": 191,
+        "startChar": 5,
+        "endLine": 191,
+        "endChar": 16
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
