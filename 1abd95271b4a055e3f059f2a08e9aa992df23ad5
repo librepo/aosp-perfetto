@@ -403,6 +403,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b83f2d95_b52fcd54",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-20T10:53:41Z",
+      "side": 1,
+      "message": "I think you\u0027ll have to go through all processes from process_table. The reason for this is that the trace may contain only the OS dump (i.e. the ProcessStats and SmapsPacket) for the process, but not the chrome dump (i.e. the MemoryTrackerSnapshot): https://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/memory_instrumentation/queued_request_dispatcher.cc;l\u003d519;drc\u003d929e790ad17a54008b3dac86cbe30751c968c2ce;bpv\u003d1;bpt\u003d1\n\nIn that case, you would end up without an entry for the process in process_memory_snapshot_table.",
+      "parentUuid": "7cdf82c9_1c19bba9",
+      "range": {
+        "startLine": 1382,
+        "startChar": 38,
+        "endLine": 1382,
+        "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf999e8e_e2336d16",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
