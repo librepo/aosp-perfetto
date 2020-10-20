@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2554e0b_846ddf92",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-20T17:47:23Z",
+      "side": 1,
+      "message": "Note to taylori@ because F comes before S and we just use a string as a key, this tab shows up first if you highlight an area that contains flows (it doesn\u0027t show up if the area has no flows).\n\nI think this might be okay since people might want to turn flow events on, but I could also see it get in the way if they wanted the slice aggregation as the default.\n\nThoughts?",
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca92fd92_b2949f7e",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-20T17:47:23Z",
+      "side": 1,
+      "message": "Add a comment here that just calls out the fact that in v1 flows have their own categories, and probably also to reduce nesting we can instead do\n\n```\nif (flow.category) {\n  // v1 flows had explicit categories so we don\u0027t need to check the begin and ends.\n  categories.push(...flow.category.split(\u0027,\u0027));\n  return categories;\n}\n...\n```",
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4853ee_430b1f4a",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-20T17:47:23Z",
+      "side": 1,
+      "message": "Maybe like \"Show (WARNING: Performance may suffer)\"\n\nJust to call out at the moment that they should expect this to slow the UI down a bit if they have this turned on and select a large area.",
+      "range": {
+        "startLine": 113,
+        "startChar": 72,
+        "endLine": 113,
+        "endChar": 76
+      },
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd5a20e_bf6faf39",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-20T17:47:23Z",
+      "side": 1,
+      "message": "I never remember when we should use scheduleFullRedraw and scheduleRedraw?",
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557570da_11327f07",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-20T17:47:23Z",
+      "side": 1,
+      "message": "Lets make some constant variables for 210 and 10 here, so its clear like.\n\nAREA_FLOW_HUE \u003d 210;\nSELECTED_FLOW_HUE \u003d 10;",
+      "range": {
+        "startLine": 153,
+        "startChar": 41,
+        "endLine": 153,
+        "endChar": 44
+      },
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
