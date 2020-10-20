@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a2ae0a_81ea1d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2020-10-20T19:47:31Z",
+      "side": 1,
+      "message": "Hi guys, I\u0027ve added an opt-in for this functionality, as requested. I discussed with Primiano and Sami offline and agreed to do this via another method on the SharedMemoryArbiter (in addition to the method called to indicate that direct patching is supported by the service). Once these patches land, I will turn these knobs in the chrome producers in https://chromium-review.googlesource.com/c/chromium/src/+/2149648. PTAL, thanks!",
+      "revId": "34c8d32bb1c1aee4fcf1a1d4c9017a09d496d37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
