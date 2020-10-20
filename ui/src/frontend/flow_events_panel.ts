@@ -16,9 +16,23 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 
-import {globals} from './globals';
+import {Flow, globals} from './globals';
 import {Panel, PanelSize} from './panel';
 import {findUiTrackId} from './scroll_helper';
+
+export const ALL_CATEGORIES = '_all_';
+
+export function getFlowCategories(flow: Flow): string[] {
+  const categories: string[] = [];
+  if (flow.category) {
+    categories.push(...flow.category.split(','));
+  } else {
+    const beginCats = flow.begin.sliceCategory.split(',');
+    const endCats = flow.end.sliceCategory.split(',');
+    categories.push(...new Set([...beginCats, ...endCats]));
+  }
+  return categories;
+}
 
 export class FlowEventsPanel extends Panel {
   view() {
@@ -81,6 +95,77 @@ export class FlowEventsPanel extends Panel {
 
     return m('.details-panel', [
       m('.details-panel-heading', m('h2', `Flow events`)),
+      m('.flow-events-table', m('table.half-width', rows))
+    ]);
+  }
+
+  renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}
+}
+
+export class FlowEventsAreaSelectedPanel extends Panel {
+  view() {
+    const selection = globals.state.currentSelection;
+    if (!selection || selection.kind !== 'AREA') {
+      return;
+    }
+
+    const columns =
+        [m('th', 'Flow Category'), m('th', 'Number of flows'), m('th', 'Show')];
+
+    const rows = [m('tr', columns)];
+
+    const map = new Map<string, number>();
+
+    globals.selectedFlows.forEach(flow => {
+      const categories = getFlowCategories(flow);
+      categories.forEach(cat => {
+        if (!map.has(cat)) {
+          map.set(cat, 0);
+        }
+        map.set(cat, map.get(cat)! + 1);
+      });
+    });
+
+    rows.push(m('tr.sum', [
+      m('td.sum-data', 'All'),
+      m('td.sum-data', globals.selectedFlows.length),
+      m('td.sum-data', m('input[type=checkbox]', {
+          checked: globals.visibleFlowCategories.get(ALL_CATEGORIES),
+          oninput: (ev: InputEvent) => {
+            const checked = (ev.target as HTMLInputElement).checked;
+            if (!checked) {
+              globals.visibleFlowCategories.clear();
+            }
+            globals.visibleFlowCategories.set(ALL_CATEGORIES, checked);
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        }))
+    ]));
+
+    map.forEach((num, cat) => {
+      const data = [
+        m('td.flow-info', cat),
+        m('td.flow-info', num),
+        m('td.flow-info', m(`input[type=checkbox]`, {
+            checked: globals.visibleFlowCategories.get(cat) ||
+                globals.visibleFlowCategories.get(ALL_CATEGORIES),
+            oninput: (ev: InputEvent) => {
+              const checked = (ev.target as HTMLInputElement).checked;
+              if (!checked) {
+                globals.visibleFlowCategories.set(ALL_CATEGORIES, false);
+              }
+              globals.visibleFlowCategories.set(cat, checked);
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          }))
+      ];
+      rows.push(m('tr', data));
+    });
+
+
+
+    return m('.details-panel', [
+      m('.details-panel-heading', m('h2', `Selected flow events`)),
       m('.flow-events-table', m('table.half-width', rows))
     ]);
   }
