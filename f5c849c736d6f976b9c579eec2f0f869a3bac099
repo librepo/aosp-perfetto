@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d32016_5549a118",
+        "filename": "include/perfetto/tracing/output_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-20T22:41:06Z",
+      "side": 1,
+      "message": "My goal was actually to keep the Write / WriteImpl implementation as simple as possible so one can see all high-level paths in a glance.\n\nI was thinking about adding more overrides for primitive types for WriteImpl, but at the end decided that actually moving the core deciding logic simpler is the best option and support for primitive types is best served by traits.",
+      "parentUuid": "0e37d549_eaaf49ce",
+      "range": {
+        "startLine": 284,
+        "startChar": 23,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5f83c79_f50b2dc9",
         "filename": "src/tracing/output_context_unittest.cc",
         "patchSetId": 1
@@ -152,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48cff99a_b1d3adf4",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-20T22:41:06Z",
+      "side": 1,
+      "message": "AddItem is the low-level block which gives you the OutputContext.\n\nAdd is the high-level syntactic sugar around Write(AddItem(\"key\"), value).\n\nMost of the time users should just use Add. However, AddItem is also needed when a class has additional parameters when being written inside a trace:\n\nFoo::ConvertToTraceFormatWithSettings(OutputContext, bool value1, bool value2);\n\nvalue_-\u003eConvertToTraceFormatWithSettings(dict.AddItem(\u0027key\u0027), false, true);\n\nLambdas are already supported in the latest patch, but I wanted to allow creating OutputContext directly as well and it seems more straightforward for the case above.",
+      "parentUuid": "c5f83c79_f50b2dc9",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dfbce4f_c97dfc4e",
         "filename": "src/tracing/output_context_unittest.cc",
         "patchSetId": 1
@@ -163,6 +211,30 @@
       "writtenOn": "2020-10-20T12:00:44Z",
       "side": 1,
       "message": "We seem to be using write/add somewhat inconsistently. Are these actually different things or could we use the same term for both operations?",
+      "range": {
+        "startLine": 40,
+        "startChar": 60,
+        "endLine": 40,
+        "endChar": 65
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451895f5_e6ea3dd2",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-20T22:41:06Z",
+      "side": 1,
+      "message": "Yep, there are three different types of objects with different terminology:\nOutputContext (will probably become TracedValueWriter): has Write* methods (you write a single value to the writer).\nDictionaryScope: has Add* methods (you add items to dictionary)\nArrayScope: has Append* methods (you append items to dictionary)",
+      "parentUuid": "3dfbce4f_c97dfc4e",
       "range": {
         "startLine": 40,
         "startChar": 60,
@@ -209,6 +281,30 @@
       "writtenOn": "2020-10-20T12:00:44Z",
       "side": 1,
       "message": "Can we make perfetto::DebugAnnotation work here automatically?",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a851babf_03c1710d",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-20T22:41:06Z",
+      "side": 1,
+      "message": "Hm, not sure I understand what do you mean by \"make perfetto::DebugAnnotation work\" here. Could I ask for a clarification?",
+      "parentUuid": "df914c9a_13812430",
       "range": {
         "startLine": 151,
         "startChar": 7,
