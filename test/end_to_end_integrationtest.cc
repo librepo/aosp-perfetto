@@ -768,11 +768,22 @@ TEST_F(PerfettoCmdlineTest, NoSanitizers(InvalidCases)) {
   EXPECT_EQ(1, invalid_stop.Run(&stderr_));
   EXPECT_THAT(stderr_, HasSubstr("--stop is supported only in combination"));
 
+<<<<<<< TARGET BRANCH (e89906 Increase buffer size for Java Heap Prof CTS.)
   EXPECT_EQ(1, attach_and_config_1.Run(&stderr_));
   EXPECT_THAT(stderr_, HasSubstr("Cannot specify a trace config"));
+=======
+  EXPECT_EQ(1,
+            ExecPerfetto({"-c", "-", "--txt", "-o", "-", "--attach=foo"}, cfg));
+  EXPECT_THAT(stderr_, HasSubstr("trace config with "));
+>>>>>>> SOURCE BRANCH (82d42f Fix Perfetto CTS.)
 
+<<<<<<< TARGET BRANCH (e89906 Increase buffer size for Java Heap Prof CTS.)
   EXPECT_EQ(1, attach_and_config_2.Run(&stderr_));
   EXPECT_THAT(stderr_, HasSubstr("Cannot specify a trace config"));
+=======
+  EXPECT_EQ(1, ExecPerfetto({"-t", "2s", "-o", "-", "--attach=foo"}, cfg));
+  EXPECT_THAT(stderr_, HasSubstr("trace config with "));
+>>>>>>> SOURCE BRANCH (82d42f Fix Perfetto CTS.)
 
   EXPECT_EQ(1, attach_needs_argument.Run(&stderr_));
   EXPECT_THAT(stderr_, ContainsRegex("option.*--attach.*requires an argument"));
