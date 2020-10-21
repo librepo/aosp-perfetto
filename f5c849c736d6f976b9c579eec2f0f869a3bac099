@@ -317,6 +317,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb8e3f48_53008e51",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-21T17:04:57Z",
+      "side": 1,
+      "message": "I meant if a class implements DebugAnnotation, can it be added to a dictionary/list just by passing it as a parameter? (We might need to sort out the non-orthogonality problems in debug_annotation.proto first for this.)",
+      "parentUuid": "a851babf_03c1710d",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0578b9b1_679ba0db",
         "filename": "src/tracing/output_context_unittest.cc",
         "patchSetId": 1
