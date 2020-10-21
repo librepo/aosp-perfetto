@@ -16,6 +16,431 @@
       "message": "Hi all,\n\nI believe all comments (except change to timestamps in Chrome) are resolved, though I have one comment of my own :)",
       "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a68b0c_f7de3e8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "Nice work! Added a few more comments (mostly nits). How are you getting along with a diff test for this?",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2290cf_3e0605bc",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "mind filing a bug for this and referencing it\u0027s number here? 😊\n\n(also let\u0027s move the comment onto a new line)",
+      "range": {
+        "startLine": 1354,
+        "startChar": 58,
+        "endLine": 1354,
+        "endChar": 61
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd197ab_172b4385",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: move this out of the loop (since they are const) and replace \"auto\" with \"base::Optional\u003cStringId\u003e\" to clarify the type for the reader 😊",
+      "range": {
+        "startLine": 1372,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 71
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd36b652_348714e4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: no need for {} for if statements whose body + condition can fit on a single line each, i.e.:\n\n  if (..)\n    continue;",
+      "range": {
+        "startLine": 1387,
+        "startChar": 62,
+        "endLine": 1387,
+        "endChar": 63
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aecc9d1d_e5f01ad3",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "private_footprint_id \u0026\u0026 ..\n\n(otherwise this may match nullopt \u003d\u003d nullopt)",
+      "range": {
+        "startLine": 1391,
+        "startChar": 13,
+        "endLine": 1391,
+        "endChar": 14
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e43c93_6dd8d67b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "peak_resident_set_id \u0026\u0026 ..",
+      "range": {
+        "startLine": 1394,
+        "startChar": 19,
+        "endLine": 1394,
+        "endChar": 21
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6504735_edcfebff",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: no {}",
+      "range": {
+        "startLine": 1416,
+        "startChar": 55,
+        "endLine": 1416,
+        "endChar": 56
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dd141c_42ea0fe2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: no {}",
+      "range": {
+        "startLine": 1451,
+        "startChar": 47,
+        "endLine": 1451,
+        "endChar": 48
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adebc759_5f211c5d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: empty line bfore",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855a0142_f5c132d2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "Might be worth extracting this into a temporary \"snapshot_id\" variable (further up in the method).",
+      "range": {
+        "startLine": 1460,
+        "startChar": 12,
+        "endLine": 1460,
+        "endChar": 53
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad80aa2_9a08ebd0",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "Lets negate this to reduce indentation a little:\n\n  if (snapshot_id !\u003d process_snapshots.snapshot_id()[process_index].value)\n    continue;\n\n  ...",
+      "range": {
+        "startLine": 1460,
+        "startChar": 8,
+        "endLine": 1461,
+        "endChar": 65
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3a49e9_fca84b78",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "similarly, let\u0027s negate this and use \"continue\" to reduce indentation",
+      "range": {
+        "startLine": 1471,
+        "startChar": 12,
+        "endLine": 1472,
+        "endChar": 71
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc84e777_7ce9062d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "const char* (to avoid another copy)",
+      "range": {
+        "startLine": 1473,
+        "startChar": 14,
+        "endLine": 1473,
+        "endChar": 25
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba7e4e6_90fbf58c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: attribute_name",
+      "range": {
+        "startLine": 1491,
+        "startChar": 32,
+        "endLine": 1491,
+        "endChar": 42
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e1e668_7011c99f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "you may have to check if this exists first (just to be safe), i.e. something like\n\n  Json::Value unit \u003d (*node_args)[atrrs_name + \".unit\"];\n  if (unit.isNull())\n    unit \u003d \"unknown\";\n  AddAttributeToMemoryNode(.., unit.asString());\n\nor similar",
+      "range": {
+        "startLine": 1501,
+        "startChar": 39,
+        "endLine": 1501,
+        "endChar": 59
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4fab0f_5b26349c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "should source/target here also use base::Int64ToHexStringNoPrefix?",
+      "range": {
+        "startLine": 1521,
+        "startChar": 31,
+        "endLine": 1521,
+        "endChar": 45
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bec6ca_2a434095",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "How about:\n\n  Json::Value output \u003d event;\n  output[\"pid\"] \u003d pid;\n  output[\"tid\"] \u003d -1;",
+      "range": {
+        "startLine": 1576,
+        "startChar": 3,
+        "endLine": 1585,
+        "endChar": 50
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbf9fa6_3f7c6f01",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "nit: no need for {}",
+      "range": {
+        "startLine": 1620,
+        "startChar": 74,
+        "endLine": 1620,
+        "endChar": 75
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316ae144_3686a2db",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "Do we need this or can you just \"return 0;\" (similar for the return just above)? I think it might auto-convert.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 11,
+        "endLine": 1624,
+        "endChar": 22
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

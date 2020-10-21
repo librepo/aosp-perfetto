@@ -22,6 +22,30 @@
       },
       "revId": "9f7db416bb74f08ef8bff04f8d8e054331b880bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118853f8_a193c2a1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T16:26:24Z",
+      "side": 1,
+      "message": "Yup, I think you\u0027re right. We don\u0027t need it anymore, since you emit individual events for each process.",
+      "parentUuid": "165c1ef1_e00a8a41",
+      "range": {
+        "startLine": 1359,
+        "startChar": 6,
+        "endLine": 1361,
+        "endChar": 28
+      },
+      "revId": "9f7db416bb74f08ef8bff04f8d8e054331b880bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
