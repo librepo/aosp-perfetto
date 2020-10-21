@@ -138,6 +138,20 @@ std::string IntToHexString(uint32_t number) {
   return buf;
 }
 
+std::string Uint64ToHexString(uint64_t number) {
+  size_t max_size = 19;  // Max uint64 is 0xFFFFFFFFFFFFFFFF + 1 for null byte.
+  std::string buf;
+  buf.resize(max_size);
+  auto final_size = snprintf(&buf[0], max_size, "0x%lx", number);
+  PERFETTO_DCHECK(final_size >= 0);
+  buf.resize(static_cast<size_t>(final_size));  // Cuts off the final null byte.
+  return buf;
+}
+
+std::string Int64ToHexStringNoPrefix(int64_t number) {
+  return StripPrefix(Uint64ToHexString(static_cast<uint64_t>(number)), "0x");
+}
+
 std::string StripChars(const std::string& str,
                        const std::string& chars,
                        char replacement) {
