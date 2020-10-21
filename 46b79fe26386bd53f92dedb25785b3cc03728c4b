@@ -35,6 +35,57 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e77d654_c906c7f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T17:03:40Z",
+      "side": 1,
+      "message": "mostly looks good. I guess you still are working on the test for this, which will make it easier to check if something is different in the format.",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866c2776_c10e684c",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T17:03:40Z",
+      "side": 1,
+      "message": "can you just pass in uint64_t here?\nthe caller can choose to cast if needed.",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742cb987_62dc78e0",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T17:03:40Z",
+      "side": 1,
+      "message": "maybe move the implementation here, and add \"0x\" by calling this function?",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de2290cf_3e0605bc",
@@ -53,6 +104,29 @@
         "startChar": 58,
         "endLine": 1354,
         "endChar": 61
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfd664b_dfe4f070",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T17:03:40Z",
+      "side": 1,
+      "message": "sorry i meant \"crbug:1116359\"\nalso move comment to previous line instead of inline, when it is multi line.",
+      "range": {
+        "startLine": 1354,
+        "startChar": 59,
+        "endLine": 1354,
+        "endChar": 60
       },
       "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -169,6 +243,23 @@
         "endLine": 1416,
         "endChar": 56
       },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e0ecd5_243f48ad",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T17:03:40Z",
+      "side": 1,
+      "message": "i think you still need a timestamp check here?",
       "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
