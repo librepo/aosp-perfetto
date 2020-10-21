@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981d0708_234ccb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T15:45:51Z",
+      "side": 1,
+      "message": "lgtm from my side. thanks.",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bfaf0c9_c64161a2",
@@ -65,6 +82,46 @@
       "writtenOn": "2020-10-21T08:24:18Z",
       "side": 1,
       "message": "nit: empty line before",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7d2ba9_ebdf1ef4",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T15:45:51Z",
+      "side": 1,
+      "message": "can you move the methods to have the same order as the header file.",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9845a24a_c26fbf3e",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T15:45:51Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 19
+      },
       "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -128,6 +185,23 @@
         "endLine": 38,
         "endChar": 55
       },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1620b349_9d31dc41",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-10-21T15:45:51Z",
+      "side": 1,
+      "message": "nit: newline, and below too.",
       "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
