@@ -365,6 +365,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6d2c032_0d176578",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-21T17:24:48Z",
+      "side": 1,
+      "message": "Also, the backup/transition plan (included in this patch: https://android-review.googlesource.com/c/platform/external/perfetto/+/1464584/1/src/tracing/debug_annotation.cc) is to allow DebugAnnotations to be convertable, but only for root contexts.",
+      "parentUuid": "272365c4_cc54c6df",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0578b9b1_679ba0db",
         "filename": "src/tracing/output_context_unittest.cc",
         "patchSetId": 1
