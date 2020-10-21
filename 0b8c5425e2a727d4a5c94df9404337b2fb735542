@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4175a984_fc7ab793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2020-10-21T15:42:50Z",
+      "side": 1,
+      "message": "Cherry-pick of http://ag/q/topic:release-apex-rename+author:mast into AOSP.",
+      "revId": "0b8c5425e2a727d4a5c94df9404337b2fb735542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
