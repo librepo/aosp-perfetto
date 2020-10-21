@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac686493_b1deb0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-21T10:11:58Z",
+      "side": 1,
+      "message": "-\u003e hjd because lalit is ooo",
+      "revId": "f67c0a2c5533bd4d58e3c08557718ed35f8bc781",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
