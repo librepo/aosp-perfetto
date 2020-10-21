@@ -341,6 +341,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "272365c4_cc54c6df",
+        "filename": "src/tracing/output_context_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-21T17:19:26Z",
+      "side": 1,
+      "message": "(Chatted offline and clarified that we are talking about perfetto::DebugAnnotation C++ class here, not proto)\n\nThe only user of this is V8 and the plan is to remove this completely: https://chromium-review.googlesource.com/c/v8/v8/+/2489697",
+      "parentUuid": "cb8e3f48_53008e51",
+      "range": {
+        "startLine": 151,
+        "startChar": 7,
+        "endLine": 151,
+        "endChar": 24
+      },
+      "revId": "f5c849c736d6f976b9c579eec2f0f869a3bac099",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0578b9b1_679ba0db",
         "filename": "src/tracing/output_context_unittest.cc",
         "patchSetId": 1
