@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c3976a_4f1c6eec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-21T12:34:53Z",
+      "side": 1,
+      "message": "Hi all,\n\nI believe all comments (except change to timestamps in Chrome) are resolved, though I have one comment of my own :)",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

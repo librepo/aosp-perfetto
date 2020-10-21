@@ -425,6 +425,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3998554a_db9abd05",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-21T12:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83f2d95_b52fcd54",
+      "range": {
+        "startLine": 1382,
+        "startChar": 38,
+        "endLine": 1382,
+        "endChar": 52
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf999e8e_e2336d16",
@@ -486,6 +510,30 @@
       "side": 1,
       "message": "This ties back to the common above - we want to emit one event for each process.\n\ne.g.\nThe 1st event is for process A and specifies the pid, process_totals, and smaps for process A.\nThe 2nd event is for process B and specifies the pid, process_totals, and smaps for process B.\n...",
       "parentUuid": "9aebd8d0_c8c6e44d",
+      "range": {
+        "startLine": 1386,
+        "startChar": 12,
+        "endLine": 1386,
+        "endChar": 16
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6d6c37_63d3af15",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-21T12:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1f18bd7_3915f624",
       "range": {
         "startLine": 1386,
         "startChar": 12,
