@@ -544,6 +544,24 @@
       "parentUuid": "878221b6_685487e7",
       "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2e1814_82fcbaf8",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "Ah, I think you\u0027re referring to the \"using ConstBytes\" (see comment above).\n\nIt\u0027s fine to keep this MemorySnapshotNodeId alias as:\n\n  using MemorySnapshotNodeId \u003d tables::MemorySnapshotNodeTable::Id\n\nif you\u0027d like. Not necessary either though, so happy to keep as-is.",
+      "parentUuid": "db6908bd_3a2c51ec",
+      "revId": "df8ca57dff2de94b1192857dc7442d0c00ee16ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

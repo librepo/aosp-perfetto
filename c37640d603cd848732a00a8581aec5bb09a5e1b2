@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b77421_32481109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "Overall this lgtm with comments below addressed, modulo adding some tests. How are you getting along with that? 😊\n\nSid should probably also take another look, I might have missed something 😊",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfaf0c9_c64161a2",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a04510f_daebe08d",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense to me (sorry, didn\u0027t notice this earlier) - global_dump_id is not a UniqueTid.\n\nIt seems you\u0027re only using this for getting the right track_id later, which you can do another way (see comment below). So maybe we can just ignore global_dump_id entirely? (For JSON export, to reconstruct a \"global_dump_id\", we can use the index in the memory_snapshot_table instead - the ID will not be the same as in the proto, but it should remain unique, which is probably all we need.)",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f313cb25_e988d74b",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85664ac_e552ae57",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "nit: empty line before",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176ab50e_9a91bcb0",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "This would create a thread-specific track, but the memory snapshot is global (not specific to a thread or process). I think the easiest way to get a reasonable track here would be:\n\n  // For now, we use the existing global instant event track for chrome events,\n  // since memory dumps are global.\n  TrackId track_id \u003d\n      context_-\u003etrack_tracker-\u003eGetOrCreateLegacyChromeGlobalInstantTrack();\n\nThe alternative would be to create a separate track for memory dumps, i.e. add TrackTracker::GetOrCreateGlobalMemoryDumpTrack(), analogous to GetOrCreateLegacyChromeGlobalInstantTrack() but with a separate track.",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3aaa982_2864cc36",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T08:24:18Z",
+      "side": 1,
+      "message": "If you use it with the full namespace here, I think we could move the \"using ConstBytes..\" further down in the other \"private:\" section. 😊",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
