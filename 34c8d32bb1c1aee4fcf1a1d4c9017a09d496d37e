@@ -16,6 +16,69 @@
       "message": "Hi guys, I\u0027ve added an opt-in for this functionality, as requested. I discussed with Primiano and Sami offline and agreed to do this via another method on the SharedMemoryArbiter (in addition to the method called to indicate that direct patching is supported by the service). Once these patches land, I will turn these knobs in the chrome producers in https://chromium-review.googlesource.com/c/chromium/src/+/2149648. PTAL, thanks!",
       "revId": "34c8d32bb1c1aee4fcf1a1d4c9017a09d496d37e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5833f4_c5666568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T10:12:24Z",
+      "side": 1,
+      "message": "Neat! 😊",
+      "revId": "34c8d32bb1c1aee4fcf1a1d4c9017a09d496d37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e96b1c_055a6993",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T10:12:24Z",
+      "side": 1,
+      "message": "Do we need to check both flags here (and above), since we only set direct_patching_enabled_ to true if the latter is true?",
+      "range": {
+        "startLine": 322,
+        "startChar": 38,
+        "endLine": 322,
+        "endChar": 75
+      },
+      "revId": "34c8d32bb1c1aee4fcf1a1d4c9017a09d496d37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf30aab_94d8b992",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-21T10:12:24Z",
+      "side": 1,
+      "message": "Should this also be available outside testing for client lib embedders, or would they use the SMA method?",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "34c8d32bb1c1aee4fcf1a1d4c9017a09d496d37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
