@@ -2,3 +2,5 @@ Checks: android-cloexec-*,bugprone-*,google-explicit-constructor
 CheckOptions:
   - key:             bugprone-assert-side-effect.AssertMacros
     value:           'PERFETTO_DCHECK'
+  - key:             android-comparison-in-temp-failure-retry.RetryMacros
+    value:           'PERFETTO_EINTR,TEMP_FAILURE_RETRY'
