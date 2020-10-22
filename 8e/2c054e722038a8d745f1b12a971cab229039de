@@ -1,0 +1,9 @@
+Code-Review+2: Isabelle Taylor <taylori@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Hector Dearman <hjd@google.com>
+Submitted-at: Thu, 22 Oct 2020 17:23:55 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1470962
+Project: platform/external/perfetto
+Branch: refs/heads/master
