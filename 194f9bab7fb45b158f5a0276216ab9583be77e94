@@ -135,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76967a27_dcb2fccf",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-22T13:25:24Z",
+      "side": 1,
+      "message": "I see and because we\u0027re checking the checkboxes the dom has change.",
+      "parentUuid": "bab3061e_59c89c59",
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557570da_11327f07",
