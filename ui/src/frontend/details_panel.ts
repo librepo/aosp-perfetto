@@ -21,7 +21,10 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DragGestureHandler} from './drag_gesture_handler';
-import {FlowEventsPanel} from './flow_events_panel';
+import {
+  FlowEventsAreaSelectedPanel,
+  FlowEventsPanel
+} from './flow_events_panel';
 import {globals} from './globals';
 import {HeapProfileDetailsPanel} from './heap_profile_panel';
 import {LogPanel} from './logs_panel';
@@ -69,6 +72,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
   private tabNames = new Map<string, string>([
     ['current_selection', 'Current Selection'],
     ['bound_flows', 'Flow Events'],
+    ['selected_flows', 'Flow Events'],
     ['android_logs', 'Android Logs'],
     ['query_result', 'Query Result'],
   ]);
@@ -241,8 +245,11 @@ export class DetailsPanel implements m.ClassComponent {
     }
 
     if (globals.boundFlows.length > 0) {
-      detailsPanels.set(
-          'bound_flows', m(FlowEventsPanel, {key: 'flow_events'}));
+      detailsPanels.set('bound_flows', m(FlowEventsPanel));
+    }
+
+    if (globals.selectedFlows.length > 0) {
+      detailsPanels.set('selected_flows', m(FlowEventsAreaSelectedPanel));
     }
 
     for (const [key, value] of globals.aggregateDataStore.entries()) {
