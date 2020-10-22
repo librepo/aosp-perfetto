@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "637f37f5_8422f538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Thanks.\nDominik Lang is working on diff test, but with no much success for the time being. We still have problems filling in these tables with data in the first place.",
+      "parentUuid": "74a68b0c_f7de3e8e",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "866c2776_c10e684c",
         "filename": "include/perfetto/ext/base/string_utils.h",
         "patchSetId": 6
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-21T17:03:40Z",
       "side": 1,
       "message": "can you just pass in uint64_t here?\nthe caller can choose to cast if needed.",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff78d29_b516573d",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866c2776_c10e684c",
       "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2020-10-21T17:03:40Z",
       "side": 1,
       "message": "maybe move the implementation here, and add \"0x\" by calling this function?",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48de69c8_34ef9f56",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742cb987_62dc78e0",
       "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -132,6 +186,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58324714_bd90244c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdfd664b_dfe4f070",
+      "range": {
+        "startLine": 1354,
+        "startChar": 59,
+        "endLine": 1354,
+        "endChar": 60
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0685df3_0507537e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de2290cf_3e0605bc",
+      "range": {
+        "startLine": 1354,
+        "startChar": 58,
+        "endLine": 1354,
+        "endChar": 61
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd197ab_172b4385",
@@ -145,6 +247,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "nit: move this out of the loop (since they are const) and replace \"auto\" with \"base::Optional\u003cStringId\u003e\" to clarify the type for the reader 😊",
+      "range": {
+        "startLine": 1372,
+        "startChar": 0,
+        "endLine": 1375,
+        "endChar": 71
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5e31ec_c331a765",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd197ab_172b4385",
       "range": {
         "startLine": 1372,
         "startChar": 0,
@@ -178,6 +304,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fa3826_43875ee6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd36b652_348714e4",
+      "range": {
+        "startLine": 1387,
+        "startChar": 62,
+        "endLine": 1387,
+        "endChar": 63
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aecc9d1d_e5f01ad3",
@@ -201,6 +351,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb47c449_122e939f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aecc9d1d_e5f01ad3",
+      "range": {
+        "startLine": 1391,
+        "startChar": 13,
+        "endLine": 1391,
+        "endChar": 14
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61e43c93_6dd8d67b",
@@ -214,6 +388,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "peak_resident_set_id \u0026\u0026 ..",
+      "range": {
+        "startLine": 1394,
+        "startChar": 19,
+        "endLine": 1394,
+        "endChar": 21
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5193aac4_7a247ba1",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e43c93_6dd8d67b",
       "range": {
         "startLine": 1394,
         "startChar": 19,
@@ -264,6 +462,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b9165f_b23218ce",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Timestamp check is in next line.",
+      "parentUuid": "a8e0ecd5_243f48ad",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea174bcd_fd2c6d90",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1416,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6504735_edcfebff",
+      "range": {
+        "startLine": 1416,
+        "startChar": 55,
+        "endLine": 1416,
+        "endChar": 56
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0dd141c_42ea0fe2",
@@ -304,6 +544,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91622bb9_5f9b3b9e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0dd141c_42ea0fe2",
+      "range": {
+        "startLine": 1451,
+        "startChar": 47,
+        "endLine": 1451,
+        "endChar": 48
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f78a4ab_99388c9e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adebc759_5f211c5d",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "855a0142_f5c132d2",
@@ -317,6 +599,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "Might be worth extracting this into a temporary \"snapshot_id\" variable (further up in the method).",
+      "range": {
+        "startLine": 1460,
+        "startChar": 12,
+        "endLine": 1460,
+        "endChar": 53
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e815841_4e3ecca5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "855a0142_f5c132d2",
       "range": {
         "startLine": 1460,
         "startChar": 12,
@@ -350,6 +656,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf8fa5f_460a2736",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad80aa2_9a08ebd0",
+      "range": {
+        "startLine": 1460,
+        "startChar": 8,
+        "endLine": 1461,
+        "endChar": 65
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f3a49e9_fca84b78",
@@ -363,6 +693,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "similarly, let\u0027s negate this and use \"continue\" to reduce indentation",
+      "range": {
+        "startLine": 1471,
+        "startChar": 12,
+        "endLine": 1472,
+        "endChar": 71
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd872bf_31a9eaed",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3a49e9_fca84b78",
       "range": {
         "startLine": 1471,
         "startChar": 12,
@@ -396,6 +750,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "217511b6_d1147f0e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1473,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc84e777_7ce9062d",
+      "range": {
+        "startLine": 1473,
+        "startChar": 14,
+        "endLine": 1473,
+        "endChar": 25
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba7e4e6_90fbf58c",
@@ -409,6 +787,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "nit: attribute_name",
+      "range": {
+        "startLine": 1491,
+        "startChar": 32,
+        "endLine": 1491,
+        "endChar": 42
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89d9dce_d62c84a4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba7e4e6_90fbf58c",
       "range": {
         "startLine": 1491,
         "startChar": 32,
@@ -442,6 +844,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7cd957_b7c6ff30",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e1e668_7011c99f",
+      "range": {
+        "startLine": 1501,
+        "startChar": 39,
+        "endLine": 1501,
+        "endChar": 59
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a4fab0f_5b26349c",
@@ -455,6 +881,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "should source/target here also use base::Int64ToHexStringNoPrefix?",
+      "range": {
+        "startLine": 1521,
+        "startChar": 31,
+        "endLine": 1521,
+        "endChar": 45
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a662385_0210bd4b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a4fab0f_5b26349c",
       "range": {
         "startLine": 1521,
         "startChar": 31,
@@ -488,6 +938,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80435288_44c04859",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43bec6ca_2a434095",
+      "range": {
+        "startLine": 1576,
+        "startChar": 3,
+        "endLine": 1585,
+        "endChar": 50
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afbf9fa6_3f7c6f01",
@@ -511,6 +985,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b1e73e_900f838d",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afbf9fa6_3f7c6f01",
+      "range": {
+        "startLine": 1620,
+        "startChar": 74,
+        "endLine": 1620,
+        "endChar": 75
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "316ae144_3686a2db",
@@ -524,6 +1022,30 @@
       "writtenOn": "2020-10-21T16:26:24Z",
       "side": 1,
       "message": "Do we need this or can you just \"return 0;\" (similar for the return just above)? I think it might auto-convert.",
+      "range": {
+        "startLine": 1624,
+        "startChar": 11,
+        "endLine": 1624,
+        "endChar": 22
+      },
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35905e98_bf8baa81",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1624,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-22T10:46:27Z",
+      "side": 1,
+      "message": "No need for 0, but in above case compiler complains about \"implicit conversion turns floating-point number into integer\"",
+      "parentUuid": "316ae144_3686a2db",
       "range": {
         "startLine": 1624,
         "startChar": 11,
