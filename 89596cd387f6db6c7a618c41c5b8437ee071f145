@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4764edc3_38d3bd23",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-22T18:43:06Z",
+      "side": 1,
+      "message": "Hmm, didn\u0027t find a way to do it. Should I change a background-color or something?",
+      "parentUuid": "e847bc20_9f51b302",
+      "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c11f4802_c327e24b",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-22T14:14:16Z",
       "side": 1,
       "message": "suggested rewording: Showing a large number of flows may impact performance.\nAlso I think this might not work so well if you have a large number of categories, because you would have to scroll before seeing the warning text. Can it fit next to the Show heading instead? https://screenshot.googleplex.com/6XBpiGpNthFcELe.png",
+      "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d65984_25b4e4fb",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-22T18:43:06Z",
+      "side": 1,
+      "message": "Made it as a warning tooltip because text is too long for just a column title. Is it ok?",
+      "parentUuid": "c11f4802_c327e24b",
       "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
