@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84188d4a_bacc9487",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-22T19:05:49Z",
+      "side": 1,
+      "message": "I believe its actually using some sort of image: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/track_panel.ts;l\u003d110;drc\u003d698d4f349c71856553868941516642d3ca4c9506\n\nAnd uses the TrackButton: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/frontend/track_panel.ts;l\u003d260;drc\u003d698d4f349c71856553868941516642d3ca4c9506",
+      "parentUuid": "4764edc3_38d3bd23",
+      "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c11f4802_c327e24b",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
