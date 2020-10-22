@@ -84,6 +84,7 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     throw new Error('Incoming message trace buffer is empty');
   }
 
+
   const openTrace = () => {
     // For external traces, we need to disable other features such as
     // downloading and sharing a trace.
@@ -123,7 +124,7 @@ function sanitizePostedTrace(postedTrace: PostedTrace): PostedTrace {
 }
 
 function sanitizeString(str: string): string {
-  return str.replace(/[^A-Za-z0-9.\-_#:/?=&; ]/g, ' ');
+  return str.replace(/[^A-Za-z0-9.\-_#:/?=&;% ]/g, ' ');
 }
 
 // tslint:disable:no-any
