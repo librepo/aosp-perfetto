@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2afea38_ca535171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-22T13:27:48Z",
+      "side": 1,
+      "message": "This is also ready for Perfetto UI reviewer",
+      "revId": "4c9e4220d1dff9db27431b3ffb67946b4faab90e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
