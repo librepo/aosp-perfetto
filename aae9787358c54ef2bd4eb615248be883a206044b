@@ -16,6 +16,23 @@
       "message": "May I just ask for re-approval of this patch? Since you last approved, there were merge conflicts with Sami\u0027s multi-backend (in-process + system) integration tests, which I\u0027ve fixed after discussing offline with Sami. Thank you for the patience!",
       "revId": "aae9787358c54ef2bd4eb615248be883a206044b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a3b326_6b1692fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-10-22T15:06:00Z",
+      "side": 1,
+      "message": "Still lgtm!",
+      "revId": "aae9787358c54ef2bd4eb615248be883a206044b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
