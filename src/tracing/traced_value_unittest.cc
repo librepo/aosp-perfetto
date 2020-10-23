@@ -156,4 +156,48 @@ TEST(TracedValueWriterTest, Hierarchy_Explicit) {
       MessageToJSON(message.SerializeAsString()));
 }
 
+TEST(TracedValueWriterTest, FailOnIncorrectUsage) {
+  // A new call to AddItem is not allowed before the previous result is
+  // consumed.
+  EXPECT_DEATH(
+
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto dict =
+            TracedValueWriter::CreateForTest(message.get()).WriteDictionary();
+        auto scope1 = dict.AddItem("key1");
+        auto scope2 = dict.AddItem("key2");
+        std::move(scope1).WriteInteger(1);
+        std::move(scope2).WriteInteger(2);
+      },
+      "");
+
+  // A new call to AppendItem is not allowed before the previous result is
+  // consumed.
+  EXPECT_DEATH(
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto array =
+            TracedValueWriter::CreateForTest(message.get()).WriteArray();
+        auto scope1 = array.AppendItem();
+        auto scope2 = array.AppendItem();
+        std::move(scope1).WriteInteger(1);
+        std::move(scope2).WriteInteger(2);
+      },
+      "");
+
+  // Writing to parent scope is not allowed.
+  EXPECT_DEATH(
+      {
+        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        auto outer_dict =
+            TracedValueWriter::CreateForTest(message.get()).WriteDictionary();
+        {
+          auto inner_dict = outer_dict.AddDictionary("inner");
+          outer_dict.AddItem("key").WriteString("value");
+        }
+      },
+      "");
+}
+
 }  // namespace perfetto

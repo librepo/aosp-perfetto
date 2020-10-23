@@ -104,8 +104,13 @@ class PERFETTO_EXPORT TracedValueWriter {
   TracedValueWriter(const TracedValueWriter&) = delete;
   TracedValueWriter& operator=(const TracedValueWriter&) = delete;
   TracedValueWriter& operator=(TracedValueWriter&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
   TracedValueWriter(TracedValueWriter&&) = default;
   ~TracedValueWriter() = default;
+#else
+  TracedValueWriter(TracedValueWriter&&);
+  ~TracedValueWriter();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   void WriteInteger(int64_t value) &&;
   void WriteUnsignedInteger(uint64_t value) &&;
@@ -141,8 +146,13 @@ class PERFETTO_EXPORT TracedValueWriter {
     ArrayScope(const ArrayScope&) = delete;
     ArrayScope& operator=(const ArrayScope&) = delete;
     ArrayScope& operator=(ArrayScope&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
     ArrayScope(ArrayScope&&) = default;
     ~ArrayScope() { value_->Finalize(); }
+#else
+    ArrayScope(ArrayScope&&);
+    ~ArrayScope();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
     TracedValueWriter AppendItem();
 
@@ -152,11 +162,22 @@ class PERFETTO_EXPORT TracedValueWriter {
    private:
     friend class TracedValueWriter;
 
+#if !PERFETTO_DCHECK_IS_ON()
     inline explicit ArrayScope(
         protos::pbzero::DebugAnnotation::NestedValue* value)
         : value_(value) {}
+#else
+    ArrayScope(protos::pbzero::DebugAnnotation::NestedValue* value,
+               bool* parent_is_active);
+    void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
     protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+    bool is_active_ = true;
+    bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
   };
 
   class DictionaryScope {
@@ -164,8 +185,13 @@ class PERFETTO_EXPORT TracedValueWriter {
     DictionaryScope(const DictionaryScope&) = delete;
     DictionaryScope& operator=(const DictionaryScope&) = delete;
     DictionaryScope& operator=(DictionaryScope&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
     DictionaryScope(DictionaryScope&&) = default;
-    ~DictionaryScope() {}
+    ~DictionaryScope() { value_->Finalize(); }
+#else
+    DictionaryScope(DictionaryScope&&);
+    ~DictionaryScope();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
     TracedValueWriter AddItem(const char* key);
 
@@ -175,22 +201,40 @@ class PERFETTO_EXPORT TracedValueWriter {
    private:
     friend class TracedValueWriter;
 
+#if !PERFETTO_DCHECK_IS_ON()
     inline explicit DictionaryScope(
         protos::pbzero::DebugAnnotation::NestedValue* value)
         : value_(value) {}
+#else
+    DictionaryScope(protos::pbzero::DebugAnnotation::NestedValue* value,
+                    bool* parent_is_active);
+    void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
     protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+    bool is_active_ = true;
+    bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
   };
 
   static TracedValueWriter CreateForTest(protos::pbzero::DebugAnnotation*);
 
  private:
+#if !PERFETTO_DCHECK_IS_ON()
   inline explicit TracedValueWriter(
       protos::pbzero::DebugAnnotation* root_context)
       : root_context_(root_context) {}
   inline explicit TracedValueWriter(
       protos::pbzero::DebugAnnotation::NestedValue* nested_context)
       : nested_context_(nested_context) {}
+#else
+  TracedValueWriter(protos::pbzero::DebugAnnotation*, bool* parent_is_active);
+  TracedValueWriter(protos::pbzero::DebugAnnotation::NestedValue*,
+                    bool* parent_is_active);
+  void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   // Temporary support for perfetto::DebugAnnotation.
   // TODO(altimin): Convert v8 to use TracedValueWriter directly and delete it.
@@ -201,6 +245,11 @@ class PERFETTO_EXPORT TracedValueWriter {
   // this duplication.
   protos::pbzero::DebugAnnotation* root_context_ = nullptr;
   protos::pbzero::DebugAnnotation::NestedValue* nested_context_ = nullptr;
+
+#if PERFETTO_DCHECK_IS_ON()
+  bool is_active_ = true;
+  bool* const parent_is_active_ = nullptr;
+#endif  // PERFETTO_DCHECK_IS_ON()
 };
 
 }  // namespace perfetto
