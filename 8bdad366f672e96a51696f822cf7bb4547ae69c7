@@ -16,6 +16,23 @@
       "message": "Changed to light background for warning tooltip, as discussed with @taylori",
       "revId": "8bdad366f672e96a51696f822cf7bb4547ae69c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a7cc94_a42fd587",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-23T13:18:37Z",
+      "side": 1,
+      "message": "Should we use the same size icons here? \n\nShould this be \"i.material-icons.track-button\"? to be the same?\n\nhttps://screenshot.googleplex.com/3yXtTZd7Zu7Afvi",
+      "revId": "8bdad366f672e96a51696f822cf7bb4547ae69c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
