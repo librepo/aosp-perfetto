@@ -26,6 +26,12 @@ namespace internal {
 class TrackEventInternal;
 }
 
+#ifndef PERFETTO_TRACK_EVENT_TYPE
+// In order to be able to use extensions, the type of TrackEvent can be
+// replaced with a subtype.
+#define PERFETTO_TRACK_EVENT_TYPE protos::pbzero::TrackEvent
+#endif
+
 // Allows adding custom arguments into track events. Example:
 //
 //   TRACE_EVENT_BEGIN("category", "Title",
@@ -42,13 +48,13 @@ class PERFETTO_EXPORT EventContext {
   // For Chromium during the transition phase to the client library.
   // TODO(eseckler): Remove once Chromium has switched to client lib entirely.
   explicit EventContext(
-      protos::pbzero::TrackEvent* event,
+      PERFETTO_TRACK_EVENT_TYPE* event,
       internal::TrackEventIncrementalState* incremental_state = nullptr)
       : event_(event), incremental_state_(incremental_state) {}
 
   ~EventContext();
 
-  protos::pbzero::TrackEvent* event() const { return event_; }
+  PERFETTO_TRACK_EVENT_TYPE* event() const { return event_; }
 
  private:
   template <typename, size_t, typename, typename>
@@ -62,7 +68,7 @@ class PERFETTO_EXPORT EventContext {
   EventContext(const EventContext&) = delete;
 
   TracePacketHandle trace_packet_;
-  protos::pbzero::TrackEvent* event_;
+  PERFETTO_TRACK_EVENT_TYPE* event_;
   internal::TrackEventIncrementalState* incremental_state_;
 };
 
