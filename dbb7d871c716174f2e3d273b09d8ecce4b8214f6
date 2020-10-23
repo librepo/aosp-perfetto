@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb198649_ef8a88e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-23T13:25:02Z",
+      "side": 1,
+      "message": "Thanks :) I think it makes sense, once you learn the rule (any start or end of a arrow becomes a dot in the collapsed track) I think it\u0027s faily intuative.",
+      "parentUuid": "52553d67_ead32775",
+      "revId": "dbb7d871c716174f2e3d273b09d8ecce4b8214f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85e37d82_3880bea2",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 1
