@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c24ed3f_103cbf95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-23T12:27:27Z",
+      "side": 1,
+      "message": "Changed to light background for warning tooltip, as discussed with @taylori",
+      "revId": "8bdad366f672e96a51696f822cf7bb4547ae69c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
