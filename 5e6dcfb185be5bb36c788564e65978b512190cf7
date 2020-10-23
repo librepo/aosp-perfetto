@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f71b3f8_35566481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-23T15:48:31Z",
+      "side": 1,
+      "message": "This is mostly JFYI for now: the nice and straightforward part of the template-based resolution logic.",
+      "revId": "5e6dcfb185be5bb36c788564e65978b512190cf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
