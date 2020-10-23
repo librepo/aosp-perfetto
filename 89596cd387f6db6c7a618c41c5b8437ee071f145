@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36df21f7_dbfa352b",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-23T07:26:32Z",
+      "side": 1,
+      "message": "Ah, so I should use a custom class? I was hoping that there is a way to do it with just a few lines of css",
+      "parentUuid": "84188d4a_bacc9487",
+      "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c11f4802_c327e24b",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
