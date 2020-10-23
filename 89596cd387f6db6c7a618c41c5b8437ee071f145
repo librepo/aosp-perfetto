@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e385cbe6_5794abea",
+        "filename": "ui/src/frontend/flow_events_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-10-23T10:40:48Z",
+      "side": 1,
+      "message": "Ah yes, it looks like styling default checkboxes is tricky. You wouldn\u0027t have to make a class unless it got more complicated - you could just do:\nm(\u0027i.material-icons.flow-button\u0027,\n        {\n          onclick: toggleFlowCategory,\n        },\n        globals.visibleFlowCategories.get(cat) ? CHECKBOX : BLANK_CHECKBOX);\n\nAnd the toggleFlowCategory class would check if it was currently in the Map and either remove it or add it.",
+      "parentUuid": "36df21f7_dbfa352b",
+      "revId": "89596cd387f6db6c7a618c41c5b8437ee071f145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c11f4802_c327e24b",
         "filename": "ui/src/frontend/flow_events_panel.ts",
         "patchSetId": 8
