@@ -156,6 +156,11 @@ class PERFETTO_EXPORT TracedValueWriter {
 
     TracedValueWriter AppendItem();
 
+    template <class T>
+    void Append(const T& value) {
+      Write(AppendItem(), value);
+    }
+
     DictionaryScope AppendDictionary() PERFETTO_WARN_UNUSED_RESULT;
     ArrayScope AppendArray();
 
@@ -194,6 +199,11 @@ class PERFETTO_EXPORT TracedValueWriter {
 #endif  // PERFETTO_DCHECK_IS_ON()
 
     TracedValueWriter AddItem(const char* key);
+
+    template <class T>
+    void Add(const char* key, const T& value) {
+      Write(AddItem(key), value);
+    }
 
     DictionaryScope AddDictionary(const char* key);
     ArrayScope AddArray(const char* key);
@@ -250,6 +260,148 @@ class PERFETTO_EXPORT TracedValueWriter {
   bool is_active_ = true;
   bool* const parent_is_active_ = nullptr;
 #endif  // PERFETTO_DCHECK_IS_ON()
+};
+
+namespace internal {
+
+// std::underlying_type can't be used with non-enum types, so we need this
+// indirection.
+template <typename T, bool = std::is_enum<T>::value>
+struct safe_underlying_type {
+  using type = typename std::underlying_type<T>::type;
+};
+
+template <typename T>
+struct safe_underlying_type<T, false> {
+  using type = T;
+};
+
+template <typename T>
+struct inner_type {
+  using type = typename std::remove_cv<
+      typename std::remove_reference<typename std::decay<T>::type>::type>::type;
+};
+
+}  // namespace internal
+
+template <class T>
+void Write(TracedValueWriter writer, T&& value) {
+  TraceFormatTraits<typename internal::inner_type<T>::type>::WriteIntoTrace(
+      std::move(writer), std::forward<T>(value));
+}
+
+// WriteIntoTrace implementations for primitive types.
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_integral<T>::value &&
+                            !std::is_same<T, bool>::value &&
+                            std::is_signed<T>::value>::type> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T value) {
+    std::move(writer).WriteInteger(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_integral<T>::value &&
+                            !std::is_same<T, bool>::value &&
+                            std::is_unsigned<T>::value>::type> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T value) {
+    std::move(writer).WriteUnsignedInteger(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<bool> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, bool value) {
+    std::move(writer).WriteBoolean(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<std::is_floating_point<T>::value>::type> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T value) {
+    std::move(writer).WriteDouble(static_cast<double>(value));
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<
+        std::is_enum<T>::value &&
+        std::is_signed<
+            typename internal::safe_underlying_type<T>::type>::value>::type> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T value) {
+    std::move(writer).WriteInteger(static_cast<int64_t>(value));
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<
+    T,
+    typename std::enable_if<
+        std::is_enum<T>::value &&
+        std::is_unsigned<
+            typename internal::safe_underlying_type<T>::type>::value>::type> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T value) {
+    std::move(writer).WriteUnsignedInteger(static_cast<uint64_t>(value));
+  }
+};
+
+template <>
+struct TraceFormatTraits<const char*> {
+  inline static void WriteIntoTrace(TracedValueWriter writer,
+                                    const char* value) {
+    std::move(writer).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<std::string> {
+  inline static void WriteIntoTrace(TracedValueWriter writer,
+                                    const std::string& value) {
+    std::move(writer).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<void*> {
+  inline static void WriteIntoTrace(TracedValueWriter writer,
+                                    const void* value) {
+    std::move(writer).WritePointer(value);
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<std::unique_ptr<T>> {
+  inline static void WriteIntoTrace(TracedValueWriter writer,
+                                    const std::unique_ptr<T>& value) {
+    Write(std::move(writer), value.get());
+  }
+};
+
+template <class T>
+struct TraceFormatTraits<T*> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, T* value) {
+    if (!value) {
+      std::move(writer).WritePointer(nullptr);
+      return;
+    }
+    Write(std::move(writer), *value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<nullptr_t> {
+  inline static void WriteIntoTrace(TracedValueWriter writer, nullptr_t) {
+    std::move(writer).WritePointer(nullptr);
+  }
 };
 
 }  // namespace perfetto
