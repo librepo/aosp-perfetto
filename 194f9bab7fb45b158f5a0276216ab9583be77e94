@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae93de7_04cd4b5e",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-23T15:19:50Z",
+      "side": 1,
+      "message": "Turned out it can be fixed even easier. Just reordered the code",
+      "parentUuid": "f2554e0b_846ddf92",
+      "revId": "194f9bab7fb45b158f5a0276216ab9583be77e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca92fd92_b2949f7e",
