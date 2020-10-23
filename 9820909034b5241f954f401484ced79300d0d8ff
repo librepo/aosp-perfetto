@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "2fc267fa_a6d8e7c2",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Lalit I don\u0027t think this is working quite how I would normally want the \"Yes, use loaded trace\", and \"yes, but reset state\".\n\nCould you please let me know if I\u0027m off track here? Wondering if I should be doing something else.",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "834820fd_25ad9a94",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "I\u0027ll defer to Hector here since I\u0027m not super confident in my understanding of the subtleties of the UI side of the communication with trace processor.",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6051d93b_ec9606af",
         "filename": "/PATCHSET_LEVEL",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "t s",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "699fc5c4_960645ac",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -65,10 +66,10 @@
       "side": 1,
       "message": "This seems to use the trace but reset all of the state is this intentional? Seems like you would want the tables to maintain. I.E:\n\n```\n[331.019] httpd.cc:274            [HTTP] 0000 POST /restore_initial_tables (body: 0 bytes)\n[331.020] e_processor_impl.cc:860 Resetting DB to initial state, deleting table/views: annotation_counter_track annotation_slice_track annotation_counter annotation_slice annotation_slice launching_events activity_intent_received activity_intent_launch_successful activity_intent_recv_spans launch_partitions launches launch_processes unsched_state task_state process_metadata frame_times functions hsc_based_startup_times zygote_fork_slice zygote_forks_by_id launch_main_threads main_thread_state launch_by_thread_state main_process_slice to_event_protos startup_view android_startup_event android_startup_output ion_timeline ion_heap_stats ion_raw_allocs ion_alloc_stats android_ion_event android_ion_output cluster_core_type device_power_profile core_cluster_per_cpu core_type_per_cpu cpu_cluster_power uid_package_count process_metadata_table android_thread_time_in_state_base android_thread_time_in_state_raw android_thread_time_in_state_counters android_thread_time_in_state_thread_metrics android_thread_time_in_state_threads android_thread_time_in_state_process_metrics android_thread_time_in_state_output android_thread_time_in_state_event_clock android_thread_time_in_state_event_raw android_thread_time_in_state_event_thread android_thread_time_in_state_event_global android_thread_time_in_state_event frame_missed hwc_frame_missed gpu_frame_missed android_surfaceflinger_event android_surfaceflinger_output battery_view android_batt_wakelocks_merged suspend_slice_ screen_state_span screen_state_span_with_suspend android_batt_event android_batt_output search_summary_window window_6f920f6c_f06b_4cd4_9e63_b97a174de317 window_658f9cbd_c491_4d25_985c_58dc6ebae123 window_6221b022_c42f_46c3_b648_eb1129548523 window_ee8ba25f_6958_4f0a_a317_76cf388b086e search_summary_sched_span search_summary_slice_span process_slice_view_6f920f6c_f06b_4cd4_9e63_b97a174de317 process_slice_view_658f9cbd_c491_4d25_985c_58dc6ebae123 process_slice_view_6221b022_c42f_46c3_b648_eb1129548523 process_slice_view_ee8ba25f_6958_4f0a_a317_76cf388b086e span_6f920f6c_f06b_4cd4_9e63_b97a174de317 span_658f9cbd_c491_4d25_985c_58dc6ebae123 span_6221b022_c42f_46c3_b648_eb1129548523 span_ee8ba25f_6958_4f0a_a317_76cf388b086e\n```",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "bb7bf8a8_353bebd0",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -83,10 +84,10 @@
       "message": "Afaik this isn\u0027t resetting the actual data we imported but the metrics tables + any tables a previously connected UI might have defined.\n\nFor example many of those are created by the UI during the \"track discovery phase\" after loading the trace so this button is more \"connect to TP with a loaded trace, possibly destroying any previous UI state\" than it is \"re-connect to a long lived session exactly where I left off\".\n\nAs for whether that is desirable ...it\u0027s a bit of a grey area, it depends what you are trying to do using the httpd mode I guess. If you\u0027re using it to iterate on the UI then you want this behaviour. If you\u0027re doing trace analysis that should persist across the Chrome tab closing you want the other behaviour.\n\nIn practical terms I think we have to keep this behaviour at least for now since the other way won\u0027t work at all currently.",
       "parentUuid": "699fc5c4_960645ac",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "ea118e74_9a9bd385",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -101,10 +102,10 @@
       "message": "So the problem I noticed is it kiils views that I\u0027ve added. Like if I\u0027ve RUN_METRIC and then attempt to query after saying \"use loaded trace\" I need to run it again, and the old tab (if any connected) will also lose the view because they share the TraceProcessorShell Instance.\n\nI guess to me \"use loaded trace\" implied that use the trace processor shell as is, not play around with resetting views and the like. Imagine you had the new debug_track set up in the trace processor and you close the tab by mistake, I\u0027d want to restore it withouot having to redefine the debug_track view.",
       "parentUuid": "bb7bf8a8_353bebd0",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f711f6d3_50274cf8",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -119,10 +120,10 @@
       "message": "So if this is intended feel free to close this but really feels like you want separate buttons for that. \"Yes, use loaded trace but reset sql\", and \"Yes, use trace \u0026 processor state\".",
       "parentUuid": "ea118e74_9a9bd385",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b24b6d6c_fa0810d3",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -137,10 +138,28 @@
       "message": "Actually this reset acts differently if we are loading from a PostMessage, it should perhaps say \"Yes, but use new trace\". Should I make the text for \"YES, but reset state\" change to \"Yes, but use new trace\" if postedTrace !\u003d\u003d undefined?",
       "parentUuid": "f711f6d3_50274cf8",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36334777_8874f2f5",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-23T18:06:33Z",
+      "side": 1,
+      "message": "Thoughts on this hector?",
+      "parentUuid": "b24b6d6c_fa0810d3",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -154,10 +173,10 @@
       "side": 1,
       "message": "This doesn\u0027t work, if you click reset state, the trace doesn\u0027t get loaded... Something broken here.\n\nWhat should I do to reset the trace_processor_shell --httpd and then load the trace?",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "31bcc467_a08c6ec6",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -172,10 +191,10 @@
       "message": "That should be done by this bit of code: https://source.corp.google.com/android/external/perfetto/src/trace_processor/rpc/rpc.cc;l\u003d48. I would first work out if the problem is in C++ or Typescript. Do you see the http requests for parse/notify_eof? If so then the issue is in C++. If not then the issue is somewhere near here: https://source.corp.google.com/android/external/perfetto/ui/src/controller/trace_controller.ts;l\u003d201",
       "parentUuid": "56766219_79d9d7b5",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "1107a642_bb1e7e82",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -190,10 +209,10 @@
       "message": "Will take a look.",
       "parentUuid": "31bcc467_a08c6ec6",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "f0e1d0c8_da4abec7",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -208,10 +227,10 @@
       "message": "Nothing gets printed out at all.\n\nyou see:\n\n```\n[250.988] httpd.cc:274            [HTTP] 0000 POST /status (body: 0 bytes)\n```\n\nWhen the UI opens, but no logs are printed after you click \"Yes, but reset\".\n\n\nHmm this was using the Perfetto CI UI... but when I do it with the run-dev-server it works.\n\nVery strange. And it works as expected the trace gets loaded and tables are cleared. Any reason why that would be the case?",
       "parentUuid": "1107a642_bb1e7e82",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "29f05791_726b0486",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -225,10 +244,10 @@
       "side": 1,
       "message": "This works, if you select force_builtin_wasm you see the UI connect to the trace_processor but it doesn\u0027t load the trace and leaves it alone and then loads the trace in WASM. Working as fixed.",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "1fdb79e2_c7348016",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
@@ -242,8 +261,7 @@
       "side": 1,
       "message": "This works, if no trace processor exists then it loads the trace working as intended.",
       "revId": "9820909034b5241f954f401484ced79300d0d8ff",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
