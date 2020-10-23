@@ -50,6 +50,24 @@
       "message": "I\u0027m curious because I\u0027m not sure how these tests work - does it actually fail if an error is thrown? Or should it be in a try catch with a fail case in the catch?",
       "revId": "ce3a42e8d2d35056e31b80a7a4a7cfc982a94a2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce24774a_b4036ede",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-23T12:51:48Z",
+      "side": 1,
+      "message": "Yes if throws an exception the test fails which should happen here",
+      "parentUuid": "8b068440_7d3c5d9b",
+      "revId": "ce3a42e8d2d35056e31b80a7a4a7cfc982a94a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
