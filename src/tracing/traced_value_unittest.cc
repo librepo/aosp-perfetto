@@ -116,6 +116,21 @@ TEST(TracedValueWriterTest, FlatDictionary_Explicit) {
             MessageToJSON(message.SerializeAsString()));
 }
 
+TEST(TracedValueWriterTest, FlatDictionary_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto dict =
+        TracedValueWriter::CreateForTest(message.get()).WriteDictionary();
+    dict.Add("bool", true);
+    dict.Add("double", 0.0);
+    dict.Add("int", 2014);
+    dict.Add("string", "string");
+    dict.Add("ptr", reinterpret_cast<void*>(0x1234));
+  }
+  EXPECT_EQ("{bool:1,double:0,int:2014,string:string,ptr:4660}",
+            MessageToJSON(message.SerializeAsString()));
+}
+
 TEST(TracedValueWriterTest, Hierarchy_Explicit) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
@@ -156,6 +171,76 @@ TEST(TracedValueWriterTest, Hierarchy_Explicit) {
       MessageToJSON(message.SerializeAsString()));
 }
 
+TEST(TracedValueWriterTest, Hierarchy_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto root_dict =
+        TracedValueWriter::CreateForTest(message.get()).WriteDictionary();
+    {
+      auto array = root_dict.AddArray("a1");
+      array.Append(1);
+      array.Append(true);
+      {
+        auto dict = array.AppendDictionary();
+        dict.Add("i2", 3);
+      }
+    }
+    root_dict.Add("b0", true);
+    root_dict.Add("d0", 0.0);
+    {
+      auto dict1 = root_dict.AddDictionary("dict1");
+      {
+        auto dict2 = dict1.AddDictionary("dict2");
+        dict2.Add("b2", false);
+      }
+      dict1.Add("i1", 2014);
+      dict1.Add("s1", "foo");
+    }
+    root_dict.Add("i0", 2014);
+    root_dict.Add("s0", "foo");
+  }
+
+  EXPECT_EQ(
+      "{"
+      "a1:[1,1,{i2:3}],"
+      "b0:1,"
+      "d0:0,"
+      "dict1:{dict2:{b2:0},i1:2014,s1:foo},"
+      "i0:2014,"
+      "s0:foo}",
+      MessageToJSON(message.SerializeAsString()));
+}
+
+namespace {
+
+class HasExternalConvertor {};
+
+}  // namespace
+
+template <>
+struct TraceFormatTraits<HasExternalConvertor> {
+  inline static void WriteIntoTrace(
+
+      TracedValueWriter context,
+      const HasExternalConvertor&) {
+    std::move(context).WriteString("foo");
+  }
+};
+
+template <class T>
+std::string ToString(T&& value) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  Write(TracedValueWriter::CreateForTest(message.get()),
+        std::forward<T>(value));
+  return MessageToJSON(message.SerializeAsString());
+}
+
+TEST(TracedValueWriterTest, UserDefinedConvertors) {
+  HasExternalConvertor value;
+  EXPECT_EQ(ToString(value), "foo");
+  EXPECT_EQ(ToString(&value), "foo");
+}
+
 TEST(TracedValueWriterTest, FailOnIncorrectUsage) {
   // A new call to AddItem is not allowed before the previous result is
   // consumed.
@@ -194,10 +279,18 @@ TEST(TracedValueWriterTest, FailOnIncorrectUsage) {
             TracedValueWriter::CreateForTest(message.get()).WriteDictionary();
         {
           auto inner_dict = outer_dict.AddDictionary("inner");
-          outer_dict.AddItem("key").WriteString("value");
+          outer_dict.Add("key", "value");
         }
       },
       "");
+}
+
+TEST(TracedValueWriterTest, UniquePtrSupport) {
+  std::unique_ptr<int> value1;
+  EXPECT_EQ("0", ToString(value1));
+
+  std::unique_ptr<int> value2(new int(4));
+  EXPECT_EQ("4", ToString(value2));
 }
 
 }  // namespace perfetto
