@@ -35,20 +35,21 @@ class TrackEventInternal;
 //                       dbg->set_int_value(1234);
 //                     });
 //
-class PERFETTO_EXPORT EventContext {
+template <typename T>
+class PERFETTO_EXPORT GenericEventContext {
  public:
-  EventContext(EventContext&&) = default;
+  GenericEventContext(GenericEventContext&&) = default;
 
   // For Chromium during the transition phase to the client library.
   // TODO(eseckler): Remove once Chromium has switched to client lib entirely.
-  explicit EventContext(
-      protos::pbzero::TrackEvent* event,
+  explicit GenericEventContext(
+      T* event,
       internal::TrackEventIncrementalState* incremental_state = nullptr)
       : event_(event), incremental_state_(incremental_state) {}
 
-  ~EventContext();
+  ~GenericEventContext();
 
-  protos::pbzero::TrackEvent* event() const { return event_; }
+  T* event() const { return event_; }
 
  private:
   template <typename, size_t, typename, typename>
@@ -58,13 +59,15 @@ class PERFETTO_EXPORT EventContext {
   using TracePacketHandle =
       ::protozero::MessageHandle<protos::pbzero::TracePacket>;
 
-  EventContext(TracePacketHandle, internal::TrackEventIncrementalState*);
-  EventContext(const EventContext&) = delete;
+  GenericEventContext(TracePacketHandle, internal::TrackEventIncrementalState*);
+  GenericEventContext(const GenericEventContext&) = delete;
 
   TracePacketHandle trace_packet_;
-  protos::pbzero::TrackEvent* event_;
+  T* event_;
   internal::TrackEventIncrementalState* incremental_state_;
 };
+
+using EventContext = GenericEventContext<protos::pbzero::TrackEvent>;
 
 }  // namespace perfetto
 
