@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbfdf3c_0a2f22f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-10-23T15:28:52Z",
+      "side": 1,
+      "message": "This is the second part: still mostly straightforward, just a rather verbose implementation of dchecks that the scope is active. \n\n(if you have any ideas how to implement these checks more concisely, please let me know)",
+      "revId": "b9f91e85a7c48e4bbb1a1914b679fe74c23cac24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
