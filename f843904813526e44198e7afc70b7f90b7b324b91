@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a17e96_5a09cea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T13:06:47Z",
+      "side": 1,
+      "message": "I should probably file a bug at some point to go through and make sure everything is still up to date.",
+      "parentUuid": "08a9c239_b982798e",
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb804d96_9e4dcce7",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-26T11:04:44Z",
       "side": 1,
       "message": "is this just janky scrolls or all scrolls?",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c7595c_9704a3f8",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T13:06:47Z",
+      "side": 1,
+      "message": "All scrolls. comment is out of date.",
+      "parentUuid": "fb804d96_9e4dcce7",
       "range": {
         "startLine": 80,
         "startChar": 7,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1490fae5_9679bada",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T13:06:47Z",
+      "side": 1,
+      "message": "Because once we leave the browser thread nothing the browser does blocks that scroll anymore. We leave the browser thread when the last flow event finishes. Updated the comment.",
+      "parentUuid": "ccdfd898_46b2e64f",
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd247cf_054563dd",
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a588193_e3f8922a",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T13:06:47Z",
+      "side": 1,
+      "message": "Single GestureScrollUpdate.",
+      "parentUuid": "5cd247cf_054563dd",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2e26d59_77d50e28",
@@ -94,6 +178,30 @@
       "writtenOn": "2020-10-26T11:04:44Z",
       "side": 1,
       "message": "\"there is\" ?",
+      "range": {
+        "startLine": 179,
+        "startChar": 42,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ded8d42_d05d5ee4",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T13:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e26d59_77d50e28",
       "range": {
         "startLine": 179,
         "startChar": 42,
