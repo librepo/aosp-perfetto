@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "791aadb4_4c9d1200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T14:45:32Z",
+      "side": 1,
+      "message": "Should add hotkey description to the \u0027?\u0027 panel.",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddbfae31_cb5a4b42",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 1
