@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa0db79f_7f6e338c",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T16:52:02Z",
+      "side": 1,
+      "message": "These are only used by keyboard_event_handler right?\n\nCould we put them in there and make them private?",
+      "parentUuid": "d9732db6_6e3318d1",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2af2c4a_9bddffc9",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-26T14:38:29Z",
       "side": 1,
       "message": "I\u0027m sure that it is bad place for this code. Thinking where to move it",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b529e9_482b4810",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T16:52:02Z",
+      "side": 1,
+      "message": "Could we not do this inside the flow_event_renderer when looking at selected slice? Or does it need to be done immediately?",
+      "parentUuid": "d2af2c4a_9bddffc9",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
