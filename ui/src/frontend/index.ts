@@ -136,6 +136,21 @@ class FrontendApi {
 
   publishConnectedFlows(connectedFlows: Flow[]) {
     globals.connectedFlows = connectedFlows;
+
+    globals.frontendLocalState.focusedFlowIdLeft = -1;
+    globals.frontendLocalState.focusedFlodIdRight = -1;
+    if (globals.state.currentSelection?.kind === 'CHROME_SLICE') {
+      const sliceId = globals.state.currentSelection.id;
+      for (const flow of connectedFlows) {
+        if (flow.begin.sliceId === sliceId) {
+          globals.frontendLocalState.focusedFlodIdRight = flow.id;
+        }
+        if (flow.end.sliceId === sliceId) {
+          globals.frontendLocalState.focusedFlowIdLeft = flow.id;
+        }
+      }
+    }
+
     this.redraw();
   }
 

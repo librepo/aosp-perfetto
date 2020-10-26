@@ -28,6 +28,7 @@ const BEZIER_OFFSET = 30;
 
 const CONNECTED_FLOW_HUE = 10;
 const SELECTED_FLOW_HUE = 210;
+const FOCUSED_FLOW_HUE = 230;
 
 type LineDirection = 'LEFT'|'RIGHT'|'UP'|'DOWN';
 type ConnectionType = 'TRACK'|'TRACK_GROUP';
@@ -199,7 +200,14 @@ export class FlowEventsRenderer {
     const highlighted =
         flow.end.sliceId === globals.frontendLocalState.highlightedSliceId ||
         flow.begin.sliceId === globals.frontendLocalState.highlightedSliceId;
-    this.drawFlowArrow(ctx, begin, end, hue, highlighted);
+    const focused = flow.id === globals.frontendLocalState.focusedFlowIdLeft ||
+        flow.id === globals.frontendLocalState.focusedFlodIdRight;
+    this.drawFlowArrow(
+        ctx,
+        begin,
+        end,
+        focused ? FOCUSED_FLOW_HUE : hue,
+        highlighted ? 50 : 75);
   }
 
   private getDeltaX(dir: LineDirection, offset: number): number {
@@ -236,10 +244,10 @@ export class FlowEventsRenderer {
       ctx: CanvasRenderingContext2D,
       begin: {x: number, y: number, dir: LineDirection},
       end: {x: number, y: number, dir: LineDirection}, hue: number,
-      highlighted: boolean) {
+      light: number) {
     const END_OFFSET =
         (end.dir === 'RIGHT' || end.dir === 'LEFT' ? TRIANGLE_SIZE : 0);
-    const color = `hsl(${hue}, 50%, ${highlighted ? 60 : 75}%)`;
+    const color = `hsl(${hue}, 60%, ${light}%)`;
     // draw curved line from begin to end (bezier curve)
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;

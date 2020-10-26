@@ -65,6 +65,8 @@ export interface FlowPoint {
 }
 
 export interface Flow {
+  id: number;
+
   begin: FlowPoint;
   end: FlowPoint;
 
@@ -403,7 +405,26 @@ class Globals {
     globals.dispatch(action);
   }
 
-  moveByFlow(direction: Direction) {
+  findOtherFlowOtherThan(boundFlows: Flow[], flowId: number): number {
+    let selectedFlowFound = false;
+
+    if (boundFlows.length === 0) {
+      return -1;
+    }
+
+    for (const flow of boundFlows) {
+      if (selectedFlowFound) {
+        return flow.id;
+      }
+
+      if (flow.id === flowId) {
+        selectedFlowFound = true;
+      }
+    }
+    return boundFlows[0].id;
+  }
+
+  focusOtherFlow(direction: Direction) {
     if (!globals.state.currentSelection ||
         globals.state.currentSelection.kind !== 'CHROME_SLICE') {
       return;
@@ -412,27 +433,48 @@ class Globals {
     if (sliceId === -1) {
       return;
     }
-    let nextSliceId = -1;
-    let nextTrackId = -1;
 
-    // Choose any flow
-    for (const flow of this.connectedFlows) {
-      if (flow.begin.sliceId === sliceId && direction === 'Forward') {
-        nextSliceId = flow.end.sliceId;
-        nextTrackId = flow.end.trackId;
-        break;
-      }
-      if (flow.end.sliceId === sliceId && direction === 'Backward') {
-        nextSliceId = flow.begin.sliceId;
-        nextTrackId = flow.begin.trackId;
-        break;
-      }
+    const boundFlows = globals.connectedFlows.filter(
+        flow => flow.begin.sliceId === sliceId && direction === 'Forward' ||
+            flow.end.sliceId === sliceId && direction === 'Backward');
+
+    if (direction === 'Backward') {
+      const nextFlowId = this.findOtherFlowOtherThan(
+          boundFlows, globals.frontendLocalState.focusedFlowIdLeft);
+      globals.frontendLocalState.setHighlightedFlowLeftId(nextFlowId);
+    } else {
+      const nextFlowId = this.findOtherFlowOtherThan(
+          boundFlows, globals.frontendLocalState.focusedFlodIdRight);
+      globals.frontendLocalState.setHighlightedFlowRightId(nextFlowId);
+    }
+  }
+
+  moveByFocusedFlow(direction: Direction) {
+    if (!globals.state.currentSelection ||
+        globals.state.currentSelection.kind !== 'CHROME_SLICE') {
+      return;
     }
 
-    const uiTrackId = findUiTrackId(nextTrackId);
-    if (uiTrackId) {
-      globals.makeSelection(Actions.selectChromeSlice(
-          {id: nextSliceId, trackId: uiTrackId, table: 'slice'}));
+    const sliceId = globals.state.currentSelection.id;
+    const flowId =
+        (direction === 'Backward' ?
+             globals.frontendLocalState.focusedFlowIdLeft :
+             globals.frontendLocalState.focusedFlodIdRight);
+
+    if (sliceId === -1 || flowId === -1) {
+      return;
+    }
+
+    // Find focused flow and move by it
+    for (const flow of globals.connectedFlows) {
+      if (flow.id === flowId) {
+        const flowPoint = (direction === 'Backward' ? flow.begin : flow.end);
+        const uiTrackId = findUiTrackId(flowPoint.trackId);
+        if (uiTrackId) {
+          globals.makeSelection(Actions.selectChromeSlice(
+              {id: flowPoint.sliceId, trackId: uiTrackId, table: 'slice'}));
+        }
+      }
     }
   }
 

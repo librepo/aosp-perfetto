@@ -68,10 +68,18 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
     globals.dispatch(Actions.removeNote({id: '0'}));
   }
   if (down && ']' === key) {
-    globals.moveByFlow('Forward');
+    if (e.ctrlKey) {
+      globals.focusOtherFlow('Forward');
+    } else {
+      globals.moveByFocusedFlow('Forward');
+    }
   }
   if (down && '[' === key) {
-    globals.moveByFlow('Backward');
+    if (e.ctrlKey) {
+      globals.focusOtherFlow('Backward');
+    } else {
+      globals.moveByFocusedFlow('Backward');
+    }
   }
 }
 
