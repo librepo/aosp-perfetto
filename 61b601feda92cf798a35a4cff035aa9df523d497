@@ -138,6 +138,24 @@
       "parentUuid": "82b529e9_482b4810",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a1e4f6_b8c9962a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-26T17:10:04Z",
+      "side": 1,
+      "message": "I see yeah, wrapping this into a function might make it not look so messy then. I think your consistency argument for global state makes a lot of sense.\n\nSo something like\n\nglobals.SetHighlightedFlows(connectedFlows)?\n\nPerhaps?",
+      "parentUuid": "ff566c68_42c3020e",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
