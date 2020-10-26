@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "8db54bc4_6d4d0367",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hey!\n\nhjd@ for Perfetto changes.\njreck@ do these changes look OK for you for possible inclusion into the NDK later on?",
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "8529ff7a_b06330e5",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "lgtm! module maybe drawing from the distro should be exposed rather than the mean interval",
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2572aca8_c1ddfb32",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -54,10 +55,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a7536196_7a9d637e",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -78,10 +79,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "69927009_02a65b99",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -102,10 +103,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b915777a_c07dea01",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -126,10 +127,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "703cef20_5f791a82",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -150,10 +151,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "93222c13_0521e166",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -174,10 +175,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3c7f65ff_edb95541",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -198,10 +199,10 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "dc67991f_bae826a7",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -222,10 +223,34 @@
         "endChar": 0
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d00ee23_d30694a7",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-26T18:19:13Z",
+      "side": 1,
+      "message": "We decided to leave the API like this (at least for now, we can change it until S finalizes).",
+      "parentUuid": "dc67991f_bae826a7",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "bfc350a1_57b02fbd",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -245,10 +270,10 @@
         "endChar": 2
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8ed9b3ae_74c93f76",
         "filename": "include/perfetto/profiling/memory/heap_profile.h",
@@ -268,10 +293,10 @@
         "endChar": 53
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b8e41fa9_7a160943",
         "filename": "src/profiling/memory/client_api_noop.cc",
@@ -291,8 +316,7 @@
         "endChar": 1
       },
       "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
