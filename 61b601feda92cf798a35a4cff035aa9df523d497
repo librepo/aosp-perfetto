@@ -103,6 +103,24 @@
       "parentUuid": "d2af2c4a_9bddffc9",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff566c68_42c3020e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T17:03:32Z",
+      "side": 1,
+      "message": "We need to initialise it with any valid flow id BEFORE displaying flows OR navigating. I think it would work (to initialise it inside renderer). But it will make the logic of all a bit messy. Renderer is not changing global state yet. And it will make globals state inconsistent for half of a frame. I mean... nothing bad, because we still can\u0027t navigate before renderer is called.",
+      "parentUuid": "82b529e9_482b4810",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
