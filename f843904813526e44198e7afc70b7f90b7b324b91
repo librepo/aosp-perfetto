@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a9c239_b982798e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T11:04:44Z",
+      "side": 1,
+      "message": "I trust this computes something sensible, but I can\u0027t really follow why it does :P\nMaybe we can improve on the documentation a little.",
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb804d96_9e4dcce7",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T11:04:44Z",
+      "side": 1,
+      "message": "is this just janky scrolls or all scrolls?",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccdfd898_46b2e64f",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T11:04:44Z",
+      "side": 1,
+      "message": "I\u0027m not 100% following when we consider the bitmap task to block a scroll. Maybe we can expand on the comment or draw some abstract trace diagram.\n\nConcretely, why does the last flow event ts matter (why not use scroll.ts + scroll.dur)? Do we also detect when a bitmap task is delaying the receive of a touch event?",
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd247cf_054563dd",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T11:04:44Z",
+      "side": 1,
+      "message": "Are these timestamps of a single gesture event or a series of gestures? (looking at scroll_jank.sql wasn\u0027t super insightful, maybe we could add a comment there describing what\u0027s in the resulting table.. 😊)",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e26d59_77d50e28",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_get_bitmap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T11:04:44Z",
+      "side": 1,
+      "message": "\"there is\" ?",
+      "range": {
+        "startLine": 179,
+        "startChar": 42,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "f843904813526e44198e7afc70b7f90b7b324b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
