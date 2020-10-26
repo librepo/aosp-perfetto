@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbfae31_cb5a4b42",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T14:38:29Z",
+      "side": 1,
+      "message": "Make constants",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2af2c4a_9bddffc9",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T14:38:29Z",
+      "side": 1,
+      "message": "I\u0027m sure that it is bad place for this code. Thinking where to move it",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da364a5e_81e98105",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T14:38:29Z",
+      "side": 0,
+      "message": "Revert saturation change: 60 to 50.",
+      "revId": "fff88d5b679f2b6b7c5e1a8949c0f1fcd0c84a45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
