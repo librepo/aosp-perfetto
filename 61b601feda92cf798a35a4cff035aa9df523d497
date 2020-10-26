@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9732db6_6e3318d1",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-26T14:41:00Z",
+      "side": 1,
+      "message": "I think all those methods can be moved somewhere else too. Ideas? Or ok to leave them here?",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2af2c4a_9bddffc9",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 1
