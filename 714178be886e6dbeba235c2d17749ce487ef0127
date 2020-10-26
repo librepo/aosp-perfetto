@@ -33,6 +33,40 @@
       "message": "Please review those changes. Thanks ",
       "revId": "714178be886e6dbeba235c2d17749ce487ef0127",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97adddc8_ce16d057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T14:57:10Z",
+      "side": 1,
+      "message": "+Hector for UI stamp since this will be a user-visible change. See the bug for context.",
+      "revId": "714178be886e6dbeba235c2d17749ce487ef0127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d8e44b_5d90a3f5",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-26T14:57:10Z",
+      "side": 1,
+      "message": "I\u0027d put this one line higher, so it appears underneath \u0027Chrome\u0027 😊",
+      "revId": "714178be886e6dbeba235c2d17749ce487ef0127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
