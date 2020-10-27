@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b28125_1a9a5345",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfaf0c9_c64161a2",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a04510f_daebe08d",
@@ -65,6 +83,24 @@
       "writtenOn": "2020-10-21T08:24:18Z",
       "side": 1,
       "message": "This doesn\u0027t make sense to me (sorry, didn\u0027t notice this earlier) - global_dump_id is not a UniqueTid.\n\nIt seems you\u0027re only using this for getting the right track_id later, which you can do another way (see comment below). So maybe we can just ignore global_dump_id entirely? (For JSON export, to reconstruct a \"global_dump_id\", we can use the index in the memory_snapshot_table instead - the ID will not be the same as in the proto, but it should remain unique, which is probably all we need.)",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a846d38c_2a79be76",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a04510f_daebe08d",
       "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +122,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02d9b57_65dc165a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f313cb25_e988d74b",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b7d2ba9_ebdf1ef4",
@@ -99,6 +153,24 @@
       "writtenOn": "2020-10-21T15:45:51Z",
       "side": 1,
       "message": "can you move the methods to have the same order as the header file.",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e963db_80dd3ada",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b7d2ba9_ebdf1ef4",
       "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -126,6 +198,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a60e36_786d8dc0",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9845a24a_c26fbf3e",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 19
+      },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85664ac_e552ae57",
@@ -143,6 +239,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd90bf9_88fb2749",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85664ac_e552ae57",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176ab50e_9a91bcb0",
@@ -156,6 +270,30 @@
       "writtenOn": "2020-10-21T08:24:18Z",
       "side": 1,
       "message": "This would create a thread-specific track, but the memory snapshot is global (not specific to a thread or process). I think the easiest way to get a reasonable track here would be:\n\n  // For now, we use the existing global instant event track for chrome events,\n  // since memory dumps are global.\n  TrackId track_id \u003d\n      context_-\u003etrack_tracker-\u003eGetOrCreateLegacyChromeGlobalInstantTrack();\n\nThe alternative would be to create a separate track for memory dumps, i.e. add TrackTracker::GetOrCreateGlobalMemoryDumpTrack(), analogous to GetOrCreateLegacyChromeGlobalInstantTrack() but with a separate track.",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a238d4a_af1b8c27",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176ab50e_9a91bcb0",
       "range": {
         "startLine": 250,
         "startChar": 46,
@@ -189,6 +327,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70c37ae_c66bac06",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3aaa982_2864cc36",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1620b349_9d31dc41",
@@ -202,6 +364,24 @@
       "writtenOn": "2020-10-21T15:45:51Z",
       "side": 1,
       "message": "nit: newline, and below too.",
+      "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca1636f_62eec44b",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-10-27T09:11:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1620b349_9d31dc41",
       "revId": "c37640d603cd848732a00a8581aec5bb09a5e1b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
