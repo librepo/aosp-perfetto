@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "533541f8_d57f6807",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ca2e55a_2e82dfd6",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751ddc5d_73f67140",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-27T15:56:34Z",
       "side": 1,
       "message": "I think method calls should be CamelCase (starting with capital)",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 18
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd175ec_bcf9d0df",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751ddc5d_73f67140",
       "range": {
         "startLine": 155,
         "startChar": 7,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ee820a_f5b1e0f8",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Off the top of my mind this is the only time we will need it. What are you thinking about?\n\nOTOH extracting it out makes it trivial to do the processing so extracting it anyway 😄",
+      "parentUuid": "4b0e0ec8_2cc6b08e",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 80
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fd8307_a29d3655",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "525faaea_41c78814",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9b0b27_2b4e74ab",
@@ -106,6 +202,30 @@
       "writtenOn": "2020-10-27T15:56:34Z",
       "side": 1,
       "message": "I think a better description would be is_static_class ? As in, the fields etc refer to the static members and so on? Or am I misremembering?",
+      "range": {
+        "startLine": 195,
+        "startChar": 17,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e807122_f3cf31f0",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "it\u0027s the class the object that owns the static fields references. I agree is_template_clas is not great but I don\u0027t think is_static_class is better. I think we just need to document this.",
+      "parentUuid": "ad9b0b27_2b4e74ab",
       "range": {
         "startLine": 195,
         "startChar": 17,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3eeea6_5d2dd19d",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Code changed",
+      "parentUuid": "9b9e48ae_633688d8",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85d9d54f_3062ca66",
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04b45e9_79cf8580",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d9d54f_3062ca66",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa654651_c84d07b5",
@@ -175,6 +343,30 @@
       "writtenOn": "2020-10-27T15:56:34Z",
       "side": 1,
       "message": "HeapDump dump(tp); would be better",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 27
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df129dc_b374b0a0",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-27T16:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa654651_c84d07b5",
       "range": {
         "startLine": 307,
         "startChar": 0,
