@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebff2b9_188140be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-27T17:57:24Z",
+      "side": 1,
+      "message": "Added a placeholder empty AHeapProfileDisableCallbackInfo, so that the callback function signature won\u0027t change if we need to add info to that in the future.",
+      "revId": "b7e689aa23a2b2d3f5b6b724b2bac80a569e9366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
