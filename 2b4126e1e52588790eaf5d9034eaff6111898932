@@ -16,6 +16,64 @@
       "message": "Changed default width of flows to 1px. What do you think about this?\nNow when we have a lot of flows on the screen it looks better.\n\nFlow in focus has the same color but width 2px.\nMade flows more contrast. ",
       "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd0c6a7_15f15b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T13:41:43Z",
+      "side": 1,
+      "message": "I like the pixel width, but I think that the 2px isn\u0027t fully enough contrast: https://screenshot.googleplex.com/9B9Nsv4nzBH7s83\n\nI can tell when I switch back and forth between the two which is highlighted, but not at a quick glance. Should we make the highlighted flow a bit darker perhaps?",
+      "parentUuid": "f70b4a3f_3f53fd0f",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af878689_725834d2",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T13:41:43Z",
+      "side": 1,
+      "message": "Here you say Shift, but in the code you say e.CtrlKey and in the commit message. I think either works, but we should be consistent.",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b67d38_ff42bf5d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T13:41:43Z",
+      "side": 1,
+      "message": "This comment should move above to where we call resetFlowFocus.\n\nAnd we should add a function level comment here that describes what this does.\n\nIf a chrome slice is selected and we have any flows in globals.connectedFlows we will find the flows on the right and left of that slice to highlight. In all other cases the focusedFlowId(Left|Right) will be set to -1.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 51
+      },
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
