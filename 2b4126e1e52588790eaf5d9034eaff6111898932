@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91945618_828772f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T15:45:22Z",
+      "side": 1,
+      "message": "Looks good!\n\nOnly thing I now notice are small artifact lines being draw only at certain zoom levels:\n\nvisible artifcats: https://screenshot.googleplex.com/76ftP4frng75Bew\n\nzoomed in: https://screenshot.googleplex.com/7zjt3NG5D3RSFjH\nZoomed out: https://screenshot.googleplex.com/oQ993Ntcqna5xVU\n\nI don\u0027t seem them on the live UI so is this something in this CL or in one of the two previous ones we submitted and I didn\u0027t notice?",
+      "parentUuid": "f8eb95eb_ccb5deb8",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Oh, my bad",
       "parentUuid": "af878689_725834d2",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7c8031_1b252a98",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T15:45:22Z",
+      "side": 1,
+      "message": "no worries :D",
+      "parentUuid": "fa6ff60e_c7e15bac",
       "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
