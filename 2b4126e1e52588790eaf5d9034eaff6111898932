@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7537b92_9a39f9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T18:27:45Z",
+      "side": 1,
+      "message": "Oh and these artifacts don\u0027t appear on linux + firefox, and Andrii didn\u0027t see them on his mac (I assume with chrome?).\n\nSo this seems to be a linux + chrome issue not related to monitors since both Eric and I were able to confirm it on different screens (and I also had a additional monitor I checked on).",
+      "parentUuid": "2a7159bd_3c84d4b2",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
