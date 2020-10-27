@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8eb95eb_ccb5deb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T15:23:08Z",
+      "side": 1,
+      "message": "Made it darker. \nhttps://screenshot.googleplex.com/BGeVbC3bFqhuJZ8\nhttps://screenshot.googleplex.com/9dhv8wUVvm835qd",
+      "parentUuid": "6fd0c6a7_15f15b01",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af878689_725834d2",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6ff60e_c7e15bac",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T15:23:08Z",
+      "side": 1,
+      "message": "Oh, my bad",
+      "parentUuid": "af878689_725834d2",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34b67d38_ff42bf5d",
@@ -66,6 +102,30 @@
       "writtenOn": "2020-10-27T13:41:43Z",
       "side": 1,
       "message": "This comment should move above to where we call resetFlowFocus.\n\nAnd we should add a function level comment here that describes what this does.\n\nIf a chrome slice is selected and we have any flows in globals.connectedFlows we will find the flows on the right and left of that slice to highlight. In all other cases the focusedFlowId(Left|Right) will be set to -1.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 51
+      },
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fda380_29d0ed81",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T15:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34b67d38_ff42bf5d",
       "range": {
         "startLine": 143,
         "startChar": 0,
