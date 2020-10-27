@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a7159bd_3c84d4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T18:25:12Z",
+      "side": 1,
+      "message": "Eric confirmed on his linux workstation on chrome that he also sees the artifacts. He\u0027ll check tomorrow if he sees it on his windows machine.\n\nLinux is one of our larger populations of users so it might make sense to revert the 1px change.\n\n+hjd@, +eseckler@ in case they know of what could case this these artifacts: https://screenshot.googleplex.com/76ftP4frng75Bew",
+      "parentUuid": "3b9486a1_1034208d",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
