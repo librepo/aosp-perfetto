@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "8cb716e065d6e6722852acc3d3280498f4d40265",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18494c46_90b63d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-27T17:39:53Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "8cb716e065d6e6722852acc3d3280498f4d40265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e2b861_f36b4666",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-10-27T17:39:53Z",
+      "side": 1,
+      "message": "Would it make more sense to make this an array like we\u0027ve done with other similar events? For some reason, this switch statement just feels really off to me.",
+      "range": {
+        "startLine": 1267,
+        "startChar": 16,
+        "endLine": 1286,
+        "endChar": 3
+      },
+      "revId": "8cb716e065d6e6722852acc3d3280498f4d40265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
