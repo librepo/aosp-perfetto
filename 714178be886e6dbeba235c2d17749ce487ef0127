@@ -67,6 +67,24 @@
       "message": "I\u0027d put this one line higher, so it appears underneath \u0027Chrome\u0027 😊",
       "revId": "714178be886e6dbeba235c2d17749ce487ef0127",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89362648_3f7967a2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1788991
+      },
+      "writtenOn": "2020-10-27T10:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d8e44b_5d90a3f5",
+      "revId": "714178be886e6dbeba235c2d17749ce487ef0127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
