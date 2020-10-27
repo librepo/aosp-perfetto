@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4363e96_4b4017b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T16:31:18Z",
+      "side": 1,
+      "message": "Hmm, I think it can be because of 1px width. And it depends on screen resolution I guess, because I do not have such artifacts at all",
+      "parentUuid": "91945618_828772f0",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
