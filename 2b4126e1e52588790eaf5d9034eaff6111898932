@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70b4a3f_3f53fd0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Changed default width of flows to 1px. What do you think about this?\nNow when we have a lot of flows on the screen it looks better.\n\nFlow in focus has the same color but width 2px.\nMade flows more contrast. ",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

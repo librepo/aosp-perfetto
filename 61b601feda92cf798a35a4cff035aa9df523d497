@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc10be72_b3b24e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791aadb4_4c9d1200",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddbfae31_cb5a4b42",
@@ -48,6 +66,24 @@
       "writtenOn": "2020-10-26T14:38:29Z",
       "side": 1,
       "message": "Make constants",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7d781e_05c0dabf",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddbfae31_cb5a4b42",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "These are only used by keyboard_event_handler right?\n\nCould we put them in there and make them private?",
       "parentUuid": "d9732db6_6e3318d1",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d70b13_ee66b9b3",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa0db79f_7f6e338c",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -154,6 +208,42 @@
       "side": 1,
       "message": "I see yeah, wrapping this into a function might make it not look so messy then. I think your consistency argument for global state makes a lot of sense.\n\nSo something like\n\nglobals.SetHighlightedFlows(connectedFlows)?\n\nPerhaps?",
       "parentUuid": "ff566c68_42c3020e",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866a67b5_a7c522a4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a1e4f6_b8c9962a",
+      "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8a4dad_57219e31",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-27T10:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a1e4f6_b8c9962a",
       "revId": "61b601feda92cf798a35a4cff035aa9df523d497",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
