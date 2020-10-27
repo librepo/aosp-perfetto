@@ -136,7 +136,26 @@ class FrontendApi {
 
   publishConnectedFlows(connectedFlows: Flow[]) {
     globals.connectedFlows = connectedFlows;
+    this.resetFlowFocus();
     this.redraw();
+  }
+
+  // We need to call it each time connectedFlows are updated
+  // to be able to correctly navigate using hotkeys
+  resetFlowFocus() {
+    globals.frontendLocalState.focusedFlowIdLeft = -1;
+    globals.frontendLocalState.focusedFlodIdRight = -1;
+    if (globals.state.currentSelection?.kind === 'CHROME_SLICE') {
+      const sliceId = globals.state.currentSelection.id;
+      for (const flow of globals.connectedFlows) {
+        if (flow.begin.sliceId === sliceId) {
+          globals.frontendLocalState.focusedFlodIdRight = flow.id;
+        }
+        if (flow.end.sliceId === sliceId) {
+          globals.frontendLocalState.focusedFlowIdLeft = flow.id;
+        }
+      }
+    }
   }
 
   publishSelectedFlows(selectedFlows: Flow[]) {
