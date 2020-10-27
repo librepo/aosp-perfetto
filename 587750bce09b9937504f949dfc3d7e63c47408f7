@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478961eb_7bb7eb96",
+        "filename": "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-27T14:51:10Z",
+      "side": 1,
+      "message": "driveby nit",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "587750bce09b9937504f949dfc3d7e63c47408f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
