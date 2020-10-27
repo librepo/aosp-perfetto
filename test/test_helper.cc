@@ -24,6 +24,7 @@
 
 namespace perfetto {
 
+constexpr uint32_t kDefaultTestTimeoutMs;
 uint64_t TestHelper::next_instance_num_ = 0;
 
 // If we're building on Android and starting the daemons ourselves,
