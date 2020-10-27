@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b9486a1_1034208d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-27T17:14:38Z",
+      "side": 1,
+      "message": "Ah I see this artifact appears on both my laptop screen and the attached desktop screen.\n\nPerhaps its a linux chrome issue? This artifact doesn\u0027t exist on my laptop screen when I use firefox...\n\nNot much we can do there, but we should see if it repos for other linux chrome users. Or something unique about my chrome. I\u0027ll ask Eric to check.",
+      "parentUuid": "d4363e96_4b4017b0",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
