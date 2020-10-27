@@ -128,6 +128,10 @@ class FtraceParser {
   void ParseSchedBlockedReason(int64_t timestamp,
                                protozero::ConstBytes,
                                PacketSequenceStateGeneration*);
+  void ParseFastRpcDmaStat(int64_t timestamp,
+                           uint32_t pid,
+                           protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
 
@@ -158,6 +162,10 @@ class FtraceParser {
   const StringId sched_blocked_reason_id_;
   const StringId io_wait_id_;
   const StringId function_id_;
+  const StringId fastrpc_adsp_id_;
+  const StringId fastrpc_mdsp_id_;
+  const StringId fastrpc_sdsp_id_;
+  const StringId fastrpc_cdsp_id_;
 
   struct FtraceMessageStrings {
     // The string id of name of the event field (e.g. sched_switch's id).

@@ -29,6 +29,7 @@
 
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
+#include "protos/perfetto/trace/ftrace/fastrpc.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_stats.pbzero.h"
@@ -117,7 +118,11 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       sched_blocked_reason_id_(
           context->storage->InternString("sched_blocked_reason")),
       io_wait_id_(context->storage->InternString("io_wait")),
-      function_id_(context->storage->InternString("function")) {
+      function_id_(context->storage->InternString("function")),
+      fastrpc_adsp_id_(context->storage->InternString("mem.fastrpc[ASDP]")),
+      fastrpc_mdsp_id_(context->storage->InternString("mem.fastrpc[MDSP]")),
+      fastrpc_sdsp_id_(context->storage->InternString("mem.fastrpc[SDSP]")),
+      fastrpc_cdsp_id_(context->storage->InternString("mem.fastrpc[CDSP]")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -493,6 +498,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kSchedBlockedReasonFieldNumber: {
         ParseSchedBlockedReason(ts, data, seq_state);
+        break;
+      }
+      case FtraceEvent::kFastrpcDmaStatFieldNumber: {
+        ParseFastRpcDmaStat(ts, pid, data);
         break;
       }
       default:
@@ -1248,6 +1257,38 @@ void FtraceParser::ParseSchedBlockedReason(
         base::StringView(reinterpret_cast<const char*>(str.data), str.size));
     inserter.AddArg(function_id_, Variadic::String(str_id));
   }
+}
+
+void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
+                                       uint32_t pid,
+                                       protozero::ConstBytes blob) {
+  protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder evt(blob.data, blob.size);
+
+  StringId name;
+  switch (evt.cid()) {
+    case 0:
+      name = fastrpc_adsp_id_;
+      break;
+    case 1:
+      name = fastrpc_mdsp_id_;
+      break;
+    case 2:
+      name = fastrpc_sdsp_id_;
+      break;
+    case 3:
+      name = fastrpc_cdsp_id_;
+      break;
+    default:
+      char str[64];
+      sprintf(str, "mem.fastrpc[%" PRId32 "]", evt.cid());
+      name = context_->storage->InternString(str);
+      break;
+  }
+
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track = context_->track_tracker->InternThreadCounterTrack(name, utid);
+  context_->event_tracker->PushCounter(
+      timestamp, static_cast<double>(evt.total_allocated()), track);
 }
 
 }  // namespace trace_processor
