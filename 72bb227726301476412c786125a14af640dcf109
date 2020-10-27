@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca2e55a_2e82dfd6",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "Please use snake case for variables (class_name_string_id_), here and in the rest of the CL",
+      "range": {
+        "startLine": 116,
+        "startChar": 11,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751ddc5d_73f67140",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "I think method calls should be CamelCase (starting with capital)",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 18
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525faaea_41c78814",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "Should this be IFNULL(deobfuscated_name, name)",
+      "range": {
+        "startLine": 189,
+        "startChar": 17,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0e0ec8_2cc6b08e",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "I suspect this will appear in many forms, I would probably do this sort of processing outside SQL.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 80
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9b0b27_2b4e74ab",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "I think a better description would be is_static_class ? As in, the fields etc refer to the static members and so on? Or am I misremembering?",
+      "range": {
+        "startLine": 195,
+        "startChar": 17,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9e48ae_633688d8",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "Avoid the temporary and just pass it directly to IngestString.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 45
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d9d54f_3062ca66",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "I think you can do base::Optional",
+      "range": {
+        "startLine": 209,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa654651_c84d07b5",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-27T15:56:34Z",
+      "side": 1,
+      "message": "HeapDump dump(tp); would be better",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 27
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
