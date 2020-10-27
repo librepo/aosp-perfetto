@@ -25,6 +25,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/endian.h"
+#include "perfetto/ext/base/optional.h"
 #include "tools/trace_to_text/utils.h"
 
 // Spec
@@ -109,46 +110,174 @@ class HprofWriter {
   std::ostream* output_;
 };
 
-// TODO: sample code really, rewrite this
-std::unordered_map<std::string, uint32_t> WriteStrings(
-    trace_processor::TraceProcessor* tp,
-    HprofWriter* writer) {
-  auto it = tp->ExecuteQuery(R"(
-      SELECT DISTINCT str FROM (
-        SELECT CASE
-          WHEN str LIKE 'java.lang.Class<%' THEN rtrim(substr(str, 17), '>')
-          ELSE str
-        END str
-        FROM (SELECT IFNULL(deobfuscated_name, name) str FROM heap_graph_class)
-        UNION ALL
-        SELECT IFNULL(deobfuscated_field_name, field_name) str
-        FROM heap_graph_reference
-      ))");
+// A Class from the heap dump.
+class ClassData {
+ private:
+  uint64_t classNameStringId_;
 
-  std::unordered_map<std::string, uint32_t> strings;
-  uint32_t id = 1;
-  while (it.Next()) {
-    std::string name(it.Get(0).AsString());
-    strings[name] = id;
+ public:
+  ClassData(uint64_t classNameStringId)
+      : classNameStringId_(classNameStringId) {}
 
-    // Size of record is the id + the string length
-    writer->WriteRecord(0x01, [id, &name](BigEndianBuffer* buf) {
-      buf->WriteId(id);
-      buf->Write(name.c_str(), static_cast<uint32_t>(name.length()));
-    });
-
-    ++id;
+  // Writes a HPROF LOAD_CLASS record for this Class
+  void WriteHprofLoadClass(HprofWriter* writer,
+                           uint64_t classObjectId,
+                           uint32_t classSerialNumber) {
+    writer->WriteRecord(
+        0x02, [classObjectId, classSerialNumber, this](BigEndianBuffer* buf) {
+          buf->WriteU4(classSerialNumber);
+          buf->WriteId(classObjectId);
+          buf->WriteU4(1);  // Stack trace serial number
+          buf->WriteId(classNameStringId_);
+        });
   }
-  return strings;
-}
-}  // namespace
+};
 
-int TraceToHprof(trace_processor::TraceProcessor* tp,
-                 std::ostream* output,
-                 uint64_t pid,
-                 uint64_t ts) {
-  PERFETTO_DCHECK(tp != nullptr && pid != 0 && ts != 0);
-  HprofWriter hprof(output);
+// Ingested data from a Java Heap Profile for a name, location pair.
+class RawClassData {
+ private:
+  // Pair contains class ID and super class ID.
+  std::vector<std::pair<uint64_t, perfetto::base::Optional<uint64_t>>> ids;
+  // Class id of the template
+  std::vector<uint64_t> template_ids;
+
+ public:
+  void AddClass(uint64_t id, perfetto::base::Optional<uint64_t> superclass_id) {
+    ids.push_back(std::make_pair(id, superclass_id));
+  }
+
+  void AddTemplate(uint64_t template_id) {
+    template_ids.push_back(template_id);
+  }
+
+  // Transforms the raw data into one or more ClassData and adds them to the
+  // parameter map.
+  void toClassData(std::unordered_map<uint64_t, ClassData>* idToClass,
+                   uint64_t classNameStringId) {
+    // TODO(dinoderek) assert the two vectors have same length, iterate on both
+    auto itIds = ids.begin();
+
+    while (itIds != ids.end()) {
+      // TODO(dinoderek) more data will be needed to write CLASS_DUMP
+      idToClass->emplace(itIds->first, ClassData(classNameStringId));
+      itIds++;
+    }
+  }
+};
+
+// The Heap Dump data
+class HeapDump {
+ private:
+  trace_processor::TraceProcessor* tp_;
+
+  // String IDs start from 1 as 0 appears to be reserved.
+  uint64_t nextStringId = 1;
+  // Strings to corresponding String ID
+  std::unordered_map<std::string, uint64_t> stringToId;
+  // Type ID to corresponding Class
+  std::unordered_map<uint64_t, ClassData> idToClass;
+
+  // Ingests and processes the class data from the heap dump.
+  void IngestClasses() {
+    // TODO(dinoderek): heap_graph_class does not support pid or ts filtering
+
+    std::map<std::pair<uint64_t, std::string>, RawClassData> rawIngestedClasses;
+
+    auto it = tp_->ExecuteQuery(R"(SELECT 
+          id, 
+          CASE
+            WHEN name LIKE 'java.lang.Class<%' THEN rtrim(substr(name, 17), '>')
+            ELSE name
+          END as trimmed_dname,
+          CASE
+            WHEN name LIKE 'java.lang.Class<%' THEN 1
+            ELSE 0
+          END as is_template_class,
+          superclass_id,
+          location
+        FROM heap_graph_class )");
+
+    while (it.Next()) {
+      // Extract row data
+      uint64_t id = static_cast<uint64_t>(it.Get(0).AsLong());
+
+      std::string name(it.Get(1).AsString());
+      uint64_t nameId = IngestString(name);
+
+      bool is_template_class = it.Get(2).AsLong() > 0;
+
+      perfetto::base::Optional<uint64_t> maybe_super_id;
+      auto raw_super_id = it.Get(3);
+      if (raw_super_id.is_null()) {
+        maybe_super_id = perfetto::base::nullopt;
+      } else {
+        maybe_super_id = static_cast<uint64_t>(raw_super_id.AsLong());
+      }
+
+      std::string location(it.Get(4).AsString());
+
+      auto classesIt =
+          rawIngestedClasses
+              .emplace(std::make_pair(nameId, location), RawClassData())
+              .first;
+      if (is_template_class) {
+        classesIt->second.AddTemplate(id);
+      } else {
+        classesIt->second.AddClass(id, maybe_super_id);
+      }
+    }
+
+    for (auto& raw : rawIngestedClasses) {
+      auto classNameStringId = raw.first.first;
+      raw.second.toClassData(&idToClass, classNameStringId);
+    }
+  }
+
+  // Ingests the parameter string and returns the HPROF ID for the string.
+  uint64_t IngestString(std::string s) {
+    auto maybe_id = stringToId.find(s);
+    if (maybe_id != stringToId.end()) {
+      return maybe_id->second;
+    } else {
+      auto id = nextStringId;
+      nextStringId += 1;
+      stringToId[s] = id;
+      return id;
+    }
+  }
+
+  // Writes STRING sections to the output
+  void WriteStrings(HprofWriter* writer) {
+    for (auto& it : stringToId) {
+      writer->WriteRecord(0x01, [it](BigEndianBuffer* buf) {
+        buf->WriteId(it.second);
+        // TODO(dinoderek): UTF-8 encoding
+        buf->Write(it.first.c_str(), static_cast<uint32_t>(it.first.length()));
+      });
+    }
+  }
+
+  // Writes LOAD CLASS sections to the output
+  void WriteLoadClass(HprofWriter* writer) {
+    uint32_t classSerialNumber = 1;
+    for (auto& it : idToClass) {
+      it.second.WriteHprofLoadClass(writer, it.first, classSerialNumber);
+      classSerialNumber += 1;
+    }
+  }
+
+ public:
+  HeapDump(trace_processor::TraceProcessor* tp) : tp_(tp) {}
+
+  void Ingest() { IngestClasses(); }
+
+  void Write(HprofWriter* writer) {
+    WriteStrings(writer);
+    WriteLoadClass(writer);
+  }
+};
+
+void WriteHeaderAndStack(HprofWriter* writer) {
   BigEndianBuffer header;
   header.Write(HEADER, sizeof(HEADER));
   // Identifier size
@@ -157,17 +286,31 @@ int TraceToHprof(trace_processor::TraceProcessor* tp,
   header.WriteU4(0);
   // walltime low (unused)
   header.WriteU4(0);
-  hprof.WriteBuffer(header);
+  writer->WriteBuffer(header);
 
-  const auto interned = WriteStrings(tp, &hprof);
   // Add placeholder stack trace (required by the format).
-  hprof.WriteRecord(0x05, [](BigEndianBuffer* buf) {
+  writer->WriteRecord(0x05, [](BigEndianBuffer* buf) {
     buf->WriteU4(0);
     buf->WriteU4(0);
     buf->WriteU4(0);
   });
-  return 0;
+};
 }
+
+int TraceToHprof(trace_processor::TraceProcessor* tp,
+                 std::ostream* output,
+                 uint64_t pid,
+                 uint64_t ts) {
+  PERFETTO_DCHECK(tp != nullptr && pid != 0 && ts != 0);
+
+  HprofWriter writer(output);
+  auto dump = HeapDump(tp);
+  dump.Ingest();
+  WriteHeaderAndStack(&writer);
+  dump.Write(&writer);
+
+  return 0;
+};
 
 int TraceToHprof(std::istream* input,
                  std::ostream* output,
@@ -190,7 +333,7 @@ int TraceToHprof(std::istream* input,
     return false;
   tp->NotifyEndOfFile();
   return TraceToHprof(tp.get(), output, pid, timestamps[0]);
-}
+};
 
 }  // namespace trace_to_text
 }  // namespace perfetto
