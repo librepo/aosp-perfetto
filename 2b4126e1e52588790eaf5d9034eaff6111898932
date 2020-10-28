@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1ffd324_d0b89a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1733756
+      },
+      "writtenOn": "2020-10-28T10:02:28Z",
+      "side": 1,
+      "message": "Ok, I see. Let\u0027s try 2px and 3px then? I\u0027ve uploaded new patch set",
+      "parentUuid": "b7537b92_9a39f9ce",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af878689_725834d2",
         "filename": "ui/src/frontend/help_modal.ts",
         "patchSetId": 2
