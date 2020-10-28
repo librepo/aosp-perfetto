@@ -162,6 +162,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5729560_53f32bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-28T14:14:19Z",
+      "side": 1,
+      "message": "Yeah no artifacts with 2 \u0026 3 pixel widths.",
+      "parentUuid": "b1ffd324_d0b89a66",
+      "revId": "2b4126e1e52588790eaf5d9034eaff6111898932",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af878689_725834d2",
