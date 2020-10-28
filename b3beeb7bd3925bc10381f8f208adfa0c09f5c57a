@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc9733f_8a68d27e",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-28T18:13:55Z",
+      "side": 1,
+      "message": "I know this is my code from my previous comment but thinking about this more does this have a bug?\n\nShould this be\n\n```\nif (focused) {\n      intensity \u003d FOCUSED_FLOW_INTENSITY;\n      width \u003d FOCUSED_FLOW_WIDTH;\n}\nif (highlighted) {\n      intensity \u003d HIGHLIGHTED_FLOW_INTENSITY;\n}\n```\n\nIf we are focused AND highlighted we will only have highlighted intensity but not focused width?\n\nOr should highlighted never be focused flow width?",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "b3beeb7bd3925bc10381f8f208adfa0c09f5c57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cae1d23_a09ba948",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-28T18:13:55Z",
+      "side": 1,
+      "message": "nit: Search |boundFlows| for |flowId| and return the id following it.",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 71
+      },
+      "revId": "b3beeb7bd3925bc10381f8f208adfa0c09f5c57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7fbe68_e91a32dd",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-28T18:13:55Z",
+      "side": 1,
+      "message": "nothing was found -\u003e nothing was found or |flowId| was the last flow in |boundFlows|.",
+      "range": {
+        "startLine": 90,
+        "startChar": 44,
+        "endLine": 90,
+        "endChar": 49
+      },
+      "revId": "b3beeb7bd3925bc10381f8f208adfa0c09f5c57a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
