@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42c8bcf_03254c16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-28T18:08:25Z",
+      "side": 1,
+      "message": "Hey Florian,\n\nThis is the first pass at the symbolizer on windows. I put this up here to make it easy for me to transfer to linux and verify i didn\u0027t break anything there.\n\nFeel free to take a look. I need to validate linux, as well as probably update some build.gn files but that is something we can sync on.\n\nJosh",
+      "revId": "8a381f7b3724c177afc9f0f55ab2e3ac661d29a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36535641_6eef2a77",
+        "filename": "BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-28T18:08:25Z",
+      "side": 1,
+      "message": "this target will be used by studio, not sure what i set the gn to. Mostly because i haven\u0027t updated the gn targets.",
+      "range": {
+        "startLine": 3226,
+        "startChar": 0,
+        "endLine": 3226,
+        "endChar": 18
+      },
+      "revId": "8a381f7b3724c177afc9f0f55ab2e3ac661d29a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
