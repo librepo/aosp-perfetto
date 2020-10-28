@@ -23,13 +23,16 @@
 #include <vector>
 
 #include "perfetto/ext/base/optional.h"
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "perfetto/ext/base/pipe.h"
+#endif
+#include "src/profiling/symbolizer/scoped_mmap.h"
+#include "src/profiling/symbolizer/subprocess.h"
 #include "src/profiling/symbolizer/symbolizer.h"
+#include "perfetto/ext/base/scoped_file.h"
 
 namespace perfetto {
 namespace profiling {
-
-#if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
 
 bool ParseLlvmSymbolizerLine(const std::string& line,
                              std::string* file_name,
@@ -82,22 +85,6 @@ class LocalBinaryFinder : public BinaryFinder {
   std::map<std::string, base::Optional<FoundBinary>> cache_;
 };
 
-class Subprocess {
- public:
-  Subprocess(const std::string& file, std::vector<std::string> args);
-
-  ~Subprocess();
-
-  int read_fd() { return output_pipe_.rd.get(); }
-  int write_fd() { return input_pipe_.wr.get(); }
-
- private:
-  base::Pipe input_pipe_;
-  base::Pipe output_pipe_;
-
-  pid_t pid_ = -1;
-};
-
 class LLVMSymbolizerProcess {
  public:
   LLVMSymbolizerProcess();
@@ -107,7 +94,6 @@ class LLVMSymbolizerProcess {
 
  private:
   Subprocess subprocess_;
-  FILE* read_file_;
 };
 
 class LocalSymbolizer : public Symbolizer {
@@ -127,8 +113,6 @@ class LocalSymbolizer : public Symbolizer {
   LLVMSymbolizerProcess llvm_symbolizer_;
   std::unique_ptr<BinaryFinder> finder_;
 };
-
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
 
 std::unique_ptr<Symbolizer> LocalSymbolizerOrDie(
     std::vector<std::string> binary_path,
