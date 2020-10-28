@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e54681_95b3dc73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-10-28T14:53:32Z",
+      "side": 1,
+      "message": "I would have to handle includes as well - I\u0027m continuing to prototype inside Chromium checkout so I\u0027m not sure what the end solution will be; I probably would send further CLs to code generator",
+      "parentUuid": "19be3611_7bfba8b7",
+      "revId": "452368bf06883ccea011807fe37936bf2b0c05f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7672afa9_e120c921",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-10-28T14:27:52Z",
       "side": 1,
       "message": "nit: /*full\u003d*/true",
+      "range": {
+        "startLine": 841,
+        "startChar": 49,
+        "endLine": 841,
+        "endChar": 53
+      },
+      "revId": "452368bf06883ccea011807fe37936bf2b0c05f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7991f794_53145e3f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-10-28T14:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7672afa9_e120c921",
       "range": {
         "startLine": 841,
         "startChar": 49,
