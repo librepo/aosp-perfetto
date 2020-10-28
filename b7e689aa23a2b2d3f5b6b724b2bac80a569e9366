@@ -16,6 +16,23 @@
       "message": "Added a placeholder empty AHeapProfileDisableCallbackInfo, so that the callback function signature won\u0027t change if we need to add info to that in the future.",
       "revId": "b7e689aa23a2b2d3f5b6b724b2bac80a569e9366",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399a518d_8602a39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-28T16:30:21Z",
+      "side": 1,
+      "message": "John, PTAL for NDK-API-Review. This touches a version file, and we will want to eventually include this in the NDK. Thanks",
+      "revId": "b7e689aa23a2b2d3f5b6b724b2bac80a569e9366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
