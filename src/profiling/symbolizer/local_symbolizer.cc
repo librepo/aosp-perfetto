@@ -22,6 +22,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <sstream>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/compiler.h"
@@ -38,7 +39,6 @@ std::unique_ptr<Symbolizer> LocalSymbolizerOrDie(
   std::unique_ptr<Symbolizer> symbolizer;
 
   if (!binary_path.empty()) {
-#if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
     std::unique_ptr<BinaryFinder> finder;
     if (!mode || strncmp(mode, "find", 4) == 0)
       finder.reset(new LocalBinaryFinder(std::move(binary_path)));
@@ -47,10 +47,6 @@ std::unique_ptr<Symbolizer> LocalSymbolizerOrDie(
     else
       PERFETTO_FATAL("Invalid symbolizer mode [find | index]: %s", mode);
     symbolizer.reset(new LocalSymbolizer(std::move(finder)));
-#else
-    base::ignore_result(mode);
-    PERFETTO_FATAL("This build does not support local symbolization.");
-#endif
   }
   return symbolizer;
 }
@@ -60,44 +56,56 @@ std::unique_ptr<Symbolizer> LocalSymbolizerOrDie(
 
 // Most of this translation unit is built only on Linux and MacOS. See
 // //gn/BUILD.gn.
-#if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
-
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 
-#include <fts.h>
 #include <inttypes.h>
 #include <signal.h>
-#include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#define WIN32_MEAN_AND_LEAN
+#include <Windows.h>
+#define MAP_FAILED 0
+#define PROT_READ 1
+#define MAP_PRIVATE 1
+#define O_CLOEXEC 0
+#define F_OK 0
+#endif
 
 namespace perfetto {
 namespace profiling {
 
 namespace {
 
-std::vector<std::string> GetLines(FILE* f) {
+std::vector<std::string> GetLines(Subprocess* subprocess) {
   std::vector<std::string> lines;
-  size_t n = 0;
-  char* line = nullptr;
-  ssize_t rd = 0;
-  do {
-    rd = getline(&line, &n, f);
-    // Do not read empty line that terminates the output.
-    if (rd > 1) {
-      // Remove newline character.
-      PERFETTO_DCHECK(line[rd - 1] == '\n');
-      line[rd - 1] = '\0';
-      lines.emplace_back(line);
+  char buffer[128];
+  long rd = 0;
+  std::string last_line;
+  while((rd = subprocess->Read(buffer,sizeof(buffer))) > 1)
+  {
+    std::string data(buffer, rd);
+    std::istringstream stream(data);
+    std::string line;
+    while(std::getline(stream, line)) {
+      if (line.size() == 0) {
+        if (last_line.size() != 0) {
+          lines.push_back(lastLine);
+        }
+        // Read empty line, this signals end of expected output.
+        return lines;
+      } else if (stream.eof()) {
+        // Read off the end of the stream, cache current amount.
+        last_line += line;
+      } else {
+        lines.push_back(last_line + line);
+        last_line = "";
+      }
     }
-    free(line);
-    line = nullptr;
-    n = 0;
-  } while (rd > 1);
+  }
   return lines;
 }
 
@@ -315,27 +323,6 @@ base::Optional<std::string> GetBuildId(void* mem, size_t size) {
   return base::nullopt;
 }
 
-class ScopedMmap {
- public:
-  ScopedMmap(void* addr,
-             size_t length,
-             int prot,
-             int flags,
-             int fd,
-             off_t offset)
-      : length_(length), ptr_(mmap(addr, length, prot, flags, fd, offset)) {}
-  ~ScopedMmap() {
-    if (ptr_ != MAP_FAILED)
-      munmap(ptr_, length_);
-  }
-
-  void* operator*() { return ptr_; }
-
- private:
-  size_t length_;
-  void* ptr_;
-};
-
 std::string SplitBuildID(const std::string& hex_build_id) {
   if (hex_build_id.size() < 3) {
     PERFETTO_DFATAL_OR_ELOG("Invalid build-id (< 3 char) %s",
@@ -359,15 +346,12 @@ struct BuildIdAndLoadBias {
 };
 
 base::Optional<BuildIdAndLoadBias> GetBuildIdAndLoadBias(
-    int fd,
-    const struct stat* statbuf) {
-  size_t size = static_cast<size_t>(statbuf->st_size);
-
+  const char* fname,
+  size_t size) {
   static_assert(EI_CLASS > EI_MAG3, "mem[EI_MAG?] accesses are in range.");
   if (size <= EI_CLASS)
     return base::nullopt;
-
-  ScopedMmap map(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0);
+  ScopedMmap map(fname, nullptr, size, PROT_READ, MAP_PRIVATE, 0);
   if (*map == MAP_FAILED) {
     PERFETTO_PLOG("mmap");
     return base::nullopt;
@@ -397,6 +381,41 @@ base::Optional<BuildIdAndLoadBias> GetBuildIdAndLoadBias(
   return base::nullopt;
 }
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+template <typename F>
+bool WalkDirectories(std::vector<std::string> dirs, F fn) {
+  std::vector<std::string> subDirs;
+  for(const std::string& dir : dirs) {
+    WIN32_FIND_DATA file;
+    HANDLE fh = FindFirstFile((dir + "*").c_str(), &file);
+    if (fh != INVALID_HANDLE_VALUE) {
+       do {
+         if (file.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+           if (strcmp(file.cFileName, ".") != 0 && strcmp(file.cFileName. "..") != 0) {
+            subDirs.push_back(file.cFileName + "*");
+           }
+         } else {
+           ULARGE_INTEGER size;
+           size.HighPart = file.nFileSizeHigh;
+           size.LowPart = file.nFileSizeLow;
+           fn(file.cFileName, size.QuadPart);
+         }
+       } while(FindNextFile(fh, &file));
+    }
+  }
+  WalkDirectories(subDirs, fn);
+  return true;
+}
+
+size_t GetFileSize(std::string file) {
+  HANDLE fh = CreateFileA(file.c_str(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  ULARGE_INTEGER file_size;
+  file_size.LowPart = GetFileSizeEx(fh, &file_size.HighPart);
+  CloseHandle(fh);
+  return file_size.QuadPart;
+}
+
+#else
 template <typename F>
 bool WalkDirectories(std::vector<std::string> dirs, F fn) {
   std::vector<char*> dir_cstrs;
@@ -417,32 +436,36 @@ bool WalkDirectories(std::vector<std::string> dirs, F fn) {
   return true;
 }
 
+size_t GetFileSize(std::string file) {
+
+}
+#endif
+
 std::map<std::string, FoundBinary> BuildIdIndex(std::vector<std::string> dirs) {
   std::map<std::string, FoundBinary> result;
   WalkDirectories(
-      std::move(dirs), [&result](const char* fname, const struct stat* stat) {
+      std::move(dirs), [&result](const char* fname, size_t size) {
         char magic[EI_MAG3 + 1];
-        auto fd = base::OpenFile(fname, O_RDONLY | O_CLOEXEC);
-        if (!fd) {
-          PERFETTO_PLOG("Failed to open %s", fname);
-          return;
-        }
-        ssize_t rd = PERFETTO_EINTR(read(*fd, &magic, sizeof(magic)));
-        if (rd == -1) {
-          PERFETTO_PLOG("Failed to read %s", fname);
-          return;
-        }
-        if (!IsElf(magic, static_cast<size_t>(rd))) {
-          PERFETTO_DLOG("%s not an ELF.", fname);
-          return;
-        }
-        if (lseek(*fd, 0, SEEK_SET) == -1) {
-          PERFETTO_PLOG("Failed to seek %s", fname);
-          return;
+        // Scope file access. On windows OpenFile opens an exclusive lock.
+        // This lock needs to be released before mapping the file.
+        {
+          base::ScopedFile fd(base::OpenFile(fname, O_RDONLY | O_CLOEXEC));
+          if (!fd) {
+            PERFETTO_PLOG("Failed to open %s", fname);
+            return;
+          }
+          ssize_t rd = (ssize_t)PERFETTO_EINTR(read(*fd, &magic, sizeof(magic)));
+          if (rd != sizeof(magic)) {
+            PERFETTO_PLOG("Failed to read %s", fname);
+            return;
+          }
+          if (!IsElf(magic, static_cast<size_t>(rd))) {
+            PERFETTO_DLOG("%s not an ELF.", fname);
+            return;
+          }
         }
         base::Optional<BuildIdAndLoadBias> build_id_and_load_bias =
-            GetBuildIdAndLoadBias(*fd, stat);
-
+            GetBuildIdAndLoadBias(fname, size);
         if (build_id_and_load_bias) {
           result.emplace(build_id_and_load_bias->build_id,
                          FoundBinary{fname, build_id_and_load_bias->load_bias});
@@ -521,12 +544,10 @@ base::Optional<FoundBinary> LocalBinaryFinder::IsCorrectFile(
   base::ScopedFile fd(base::OpenFile(symbol_file, O_RDONLY));
   if (!fd)
     return base::nullopt;
-  struct stat statbuf;
-  if (fstat(*fd, &statbuf) == -1)
-    return base::nullopt;
+  size_t size = GetFileSize(symbol_file);
 
   base::Optional<BuildIdAndLoadBias> build_id_and_load_bias =
-      GetBuildIdAndLoadBias(*fd, &statbuf);
+      GetBuildIdAndLoadBias(*fd, size);
   if (!build_id_and_load_bias)
     return base::nullopt;
   if (build_id_and_load_bias->build_id != build_id) {
@@ -618,50 +639,24 @@ base::Optional<FoundBinary> LocalBinaryFinder::FindBinaryInRoot(
 
 LocalBinaryFinder::~LocalBinaryFinder() = default;
 
-Subprocess::Subprocess(const std::string& file, std::vector<std::string> args)
-    : input_pipe_(base::Pipe::Create(base::Pipe::kBothBlock)),
-      output_pipe_(base::Pipe::Create(base::Pipe::kBothBlock)) {
-  std::vector<char*> c_str_args(args.size() + 1, nullptr);
-  for (std::string& arg : args)
-    c_str_args.push_back(&(arg[0]));
-
-  if ((pid_ = fork()) == 0) {
-    // Child
-    PERFETTO_CHECK(dup2(*input_pipe_.rd, STDIN_FILENO) != -1);
-    PERFETTO_CHECK(dup2(*output_pipe_.wr, STDOUT_FILENO) != -1);
-    input_pipe_.wr.reset();
-    output_pipe_.rd.reset();
-    if (execvp(file.c_str(), &(c_str_args[0])) == -1)
-      PERFETTO_FATAL("Failed to exec %s", file.c_str());
-  }
-  PERFETTO_CHECK(pid_ != -1);
-  input_pipe_.rd.reset();
-  output_pipe_.wr.reset();
-}
-
-Subprocess::~Subprocess() {
-  if (pid_ != -1) {
-    kill(pid_, SIGKILL);
-    int wstatus;
-    PERFETTO_EINTR(waitpid(pid_, &wstatus, 0));
-  }
-}
-
-LLVMSymbolizerProcess::LLVMSymbolizerProcess()
-    : subprocess_("llvm-symbolizer", {"llvm-symbolizer"}),
-      read_file_(fdopen(subprocess_.read_fd(), "r")) {}
+LLVMSymbolizerProcess::LLVMSymbolizerProcess() :
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  subprocess_("llvm-symbolizer.exe", {}) {}
+#else
+  subprocess_("llvm-symbolizer", {"llvm-symbolizer"}) {}
+#endif
 
 std::vector<SymbolizedFrame> LLVMSymbolizerProcess::Symbolize(
     const std::string& binary,
     uint64_t address) {
   std::vector<SymbolizedFrame> result;
-
-  if (PERFETTO_EINTR(dprintf(subprocess_.write_fd(), "%s 0x%" PRIx64 "\n",
-                             binary.c_str(), address)) < 0) {
+  char buffer[1024];
+  int size = sprintf(buffer, "%s 0x%" PRIx64 "\n", binary.c_str(), address);
+  if (!subprocess_.Write(buffer, size)) {
     PERFETTO_ELOG("Failed to write to llvm-symbolizer.");
     return result;
   }
-  auto lines = GetLines(read_file_);
+  auto lines = GetLines(&subprocess_);
   // llvm-symbolizer writes out records in the form of
   // Foo(Bar*)
   // foo.cc:123
@@ -721,5 +716,3 @@ LocalSymbolizer::~LocalSymbolizer() = default;
 
 }  // namespace profiling
 }  // namespace perfetto
-
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
