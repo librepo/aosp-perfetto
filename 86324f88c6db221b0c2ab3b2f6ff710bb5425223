@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac8a0f1_912800c0",
+        "filename": "src/profiling/symbolizer/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:32:28Z",
+      "side": 1,
+      "message": "not sure if this should be a source set or just an amendment to the symbolizer source set.. After seeing how its generated i think the later.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
