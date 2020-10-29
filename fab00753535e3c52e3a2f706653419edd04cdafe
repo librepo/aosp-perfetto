@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17d6a6e_e582528d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-29T19:28:00Z",
+      "side": 1,
+      "message": "FWIW I don\u0027t see any change on Mac before/after.\nI guess this has to do with font being rendered in some different way on Linux.\nanyhow, trust you!\nThanks for fixing this.",
+      "revId": "fab00753535e3c52e3a2f706653419edd04cdafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
