@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66751a51_d0b96ad6",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T10:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79021a84_e0c11bda",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 9
+      },
+      "revId": "ff3d9a9b2525d7a0b4c6696c6cb6b3b1f1589c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99767e6d_af1154bb",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-28T18:30:06Z",
       "side": 1,
       "message": "Add a comment as to why we have \u003e 1 entries here?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "ff3d9a9b2525d7a0b4c6696c6cb6b3b1f1589c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fa1ea3_bc730246",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T10:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99767e6d_af1154bb",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75581491_88d55454",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T10:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1199528e_c697f60f",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 25
+      },
+      "revId": "ff3d9a9b2525d7a0b4c6696c6cb6b3b1f1589c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b19a46d2_b72630c1",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-28T18:30:06Z",
       "side": 1,
       "message": "nit: name_id",
+      "range": {
+        "startLine": 206,
+        "startChar": 15,
+        "endLine": 206,
+        "endChar": 21
+      },
+      "revId": "ff3d9a9b2525d7a0b4c6696c6cb6b3b1f1589c0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c75b8e_3c693b38",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T10:05:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b19a46d2_b72630c1",
       "range": {
         "startLine": 206,
         "startChar": 15,
