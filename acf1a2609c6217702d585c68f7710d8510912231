@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b337bf7a_d192db51",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-10-29T10:16:00Z",
+      "side": 1,
+      "message": "you probably want to capture by reference here",
+      "range": {
+        "startLine": 263,
+        "startChar": 33,
+        "endLine": 263,
+        "endChar": 35
+      },
+      "revId": "acf1a2609c6217702d585c68f7710d8510912231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
