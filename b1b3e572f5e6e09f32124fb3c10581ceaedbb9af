@@ -16,6 +16,109 @@
       "message": "Updated with the changes you called out. I still haven\u0027t tested linux, lets work on the build aspect of this tomorrow. I would really like to run this on linux. On windows both \"index\" and \"find\" mode work.",
       "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4014aa21_6f4df4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:27:07Z",
+      "side": 1,
+      "message": "Couple of more comments.\n\nSee https://ci.perfetto.dev/#!/logs/20201029001911--cls-1478817-9--linux-clang-x86-asan_lsan for build error on Linux.",
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba4f5c5_1ba51241",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:27:07Z",
+      "side": 1,
+      "message": "line.empty()",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722dfe10_a49a9e8c",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:27:07Z",
+      "side": 1,
+      "message": "!last_line.empty()",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd72ec0_801b28ff",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:27:07Z",
+      "side": 1,
+      "message": "This raises the question whether we want the following layout:\n\n* local_symbolizer.cc -\u003e platform independent code\n* platform_support.h -\u003e the platform specific code needed\n* platform_support_posix.cc -\u003e implementation for POSIX\n* platform_support_windows.cc -\u003e implementation for Windows.\n\nThe last two would contain WalkDirectories, GetFileSize, Subprocess and ScopedMmap.\n\nWhat do you think?",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 39
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41d3ccc_db6666db",
+        "filename": "src/profiling/symbolizer/scoped_mmap.nix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:27:07Z",
+      "side": 1,
+      "message": "Let\u0027s call this _posix, like other platform specific files in Perfetto: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/platform_posix.cc",
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
