@@ -22,6 +22,46 @@
       },
       "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1c3a02_18193a4b",
+        "filename": "src/profiling/symbolizer/platform_support.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T15:50:37Z",
+      "side": 1,
+      "message": "using FileCallback \u003d ...",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fbea27_e7b23ff1",
+        "filename": "src/profiling/symbolizer/subprocess_windows.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T15:50:37Z",
+      "side": 1,
+      "message": "I was thinking to put all the platform specifics in one file. This also works, but then let\u0027s call it filesystem_windows.cc",
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
