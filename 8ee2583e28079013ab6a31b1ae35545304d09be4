@@ -39,6 +39,30 @@
       },
       "revId": "8ee2583e28079013ab6a31b1ae35545304d09be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22255f4_738e4997",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-10-29T12:20:05Z",
+      "side": 1,
+      "message": "Yeah I definitely agree. It just didn\u0027t make sense to do that now given things will likely change soon :)",
+      "parentUuid": "3ab2b9db_e7b01747",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 76
+      },
+      "revId": "8ee2583e28079013ab6a31b1ae35545304d09be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
