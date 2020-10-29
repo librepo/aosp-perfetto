@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c75bca_e4c28ab1",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02fc64a_da519fc1",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "77b127f03ceca33293a9fa1d692de59a8af12552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9bdf256_0751742e",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-28T14:00:01Z",
       "side": 1,
       "message": "Can you use the timestamp in the root packet?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 55
+      },
+      "revId": "77b127f03ceca33293a9fa1d692de59a8af12552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11ec225_1694f565",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:57:06Z",
+      "side": 1,
+      "message": "Not if I batch them.",
+      "parentUuid": "e9bdf256_0751742e",
       "range": {
         "startLine": 158,
         "startChar": 0,
