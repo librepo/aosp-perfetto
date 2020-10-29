@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b46235_9d215b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-29T10:04:46Z",
+      "side": 1,
+      "message": "As discussed, diff test should fit into Sylwester\u0027s change. I added some unit tests for this change.",
+      "parentUuid": "637f37f5_8422f538",
+      "revId": "46b79fe26386bd53f92dedb25785b3cc03728c4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866c2776_c10e684c",
