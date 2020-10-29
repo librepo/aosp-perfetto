@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd391c1_f6f45813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-29T16:25:18Z",
+      "side": 1,
+      "message": "Mind expanding on this a bit? 😊\n\nusually, we tend to prefix our commit messages with a short context identifier (\"ui: \"), followed by a summary of the change. Then, if necessary, an explanation of the rationale.\n\nExample for this case:\n--\n\nui: Show system probes for Chrome OS recording targets.\n\nAdds IsCrOSTarget() to distinguish between CrOS and pure Chrome\ntargets. Because CrOS supports recording from system data sources,\nwe use IsCrOSTarget() to show the pages for system probes when\nrecording from CrOS targets.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "6f641ead9463df6a1071add112a86d541d64c745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6a5c0e_5b01cf37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-29T16:25:18Z",
+      "side": 1,
+      "message": "prefix this with \"Bug: \" or \"Fixes: \" 😊",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6f641ead9463df6a1071add112a86d541d64c745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "278bf89a_fbb56c8b",
@@ -14,6 +60,23 @@
       "writtenOn": "2020-10-29T15:04:09Z",
       "side": 1,
       "message": "Hi, please review my changes, thanks :)",
+      "revId": "6f641ead9463df6a1071add112a86d541d64c745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6878f7_f162be1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-29T16:25:18Z",
+      "side": 1,
+      "message": "lgtm, +Hector for a look as well though 😊",
       "revId": "6f641ead9463df6a1071add112a86d541d64c745",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
