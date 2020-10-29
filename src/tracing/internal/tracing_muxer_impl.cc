@@ -256,7 +256,8 @@ void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   // the consumer vector.
   connected_ = false;
 
-  // TODO notify the client somehow.
+  // Notify the client about disconnection.
+  NotifyFailureOccured(FailureType::kDisconnect);
 
   // Notify the muxer that it is safe to destroy |this|. This is needed because
   // the ConsumerEndpoint stored in |service_| requires that |this| be safe to
@@ -288,6 +289,7 @@ void TracingMuxerImpl::ConsumerImpl::OnTracingDisabled(
   // If we're still waiting for the start event, fire it now. This may happen if
   // there are no active data sources in the session.
   NotifyStartComplete();
+  NotifyFailureOccured(FailureType::kDisconnect);
   NotifyStopComplete();
 }
 
@@ -301,6 +303,15 @@ void TracingMuxerImpl::ConsumerImpl::NotifyStartComplete() {
     muxer_->task_runner_->PostTask(
         std::move(blocking_start_complete_callback_));
     blocking_start_complete_callback_ = nullptr;
+  }
+}
+
+void TracingMuxerImpl::ConsumerImpl::NotifyFailureOccured(FailureType failure) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (failure_callback_) {
+    muxer_->task_runner_->PostTask(
+        std::bind(std::move(failure_callback_), failure));
+    failure_callback_ = nullptr;
   }
 }
 
@@ -508,6 +519,17 @@ void TracingMuxerImpl::TracingSessionImpl::SetOnStartCallback(
   muxer->task_runner_->PostTask([muxer, session_id, cb] {
     auto* consumer = muxer->FindConsumer(session_id);
     consumer->start_complete_callback_ = cb;
+  });
+}
+
+// Can be called from any thread
+void TracingMuxerImpl::TracingSessionImpl::SetOnFailureCallback(
+    std::function<void(FailureType)> cb) {
+  auto* muxer = muxer_;
+  auto session_id = session_id_;
+  muxer->task_runner_->PostTask([muxer, session_id, cb] {
+    auto* consumer = muxer->FindConsumer(session_id);
+    consumer->failure_callback_ = cb;
   });
 }
 

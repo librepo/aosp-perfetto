@@ -60,6 +60,11 @@ enum BackendType : uint32_t {
   kCustomBackend = 1 << 2,
 };
 
+enum class FailureType : uint32_t {
+  // Peer disconnection.
+  kDisconnect = 1,
+};
+
 struct TracingInitArgs {
   uint32_t backends = 0;                     // One or more BackendFlags.
   TracingBackend* custom_backend = nullptr;  // [Optional].
@@ -190,6 +195,11 @@ class PERFETTO_EXPORT TracingSession {
   // tracing has started. This callback will be invoked on an internal perfetto
   // thread.
   virtual void SetOnStartCallback(std::function<void()>) = 0;
+
+  // This callback can be used to get a notification when some failure occured
+  // (e.g., peer disconnection). Failure type will be passed as an argument.
+  // This callback will be invoked on an internal perfetto thread.
+  virtual void SetOnFailureCallback(std::function<void(FailureType)>) = 0;
 
   // Disable tracing asynchronously.
   // Use SetOnStopCallback() to get a notification when the tracing session is
