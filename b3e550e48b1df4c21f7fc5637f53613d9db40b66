@@ -273,6 +273,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d37b2d_34c9de32",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc350a1_57b02fbd",
+      "range": {
+        "startLine": 153,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 2
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed9b3ae_74c93f76",
@@ -296,6 +320,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "604998eb_be1b3d92",
+        "filename": "include/perfetto/profiling/memory/heap_profile.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed9b3ae_74c93f76",
+      "range": {
+        "startLine": 154,
+        "startChar": 52,
+        "endLine": 154,
+        "endChar": 53
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e41fa9_7a160943",
@@ -309,6 +357,30 @@
       "writtenOn": "2020-09-21T13:27:05Z",
       "side": 1,
       "message": "As you mentioned over chat exposing something to draw from the distribution might be better than exposing the mean.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b3e550e48b1df4c21f7fc5637f53613d9db40b66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e06fe25_ded9fcd9",
+        "filename": "src/profiling/memory/client_api_noop.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:35:25Z",
+      "side": 1,
+      "message": "Ack. I thought about this and I think this offers more flexibility to the instrumented allocator. It might want to do global or thread local sampling, etc.",
+      "parentUuid": "b8e41fa9_7a160943",
       "range": {
         "startLine": 21,
         "startChar": 0,
