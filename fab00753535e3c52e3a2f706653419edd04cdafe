@@ -16,6 +16,24 @@
       "message": "FWIW I don\u0027t see any change on Mac before/after.\nI guess this has to do with font being rendered in some different way on Linux.\nanyhow, trust you!\nThanks for fixing this.",
       "revId": "fab00753535e3c52e3a2f706653419edd04cdafe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d257687c_8604923a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-10-29T19:31:19Z",
+      "side": 1,
+      "message": "Hmmm that worries me - I was running this on a Mac! Can you see the result in devtools? If you select the omnibox and look at height does it not change from 34px to 36px without my change?\n\nIt seems weird that to get the centering you need to specify line-width, but apparently that\u0027s how CSS works:(",
+      "parentUuid": "b17d6a6e_e582528d",
+      "revId": "fab00753535e3c52e3a2f706653419edd04cdafe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
