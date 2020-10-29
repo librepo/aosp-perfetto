@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "724eec22_9137ba3c",
+        "filename": "src/profiling/symbolizer/local_symbolizer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T16:06:23Z",
+      "side": 1,
+      "message": "This is only needed in the .cc I think.",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e1c3a02_18193a4b",
         "filename": "src/profiling/symbolizer/platform_support.h",
         "patchSetId": 11
