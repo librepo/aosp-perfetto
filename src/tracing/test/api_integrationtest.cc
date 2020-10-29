@@ -2450,6 +2450,30 @@ TEST_P(PerfettoApiTest, OnStartCallback) {
   tracing_session->get()->StopBlocking();
 }
 
+TEST_P(PerfettoApiTest, OnFailureCallback) {
+  perfetto::TraceConfig cfg;
+
+  cfg.set_duration_ms(1);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  auto* tracing_session = NewTrace(cfg);
+
+  WaitableTestEvent got_failure;
+  tracing_session->get()->SetOnFailureCallback(
+      [&](perfetto::FailureType failure) {
+        EXPECT_EQ(perfetto::FailureType::kDisconnect, failure);
+        got_failure.Notify();
+      });
+
+  // Just after the TraceThe TraceConfig's |duration_ms| was reached (configured
+  // to 1ms), the OnTracingDisabled() will be called and callback registered by
+  // SetOnFailureCallback function will be executed.
+  tracing_session->get()->Start();
+
+  got_failure.Wait();
+}
+
 TEST_P(PerfettoApiTest, GetTraceStats) {
   perfetto::TraceConfig cfg;
   cfg.set_duration_ms(500);
