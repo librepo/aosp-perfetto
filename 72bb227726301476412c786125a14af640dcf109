@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7659e04a_9eba97e7",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T15:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e807122_f3cf31f0",
+      "range": {
+        "startLine": 195,
+        "startChar": 17,
+        "endLine": 195,
+        "endChar": 34
+      },
+      "revId": "72bb227726301476412c786125a14af640dcf109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9e48ae_633688d8",
