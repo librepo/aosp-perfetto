@@ -24,6 +24,26 @@ source_set("symbolizer") {
     "symbolizer.cc",
     "symbolizer.h",
   ]
+  if (is_linux || is_mac) {
+    sources += [
+      "filesystem.h",
+      "filesystem_posix.cc",
+      "scoped_mmap.h",
+      "scoped_mmap_posix.cc",
+      "subprocess.h",
+      "subprocess_posix.cc",
+    ]
+  }
+  if (is_win) {
+    sources += [
+      "filesystem.h",
+      "filesystem_windows.cc",
+      "scoped_mmap.h",
+      "scoped_mmap_windows.cc",
+      "subprocess.h",
+      "subprocess_windows.cc",
+    ]
+  }
 }
 
 source_set("symbolize_database") {
