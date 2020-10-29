@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "8ee2583e28079013ab6a31b1ae35545304d09be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab2b9db_e7b01747",
+        "filename": "ui/src/controller/heap_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-29T12:17:57Z",
+      "side": 1,
+      "message": "I think it makes sense to do this for now but probably eventually this should come from the trace_processor. That way we can\u0027t get a mismatch between this implementation and the C++ implementation. Also when we add the other features (show/hide etc) they can also highlight the frames via the same mechanism.",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 76
+      },
+      "revId": "8ee2583e28079013ab6a31b1ae35545304d09be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
