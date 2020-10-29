@@ -81,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdd9dcb_67fc2dee",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba4f5c5_1ba51241",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722dfe10_a49a9e8c",
@@ -94,6 +118,30 @@
       "writtenOn": "2020-10-29T10:27:07Z",
       "side": 1,
       "message": "!last_line.empty()",
+      "range": {
+        "startLine": 97,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c742c3b2_c103a9bd",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "722dfe10_a49a9e8c",
       "range": {
         "startLine": 97,
         "startChar": 12,
@@ -127,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2bea7a_ee2ccec7",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "We can do that, it means that WalkDirectories either has to be a non template or the BuildIdIndex needs to come with it, either way. I think pulling them into their own platform file is good.",
+      "parentUuid": "7bd72ec0_801b28ff",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 39
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4913f34_5156190d",
@@ -140,6 +212,30 @@
       "writtenOn": "2020-10-29T10:59:55Z",
       "side": 1,
       "message": "!sub_dirs.empty()",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 25
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47faa503_9fba4df4",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4913f34_5156190d",
       "range": {
         "startLine": 410,
         "startChar": 6,
@@ -173,6 +269,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de38ea79_bab8f3f6",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9fa0791_da54e3b2",
+      "range": {
+        "startLine": 416,
+        "startChar": 19,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8cf5431_1ffcba7f",
@@ -186,6 +306,30 @@
       "writtenOn": "2020-10-29T10:59:55Z",
       "side": 1,
       "message": "const std::string\u0026",
+      "range": {
+        "startLine": 453,
+        "startChar": 20,
+        "endLine": 453,
+        "endChar": 30
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d25ef2c_72d0b074",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8cf5431_1ffcba7f",
       "range": {
         "startLine": 453,
         "startChar": 20,
@@ -213,6 +357,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b40237_9289622c",
+        "filename": "src/profiling/symbolizer/scoped_mmap.nix.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41d3ccc_db6666db",
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8635c670_8c15beb7",
@@ -226,6 +388,30 @@
       "writtenOn": "2020-10-29T11:19:12Z",
       "side": 1,
       "message": "sa_attr",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901e1c10_0821edc8",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8635c670_8c15beb7",
       "range": {
         "startLine": 34,
         "startChar": 22,
@@ -259,6 +445,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75d3a83_55d566bc",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd328031_18e9a99a",
+      "range": {
+        "startLine": 50,
+        "startChar": 22,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba693c6e_89adcb15",
@@ -272,6 +482,30 @@
       "writtenOn": "2020-10-29T11:19:12Z",
       "side": 1,
       "message": "si_start_info",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830cb928_d75d13a4",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba693c6e_89adcb15",
       "range": {
         "startLine": 51,
         "startChar": 15,
@@ -305,6 +539,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b44a1d4_bbdb4e1c",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c36fed_6f0572d1",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af10506_1dd0e1c4",
@@ -318,6 +576,30 @@
       "writtenOn": "2020-10-29T11:19:12Z",
       "side": 1,
       "message": "Could get rid of the cast like so: \u0026(cmd.str()[0])",
+      "range": {
+        "startLine": 68,
+        "startChar": 21,
+        "endLine": 68,
+        "endChar": 57
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9edd47_7fad9931",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af10506_1dd0e1c4",
       "range": {
         "startLine": 68,
         "startChar": 21,
@@ -351,6 +633,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a634c1_f1cf6613",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634eb6d0_a00df102",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96d607d9_d58b47ce",
@@ -364,6 +670,30 @@
       "writtenOn": "2020-10-29T11:19:12Z",
       "side": 1,
       "message": "bytes_read",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 17
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40e737c_5742d536",
+        "filename": "src/profiling/symbolizer/subprocess.win.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d607d9_d58b47ce",
       "range": {
         "startLine": 118,
         "startChar": 8,
