@@ -33,6 +33,24 @@
       "message": "Thanks for this! lgtm assuming the performance of the save/restore is reasonable on the traces you tried. ",
       "revId": "87ccf2330365f063651e89a32d0c880941c593d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6e860c_7d370fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-10-29T15:16:24Z",
+      "side": 1,
+      "message": "I\u0027ve just checked the performance and there\u0027s no difference I can see.",
+      "parentUuid": "a54c43ab_f366ef9f",
+      "revId": "87ccf2330365f063651e89a32d0c880941c593d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
