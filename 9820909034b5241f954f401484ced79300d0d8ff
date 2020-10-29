@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c88d2a2c_144ccc4b",
+        "filename": "ui/src/frontend/rpc_http_dialog.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-10-29T14:13:21Z",
+      "side": 1,
+      "message": "Feel free to set up a quick meeting as a replacement for in person chat cause I also had to do a head wrap around what each meant :D",
+      "parentUuid": "09fee94e_17199449",
+      "revId": "9820909034b5241f954f401484ced79300d0d8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56766219_79d9d7b5",
         "filename": "ui/src/frontend/rpc_http_dialog.ts",
         "patchSetId": 2
