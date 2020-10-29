@@ -16,6 +16,24 @@
       "message": "nit: put this back.",
       "revId": "b5f3aed4dc46debc0cd1641e58a54607e1069411",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349b45bc_fa932a02",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T00:20:00Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "7b17640d_8cea5665",
+      "revId": "b5f3aed4dc46debc0cd1641e58a54607e1069411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
