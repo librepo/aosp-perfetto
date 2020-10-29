@@ -106,6 +106,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4913f34_5156190d",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:59:55Z",
+      "side": 1,
+      "message": "!sub_dirs.empty()",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 25
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fa0791_da54e3b2",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:59:55Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 416,
+        "startChar": 19,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8cf5431_1ffcba7f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:59:55Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 453,
+        "startChar": 20,
+        "endLine": 453,
+        "endChar": 30
+      },
+      "revId": "b1b3e572f5e6e09f32124fb3c10581ceaedbb9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b41d3ccc_db6666db",
         "filename": "src/profiling/symbolizer/scoped_mmap.nix.cc",
         "patchSetId": 9
