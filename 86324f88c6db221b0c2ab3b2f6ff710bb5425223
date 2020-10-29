@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d19b9bd3_a389b0a9",
+        "filename": "src/profiling/symbolizer/local_symbolizer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T21:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724eec22_9137ba3c",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e1c3a02_18193a4b",
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ed63cf_c1e91515",
+        "filename": "src/profiling/symbolizer/platform_support.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T21:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1c3a02_18193a4b",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fbea27_e7b23ff1",
@@ -83,6 +131,24 @@
       "writtenOn": "2020-10-29T15:50:37Z",
       "side": 1,
       "message": "I was thinking to put all the platform specifics in one file. This also works, but then let\u0027s call it filesystem_windows.cc",
+      "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a03bbe_fc3c122a",
+        "filename": "src/profiling/symbolizer/subprocess_windows.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-29T21:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2fbea27_e7b23ff1",
       "revId": "86324f88c6db221b0c2ab3b2f6ff710bb5425223",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
