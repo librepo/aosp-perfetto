@@ -16,6 +16,23 @@
       "message": "Let me know if you want to see screenshots or it in action",
       "revId": "87ccf2330365f063651e89a32d0c880941c593d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54c43ab_f366ef9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-10-29T12:19:45Z",
+      "side": 1,
+      "message": "Thanks for this! lgtm assuming the performance of the save/restore is reasonable on the traces you tried. ",
+      "revId": "87ccf2330365f063651e89a32d0c880941c593d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
