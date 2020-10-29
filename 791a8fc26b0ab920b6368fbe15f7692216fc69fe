@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c19be27_74256bcb",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7873db30_b0915328",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46c642a_e86317c2",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-29T12:09:40Z",
       "side": 1,
       "message": "nit remove",
+      "range": {
+        "startLine": 129,
+        "startChar": 46,
+        "endLine": 129,
+        "endChar": 75
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919b6b1c_c565f18a",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b46c642a_e86317c2",
       "range": {
         "startLine": 129,
         "startChar": 46,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64819e7_95def3a8",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78388794_c55be450",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 10
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f8fdf39_1d6a000c",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-29T12:09:40Z",
       "side": 1,
       "message": "string_to_id_",
+      "range": {
+        "startLine": 188,
+        "startChar": 44,
+        "endLine": 188,
+        "endChar": 56
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f785061_44c795b3",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f8fdf39_1d6a000c",
       "range": {
         "startLine": 188,
         "startChar": 44,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eca25c0_5becfa87",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af917b04_ec427368",
+      "range": {
+        "startLine": 190,
+        "startChar": 42,
+        "endLine": 190,
+        "endChar": 53
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0227f1d7_50c5be0a",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-10-29T12:09:40Z",
       "side": 1,
       "message": "optional:\n\n  bool is_template_class \u003d base::StartsWith(raw_dname, std::string(\"java.lang.Class\u003c\");\n  \n  if (is_template_class) {\n     ...\n  } else {\n     ...\n  }",
+      "range": {
+        "startLine": 210,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 29
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657b0e95_88d7df37",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0227f1d7_50c5be0a",
       "range": {
         "startLine": 210,
         "startChar": 5,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09e92457_17b49ba3",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done. Had to mark method as const as well.",
+      "parentUuid": "75d0db26_1f0c015b",
+      "range": {
+        "startLine": 239,
+        "startChar": 9,
+        "endLine": 239,
+        "endChar": 13
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c99a720e_fd7014e0",
         "filename": "tools/trace_to_text/trace_to_hprof.cc",
         "patchSetId": 8
@@ -192,6 +360,30 @@
       "writtenOn": "2020-10-29T12:09:40Z",
       "side": 1,
       "message": "const std::string\u0026",
+      "range": {
+        "startLine": 246,
+        "startChar": 23,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6e7861_508a8034",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99a720e_fd7014e0",
       "range": {
         "startLine": 246,
         "startChar": 23,
@@ -215,6 +407,30 @@
       "writtenOn": "2020-10-29T12:09:40Z",
       "side": 1,
       "message": "const auto\u0026",
+      "range": {
+        "startLine": 260,
+        "startChar": 9,
+        "endLine": 260,
+        "endChar": 18
+      },
+      "revId": "791a8fc26b0ab920b6368fbe15f7692216fc69fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f20d6f_2fb80870",
+        "filename": "tools/trace_to_text/trace_to_hprof.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1777773
+      },
+      "writtenOn": "2020-10-29T13:46:00Z",
+      "side": 1,
+      "message": "Done. Had to mark method as const as well.",
+      "parentUuid": "3f9097d1_3046bc1a",
       "range": {
         "startLine": 260,
         "startChar": 9,
