@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900dcfc9_13f661ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-29T10:38:21Z",
+      "side": 1,
+      "message": "Sorry John, did a small comment change and need that NDK-API-Review stamp again :)",
+      "revId": "bc938945b336373f9e42f2b38a3feecaab1ad560",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
