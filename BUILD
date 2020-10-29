@@ -648,6 +648,19 @@ filegroup(
     ],
 )
 
+# GN target: //src/profiling/symbolizer:platform_support_posix
+filegroup(
+    name = "src_profiling_symbolizer_platform_support_posix",
+    srcs = [
+        "src/profiling/symbolizer/platform_support.h",
+        "src/profiling/symbolizer/platform_support_posix.cc",
+        "src/profiling/symbolizer/scoped_mmap.h",
+        "src/profiling/symbolizer/scoped_mmap_posix.cc",
+        "src/profiling/symbolizer/subprocess.h",
+        "src/profiling/symbolizer/subprocess_posix.cc",
+    ],
+)
+
 # GN target: //src/profiling/symbolizer:symbolize_database
 filegroup(
     name = "src_profiling_symbolizer_symbolize_database",
@@ -3110,6 +3123,7 @@ perfetto_cc_binary(
         ":include_perfetto_trace_processor_basic_types",
         ":include_perfetto_trace_processor_storage",
         ":include_perfetto_trace_processor_trace_processor",
+        ":src_profiling_symbolizer_platform_support_posix",
         ":src_profiling_symbolizer_symbolize_database",
         ":src_profiling_symbolizer_symbolizer",
         ":src_trace_processor_analysis_analysis",
@@ -3217,6 +3231,7 @@ perfetto_cc_library(
     name = "libpprofbuilder",
     srcs = [
         ":src_profiling_deobfuscator",
+        ":src_profiling_symbolizer_platform_support_posix",
         ":src_profiling_symbolizer_symbolize_database",
         ":src_profiling_symbolizer_symbolizer",
         ":tools_trace_to_text_pprofbuilder",
@@ -3282,6 +3297,7 @@ perfetto_cc_binary(
         ":include_perfetto_trace_processor_storage",
         ":include_perfetto_trace_processor_trace_processor",
         ":src_profiling_deobfuscator",
+        ":src_profiling_symbolizer_platform_support_posix",
         ":src_profiling_symbolizer_symbolize_database",
         ":src_profiling_symbolizer_symbolizer",
         ":src_trace_processor_analysis_analysis",

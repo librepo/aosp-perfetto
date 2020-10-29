@@ -24,6 +24,40 @@ source_set("symbolizer") {
     "symbolizer.cc",
     "symbolizer.h",
   ]
+  if (is_linux || is_mac) {
+    deps += [ ":platform_support_posix" ]
+  }
+  if (is_win) {
+    deps += [ ":platform_support_windows" ]
+  }
+}
+
+if (is_linux || is_mac) {
+  source_set("platform_support_posix") {
+    deps = [ "../../../gn:default_deps" ]
+    sources = [
+      "platform_support.h",
+      "platform_support_posix.cc",
+      "scoped_mmap.h",
+      "scoped_mmap_posix.cc",
+      "subprocess.h",
+      "subprocess_posix.cc",
+    ]
+  }
+}
+
+if (is_win) {
+  source_set("platform_support_windows") {
+    deps = [ "../../../gn:default_deps" ]
+    sources = [
+      "platform_support.h",
+      "platform_support_windows.cc",
+      "scoped_mmap.h",
+      "scoped_mmap_windows.cc",
+      "subprocess.h",
+      "subprocess_windows.cc",
+    ]
+  }
 }
 
 source_set("symbolize_database") {

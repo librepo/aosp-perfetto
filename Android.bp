@@ -6555,6 +6555,16 @@ filegroup {
   ],
 }
 
+// GN: //src/profiling/symbolizer:platform_support_posix
+filegroup {
+  name: "perfetto_src_profiling_symbolizer_platform_support_posix",
+  srcs: [
+    "src/profiling/symbolizer/platform_support_posix.cc",
+    "src/profiling/symbolizer/scoped_mmap_posix.cc",
+    "src/profiling/symbolizer/subprocess_posix.cc",
+  ],
+}
+
 // GN: //src/profiling/symbolizer:symbolize_database
 filegroup {
   name: "perfetto_src_profiling_symbolizer_symbolize_database",
@@ -8545,6 +8555,7 @@ cc_binary_host {
     ":perfetto_protos_third_party_pprof_zero_gen",
     ":perfetto_src_base_base",
     ":perfetto_src_profiling_deobfuscator",
+    ":perfetto_src_profiling_symbolizer_platform_support_posix",
     ":perfetto_src_profiling_symbolizer_symbolize_database",
     ":perfetto_src_profiling_symbolizer_symbolizer",
     ":perfetto_src_protozero_protozero",
