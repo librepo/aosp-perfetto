@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb17e7fc_222b64b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T16:31:07Z",
+      "side": 1,
+      "message": "lg % tests 😊",
+      "revId": "38967051a2e42feae3bb0e190f676d236954f2ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37aaa200_46cd4849",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T16:31:07Z",
+      "side": 1,
+      "message": "nit: no need for {}",
+      "range": {
+        "startLine": 205,
+        "startChar": 33,
+        "endLine": 205,
+        "endChar": 34
+      },
+      "revId": "38967051a2e42feae3bb0e190f676d236954f2ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
