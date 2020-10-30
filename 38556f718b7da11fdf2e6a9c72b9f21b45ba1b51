@@ -33,6 +33,24 @@
       "message": "Maybe add a comment that this is the index in the memory_snapshot_table. (It is, right?)\n\n  EXPECT_EQ(event[\"id\"].asString(), \"0x0\");  // Index in memory_snapshot_table.",
       "revId": "38556f718b7da11fdf2e6a9c72b9f21b45ba1b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c6c16e_5b599de0",
+        "filename": "src/trace_processor/export_json_unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-30T07:30:16Z",
+      "side": 1,
+      "message": "I changed it to the actual value from the table.",
+      "parentUuid": "833ae9de_bc523324",
+      "revId": "38556f718b7da11fdf2e6a9c72b9f21b45ba1b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

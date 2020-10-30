@@ -641,6 +641,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13a81df6_4cd0a12c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-10-30T07:30:16Z",
+      "side": 1,
+      "message": "That\u0027s right. I took a look at Chrome code, but didn\u0027t figure out how to do that yet.",
+      "parentUuid": "2a16388f_bf1409ce",
+      "range": {
+        "startLine": 1387,
+        "startChar": 12,
+        "endLine": 1387,
+        "endChar": 66
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8b9fc3c_c8c83082",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 3
