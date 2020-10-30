@@ -16,6 +16,23 @@
       "message": "ptal, I don\u0027t know this is the right mapping but it seems more right than what we are doing currently at least for the trace on the bug.",
       "revId": "f0b4db2cbe158a4c94fd125a8d4415f340c60c1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9c49e1_9250585b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T17:22:21Z",
+      "side": 1,
+      "message": "Uhm interesting. \n(EDIT: after some long reasoning I think this is fine; orthogonally I am not sure it makes sense to have two tables for Armeabi and aarch32. For now this LGTM)\n\nThe thing is the following:\n1. There is a substantial problem about the fact that the ABI of the kernel could be !\u003d ABI of the userspace processes. In my experience it matches 70% of the times, there are some special cases:\nA. A device can decide to ship a 64 bit kernel and run *all* userspace in 32-bit (IIRC Android GO did this)\nB. A device can ship both kernel+user 64-bit but individual apps can then opt-out.(e.g. chrome ships still 32-bit on 64-bit devices, I think it might be the one of the few snowflakes)\n\nOne problem we have here is the fact that we only look at the kernel abi, we should start getting the ABI when scanning /proc/pid/status somehow (will think to some creative way, maybe we might even have the data already?).\nUntil we do that, the safest assumption here should be that userspace abi \u003d\u003d kernel abi.\n\nNow the question here is: when we look at the kernel abi, what should  we conclude when we see armv8l?\nI think that armv8l means \"A process that is taking advantage of the newer armv8 instruction set but still runs in 32-bit\" \n",
+      "revId": "f0b4db2cbe158a4c94fd125a8d4415f340c60c1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
