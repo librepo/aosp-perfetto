@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af92a350_0c2aa395",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T14:50:09Z",
+      "side": 1,
+      "message": "Hm, don\u0027t think that worked - Updated the description 😊",
+      "parentUuid": "b65391f2_db06f961",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c53111_32bd8255",
