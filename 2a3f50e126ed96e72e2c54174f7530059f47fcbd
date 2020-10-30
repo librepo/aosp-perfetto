@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac681a8_11f61dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:35:35Z",
+      "side": 1,
+      "message": "lgtm! Sid, mind taking a look at the test to check that everything looks good in the JSON?",
+      "revId": "2a3f50e126ed96e72e2c54174f7530059f47fcbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

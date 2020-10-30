@@ -663,6 +663,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4594a306_a1783be7",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:35:35Z",
+      "side": 1,
+      "message": "OK, I filed a new bug for this, so we can track it: crbug.com/1144103.",
+      "parentUuid": "13a81df6_4cd0a12c",
+      "range": {
+        "startLine": 1387,
+        "startChar": 12,
+        "endLine": 1387,
+        "endChar": 66
+      },
+      "revId": "1abd95271b4a055e3f059f2a08e9aa992df23ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b9fc3c_c8c83082",
