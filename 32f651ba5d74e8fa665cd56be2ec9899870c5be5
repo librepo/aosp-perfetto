@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3881cea8_4ed86586",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T17:16:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2912013d_06c853bb",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc230745_9ac69b20",
