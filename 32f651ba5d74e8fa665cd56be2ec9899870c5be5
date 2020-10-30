@@ -34,6 +34,52 @@
       "parentUuid": "eea380cb_b2b2686d",
       "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd260dbe_bf0690a8",
+        "filename": "src/profiling/symbolizer/filesystem_posix.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T15:43:34Z",
+      "side": 1,
+      "message": "What are these about here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc230745_9ac69b20",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T15:43:34Z",
+      "side": 1,
+      "message": "Is this valid on Windows? Should we maybe give ScopedMmap an `operator bool() const` that tells whether it is valid?",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 27
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
