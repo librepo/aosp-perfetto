@@ -404,10 +404,12 @@ bool Client::RecordMalloc(uint32_t heap_id,
   msg.payload = const_cast<char*>(stackptr);
   msg.payload_size = static_cast<size_t>(stack_size);
 
-  if (SendWireMessageWithRetriesIfBlocking(msg) == -1)
+  int64_t bytes_free = SendWireMessageWithRetriesIfBlocking(msg);
+  if (bytes_free == -1)
     return false;
-
-  return SendControlSocketByte();
+  if (static_cast<uint64_t>(bytes_free) == shmem_.size())
+    return SendControlSocketByte();
+  return true;
 }
 
 int64_t Client::SendWireMessageWithRetriesIfBlocking(const WireMessage& msg) {
