@@ -153,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9fb7bf_4b6fc0cd",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T15:54:36Z",
+      "side": 1,
+      "message": "So I think we should get rid of line 78 completely and just add a bool method that tells whether a map is valid.",
+      "parentUuid": "ca54035b_e9795273",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 27
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beabf1ce_cf81175f",
