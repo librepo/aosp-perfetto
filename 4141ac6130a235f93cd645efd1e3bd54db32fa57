@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24170c61_67b510ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T14:28:56Z",
+      "side": 1,
+      "message": "nit: empty line after title 😊",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c53111_32bd8255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T14:28:56Z",
+      "side": 1,
+      "message": "nit: please line wrap to 72 chars",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b5e745_d573da52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T14:28:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
