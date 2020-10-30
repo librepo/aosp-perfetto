@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea380cb_b2b2686d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T14:50:18Z",
+      "side": 1,
+      "message": "Still not sure how to add the windows build to this all. The symbolizer will build with windows but trace_to_text does not, there are a handful of other changes that need to happen in perfetto to make that happen and I am not sure that is a goal.",
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
