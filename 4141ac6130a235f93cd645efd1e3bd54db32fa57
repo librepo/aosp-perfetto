@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65391f2_db06f961",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1788991
+      },
+      "writtenOn": "2020-10-30T14:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24170c61_67b510ba",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c53111_32bd8255",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-10-30T14:28:56Z",
       "side": 1,
       "message": "nit: please line wrap to 72 chars",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedeec22_f775167b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1788991
+      },
+      "writtenOn": "2020-10-30T14:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72c53111_32bd8255",
       "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
