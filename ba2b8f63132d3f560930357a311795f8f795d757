@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e316943c_0185d3a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "Thanks a lot, some small comments",
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109d8f60_9aa399ba",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "if Florian can expand would be nice to reword this a bit. I have no idea what this is 😄",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775352ae_212bbb2a",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "I\u0027d remove. too much detail, not a lot of difference for end users",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ce2d59_9d33af00",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "I think tis is captured above",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99942094_1373d007",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "original URL",
+      "range": {
+        "startLine": 32,
+        "startChar": 67,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5852609f_bc0264f3",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T13:44:58Z",
+      "side": 1,
+      "message": "this on its own is misleading. I think we disabled only for the case of webusb (I hope)",
+      "range": {
+        "startLine": 33,
+        "startChar": 42,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
