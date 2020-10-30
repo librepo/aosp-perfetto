@@ -16,6 +16,46 @@
       "message": "Please fix build errors.\n\n[00:00:49] ccache ../../buildtools/clang/bin/clang++ -MMD -MF obj/src/profiling/symbolizer/symbolizer.local_symbolizer.o.d -D_LIBCPP_DISABLE_VISIBILITY_ANNOTATIONS -D_LIBCXXABI_DISABLE_VISIBILITY_ANNOTATIONS -DADDRESS_SANITIZER -DLEAK_SANITIZER -DNDEBUG -DPERFETTO_IMPLEMENTATION -I../.. -I../../include -Igen/build_config -Igen -fstrict-aliasing -fstack-protector-strong -fPIC -g -Wformat -Werror -fcolor-diagnostics -fdiagnostics-show-template-tree -Wno-c99-designator -Wall -Wextra -Wpedantic -Wno-gnu-zero-variadic-macro-arguments -Weverything -Wno-c++98-compat-pedantic -Wno-c++98-compat -Wno-disabled-macro-expansion -Wno-gnu-include-next -Wno-gnu-statement-expression -Wno-padded -Wno-reserved-id-macro -Wno-unknown-sanitizers -Wno-unknown-warning-option -Wno-poison-system-directories -fvisibility\u003dhidden -fno-omit-frame-pointer -fsanitize\u003daddress -fsanitize\u003dleak -fdata-sections -ffunction-sections -O3 -std\u003dc++11 -fno-exceptions -fno-rtti -nostdinc++ -isystem../../buildtools/libcxx/include -isystem../../buildtools/libcxxabi/include      -c ../../src/profiling/symbolizer/local_symbolizer.cc -o obj/src/profiling/symbolizer/symbolizer.local_symbolizer.o\n[00:00:49] ../../src/profiling/symbolizer/local_symbolizer.cc:358:40: error: use of undeclared identifier \u0027PROT_READ\u0027\n[00:00:49]   ScopedMmap map(fname, nullptr, size, PROT_READ, MAP_PRIVATE, 0);\n[00:00:49]                                        ^\n[00:00:49] ../../src/profiling/symbolizer/local_symbolizer.cc:358:51: error: use of undeclared identifier \u0027MAP_PRIVATE\u0027\n[00:00:49]   ScopedMmap map(fname, nullptr, size, PROT_READ, MAP_PRIVATE, 0);\n[00:00:49]                                                   ^\n[00:00:49] ../../src/profiling/symbolizer/local_symbolizer.cc:359:15: error: use of undeclared identifier \u0027MAP_FAILED\u0027\n[00:00:49]   if (*map \u003d\u003d MAP_FAILED) {\n[00:00:49]               ^",
       "revId": "1c6f5f4f62be51c66305b994e82cddf742fc6585",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff845536_e427e387",
+        "filename": "src/profiling/symbolizer/filesystem_windows.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T10:17:22Z",
+      "side": 1,
+      "message": "I don\u0027t think we should have this as a parameter. This is C++, so we can capture any output parameter in fn.",
+      "range": {
+        "startLine": 25,
+        "startChar": 21,
+        "endLine": 25,
+        "endChar": 64
+      },
+      "revId": "1c6f5f4f62be51c66305b994e82cddf742fc6585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ce1e42_60a11a8d",
+        "filename": "src/profiling/symbolizer/scoped_mmap_posix.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T10:17:22Z",
+      "side": 1,
+      "message": "nit: remove newline",
+      "revId": "1c6f5f4f62be51c66305b994e82cddf742fc6585",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
