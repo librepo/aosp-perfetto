@@ -61,6 +61,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2912013d_06c853bb",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T15:46:09Z",
+      "side": 1,
+      "message": "nit: add `// unused`",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc230745_9ac69b20",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 15
@@ -77,6 +100,29 @@
         "startChar": 0,
         "endLine": 360,
         "endChar": 27
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beabf1ce_cf81175f",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T15:46:09Z",
+      "side": 1,
+      "message": "Just remove this and drop the define. base::OpenFile adds this for POSIX.",
+      "range": {
+        "startLine": 396,
+        "startChar": 59,
+        "endLine": 396,
+        "endChar": 68
       },
       "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
