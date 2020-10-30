@@ -16,6 +16,7 @@
 
 #include "src/tracing/test/mock_consumer.h"
 
+#include "gmock/gmock-actions.h"
 #include "perfetto/ext/tracing/core/trace_stats.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/base/test/test_task_runner.h"
@@ -73,7 +74,8 @@ void MockConsumer::WaitForTracingDisabled(uint32_t timeout_ms) {
   static int i = 0;
   auto checkpoint_name = "on_tracing_disabled_consumer_" + std::to_string(i++);
   auto on_tracing_disabled = task_runner_->CreateCheckpoint(checkpoint_name);
-  EXPECT_CALL(*this, OnTracingDisabled()).WillOnce(Invoke(on_tracing_disabled));
+  EXPECT_CALL(*this, OnTracingDisabled(_))
+      .WillOnce(testing::InvokeWithoutArgs(on_tracing_disabled));
   task_runner_->RunUntilCheckpoint(checkpoint_name, timeout_ms);
 }
 
