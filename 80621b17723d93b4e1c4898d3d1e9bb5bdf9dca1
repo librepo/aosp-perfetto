@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "90577be4_4d170ef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "nit: chromium:1141377",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4eb5ff78_2fac073a",
@@ -14,6 +37,224 @@
       "writtenOn": "2020-10-29T19:17:16Z",
       "side": 1,
       "message": "Hi, \n\nMay I ask you to review my code?\n\nThanks in advance!",
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fb8571_09142e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "Thanks! Almost ready I think 😊",
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2c0522_554c13e4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988212c0_efacf189",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 200,
+        "startChar": 37,
+        "endLine": 200,
+        "endChar": 38
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fac981c_4e218c3f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "We should probably call this before Notify{Start,Stop}Complete above, so that the client knows that this is a failure scenario right away.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3222960_c7958a44",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "I think this should only be called here if there actually was a failure that caused OnTracingDisabled(), e.g. an invalid config or alike. Primiano, wdyt - can we detect something like that?",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0b1d91_2654156a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "typo: Occurred",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3077d6_dd9b9fa6",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "typo: notification",
+      "range": {
+        "startLine": 281,
+        "startChar": 50,
+        "endLine": 281,
+        "endChar": 62
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee942bc_5177794c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "uber-nit: wrap comment to 80 chars line lengths",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 53
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6fc534_2ccc81f4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "typo: Occurred",
+      "range": {
+        "startLine": 283,
+        "startChar": 20,
+        "endLine": 283,
+        "endChar": 26
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d68632a_19a9b0bf",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-10-30T09:21:22Z",
+      "side": 1,
+      "message": "Sadly I think we need a different way to trigger a real disconnection event (given above comment for OnTracingDisabled()).\n\nOne idea: We could register a custom [1] \"mock\" tracing backend with TracingMuxer when calling Tracing::Initialize() [2], and use that to trigger an OnDisconnect() on the consumer that is passed to the backend in ConnectConsumer() [3].\n\nI dunno if there\u0027s an easier way to do this.. Primiano wdyt?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/tracing.h;l\u003d65\n[2] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/tracing/test/api_integrationtest.cc;l\u003d350\n[3] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/tracing_backend.h;l\u003d85",
+      "range": {
+        "startLine": 2469,
+        "startChar": 5,
+        "endLine": 2471,
+        "endChar": 52
+      },
       "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
