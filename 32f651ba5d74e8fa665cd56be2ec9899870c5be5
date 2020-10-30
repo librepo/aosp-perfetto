@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1183bb38_7c03a2da",
+        "filename": "src/profiling/symbolizer/filesystem_posix.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T15:49:18Z",
+      "side": 1,
+      "message": "PS failure: https://ci.perfetto.dev/#!/logs/20201029212656--cls-1478817-13--ui-clang-x86_64-release \n\nto clean this up I can move everything into IF ... else [no-op functions] #endif this way means duplicating the namespace",
+      "parentUuid": "fd260dbe_bf0690a8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2912013d_06c853bb",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 15
@@ -107,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca54035b_e9795273",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T15:49:18Z",
+      "side": 1,
+      "message": "Because I define MAP_FAILED \u003d 0, this is okay. perhaps a better thing would be to change line:78 and map it to INVALID_HANDLE then set that as the default in the Scopedmap. Either way works. \nMAP_FAILED / PROT_READ / MAP_PRIVATE these don\u0027t really translate to windows. as such those fields are no-op. \nI think removing everything but fname / size, and checking if *map \u003d\u003d nullptr is probably better but I didn\u0027t want to change things around too much.. \nThoughts?",
+      "parentUuid": "fc230745_9ac69b20",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 27
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "beabf1ce_cf81175f",
         "filename": "src/profiling/symbolizer/local_symbolizer.cc",
         "patchSetId": 15
@@ -118,6 +166,30 @@
       "writtenOn": "2020-10-30T15:46:09Z",
       "side": 1,
       "message": "Just remove this and drop the define. base::OpenFile adds this for POSIX.",
+      "range": {
+        "startLine": 396,
+        "startChar": 59,
+        "endLine": 396,
+        "endChar": 68
+      },
+      "revId": "32f651ba5d74e8fa665cd56be2ec9899870c5be5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5e4c41_bfe03aa7",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T15:49:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beabf1ce_cf81175f",
       "range": {
         "startLine": 396,
         "startChar": 59,
