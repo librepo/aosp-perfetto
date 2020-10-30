@@ -16,6 +16,23 @@
       "message": "Thanks a lot, makes sense.",
       "revId": "ed119f004a74a56e5a04644563873fb1060d4760",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5673a0e4_9efc4b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-10-30T10:07:53Z",
+      "side": 1,
+      "message": "Np, thanks for the prompt approval!",
+      "revId": "ed119f004a74a56e5a04644563873fb1060d4760",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
