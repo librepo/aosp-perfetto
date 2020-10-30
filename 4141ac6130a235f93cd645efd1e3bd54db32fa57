@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "221f1cc9_e9b06498",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1788991
+      },
+      "writtenOn": "2020-10-30T14:52:59Z",
+      "side": 1,
+      "message": "Thanks :) probably I misunderstood it ;)",
+      "parentUuid": "af92a350_0c2aa395",
+      "revId": "4141ac6130a235f93cd645efd1e3bd54db32fa57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72c53111_32bd8255",
