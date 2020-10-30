@@ -22,6 +22,30 @@
       },
       "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e8c8b0_f16af165",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-10-30T19:43:42Z",
+      "side": 1,
+      "message": "I am going to write a test for this, there is a lot of code here, and with the subprocess class and other classes it should be easy to write test now.",
+      "parentUuid": "dff409b9_b79beb75",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
