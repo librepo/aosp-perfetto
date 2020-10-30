@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b21000cf_a7bdce4c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T14:04:54Z",
+      "side": 1,
+      "message": "FYI you can try rebasing this onto r.android.com/1481498, I just plumbed the error there.",
+      "parentUuid": "babdabbc_9bbf1333",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3222960_c7958a44",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
