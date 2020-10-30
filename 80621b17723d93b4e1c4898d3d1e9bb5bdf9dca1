@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0881e61_260723c9",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "let\u0027s make this a little bit future proof, make this a struct like this:\n\nstruct TracingError {\n  enum ErrorCode : uint32_t {\n    kDisconnect \u003d 1;\n  }\n  ErrorCode code;\n}\n\nso if in future we want to add a string or something else we can do that without breaking the existing API.",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c2c0522_554c13e4",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 1
@@ -71,6 +94,29 @@
       "writtenOn": "2020-10-30T09:21:22Z",
       "side": 1,
       "message": "nit: remove empty line",
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4271f81_f27ab82b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "minor nit but can we start from 1. In the context of debugging is a bit unusal to see a failure as 0 (in the history of unix and windows, 0 is typically S_OK / all good)",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 17
+      },
       "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -100,6 +146,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db29fb78_cac4924c",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "This callback will be invoked on an internal perfetto thread.",
+      "range": {
+        "startLine": 201,
+        "startChar": 75,
+        "endLine": 201,
+        "endChar": 76
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22283bdb_2c8bd5b0",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "micro nit: maybe s/Failure/Error/ so we can repurpose this for other error conditions in future?",
+      "range": {
+        "startLine": 202,
+        "startChar": 20,
+        "endLine": 202,
+        "endChar": 27
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fac981c_4e218c3f",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -111,6 +203,30 @@
       "writtenOn": "2020-10-30T09:21:22Z",
       "side": 1,
       "message": "We should probably call this before Notify{Start,Stop}Complete above, so that the client knows that this is a failure scenario right away.",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babdabbc_9bbf1333",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "0fac981c_4e218c3f",
       "range": {
         "startLine": 259,
         "startChar": 2,
@@ -146,6 +262,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d8ad7fb_fb4bae52",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "yeah this is not a failure/error, this is only about tracing being disabled.\n\nRe detecting. Unfortunately it doesn\u0027t seem possible today (which is not great).\nAFAIK the only failure can happen when calling EnableTracing (e.g. if the config is malformed, we run out of memory or such).\nThe key is here, in tracing_service_impl.cc:\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d2872?q\u003df:tracing_service_impl.cc\n\n\nvoid TracingServiceImpl::ConsumerEndpointImpl::EnableTracing(\n    const TraceConfig\u0026 cfg,\n    base::ScopedFile fd) {\n  PERFETTO_DCHECK_THREAD(thread_checker_);\n  if (!service_-\u003eEnableTracing(this, cfg, std::move(fd)))\n    NotifyOnTracingDisabled();\n}\n\n\nAt this point the service can tell that EnableTracing failed, but just raises a \"NotifyTracingDisabled\".\nIf we wanted to improve something we should do that at that level.\nIt requires a small protocol change (maybe let\u0027s do in a different cl?)",
+      "parentUuid": "b3222960_c7958a44",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff48cb1_90b38f7b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "if (!counsumer) return;\n\nthe consumer might be gone in the middle of the posttask (rare, but possible)",
+      "range": {
+        "startLine": 529,
+        "startChar": 10,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b0b1d91_2654156a",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 1
@@ -157,6 +320,30 @@
       "writtenOn": "2020-10-30T09:21:22Z",
       "side": 1,
       "message": "typo: Occurred",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff158d7a_bc16baa9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-10-30T09:48:33Z",
+      "side": 1,
+      "message": "NotifyError is even shorter :)",
+      "parentUuid": "0b0b1d91_2654156a",
       "range": {
         "startLine": 239,
         "startChar": 22,
