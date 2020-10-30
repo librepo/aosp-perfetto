@@ -396,6 +396,10 @@ class GeneratorJob {
       stub_h_->Print("#include \"$name$.h\"\n", "name",
                      ProtoStubName(dependency));
     }
+    for (const FileDescriptor* dependency : private_imports_) {
+      stub_h_->Print("#include \"$name$.h\"\n", "name",
+                     ProtoStubName(dependency));
+    }
     stub_h_->Print("\n");
 
     // Print namespaces.
