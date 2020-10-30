@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbf3e697_6048059a",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-10-30T13:49:49Z",
+      "side": 1,
+      "message": "Let\u0027s leave this out for now. This is more for internal consumption because it is not integrated with TP etc.\n\nThis allows to get the stream of malloc / free events seen by heapprofd. This is useful for data analysis for optimizing heapprofd itself.",
+      "parentUuid": "109d8f60_9aa399ba",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "ba2b8f63132d3f560930357a311795f8f795d757",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "775352ae_212bbb2a",
         "filename": "CHANGELOG",
         "patchSetId": 2
