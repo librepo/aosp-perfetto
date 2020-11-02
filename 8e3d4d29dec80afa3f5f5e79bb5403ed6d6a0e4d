@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2919f6d7_41185f47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2020-11-02T15:46:21Z",
+      "side": 1,
+      "message": "I was surprised when select * from ancestor_slice didn\u0027t work for me and also Lalit was saying that we should ideally drop \u0027slice_id\u0027 column from the `slice` table as well.\n\nMaybe \"|slice_id| if exists, otherwise |id| if |type| column exists and |type| \u003d\u003d \"internal_slice\"?",
+      "parentUuid": "7a687cfd_1b5e026a",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "8e3d4d29dec80afa3f5f5e79bb5403ed6d6a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b74670af_04c7c08b",
