@@ -407,6 +407,8 @@ bool Client::RecordMalloc(uint32_t heap_id,
   if (SendWireMessageWithRetriesIfBlocking(msg) == -1)
     return false;
 
+  if (!shmem_.GetAndResetReaderPaused())
+    return true;
   return SendControlSocketByte();
 }
 
