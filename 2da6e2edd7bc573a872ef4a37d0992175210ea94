@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59acf0ea_34c6bd6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-02T15:01:35Z",
+      "side": 1,
+      "message": "Yeah but in your example I think we\u0027ve now used more space in the wire size.\n\nSizeOfFlowIds,VarIntFlowIds(1),SizeOfTerminatingFlowIds,VarIntTerminatingFlowIds(2)\n\n\nSizeOfFlowIds,VarIntFlowIds(1)VarIntFlowIds(2),VarIntTerminatingFlowEof(3).\n\nThis is fine if you think its clearer and worth the trade off (definitely clearer in textproto). I was just calling that this is always less efficient.",
+      "parentUuid": "600253ea_68a3b85e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "2da6e2edd7bc573a872ef4a37d0992175210ea94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c7c7af_8021cc92",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
