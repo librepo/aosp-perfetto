@@ -32,6 +32,13 @@ type QueryResultsStore = Map<string, {}>;
 type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
 type Direction = 'Forward'|'Backward';
+export type FlowContext =
+    'Self'|'Ancestors'|'Descendants'|'Preceding'|'Following';
+export const flowContextValues = Array<FlowContext>(
+    'Self', 'Ancestors', 'Descendants', 'Preceding', 'Following');
+export type FlowDisplayMode = 'Pin'|FlowContext;
+export const flowDisplayModeValues: Array<FlowDisplayMode> =
+    ['Pin' as FlowDisplayMode].concat(flowContextValues);
 export type Arg = string|{kind: 'SLICE', trackId: string, sliceId: number};
 export type Args = Map<string, Arg>;
 export interface SliceDetails {
@@ -41,6 +48,9 @@ export interface SliceDetails {
   endState?: string;
   cpu?: number;
   id?: number;
+  parent_id?: number;
+  child_ids?: number[];
+  track_id?: number;
   threadStateId?: number;
   utid?: number;
   wakeupTs?: number;
@@ -50,6 +60,18 @@ export interface SliceDetails {
   name?: string;
   args?: Args;
   description?: Description;
+}
+
+export interface TableViewSliceDetails {
+  category: string;
+  name: string;
+  timestamp: number;
+  duration: number;
+  sliceId: number;
+  trackId: number;
+  threadName: string;
+  processName: string;
+  args: string;
 }
 
 export interface FlowPoint {
@@ -145,9 +167,13 @@ class Globals {
   private _threadMap?: ThreadMap = undefined;
   private _sliceDetails?: SliceDetails = undefined;
   private _threadStateDetails?: ThreadStateDetails = undefined;
-  private _connectedFlows?: Flow[] = undefined;
+  private _interestingSlices?: TableViewSliceDetails[] = undefined;
+  private _connectedFlows?: {flow: Flow, context: FlowContext}[] = undefined;
+  private _incomingFlows?: Flow[] = undefined;
+  private _outgoingFlows?: Flow[] = undefined;
   private _selectedFlows?: Flow[] = undefined;
   private _visibleFlowCategories?: Map<string, boolean> = undefined;
+  private _flowDisplaySettings?: Record<FlowDisplayMode, boolean> = undefined;
   private _counterDetails?: CounterDetails = undefined;
   private _heapProfileDetails?: HeapProfileDetails = undefined;
   private _cpuProfileDetails?: CpuProfileDetails = undefined;
@@ -193,9 +219,20 @@ class Globals {
     this._aggregateDataStore = new Map<string, AggregateData>();
     this._threadMap = new Map<number, ThreadDesc>();
     this._sliceDetails = {};
+    this._interestingSlices = [];
     this._connectedFlows = [];
+    this._incomingFlows = [];
+    this._outgoingFlows = [];
     this._selectedFlows = [];
     this._visibleFlowCategories = new Map<string, boolean>();
+    this._flowDisplaySettings = {
+      'Pin': false,
+      'Self': true,
+      'Ancestors': true,
+      'Descendants': false,
+      'Preceding': false,
+      'Following': false,
+    };
     this._counterDetails = {};
     this._threadStateDetails = {};
     this._heapProfileDetails = {};
@@ -263,12 +300,36 @@ class Globals {
     this._threadStateDetails = assertExists(click);
   }
 
+  get interestingSlices() {
+    return assertExists(this._interestingSlices);
+  }
+
+  set interestingSlices(interestingSlices: TableViewSliceDetails[]) {
+    this._interestingSlices = assertExists(interestingSlices);
+  }
+
   get connectedFlows() {
     return assertExists(this._connectedFlows);
   }
 
-  set connectedFlows(connectedFlows: Flow[]) {
+  set connectedFlows(connectedFlows: {flow: Flow, context: FlowContext}[]) {
     this._connectedFlows = assertExists(connectedFlows);
+  }
+
+  get incomingFlows() {
+    return assertExists(this._incomingFlows);
+  }
+
+  set incomingFlows(incomingFlows: Flow[]) {
+    this._incomingFlows = assertExists(incomingFlows);
+  }
+
+  get outgoingFlows() {
+    return assertExists(this._outgoingFlows);
+  }
+
+  set outgoingFlows(outgoingFlows: Flow[]) {
+    this._outgoingFlows = assertExists(outgoingFlows);
   }
 
   get selectedFlows() {
@@ -285,6 +346,14 @@ class Globals {
 
   set visibleFlowCategories(visibleFlowCategories: Map<string, boolean>) {
     this._visibleFlowCategories = assertExists(visibleFlowCategories);
+  }
+
+  get flowDisplaySettings() {
+    return assertExists(this._flowDisplaySettings);
+  }
+
+  set flowDisplaySettings(settings: Record<FlowDisplayMode, boolean>) {
+    this._flowDisplaySettings = assertExists(settings);
   }
 
   get counterDetails() {
@@ -403,7 +472,7 @@ class Globals {
     globals.dispatch(action);
   }
 
-  moveByFlow(direction: Direction) {
+  async moveByFlow(direction: Direction) {
     if (!globals.state.currentSelection ||
         globals.state.currentSelection.kind !== 'CHROME_SLICE') {
       return;
@@ -416,7 +485,7 @@ class Globals {
     let nextTrackId = -1;
 
     // Choose any flow
-    for (const flow of this.connectedFlows) {
+    for (const {flow} of this.connectedFlows) {
       if (flow.begin.sliceId === sliceId && direction === 'Forward') {
         nextSliceId = flow.end.sliceId;
         nextTrackId = flow.end.trackId;
@@ -427,6 +496,12 @@ class Globals {
         nextTrackId = flow.begin.trackId;
         break;
       }
+    }
+
+    if (nextSliceId === -1 && globals.sliceDetails.parent_id !== undefined &&
+        globals.sliceDetails.track_id !== undefined) {
+      nextSliceId = globals.sliceDetails.parent_id;
+      nextTrackId = globals.sliceDetails.track_id;
     }
 
     const uiTrackId = findUiTrackId(nextTrackId);

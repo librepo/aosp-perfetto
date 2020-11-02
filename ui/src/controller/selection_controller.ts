@@ -77,7 +77,7 @@ export class SelectionController extends Controller<'main'> {
     } else if (selection.kind === 'CHROME_SLICE') {
       const table = selection.table;
       let sqlQuery = `
-        SELECT ts, dur, name, cat, arg_set_id
+        SELECT ts, dur, name, cat, arg_set_id, parent_id, track_id
         FROM slice
         WHERE id = ${selectedId}
       `;
@@ -85,7 +85,7 @@ export class SelectionController extends Controller<'main'> {
       // selectable for now. We should tidy this up when improving this class.
       if (table === 'annotation') {
         sqlQuery = `
-        select ts, dur, name, cat, -1
+        select ts, dur, name, cat, -1, NULL, -1
         from annotation_slice
         where id = ${selectedId}`;
       }
@@ -100,12 +100,15 @@ export class SelectionController extends Controller<'main'> {
           const dur = fromNs(result.columns[1].longValues![0]);
           const category = result.columns[3].stringValues![0];
           const argId = result.columns[4].longValues![0];
+          const parentId = result.columns[5].longValues?.[0];
+          const trackId = result.columns[6].longValues?.[0];
           const argsAsync = this.getArgs(argId);
           // Don't fetch descriptions for annotation slices.
           const describeId = table === 'annotation' ? -1 : +selectedId;
           const descriptionAsync = this.describeSlice(describeId);
-          Promise.all([argsAsync, descriptionAsync])
-              .then(([args, description]) => {
+          const childrenAsync = this.getChildren(selectedId as number);
+          Promise.all([argsAsync, descriptionAsync, childrenAsync])
+              .then(([args, description, children]) => {
                 const selected: SliceDetails = {
                   ts: timeFromStart,
                   dur,
@@ -114,6 +117,9 @@ export class SelectionController extends Controller<'main'> {
                   id: selectedId as number,
                   args,
                   description,
+                  parent_id: parentId,
+                  track_id: trackId,
+                  child_ids: children
                 };
                 globals.publish('SliceDetails', selected);
               });
@@ -163,6 +169,21 @@ export class SelectionController extends Controller<'main'> {
       }
     }
     return args;
+  }
+
+  async getChildren(id: number): Promise<number[]> {
+    const child_ids = new Array<number>();
+    const query = `
+      select
+        id
+      from slice
+      where slice.id = ${id}
+    `;
+    const result = await this.args.engine.query(query);
+    for (let i = 0; i < result.numRecords; i++) {
+      child_ids.push(result.columns[0].longValues![i]);
+    }
+    return child_ids;
   }
 
   async getDestTrackId(sliceId: string): Promise<string> {

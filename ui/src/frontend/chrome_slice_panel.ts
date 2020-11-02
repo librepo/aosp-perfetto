@@ -26,9 +26,28 @@ export class ChromeSliceDetailsPanel extends Panel {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
         sliceInfo.name !== undefined) {
+      const isInteresting = sliceInfo.id !== undefined &&
+          globals.state.interestingSlices.includes(sliceInfo.id);
       return m(
           '.details-panel',
           m('.details-panel-heading', m('h2', `Slice Details`)),
+          m(
+              'button',
+              {
+                onclick: () => {
+                  const id = sliceInfo.id;
+                  if (id === undefined) return;
+                  globals.dispatch(Actions.setSliceIsInteresting({
+                    sliceId: id,
+                    isInteresting: !isInteresting,
+                  }));
+                },
+                style: isInteresting ?
+                    'background-color: #262f3c; color: #fff' :
+                    'color: #fff; background-color: #262f3c',
+              },
+              isInteresting ? 'Mark as not interesting' : 'Mark as interesting',
+              ),
           m(
               '.details-table',
               m('table.half-width',

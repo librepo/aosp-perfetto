@@ -43,7 +43,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     return true;
   }
 
-  static rowOnClickHandler(event: Event, row: Row) {
+  static rowOnClickHandler(event: Event, row: Row, remainOnQueryTab: boolean) {
     // TODO(dproy): Make click handler work from analyze page.
     if (globals.state.route !== '/viewer') return;
     // If the click bubbles up to the pan and zoom handler that will deselect
@@ -59,10 +59,13 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     if (uiTrackId === null) return;
     verticalScrollToTrack(uiTrackId, true);
     horizontalScrollAndZoomToRange(sliceStart, sliceEnd);
-    const sliceId = row.slice_id as number | undefined;
+    const sliceId = row.id as number | undefined;
     if (sliceId !== undefined) {
-      globals.makeSelection(Actions.selectChromeSlice(
-          {id: sliceId, trackId: uiTrackId, table: 'slice'}));
+      globals.makeSelection(
+          Actions.selectChromeSlice(
+              {id: sliceId, trackId: uiTrackId, table: 'slice'}),
+          remainOnQueryTab ? globals.frontendLocalState.currentTab :
+                             'current_selection');
     }
   }
 
@@ -75,11 +78,18 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     const containsSliceLocation =
         QueryTableRow.columnsContainsSliceLocation(columns);
     const maybeOnClick = containsSliceLocation ?
-        (e: Event) => QueryTableRow.rowOnClickHandler(e, row) :
+        (e: Event) => QueryTableRow.rowOnClickHandler(e, row, true) :
+        null;
+    const maybeOnDblClick = containsSliceLocation ?
+        (e: Event) => QueryTableRow.rowOnClickHandler(e, row, false) :
         null;
     return m(
         'tr',
-        {onclick: maybeOnClick, 'clickable': containsSliceLocation},
+        {
+          onclick: maybeOnClick,
+          ondblclick: maybeOnDblClick,
+          'clickable': containsSliceLocation
+        },
         cells);
   }
 }

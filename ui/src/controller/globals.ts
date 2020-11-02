@@ -25,7 +25,8 @@ type PublishKinds = 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|
     'HeapProfileFlamegraph'|'FileDownload'|'Loading'|'Search'|'BufferUsage'|
     'RecordingLog'|'SearchResult'|'AggregateData'|'CpuProfileDetails'|
     'TraceErrors'|'UpdateChromeCategories'|'ConnectedFlows'|'SelectedFlows'|
-    'ThreadStateDetails'|'MetricError'|'MetricResult';
+    'IncomingFlows'|'OutgoingFlows'|'ThreadStateDetails'|'MetricError'|
+    'MetricResult'|'InterestingSlices';
 
 export interface App {
   state: State;

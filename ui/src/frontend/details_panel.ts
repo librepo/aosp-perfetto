@@ -27,10 +27,12 @@ import {
 } from './flow_events_panel';
 import {globals} from './globals';
 import {HeapProfileDetailsPanel} from './heap_profile_panel';
+import {InterestingSlicesTable} from './interesting_slices_panel';
 import {LogPanel} from './logs_panel';
 import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {QueryTable} from './query_table';
+import {SearchResultsTable} from './search_results_table';
 import {SliceDetailsPanel} from './slice_panel';
 import {ThreadStatePanel} from './thread_state_panel';
 
@@ -75,6 +77,8 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
     ['selected_flows', 'Flow Events'],
     ['android_logs', 'Android Logs'],
     ['query_result', 'Query Result'],
+    ['search_result', 'Search Result'],
+    ['interesting_slices', 'Interesting slices'],
   ]);
 
 
@@ -124,6 +128,7 @@ class DragHandle implements m.ClassComponent<DragHandleAttrs> {
       if (globals.frontendLocalState.currentTab === key ||
           globals.frontendLocalState.currentTab === undefined &&
               attrs.tabs[0] === key) {
+        globals.frontendLocalState.currentTab = key;
         return m(
             '.tab[active]',
             this.tabNames.get(key) === undefined ? key :
@@ -242,6 +247,20 @@ export class DetailsPanel implements m.ClassComponent {
     if (globals.queryResults.has('command')) {
       detailsPanels.set(
           'query_result', m(QueryTable, {key: 'query', queryId: 'command'}));
+    }
+
+    if (globals.interestingSlices.length > 0) {
+      detailsPanels.set(
+          'interesting_slices',
+          m(InterestingSlicesTable, {key: 'interesting_slices'}));
+    }
+
+
+    if (globals.currentSearchResults.sliceIds.length > 0 &&
+        (globals.currentSearchResults.sliceIds.length < 100 ||
+         globals.frontendLocalState.searchResultsDetailsVisible)) {
+      detailsPanels.set(
+          'search_result', m(SearchResultsTable, {key: 'search_results'}));
     }
 
     if (globals.connectedFlows.length > 0) {

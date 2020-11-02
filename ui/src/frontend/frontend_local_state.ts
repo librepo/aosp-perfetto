@@ -73,6 +73,7 @@ export class FrontendLocalState {
   vidTimestamp = -1;
   localOnlyMode = false;
   sidebarVisible = true;
+  searchResultsDetailsVisible = false;
   showPanningHint = false;
   showCookieConsent = false;
   visibleTracks = new Set<string>();
@@ -160,6 +161,11 @@ export class FrontendLocalState {
 
   toggleSidebar() {
     this.sidebarVisible = !this.sidebarVisible;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  toggleSearchResultsDetails() {
+    this.searchResultsDetailsVisible = !this.searchResultsDetailsVisible;
     globals.rafScheduler.scheduleFullRedraw();
   }
 

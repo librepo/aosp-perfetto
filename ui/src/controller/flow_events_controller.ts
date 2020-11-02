@@ -15,7 +15,7 @@
 import {Engine} from '../common/engine';
 import {Area} from '../common/state';
 import {fromNs, toNs} from '../common/time';
-import {Flow} from '../frontend/globals';
+import {Flow, FlowContext} from '../frontend/globals';
 import {Config, SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 
 import {Controller} from './controller';
@@ -34,9 +34,11 @@ export class FlowEventsController extends Controller<'main'> {
     super('main');
   }
 
-  queryFlowEvents(query: string, callback: (flows: Flow[]) => void) {
+  queryFlowEvents(
+      query: string,
+      callback: (flows: {flow: Flow, context: FlowContext}[]) => void) {
     this.args.engine.query(query).then(res => {
-      const flows: Flow[] = [];
+      const flows: {flow: Flow, context: FlowContext}[] = [];
       for (let i = 0; i < res.numRecords; i++) {
         const beginSliceId = res.columns[0].longValues![i];
         const beginTrackId = res.columns[1].longValues![i];
@@ -63,27 +65,34 @@ export class FlowEventsController extends Controller<'main'> {
             undefined :
             res.columns[15].stringValues![i];
 
+        const context = res.columns[16].stringValues![i];
+        // window is not defined?
+        // assertTrue((flowContextValues as Array<string>).includes(context));
+
         flows.push({
-          begin: {
-            trackId: beginTrackId,
-            sliceId: beginSliceId,
-            sliceName: beginSliceName,
-            sliceCategory: beginSliceCategory,
-            sliceStartTs: beginSliceStartTs,
-            sliceEndTs: beginSliceEndTs,
-            depth: beginDepth
+          flow: {
+            begin: {
+              trackId: beginTrackId,
+              sliceId: beginSliceId,
+              sliceName: beginSliceName,
+              sliceCategory: beginSliceCategory,
+              sliceStartTs: beginSliceStartTs,
+              sliceEndTs: beginSliceEndTs,
+              depth: beginDepth
+            },
+            end: {
+              trackId: endTrackId,
+              sliceId: endSliceId,
+              sliceName: endSliceName,
+              sliceCategory: endSliceCategory,
+              sliceStartTs: endSliceStartTs,
+              sliceEndTs: endSliceEndTs,
+              depth: endDepth
+            },
+            category,
+            name
           },
-          end: {
-            trackId: endTrackId,
-            sliceId: endSliceId,
-            sliceName: endSliceName,
-            sliceCategory: endSliceCategory,
-            sliceStartTs: endSliceStartTs,
-            sliceEndTs: endSliceEndTs,
-            depth: endDepth
-          },
-          category,
-          name
+          context: context as FlowContext
         });
       }
       callback(flows);
@@ -105,13 +114,62 @@ export class FlowEventsController extends Controller<'main'> {
       f.slice_in, t2.track_id, t2.name,
       t2.category, t2.ts, (t2.ts+t2.dur), t2.depth,
       extract_arg(f.arg_set_id, 'cat'),
-      extract_arg(f.arg_set_id, 'name')
-    from connected_flow(${sliceId}) f
+      extract_arg(f.arg_set_id, 'name'),
+      context
+    from (
+      select *, "Descendants" context from connected_flow(${sliceId})
+      union select *, "Ancestors" context from connected_to_ancestor_flow(${
+        sliceId})
+      union select *, "Descendants" context from connected_to_descendant_flow(${
+        sliceId})
+      union select *, "Preceding" context from preceding_flow(${sliceId})
+      union select *, "Following" context from following_flow(${sliceId})
+    ) f
     join slice t1 on f.slice_out = t1.slice_id
     join slice t2 on f.slice_in = t2.slice_id
-    `;
+    ;`;
     this.queryFlowEvents(
-        query, (flows: Flow[]) => globals.publish('ConnectedFlows', flows));
+        query,
+        (flows: {flow: Flow, context: FlowContext}[]) =>
+            globals.publish('ConnectedFlows', flows));
+
+    const incomingFlowsQuery = `
+    select
+      f.slice_out, t1.track_id, t1.name,
+      t1.category, t1.ts, (t1.ts+t1.dur), t1.depth,
+      f.slice_in, t2.track_id, t2.name,
+      t2.category, t2.ts, (t2.ts+t2.dur), t2.depth,
+      extract_arg(f.arg_set_id, 'cat'),
+      extract_arg(f.arg_set_id, 'name'),
+      NULL
+    from flow f
+    join slice t1 on f.slice_out = t1.slice_id
+    join slice t2 on f.slice_in = t2.slice_id
+    where f.slice_in = ${sliceId}
+    ;`;
+    this.queryFlowEvents(
+        incomingFlowsQuery,
+        (flows: {flow: Flow, context: FlowContext}[]) =>
+            globals.publish('IncomingFlows', flows.map(({flow}) => flow)));
+
+    const outgoingFlowsQuery = `
+    select
+      f.slice_out, t1.track_id, t1.name,
+      t1.category, t1.ts, (t1.ts+t1.dur), t1.depth,
+      f.slice_in, t2.track_id, t2.name,
+      t2.category, t2.ts, (t2.ts+t2.dur), t2.depth,
+      extract_arg(f.arg_set_id, 'cat'),
+      extract_arg(f.arg_set_id, 'name'),
+      NULL
+    from flow f
+    join slice t1 on f.slice_out = t1.slice_id
+    join slice t2 on f.slice_in = t2.slice_id
+    where f.slice_out = ${sliceId}
+    ;`;
+    this.queryFlowEvents(
+        outgoingFlowsQuery,
+        (flows: {flow: Flow, context: FlowContext}[]) =>
+            globals.publish('OutgoingFlows', flows.map(({flow}) => flow)));
   }
 
   areaSelected(areaId: string) {
@@ -148,7 +206,8 @@ export class FlowEventsController extends Controller<'main'> {
       f.slice_in, t2.track_id, t2.name,
       t2.category, t2.ts, (t2.ts+t2.dur), t2.depth,
       extract_arg(f.arg_set_id, 'cat'),
-      extract_arg(f.arg_set_id, 'name')
+      extract_arg(f.arg_set_id, 'name'),
+      NULL
     from flow f
     join slice t1 on f.slice_out = t1.slice_id
     join slice t2 on f.slice_in = t2.slice_id
@@ -160,7 +219,9 @@ export class FlowEventsController extends Controller<'main'> {
         and (t2.ts <= ${endNs} and t2.ts >= ${startNs}))
     `;
     this.queryFlowEvents(
-        query, (flows: Flow[]) => globals.publish('SelectedFlows', flows));
+        query,
+        (flows: {flow: Flow, context: FlowContext}[]) =>
+            globals.publish('SelectedFlows', flows.map(({flow}) => flow)));
   }
 
   refreshVisibleFlows() {
@@ -168,6 +229,8 @@ export class FlowEventsController extends Controller<'main'> {
     if (!selection) {
       this.lastSelectedKind = 'NONE';
       globals.publish('ConnectedFlows', []);
+      globals.publish('IncomingFlows', []);
+      globals.publish('OutgoingFlows', []);
       globals.publish('SelectedFlows', []);
       return;
     }
@@ -176,6 +239,8 @@ export class FlowEventsController extends Controller<'main'> {
       this.sliceSelected(selection.id);
     } else {
       globals.publish('ConnectedFlows', []);
+      globals.publish('IncomingFlows', []);
+      globals.publish('OutgoingFlows', []);
     }
 
     if (selection && selection.kind === 'AREA') {
