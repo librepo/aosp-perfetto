@@ -125,7 +125,7 @@ namespace stats {
   F(heap_graph_non_finalized_graph,     kSingle,  kError,    kTrace,    ""),   \
   F(heap_graph_malformed_packet,        kIndexed, kError,    kTrace,    ""),   \
   F(heap_graph_missing_packet,          kIndexed, kError,    kTrace,    ""),   \
-  F(heap_graph_location_parse_error,    kSingle,  kError,    kTrace,    ""),   \
+  F(heap_graph_location_parse_error,    kSingle,  kInfo,     kTrace,    ""),   \
   F(heapprofd_buffer_corrupted,         kIndexed, kError,    kTrace,           \
       "Shared memory buffer corrupted. This is a bug or memory corruption "    \
       "in the target. Indexed by target upid."),                               \
