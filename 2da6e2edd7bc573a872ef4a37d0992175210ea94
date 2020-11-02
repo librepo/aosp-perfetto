@@ -122,6 +122,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7347ac0b_4554d57a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-02T15:25:36Z",
+      "side": 1,
+      "message": "Ahh right because protozero doesn\u0027t know how many we\u0027re going to write before we start so we have to do the field id each time.\n\nFair enough, with full proto it could optimize the size encoding and remove the field ids.",
+      "parentUuid": "5bd23bb5_7bcc6ee9",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "2da6e2edd7bc573a872ef4a37d0992175210ea94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c7c7af_8021cc92",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
