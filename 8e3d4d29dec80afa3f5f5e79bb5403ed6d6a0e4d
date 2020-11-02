@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a687cfd_1b5e026a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-11-02T15:42:12Z",
+      "side": 1,
+      "message": "Hm this doesn\u0027t work anymore when you start joining with other tables, and most tables have an id column. Propagating the hidden column across joins would be complicated. Asking the user to specify \"foo.id as slice_id\" is a nice way for the user to declare which id to use as slice id, so I prefer keeping the column name as slice_id.",
+      "parentUuid": "9ca3661a_83c7508f",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "8e3d4d29dec80afa3f5f5e79bb5403ed6d6a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b74670af_04c7c08b",
