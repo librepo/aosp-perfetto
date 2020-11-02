@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6a44c2_0428fd70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-02T15:35:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is \"safe\" - What happens if the query result has an id column that doesn\u0027t refer to a slice ID but some other kind of ID?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "8e3d4d29dec80afa3f5f5e79bb5403ed6d6a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b74670af_04c7c08b",
