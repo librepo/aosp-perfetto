@@ -144,8 +144,9 @@ export class FlowEventsRenderer {
     ctx.rect(0, 0, args.canvasWidth - TRACK_SHELL_WIDTH, args.canvasHeight);
     ctx.clip();
 
-    globals.connectedFlows.forEach(flow => {
-      this.drawFlow(ctx, args, flow, CONNECTED_FLOW_HUE);
+    globals.connectedFlows.forEach(({flow, context}) => {
+      if (globals.flowDisplaySettings[context])
+        this.drawFlow(ctx, args, flow, CONNECTED_FLOW_HUE);
     });
 
     globals.selectedFlows.forEach(flow => {

@@ -55,8 +55,26 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
   if (down && 'b' === key && (e.ctrlKey || e.metaKey)) {
     globals.frontendLocalState.toggleSidebar();
   }
+  if (down && 'r' === key) {
+    globals.frontendLocalState.toggleSearchResultsDetails();
+  }
   if (down && '?' === key) {
     toggleHelp();
+  }
+  if (down && 'p' == key) {
+    globals.flowDisplaySettings['Pin'] = !globals.flowDisplaySettings['Pin'];
+  }
+  if (down && 'i' == key) {
+    const selection = globals.state.currentSelection;
+    if (selection && selection.kind === 'CHROME_SLICE') {
+      const isCurrentlyInteresting =
+          globals.interestingSlices
+              .filter(({sliceId}) => sliceId === selection.id)
+              .length !== 0;
+
+      globals.dispatch(Actions.setSliceIsInteresting(
+          {sliceId: selection.id, isInteresting: !isCurrentlyInteresting}));
+    }
   }
   if (down && 'enter' === key) {
     e.preventDefault();

@@ -30,6 +30,7 @@ import {
   WasmEngineProxy
 } from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
+
 import {
   CounterAggregationController
 } from './aggregation/counter_aggregation_controller';
@@ -56,6 +57,10 @@ import {
   HeapProfileController,
   HeapProfileControllerArgs
 } from './heap_profile_controller';
+import {
+  InterestingSlicesController,
+  InterestingSlicesControllerArgs
+} from './interesting_slices_controller';
 import {LoadingManager} from './loading_manager';
 import {LogsController} from './logs_controller';
 import {MetricsController} from './metrics_controller';
@@ -154,6 +159,12 @@ export class TraceController extends Controller<States> {
         const flowEventsArgs: FlowEventsControllerArgs = {engine};
         childControllers.push(
             Child('flowEvents', FlowEventsController, flowEventsArgs));
+
+        const interestingSlicesArgs: InterestingSlicesControllerArgs = {engine};
+        childControllers.push(Child(
+            'interestingSlices',
+            InterestingSlicesController,
+            interestingSlicesArgs));
 
         const cpuProfileArgs: CpuProfileControllerArgs = {engine};
         childControllers.push(

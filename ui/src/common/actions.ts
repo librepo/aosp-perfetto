@@ -657,6 +657,18 @@ export const StateActions = {
         };
       },
 
+  setSliceIsInteresting(
+      state: StateDraft, args: {sliceId: number, isInteresting: boolean}):
+      void {
+        if (args.isInteresting) {
+          if (!state.interestingSlices.includes(args.sliceId))
+            state.interestingSlices.push(args.sliceId);
+        } else {
+          state.interestingSlices =
+              state.interestingSlices.filter(id => id != args.sliceId);
+        }
+      },
+
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {

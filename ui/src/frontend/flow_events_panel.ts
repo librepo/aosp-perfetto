@@ -16,7 +16,14 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 
-import {Flow, globals} from './globals';
+import {
+  Flow,
+  FlowContext,
+  flowContextValues,
+  FlowDisplayMode,
+  flowDisplayModeValues,
+  globals
+} from './globals';
 import {BLANK_CHECKBOX, CHECKBOX} from './icons';
 import {Panel, PanelSize} from './panel';
 import {findUiTrackId} from './scroll_helper';
@@ -43,6 +50,59 @@ export class FlowEventsPanel extends Panel {
       return;
     }
 
+    const pinFlowEvents = [m('tr', [
+      m('td', 'Pin currently selected flow events'),
+      m('td',
+        m('i.material-icons',
+          {
+            style: 'width: 50px',
+            onclick: () => {
+              globals.flowDisplaySettings['Pin'] =
+                  !globals.flowDisplaySettings['Pin'];
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          },
+          globals.flowDisplaySettings['Pin'] ? CHECKBOX : BLANK_CHECKBOX))
+    ])];
+
+    const numFlowEventsPerDisplayMode =
+        new Map<FlowDisplayMode, number>(flowDisplayModeValues.map(
+            mode =>
+                [mode,
+                 globals.connectedFlows.filter(({context}) => context === mode)
+                     .length]));
+
+    const flowTypeSelectionColumns =
+        [
+          m('th', 'Show flow events:'),
+          m('th', {style: 'width:50px'}, 'Count'),
+          m('th', {style: 'width:50px'}, 'Show'),
+        ]
+
+        const flowDisplayTypeDescriptions: Record<FlowContext, string> = {
+          'Self': 'directly connected',
+          'Descendants': 'connected to ancestors',
+          'Ancestors': 'connected to descendants',
+          'Preceding': 'preceding',
+          'Following': 'following',
+        }
+
+    const flowTypeSelectionRows = [m('tr', flowTypeSelectionColumns)]
+    flowContextValues.forEach(mode => flowTypeSelectionRows.push(m('tr', [
+      m('td.flow-info', flowDisplayTypeDescriptions[mode]),
+      m('td.flow-info', numFlowEventsPerDisplayMode.get(mode)),
+      m('td.flow-info',
+        m('i.material-icons',
+          {
+            onclick: () => {
+              globals.flowDisplaySettings[mode] =
+                  !globals.flowDisplaySettings[mode];
+              globals.rafScheduler.scheduleFullRedraw();
+            }
+          },
+          globals.flowDisplaySettings[mode] ? CHECKBOX : BLANK_CHECKBOX))
+    ])));
+
     const flowClickHandler = (sliceId: number, trackId: number) => {
       const uiTrackId = findUiTrackId(trackId);
       if (uiTrackId) {
@@ -55,7 +115,7 @@ export class FlowEventsPanel extends Panel {
 
     // Can happen only for flow events version 1
     const haveCategories =
-        globals.connectedFlows.filter(flow => flow.category).length > 0;
+        globals.connectedFlows.filter(({flow}) => flow.category).length > 0;
 
     const columns = [
       m('th', 'Direction'),
@@ -71,11 +131,8 @@ export class FlowEventsPanel extends Panel {
     const rows = [m('tr', columns)];
 
     // Fill the table with all the directly connected flow events
-    globals.connectedFlows.forEach(flow => {
-      if (selection.id !== flow.begin.sliceId &&
-          selection.id !== flow.end.sliceId) {
-        return;
-      }
+    globals.connectedFlows.forEach(({flow, context}) => {
+      if (!globals.flowDisplaySettings[context]) return;
 
       const outgoing = selection.id === flow.begin.sliceId;
       const otherEnd = (outgoing ? flow.end : flow.begin);
@@ -103,7 +160,10 @@ export class FlowEventsPanel extends Panel {
 
     return m('.details-panel', [
       m('.details-panel-heading', m('h2', `Flow events`)),
-      m('.flow-events-table', m('table.half-width', rows))
+      m('.pin-panel', m('table.half-width', pinFlowEvents)),
+      m('.flow-events-selection-panel',
+        m('table.half-width', flowTypeSelectionRows)),
+      m('.flow-events-table', m('table.half-width', rows)),
     ]);
   }
 
