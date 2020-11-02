@@ -58,6 +58,7 @@ namespace profiling {
 namespace {
 
 constexpr base::TimeMillis kMapsReparseInterval{500};
+constexpr uint32_t kRetryDelayMs = 100;
 
 constexpr size_t kMaxFrames = 200;
 
@@ -250,7 +251,7 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
   SharedRingBuffer::Buffer buf;
 
   size_t i;
-  bool repost_task = false;
+  bool read_all = false;
   for (i = 0; i < kUnwindBatchSize; ++i) {
     uint64_t reparses_before = client_data.metadata.reparses;
     buf = shmem.BeginRead();
@@ -261,18 +262,23 @@ void UnwindingWorker::HandleUnwindBatch(pid_t peer_pid) {
     // Reparsing takes time, so process the rest in a new batch to avoid timing
     // out.
     if (reparses_before < client_data.metadata.reparses) {
-      repost_task = true;
+      read_all = true;
       break;
     }
   }
 
-  // Always repost if we have gone through the whole batch.
-  if (i == kUnwindBatchSize)
-    repost_task = true;
+  if (!read_all) {
+    read_all = i == kUnwindBatchSize;
+  }
 
-  if (repost_task) {
+  if (read_all) {
     thread_task_runner_.get()->PostTask(
         [this, peer_pid] { HandleUnwindBatch(peer_pid); });
+  } else if (i > 0) {
+    thread_task_runner_.get()->PostDelayedTask(
+        [this, peer_pid] { HandleUnwindBatch(peer_pid); }, kRetryDelayMs);
+  } else {
+    shmem.SetReaderPaused();
   }
 }
 
@@ -366,6 +372,7 @@ void UnwindingWorker::HandleHandoffSocket(HandoffData handoff_data) {
   };
   client_data.free_records.reserve(kRecordBatchSize);
   client_data.alloc_records.reserve(kRecordBatchSize);
+  client_data.shmem.SetReaderPaused();
   client_data_.emplace(peer_pid, std::move(client_data));
 }
 
