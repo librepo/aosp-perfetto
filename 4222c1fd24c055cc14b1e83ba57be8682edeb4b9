@@ -16,6 +16,24 @@
       "message": "Also curious why did my test data file not get added.",
       "revId": "4222c1fd24c055cc14b1e83ba57be8682edeb4b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b279ec7_616db21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-02T19:19:08Z",
+      "side": 1,
+      "message": "The test won\u0027t pass without this, so please add it to this CL.",
+      "parentUuid": "8c233b47_1b35fbcb",
+      "revId": "4222c1fd24c055cc14b1e83ba57be8682edeb4b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

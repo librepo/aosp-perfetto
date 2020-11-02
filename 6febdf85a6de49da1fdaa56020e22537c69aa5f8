@@ -70,6 +70,30 @@
       },
       "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e552d4d7_d8aa6a1b",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-02T19:19:08Z",
+      "side": 1,
+      "message": "To test this, you would need to decouple the GetLines from subprocess, e.g. by giving it a std::function that does the read. Then you can reproduce all sorts of ways the data gets cut apart).",
+      "parentUuid": "1f087d30_bed06e3a",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
