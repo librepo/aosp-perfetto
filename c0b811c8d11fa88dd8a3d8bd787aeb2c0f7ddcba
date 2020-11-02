@@ -16,6 +16,161 @@
       "message": "TODO: unit tests.",
       "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bad755d_99fb1f34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "Nice! Added a few comments.",
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816ce645_c5d5404a",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like we need sock_raw_ here?",
+      "range": {
+        "startLine": 591,
+        "startChar": 7,
+        "endLine": 591,
+        "endChar": 16
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7268f372_909d5a88",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "I thought we found fchown/fchmod should work for this, or was there another problem with it? Given this is already #ifdef LINUX, we might as well use those APIs to avoid any possibility of races (e.g., the named socket might be replaced with something else between when we open it and  when we get to setting the permissions.)",
+      "range": {
+        "startLine": 596,
+        "startChar": 31,
+        "endLine": 596,
+        "endChar": 53
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e900c51_7989e05e",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "I\u0027d change the contract so that this method must always be called with valid (non-empty) arguments so it never becomes a no-op.",
+      "range": {
+        "startLine": 600,
+        "startChar": 7,
+        "endLine": 600,
+        "endChar": 12
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7549338b_d71cad3e",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "return false instead?",
+      "range": {
+        "startLine": 629,
+        "startChar": 9,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abf0e84_6a54083d",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "Mind adding a bit more description about what these arguments are doing?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684040d1_d0514675",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-02T12:56:09Z",
+      "side": 1,
+      "message": "Could we only do this when both the group and mode flags were given?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
