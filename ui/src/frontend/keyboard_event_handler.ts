@@ -58,6 +58,18 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
   if (down && '?' === key) {
     toggleHelp();
   }
+  if (down && 'i' === key) {
+    const selection = globals.state.currentSelection;
+    if (selection && selection.kind === 'CHROME_SLICE') {
+      const isCurrentlyInteresting =
+          globals.interestingSlices
+              .filter(({sliceId}) => sliceId === selection.id)
+              .length !== 0;
+
+      globals.dispatch(Actions.setSliceIsInteresting(
+          {sliceId: selection.id, isInteresting: !isCurrentlyInteresting}));
+    }
+  }
   if (down && 'enter' === key) {
     e.preventDefault();
     executeSearch(e.shiftKey);

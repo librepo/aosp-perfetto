@@ -295,6 +295,7 @@ export interface State {
   currentSelection: Selection|null;
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
+  interestingSlices: number[];
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -751,6 +752,7 @@ export function createEmptyState(): State {
       offset: 0,
       count: 0,
     },
+    interestingSlices: [],
 
     status: {msg: '', timestamp: 0},
     currentSelection: null,
