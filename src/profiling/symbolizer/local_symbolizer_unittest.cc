@@ -20,7 +20,9 @@
 // This translation unit is built only on Linux and MacOS. See //gn/BUILD.gn.
 #if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
 
+#include "src/base/test/utils.h"
 #include "src/profiling/symbolizer/local_symbolizer.h"
+#include "src/profiling/symbolizer/subprocess.h"
 
 namespace perfetto {
 namespace profiling {
@@ -35,6 +37,24 @@ TEST(LocalSymbolizerTest, ParseLineWindows) {
   EXPECT_EQ(lineno, 123u);
 }
 
+TEST(LocalSymbolizerTest, ParseLinesFromSubprocess) {
+  const char* LINE_A =
+      "FSlateRHIRenderingPolicy::DrawElements(FRHICommandListImmediate&, "
+      "FSlateBackBuffer&, TRefCountPtr<FRHITexture2D>&, "
+      "TRefCountPtr<FRHITexture2D>&, TRefCountPtr<FRHITexture2D>&, int, "
+      "TArray<FSlateRenderBatch, TSizedDefaultAllocator<32> > const&, "
+      "FSlateRenderingParams const&)";
+  const char* LINE_B =
+      "F:/P4/EngineReleaseA/Engine/Source/Runtime/SlateRHIRenderer/"
+      "Private\\SlateRHIRenderingPolicy.cpp:1187:19";
+  std::string path =
+      base::GetTestDataPath("test/data/llvm-symbolizer-output.txt");
+  Subprocess cat("cat", {"cat", path.c_str()});
+  std::vector<std::string> lines = perfetto::profiling::GetLines(&cat);
+  ASSERT_EQ(lines.size(), 2U);
+  EXPECT_EQ(lines[0], LINE_A);
+  EXPECT_EQ(lines[1], LINE_B);
+}
 }  // namespace
 }  // namespace profiling
 }  // namespace perfetto
