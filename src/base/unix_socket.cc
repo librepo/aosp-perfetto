@@ -41,6 +41,10 @@
 #include <sys/ucred.h>
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+#include <grp.h>
+#endif
+
 namespace perfetto {
 namespace base {
 
@@ -280,6 +284,8 @@ bool UnixSocketRaw::Bind(const std::string& socket_name) {
     return false;
   }
 
+  // Remember the socket name for setting socket permission.
+  socket_name_ = socket_name;
   return true;
 }
 
@@ -468,8 +474,10 @@ std::unique_ptr<UnixSocket> UnixSocket::Listen(const std::string& socket_name,
     return nullptr;
 
   // Forward the call to the Listen() overload below.
-  return Listen(sock_raw.ReleaseFd(), event_listener, task_runner, sock_family,
-                sock_type);
+  auto socket = Listen(sock_raw.ReleaseFd(), event_listener, task_runner,
+                       sock_family, sock_type);
+  socket->socket_name_ = socket_name;
+  return socket;
 }
 
 // static
@@ -576,6 +584,50 @@ UnixSocket::UnixSocket(EventListener* event_listener,
 UnixSocket::~UnixSocket() {
   // The implicit dtor of |weak_ptr_factory_| will no-op pending callbacks.
   Shutdown(true);
+}
+
+bool UnixSocket::SetPermissions(const std::string& group,
+                                const std::string& mode) {
+  if (!sock_raw_)
+    return false;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+  // Setting permissions to the socket file works only through |socket_name_|.
+  // It doesn't work using the socket file descriptor.
+  if (socket_name_.empty())
+    return false;
+
+  if (!group.empty()) {
+    struct group socket_group;
+    struct group* result = nullptr;
+    long buflen = sysconf(_SC_GETGR_R_SIZE_MAX);
+    std::vector<char> buf(static_cast<size_t>(buflen), '\0');
+    // Query the group ID of |group|.
+    int res = getgrnam_r(group.c_str(), &socket_group, buf.data(), buf.size(),
+                         &result);
+    if (res == -1)
+      return false;
+    // Pass -1 for user ID to only change the group ownership.
+    if (chown(socket_name_.c_str(), static_cast<uid_t>(-1),
+              socket_group.gr_gid) == -1)
+      return false;
+  }
+
+  // |mode| accepts values like "660" or "0660" as "rw-rw----" permission bits.
+  if (!mode.empty()) {
+    if (mode.size() < 3 || mode.size() > 4)
+      return false;
+    auto mode_value = base::StringToInt32(mode, 8);
+    if (!mode_value.has_value())
+      return false;
+    return chmod(socket_name_.c_str(),
+                 static_cast<mode_t>(mode_value.value())) == 0;
+  }
+
+  return true;
+#else
+  return true;
+#endif
 }
 
 UnixSocketRaw UnixSocket::ReleaseSocket() {

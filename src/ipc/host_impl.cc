@@ -70,6 +70,11 @@ HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
 
 HostImpl::~HostImpl() = default;
 
+bool HostImpl::SetSocketPermissions(const std::string& group,
+                                    const std::string& mode) {
+  return sock_->SetPermissions(group, mode);
+}
+
 bool HostImpl::ExposeService(std::unique_ptr<Service> service) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   const std::string& service_name = service->GetDescriptor().service_name;

@@ -39,6 +39,8 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
   ~HostImpl() override;
 
   // Host implementation.
+  bool SetSocketPermissions(const std::string& group,
+                            const std::string& mode) override;
   bool ExposeService(std::unique_ptr<Service>) override;
 
   // base::UnixSocket::EventListener implementation.

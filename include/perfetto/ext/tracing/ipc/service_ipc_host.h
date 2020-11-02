@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_TRACING_IPC_SERVICE_IPC_HOST_H_
 
 #include <memory>
+#include <string>
 
 #include "perfetto/base/export.h"
 #include "perfetto/ext/base/scoped_file.h"
@@ -50,6 +51,14 @@ class PERFETTO_EXPORT ServiceIPCHost {
   // and binds the socket beore exec()-ing us.
   virtual bool Start(base::ScopedFile producer_socket_fd,
                      base::ScopedFile consumer_socket_fd) = 0;
+
+  // Changes group ownership and file mode bits of the producer and consumer
+  // sockets.
+  virtual bool SetSocketPermissions(
+      const std::string& producer_socket_group,
+      const std::string& producer_socket_mode,
+      const std::string& consumer_socket_group,
+      const std::string& consumer_socket_mode) = 0;
 
   virtual TracingService* service() const = 0;
 

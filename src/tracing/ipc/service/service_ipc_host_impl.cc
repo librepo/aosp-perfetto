@@ -88,6 +88,17 @@ bool ServiceIPCHostImpl::DoStart() {
   return true;
 }
 
+bool ServiceIPCHostImpl::SetSocketPermissions(
+    const std::string& producer_socket_group,
+    const std::string& producer_socket_mode,
+    const std::string& consumer_socket_group,
+    const std::string& consumer_socket_mode) {
+  return producer_ipc_port_->SetSocketPermissions(producer_socket_group,
+                                                  producer_socket_mode) &&
+         consumer_ipc_port_->SetSocketPermissions(consumer_socket_group,
+                                                  consumer_socket_mode);
+}
+
 TracingService* ServiceIPCHostImpl::service() const {
   return svc_.get();
 }

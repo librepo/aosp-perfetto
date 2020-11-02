@@ -231,6 +231,9 @@ class UnixSocket {
   // Any queued callback will be silently dropped.
   ~UnixSocket();
 
+  // Changes group ownership and file mode bits of the socket.
+  bool SetPermissions(const std::string& group, const std::string& mode);
+
   // Shuts down the current connection, if any. If the socket was Listen()-ing,
   // stops listening. The socket goes back to kNotInitialized state, so it can
   // be reused with Listen() or Connect().
@@ -318,6 +321,7 @@ class UnixSocket {
   void OnEvent();
   void NotifyConnectionState(bool success);
 
+  std::string socket_name_;
   UnixSocketRaw sock_raw_;
   State state_ = State::kDisconnected;
   int last_error_ = 0;

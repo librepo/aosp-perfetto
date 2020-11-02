@@ -42,6 +42,11 @@ class ServiceIPCHostImpl : public ServiceIPCHost {
   bool Start(base::ScopedFile producer_socket_fd,
              base::ScopedFile consumer_socket_fd) override;
 
+  bool SetSocketPermissions(const std::string& producer_socket_group,
+                            const std::string& producer_socket_mode,
+                            const std::string& consumer_socket_group,
+                            const std::string& consumer_socket_mode) override;
+
   TracingService* service() const override;
 
  private:

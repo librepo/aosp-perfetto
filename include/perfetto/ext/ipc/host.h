@@ -58,6 +58,10 @@ class Host {
   // case of errors (e.g., another service with the same name is already
   // registered).
   virtual bool ExposeService(std::unique_ptr<Service>) = 0;
+
+  // Changes the group ownership and file mode bits of the socket.
+  virtual bool SetSocketPermissions(const std::string& group,
+                                    const std::string& mode) = 0;
 };
 
 }  // namespace ipc

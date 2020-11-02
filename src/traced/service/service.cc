@@ -35,11 +35,26 @@ namespace perfetto {
 int __attribute__((visibility("default"))) ServiceMain(int argc, char** argv) {
   enum LongOption {
     OPT_VERSION = 1000,
+    OPT_PRODUCER_SOCKET_GROUP = 2001,
+    OPT_PRODUCER_SOCKET_MODE = 2002,
+    OPT_CONSUMER_SOCKET_GROUP = 2003,
+    OPT_CONSUMER_SOCKET_MODE = 2004,
   };
 
   static const struct option long_options[] = {
       {"version", no_argument, nullptr, OPT_VERSION},
+      {"producer-socket-group", required_argument, nullptr,
+       OPT_PRODUCER_SOCKET_GROUP},
+      {"producer-socket-mode", required_argument, nullptr,
+       OPT_PRODUCER_SOCKET_MODE},
+      {"consumer-socket-group", required_argument, nullptr,
+       OPT_CONSUMER_SOCKET_GROUP},
+      {"consumer-socket-mode", required_argument, nullptr,
+       OPT_CONSUMER_SOCKET_MODE},
       {nullptr, 0, nullptr, 0}};
+
+  std::string producer_socket_group, consumer_socket_group,
+      producer_socket_mode, consumer_socket_mode;
 
   int option_index;
   for (;;) {
@@ -50,8 +65,26 @@ int __attribute__((visibility("default"))) ServiceMain(int argc, char** argv) {
       case OPT_VERSION:
         printf("%s\n", PERFETTO_GET_GIT_REVISION());
         return 0;
+      case OPT_PRODUCER_SOCKET_GROUP:
+        producer_socket_group = optarg;
+        break;
+      case OPT_PRODUCER_SOCKET_MODE:
+        producer_socket_mode = optarg;
+        break;
+      case OPT_CONSUMER_SOCKET_GROUP:
+        consumer_socket_group = optarg;
+        break;
+      case OPT_CONSUMER_SOCKET_MODE:
+        consumer_socket_mode = optarg;
+        break;
       default:
         PERFETTO_ELOG("Usage: %s [--version]", argv[0]);
+        PERFETTO_ELOG(
+            "\t[--producer-socket-group <group>] "
+            "[--producer-socket-mode <mode (e.g. 0660)>]");
+        PERFETTO_ELOG(
+            "\t[--consumer-socket-group <group>] "
+            "[--consumer-socket-mode <mode (e.g. 0660)>]");
         return 1;
     }
   }
@@ -79,6 +112,17 @@ int __attribute__((visibility("default"))) ServiceMain(int argc, char** argv) {
 
   if (!started) {
     PERFETTO_ELOG("Failed to start the traced service");
+    return 1;
+  }
+
+  // Setting group ownership and file mode bits for the sockets if they are
+  // specified through command line.
+  bool permissions_set =
+      svc->SetSocketPermissions(producer_socket_group, producer_socket_mode,
+                                consumer_socket_group, consumer_socket_mode);
+
+  if (!permissions_set) {
+    PERFETTO_ELOG("Failed to set socket permissions for the traced service");
     return 1;
   }
 
