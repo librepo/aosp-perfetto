@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fa6c3ddb_12ae039b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-02T15:15:34Z",
+      "side": 1,
+      "message": "Hm, we don\u0027t currently use packed encoding for these fields, so it would be:\n\nFieldId(flow_ids), VarInt(1)\nFieldId(flow_ids), VarInt(2)\nFieldId(flow_eof), VarInt(0x02)\n\nvs.\n\nFieldId(flow_ids), VarInt(1)\nFieldId(terminating_flow_ids), VarInt(2)",
+      "parentUuid": "59acf0ea_34c6bd6a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "2da6e2edd7bc573a872ef4a37d0992175210ea94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "95c7c7af_8021cc92",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
