@@ -22,6 +22,30 @@
       },
       "revId": "6478b10ad96a1e62ca51012e4c0737b2fd3c6274",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d4c52c_eb34210f",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-02T09:13:46Z",
+      "side": 1,
+      "message": "@Andrew, if finding the right set of necessary headers is difficult, could we just make the \"import track_event.proto\" an \"import public\" instead?",
+      "parentUuid": "00599211_ca90040e",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 402,
+        "endChar": 5
+      },
+      "revId": "6478b10ad96a1e62ca51012e4c0737b2fd3c6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
