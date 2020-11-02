@@ -46,6 +46,30 @@
       },
       "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f087d30_bed06e3a",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-02T17:16:55Z",
+      "side": 1,
+      "message": "Added a unit test to validate that it maps the output expected, this also found another bug in the subprocess. \n\nTechnically you are correct in that if getline returned an empty line but there was more to read in the buffer this would return early. I am not sure how to repo this.. I suspect if it was something like ABCD\\n\\nXYZ\\n.. In any case with the added test it passes with and without this return. As such it is safer to remove the return and that is what I did. \n\nI am not a fan of subprocess-\u003eRead potentially hanging forever if this loop gets out of sync but not sure what to do about that.",
+      "parentUuid": "d3e8c8b0_f16af165",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "6febdf85a6de49da1fdaa56020e22537c69aa5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
