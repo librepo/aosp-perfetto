@@ -35,6 +35,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345edc7e_fa604d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "Thanks for starting this. I have a bunch of comments below.\nMy main comment is: I think this CL can be all condensed in service.cc. \nI don\u0027t think we need to touch all these places.\nOnce we do:\n    started \u003d svc-\u003eStart(GetProducerSocket(), GetConsumerSocket());\n\nThen the socket should be created in that place, so feels like everything could live in one file rather than being spread over.",
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6391ef50_82a7a592",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "can this be moved to a function in the anonymous namespace of traced/service/service.cc ?",
+      "range": {
+        "startLine": 589,
+        "startChar": 17,
+        "endLine": 589,
+        "endChar": 31
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816ce645_c5d5404a",
@@ -106,6 +146,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a97102b5_7dc935f8",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "+1, + add a CHECK(!mode.empty())",
+      "parentUuid": "6e900c51_7989e05e",
+      "range": {
+        "startLine": 600,
+        "startChar": 7,
+        "endLine": 600,
+        "endChar": 12
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7900b330_605c40f5",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "instead of gracefully handling this and propagate up, fail fast, put a CHECK here. so if somethign goes wrong we know precisely which line we failed on.\nI\u0027d do here.\n\nPERFETTO_CHECK(!chown(....))",
+      "range": {
+        "startLine": 611,
+        "startChar": 5,
+        "endLine": 613,
+        "endChar": 19
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc822a7_5df7effc",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "just \n\nif (mode.size() !\u003d 4 || !mode_value.has_value())\n  PERFETTO_FATAL(\"The chmod option must be a 4-digit octal number, e.g. 0755\")",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 19
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7549338b_d71cad3e",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 1
@@ -122,6 +232,53 @@
         "startChar": 9,
         "endLine": 629,
         "endChar": 13
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8327a501_2bc0f863",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "this should be handled differntly IMHO:\n- This function should be defined only on Linux/Mac/Android\n- At the call-site, in service.cc, if somebody passes --producer-socket-... you should ELOG saying something like: \"not supported on this platform\"\n\nWe should not try to call something that cannot make sense on a platform as can lead to subtle bugs",
+      "parentUuid": "7549338b_d71cad3e",
+      "range": {
+        "startLine": 629,
+        "startChar": 9,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2d7cca_d493dbd6",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "out of curiosity why this one started form 2001 rather than being 1001?\nDOn\u0027t think it makes any difference, just curious if there is a subtle reason I should know about.",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 33
       },
       "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -152,6 +309,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2408b092_08f6d045",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "micro-nit: can you make this part of the same string using a string literal? something like:\n\nPERGETTO_ELOG(R\"(Usage: %s [--version]]\n    [--producer-socket-group \u003cgroup\u003e][--producer-socket-mode \u003cmode (e.g. 0660)\u003e]\n    [--consumer-socket-group \u003cgroup\u003e][--consumer-socket-mode \u003cmode (e.g. 0660)\u003e]\n)\");",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "684040d1_d0514675",
         "filename": "src/traced/service/service.cc",
         "patchSetId": 1
@@ -163,6 +343,30 @@
       "writtenOn": "2020-11-02T12:56:09Z",
       "side": 1,
       "message": "Could we only do this when both the group and mode flags were given?",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cfb321_cd79bcdc",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-02T19:22:49Z",
+      "side": 1,
+      "message": "strong +1, this should be done after line 110\n(i.e. after svc-\u003eStart(...)), only if arguments are given (otherwise umask \u0026 co should be respected)",
+      "parentUuid": "684040d1_d0514675",
       "range": {
         "startLine": 121,
         "startChar": 11,
