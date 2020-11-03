@@ -17,6 +17,7 @@
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/ipc/basic_types.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 
@@ -32,7 +33,13 @@ const char* GetProducerSocket() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     name = "/dev/socket/traced_producer";
 #else
-    name = "/tmp/perfetto-producer";
+    // Use /run/perfetto if it exists. Then fallback to /tmp.
+    base::ScopedFile run_perfetto_dir =
+        base::OpenFile("/run/perfetto", O_RDONLY | O_DIRECTORY);
+    if (run_perfetto_dir)
+      name = "/run/perfetto/perfetto-producer.sock";
+    else
+      name = "/tmp/perfetto-producer";
 #endif
   }
   return name;
@@ -44,7 +51,13 @@ const char* GetConsumerSocket() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     name = "/dev/socket/traced_consumer";
 #else
-    name = "/tmp/perfetto-consumer";
+    // Use /run/perfetto if it exists. Then fallback to /tmp.
+    base::ScopedFile run_perfetto_dir =
+        base::OpenFile("/run/perfetto", O_RDONLY | O_DIRECTORY);
+    if (run_perfetto_dir)
+      name = "/run/perfetto/perfetto-consumer.sock";
+    else
+      name = "/tmp/perfetto-consumer";
 #endif
   }
   return name;
