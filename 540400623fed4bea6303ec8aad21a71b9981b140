@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075c61e7_441ece34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-11-03T21:46:58Z",
+      "side": 1,
+      "message": "LGTM % one nit. ",
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5492e693_05b5039c",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-11-03T21:46:58Z",
+      "side": 1,
+      "message": "nit: Could you turn this into an enum instead of bool for better callsite readability? http://go/totw/94",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
