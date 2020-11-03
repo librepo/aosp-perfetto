@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67da697_b7fa45d3",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "imho here we need:\n1. Another error: \n  kTracingFailed \u003d 2,  // The Start() method failed. This is typically because errors in the passed TraceConfig. More details are available in |message|.\n\n2. A std::string message;\nto carry details of the error.\n\n3. An explicit constructor TracingError(code,std::string) to make sure we always pass a string\n\n4. micro-nit kDisconnect -\u003e kDisconnected (+ed)",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359b1fd1_22b6afb4",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "this is not a disconnect error.\nThis is a different type of error, this is like \"failed to start tracing\".\nalso you should propagate the string here (expanding TracingError with a string argument) rather than doing the ELOG.",
+      "range": {
+        "startLine": 291,
+        "startChar": 30,
+        "endLine": 291,
+        "endChar": 41
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa7bb4e_5c6efded",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "just TracingError",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d3f121_4471ea45",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "why not just the full TracingError?",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 33
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aedd63_c9fda027",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 283,
+        "startChar": 37,
+        "endLine": 283,
+        "endChar": 46
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b62e96_a4ea2384",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:44:42Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 322,
+        "startChar": 41,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
