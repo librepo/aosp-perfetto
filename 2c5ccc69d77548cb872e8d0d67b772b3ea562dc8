@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d0e75c_07d4afea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1471783
+      },
+      "writtenOn": "2020-11-03T22:21:17Z",
+      "side": 1,
+      "message": "Hey again! It looks like there\u0027s a good amount of flow events support now. This is a pretty straightforward change to get the data from Fuchsia traces, since our semantics closely mirror the ones in Chrome.",
+      "revId": "2c5ccc69d77548cb872e8d0d67b772b3ea562dc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
