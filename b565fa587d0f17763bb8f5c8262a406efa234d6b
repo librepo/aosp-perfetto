@@ -16,6 +16,23 @@
       "message": "Hi hector could you please help merge this CL , thanks.",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0bfa1d_c76312c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T11:55:19Z",
+      "side": 1,
+      "message": "what\u0027s the deal here? should this be auto-submitted?\nLooks like this patch is in the \"work in progress\" state and that is preventing anybody from clicking submit.",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
