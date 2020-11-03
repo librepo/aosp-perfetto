@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d951671_c2de1506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-03T12:17:02Z",
+      "side": 1,
+      "message": "lgtm % small thing",
+      "revId": "8d152a56b3d3615f30b60101eebefdc90d626f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b304df_36c4716b",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-03T12:17:02Z",
+      "side": 1,
+      "message": "Small thing but I think you\u0027ll always hit this now in the OnDisconnect() case.\n\n  OnDisconnect()\n  -\u003eHandleUnwindBatch()\n  -\u003e-\u003ePostTask(HandleUnwindBatch())  // Assuming there is something in the buffer\n  -\u003eclient_data_.erase(it);\n\n  // Later in the posted task\n  HandleUnwindBatch()\n  -\u003eif (it \u003d\u003d client_data_.end())\n  -\u003ePERFETTO_DLOG(\"Unexpected data.\");",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 38
+      },
+      "revId": "8d152a56b3d3615f30b60101eebefdc90d626f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
