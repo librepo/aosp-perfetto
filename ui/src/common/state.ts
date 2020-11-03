@@ -82,6 +82,7 @@ export interface TraceArrayBufferSource {
   type: 'ARRAY_BUFFER';
   title: string;
   url?: string;
+  openMode?: string;
   buffer: ArrayBuffer;
 }
 
