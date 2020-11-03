@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939f8e50_6caf0770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-11-03T17:28:17Z",
+      "side": 1,
+      "message": "Tested with: https://jsfiddle.net/2fk0z1c7/11/\nI think ideally the heap profile would open full screen too but this is good to begin with!",
+      "revId": "5225ed99b1e7e50d77b1ed9898458ada09c10761",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
