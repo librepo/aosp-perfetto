@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ffa1bde_59bf43c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90577be4_4d170ef8",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4eb5ff78_2fac073a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -98,6 +122,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b626d2_e4d951c4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c2c0522_554c13e4",
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4271f81_f27ab82b",
@@ -111,6 +153,30 @@
       "writtenOn": "2020-10-30T09:48:33Z",
       "side": 1,
       "message": "minor nit but can we start from 1. In the context of debugging is a bit unusal to see a failure as 0 (in the history of unix and windows, 0 is typically S_OK / all good)",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d00cf1_6a2c8ef3",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4271f81_f27ab82b",
       "range": {
         "startLine": 66,
         "startChar": 16,
@@ -144,6 +210,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8b789d_66c35fa2",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "988212c0_efacf189",
+      "range": {
+        "startLine": 200,
+        "startChar": 37,
+        "endLine": 200,
+        "endChar": 38
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db29fb78_cac4924c",
@@ -157,6 +247,30 @@
       "writtenOn": "2020-10-30T09:48:33Z",
       "side": 1,
       "message": "This callback will be invoked on an internal perfetto thread.",
+      "range": {
+        "startLine": 201,
+        "startChar": 75,
+        "endLine": 201,
+        "endChar": 76
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26cb28a_9b5de843",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db29fb78_cac4924c",
       "range": {
         "startLine": 201,
         "startChar": 75,
@@ -261,6 +375,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68384a9_d12b7433",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b21000cf_a7bdce4c",
+      "range": {
+        "startLine": 259,
+        "startChar": 2,
+        "endLine": 260,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3222960_c7958a44",
@@ -308,6 +446,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86957829_09618fc8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "I used here error string to verify that OnTracingDisabled() has been called due to some failure.",
+      "parentUuid": "2d8ad7fb_fb4bae52",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 48
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff48cb1_90b38f7b",
@@ -321,6 +483,30 @@
       "writtenOn": "2020-10-30T09:48:33Z",
       "side": 1,
       "message": "if (!counsumer) return;\n\nthe consumer might be gone in the middle of the posttask (rare, but possible)",
+      "range": {
+        "startLine": 529,
+        "startChar": 10,
+        "endLine": 529,
+        "endChar": 18
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1873ed48_cd7852da",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff48cb1_90b38f7b",
       "range": {
         "startLine": 529,
         "startChar": 10,
@@ -378,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f321798_9bb264f2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ff158d7a_bc16baa9",
+      "range": {
+        "startLine": 239,
+        "startChar": 22,
+        "endLine": 239,
+        "endChar": 28
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3077d6_dd9b9fa6",
@@ -391,6 +601,30 @@
       "writtenOn": "2020-10-30T09:21:22Z",
       "side": 1,
       "message": "typo: notification",
+      "range": {
+        "startLine": 281,
+        "startChar": 50,
+        "endLine": 281,
+        "endChar": 62
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57795c4d_702e4a2a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2a3077d6_dd9b9fa6",
       "range": {
         "startLine": 281,
         "startChar": 50,
@@ -424,6 +658,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "585a734a_d00d379d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cee942bc_5177794c",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 53
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6fc534_2ccc81f4",
@@ -437,6 +695,30 @@
       "writtenOn": "2020-10-30T09:21:22Z",
       "side": 1,
       "message": "typo: Occurred",
+      "range": {
+        "startLine": 283,
+        "startChar": 20,
+        "endLine": 283,
+        "endChar": 26
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476a5264_27537798",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-03T09:55:48Z",
+      "side": 1,
+      "message": "Solved by changing name of NotifyFailureOccure() to NotifyError() as it was suggested in other comment.",
+      "parentUuid": "0d6fc534_2ccc81f4",
       "range": {
         "startLine": 283,
         "startChar": 20,
