@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5436a3f4_b85a3b8b",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "In theory we could also put the error message string here now, if we have one.",
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af29c865_64cc369e",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "This should take \"TracingError\" now (instead of TracingError::ErrorCode), I believe.",
+      "range": {
+        "startLine": 207,
+        "startChar": 25,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "359b1fd1_22b6afb4",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 7
@@ -37,6 +77,29 @@
       "writtenOn": "2020-11-03T10:44:42Z",
       "side": 1,
       "message": "this is not a disconnect error.\nThis is a different type of error, this is like \"failed to start tracing\".\nalso you should propagate the string here (expanding TracingError with a string argument) rather than doing the ELOG.",
+      "range": {
+        "startLine": 291,
+        "startChar": 30,
+        "endLine": 291,
+        "endChar": 41
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5718d9_46d1575e",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "We probably should have a different error type for this (kServiceError maybe), given that it\u0027s not really a disconnect (but rather a failure to start the session). Maybe we could even pass on the error message as part of the TracingError struct.",
       "range": {
         "startLine": 291,
         "startChar": 30,
@@ -65,6 +128,69 @@
         "startChar": 4,
         "endLine": 314,
         "endChar": 27
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bcab4d_97309781",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "TracingError{error} (after fixing the signature of the callback)",
+      "range": {
+        "startLine": 318,
+        "startChar": 46,
+        "endLine": 318,
+        "endChar": 51
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee9730e_dae76499",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "Should we keep the error callback set, in case another error happens later? @Primiano/Sami: I\u0027m not sure about the lifetimes of Consumer, can we feasibly call Start() again on the same TracingSession object after a prior failure?",
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1ee411_3c55cd99",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T10:47:00Z",
+      "side": 1,
+      "message": "nit: no need for {} braces when condition + body of the \"if\" both fit on one line each",
+      "range": {
+        "startLine": 537,
+        "startChar": 19,
+        "endLine": 537,
+        "endChar": 20
       },
       "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
