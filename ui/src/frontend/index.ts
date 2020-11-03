@@ -38,10 +38,12 @@ import {
   CounterDetails,
   CpuProfileDetails,
   Flow,
+  FlowContext,
   globals,
   HeapProfileDetails,
   QuantizedLoad,
   SliceDetails,
+  TableViewSliceDetails,
   ThreadDesc,
   ThreadStateDetails
 } from './globals';
@@ -134,13 +136,29 @@ class FrontendApi {
     this.redraw();
   }
 
-  publishConnectedFlows(connectedFlows: Flow[]) {
+  publishConnectedFlows(connectedFlows: {flow: Flow, context: FlowContext}[]) {
+    if (globals.flowDisplaySettings['Pin']) return;
     globals.connectedFlows = connectedFlows;
+    this.redraw();
+  }
+
+  publishIncomingFlows(incomingFlows: Flow[]) {
+    globals.incomingFlows = incomingFlows;
+    this.redraw();
+  }
+
+  publishOutgoingFlows(outgoingFlows: Flow[]) {
+    globals.outgoingFlows = outgoingFlows;
     this.redraw();
   }
 
   publishSelectedFlows(selectedFlows: Flow[]) {
     globals.selectedFlows = selectedFlows;
+    this.redraw();
+  }
+
+  publishInterestingSlices(interestingSlices: TableViewSliceDetails[]) {
+    globals.interestingSlices = interestingSlices;
     this.redraw();
   }
 
