@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26280fd2_cf0c069d",
+        "filename": "src/trace_processor/metrics/android/process_metadata.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-11-03T13:43:32Z",
+      "side": 1,
+      "message": "This particular criterion does not feel correct in the general case. I would prefer to avoid it.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "5c22b39b33ce9ec9b4c224741814b56a2984c4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
