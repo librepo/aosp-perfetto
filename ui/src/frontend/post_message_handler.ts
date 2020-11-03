@@ -114,7 +114,8 @@ export function postMessageHandler(messageEvent: MessageEvent) {
 function sanitizePostedTrace(postedTrace: PostedTrace): PostedTrace {
   const result: PostedTrace = {
     title: sanitizeString(postedTrace.title),
-    buffer: postedTrace.buffer
+    buffer: postedTrace.buffer,
+    openMode: parseOpenMode(postedTrace.openMode)
   };
   if (postedTrace.url !== undefined) {
     result.url = sanitizeString(postedTrace.url);
@@ -124,6 +125,10 @@ function sanitizePostedTrace(postedTrace: PostedTrace): PostedTrace {
 
 function sanitizeString(str: string): string {
   return str.replace(/[^A-Za-z0-9.\-_#:/?=&;% ]/g, ' ');
+}
+
+function parseOpenMode(mode: string|undefined) {
+  return mode === 'HEAP_PROFILE' ? 'HEAP_PROFILE' : 'DEFAULT';
 }
 
 // tslint:disable:no-any
