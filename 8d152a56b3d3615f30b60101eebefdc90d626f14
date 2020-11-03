@@ -39,6 +39,30 @@
       },
       "revId": "8d152a56b3d3615f30b60101eebefdc90d626f14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d49a44_84545884",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-03T12:44:11Z",
+      "side": 1,
+      "message": "Good catch. Split it into the reposting and into the unwinding logic. PTAL.",
+      "parentUuid": "72b304df_36c4716b",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 38
+      },
+      "revId": "8d152a56b3d3615f30b60101eebefdc90d626f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
