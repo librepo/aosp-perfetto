@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3694b4c5_ce687572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-03T11:51:54Z",
+      "side": 1,
+      "message": "Here\u0027s the CI build to try out:\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20201102154054--cls-1484244-2--ui-clang-x86_64-release/ui/index.html#!/viewer\n\nI like the idea of having a set of slices to refer back to. It\u0027s conceptually a little bit similar to starring of tracks, maybe it could be \"starred slices\" or \"starred events\" (e.g. with a star icon to add/remove the label from an event).\n\nI\u0027d also propose that we highlight such labelled events/slices somehow in the timeline (make them bold, more saturated color or alike). Would be good if we also had a button (star icon?) to remove the label from a slice in the \"interesting slices\" panel\u0027s table.\n\nHector, wdyt?",
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "365e593e_9874b155",
