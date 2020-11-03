@@ -16,6 +16,29 @@
       "message": "Please take a look. Thanks.",
       "revId": "f4d0a3fa24c68b03101b4f3b775ea489c53e2716",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889c0cd3_35144b6b",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T11:22:36Z",
+      "side": 1,
+      "message": "OpenFile is a bit hard to readon about, imho we can make this work as follows:\n\nnamespace {\n\nconst char kRunPerfettoBasedir \u003d \"/run/perfetto/\";\n\nbool UseRunPerfettoBasedir() {\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || PERFETTO_BUILDFLAG(PERFETTO_OS_MAC)\n  errno \u003d 0;\n  // Note the trailing \"/\" in the path is important as makes this work only with\n  // directories and not files.\n  int res \u003d access(kRunPerfettoBasedir, X_OK | W_OK);\n  if (res \u003d\u003d 0)\n    return true;\n  // There are two failure cases here:\n  // 1. The directory doesn\u0027t exist, in which case we should silently fall\n  //    back to /tmp.\n  // 2. The directory exists but has wrong permissions. we should fail with\n  //    a more explicit error.\n  if (errno !\u003d ENOENT) {\n    PERFETTO_PLOG(\"%s exists but is not a writable directory. Falling back on /tmp/ \", kRunPerfettoBasedir);\n  }\n  return false;\n#else\n  return false;\n#endif\n}\n\n}\n\nand use this below",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "f4d0a3fa24c68b03101b4f3b775ea489c53e2716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
