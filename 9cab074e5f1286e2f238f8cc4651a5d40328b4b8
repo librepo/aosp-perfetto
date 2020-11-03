@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b77c981_78626534",
+        "filename": "protos/perfetto/trace/ftrace/g2d.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-03T18:38:17Z",
+      "side": 0,
+      "message": "Is this intentional?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "9cab074e5f1286e2f238f8cc4651a5d40328b4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
