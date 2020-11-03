@@ -175,6 +175,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "171a8e80_ea159c8a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T10:49:06Z",
+      "side": 1,
+      "message": "I think so, IIRC you can Start/Disable/Start/Disable as many times as you want within the same consumer (1 consumer -\u003e many sessions, although not concurrent)\n\nThe key is here:\n\nTracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,...)\n if (tracing_session) {\n    return PERFETTO_SVC_ERR(\n        \"A Consumer is trying to EnableTracing() but another tracing \"\n        \"session is already active (forgot a call to FreeBuffers() ?)\");\n  }\n\notherwise works",
+      "parentUuid": "eee9730e_dae76499",
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b1ee411_3c55cd99",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 7
