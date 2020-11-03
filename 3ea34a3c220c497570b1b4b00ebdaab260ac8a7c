@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e2a57463_3152c99f",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 6
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7111ac58_d9befa6b",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3489,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 3489,
+        "startChar": 33,
+        "endLine": 3489,
+        "endChar": 36
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6eaac94d_3590205c",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4307,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 4307,
+        "startChar": 11,
+        "endLine": 4307,
+        "endChar": 16
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ba62b1a8_e41976a2",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4308,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 4308,
+        "startChar": 40,
+        "endLine": 4308,
+        "endChar": 45
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7474897b_cc92ad24",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39004,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 39004,
+        "startChar": 50,
+        "endLine": 39004,
+        "endChar": 54
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "32da7f0e_142d9d52",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40438,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 40438,
+        "startChar": 56,
+        "endLine": 40438,
+        "endChar": 60
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005902985",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1486078?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3504b213_f5ac049e",
+        "filename": "sdk/perfetto.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49194,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-03T15:03:33Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 49194,
+        "startChar": 62,
+        "endLine": 49194,
+        "endChar": 65
+      },
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
