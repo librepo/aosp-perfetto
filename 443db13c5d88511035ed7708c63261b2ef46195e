@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1feb5bf8_5cca77e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2020-11-03T17:24:02Z",
+      "side": 1,
+      "message": "Yep, fully agreed. A number of quick notes here:\n\nI also considered \"starred slices\", \"favourite slices\" and \"highlighed slices\" as names and went with \"interesting\" as \"s\" and \"f\" hotkeys where not available.\n\nWas thinking about \"highlighting\" as well, but my thinking was to make this optional by adding a button to the panel — WDYT?\n\nWas planning to add a \"remove given slice\" (and also \"remove all\") buttons to the \"interesting slices\" panel as well.\n\nAnother thing that I was thinking about was a \"mark all slices as interesting\" button in the search results :) \n\n(I\u0027m planning to put together a doc with all things like that that I want to give you a complete picture of what\u0027s I\u0027m going to do in the area).",
+      "parentUuid": "3694b4c5_ce687572",
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "365e593e_9874b155",
         "filename": "ui/src/frontend/chrome_slice_panel.ts",
         "patchSetId": 2
