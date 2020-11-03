@@ -39,6 +39,30 @@
       },
       "revId": "e2740cef22a4205d65df30e569d0bbdf7b5db6d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4ab8e7_9a5fc506",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-03T17:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e162a27c_b9b8c84a",
+      "range": {
+        "startLine": 148,
+        "startChar": 45,
+        "endLine": 148,
+        "endChar": 49
+      },
+      "revId": "e2740cef22a4205d65df30e569d0bbdf7b5db6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
