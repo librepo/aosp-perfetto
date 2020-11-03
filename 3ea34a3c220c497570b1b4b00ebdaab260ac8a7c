@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abaa0fe9_cc64808e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-03T15:07:00Z",
+      "side": 1,
+      "message": "Actually wait, just realized there is a spurious\n[979.137] perfetto.cc:32437       Service error:\n\nwhen running the cmake examples.\nI think it\u0027s harmless but also worth fixing it. lemme look into this.",
+      "revId": "3ea34a3c220c497570b1b4b00ebdaab260ac8a7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
