@@ -200,6 +200,56 @@ void GraphicsFrameEventParser::CreatePhaseEvent(
       tables::GpuTrackTable::Row app_track(track_name_id);
       app_track.scope = graphics_event_scope_id_;
       track_id = context_->track_tracker->InternGpuTrack(app_track);
+
+      // Error handling
+      auto dequeueTime = dequeue_map_.find(buffer_id);
+      if (dequeueTime != dequeue_map_.end()) {
+        // App slice wasn't previously closed. Error case, close here.
+        const auto opt_slice_id = context_->slice_tracker->EndFrameEvent(
+            timestamp, dequeueTime->second);
+
+        // Set the name (frame_number) to be 0 since there is no frame number
+        // associated with a dequeue event, if the queue event was not emitted
+        // properly.
+        slice_name.reset();
+        slice_name.AppendUnsignedInt(0);
+        if (opt_slice_id) {
+          auto* graphics_frame_slice_table =
+              context_->storage->mutable_graphics_frame_slice_table();
+          uint32_t row_idx =
+              *graphics_frame_slice_table->id().IndexOf(*opt_slice_id);
+          StringId frame_name_id =
+              context_->storage->InternString(slice_name.GetStringView());
+          graphics_frame_slice_table->mutable_name()->Set(row_idx,
+                                                          frame_name_id);
+          graphics_frame_slice_table->mutable_frame_number()->Set(row_idx,
+                                                                  0);
+
+          // Set the duration to -1 so that this slice will be ignored by the
+          // UI. Setting any other duration results in wrong data which we want
+          // to avoid at all costs.
+          graphics_frame_slice_table->mutable_dur()->Set(row_idx, -1);
+          dequeue_map_.erase(dequeueTime);
+        }
+      }
+      auto queueTime = queue_map_.find(buffer_id);
+      if (queueTime != queue_map_.end()) {
+        // Gpu slice wasn't previously closed. Error case, close here.
+        const auto opt_slice_id = context_->slice_tracker->EndFrameEvent(timestamp, queueTime->second);
+        if (opt_slice_id) {
+          auto* graphics_frame_slice_table =
+              context_->storage->mutable_graphics_frame_slice_table();
+          uint32_t row_idx =
+              *graphics_frame_slice_table->id().IndexOf(*opt_slice_id);
+
+          // Set the duration to -1 so that this slice will be ignored by the
+          // UI. Setting any other duration results in wrong data which we want
+          // to avoid at all costs.
+          graphics_frame_slice_table->mutable_dur()->Set(row_idx, -1);
+        }
+        queue_map_.erase(queueTime);
+      }
+
       dequeue_map_[buffer_id] = track_id;
       last_dequeued_[buffer_id] = timestamp;
       break;
@@ -282,6 +332,10 @@ void GraphicsFrameEventParser::CreatePhaseEvent(
                                                           frame_name_id);
           graphics_frame_slice_table->mutable_frame_number()->Set(row_idx,
                                                                   frame_number);
+          // Set the duration to -1 so that this slice will be ignored by the
+          // UI. Setting any other duration results in wrong data which we want
+          // to avoid at all costs.
+          graphics_frame_slice_table->mutable_dur()->Set(row_idx, -1);
           dequeue_map_.erase(dequeueTime);
         }
       }
