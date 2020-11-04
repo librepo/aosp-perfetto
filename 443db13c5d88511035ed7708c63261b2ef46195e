@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3166636f_36723b46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T08:58:49Z",
+      "side": 1,
+      "message": "Ah, I see. I still wonder if \u0027starring\u0027 is still a more intuitive concept compared to \u0027mark as interesting\u0027. (As an unfamiliar user, I\u0027d be unsure what happens to \u0027interesting\u0027 slices - do they have some special meaning I\u0027m unaware of?)\n\nMight be worth considering this \u0026 the familiarity of users with the star icon for marking adding a \u0027favorite\u0027-like label to items, and accepting that the hotkey\u0027s character value will be somewhat unrelated (e.g. could use \"r\" for the \"r\" in \"star\"). Anyway, that\u0027s my opinion and it doesn\u0027t count for much, Hector and Isabelle get to make these decisions 😄\n\nLooking forward to that doc with all the planned altimin@ improvements 😊",
+      "parentUuid": "1feb5bf8_5cca77e2",
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6e38fda_b367e414",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 2
