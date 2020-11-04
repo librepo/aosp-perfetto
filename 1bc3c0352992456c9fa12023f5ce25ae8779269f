@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d431606_e94237b9",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:05:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c67da697_b7fa45d3",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5436a3f4_b85a3b8b",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa8b4fe_bedf8cb9",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:05:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5436a3f4_b85a3b8b",
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af29c865_64cc369e",
@@ -54,6 +96,30 @@
       "writtenOn": "2020-11-03T10:47:00Z",
       "side": 1,
       "message": "This should take \"TracingError\" now (instead of TracingError::ErrorCode), I believe.",
+      "range": {
+        "startLine": 207,
+        "startChar": 25,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc8ab06_28ed838e",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:05:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "af29c865_64cc369e",
       "range": {
         "startLine": 207,
         "startChar": 25,
