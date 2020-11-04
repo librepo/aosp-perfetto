@@ -125,6 +125,22 @@ message AndroidDisplayMetrics {
 }
 // End of protos/perfetto/metrics/android/display_metrics.proto
 
+// Begin of protos/perfetto/metrics/android/frame_metric.proto
+
+message UiCujFrameMetrics {
+  repeated Frame frames = 1;
+
+  message Frame {
+    optional int64 number = 1;
+    optional int64 ts = 2;
+    optional int64 dur = 3;
+
+    repeated string potential_jank_reason = 4;
+  }
+}
+
+// End of protos/perfetto/metrics/android/frame_metric.proto
+
 // Begin of protos/perfetto/metrics/android/gpu_metric.proto
 
 message AndroidGpuMetric {
@@ -775,7 +791,7 @@ message TraceMetadata {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 27
+// Next id: 28
 message TraceMetrics {
   reserved 4, 10, 13, 14, 19;
 
@@ -840,6 +856,9 @@ message TraceMetrics {
 
   // GPU metrics on Android.
   optional AndroidGpuMetric android_gpu = 26;
+
+  // Frame rendering metrics for important UI interactions.
+  optional UiCujFrameMetrics ui_cuj_frame_metrics = 27;
 
   // Demo extensions.
   extensions 450 to 499;
