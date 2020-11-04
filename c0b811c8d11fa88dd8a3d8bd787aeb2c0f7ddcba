@@ -116,6 +116,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b824460_0aa57950",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ab2828_3b1fad9e",
+      "range": {
+        "startLine": 589,
+        "startChar": 17,
+        "endLine": 589,
+        "endChar": 31
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816ce645_c5d5404a",
@@ -129,6 +153,30 @@
       "writtenOn": "2020-11-02T12:56:09Z",
       "side": 1,
       "message": "It doesn\u0027t look like we need sock_raw_ here?",
+      "range": {
+        "startLine": 591,
+        "startChar": 7,
+        "endLine": 591,
+        "endChar": 16
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2080ca94_16120c07",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "816ce645_c5d5404a",
       "range": {
         "startLine": 591,
         "startChar": 7,
@@ -186,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c8ab6f_f5ad47a7",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e14d55_bbd4dbcb",
+      "range": {
+        "startLine": 596,
+        "startChar": 31,
+        "endLine": 596,
+        "endChar": 53
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e900c51_7989e05e",
@@ -233,6 +305,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6aa033_2239f935",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97102b5_7dc935f8",
+      "range": {
+        "startLine": 600,
+        "startChar": 7,
+        "endLine": 600,
+        "endChar": 12
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7900b330_605c40f5",
@@ -256,6 +352,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e556af87_3342414f",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7900b330_605c40f5",
+      "range": {
+        "startLine": 611,
+        "startChar": 5,
+        "endLine": 613,
+        "endChar": 19
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bc822a7_5df7effc",
@@ -269,6 +389,30 @@
       "writtenOn": "2020-11-02T19:22:49Z",
       "side": 1,
       "message": "just \n\nif (mode.size() !\u003d 4 || !mode_value.has_value())\n  PERFETTO_FATAL(\"The chmod option must be a 4-digit octal number, e.g. 0755\")",
+      "range": {
+        "startLine": 617,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 19
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b38b36_996a49c6",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bc822a7_5df7effc",
       "range": {
         "startLine": 617,
         "startChar": 2,
@@ -326,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3495e6da_b6765fbd",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8327a501_2bc0f863",
+      "range": {
+        "startLine": 629,
+        "startChar": 9,
+        "endLine": 629,
+        "endChar": 13
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2d7cca_d493dbd6",
@@ -363,6 +531,30 @@
       "side": 1,
       "message": "It\u0027s just for logical grouping of command line options.",
       "parentUuid": "fa2d7cca_d493dbd6",
+      "range": {
+        "startLine": 38,
+        "startChar": 32,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9374a49b_419610cf",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3992d3_70f0450a",
       "range": {
         "startLine": 38,
         "startChar": 32,
@@ -467,6 +659,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6519f71a_48368f8b",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc8752ea_449dc176",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 8
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d5859f_205bd6fb",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7722b6_3e9a1fd5",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "684040d1_d0514675",
@@ -504,6 +744,30 @@
       "side": 1,
       "message": "strong +1, this should be done after line 110\n(i.e. after svc-\u003eStart(...)), only if arguments are given (otherwise umask \u0026 co should be respected)",
       "parentUuid": "684040d1_d0514675",
+      "range": {
+        "startLine": 121,
+        "startChar": 11,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "c0b811c8d11fa88dd8a3d8bd787aeb2c0f7ddcba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96b8435_6209f84b",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-04T10:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9cfb321_cd79bcdc",
       "range": {
         "startLine": 121,
         "startChar": 11,
