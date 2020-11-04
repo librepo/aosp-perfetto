@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cfedb45_22ff852c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-04T14:58:18Z",
+      "side": 1,
+      "message": "ptal, thanks! Change is pretty mechanical and should be a noop.",
+      "revId": "06a707b52147e13da3af7b376768b9174f3f5f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
