@@ -22,6 +22,30 @@
       },
       "revId": "9cab074e5f1286e2f238f8cc4651a5d40328b4b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "629a8c1b_4c2ac49e",
+        "filename": "protos/perfetto/trace/ftrace/g2d.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-04T13:00:50Z",
+      "side": 0,
+      "message": "Yes I\u0027m not sure how those appeared, it was a mistake in the previous CL. I think it was due to all the events having the same name when I first generated the protos.",
+      "parentUuid": "4b77c981_78626534",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "9cab074e5f1286e2f238f8cc4651a5d40328b4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
