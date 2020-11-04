@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21648c63_ac914ac4",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T17:11:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e496441f_679baeb7",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86f8a1c_3a5aeeff",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-04T15:36:32Z",
       "side": 1,
       "message": "can you add a PERFETTO_CHECK(!message.empty()) (note it has to be on |message|, not |msg| because that gets moved-from)",
+      "range": {
+        "startLine": 77,
+        "startChar": 43,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b4dd3e_eb671043",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T17:11:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b86f8a1c_3a5aeeff",
       "range": {
         "startLine": 77,
         "startChar": 43,
@@ -98,6 +146,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee49455_09b434c7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T17:11:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0aa26835_87a4fe17",
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fee9204_3d9157b9",
@@ -111,6 +177,30 @@
       "writtenOn": "2020-11-04T16:53:40Z",
       "side": 1,
       "message": "you can probably just pass `error` here",
+      "range": {
+        "startLine": 315,
+        "startChar": 46,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4174abbc_b0bd80c2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T17:11:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3fee9204_3d9157b9",
       "range": {
         "startLine": 315,
         "startChar": 46,
