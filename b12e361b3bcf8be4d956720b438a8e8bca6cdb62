@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af03e32_bd21c542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:00:09Z",
+      "side": 1,
+      "message": "lgtm with a question, thanks!",
+      "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec327c9_e3c873cd",
@@ -100,6 +117,46 @@
         "endLine": 63,
         "endChar": 54
       },
+      "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f382043b_d9bda45c",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:00:09Z",
+      "side": 1,
+      "message": "micro-nit: I humbly request you to align the \u0027:\u0027s vertically to the same column :)",
+      "range": {
+        "startLine": 89,
+        "startChar": 32,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6593d1cd_1607c16c",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:00:09Z",
+      "side": 1,
+      "message": "Just noting there\u0027s a brief window here while the sockets are created and the permissions are still default. If someone finds a way to crash and restart the service in a loop, they could connect to the consumer port before the permissions are set. As long as the default permission are more restrictive than the overridden ones this is fine, but it might be worth double checking if we need to make sure the permissions are correct from the start.",
       "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
