@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0a00d4_d99fb278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-04T14:44:11Z",
+      "side": 1,
+      "message": "lgtm w/ a question",
+      "revId": "0c4c1fa35e6ca0795b809f833d245601383f643f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67127480_db640e48",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-04T14:44:11Z",
+      "side": 1,
+      "message": "I forget, is there some reason we don\u0027t always do this? It seems like it only does something if there is exactly one heap profile. If that\u0027s the case probably you want to look at it so maybe we should just always open it?",
+      "range": {
+        "startLine": 311,
+        "startChar": 5,
+        "endLine": 311,
+        "endChar": 42
+      },
+      "revId": "0c4c1fa35e6ca0795b809f833d245601383f643f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
