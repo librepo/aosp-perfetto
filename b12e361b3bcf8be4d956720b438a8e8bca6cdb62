@@ -159,6 +159,24 @@
       "message": "Just noting there\u0027s a brief window here while the sockets are created and the permissions are still default. If someone finds a way to crash and restart the service in a loop, they could connect to the consumer port before the permissions are set. As long as the default permission are more restrictive than the overridden ones this is fine, but it might be worth double checking if we need to make sure the permissions are correct from the start.",
       "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa104982_4644dbcf",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T19:35:50Z",
+      "side": 1,
+      "message": "yeah thought to that but I think there is no way to atomically set permissions upfront.\nin practice the default permissions are:\n1. In terms of user-group more restrictive, because they get chowned to the uid of traced, which in this case is traced.traced.\n2. In terms of chmod, they really depend on the umask. But in practice I have never seen a umask that by default is world-writable (it\u0027s usually 022 or 002) so they won\u0027t have write access to the socket. (worth double checking)",
+      "parentUuid": "6593d1cd_1607c16c",
+      "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
