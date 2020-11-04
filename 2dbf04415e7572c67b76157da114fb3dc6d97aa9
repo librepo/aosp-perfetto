@@ -108,6 +108,30 @@
       },
       "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef895ea_e3a7294c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T16:43:25Z",
+      "side": 1,
+      "message": "This change mainly corresponds to my first patch-set where error callback was triggered despite of fact what was a reason of calling OnTracingDisabled. \nI assumed that reaching some short duration_ms from TraceConfig will be enough to test SetOnErrorCallback (https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/ext/tracing/core/consumer.h;l\u003d48).\n\nAs we discussed, error callback should be triggered in OnTracingDisabled function, only when there was really a some sort of error. In this case, this test will not pass (well, because trace natural end is not an error, as you mentioned). \n  \nI decided to update this change only to pass compilation but yeah, as Eric\u0027s suggested, this has to be solved in another way.\nCurrently I try to figure out how to mock custom tracing beck-end.",
+      "parentUuid": "cbed2d43_94cdb571",
+      "range": {
+        "startLine": 2471,
+        "startChar": 0,
+        "endLine": 2471,
+        "endChar": 19
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
