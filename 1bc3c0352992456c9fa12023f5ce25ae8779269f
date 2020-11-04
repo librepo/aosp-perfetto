@@ -110,6 +110,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e6673b_11b87516",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done. Check my response on Primiano comment.",
+      "parentUuid": "2f5718d9_46d1575e",
+      "range": {
+        "startLine": 291,
+        "startChar": 30,
+        "endLine": 291,
+        "endChar": 41
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a16809_c7dcb931",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.\nI used here newly added kTracingFailed code.",
+      "parentUuid": "359b1fd1_22b6afb4",
+      "range": {
+        "startLine": 291,
+        "startChar": 30,
+        "endLine": 291,
+        "endChar": 41
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa7bb4e_5c6efded",
@@ -133,6 +181,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368fa838_0498c25a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2aa7bb4e_5c6efded",
+      "range": {
+        "startLine": 314,
+        "startChar": 4,
+        "endLine": 314,
+        "endChar": 27
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3bcab4d_97309781",
@@ -146,6 +218,30 @@
       "writtenOn": "2020-11-03T10:47:00Z",
       "side": 1,
       "message": "TracingError{error} (after fixing the signature of the callback)",
+      "range": {
+        "startLine": 318,
+        "startChar": 46,
+        "endLine": 318,
+        "endChar": 51
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8033af6e_757271e2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a3bcab4d_97309781",
       "range": {
         "startLine": 318,
         "startChar": 46,
@@ -191,6 +287,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4a3c5b_db60781a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Ok, in this case I will keep error callback.",
+      "parentUuid": "171a8e80_ea159c8a",
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b1ee411_3c55cd99",
@@ -204,6 +318,30 @@
       "writtenOn": "2020-11-03T10:47:00Z",
       "side": 1,
       "message": "nit: no need for {} braces when condition + body of the \"if\" both fit on one line each",
+      "range": {
+        "startLine": 537,
+        "startChar": 19,
+        "endLine": 537,
+        "endChar": 20
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e07c18_c14b432b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7b1ee411_3c55cd99",
       "range": {
         "startLine": 537,
         "startChar": 19,
@@ -237,6 +375,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fed71a6_7962a7d7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Yep, my fault\nI thought that I had to strictly rely on bug description document which I received, so using error code here is mandatory.\nWell, but in that case it would be no benefits of extending FailureType enum into TracingError structure with additional string message.",
+      "parentUuid": "98d3f121_4471ea45",
+      "range": {
+        "startLine": 239,
+        "startChar": 21,
+        "endLine": 239,
+        "endChar": 33
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98aedd63_c9fda027",
@@ -260,6 +422,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "588dff20_54f6273b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "98aedd63_c9fda027",
+      "range": {
+        "startLine": 283,
+        "startChar": 37,
+        "endLine": 283,
+        "endChar": 46
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b62e96_a4ea2384",
@@ -273,6 +459,30 @@
       "writtenOn": "2020-11-03T10:44:42Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 322,
+        "startChar": 41,
+        "endLine": 322,
+        "endChar": 50
+      },
+      "revId": "1bc3c0352992456c9fa12023f5ce25ae8779269f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1d6853_e0074fa6",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-04T15:04:53Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "53b62e96_a4ea2384",
       "range": {
         "startLine": 322,
         "startChar": 41,
