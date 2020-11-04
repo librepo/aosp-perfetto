@@ -17,6 +17,7 @@
 #include "src/traced/probes/ps/process_stats_data_source.h"
 
 #include <stdlib.h>
+#include <sys/fcntl.h>
 
 #include <algorithm>
 #include <utility>
@@ -257,6 +258,10 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
   // Uid will have multiple entries, only return first (real uid).
   proc->set_uid(ToInt(ReadProcStatusEntry(proc_status, "Uid:")));
 
+  int bitness = GetProcessBitness(pid, proc_status);
+  if (bitness)
+    proc->set_bitness(bitness);
+
   std::string cmdline = ReadProcPidFile(pid, "cmdline");
   if (!cmdline.empty()) {
     if (cmdline.back() != '\0') {
@@ -271,6 +276,50 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
     proc->add_cmdline(ReadProcStatusEntry(proc_status, "Name:").c_str());
   }
   seen_pids_.insert(pid);
+}
+
+int ProcessStatsDataSource::GetProcessBitness(int32_t pid,
+                                              const std::string& proc_status) {
+  auto vmsize_str = ReadProcStatusEntry(proc_status, "VmSize:");
+  if (vmsize_str.empty())  // A kernel therad has no MM counters.
+    return 0;  // There is no point reporting bitness for kernel threads.
+  const auto vmsize_kb = strtoull(vmsize_str.c_str(), nullptr, 10);
+
+  // Fastpath: if the VM size is > 4GB, this is definitely a 64-bit process.
+  // This seems to be the case for most 64-bit processes on Android: even simple
+  // binaries seem to have some 10GB PROT_NONE mapping.
+  if (vmsize_kb > 4 * 1024 * 1024u)
+    return 64;
+
+  // Attempt 2: if the process is an app it will point to app_process{32,64}.
+  char exe_path[255];
+  sprintf(exe_path, "/proc/%d/exe", pid);
+  char link_target[255];
+  ssize_t rsize = readlink(exe_path, link_target, sizeof(link_target) - 1);
+  if (rsize > 0) {
+    link_target[rsize] = '\0';
+    if (strcmp(link_target, "/system/bin/app_process32") == 0)
+      return 32;
+    if (strcmp(link_target, "/system/bin/app_process64") == 0)
+      return 64;
+  }
+
+  // Final attempt: check if the target exe is a ELF32 or ELF64. We might fail
+  // on some vendor binaries because of SElinux.
+  auto fd = base::OpenFile(exe_path, O_RDONLY);
+  if (fd) {
+    char elf_h[5];
+    if (PERFETTO_EINTR(read(*fd, elf_h, sizeof(elf_h))) == sizeof(elf_h)) {
+      static uint8_t kElf32[]{0x7fu, 0x45u, 0x4c, 0x46u, 0x01u};
+      static uint8_t kElf64[]{0x7fu, 0x45u, 0x4c, 0x46u, 0x02u};
+      if (memcmp(elf_h, kElf32, sizeof(elf_h)) == 0)
+        return 32;
+      if (memcmp(elf_h, kElf64, sizeof(elf_h)) == 0)
+        return 64;
+    }
+  }
+
+  return 0;
 }
 
 void ProcessStatsDataSource::WriteThread(int32_t tid,

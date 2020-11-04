@@ -7364,6 +7364,11 @@ message ProcessTree {
 
     // The uid for the process, as per /proc/pid/status.
     optional int32 uid = 5;
+
+    // The bitness of the process. Because there are no cheap AND reliable ways
+    // to determine the process bitness, this can be missing in rare cases.
+    // Introduced in Oct 2020 in Android S.
+    optional int32 bitness = 6;
   }
 
   // List of processes and threads in the client. These lists are incremental

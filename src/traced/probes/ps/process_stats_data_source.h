@@ -106,6 +106,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   void WriteThread(int32_t tid, int32_t tgid, const char* optional_name);
   void WriteProcessOrThread(int32_t pid);
   std::string ReadProcStatusEntry(const std::string& buf, const char* key);
+  int GetProcessBitness(int32_t pid, const std::string& proc_status);
 
   // Functions for periodically sampling process stats/counters.
   static void Tick(base::WeakPtr<ProcessStatsDataSource>);
