@@ -327,6 +327,30 @@
       },
       "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbc33f3_4f2ae91a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T18:45:48Z",
+      "side": 1,
+      "message": "Primiano is right, now that we propagate configuration errors too, this should be simpler to test 😊",
+      "parentUuid": "fbdaa72c_2d60e6b6",
+      "range": {
+        "startLine": 2471,
+        "startChar": 0,
+        "endLine": 2471,
+        "endChar": 19
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
