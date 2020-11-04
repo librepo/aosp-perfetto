@@ -22,3 +22,6 @@ frame_missed.py frame_missed_event.sql frame_missed_event_frame_missed.out
 
 # GPU metrics
 gpu_metric.py android_gpu gpu_metric.out
+
+# SysUI CUJs Jank metrics
+sysui_cuj_jank_metrics.py sysui_cuj_jank_metrics sysui_cuj_jank_metrics.out
