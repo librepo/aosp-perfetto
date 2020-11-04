@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3b39ed_2c906108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-11-04T22:16:12Z",
+      "side": 1,
+      "message": "I checked as much as possible. the cl looks good. The diff test would make sure everything works correctly. We cannot enable the proto flag on chrome side completely without the test.\nI tried to run the code locally with a sample trace. But turns out there were bugs in the cl that fills in the sql tables, so i was not able to get any data in to the tables.\n\nLet\u0027s submit this for now and come back and fix if there is anything needed once other parts are done.",
+      "revId": "6e2d3dd0600be2e8b943f853a5565b5ef4e0ff30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
