@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a182a010_e1db746b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T16:53:40Z",
+      "side": 1,
+      "message": "lg from me as well % the test 😊",
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e496441f_679baeb7",
@@ -66,6 +83,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa26835_87a4fe17",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T16:53:40Z",
+      "side": 1,
+      "message": "nit: let\u0027s add an empty line above",
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fee9204_3d9157b9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T16:53:40Z",
+      "side": 1,
+      "message": "you can probably just pass `error` here",
+      "range": {
+        "startLine": 315,
+        "startChar": 46,
+        "endLine": 315,
+        "endChar": 65
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32981d3b_195ab951",
         "filename": "src/tracing/internal/tracing_muxer_impl.h",
         "patchSetId": 13
@@ -77,6 +134,30 @@
       "writtenOn": "2020-11-04T15:36:32Z",
       "side": 1,
       "message": "Q (for Eric) should this be const\u0026 or by value (hence moveable).\nThe tricky part is that the object cannot be fully moved because, if you look at the .cc file, at some point we PostTask, and we cannot move-over-posttask (unlike in chrome).\nSo we have at least one copy internally (which if we wanted we could avoid by passing internally a refptr, without exposing it).\n\nIt doesn\u0027t make a big difference here (I don\u0027t care about performance or anything here, this is not a fastpath). I just wonder if it makes a difference the day that we want to add a unique_ptr to TracingError (or anything else that would make it non-copyable) and if one is more future-proof than the other.\nI don\u0027t have a preferred option for now.",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 59
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78412bb8_077682fd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-04T16:53:40Z",
+      "side": 1,
+      "message": "Hm ... good question 😊 Probably for best future-proofness, passing by value is better (since that would support move-only types in the future, whereas const-ref won\u0027t allow std::move()-ing away). As you say, this isn\u0027t a fast-path, so maybe we can live with the copy?",
+      "parentUuid": "32981d3b_195ab951",
       "range": {
         "startLine": 321,
         "startChar": 47,
