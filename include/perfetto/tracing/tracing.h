@@ -280,6 +280,9 @@ class PERFETTO_EXPORT TracingSession {
 
   // Synchronous version of QueryServiceState() for convenience.
   QueryServiceStateCallbackArgs QueryServiceStateBlocking();
+
+  // Support for changing trace config
+  virtual void ChangeTraceConfig(const TraceConfig&) = 0;
 };
 
 }  // namespace perfetto

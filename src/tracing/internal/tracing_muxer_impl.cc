@@ -437,6 +437,17 @@ void TracingMuxerImpl::TracingSessionImpl::Start() {
       [muxer, session_id] { muxer->StartTracingSession(session_id); });
 }
 
+// Can be called from any thread.
+void TracingMuxerImpl::TracingSessionImpl::ChangeTraceConfig(
+    const TraceConfig& cfg) {
+  auto* muxer = muxer_;
+  auto session_id = session_id_;
+  std::shared_ptr<TraceConfig> trace_config(new TraceConfig(cfg));
+  muxer->task_runner_->PostTask([muxer, session_id, trace_config] {
+    muxer->ChangeTracingSessionConfig(session_id, trace_config);
+  });
+}
+
 // Can be called from any thread except the service thread.
 void TracingMuxerImpl::TracingSessionImpl::StartBlocking() {
   PERFETTO_DCHECK(!muxer_->task_runner_->RunsTasksOnCurrentThread());
@@ -968,6 +979,32 @@ void TracingMuxerImpl::StartTracingSession(TracingSessionGlobalID session_id) {
   }
 
   // TODO implement support for the deferred-start + fast-triggering case.
+}
+
+void TracingMuxerImpl::ChangeTracingSessionConfig(
+    TracingSessionGlobalID session_id,
+    const std::shared_ptr<TraceConfig>& trace_config) {
+  auto* consumer = FindConsumer(session_id);
+
+  if (!consumer)
+    return;
+
+  if (consumer->start_pending_ || consumer->trace_config_) {
+    // If the session was already started, notify to disable it first before
+    // changing configuration.
+    PERFETTO_DLOG("Must stop session before changing configuration");
+    return;
+  }
+
+  // Update configuration
+  consumer->trace_config_ = trace_config;
+  consumer->service_->ChangeTraceConfig(*trace_config);
+
+  // Only used in the deferred start mode.
+  if (trace_config->deferred_start()) {
+    consumer->service_->EnableTracing(*trace_config,
+                                      std::move(consumer->trace_fd_));
+  }
 }
 
 void TracingMuxerImpl::StopTracingSession(TracingSessionGlobalID session_id) {
