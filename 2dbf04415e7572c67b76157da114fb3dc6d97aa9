@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3e1be7_7bdafef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T15:36:32Z",
+      "side": 1,
+      "message": "LG with a question on the test and an open question for eseckler.",
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e496441f_679baeb7",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T15:36:32Z",
+      "side": 1,
+      "message": "nit: explicit not needed if you have two argf, it\u0027s only  meaningful in the single-arg case to avoid auto-promotion",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 10
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86f8a1c_3a5aeeff",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T15:36:32Z",
+      "side": 1,
+      "message": "can you add a PERFETTO_CHECK(!message.empty()) (note it has to be on |message|, not |msg| because that gets moved-from)",
+      "range": {
+        "startLine": 77,
+        "startChar": 43,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32981d3b_195ab951",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T15:36:32Z",
+      "side": 1,
+      "message": "Q (for Eric) should this be const\u0026 or by value (hence moveable).\nThe tricky part is that the object cannot be fully moved because, if you look at the .cc file, at some point we PostTask, and we cannot move-over-posttask (unlike in chrome).\nSo we have at least one copy internally (which if we wanted we could avoid by passing internally a refptr, without exposing it).\n\nIt doesn\u0027t make a big difference here (I don\u0027t care about performance or anything here, this is not a fastpath). I just wonder if it makes a difference the day that we want to add a unique_ptr to TracingError (or anything else that would make it non-copyable) and if one is more future-proof than the other.\nI don\u0027t have a preferred option for now.",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 59
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbed2d43_94cdb571",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T15:36:32Z",
+      "side": 1,
+      "message": "why this should get an error? this seems a case of \"trace got to its natural end\".\nyou should see the stop but not an error rirhgt?",
+      "range": {
+        "startLine": 2471,
+        "startChar": 0,
+        "endLine": 2471,
+        "endChar": 19
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
