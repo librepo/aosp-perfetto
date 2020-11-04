@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a74768b_b0345af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-04T18:45:30Z",
+      "side": 1,
+      "message": "LGTM % test, make it fail so it succeeds :D (see the previous comment, just make sure that the config is invalid)",
+      "revId": "d84feecf18469d710259db31177dd90a069953cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
