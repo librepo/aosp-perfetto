@@ -16,6 +16,69 @@
       "message": "LGTM % test, make it fail so it succeeds :D (see the previous comment, just make sure that the config is invalid)",
       "revId": "d84feecf18469d710259db31177dd90a069953cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c7e275_7706d641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:07:25Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "d84feecf18469d710259db31177dd90a069953cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214adb1e_5bf9c290",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:07:25Z",
+      "side": 1,
+      "message": "Looks like a typo.",
+      "range": {
+        "startLine": 2466,
+        "startChar": 20,
+        "endLine": 2466,
+        "endChar": 28
+      },
+      "revId": "d84feecf18469d710259db31177dd90a069953cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5342e9aa_2f0ff4e6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-04T19:07:25Z",
+      "side": 1,
+      "message": "This seems like it might be racy? Testing an invalid config like others suggested seems more reliable.",
+      "range": {
+        "startLine": 2467,
+        "startChar": 8,
+        "endLine": 2467,
+        "endChar": 11
+      },
+      "revId": "d84feecf18469d710259db31177dd90a069953cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
