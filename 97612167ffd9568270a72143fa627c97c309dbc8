@@ -399,6 +399,30 @@
       },
       "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3a13d0_302ef029",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T22:54:49Z",
+      "side": 1,
+      "message": "Ah got it. I didn\u0027t realize you had commented on the id. Thought you were talking about the field in general. My bad. Thanks for pointing it out :)",
+      "parentUuid": "0e2cf54a_21e95b85",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
