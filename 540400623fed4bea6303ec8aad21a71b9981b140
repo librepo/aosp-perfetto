@@ -39,6 +39,30 @@
       },
       "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a99b7c4_a8aa48e1",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-05T14:12:11Z",
+      "side": 1,
+      "message": "+1 or comments naming the boolean on the callsite, but I prefer an enum as well.",
+      "parentUuid": "5492e693_05b5039c",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
