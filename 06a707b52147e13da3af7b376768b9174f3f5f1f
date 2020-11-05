@@ -16,6 +16,23 @@
       "message": "ptal, thanks! Change is pretty mechanical and should be a noop.",
       "revId": "06a707b52147e13da3af7b376768b9174f3f5f1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de78394b_134996af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:03:27Z",
+      "side": 1,
+      "message": "\"Convert all queries to use slowlyCountRows\"\nsounds like an unmissable deal for a performance-oriented team 😄 😄",
+      "revId": "06a707b52147e13da3af7b376768b9174f3f5f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
