@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17c9228_09d87200",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:56:22Z",
+      "side": 1,
+      "message": "nit: maybe JANK_UNKNOWN (too similar to JANK_UNSPECIFIED)",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "db0d47ffc07014798307bd06626668fb2e466d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

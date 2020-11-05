@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b85a99_d09bb3ca",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:56:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8887daf_e23f9232",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b38a06_26886c46",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "We have an arbitrary threshold in SurfaceFlinger. If we don\u0027t send this as a bool here, then everytime that threshold changes inside SurfaceFlinger, it needs to be replicated here, which couples them strongly. Want to avoid that.",
       "parentUuid": "64b38a06_26886c46",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4a4ac4_63681134",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:56:22Z",
+      "side": 1,
+      "message": "makes sense",
+      "parentUuid": "7f539a43_e95ae7cb",
       "range": {
         "startLine": 64,
         "startChar": 18,
@@ -161,6 +203,24 @@
       "side": 1,
       "message": "This is auto generated.",
       "parentUuid": "055623ae_fa9f7d29",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8c7bef_c5338cd5",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:56:22Z",
+      "side": 1,
+      "message": "so dumb question it is 😊",
+      "parentUuid": "26e94f95_59cbff3a",
       "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
