@@ -246,7 +246,10 @@ if (build_with_chromium) {
       "src/tracing:platform_fake",
     ]
     configs -= [ "//build/config/compiler:chromium_code" ]
-    configs += [ "//build/config/compiler:no_chromium_code" ]
+    configs += [
+      "//base/tracing:perfetto_config",
+      "//build/config/compiler:no_chromium_code",
+    ]
     public_deps = [
       "include/perfetto/ext/trace_processor/importers/memory_tracker",
       "include/perfetto/ext/tracing/core",
@@ -258,6 +261,9 @@ if (build_with_chromium) {
       "protos/perfetto/trace/profiling:zero",
       "protos/perfetto/trace/ps:zero",
       "protos/perfetto/trace/track_event:zero",
+    ]
+    all_dependent_configs = [
+      "//base/tracing:perfetto_config"
     ]
     if (enable_perfetto_ipc) {
       deps += [

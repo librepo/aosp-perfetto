@@ -21,6 +21,10 @@
 #include "perfetto/tracing/internal/track_event_internal.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#ifdef PERFETTO_EVENT_CONTEXT_EXTRA
+#include PERFETTO_EVENT_CONTEXT_EXTRA
+#endif
+
 namespace perfetto {
 namespace internal {
 class TrackEventInternal;
@@ -48,7 +52,13 @@ class PERFETTO_EXPORT EventContext {
 
   ~EventContext();
 
+#ifdef PERFETTO_TRACK_EVENT_TYPE
+  PERFETTO_TRACK_EVENT_TYPE* event() const {
+    return reinterpret_cast<PERFETTO_TRACK_EVENT_TYPE*>(event_);
+  }
+#else
   protos::pbzero::TrackEvent* event() const { return event_; }
+#endif
 
  private:
   template <typename, size_t, typename, typename>
