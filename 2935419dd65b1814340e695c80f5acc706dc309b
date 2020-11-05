@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0dc6c3a_c2791255",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:07:08Z",
+      "side": 1,
+      "message": "Expand the comment, copyhing it from tracing_Service.h:\n\n  // Update the trace config of an existing tracing session; only a subset\n  // of options can be changed mid-session. Currently the only\n  // supported functionality is expanding the list of producer_name_filters()\n  // (or removing the filter entirely) for existing data sources.",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cc9a5d_d59408e5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:07:08Z",
+      "side": 1,
+      "message": "why the shared_ptr? can\u0027t this be passed by copy (like ::Setup does)?",
+      "range": {
+        "startLine": 445,
+        "startChar": 7,
+        "endLine": 445,
+        "endChar": 17
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bfa174_0cb88dc2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:07:08Z",
+      "side": 1,
+      "message": "why this is not just const TraceConfig\u0026 ?",
+      "range": {
+        "startLine": 986,
+        "startChar": 15,
+        "endLine": 986,
+        "endChar": 25
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee81b2f_d1258ab8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:07:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a NotifyError ?",
+      "range": {
+        "startLine": 995,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 69
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c9d149_1f77fd1a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T09:07:08Z",
+      "side": 1,
+      "message": "nit: missing trailing .",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
