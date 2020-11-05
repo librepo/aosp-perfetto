@@ -16,6 +16,23 @@
       "message": "Ready for review.",
       "revId": "f1dc0dd6f9f35dbfe9df2884a739879f67d48839",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07046f8f_8c261355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T13:31:34Z",
+      "side": 1,
+      "message": "Thanks Lukasz! Let\u0027s try the CI again 😊",
+      "revId": "f1dc0dd6f9f35dbfe9df2884a739879f67d48839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
