@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c8948a_0cd9eedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Overall really great work - looks really good.\n\nSome comments below - mostly they are nits and naming things.",
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65bea1a_9a729d56",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Would it make more sense to call this AndroidSysUiMetric and then reserve the \"jank\" part of the field below? That way we could expand this metric beyond this very specific case",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff3ed3ff_05b275c4",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "nit: would be good to have a comment explaining what the purpose of this metric.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a239b0e9_d2931b8e",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "If renamed, maybe call this jank_frames?",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2963a8b_3e2edcec",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "If you\u0027re going to have jank cause below, I think it would make more sense to call this JankFrame and rename the \u0027jank_cause\u0027 to \u0027cause\u0027",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843ba30f_4a17d130",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Ideally we\u0027d have \"Android\" somewhere in the name as it\u0027s specific to Android.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 59
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a4c24b_1c0cd490",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Generally we keep duration as ns unless there is a specific case not to. Is there a reason here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cbb4d7_6be9f43b",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "nit: USING (utid)",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212a5cd1_30c9bb08",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "nit: would put this on newline.",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df6f4a2_42d0d1bf",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "nit: here and below would remove these empty lines.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9bf767_9e288304",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "I\u0027d explicitly qualify this ts_end otherwise it\u0027s confusing to read.",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83003617_8b9592be",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "I\u0027d explicitly qualify this ts_end otherwise it\u0027s confusing to read.",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f62f203_2a05a328",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Just \u003d here because there will just be 1 last_cuj",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85c50cf_76444391",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "Generally you want to avoid GROUP BY numbers in prod because this can silently break in futurue refactorings.",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3559eb89_e7b1bc9a",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eba8763_483b7600",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fe905e_7b7f4123",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-05T17:18:43Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
