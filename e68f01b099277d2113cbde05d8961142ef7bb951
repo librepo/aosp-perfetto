@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9704fa1_d13c6c03",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:29:32Z",
+      "side": 1,
+      "message": "Can we point to the documentation about each jank type?",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b38a06_26886c46",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:29:32Z",
+      "side": 1,
+      "message": "why do we need this? can we use the actual_end_ns \u003c\u003d expected_end_ns?",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a04302_a9287a46",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:29:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have a gpu_composition per SurfaceFrame as well?",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055623ae_fa9f7d29",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2020-11-05T21:29:32Z",
+      "side": 1,
+      "message": "(might be a dumb question): why are we redefinding this here if we already did in the pervious file?",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
