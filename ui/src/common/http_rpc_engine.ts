@@ -15,6 +15,7 @@
 import {defer, Deferred} from '../base/deferred';
 import {fetchWithTimeout} from '../base/http_utils';
 import {assertExists, assertTrue} from '../base/logging';
+import {Stream} from '../base/stream';
 import {StatusResult} from '../common/protos';
 
 import {Engine, LoadingTracker} from './engine';
@@ -59,6 +60,12 @@ export class HttpRpcEngine extends Engine {
     await this.enqueueRequest('restore_initial_tables');
   }
 
+  streamingQuery(_queryArgs: Uint8Array): Stream<Uint8Array> {
+    throw new Error('Not implemented yet');  // TODO DNS
+    // return this.queueRequest('trace_processor_query', queryArgs);
+  }
+
+  // DEPRECATED. Use streamingQuery intead.
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
     return this.enqueueRequest('raw_query', rawQueryArgs);
   }

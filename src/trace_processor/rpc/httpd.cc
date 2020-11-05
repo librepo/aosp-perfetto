@@ -311,10 +311,23 @@ void HttpServer::HandleRequest(Client* client, const HttpRequest& req) {
   if (req.uri == "/query") {
     // TODO(primiano): implement chunking here.
     PERFETTO_CHECK(req.body.size() > 0u);
-    std::vector<uint8_t> response = trace_processor_rpc_.Query(
-        reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size());
-    return HttpReply(client->sock.get(), "200 OK", headers, response.data(),
-                     response.size());
+    std::vector<uint8_t> response;
+
+    auto on_result_chunk = [](const uint8_t* buf, size_t len, bool has_more) {
+      // TODO here DNS.
+      (void)buf;
+      (void)len;
+      (void)has_more;
+      // response.insert(response.end(), buf, buf + len);
+      // if (!has_more) {
+      //   HttpReply(client->sock.get(), "200 OK", headers, response.data(),
+      //             response.size());
+      // }
+    };
+    trace_processor_rpc_.Query(
+        reinterpret_cast<const uint8_t*>(req.body.data()), req.body.size(),
+        on_result_chunk);
+    return;
   }
 
   if (req.uri == "/raw_query") {

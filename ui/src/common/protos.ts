@@ -49,6 +49,7 @@ import VmstatCounters = protos.perfetto.protos.VmstatCounters;
 import IRawQueryArgs = protos.perfetto.protos.IRawQueryArgs;
 import RawQueryArgs = protos.perfetto.protos.RawQueryArgs;
 import RawQueryResult = protos.perfetto.protos.RawQueryResult;
+import QueryResult = protos.perfetto.protos.QueryResult;
 import StatusResult = protos.perfetto.protos.StatusResult;
 import ComputeMetricArgs = protos.perfetto.protos.ComputeMetricArgs;
 import ComputeMetricResult = protos.perfetto.protos.ComputeMetricResult;
@@ -230,6 +231,7 @@ export {
   ProcessStatsConfig,
   RawQueryArgs,
   RawQueryResult,
+  QueryResult,
   StatCounters,
   StatusResult,
   SysStatsConfig,

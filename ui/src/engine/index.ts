@@ -14,7 +14,7 @@
 
 import * as init_trace_processor from '../gen/trace_processor';
 
-import {WasmBridge, WasmBridgeRequest} from './wasm_bridge';
+import {WasmBridge, WasmBridgeRequest, WasmBridgeResponse} from './wasm_bridge';
 
 // tslint:disable no-any
 // Proxy all messages to WasmBridge#callWasm.
@@ -26,11 +26,16 @@ anySelf.onmessage = (msg: MessageEvent) => {
   msgQueue.push(msg);
 };
 
-const bridge = new WasmBridge(init_trace_processor);
+function onWasmResponse(resp: WasmBridgeResponse) {
+  const transferList = resp.data !== undefined ? [resp.data] : [];
+  anySelf.postMessage(resp, transferList);
+}
+
+const bridge = new WasmBridge(init_trace_processor, onWasmResponse);
 bridge.whenInitialized.then(() => {
   const handleMsg = (msg: MessageEvent) => {
     const request: WasmBridgeRequest = msg.data;
-    anySelf.postMessage(bridge.callWasm(request));
+    bridge.callWasm(request);
   };
 
   // Dispatch queued messages.
