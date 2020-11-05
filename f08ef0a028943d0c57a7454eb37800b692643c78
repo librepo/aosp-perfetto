@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df39c82f_58bbbf45",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-11-05T14:06:43Z",
+      "side": 0,
+      "message": "Is there still a use case for this slowlyCountRows function or should we be getting rid of it?",
+      "revId": "f08ef0a028943d0c57a7454eb37800b692643c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
