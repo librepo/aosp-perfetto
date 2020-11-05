@@ -33,6 +33,23 @@
       "message": "\u003e Patch Set 16: Code-Review-1\n\u003e \n\u003e FAIL:\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--android-clang-arm-release (FAILED)\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--android-clang-arm-asan (TIMED_OUT)\n\u003e PASS:\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-tsan\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-gcc7-x86_64-release\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--ui-clang-x86_64-release\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-debug\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-msan\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-libfuzzer\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86-asan_lsan\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-bazel\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--ui-clang-x86_64-debug\n\u003e  https://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--linux-clang-x86_64-asan_lsan\n\u003e Artifacts:\n\u003e  https://storage.googleapis.com/perfetto-ci-artifacts/20201105100501--cls-1480082-16--ui-clang-x86_64-release/ui/index.html\n\u003e  https://storage.googleapis.com/perfetto-ci-artifacts/20201105100501--cls-1480082-16--ui-clang-x86_64-debug/ui/index.html\n\u003e CI page for this CL:\n\u003e  https://ci.perfetto.dev/#!/cls/1480082\n\nThe CI failure seems related to the patch:\nhttps://ci.perfetto.dev/#!/logs/20201105100501--cls-1480082-16--android-clang-arm-release\n\n[00:05:55] [       OK ] PerfettoApiTest/PerfettoApiTest.OnStartCallback/System (88 ms)\n[00:05:55] [ RUN      ] PerfettoApiTest/PerfettoApiTest.OnErrorCallback/InProc\n[00:05:55] [305.232] ng_service_impl.cc:2011 Tracing session 1 ended, total sessions:0\n[00:05:55] [305.273] ing_service_impl.cc:510 Requested too long trace (4294967295ms  \u003e 604800000 ms)\n[00:05:55] [       OK ] PerfettoApiTest/PerfettoApiTest.OnErrorCallback/InProc (58 ms)\n[00:05:55] [ RUN      ] PerfettoApiTest/PerfettoApiTest.OnErrorCallback/System\n[00:05:55] [305.336] ing_service_impl.cc:510 Requested too long trace (4294967295ms  \u003e 604800000 ms)\n[00:05:55] [       OK ] PerfettoApiTest/PerfettoApiTest.OnErrorCallback/System (62 ms)\n[00:05:55] [ RUN      ] PerfettoApiTest/PerfettoApiTest.GetTraceStats/InProc\n[00:05:55] Segmentation fault \n[00:05:55] Done\n\nFor some reason, the following test fails with a segfault. Sadly there\u0027s no stacktrace 😞",
       "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474c74a5_80a49d48",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T11:34:51Z",
+      "side": 1,
+      "message": "My guess is that, because this does a PostTask() under the hood (which means clearing the callback doesn\u0027t take effect immediately), the problem you described in the comment may still occur. Though I can\u0027t tell for sure if that is what happens 😊\n\nNot 100% sure how to work around this either. We could try to perfetto::test::SyncProducers() after this, but maybe there\u0027s a better way.",
+      "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

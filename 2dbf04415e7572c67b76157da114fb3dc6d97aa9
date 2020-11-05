@@ -258,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b498c0f8_45a406b5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T11:34:51Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "78412bb8_077682fd",
+      "range": {
+        "startLine": 321,
+        "startChar": 47,
+        "endLine": 321,
+        "endChar": 59
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbed2d43_94cdb571",
