@@ -16,6 +16,24 @@
       "message": "I checked as much as possible. the cl looks good. The diff test would make sure everything works correctly. We cannot enable the proto flag on chrome side completely without the test.\nI tried to run the code locally with a sample trace. But turns out there were bugs in the cl that fills in the sql tables, so i was not able to get any data in to the tables.\n\nLet\u0027s submit this for now and come back and fix if there is anything needed once other parts are done.",
       "revId": "6e2d3dd0600be2e8b943f853a5565b5ef4e0ff30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a74b7af_d6a5cd14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T08:41:59Z",
+      "side": 1,
+      "message": "Yup, Dominik is working on a diff test for the importer. And then it\u0027s a question of testing this again manually \u0026 on perf bots and fixing any discovered issues, I think, before flipping the proto flag to default-on.\n\nAgreed that we can land this now and come back to fix if necessary.",
+      "parentUuid": "2f3b39ed_2c906108",
+      "revId": "6e2d3dd0600be2e8b943f853a5565b5ef4e0ff30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
