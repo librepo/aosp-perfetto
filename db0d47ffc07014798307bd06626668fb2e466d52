@@ -22,6 +22,30 @@
       },
       "revId": "db0d47ffc07014798307bd06626668fb2e466d52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2321198_ed5dd722",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T22:33:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a17c9228_09d87200",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "db0d47ffc07014798307bd06626668fb2e466d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
