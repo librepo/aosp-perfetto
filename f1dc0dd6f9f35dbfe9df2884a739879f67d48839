@@ -33,6 +33,46 @@
       "message": "Thanks Lukasz! Let\u0027s try the CI again 😊",
       "revId": "f1dc0dd6f9f35dbfe9df2884a739879f67d48839",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685f81ab_542e1e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-05T13:42:15Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f1dc0dd6f9f35dbfe9df2884a739879f67d48839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9541e1c4_60297724",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2456,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-05T13:42:15Z",
+      "side": 1,
+      "message": "nit: remove this extra space",
+      "range": {
+        "startLine": 2456,
+        "startChar": 37,
+        "endLine": 2456,
+        "endChar": 38
+      },
+      "revId": "f1dc0dd6f9f35dbfe9df2884a739879f67d48839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
