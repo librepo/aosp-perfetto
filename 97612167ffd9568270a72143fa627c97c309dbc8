@@ -375,6 +375,30 @@
       },
       "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2cf54a_21e95b85",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T22:33:54Z",
+      "side": 1,
+      "message": "I know. I was mainly thinking of this:\nAt some point, in trace processor, when parsing this, you might want to early-detect and split these events at the tokenization layer, so that start/end are sorted and time-synced w.r.t. all other events in the trace (you will have to deal with the fact that all other non-SF trace events are clocked with CLOCK_BOOTIME)\nIf the fields you\u0027ll use for sorting have the same id, you can maybe share some more code ;)",
+      "parentUuid": "5212fa00_ca6fdc94",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

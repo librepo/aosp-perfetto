@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "550f115b_f2182695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T22:33:54Z",
+      "side": 1,
+      "message": "lg with a final comment",
+      "revId": "db0d47ffc07014798307bd06626668fb2e466d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a17c9228_09d87200",
@@ -37,6 +54,30 @@
       "writtenOn": "2020-11-05T22:33:49Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "a17c9228_09d87200",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "db0d47ffc07014798307bd06626668fb2e466d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ce7da1_e8572ae4",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T22:33:54Z",
+      "side": 1,
+      "message": "if it\u0027s unknown you can just use UNSPECIFIED 😊\nThe deal with 0 is not that you shouldn\u0027t use it, you should just not use it for anything that doesn\u0027t have a semantic.\nThey thing is that you should never rely on being able to tell the difference between \"absent\" or \"present but 0\" because that breaks too many assumptions and creates lot of surprises.",
       "parentUuid": "a17c9228_09d87200",
       "range": {
         "startLine": 34,
