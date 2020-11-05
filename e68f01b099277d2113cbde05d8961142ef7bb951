@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8887daf_e23f9232",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T21:49:31Z",
+      "side": 1,
+      "message": "Ideally, all related documentation will be present in the go link mentioned above. We don\u0027t have it just yet in that doc since we are building components individually. Once everything is done, we\u0027ll have them all there.",
+      "parentUuid": "e9704fa1_d13c6c03",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64b38a06_26886c46",
         "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-05T21:29:32Z",
       "side": 1,
       "message": "why do we need this? can we use the actual_end_ns \u003c\u003d expected_end_ns?",
+      "range": {
+        "startLine": 64,
+        "startChar": 18,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f539a43_e95ae7cb",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T21:49:31Z",
+      "side": 1,
+      "message": "We have an arbitrary threshold in SurfaceFlinger. If we don\u0027t send this as a bool here, then everytime that threshold changes inside SurfaceFlinger, it needs to be replicated here, which couples them strongly. Want to avoid that.",
+      "parentUuid": "64b38a06_26886c46",
       "range": {
         "startLine": 64,
         "startChar": 18,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b480286_93bdbe83",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T21:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a04302_a9287a46",
+      "range": {
+        "startLine": 86,
+        "startChar": 18,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "055623ae_fa9f7d29",
@@ -77,6 +143,24 @@
       "writtenOn": "2020-11-05T21:29:32Z",
       "side": 1,
       "message": "(might be a dumb question): why are we redefinding this here if we already did in the pervious file?",
+      "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e94f95_59cbff3a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-05T21:49:31Z",
+      "side": 1,
+      "message": "This is auto generated.",
+      "parentUuid": "055623ae_fa9f7d29",
       "revId": "e68f01b099277d2113cbde05d8961142ef7bb951",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
