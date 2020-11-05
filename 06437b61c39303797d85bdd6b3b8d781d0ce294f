@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5e3108_cac6835d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:14:39Z",
+      "side": 1,
+      "message": "one tiny nit, otherwise lgtm!",
+      "revId": "06437b61c39303797d85bdd6b3b8d781d0ce294f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50701df4_b6080f6d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:14:39Z",
+      "side": 1,
+      "message": "mind also checking that the message string in |error.message| is set (non-empty) here?",
+      "revId": "06437b61c39303797d85bdd6b3b8d781d0ce294f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
