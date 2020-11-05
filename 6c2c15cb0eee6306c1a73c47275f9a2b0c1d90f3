@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51c4214_89bf2cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:57:41Z",
+      "side": 1,
+      "message": "Looks good % some final comments. Thanks a lot for the work here",
+      "revId": "6c2c15cb0eee6306c1a73c47275f9a2b0c1d90f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e2be21_31c99339",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:57:41Z",
+      "side": 1,
+      "message": "stale comment (Was before you put geteuid())",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 60
+      },
+      "revId": "6c2c15cb0eee6306c1a73c47275f9a2b0c1d90f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de4835f1_f4ab0a7f",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:57:41Z",
+      "side": 1,
+      "message": "remove \"group\" as now you are setting both\nmaybe just \"Failed to chown %s\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 34,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "6c2c15cb0eee6306c1a73c47275f9a2b0c1d90f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671fe065_093c18a8",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:57:41Z",
+      "side": 1,
+      "message": "chmod, keep it short :)",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 51
+      },
+      "revId": "6c2c15cb0eee6306c1a73c47275f9a2b0c1d90f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9302bcc6_72d61069",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:57:41Z",
+      "side": 1,
+      "message": "given that you checked (rightly) above that both must be set, you can have only one if () and one #if (defined):\n\nif (!prod_sock.empty() { //  implicitly cons_sock is also not empty\n#if defined\nSetSocket(prod)\nSetSocket(cons)\n#else\nPERFETTO_FATAL(\"not supported....\")\n#endif\n}",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "6c2c15cb0eee6306c1a73c47275f9a2b0c1d90f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
