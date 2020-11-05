@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cdd75c8_63f13583",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-05T09:16:16Z",
+      "side": 1,
+      "message": "I think Witold should rebase his review to https://android-review.googlesource.com/c/platform/external/perfetto/+/1480082 if we wants to use NotifyError() here.",
+      "parentUuid": "9ee81b2f_d1258ab8",
+      "range": {
+        "startLine": 995,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 69
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12c9d149_1f77fd1a",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
