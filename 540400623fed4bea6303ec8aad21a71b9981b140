@@ -63,6 +63,29 @@
       },
       "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eab4fc3_675078d6",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-05T14:42:03Z",
+      "side": 1,
+      "message": "Maybe the double click isn\u0027t worth including?\n\nI\u0027ve tried this and the onclick always fires before the double click causing a refresh of the query result panel so I end up having to click -\u003e jump to slice -\u003e double click on same slice to go to slice details, is there a way to delay the onclick to see if a double click will happen?",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
