@@ -68,6 +68,24 @@
       "parentUuid": "474c74a5_80a49d48",
       "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb0bb3d_fdb07f02",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-05T13:18:21Z",
+      "side": 1,
+      "message": "I\u0027ve checked your suggestion Sami and by adding some logs to SetOnErrorCallback(), it looks like error callback is cleared before exiting OnErrorCallback() test so it works great!\n\nWith the same logs I could verify that without calling StopBlocking() function here, sometimes error callback is cleared after this test ends.\nEric, you were right.",
+      "parentUuid": "0c74d4dd_b87348e5",
+      "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
