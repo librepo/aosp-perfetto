@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66e9ff67_c2c70bca",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "Let\u0027s expand on this:\n\n\"Changes the TraceConfig for an active tracing session. The session must have been configured and started before. Note that the tracing service only supports changing a subset of TraceConfig fields, see ConsumerEndpoint::ChangeTraceConfig().\"",
+      "range": {
+        "startLine": 284,
+        "startChar": 5,
+        "endLine": 284,
+        "endChar": 38
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48503e46_6f0aa4e0",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "I\u0027d move this up after SetOnStopCallback().",
+      "range": {
+        "startLine": 285,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 32
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17cc9a5d_d59408e5",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -31,6 +77,30 @@
       "writtenOn": "2020-11-05T09:07:08Z",
       "side": 1,
       "message": "why the shared_ptr? can\u0027t this be passed by copy (like ::Setup does)?",
+      "range": {
+        "startLine": 445,
+        "startChar": 7,
+        "endLine": 445,
+        "endChar": 17
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23880f8_6bc1d773",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "This does exactly what ::Setup() does. That said, I think Setup may be using the shared_ptr because it has to change the config to set_write_into_file(), so maybe we can get away with a copy instead here (just capture cfg into the lambda instead).",
+      "parentUuid": "17cc9a5d_d59408e5",
       "range": {
         "startLine": 445,
         "startChar": 7,
@@ -60,6 +130,23 @@
         "endLine": 986,
         "endChar": 25
       },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c165b4_eacc8845",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "add above:\n  PERFETTO_DCHECK_THREAD(thread_checker_);",
       "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -113,6 +200,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3abc806c_2b4f842f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "This check seems to be the wrong way around - We should support changing the config only while the session is active. That\u0027s how it\u0027s used by Chrome/DevTools and what the tracing service supports (it actually checks that it\u0027s started: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d805)\n\nSo, I\u0027d check here instead:\n  if (!consumer-\u003etrace_config_) {\n    // Changing the config is only supported for started sessions.\n    PERFETTO_ELOG(\"Must call Setup(config) and Start() first\");\n    return;\n  }",
+      "range": {
+        "startLine": 992,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 3
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12c9d149_1f77fd1a",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -124,6 +234,75 @@
       "writtenOn": "2020-11-05T09:07:08Z",
       "side": 1,
       "message": "nit: missing trailing .",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f37e322_bed037b7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "nit: This comment doesn\u0027t really add value beyond what the code tells you, so I\u0027d leave it out 😊",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 25
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19df3a13_015675c9",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "Only do this if consumer-\u003econnected_ is true (otherwise we can\u0027t talk to the service). The good thing is that updating the config in that case involves just setting consumer-\u003etrace_config_ and we\u0027re done.",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 55
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5c3675_0b3fe4d0",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T09:18:43Z",
+      "side": 1,
+      "message": "no need to do this, the session should already be started",
+      "range": {
+        "startLine": 1003,
+        "startChar": 2,
+        "endLine": 1007,
+        "endChar": 3
+      },
       "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
