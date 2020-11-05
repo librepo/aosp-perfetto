@@ -822,6 +822,30 @@
       },
       "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9533e3_f3054cd6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-05T00:09:38Z",
+      "side": 1,
+      "message": "As we discussed in other comment, I switched to use TraceConfig to trigger error.",
+      "parentUuid": "0d68632a_19a9b0bf",
+      "range": {
+        "startLine": 2469,
+        "startChar": 5,
+        "endLine": 2471,
+        "endChar": 52
+      },
+      "revId": "80621b17723d93b4e1c4898d3d1e9bb5bdf9dca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

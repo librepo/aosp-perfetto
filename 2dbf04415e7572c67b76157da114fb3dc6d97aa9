@@ -351,6 +351,30 @@
       },
       "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a3bb3f_d0b76a20",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2471,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-05T00:09:38Z",
+      "side": 1,
+      "message": "Yep, using tracing configuration looks much more easier than mocking TracingBackend :)\n\nBTW. I\u0027ve checked your suggestion Primiano, with removing add_buffers() but it looks like, that case is protected - I got this message: \"Invalid configured SMB sizes: shm_size 0 page_size 0. Falling back to shm_size 262144 page_size 4096.\n\nAfter all I decided to stay with duration_ms, but this time I requested long enough time to trigger error in EnableTracing().",
+      "parentUuid": "bbbc33f3_4f2ae91a",
+      "range": {
+        "startLine": 2471,
+        "startChar": 0,
+        "endLine": 2471,
+        "endChar": 19
+      },
+      "revId": "2dbf04415e7572c67b76157da114fb3dc6d97aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
