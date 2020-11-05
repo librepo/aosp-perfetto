@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7799234f_84661798",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "would be nice to have some comments:\n1. at least on the SurfaceFrame / DisplayFrame (I can make a guess but many other people won\u0027t). Something like \"this is a frame produced by SF.... vs app\"\n\n2. Add a go/link to the design doc (even if it\u0027s internal-only, it\u0027s better than nothing)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40430ba2_1aecf98a",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "JANK_UNSPECIFIED (see https://developers.google.com/protocol-buffers/docs/style about UNSPECIFIED).\nThe internal google3 roll fails if the \u003d0 is !\u003d unspecified (or few other listed keywords)",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f47533b_b199afa1",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "prefix all these with JANK_ or JANK_TYPE_ because they share the outer namespace.\nsee  https://developers.google.com/protocol-buffers/docs/style",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0fecb6_05c986ca",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "same here.\nmake PRESENT_UNSPECIFIED \u003d 0\nPRESENT_ON_TIME \u003d 1\n...",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e7a04b_7f7228a8",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "do you envision that this will be expanded in future?\nif not might be better to flatten these fields  into the frames (e.g. int64 expected_time_start/end). Otherwise you pay a cost of ~3 bytes just to write ~8 bytes",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41007e2_84092b8a",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "specify units, is this ns? ms?\nAlso the clock domain (is it CLOCK_BOOTTIME? CLOCK_MONOTONIC?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcdde45_2638eba7",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "how frequent are these names? maybe we should look into interning the strings so you don\u0027t repeat them over and over?\nMaybe let\u0027s start with this and fix this later",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec32818d_d895b5d4",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-05T08:58:15Z",
+      "side": 1,
+      "message": "can we make it so the same fields showing up both in SurfaceFrame and DisplayFrame match (e.g. so present_type is the same id in both cases?). This might help writing the decoder",
+      "range": {
+        "startLine": 58,
+        "startChar": 42,
+        "endLine": 58,
+        "endChar": 44
+      },
+      "revId": "97612167ffd9568270a72143fa627c97c309dbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
