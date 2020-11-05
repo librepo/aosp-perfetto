@@ -16,6 +16,23 @@
       "message": "the legacy UI does it here:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/ui/extras/about_tracing/record_controller.html;l\u003d97",
       "revId": "729a9bc8c6299a46951fbd6ebb6a8c7462114fcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42148b3c_1659836f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-05T08:28:05Z",
+      "side": 1,
+      "message": "Thanks! 😊",
+      "revId": "729a9bc8c6299a46951fbd6ebb6a8c7462114fcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
