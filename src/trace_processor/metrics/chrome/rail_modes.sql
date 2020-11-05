@@ -23,9 +23,9 @@ CREATE TABLE IF NOT EXISTS rail_modes (
 
 INSERT
   OR IGNORE INTO rail_modes
-VALUES ('RAIL_MODE_IDLE', 0, 'idle'),
-  ('RAIL_MODE_LOAD', 1, "load"),
-  ('RAIL_MODE_ANIMATION', 2, "animation"),
+VALUES ('RAIL_MODE_IDLE', 0, 'background'),
+  ('RAIL_MODE_ANIMATION', 1, "animation"),
+  ('RAIL_MODE_LOAD', 2, "load"),
   ('RAIL_MODE_RESPONSE', 3, "response");
 
 -- View containing all Scheduler.RAILMode slices across all Chrome renderer
