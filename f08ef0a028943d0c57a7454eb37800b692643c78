@@ -16,6 +16,24 @@
       "message": "Is there still a use case for this slowlyCountRows function or should we be getting rid of it?",
       "revId": "f08ef0a028943d0c57a7454eb37800b692643c78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ceb08fa_b874f606",
+        "filename": "ui/src/common/query_iterator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-05T16:58:02Z",
+      "side": 0,
+      "message": "Long term I want to get rid of it but in the medium term we still need it. I actually just updated almost all the instances of queryResult.numRecords to use slowlyCountRows adding a bunch of uses, see aosp/1487100. Including this one by accident that I shouldn\u0027t have updated really. The idea is once Primiano lands the new query result format (which doesn\u0027t have the rowCount field variable) we\u0027ll be able to make it work in slowlyCountRows so we don\u0027t have to switch all the places that need numRecords in the same giant CL. (That\u0027s also where the \u0027slowly\u0027 comes from, the new format doesn\u0027t say upfront how many rows it has in so you have to iterate through them all to find out. That isn\u0027t such a disaster as it initially looks like it would be though since hopefully we\u0027ll also be able to replace of the places we currently do stuff like: https://source.corp.google.com/android/external/perfetto/ui/src/tracks/cpu_slices/controller.ts;l\u003d114?q\u003dui%2Fsrc%2Ftracks%2Fcpu_slices%2Fcontroller.ts\u0026sq\u003dpackage:android%20f:external%2Fperfetto and just pass the query result directly.",
+      "parentUuid": "df39c82f_58bbbf45",
+      "revId": "f08ef0a028943d0c57a7454eb37800b692643c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
