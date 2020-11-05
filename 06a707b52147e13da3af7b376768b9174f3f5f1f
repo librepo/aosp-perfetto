@@ -33,6 +33,24 @@
       "message": "\"Convert all queries to use slowlyCountRows\"\nsounds like an unmissable deal for a performance-oriented team 😄 😄",
       "revId": "06a707b52147e13da3af7b376768b9174f3f5f1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ff8906_746bb9ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-05T13:17:49Z",
+      "side": 1,
+      "message": "It\u0027s important to think of job security 😜",
+      "parentUuid": "de78394b_134996af",
+      "revId": "06a707b52147e13da3af7b376768b9174f3f5f1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
