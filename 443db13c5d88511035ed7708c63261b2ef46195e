@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc379ea3_b5d197bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-05T14:29:32Z",
+      "side": 1,
+      "message": "Looking forward to the doc, I would agree starring seems more consistent naming.\n\nAnd you could use a non-letter for staring \u0027.\u0027 or \u0027!\u0027 all make sense for marking important slices.",
+      "parentUuid": "3166636f_36723b46",
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6e38fda_b367e414",
         "filename": "ui/src/common/state.ts",
         "patchSetId": 2
@@ -90,6 +108,23 @@
         "endLine": 54,
         "endChar": 30
       },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726f7d36_8e9a95b0",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-05T14:29:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t work on async slices,\n\nExpected behaviour:\nI click async slice click the \"interesting slice\" button\nIt gets added to interesting slice panel (and it appears if its the first one)\n\nActual behaviour:\nI click the async slice clic the \"interesting slice\" button\nThe button changes to mark as uninteresting but no slice panel ever appears\n\n\nI\u0027m unsure what the proper conditional is here though. but I think the join on thread and process might fail since async slices might not have any and NULL !\u003d NULL.",
       "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
