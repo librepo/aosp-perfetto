@@ -50,6 +50,24 @@
       "message": "My guess is that, because this does a PostTask() under the hood (which means clearing the callback doesn\u0027t take effect immediately), the problem you described in the comment may still occur. Though I can\u0027t tell for sure if that is what happens 😊\n\nNot 100% sure how to work around this either. We could try to perfetto::test::SyncProducers() after this, but maybe there\u0027s a better way.",
       "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c74d4dd_b87348e5",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-05T12:27:22Z",
+      "side": 1,
+      "message": "Another way would be to call tracing_session-\u003eget()-\u003eStopBlocking(). That is slightly better since it serializes the consumer command stream rather than the producer one as with SyncProducers().",
+      "parentUuid": "474c74a5_80a49d48",
+      "revId": "f808a51c88abcd0d1d408cf0af9366a6fca1bda3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
