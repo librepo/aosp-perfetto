@@ -16,6 +16,24 @@
       "message": "I think you need to  re-run gen_merged_protos though",
       "revId": "fc48a413322f8edeb0504b85bdde32436abdb11c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e972c5da_5fc393b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-06T09:52:45Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "b12d275e_652e8087",
+      "revId": "fc48a413322f8edeb0504b85bdde32436abdb11c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
