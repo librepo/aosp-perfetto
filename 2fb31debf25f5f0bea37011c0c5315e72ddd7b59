@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49db9dd4_dbe315c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-06T12:28:19Z",
+      "side": 1,
+      "message": "LGTM\nthe only comment I have pending is the one in the email thread (the one about lokcing):\nif this structure doesn\u0027t play well with the code where you emit the events, maybe you should split SurfaceFrame and DIsplayFrame in different packets and join them offline (in trace processor), rather than complicating the platform code to emit them together.\nUp to you really.\nThe general guidance is that the code that emits tracings should be \"optmized for writing\" (As in, fit whatever architectural constraints of the code that emits them). The joining work, if needed, should happen in trace processor (That\u0027s an offline component, we can get it wrong as many times as we want, we can fit it as it\u0027s not tied to platform release)",
+      "revId": "2fb31debf25f5f0bea37011c0c5315e72ddd7b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
