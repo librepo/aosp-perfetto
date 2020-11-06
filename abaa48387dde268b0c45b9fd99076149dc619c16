@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd18d1c0_747c0cc1",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-06T18:38:40Z",
+      "side": 1,
+      "message": "I think a lambda is more readable than a std::bind",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 602,
+        "endChar": 79
+      },
+      "revId": "abaa48387dde268b0c45b9fd99076149dc619c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cd26cd_9fa6e417",
+        "filename": "src/profiling/symbolizer/local_symbolizer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-06T18:38:40Z",
+      "side": 1,
+      "message": "nit: fn_read",
+      "range": {
+        "startLine": 36,
+        "startChar": 71,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "abaa48387dde268b0c45b9fd99076149dc619c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
