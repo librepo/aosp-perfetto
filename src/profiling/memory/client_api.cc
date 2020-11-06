@@ -406,15 +406,10 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
 
   old_client.reset();
 
-  // The dispatch table never changes, so let the custom allocator retain the
-  // function pointers directly.
-  UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator(malloc_fn,
-                                                                    free_fn);
-
   // These factory functions use heap objects, so we need to run them without
   // the spinlock held.
   std::shared_ptr<perfetto::profiling::Client> client =
-      perfetto::profiling::ConstructClient(unhooked_allocator);
+      perfetto::profiling::ConstructClient(malloc_fn, free_fn);
 
   if (!client) {
     PERFETTO_LOG("%s: heapprofd_client not initialized, not installing hooks.",

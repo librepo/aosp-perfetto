@@ -23,6 +23,7 @@
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
+#include <set>
 #include <vector>
 
 #include "perfetto/base/compiler.h"
@@ -70,9 +71,9 @@ class Client {
   // Returns a shared_ptr since that is how the client will ultimately be used,
   // and to take advantage of std::allocate_shared putting the object & the
   // control block in one block of memory.
-  static std::shared_ptr<Client> CreateAndHandshake(
-      base::UnixSocketRaw sock,
-      UnhookedAllocator<Client> unhooked_allocator);
+  static std::shared_ptr<Client> CreateAndHandshake(base::UnixSocketRaw sock,
+                                                    void* (*malloc_fn)(size_t),
+                                                    void (*free_fn)(void*));
 
   static base::Optional<base::UnixSocketRaw> ConnectToHeapprofd(
       const std::string& sock_name);
@@ -93,7 +94,9 @@ class Client {
 
   // Public for std::allocate_shared. Use CreateAndHandshake() to create
   // instances instead.
-  Client(base::UnixSocketRaw sock,
+  Client(void* (*const unhooked_malloc)(size_t),
+         void (*const unhooked_free)(void*),
+         base::UnixSocketRaw sock,
          ClientConfiguration client_config,
          SharedRingBuffer shmem,
          pid_t pid_at_creation,
@@ -113,6 +116,8 @@ class Client {
 
   bool IsPostFork();
 
+  void* (*const unhooked_malloc_)(size_t);
+  void (*const unhooked_free_)(void*);
 
   ClientConfiguration client_config_;
   uint64_t max_shmem_tries_;
@@ -131,6 +136,11 @@ class Client {
   const pid_t pid_at_creation_;
   bool detected_fork_ = false;
   bool postfork_return_value_ = false;
+
+  std::set<std::pair<uint32_t, uint64_t>,
+           std::less<std::pair<uint32_t, uint64_t>>,
+           UnhookedAllocator<std::pair<uint32_t, uint64_t>>>
+      sampled_allocations_;
 };
 
 }  // namespace profiling

@@ -45,6 +45,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "src/profiling/memory/sampler.h"
 #include "src/profiling/memory/scoped_spinlock.h"
+#include "src/profiling/memory/unhooked_allocator.h"
 #include "src/profiling/memory/wire_protocol.h"
 
 namespace perfetto {
@@ -157,9 +158,9 @@ base::Optional<base::UnixSocketRaw> Client::ConnectToHeapprofd(
 }
 
 // static
-std::shared_ptr<Client> Client::CreateAndHandshake(
-    base::UnixSocketRaw sock,
-    UnhookedAllocator<Client> unhooked_allocator) {
+std::shared_ptr<Client> Client::CreateAndHandshake(base::UnixSocketRaw sock,
+                                                   void* (*malloc_fn)(size_t),
+                                                   void (*free_fn)(void*)) {
   if (!sock) {
     PERFETTO_DFATAL_OR_ELOG("Socket not connected.");
     return nullptr;
@@ -251,23 +252,29 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
   }
 
   sock.SetBlocking(false);
+  UnhookedAllocator<Client> unhooked_allocator(malloc_fn, free_fn);
   // note: the shared_ptr will retain a copy of the unhooked_allocator
-  return std::allocate_shared<Client>(unhooked_allocator, std::move(sock),
-                                      client_config, std::move(shmem.value()),
-                                      getpid(), GetMainThreadStackRange());
+  return std::allocate_shared<Client>(
+      unhooked_allocator, malloc_fn, free_fn, std::move(sock), client_config,
+      std::move(shmem.value()), getpid(), GetMainThreadStackRange());
 }
 
-Client::Client(base::UnixSocketRaw sock,
+Client::Client(void* (*const unhooked_malloc)(size_t),
+               void (*const unhooked_free)(void*),
+               base::UnixSocketRaw sock,
                ClientConfiguration client_config,
                SharedRingBuffer shmem,
                pid_t pid_at_creation,
                StackRange main_thread_stack_range)
-    : client_config_(client_config),
+    : unhooked_malloc_(unhooked_malloc),
+      unhooked_free_(unhooked_free),
+      client_config_(client_config),
       max_shmem_tries_(GetMaxTries(client_config_)),
       sock_(std::move(sock)),
       main_thread_stack_range_(main_thread_stack_range),
       shmem_(std::move(shmem)),
-      pid_at_creation_(pid_at_creation) {}
+      pid_at_creation_(pid_at_creation),
+      sampled_allocations_({unhooked_malloc_, unhooked_free_}) {}
 
 Client::~Client() {
   // This is work-around for code like the following:
@@ -372,6 +379,8 @@ bool Client::RecordMalloc(uint32_t heap_id,
     return postfork_return_value_;
   }
 
+  sampled_allocations_.emplace(std::make_pair(heap_id, alloc_address));
+
   AllocMetadata metadata;
   const char* stackptr = reinterpret_cast<char*>(__builtin_frame_address(0));
   unwindstack::AsmGetRegs(metadata.register_data);
@@ -438,6 +447,10 @@ bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address) {
     return postfork_return_value_;
   }
 
+  auto it = sampled_allocations_.find(std::make_pair(heap_id, alloc_address));
+  if (it == sampled_allocations_.end())
+    return true;
+
   FreeEntry current_entry;
   current_entry.sequence_number =
       1 + sequence_number_[heap_id].fetch_add(1, std::memory_order_acq_rel);
@@ -452,6 +465,7 @@ bool Client::RecordFree(uint32_t heap_id, const uint64_t alloc_address) {
   int64_t bytes_free = SendWireMessageWithRetriesIfBlocking(msg);
   if (bytes_free == -1)
     return false;
+  sampled_allocations_.erase(it);
   // Seems like we are filling up the shmem with frees. Flush.
   if (static_cast<uint64_t>(bytes_free) < shmem_.size() / 2)
     return SendControlSocketByte();
