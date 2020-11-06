@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985a059a_f60c4b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T21:48:36Z",
+      "side": 1,
+      "message": "Very sorry for all the back and forth. I\u0027ve split the events into DisplayFrame and SurfaceFrame separately as per our email conversation and have verified with:\nplatform - https://googleplex-android-review.git.corp.google.com/c/platform/frameworks/native/+/12999209\ntrace_processor sample - https://android-review.googlesource.com/c/platform/external/perfetto/+/1490980\n\nThanks for patiently reviewing 😊",
+      "revId": "1e1aeb78109ab86c9dffbd9b23865509298e7bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
