@@ -58,6 +58,10 @@ class SliceTracker {
 
   void BeginFrameEvent(tables::GraphicsFrameSliceTable::Row row,
                        SetArgsCallback args_callback = SetArgsCallback());
+  void BeginFrameTimeline(tables::ExpectedFrameTimelineSliceTable::Row row,
+                          SetArgsCallback args_callback = SetArgsCallback());
+  void BeginFrameTimeline(tables::ActualFrameTimelineSliceTable::Row row,
+                          SetArgsCallback args_callback = SetArgsCallback());
 
   // virtual for testing
   virtual base::Optional<uint32_t> Scoped(
@@ -73,6 +77,9 @@ class SliceTracker {
 
   SliceId ScopedFrameEvent(const tables::GraphicsFrameSliceTable::Row& row,
                            SetArgsCallback args_callback = SetArgsCallback());
+
+  void ScopedFrameTimeline(const tables::ExpectedFrameTimelineSliceTable::Row& row);
+  void ScopedFrameTimeline(const tables::ActualFrameTimelineSliceTable::Row& row);
 
   // virtual for testing
   virtual base::Optional<uint32_t> End(
@@ -98,6 +105,11 @@ class SliceTracker {
       SetArgsCallback args_callback = SetArgsCallback());
 
   base::Optional<SliceId> EndFrameEvent(
+      int64_t ts,
+      TrackId track_id,
+      SetArgsCallback args_callback = SetArgsCallback());
+
+  base::Optional<SliceId> EndFrameTimeline(
       int64_t ts,
       TrackId track_id,
       SetArgsCallback args_callback = SetArgsCallback());
