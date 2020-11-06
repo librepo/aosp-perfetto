@@ -16,6 +16,29 @@
       "message": "oysteine: Please take a look. I copy/pasted the enum from the chromium repo, is this the right approach in this case?",
       "revId": "3a131cadfca6d805ef94981d582b9701d435ea04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df6057c_ef20e40f",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2020-11-06T19:24:31Z",
+      "side": 1,
+      "message": "Seems fine but maybe move the enum definition within the ChromeApplicationStateInfo message?",
+      "range": {
+        "startLine": 5621,
+        "startChar": 5,
+        "endLine": 5621,
+        "endChar": 27
+      },
+      "revId": "3a131cadfca6d805ef94981d582b9701d435ea04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
