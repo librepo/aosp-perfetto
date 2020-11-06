@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c6f01d_d3ea90ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2020-11-06T19:19:41Z",
+      "side": 1,
+      "message": "oysteine: Please take a look. I copy/pasted the enum from the chromium repo, is this the right approach in this case?",
+      "revId": "3a131cadfca6d805ef94981d582b9701d435ea04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
