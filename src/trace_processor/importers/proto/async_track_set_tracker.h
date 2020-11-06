@@ -79,6 +79,10 @@ class AsyncTrackSetTracker {
   // upid and name.
   TrackSetId InternAndroidSet(UniquePid, StringId name);
 
+  // Interns the expected and actual timeline tracks coming from FrameTimeline
+  // producer for the associated upid.
+  TrackSetId InternFrameTimelineSet(UniquePid, bool actual_timeline);
+
   // Starts a new slice on the given async track set which has the given cookie
   // and nesting behaviour.
   TrackId Begin(TrackSetId id,
@@ -99,8 +103,19 @@ class AsyncTrackSetTracker {
     }
   };
 
+  struct FrameTimelineTuple {
+    UniquePid upid;
+    bool actual_timeline;
+
+    friend bool operator<(const FrameTimelineTuple& l, const FrameTimelineTuple&) {
+      // Expected timeline should be put above actual timeline
+      return !l.actual_timeline;
+    }
+  };
+
   enum class TrackSetType {
     kAndroid,
+    kFrameTimeline,
   };
 
   struct TrackState {
@@ -114,6 +129,8 @@ class AsyncTrackSetTracker {
     union {
       // Only set when |type| == |TrackSetType::kAndroid|.
       AndroidTuple android_tuple;
+      // Only set when |type| == |TrackSetType::kFrameTimeline|.
+      FrameTimelineTuple frame_timeline_tuple;
     };
     std::vector<TrackState> tracks;
   };
@@ -124,7 +141,10 @@ class AsyncTrackSetTracker {
   uint32_t GetOrCreateEmptyTrack(TrackSet& set, int64_t cookie);
 
   std::map<AndroidTuple, TrackSetId> android_track_set_ids_;
+  std::map<FrameTimelineTuple, TrackSetId> frame_timeline_track_set_ids_;
   std::vector<TrackSet> track_sets_;
+  StringId expected_timeline_track_name_;
+  StringId actual_timeline_track_name_;
 
   TraceProcessorContext* const context_;
 };

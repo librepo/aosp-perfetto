@@ -23,7 +23,9 @@ namespace perfetto {
 namespace trace_processor {
 
 AsyncTrackSetTracker::AsyncTrackSetTracker(TraceProcessorContext* context)
-    : context_(context) {}
+    : expected_timeline_track_name_(context->storage->InternString("Expected Timeline")),
+      actual_timeline_track_name_(context->storage->InternString("Actual Timeline")),
+      context_(context) {}
 
 AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternAndroidSet(
     UniquePid upid,
@@ -41,6 +43,23 @@ AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternAndroidSet(
   set.type = TrackSetType::kAndroid;
   track_sets_.emplace_back(set);
   android_track_set_ids_[tuple] = id;
+  return id;
+}
+
+AsyncTrackSetTracker::TrackSetId AsyncTrackSetTracker::InternFrameTimelineSet(UniquePid upid, bool actual_timeline) {
+  FrameTimelineTuple tuple{upid, actual_timeline};
+
+  auto it = frame_timeline_track_set_ids_.find(tuple);
+  if (it != frame_timeline_track_set_ids_.end())
+    return it->second;
+
+  uint32_t id = static_cast<uint32_t>(track_sets_.size());
+
+  TrackSet set;
+  set.frame_timeline_tuple = tuple;
+  set.type = TrackSetType::kFrameTimeline;
+  track_sets_.emplace_back(set);
+  frame_timeline_track_set_ids_[tuple] = id;
   return id;
 }
 
@@ -65,7 +84,8 @@ TrackId AsyncTrackSetTracker::Begin(TrackSetId id,
       PERFETTO_DCHECK(it->nest_count <= 1);
       break;
     case NestingBehaviour::kUnnestable:
-      PERFETTO_DCHECK(it->nest_count == 0);
+      // Talk to lalit about this - PERFETTO_DCHECK(it->nest_count == 0);
+      PERFETTO_DCHECK(it->nest_count <= 1);
       break;
   }
   return it->id;
@@ -98,6 +118,10 @@ uint32_t AsyncTrackSetTracker::GetOrCreateEmptyTrack(TrackSet& set,
     case TrackSetType::kAndroid:
       state.id = context_->track_tracker->CreateAndroidAsyncTrack(
           set.android_tuple.name, set.android_tuple.upid);
+      break;
+    case TrackSetType::kFrameTimeline:
+      StringId track_name = set.frame_timeline_tuple.actual_timeline ? actual_timeline_track_name_ : expected_timeline_track_name_;
+      state.id = context_->track_tracker->CreateFrameTimelineAsyncTrack(track_name, set.frame_timeline_tuple.upid);
       break;
   }
 

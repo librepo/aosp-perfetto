@@ -74,6 +74,9 @@ class SliceTracker {
   SliceId ScopedFrameEvent(const tables::GraphicsFrameSliceTable::Row& row,
                            SetArgsCallback args_callback = SetArgsCallback());
 
+  void ScopedFrameTimeline(const tables::ExpectedFrameTimelineSliceTable::Row& row);
+  void ScopedFrameTimeline(const tables::ActualFrameTimelineSliceTable::Row& row);
+
   // virtual for testing
   virtual base::Optional<uint32_t> End(
       int64_t timestamp,
