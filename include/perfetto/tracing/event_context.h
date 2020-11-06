@@ -17,6 +17,8 @@
 #ifndef INCLUDE_PERFETTO_TRACING_EVENT_CONTEXT_H_
 #define INCLUDE_PERFETTO_TRACING_EVENT_CONTEXT_H_
 
+#include <type_traits>
+
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -48,7 +50,10 @@ class PERFETTO_EXPORT EventContext {
 
   ~EventContext();
 
-  protos::pbzero::TrackEvent* event() const { return event_; }
+  template <typename EventType = protos::pbzero::TrackEvent>
+  EventType* event() const {
+    return static_cast<EventType*>(event_);
+  }
 
  private:
   template <typename, size_t, typename, typename>
