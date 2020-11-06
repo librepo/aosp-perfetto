@@ -58,6 +58,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4944427_00397985",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e9ff67_c2c70bca",
+      "range": {
+        "startLine": 284,
+        "startChar": 5,
+        "endLine": 284,
+        "endChar": 38
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eff8ba4_bac8a89a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0dc6c3a_c2791255",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48503e46_6f0aa4e0",
@@ -71,6 +113,30 @@
       "writtenOn": "2020-11-05T09:18:43Z",
       "side": 1,
       "message": "I\u0027d move this up after SetOnStopCallback().",
+      "range": {
+        "startLine": 285,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 32
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b59b50_206d4f5a",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48503e46_6f0aa4e0",
       "range": {
         "startLine": 285,
         "startChar": 15,
@@ -130,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "720de30d_d4501702",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Ok, so I also have to update ChangeTracingSessionConfig definition in header file to get copy instead of shared ptr.",
+      "parentUuid": "f23880f8_6bc1d773",
+      "range": {
+        "startLine": 445,
+        "startChar": 7,
+        "endLine": 445,
+        "endChar": 17
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39bfa174_0cb88dc2",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 1
@@ -141,6 +231,30 @@
       "writtenOn": "2020-11-05T09:07:08Z",
       "side": 1,
       "message": "why this is not just const TraceConfig\u0026 ?",
+      "range": {
+        "startLine": 986,
+        "startChar": 15,
+        "endLine": 986,
+        "endChar": 25
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee71d6d_7deb9613",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39bfa174_0cb88dc2",
       "range": {
         "startLine": 986,
         "startChar": 15,
@@ -164,6 +278,24 @@
       "writtenOn": "2020-11-05T09:18:43Z",
       "side": 1,
       "message": "add above:\n  PERFETTO_DCHECK_THREAD(thread_checker_);",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6443401f_1cd631d2",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c165b4_eacc8845",
       "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -215,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5d0b05_5a819888",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cdd75c8_63f13583",
+      "range": {
+        "startLine": 995,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 69
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3abc806c_2b4f842f",
@@ -228,6 +384,30 @@
       "writtenOn": "2020-11-05T09:18:43Z",
       "side": 1,
       "message": "This check seems to be the wrong way around - We should support changing the config only while the session is active. That\u0027s how it\u0027s used by Chrome/DevTools and what the tracing service supports (it actually checks that it\u0027s started: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d805)\n\nSo, I\u0027d check here instead:\n  if (!consumer-\u003etrace_config_) {\n    // Changing the config is only supported for started sessions.\n    PERFETTO_ELOG(\"Must call Setup(config) and Start() first\");\n    return;\n  }",
+      "range": {
+        "startLine": 992,
+        "startChar": 2,
+        "endLine": 997,
+        "endChar": 3
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37e4b00_6ef5bf17",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3abc806c_2b4f842f",
       "range": {
         "startLine": 992,
         "startChar": 2,
@@ -278,6 +458,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e1b554_5bd95b55",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f37e322_bed037b7",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 999,
+        "endChar": 25
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf71e0b_fbcacbde",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c9d149_1f77fd1a",
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19df3a13_015675c9",
@@ -301,6 +523,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e976a52c_0eaad68f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19df3a13_015675c9",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 55
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a5c3675_0b3fe4d0",
@@ -314,6 +560,30 @@
       "writtenOn": "2020-11-05T09:18:43Z",
       "side": 1,
       "message": "no need to do this, the session should already be started",
+      "range": {
+        "startLine": 1003,
+        "startChar": 2,
+        "endLine": 1007,
+        "endChar": 3
+      },
+      "revId": "2935419dd65b1814340e695c80f5acc706dc309b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420c330f_3d64115b",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-06T11:29:48Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "9a5c3675_0b3fe4d0",
       "range": {
         "startLine": 1003,
         "startChar": 2,
