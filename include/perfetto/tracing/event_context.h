@@ -48,7 +48,10 @@ class PERFETTO_EXPORT EventContext {
 
   ~EventContext();
 
-  protos::pbzero::TrackEvent* event() const { return event_; }
+  template <typename EventType = protos::pbzero::TrackEvent>
+  EventType* event() const {
+    return static_cast<EventType*>(event_);
+  }
 
  private:
   template <typename, size_t, typename, typename>
