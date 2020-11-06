@@ -135,6 +135,18 @@ SliceId SliceTracker::ScopedFrameEvent(
   return id;
 }
 
+void SliceTracker::ScopedFrameTimeline(const tables::ExpectedFrameTimelineSliceTable::Row& row) {
+  PERFETTO_DCHECK(row.dur >= 0);
+
+  StartSlice(row.ts, TrackId(row.track_id), nullptr, nullptr);
+}
+
+void SliceTracker::ScopedFrameTimeline(const tables::ActualFrameTimelineSliceTable::Row& row) {
+  PERFETTO_DCHECK(row.dur >= 0);
+
+  StartSlice(row.ts, TrackId(row.track_id), nullptr, nullptr);
+}
+
 base::Optional<uint32_t> SliceTracker::End(int64_t timestamp,
                                            TrackId track_id,
                                            StringId category,
