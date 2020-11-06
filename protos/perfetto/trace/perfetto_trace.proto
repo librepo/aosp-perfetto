@@ -6615,8 +6615,8 @@ message MemoryTrackerSnapshot {
   // ProcessStats and SmapsPacket fields in trace packet with the same
   // timestamp.
   message ProcessSnapshot {
-    // Process ID of the process
-    optional uint64 pid = 1;
+    // Process IDof the process
+    optional int32 pid = 1;
 
     // Memory dumps are represented as a graph of memory nodes which contain
     // statistics. To avoid double counting the same memory across different
