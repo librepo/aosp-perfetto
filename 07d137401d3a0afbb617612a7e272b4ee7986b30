@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "07d137401d3a0afbb617612a7e272b4ee7986b30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc43628d_90b5dc78",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-06T16:44:16Z",
+      "side": 1,
+      "message": "nit: s/the frame is not visible/no frames are visible in the renderer/",
+      "range": {
+        "startLine": 24,
+        "startChar": 31,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "07d137401d3a0afbb617612a7e272b4ee7986b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192d6c2e_b96974e1",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-06T16:44:16Z",
+      "side": 1,
+      "message": "Could also add a link to third_party/blink/renderer/platform/scheduler/public/rail_mode_observer.h or thereabouts.",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "07d137401d3a0afbb617612a7e272b4ee7986b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
