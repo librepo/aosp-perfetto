@@ -291,6 +291,24 @@
       "parentUuid": "fa104982_4644dbcf",
       "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b218fa_39067655",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-06T01:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "118cedc2_a72fc66d",
+      "revId": "b12e361b3bcf8be4d956720b438a8e8bca6cdb62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
