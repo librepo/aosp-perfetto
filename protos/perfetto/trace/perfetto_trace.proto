@@ -5615,6 +5615,24 @@ message SourceLocation {
 
 // End of protos/perfetto/trace/track_event/source_location.proto
 
+// Begin of protos/perfetto/trace/track_event/chrome_application_state_info.proto
+
+// Taken from https://source.chromium.org/chromium/chromium/src/+/master:base/android/application_status_listener.h.
+enum ChromeApplicationState {
+  APPLICATION_STATE_UNKNOWN = 0;
+  APPLICATION_STATE_HAS_RUNNING_ACTIVITIES = 1;
+  APPLICATION_STATE_HAS_PAUSED_ACTIVITIES = 2;
+  APPLICATION_STATE_HAS_STOPPED_ACTIVITIES = 3;
+  APPLICATION_STATE_HAS_DESTROYED_ACTIVITIES = 4;
+};
+
+// Trace event arguments for application state changes.
+message ChromeApplicationStateInfo {
+  optional ChromeApplicationState application_state = 1;
+}
+
+// End of protos/perfetto/trace/track_event/chrome_application_state_info.proto
+
 // Begin of protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
 
 // Describes Chrome's Compositor scheduler's current state and associated
@@ -6200,7 +6218,7 @@ message TaskExecution {
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 13 (up to 15). Next id: 43.
+// Next reserved id: 13 (up to 15). Next id: 44.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -6333,6 +6351,7 @@ message TrackEvent {
   optional ChromeFrameReporter chrome_frame_reporter = 32;
   optional ChromeRendererSchedulerState chrome_renderer_scheduler_state = 40;
   optional ChromeWindowHandleEventInfo chrome_window_handle_event_info = 41;
+  optional ChromeApplicationStateInfo chrome_application_state_info = 43;
 
   // This field is used only if the source location represents the function that
   // executes during this event.
