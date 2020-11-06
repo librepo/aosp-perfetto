@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22457310_3413c85e",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-06T16:07:19Z",
+      "side": 1,
+      "message": "Added a full description of all the RAIL modes.",
+      "parentUuid": "cc2f630f_64a86517",
+      "range": {
+        "startLine": 26,
+        "startChar": 30,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "f512358e7383be8d1c0dbaf2233ca39af08633ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc2a7427_bc2614d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-06T13:17:03Z",
       "side": 1,
       "message": "These numbers don\u0027t need to be stable, right? If we later add foreground idle here is it fine to bump the others +1? Just wondering if the summary tables are persisting any of these.",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "f512358e7383be8d1c0dbaf2233ca39af08633ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f68c29a_f900746d",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-06T16:07:19Z",
+      "side": 1,
+      "message": "Yes this is just for generating the combined list by declaring the relative priority orders. The numbers are never persisted.\n\n I guess I could probably have used some kind of autoincrement thing here to avoid writing them out explicitly at all.",
+      "parentUuid": "dc2a7427_bc2614d8",
       "range": {
         "startLine": 27,
         "startChar": 26,
