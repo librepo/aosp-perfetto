@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "287b569a_7cca426f",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff950da_d80ae335",
+      "range": {
+        "startLine": 205,
+        "startChar": 11,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "700829bc_658933f2",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-03T14:39:19Z",
       "side": 1,
       "message": "Here and below: closingn the slice with a valid timestamp then resetting the dur below feels like a bit of a hack. Maybe we should have a \"InvalidateFrameEvent(TrackId)\" function which does as a package?",
+      "range": {
+        "startLine": 206,
+        "startChar": 46,
+        "endLine": 209,
+        "endChar": 44
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d129b457_3128d828",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700829bc_658933f2",
       "range": {
         "startLine": 206,
         "startChar": 46,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b8ee6c_f81b12f6",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dcccbe1_d40e4049",
+      "range": {
+        "startLine": 213,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 40
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff5be32_d37142f9",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-11-03T14:39:19Z",
       "side": 1,
       "message": "You can just Intern \"0\" which I think would make this code clearer.",
+      "range": {
+        "startLine": 220,
+        "startChar": 71,
+        "endLine": 222,
+        "endChar": 74
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2ee503_cf586c92",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff5be32_d37142f9",
       "range": {
         "startLine": 220,
         "startChar": 71,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b175f3_af72c138",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dacd0a3_eab94ae9",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 20
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea39603_029bc37c",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e25600a_8ae3dea6",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 20
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d0ffc8_278963e7",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb102be_c0e73c3c",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d0ffc8_278963e7",
+      "range": {
+        "startLine": 233,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 103
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e75cb590_0290e012",
@@ -192,6 +360,30 @@
       "writtenOn": "2020-11-03T14:39:19Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 317,
+        "startChar": 10,
+        "endLine": 324,
+        "endChar": 70
+      },
+      "revId": "9a272081473eff242747d89c66a9436b643c2516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fd6e4c_e22397b7",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-06T23:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75cb590_0290e012",
       "range": {
         "startLine": 317,
         "startChar": 10,
