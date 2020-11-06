@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "877c02ab_bed4c458",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e65bea1a_9a729d56",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ff2c0f_b169503a",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3ed3ff_05b275c4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a239b0e9_d2931b8e",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "If renamed, maybe call this jank_frames?",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9aee94b_411f06f6",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "this is actually a list of all frames within the CUJ not just the janky ones so I\u0027ll keep the name as frames for this field",
+      "parentUuid": "a239b0e9_d2931b8e",
       "range": {
         "startLine": 22,
         "startChar": 17,
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91eb2367_c2aad661",
+        "filename": "protos/perfetto/metrics/android/sysui_cuj_jank_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "same here - this is actually a list of all frames within the CUJ not just the janky ones so I\u0027ll keep the name as Frame",
+      "parentUuid": "d2963a8b_3e2edcec",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "843ba30f_4a17d130",
@@ -123,6 +219,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "Ideally we\u0027d have \"Android\" somewhere in the name as it\u0027s specific to Android.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 59
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec589fc7_99fb71ac",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "843ba30f_4a17d130",
       "range": {
         "startLine": 123,
         "startChar": 0,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0be119_9fe53a0d",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "removed the column as it was not used",
+      "parentUuid": "b8a4c24b_1c0cd490",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cbb4d7_6be9f43b",
@@ -169,6 +313,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "nit: USING (utid)",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900d9df4_2c86e9b0",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cbb4d7_6be9f43b",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19286a1_abc73ea8",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "212a5cd1_30c9bb08",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df6f4a2_42d0d1bf",
@@ -215,6 +407,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "nit: here and below would remove these empty lines.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3347435_15cb237a",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df6f4a2_42d0d1bf",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -271,6 +487,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90cb602_44c3e7b4",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83003617_8b9592be",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bc446e_2b0f8219",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9bf767_9e288304",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f62f203_2a05a328",
@@ -284,6 +548,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "Just \u003d here because there will just be 1 last_cuj",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccbb57b_9534ae0f",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f62f203_2a05a328",
       "range": {
         "startLine": 105,
         "startChar": 17,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac59df0_767b915b",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85c50cf_76444391",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3559eb89_e7b1bc9a",
@@ -330,6 +642,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 118,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea2433e_a3b71921",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "here we actually might have multiple render threads - see https://screenshot.googleplex.com/4iPxh3Vujpapjba",
+      "parentUuid": "3559eb89_e7b1bc9a",
       "range": {
         "startLine": 118,
         "startChar": 17,
@@ -363,6 +699,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c14adc_a96aacb6",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eba8763_483b7600",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9fe905e_7b7f4123",
@@ -376,6 +736,30 @@
       "writtenOn": "2020-11-05T17:18:43Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "508252b4ccd13afd559c4fec836625be203aa311",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd44eba_978d1cb5",
+        "filename": "src/trace_processor/metrics/android/sysui_cuj_jank_metrics.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-11-06T10:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9fe905e_7b7f4123",
       "range": {
         "startLine": 131,
         "startChar": 2,
