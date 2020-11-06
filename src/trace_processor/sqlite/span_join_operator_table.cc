@@ -66,6 +66,8 @@ inline std::string EscapedSqliteValueAsString(sqlite3_value* value) {
           reinterpret_cast<const char*>(sqlite3_value_text(value));
       return "'" + base::ReplaceAll(str, "'", "''") + "'";
     }
+    case SQLITE_NULL:
+      return "null";
     default:
       PERFETTO_FATAL("Unknown value type %d", sqlite3_value_type(value));
   }
