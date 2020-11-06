@@ -108,7 +108,8 @@ bool ForceForkPrivateDaemon() {
 }
 
 std::shared_ptr<perfetto::profiling::Client> CreateClientForCentralDaemon(
-    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
+    void* (*malloc_fn)(size_t),
+    void (*free_fn)(void*)) {
   PERFETTO_LOG("Constructing client for central daemon.");
   using perfetto::profiling::Client;
 
@@ -119,12 +120,13 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientForCentralDaemon(
                   perfetto::profiling::kHeapprofdSocketFile);
     return nullptr;
   }
-  return Client::CreateAndHandshake(std::move(sock.value()),
-                                    unhooked_allocator);
+  return Client::CreateAndHandshake(std::move(sock.value()), malloc_fn,
+                                    free_fn);
 }
 
 std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon(
-    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
+    void* (*malloc_fn)(size_t),
+    void (*free_fn)(void*)) {
   PERFETTO_LOG("Setting up fork mode profiling.");
   perfetto::base::UnixSocketRaw parent_sock;
   perfetto::base::UnixSocketRaw child_sock;
@@ -203,20 +205,20 @@ std::shared_ptr<perfetto::profiling::Client> CreateClientAndPrivateDaemon(
   }
 
   return perfetto::profiling::Client::CreateAndHandshake(std::move(parent_sock),
-                                                         unhooked_allocator);
+                                                         malloc_fn, free_fn);
 }
 
 }  // namespace
 
 void StartHeapprofdIfStatic() {}
 
-std::shared_ptr<Client> ConstructClient(
-    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
+std::shared_ptr<Client> ConstructClient(void* (*malloc_fn)(size_t),
+                                        void (*free_fn)(void*)) {
   std::shared_ptr<perfetto::profiling::Client> client;
   if (!ForceForkPrivateDaemon())
-    client = CreateClientForCentralDaemon(unhooked_allocator);
+    client = CreateClientForCentralDaemon(malloc_fn, free_fn);
   if (!client)
-    client = CreateClientAndPrivateDaemon(unhooked_allocator);
+    client = CreateClientAndPrivateDaemon(malloc_fn, free_fn);
   return client;
 }
 

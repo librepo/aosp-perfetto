@@ -27,8 +27,8 @@ namespace profiling {
 
 void StartHeapprofdIfStatic();
 
-std::shared_ptr<Client> ConstructClient(
-    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator);
+std::shared_ptr<Client> ConstructClient(void* (*malloc_fn)(size_t),
+                                        void (*free_fn)(void*));
 
 }  // namespace profiling
 }  // namespace perfetto
