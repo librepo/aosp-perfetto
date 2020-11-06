@@ -283,6 +283,8 @@ source_set("client") {
   sources = [
     "client.cc",
     "client.h",
+    "flat_hash_table.cc",
+    "flat_hash_table.h",
     "sampler.cc",
     "sampler.h",
   ]
@@ -306,6 +308,7 @@ perfetto_unittest_source_set("unittests") {
   sources = [
     "bookkeeping_unittest.cc",
     "client_unittest.cc",
+    "flat_hash_table_unittest.cc",
     "heapprofd_producer_unittest.cc",
     "page_idle_checker_unittest.cc",
     "parse_smaps_unittest.cc",
