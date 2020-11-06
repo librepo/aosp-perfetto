@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763e6770_e368253f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-06T12:27:14Z",
+      "side": 1,
+      "message": "Looks good!\n\nLet\u0027s add a test as well please. I think you can add to api_integrationtest.cc. You\u0027d probably have to  setup a session with a config first with a filter to exclude the test producer (see TraceConfig\u0027s producer_name_filter, e.g. specify some arbitrary producer name \"all_producers_excluded\" or similar), then ChangeTraceConfig() to a config that removes the producer_name_filter, write an event and verify that it makes it into the trace.",
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88096dce_bf07d4e7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-06T12:27:14Z",
+      "side": 1,
+      "message": "remove please 😊",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 69
+      },
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd32523_f1096ffb",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-06T12:27:14Z",
+      "side": 1,
+      "message": "This should probably become:\n\n  consumer-\u003etrace_config_ \u003d std::make_shared\u003cTraceConfig\u003e(trace_config);\n  if (consumer-\u003econnected_)\n    consumer-\u003eservice_-\u003eChangeTraceConfig(trace_config);\n\n(setting start_pending_ here doesn\u0027t make sense)",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 3
+      },
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
