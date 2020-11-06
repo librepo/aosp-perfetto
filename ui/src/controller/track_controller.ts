@@ -16,7 +16,7 @@ import {assertExists, assertTrue} from '../base/logging';
 import {Engine} from '../common/engine';
 import {Registry} from '../common/registry';
 import {TraceTime, TrackState} from '../common/state';
-import {toNs} from '../common/time';
+import {fromNs, toNs} from '../common/time';
 import {LIMIT, TrackData} from '../common/track_data';
 
 import {Controller} from './controller';
@@ -252,10 +252,15 @@ export abstract class TrackController<
         promise
             .then(() => {
               this.isSetup = true;
+              const resolution = visibleState.resolution;
+              // HACK!!!
+              const trunc =
+                  fromNs(Math.pow(2, Math.floor(Math.log2(toNs(resolution)))));
+
               return this.onBoundsChange(
                   visibleState.startSec - dur,
                   visibleState.endSec + dur,
-                  visibleState.resolution);
+                  trunc);
             })
             .then(data => {
               this.publish(data);
