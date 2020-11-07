@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae0a199_caf3af0f",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-07T02:06:03Z",
+      "side": 1,
+      "message": "nit: \u003d false\nSorry missed this last time.",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "ea85255d0bfa3d3ceab3ab8322c67150ef8111ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
