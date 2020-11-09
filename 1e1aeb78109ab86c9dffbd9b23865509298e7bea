@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d615e96_22c6dcab",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-09T19:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8098d5_72debf27",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "1e1aeb78109ab86c9dffbd9b23865509298e7bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8efc6331_dc539103",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-09T18:52:27Z",
       "side": 1,
       "message": "can you add a comment saying taht this is !\u003d DisplayFrame.token.\nInstead the way to join with DisplayFrame.token is via display_frame_token (maybe move it up, so they are next to each other and easier to spot)\ndon\u0027t worry if the IDs don\u0027t look monotonic, they don\u0027t have to be. it\u0027s fine to have\n\ntoken \u003d 1;\ndisplay_frame_token \u003d 12;\n\npresent_type \u003d 2;\n...\n\ndon\u0027t get too attached to keep ids in order, they wille ventually mess up over time ;)",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "1e1aeb78109ab86c9dffbd9b23865509298e7bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb8638f_8561e84a",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-11-09T19:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efc6331_dc539103",
       "range": {
         "startLine": 49,
         "startChar": 28,
