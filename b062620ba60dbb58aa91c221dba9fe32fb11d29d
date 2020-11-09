@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bb4017_e54129ca",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-09T12:41:33Z",
+      "side": 1,
+      "message": "nit: no need for {} for single-line if condition + body",
+      "range": {
+        "startLine": 1000,
+        "startChar": 28,
+        "endLine": 1000,
+        "endChar": 29
+      },
+      "revId": "b062620ba60dbb58aa91c221dba9fe32fb11d29d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
