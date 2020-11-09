@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aae3682_4443cd2b",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-09T15:51:47Z",
+      "side": 1,
+      "message": "Hmm, wouldn\u0027t it be better to put this into wherever we use this, rather than in here? Otherwise we risk forgetting about this, reusing the class as a generic TCP socket, and then having this option enabled bu accident.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 68
+      },
+      "revId": "1d532cbd0baab400b5de485f87fb68236ea0ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
