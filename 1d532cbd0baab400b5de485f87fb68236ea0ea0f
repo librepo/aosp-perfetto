@@ -22,6 +22,30 @@
       },
       "revId": "1d532cbd0baab400b5de485f87fb68236ea0ea0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa36be6_ed258938",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T15:55:12Z",
+      "side": 1,
+      "message": "TBH that was sort of my point. It\u0027s more likely that we want it everywhere by default. \ne.g. if one day we use this for some tracing-over-tcp (which is the only realistic future use case i can think about) we definitely want this there as well.",
+      "parentUuid": "8aae3682_4443cd2b",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 68
+      },
+      "revId": "1d532cbd0baab400b5de485f87fb68236ea0ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
