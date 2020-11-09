@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a982d201_89a4b55d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T23:25:16Z",
+      "side": 1,
+      "message": "(also +bypass presubmit as the failure is unrelated)",
+      "revId": "4bf3c0ed67bc6f4256dfe5412599e3aa7e250176",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
