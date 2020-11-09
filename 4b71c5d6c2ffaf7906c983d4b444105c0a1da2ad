@@ -16,6 +16,92 @@
       "message": "I\u0027m happy with this, but Sami or Primiano should have a look as well.\n\nIIRC we decided to start with a templated event\u003cChromeTrackEvent\u003e() and subsequently see about supporting EventContext subclasses/siblings in the macros.",
       "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01558ee7_3e7a53af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T14:48:10Z",
+      "side": 1,
+      "message": "Thanks, looks good. Left a couple of suggestions.",
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb9e594_94537e64",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T14:48:10Z",
+      "side": 1,
+      "message": "Mind adding a test for this in api_integrationtests?",
+      "range": {
+        "startLine": 53,
+        "startChar": 64,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462648f8_d6227c78",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T14:48:10Z",
+      "side": 1,
+      "message": "Should we also update this guide with an example for using this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fcc75f_e261f5ae",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T14:48:10Z",
+      "side": 1,
+      "message": "Can we add a static_assert(sizeof(EventType) \u003d\u003d protos::pbzero::TrackEvent, \"Event type must be binary-compatible with protos::pbzero::TrackEvent\"); ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
