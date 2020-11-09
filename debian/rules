@@ -1,6 +1,6 @@
 #!/usr/bin/make -f
 %:
-	dh $@
+	dh $@ --with sysuser
 
 override_dh_auto_configure:
 	tools/install-build-deps

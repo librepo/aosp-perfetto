@@ -1,5 +1,5 @@
 [Unit]
-Description=Perfetto probes daemon
+Description=Perfetto trace probes daemon
 
 [Service]
 ExecStart=/usr/sbin/traced_probes
