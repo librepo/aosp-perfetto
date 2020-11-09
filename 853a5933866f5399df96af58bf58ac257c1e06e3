@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea60049_00ba85ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-09T13:08:27Z",
+      "side": 1,
+      "message": "ptal, thanks! Much of the diff is swapping code between frontend/index and controller/index\nsince they\u0027ve traded places.",
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
