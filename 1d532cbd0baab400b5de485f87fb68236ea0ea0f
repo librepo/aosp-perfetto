@@ -46,6 +46,30 @@
       },
       "revId": "1d532cbd0baab400b5de485f87fb68236ea0ea0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac79df9f_fb536365",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-09T15:57:10Z",
+      "side": 1,
+      "message": "No strong opinion here. I would slightly prefer keeping this class clean of special non-nobrainers, but LGTM.",
+      "parentUuid": "9aa36be6_ed258938",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 68
+      },
+      "revId": "1d532cbd0baab400b5de485f87fb68236ea0ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
