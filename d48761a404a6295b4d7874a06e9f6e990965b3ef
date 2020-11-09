@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c924d15_6429de1b",
+        "filename": "debian/changelog",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T19:45:48Z",
+      "side": 1,
+      "message": "Good point, let\u0027s match the version number. I think eventually we want to autogenerate this from the main changelog too, but I\u0027ll just bump the number for now.\n\nThe semantic is that everything before the \"-\" should match the \"upstream\" version and the number after that is the package metadata rev for that version.",
+      "parentUuid": "cb1cbe0e_7fe7a7d5",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "d48761a404a6295b4d7874a06e9f6e990965b3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6268ae4c_237334e4",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-09T15:54:08Z",
       "side": 1,
       "message": "just traced? (not really strong about this, it\u0027s jsut that longer names tend to be truncated in ps output)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 15
+      },
+      "revId": "d48761a404a6295b4d7874a06e9f6e990965b3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5510c7_68a8a4b3",
+        "filename": "debian/sysuser",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T19:45:48Z",
+      "side": 1,
+      "message": "Works for me, done!",
+      "parentUuid": "6268ae4c_237334e4",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "815d61a0_74775262",
+        "filename": "debian/traced-probes.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T19:45:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3023b810_c3728c08",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 40
+      },
+      "revId": "d48761a404a6295b4d7874a06e9f6e990965b3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d807689_c06e14d7",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-11-09T15:54:08Z",
       "side": 1,
       "message": "maybe we should have also the capability groups like we do in CrOS and create:\n- traced (user and group) to run traced as that\n- traced-{consumer, producer} capability groups (like plugdev, audio, video, and the like) for the socket chown",
+      "range": {
+        "startLine": 5,
+        "startChar": 52,
+        "endLine": 5,
+        "endChar": 67
+      },
+      "revId": "d48761a404a6295b4d7874a06e9f6e990965b3ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a934fcf8_51f4d606",
+        "filename": "debian/traced.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-09T19:45:48Z",
+      "side": 1,
+      "message": "Yeah, good idea -- let\u0027s match CrOS here too. Done.",
+      "parentUuid": "9d807689_c06e14d7",
       "range": {
         "startLine": 5,
         "startChar": 52,
