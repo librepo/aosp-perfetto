@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fcc099_aa4ebdfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-09T07:39:23Z",
+      "side": 1,
+      "message": "I will add test in next patchset.",
+      "parentUuid": "763e6770_e368253f",
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88096dce_bf07d4e7",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03285bed_47b9ccf8",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-09T07:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88096dce_bf07d4e7",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 69
+      },
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd32523_f1096ffb",
@@ -54,6 +96,30 @@
       "writtenOn": "2020-11-06T12:27:14Z",
       "side": 1,
       "message": "This should probably become:\n\n  consumer-\u003etrace_config_ \u003d std::make_shared\u003cTraceConfig\u003e(trace_config);\n  if (consumer-\u003econnected_)\n    consumer-\u003eservice_-\u003eChangeTraceConfig(trace_config);\n\n(setting start_pending_ here doesn\u0027t make sense)",
+      "range": {
+        "startLine": 999,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 3
+      },
+      "revId": "f38ff5e1fc4079d5d3bd517853e560300afaec89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac635aee_25590b01",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1771889
+      },
+      "writtenOn": "2020-11-09T07:39:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd32523_f1096ffb",
       "range": {
         "startLine": 999,
         "startChar": 0,
