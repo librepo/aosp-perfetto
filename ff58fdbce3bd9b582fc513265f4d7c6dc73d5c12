@@ -16,6 +16,23 @@
       "message": "The perfetto failures seem to be because it doesn\u0027t understand this is part of a topic.",
       "revId": "ff58fdbce3bd9b582fc513265f4d7c6dc73d5c12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8a6b200_2a74589c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-09T10:57:51Z",
+      "side": 1,
+      "message": "LGTM. After submission, we need to update the libunwindstack we use for our out-of-tree builds to match this and resolve the Perfetto CI failure.",
+      "revId": "ff58fdbce3bd9b582fc513265f4d7c6dc73d5c12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
