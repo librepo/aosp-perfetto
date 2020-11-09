@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf1c27a_0931081b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T15:28:15Z",
+      "side": 1,
+      "message": "LGTM with Sami\u0027s comment addressed. I like the explicit and easy solution :)",
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb9e594_94537e64",
@@ -94,6 +111,30 @@
       "writtenOn": "2020-11-09T14:48:10Z",
       "side": 1,
       "message": "Can we add a static_assert(sizeof(EventType) \u003d\u003d protos::pbzero::TrackEvent, \"Event type must be binary-compatible with protos::pbzero::TrackEvent\"); ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bb8def_2667b5d3",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T15:28:15Z",
+      "side": 1,
+      "message": "+1. static_cast enforces it\u0027s a subclass but if the subclass has extra member fields it would deference invalid memory.\nThe union of static_cast + that static_assert should get us covered.\n( maybe comment the rationale. I am pretty sure we do that trick somewhere else).",
+      "parentUuid": "12fcc75f_e261f5ae",
       "range": {
         "startLine": 59,
         "startChar": 4,
