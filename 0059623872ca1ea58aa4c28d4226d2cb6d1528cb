@@ -39,6 +39,30 @@
       },
       "revId": "0059623872ca1ea58aa4c28d4226d2cb6d1528cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2828e36a_c2d2810f",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-09T11:08:20Z",
+      "side": 1,
+      "message": "Thanks for catching this. We can use \"traced-producer.sock\" to be more consistent with what it is named on Android and also the group \"traced-producer\" on CrOS.",
+      "parentUuid": "f255711a_69d45ea0",
+      "range": {
+        "startLine": 71,
+        "startChar": 49,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "0059623872ca1ea58aa4c28d4226d2cb6d1528cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
