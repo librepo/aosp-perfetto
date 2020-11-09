@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc28a3bb_a1206384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-09T12:44:27Z",
+      "side": 1,
+      "message": "I\u0027m happy with this, but Sami or Primiano should have a look as well.\n\nIIRC we decided to start with a templated event\u003cChromeTrackEvent\u003e() and subsequently see about supporting EventContext subclasses/siblings in the macros.",
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
