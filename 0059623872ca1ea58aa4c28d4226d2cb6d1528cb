@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23b8f4f_87f61a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T10:58:27Z",
+      "side": 1,
+      "message": "awesome. LGTM with a minor final comment.\nthanks!",
+      "revId": "0059623872ca1ea58aa4c28d4226d2cb6d1528cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f255711a_69d45ea0",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T10:58:27Z",
+      "side": 1,
+      "message": "nit: at this point the \"perfetto-\" part is redundant given the pranet directory is called \"perfetto/\"",
+      "range": {
+        "startLine": 71,
+        "startChar": 49,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "0059623872ca1ea58aa4c28d4226d2cb6d1528cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
