@@ -129,6 +129,7 @@ export class TraceController extends Controller<States> {
 
       case 'ready':
         // At this point we are ready to serve queries and handle tracks.
+        console.log('ready!!!!');
         const engine = assertExists(this.engine);
         assertTrue(engineCfg.ready);
         const childControllers: Children = [];
