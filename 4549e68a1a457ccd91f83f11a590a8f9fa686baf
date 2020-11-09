@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276969b3_98009c44",
+        "filename": "debian/traced.service",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-09T21:19:52Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be 0660? if everybody can write anyways, it does\u0027t make sense to have a capability group",
+      "range": {
+        "startLine": 6,
+        "startChar": 48,
+        "endLine": 6,
+        "endChar": 49
+      },
+      "revId": "4549e68a1a457ccd91f83f11a590a8f9fa686baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
