@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff354dea_c3f6de86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-09T13:12:03Z",
+      "side": 1,
+      "message": "nit: I think this isn\u0027t quite accurate anymore",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "e90ed526ede8e7e5f3480c4c2f32ebc4e9e4a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3356937f_7e86bd63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-09T13:12:03Z",
+      "side": 1,
+      "message": "lgtm 👍 Small nit on the commit message but otherwise looks great 😊",
+      "revId": "e90ed526ede8e7e5f3480c4c2f32ebc4e9e4a821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
