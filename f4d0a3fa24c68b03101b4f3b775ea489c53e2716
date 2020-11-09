@@ -39,6 +39,30 @@
       },
       "revId": "f4d0a3fa24c68b03101b4f3b775ea489c53e2716",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f572d7_6cb233c5",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-09T11:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889c0cd3_35144b6b",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 52
+      },
+      "revId": "f4d0a3fa24c68b03101b4f3b775ea489c53e2716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
