@@ -16,6 +16,69 @@
       "message": "ptal, thanks! Much of the diff is swapping code between frontend/index and controller/index\nsince they\u0027ve traded places.",
       "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6e0eaf_2d21d858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-10T09:05:26Z",
+      "side": 1,
+      "message": "Nice. overall lgtm % two open questions",
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c1d863_93b61cfa",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-10T09:05:26Z",
+      "side": 1,
+      "message": "out of curiosity why this? was it broken before?",
+      "range": {
+        "startLine": 775,
+        "startChar": 44,
+        "endLine": 775,
+        "endChar": 54
+      },
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd60808_0b447cb1",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-10T09:05:26Z",
+      "side": 1,
+      "message": "why this out of curiosity? doesn\u0027t globals.getCurResolution() take care of this rounding?",
+      "range": {
+        "startLine": 256,
+        "startChar": 20,
+        "endLine": 256,
+        "endChar": 37
+      },
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
