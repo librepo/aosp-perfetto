@@ -98,6 +98,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df60395c_2e77d5db",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-10T16:52:40Z",
+      "side": 1,
+      "message": "I want to do a big update of docs a bit later, filed a bug to track it: b/172906629",
+      "parentUuid": "462648f8_d6227c78",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12fcc75f_e261f5ae",
@@ -135,6 +159,30 @@
       "side": 1,
       "message": "+1. static_cast enforces it\u0027s a subclass but if the subclass has extra member fields it would deference invalid memory.\nThe union of static_cast + that static_assert should get us covered.\n( maybe comment the rationale. I am pretty sure we do that trick somewhere else).",
       "parentUuid": "12fcc75f_e261f5ae",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "4b71c5d6c2ffaf7906c983d4b444105c0a1da2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70d3e3b_1c1fdd2d",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-10T16:52:40Z",
+      "side": 1,
+      "message": "Good idea, added check and a comment about why that\u0027s needed",
+      "parentUuid": "d2bb8def_2667b5d3",
       "range": {
         "startLine": 59,
         "startChar": 4,
