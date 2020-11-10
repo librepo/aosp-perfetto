@@ -1688,6 +1688,50 @@ TEST_P(PerfettoApiTest, TrackEventScoped) {
                   "E", "B:test.TestEvent", "B:test.AnotherEvent", "E", "E"));
 }
 
+class TestTrackEvent : public protos::pbzero::TrackEvent {
+ public:
+  void set_extension_value(int value) { AppendTinyVarInt(10042, value); }
+};
+
+TEST_P(PerfettoApiTest, ExtensionClass) {
+  auto* tracing_session = NewTraceWithCategories({"test"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT("test", "TestEventWithExtensionArgs",
+              [&](perfetto::EventContext ctx) {
+                ctx->event<TestTrackEvent>().set_extension_value(42);
+              });
+
+  perfetto::TrackEvent::Flush();
+
+  std::vector<char> raw_trace = tracing_session->ReadTraceBlocking();
+  EXPECT_GE(raw_trace.size(), 0u);
+
+  int extension_field_no = 10042;
+  bool found_extension = false;
+  perfetto::protos::pbzero::Trace_Decoder trace(raw_trace.data(),
+                                                raw_trace.size());
+  for (const auto& packet : trace.packet()) {
+    perfetto::protos::pbzero::TracePacket_Decoder packet(packet.data(),
+                                                         packet.size());
+
+    if (!packet.has_track_event())
+      continue;
+
+    auto track_event = packet.track_event();
+    protozero::ProtoDecoder decoder(packet.begin(), packet.end());
+
+    for (protozero::Field f = decoder.ReadField(); f.valid();
+         f = decoder.ReadField()) {
+      if (f.id() == extension_field_no) {
+        found_extension = true;
+      }
+    }
+  }
+
+  EXPECT_TRUE(found_extension);
+}
+
 TEST_P(PerfettoApiTest, TrackEventInstant) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"test"});
