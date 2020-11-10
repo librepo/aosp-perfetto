@@ -46,6 +46,30 @@
       },
       "revId": "4549e68a1a457ccd91f83f11a590a8f9fa686baf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13b5b51_7e10c765",
+        "filename": "debian/traced.service",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-10T16:05:44Z",
+      "side": 1,
+      "message": "ack, agreed.",
+      "parentUuid": "1e1db172_8bc81ef3",
+      "range": {
+        "startLine": 6,
+        "startChar": 48,
+        "endLine": 6,
+        "endChar": 49
+      },
+      "revId": "4549e68a1a457ccd91f83f11a590a8f9fa686baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
