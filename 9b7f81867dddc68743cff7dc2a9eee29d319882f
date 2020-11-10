@@ -45,6 +45,30 @@
       },
       "revId": "9b7f81867dddc68743cff7dc2a9eee29d319882f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84111e25_3aa336a4",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-10T13:10:53Z",
+      "side": 0,
+      "message": "This is not an ABI. The client and the service need to be built from exactly the same change, otherwise things might not work.",
+      "parentUuid": "a9ba543b_7f3ba356",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "9b7f81867dddc68743cff7dc2a9eee29d319882f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
