@@ -22,6 +22,30 @@
       },
       "revId": "4549e68a1a457ccd91f83f11a590a8f9fa686baf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1db172_8bc81ef3",
+        "filename": "debian/traced.service",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-10T14:58:12Z",
+      "side": 1,
+      "message": "I think we should still let everyone write to the producer socket without needing to be in a specific group. Let\u0027s go with 0666 to allow that and remove the traced-producer role.",
+      "parentUuid": "276969b3_98009c44",
+      "range": {
+        "startLine": 6,
+        "startChar": 48,
+        "endLine": 6,
+        "endChar": 49
+      },
+      "revId": "4549e68a1a457ccd91f83f11a590a8f9fa686baf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
