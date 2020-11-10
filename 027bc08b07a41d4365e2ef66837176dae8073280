@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ce5b70_76384ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-10T14:00:05Z",
+      "side": 1,
+      "message": "Just confirmed with a 400MB trace: memory usage is halved (as expected) and there does not seem to be any meaningful difference in parsing time so landing this patch.",
+      "revId": "027bc08b07a41d4365e2ef66837176dae8073280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
