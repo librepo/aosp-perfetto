@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f164e0_848649ef",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-10T13:39:24Z",
+      "side": 1,
+      "message": "Yes it would. And hopefully if we ever changed how this class worked, ASAN + the test I wrote before should catch the use-after-free here.\n\nWould be better that way rather than silently leaking memory which is much harder to detect.",
+      "parentUuid": "02e4a455_20944e1b",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 65
+      },
+      "revId": "8bd7da555f9387062ff8731b9bf30bec7f341963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15cf1f4f_4c5f52a1",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-19T10:41:12Z",
       "side": 1,
       "message": "I presume this means you decided std::shared_ptr is low overhead enough to fit here? (as opposed to some custom single-thread refcounted pointer thing)",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "8bd7da555f9387062ff8731b9bf30bec7f341963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f787da13_9cec76f4",
+        "filename": "src/trace_processor/timestamped_trace_piece.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-10T13:39:24Z",
+      "side": 1,
+      "message": "I\u0027ve run some small tests and it seems fine. The invalidation happens frequently enough that memory will become a problem on larger traces but not frequent enough that we need to optimize to the shared_ptr level.\n\nI\u0027m currently collecting a really big trace to confirm this.",
+      "parentUuid": "15cf1f4f_4c5f52a1",
       "range": {
         "startLine": 58,
         "startChar": 7,
