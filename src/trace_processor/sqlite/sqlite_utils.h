@@ -84,8 +84,13 @@ inline std::string OpToString(int op) {
       return "<";
     case SQLITE_INDEX_CONSTRAINT_LIKE:
       return "like";
+    case SQLITE_INDEX_CONSTRAINT_ISNULL:
+      return "is";
+    case SQLITE_INDEX_CONSTRAINT_ISNOTNULL:
+      return "is not";
     default:
-      PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
+      PERFETTO_FATAL("Operator to string conversion not implemented for %d",
+                     op);
   }
 }
 

@@ -15,6 +15,8 @@
 --
 -- Priority order for RAIL modes where response has the highest priority and
 -- idle has the lowest.
+SELECT RUN_METRIC('chrome/animation.sql');
+
 CREATE TABLE IF NOT EXISTS rail_modes (
   mode TEXT UNIQUE,
   ordering INT,
