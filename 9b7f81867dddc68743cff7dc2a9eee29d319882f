@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac64995a_f5543965",
+        "filename": "protos/perfetto/config/profiling/heapprofd_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-10T13:05:38Z",
+      "side": 0,
+      "message": "nit: Maybe should receive 12 with a comment saying its deprecated idle_allocations.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 161,
+        "endChar": 38
+      },
+      "revId": "9b7f81867dddc68743cff7dc2a9eee29d319882f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ba543b_7f3ba356",
+        "filename": "src/profiling/memory/wire_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-10T13:05:38Z",
+      "side": 0,
+      "message": "Question about this, is this a stable API, or is it assumed that only the bundled heapprofd will work will system processes? What about the NDK changes?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "9b7f81867dddc68743cff7dc2a9eee29d319882f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
