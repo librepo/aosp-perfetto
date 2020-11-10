@@ -162,7 +162,7 @@ void QueryResultSerializer::SerializeBatch(std::vector<uint8_t>* buf) {
             static_cast<uint32_t>(strlen(value.string_value)) + 1;
         const char* str_begin = value.string_value;
         buf->insert(buf->end(), str_begin, str_begin + len_with_nul);
-        approx_batch_size += len_with_nul;
+        approx_batch_size += len_with_nul + 4;  // 4 is a guess on the preamble.
         break;
       }
       case SqlValue::Type::kBytes: {
