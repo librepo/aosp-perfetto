@@ -79,10 +79,17 @@ struct FtraceEventAndFieldId {
 // TODO(lalitm): going through this array is O(n) on a hot-path (see
 // ParseTypedFtraceToRaw). Consider changing this if we end up adding a lot of
 // events here.
-constexpr auto kKernelFunctionFields =
-    std::array<FtraceEventAndFieldId, 1>{{FtraceEventAndFieldId{
-        protos::pbzero::FtraceEvent::kSchedBlockedReasonFieldNumber,
-        protos::pbzero::SchedBlockedReasonFtraceEvent::kCallerFieldNumber}}};
+constexpr auto kKernelFunctionFields = std::array<FtraceEventAndFieldId, 3>{
+    {FtraceEventAndFieldId{
+         protos::pbzero::FtraceEvent::kSchedBlockedReasonFieldNumber,
+         protos::pbzero::SchedBlockedReasonFtraceEvent::kCallerFieldNumber},
+     FtraceEventAndFieldId{
+         protos::pbzero::FtraceEvent::kWorkqueueExecuteStartFieldNumber,
+         protos::pbzero::WorkqueueExecuteStartFtraceEvent::
+             kFunctionFieldNumber},
+     FtraceEventAndFieldId{
+         protos::pbzero::FtraceEvent::kWorkqueueQueueWorkFieldNumber,
+         protos::pbzero::WorkqueueQueueWorkFtraceEvent::kFunctionFieldNumber}}};
 
 }  // namespace
 
