@@ -16,6 +16,29 @@
       "message": "Lalit, PTAL",
       "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd91830_c501ced6",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-10T18:08:04Z",
+      "side": 1,
+      "message": "I switched this one around (seems to have been unused before), otherwise this is just moved into public.",
+      "range": {
+        "startLine": 131,
+        "startChar": 57,
+        "endLine": 131,
+        "endChar": 76
+      },
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
