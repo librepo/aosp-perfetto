@@ -39,6 +39,30 @@
       },
       "revId": "968041c19e2dcc66318ac76080eee050d7a9ebe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e3ede3_edbb9e01",
+        "filename": "src/profiling/symbolizer/BUILD.gn",
+        "patchSetId": 24
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-10T18:11:10Z",
+      "side": 1,
+      "message": "Thanks, sorry I haven\u0027t had time to look at this in a few days.",
+      "parentUuid": "0799a4a4_eb6f2e61",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "968041c19e2dcc66318ac76080eee050d7a9ebe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
