@@ -21,7 +21,9 @@
 #include <unistd.h>
 
 #include <atomic>
+#include <condition_variable>
 #include <iterator>
+#include <mutex>
 #include <thread>
 #include <vector>
 
@@ -31,14 +33,30 @@
 
 namespace {
 
+void EnabledCallback(void*, const AHeapProfileEnableCallbackInfo*);
+
 std::atomic<bool> done;
 std::atomic<uint64_t> allocs{0};
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wglobal-constructors"
-static uint32_t g_heap_id =
-    AHeapProfile_registerHeap(AHeapInfo_create("test_heap"));
+#pragma GCC diagnostic ignored "-Wexit-time-destructors"
+std::mutex g_wake_up_mutex;
+std::condition_variable g_wake_up_cv;
+bool g_enabled = false;
+
+uint32_t g_heap_id = AHeapProfile_registerHeap(
+    AHeapInfo_setEnabledCallback(AHeapInfo_create("test_heap"),
+                                 EnabledCallback,
+                                 nullptr));
+
 #pragma GCC diagnostic pop
+
+void EnabledCallback(void*, const AHeapProfileEnableCallbackInfo*) {
+  std::lock_guard<std::mutex> l(g_wake_up_mutex);
+  g_enabled = true;
+  g_wake_up_cv.notify_all();
+}
 
 void Thread(uint32_t thread_idx) {
   PERFETTO_CHECK(thread_idx < 1 << 24);
@@ -72,6 +90,9 @@ int main(int argc, char** argv) {
     PERFETTO_FATAL("Invalid runtime: %s", argv[2]);
   }
   PERFETTO_CHECK(runtime_ms > 0);
+
+  std::unique_lock<std::mutex> l(g_wake_up_mutex);
+  g_wake_up_cv.wait(l, [] { return g_enabled; });
 
   perfetto::base::TimeMillis end =
       perfetto::base::GetWallTimeMs() + perfetto::base::TimeMillis(runtime_ms);
