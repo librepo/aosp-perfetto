@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/mman.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -39,6 +40,7 @@
 #include "src/profiling/common/proc_utils.h"
 #include "src/profiling/memory/client.h"
 #include "src/profiling/memory/client_api_factory.h"
+#include "src/profiling/memory/flat_hash_table.h"
 #include "src/profiling/memory/scoped_spinlock.h"
 #include "src/profiling/memory/unhooked_allocator.h"
 #include "src/profiling/memory/wire_protocol.h"
@@ -56,6 +58,7 @@ struct AHeapInfo {
 
   // Internal fields.
   perfetto::profiling::Sampler sampler;
+  perfetto::profiling::FlatHashTable addr_table;
   std::atomic<bool> ready;
   std::atomic<bool> enabled;
 };
@@ -246,6 +249,15 @@ __attribute__((visibility("default"))) AHeapInfo* AHeapInfo_create(
 
   AHeapInfo& info = GetHeap(next_id);
   strncpy(info.heap_name, heap_name, sizeof(info.heap_name));
+  void* mem = mmap(nullptr, 16384 * sizeof(uint64_t), PROT_READ | PROT_WRITE,
+                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+  if (mem != MAP_FAILED) {
+    info.addr_table.Init(0, 1, reinterpret_cast<std::atomic<uint64_t>*>(mem),
+                         16384);
+  } else {
+    PERFETTO_PLOG("mmap");
+    info.addr_table.Poison();
+  }
   return &info;
 }
 
@@ -289,6 +301,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
   if (!heap.enabled.load(std::memory_order_acquire)) {
     return false;
   }
+
   size_t sampled_alloc_sz = 0;
   std::shared_ptr<perfetto::profiling::Client> client;
   {
@@ -311,6 +324,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
     client = *g_client_ptr;  // owning copy
   }                          // unlock
 
+  heap.addr_table.Add(id);
   if (!client->RecordMalloc(heap_id, sampled_alloc_sz, size, id)) {
     ShutdownLazy(client);
   }
@@ -319,7 +333,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
 
 __attribute__((visibility("default"))) bool
 AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
-  const AHeapInfo& heap = GetHeap(heap_id);
+  AHeapInfo& heap = GetHeap(heap_id);
   if (!heap.enabled.load(std::memory_order_acquire)) {
     return false;
   }
@@ -340,6 +354,7 @@ AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
     client = *g_client_ptr;  // owning copy
   }                          // unlock
 
+  heap.addr_table.Add(id);
   if (!client->RecordMalloc(heap_id, size, size, id)) {
     ShutdownLazy(client);
   }
@@ -349,8 +364,11 @@ AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
 __attribute__((visibility("default"))) void AHeapProfile_reportFree(
     uint32_t heap_id,
     uint64_t id) {
-  const AHeapInfo& heap = GetHeap(heap_id);
+  AHeapInfo& heap = GetHeap(heap_id);
   if (!heap.enabled.load(std::memory_order_acquire)) {
+    return;
+  }
+  if (!heap.addr_table.Delete(id)) {
     return;
   }
   std::shared_ptr<perfetto::profiling::Client> client;
@@ -440,6 +458,7 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
           heap.enabled_callback) {
         heap.enabled_callback(heap.enabled_callback_data, &session_info);
       }
+      heap.addr_table.Reset();
       heap.enabled.store(true, std::memory_order_release);
       client->RecordHeapName(i, &heap.heap_name[0]);
     } else if (heap.enabled.load(std::memory_order_acquire)) {
