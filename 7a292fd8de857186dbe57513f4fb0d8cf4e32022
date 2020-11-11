@@ -106,6 +106,41 @@
       "parentUuid": "4d0e13f7_1684ed5e",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f83293a_3ef7a490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T21:37:15Z",
+      "side": 1,
+      "message": "\u003e For any chrome target, //base depends on libperfetto directly.\n\naaaah that\u0027s the bit I was missing. That\u0027s fine then. the situation I described won\u0027t happen if base either depends (via gn) on libperfetto or doesn\u0027t depend at all (nor its sources do).\n\nOkay I see the proble now, you want to avoid statically linking protozero also into base, while base also depends on a dynamic library (libperfetto.so) that provides the same code.\n\nLGTM for now as its not as bad as i thought.\n\nMind adding a link to b/173041866 for posterity?\nAlso the cl description could be expanded a bit, it\u0027s very concise for the subtlety it introduces (at least you could have linked the base discussion doc).",
+      "parentUuid": "cd9f6104_29543ea6",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fe0661_be356de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T21:37:15Z",
+      "side": 1,
+      "message": "(See reply below)",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
