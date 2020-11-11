@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da0ec0f_9d9be378",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-11T12:04:53Z",
+      "side": 1,
+      "message": "Kind of, people used to call this then hold onto VisibleState and mutate it. It didn\u0027t used to be a problem because we postMessage everything (which causes copy) now we don\u0027t postMessage we need to explicitly clone here.",
+      "parentUuid": "43c1d863_93b61cfa",
+      "range": {
+        "startLine": 775,
+        "startChar": 44,
+        "endLine": 775,
+        "endChar": 54
+      },
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd60808_0b447cb1",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-10T09:05:26Z",
       "side": 1,
       "message": "why this out of curiosity? doesn\u0027t globals.getCurResolution() take care of this rounding?",
+      "range": {
+        "startLine": 256,
+        "startChar": 20,
+        "endLine": 256,
+        "endChar": 37
+      },
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25ae613_b8376223",
+        "filename": "ui/src/controller/track_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-11T12:04:53Z",
+      "side": 1,
+      "message": "We somehow end up here with resolution not being a power-of-two. I think it\u0027s to do with the initialization flow (e.g. now we see the value before the frontend has a chance to update it or something)",
+      "parentUuid": "0bd60808_0b447cb1",
       "range": {
         "startLine": 256,
         "startChar": 20,
