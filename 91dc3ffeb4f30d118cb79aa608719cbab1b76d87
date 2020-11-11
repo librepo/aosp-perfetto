@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d985858_e7ad9f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-11T14:28:12Z",
+      "side": 1,
+      "message": "Added a workaround for disconnecting, PTAL",
+      "revId": "91dc3ffeb4f30d118cb79aa608719cbab1b76d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
