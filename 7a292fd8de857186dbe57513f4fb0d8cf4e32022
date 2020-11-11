@@ -34,6 +34,24 @@
       "parentUuid": "b83a46db_3651b9f1",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fee23ad_436e7497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T19:50:26Z",
+      "side": 1,
+      "message": "you mean perfetto base or chromium base?\nperfetto base: really? How did it end up depending on protozero? (doesn\u0027t seem so from a cursory look)\nChrome base: it\u0027s a component already [1]\n\nSide question, why depends directly on protozero and not on libperfetto like everything else does? I don\u0027t remember how the base discussion ended up.\n\nThe problem I think it\u0027s going to happen here is that now you need to make sure that all the chromium targets !\u003d chrome that depend on base but not on content or services (the various tests, the various tools) manually depend on libprotozero. Which might raise a lot of eyebrows.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:ui/base/BUILD.gn;l\u003d83?q\u003df:base%2Fbuild\u0026ss\u003dchromium",
+      "parentUuid": "21cec01b_ee4208d0",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
