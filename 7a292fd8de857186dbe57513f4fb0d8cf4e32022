@@ -88,6 +88,24 @@
       "parentUuid": "23459a01_1911749c",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9f6104_29543ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T20:26:02Z",
+      "side": 1,
+      "message": "Aah, I think we solved that already :) https://docs.google.com/document/d/1UQ4Ez7B-TeowijOUuMXuoWj1amZcQ7E2abt3s4jaAEY/edit\n\ntl;dr, there\u0027s a gn flag that disables tracing support in //base. For any chrome target, //base depends on libperfetto directly. The protozero_library in //base would omit the dependency on the protozero target, but we would specify an additional dependency on the libperfetto component (which includes protozero in the current world where protozero is not a separate component).",
+      "parentUuid": "4d0e13f7_1684ed5e",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
