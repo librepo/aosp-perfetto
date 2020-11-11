@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98df5c6d_ecc52f49",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T11:23:47Z",
+      "side": 1,
+      "message": "I think this should be \u003e 0.",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
