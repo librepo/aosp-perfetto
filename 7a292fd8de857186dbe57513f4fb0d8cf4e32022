@@ -52,6 +52,24 @@
       "parentUuid": "21cec01b_ee4208d0",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23459a01_1911749c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T20:02:22Z",
+      "side": 1,
+      "message": "I mean perfetto base -- base doesn\u0027t depend on protozero, but protozero seems to depend on base. Because of ODR, base thus would also have to be a component because otherwise both libperfetto and libprotozero would include it.\n\nI don\u0027t follow your last paragraph though. Right now, everything in chromium depends only on libperfetto (which is the component), and nothing depends on anything else from perfetto directly. Now what is changing is that we have a protozero_library directly in chromium\u0027s //base, which (like everything else in chrome) cannot depend on anything else from perfetto except libperfetto. Or as you say, we start componentizing more of perfetto 😊",
+      "parentUuid": "6fee23ad_436e7497",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
