@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fdf6fb9_f01fb171",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T16:24:20Z",
+      "side": 1,
+      "message": "that rationale makes sense. you can leave it like this and add a comment.",
+      "parentUuid": "0250ce64_aa68eca0",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a77465_0041b410",
         "filename": "src/profiling/symbolizer/subprocess_posix.cc",
         "patchSetId": 25
