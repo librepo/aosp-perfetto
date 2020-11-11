@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab03e96_69773f9b",
+        "filename": "tools/multithreaded_alloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T13:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76d08631_91dfaabc",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "ff3de1386d19c4717e390e964a9c648322726879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc1517b_318d1b98",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-11T13:22:29Z",
       "side": 1,
       "message": "dito",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "ff3de1386d19c4717e390e964a9c648322726879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a0cb8e_bc519c36",
+        "filename": "tools/multithreaded_alloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T13:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc1517b_318d1b98",
       "range": {
         "startLine": 70,
         "startChar": 29,
