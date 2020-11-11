@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2918e96_05318617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-11T13:22:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ff3de1386d19c4717e390e964a9c648322726879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d08631_91dfaabc",
+        "filename": "tools/multithreaded_alloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-11T13:22:29Z",
+      "side": 1,
+      "message": "nit: strtoull if it can\u0027t be negative (or base::CStringToUInt64)",
+      "range": {
+        "startLine": 64,
+        "startChar": 29,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "ff3de1386d19c4717e390e964a9c648322726879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc1517b_318d1b98",
+        "filename": "tools/multithreaded_alloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-11T13:22:29Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 70,
+        "startChar": 29,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "ff3de1386d19c4717e390e964a9c648322726879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
