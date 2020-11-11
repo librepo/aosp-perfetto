@@ -16,6 +16,86 @@
       "message": "I think I might modify the power metrics to be parameterisable so they can apply the same CPU time/estimated power/actual power metrics to whatever categories we pass into them, but will do that in a follow-up.",
       "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1894ff61_9fec3766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-11T14:56:06Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8ec2db_99fc7758",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-11T14:56:06Z",
+      "side": 1,
+      "message": "Should we just merge this with the original rail mode sql? Having two separate ones around might just be more confusing, and I don\u0027t think anyone else than our team should be relying on this anyway.",
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98edfd1_00b0b21c",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-11T14:56:06Z",
+      "side": 1,
+      "message": "nit: I wonder if \"50e6\" and \"1000e6\" would make it easier to read these timestamps as 50ms and 1s -- WDYT?",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32db415_42c87943",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-11T14:56:06Z",
+      "side": 1,
+      "message": "Btw, this is only emitted on Android. Does this still do the right thing (i.e., not fail in a misleading way) when run on traces from other platforms?",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
