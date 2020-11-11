@@ -93,6 +93,30 @@
       },
       "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb781d05_50cea37a",
+        "filename": "src/profiling/symbolizer/subprocess_posix.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T16:23:36Z",
+      "side": 1,
+      "message": "int64_t is fine.",
+      "parentUuid": "fbebb948_18f33e05",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
