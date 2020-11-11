@@ -16,6 +16,24 @@
       "message": "Hmm not too opposed to this but it really feels there\u0027s a problem somewhere else at the build level (e.g. libprotozero needing to be a component?)",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cec01b_ee4208d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T18:06:47Z",
+      "side": 1,
+      "message": "Hm, then base needs to be a component too, since it\u0027s a dep of protozero :) It\u0027s similar to that bug I filed a while ago, where we discuss what would be required to make everything components in perfetto :P",
+      "parentUuid": "b83a46db_3651b9f1",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
