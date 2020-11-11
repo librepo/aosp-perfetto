@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0250ce64_aa68eca0",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-11T16:17:40Z",
+      "side": 1,
+      "message": "previous read logic was \u003e 1 because it reads a \\n character at the end\n  } while (rd \u003e 1);\nit uses reading a single new line character to signal the end of the read operation.\n\nI\u0027ll change this to \u003e 0, and add a conditional that if we read \\n\\n then we terminate, otherwise we could get into a state where we attempt to read from the pipe and we block on waiting for more data.",
+      "parentUuid": "98df5c6d_ecc52f49",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a77465_0041b410",
         "filename": "src/profiling/symbolizer/subprocess_posix.cc",
         "patchSetId": 25
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-11T11:26:16Z",
       "side": 1,
       "message": "Sorry for not realising sooner. This messes up error handling because you use size_t. These need to return ssize_t, so we can propagate errors.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbebb948_18f33e05",
+        "filename": "src/profiling/symbolizer/subprocess_posix.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-11T16:17:40Z",
+      "side": 1,
+      "message": "sssize_t is not defined on windows. I can change this to be int64_t? or in the head just #define ssize_t int64_t for windows..\n\nthoughts?",
+      "parentUuid": "65a77465_0041b410",
       "range": {
         "startLine": 57,
         "startChar": 0,
