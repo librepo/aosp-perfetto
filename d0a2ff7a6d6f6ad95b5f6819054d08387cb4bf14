@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb31091d_1ff71a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-11T11:49:11Z",
+      "side": 1,
+      "message": "Some small nits but LGTM otherwise",
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bfd91830_c501ced6",
         "filename": "src/trace_processor/db/column.h",
         "patchSetId": 1
@@ -36,6 +53,52 @@
         "startChar": 57,
         "endLine": 131,
         "endChar": 76
+      },
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7603c7_b478a767",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-11T11:49:11Z",
+      "side": 1,
+      "message": "Can we add a check here that counter_table.ts().IsSorted() as a sanity check?",
+      "range": {
+        "startLine": 1610,
+        "startChar": 44,
+        "endLine": 1611,
+        "endChar": 40
+      },
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709ee6b3_889aff23",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-11T11:49:11Z",
+      "side": 1,
+      "message": "nit: it-\u003eAsLong()",
+      "range": {
+        "startLine": 1620,
+        "startChar": 10,
+        "endLine": 1620,
+        "endChar": 26
       },
       "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
