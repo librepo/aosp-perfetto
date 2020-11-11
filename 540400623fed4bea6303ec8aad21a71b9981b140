@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "682675b7_2d396aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-11-11T21:15:36Z",
+      "side": 1,
+      "message": "altimin@: FYI, I\u0027m planning to refactor some of this code in a week to make the jump to slice feature work from the query page, in case you wanted to get this landed before having to rebase. ",
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5492e693_05b5039c",
