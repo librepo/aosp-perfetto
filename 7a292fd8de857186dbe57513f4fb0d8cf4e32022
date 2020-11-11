@@ -70,6 +70,24 @@
       "parentUuid": "6fee23ad_436e7497",
       "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0e13f7_1684ed5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T20:17:02Z",
+      "side": 1,
+      "message": "\u003e I mean perfetto base -- base doesn\u0027t depend on protozero, but protozero seems to depend on base. Because of ODR, base thus would also have to be a component because otherwise both libperfetto and libprotozero would include it.\n\nOh yeah totally.\n\n\n\u003e I don\u0027t follow your last paragraph though. Right now, everything in chromium depends only on libperfetto (which is the component), and nothing depends on anything else from perfetto directly. Now what is changing is that we have a protozero_library directly in chromium\u0027s //base, which (like everything else in chrome) cannot depend on anything else from perfetto except libperfetto. Or as you say, we start componentizing more of perfetto 😊\n\nSo the problem I see with this is the following:\nIIUC you will be in a state where base/something.cc will depend on a protozer_library. But the code generated in .pbzero.h  depends on protozero sources (e.g. Message::AppendBytes() and the like) \n Which means that any executable that depends on (chromium\u0027s) base need in some way to depend on perfetto/protozero/message.cc, otherwise you will get a link error \"undefined symbol perfetto::protozero::stuff\".\nFor chrome.exe, this will be solved because something else (e.g. content and many other things) will depend on libprotozero (component) which provides protozero/message.cc\n\nInsted my prediction is that other targets will fail linking, e.g. a completely random example: chrome_cleanup_tool depends on //base but not on content or services.\nSo chrome_cleanup_tool will depend on base.so, which will have a link-time dependency on protozero::Message, but nothing will have a dependency path between chrome_cleanup_tool and libprotozero (Because you usually get that via services/tracing elsewhere).\nSo chrome_cleanup_tool (And many other tools) will start failing linking (because they depend on base that has code that depend ons protozero, but they don\u0027t depend in any way on protozero, neither directly nor indirectly)\nThe way you\u0027ll have to fix this is by manually adding a dependency from chrome_cleanup_tool (And the various others) to libperfetto, which is going to be hard to explain, I think.\nOr maybe I am missing something else.",
+      "parentUuid": "23459a01_1911749c",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
