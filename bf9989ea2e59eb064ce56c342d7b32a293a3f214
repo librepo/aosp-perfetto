@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6072fdaa_5207084a",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T16:47:28Z",
+      "side": 1,
+      "message": "Thinking more, I don\u0027t think this is correct, at least on POSIX. I got confused because I thought this is a regular file, but with a pipe you cannot make assumptions on whether there is more data or not. It could just happen that the producer wrote it in chunks that make you read 1 byte, with more available still.",
+      "parentUuid": "9f43f4c3_7eb14e15",
+      "range": {
+        "startLine": 89,
+        "startChar": 46,
+        "endLine": 89,
+        "endChar": 51
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a77465_0041b410",
         "filename": "src/profiling/symbolizer/subprocess_posix.cc",
         "patchSetId": 25
