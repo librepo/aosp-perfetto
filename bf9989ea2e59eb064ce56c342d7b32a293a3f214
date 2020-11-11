@@ -22,6 +22,29 @@
       },
       "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a77465_0041b410",
+        "filename": "src/profiling/symbolizer/subprocess_posix.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-11T11:26:16Z",
+      "side": 1,
+      "message": "Sorry for not realising sooner. This messes up error handling because you use size_t. These need to return ssize_t, so we can propagate errors.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "bf9989ea2e59eb064ce56c342d7b32a293a3f214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
