@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e0ba41_6a41f76f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T17:20:17Z",
+      "side": 1,
+      "message": "lg % nit 😊",
+      "revId": "5ecd072d395dd1ab351cdbf6f055f0047ceb4bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af3c90b_5a332308",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T17:20:17Z",
+      "side": 1,
+      "message": "nit: .. ODR violations in case of component builds. The embedder (Chrome) is then responsible for adding the appropriate transitive dependency on protozero.",
+      "range": {
+        "startLine": 90,
+        "startChar": 28,
+        "endLine": 90,
+        "endChar": 29
+      },
+      "revId": "5ecd072d395dd1ab351cdbf6f055f0047ceb4bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
