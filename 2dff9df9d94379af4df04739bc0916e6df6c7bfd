@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144ed6f2_790162f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T16:52:11Z",
+      "side": 1,
+      "message": "Hmm maybe we should move this into the internal doc\n(I AM JOKING).\n\nThanks a lot for this. docs yay. LGTM % a small comment.\n\nOnce lands ping me and I can re-roll the updated docs.",
+      "revId": "2dff9df9d94379af4df04739bc0916e6df6c7bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33bdf0d_ab47abd8",
+        "filename": "docs/contributing/chrome-branches.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T16:52:11Z",
+      "side": 1,
+      "message": "uh why removing this?\nThis is auto-generated for all cls no?",
+      "range": {
+        "startLine": 54,
+        "startChar": 22,
+        "endLine": 54,
+        "endChar": 71
+      },
+      "revId": "2dff9df9d94379af4df04739bc0916e6df6c7bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
