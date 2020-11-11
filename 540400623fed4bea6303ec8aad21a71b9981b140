@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35682e3b_2e569ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2020-11-11T22:16:44Z",
+      "side": 1,
+      "message": "Thanks for the heads-up! Updated the patch — could you stamp it again, please?",
+      "parentUuid": "682675b7_2d396aeb",
+      "revId": "540400623fed4bea6303ec8aad21a71b9981b140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5492e693_05b5039c",
