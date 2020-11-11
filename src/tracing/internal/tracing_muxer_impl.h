@@ -143,6 +143,8 @@ class TracingMuxerImpl : public TracingMuxer {
   // otherwise.
   bool EnableDirectSMBPatchingForTesting(BackendType backend_type);
 
+  void DisableDisconnectCheckForTesting();
+
  private:
   // For each TracingBackend we create and register one ProducerImpl instance.
   // This talks to the producer-side of the service, gets start/stop requests
@@ -374,6 +376,10 @@ class TracingMuxerImpl : public TracingMuxer {
   std::vector<RegisteredBackend> backends_;
 
   std::atomic<TracingSessionGlobalID> next_tracing_session_id_{};
+
+  // Whether the check for too many disconnections should be performed.
+  // Have to be disabled for integration tests.
+  bool perform_disconnect_check_ = true;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };

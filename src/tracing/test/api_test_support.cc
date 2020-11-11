@@ -89,6 +89,12 @@ void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms,
                                            backend_type);
 }
 
+void DisableDisconnectCheck() {
+  auto* muxer = reinterpret_cast<perfetto::internal::TracingMuxerImpl*>(
+      perfetto::internal::TracingMuxer::Get());
+  muxer->DisableDisconnectCheckForTesting();
+}
+
 bool EnableDirectSMBPatching(BackendType backend_type) {
   auto* muxer = reinterpret_cast<perfetto::internal::TracingMuxerImpl*>(
       perfetto::internal::TracingMuxer::Get());
