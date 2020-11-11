@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67f43bf_18cb7432",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-11T14:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c7894e2_10d8ee73",
+      "range": {
+        "startLine": 1184,
+        "startChar": 35,
+        "endLine": 1184,
+        "endChar": 60
+      },
+      "revId": "851f3ee44a7114ac5ea7c1bca76b857051087e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13d39f3f_f091ac6e",
@@ -61,6 +85,30 @@
       "writtenOn": "2020-11-11T14:36:35Z",
       "side": 1,
       "message": "maybe s/DisconnectCheck/ReconnectLimit/g",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "851f3ee44a7114ac5ea7c1bca76b857051087e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d088ff3e_e7575541",
+        "filename": "src/tracing/test/api_test_support.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-11T14:48:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13d39f3f_f091ac6e",
       "range": {
         "startLine": 44,
         "startChar": 12,
