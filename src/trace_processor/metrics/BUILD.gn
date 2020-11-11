@@ -61,6 +61,7 @@ sql_files = [
   "chrome/chrome_thread_slice_with_cpu_time.sql",
   "chrome/cpu_time_by_rail_mode.sql",
   "chrome/estimated_power_by_rail_mode.sql",
+  "chrome/modified_rail_modes.sql",
   "chrome/rail_modes.sql",
   "chrome/scroll_jank.sql",
   "chrome/scroll_jank_cause.sql",
