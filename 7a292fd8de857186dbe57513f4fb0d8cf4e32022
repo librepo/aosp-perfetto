@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83a46db_3651b9f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-11T17:39:57Z",
+      "side": 1,
+      "message": "Hmm not too opposed to this but it really feels there\u0027s a problem somewhere else at the build level (e.g. libprotozero needing to be a component?)",
+      "revId": "7a292fd8de857186dbe57513f4fb0d8cf4e32022",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
