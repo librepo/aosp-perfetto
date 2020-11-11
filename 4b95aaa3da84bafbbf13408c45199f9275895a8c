@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0825fa_d718c45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-11T10:32:56Z",
+      "side": 1,
+      "message": "I think I might modify the power metrics to be parameterisable so they can apply the same CPU time/estimated power/actual power metrics to whatever categories we pass into them, but will do that in a follow-up.",
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
