@@ -59,6 +59,7 @@
 #include "protos/perfetto/trace/test_event.gen.h"
 #include "protos/perfetto/trace/test_event.pbzero.h"
 #include "protos/perfetto/trace/trace.gen.h"
+#include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/chrome_process_descriptor.gen.h"
@@ -1686,6 +1687,58 @@ TEST_P(PerfettoApiTest, TrackEventScoped) {
       slices,
       ElementsAre("B:test.TestEventWithArgs", "E", "B:test.SingleLineTestEvent",
                   "E", "B:test.TestEvent", "B:test.AnotherEvent", "E", "E"));
+}
+
+// A class similar to what Protozero generates for extended message.
+class TestTrackEvent : public perfetto::protos::pbzero::TrackEvent {
+ public:
+  void set_extension_value(int value) {
+    // 9900-10000 is the range of extension field numbers reserved for testing.
+    AppendTinyVarInt(9901, value);
+  }
+};
+
+TEST_P(PerfettoApiTest, ExtensionClass) {
+  auto* tracing_session = NewTraceWithCategories({"test"});
+  tracing_session->get()->StartBlocking();
+
+  {
+    TRACE_EVENT("test", "TestEventWithExtensionArgs",
+                [&](perfetto::EventContext ctx) {
+                  ctx.event<TestTrackEvent>()->set_extension_value(42);
+                });
+  }
+
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  EXPECT_GE(raw_trace.size(), 0u);
+
+  int extension_field_no = 9901;
+  bool found_extension = false;
+  perfetto::protos::pbzero::Trace_Decoder trace(
+      reinterpret_cast<uint8_t*>(raw_trace.data()), raw_trace.size());
+
+  for (auto it = trace.packet(); it; ++it) {
+    perfetto::protos::pbzero::TracePacket_Decoder packet(it->data(),
+                                                         it->size());
+
+    if (!packet.has_track_event())
+      continue;
+
+    auto track_event = packet.track_event();
+    protozero::ProtoDecoder decoder(track_event.data, track_event.size);
+
+    for (protozero::Field f = decoder.ReadField(); f.valid();
+         f = decoder.ReadField()) {
+      if (f.id() == extension_field_no) {
+        found_extension = true;
+      }
+    }
+  }
+
+  EXPECT_TRUE(found_extension);
 }
 
 TEST_P(PerfettoApiTest, TrackEventInstant) {
