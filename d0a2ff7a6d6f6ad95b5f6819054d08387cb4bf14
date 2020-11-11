@@ -81,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "165beb84_ff0c811a",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T12:02:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7603c7_b478a767",
+      "range": {
+        "startLine": 1610,
+        "startChar": 44,
+        "endLine": 1611,
+        "endChar": 40
+      },
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709ee6b3_889aff23",
@@ -94,6 +118,30 @@
       "writtenOn": "2020-11-11T11:49:11Z",
       "side": 1,
       "message": "nit: it-\u003eAsLong()",
+      "range": {
+        "startLine": 1620,
+        "startChar": 10,
+        "endLine": 1620,
+        "endChar": 26
+      },
+      "revId": "d0a2ff7a6d6f6ad95b5f6819054d08387cb4bf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8aa43b_fab36d47",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1620,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-11T12:02:46Z",
+      "side": 1,
+      "message": "Done (operator-\u003e doesn\u0027t work, because it\u0027s not implemented -- and tricky to implement because it would have to return a pointer to a SqlValue, but we pass them by value almost everywhere)",
+      "parentUuid": "709ee6b3_889aff23",
       "range": {
         "startLine": 1620,
         "startChar": 10,
