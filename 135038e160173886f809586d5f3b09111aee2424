@@ -16,6 +16,23 @@
       "message": "WDYT about this vs purely positional args? (please read CL description)",
       "revId": "135038e160173886f809586d5f3b09111aee2424",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a0ad72_df43ac0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-12T22:59:49Z",
+      "side": 1,
+      "message": "maybe send a PSA on the ML to update depot tools\nit\u0027s supposed to auto update but never does it for me",
+      "revId": "135038e160173886f809586d5f3b09111aee2424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
