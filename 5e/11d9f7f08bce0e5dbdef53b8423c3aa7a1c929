@@ -1,0 +1,8 @@
+Code-Review+2: Andrew Shulaev <ddrone@google.com>
+Autosubmit+1: Andrew Shulaev <ddrone@google.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Thu, 12 Nov 2020 17:06:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1497442
+Project: platform/external/perfetto
+Branch: refs/heads/master
