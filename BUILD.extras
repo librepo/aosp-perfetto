@@ -31,6 +31,20 @@ perfetto_py_binary(
     python_version = "PY3",
 )
 
+perfetto_py_binary(
+    name = "gen_version_header_py",
+    srcs = [
+        "gn/write_version_header.py",
+    ],
+    main = "gn/write_version_header.py",
+    python_version = "PY3",
+)
+
+perfetto_cc_library(
+    name = "cc_version_header",
+    hdrs = ["perfetto_version.gen.h"],
+)
+
 perfetto_java_proto_library(
     name = "protos_perfetto_metrics_java",
     deps = [

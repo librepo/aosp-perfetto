@@ -1417,6 +1417,22 @@ cc_defaults {
   },
 }
 
+// GN: //gn:gen_version_header
+genrule {
+  name: "perfetto_gn_gen_version_header",
+  srcs: [
+    "CHANGELOG",
+  ],
+  cmd: "$(location gn/write_version_header.py) --cpp_out=$(out)",
+  out: [
+    "perfetto_version.gen.h",
+    "perfetto_version.ts",
+  ],
+  tool_files: [
+    "gn/write_version_header.py",
+  ],
+}
+
 // GN: //test:perfetto_gtest_logcat_printer
 cc_library_static {
   name: "perfetto_gtest_logcat_printer",
@@ -6194,6 +6210,7 @@ filegroup {
     "src/base/unix_task_runner.cc",
     "src/base/utils.cc",
     "src/base/uuid.cc",
+    "src/base/version.cc",
     "src/base/virtual_destructors.cc",
     "src/base/waitable_event.cc",
     "src/base/watchdog_posix.cc",

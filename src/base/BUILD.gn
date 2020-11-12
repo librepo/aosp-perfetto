@@ -38,6 +38,7 @@ perfetto_component("base") {
     "time.cc",
     "utils.cc",
     "uuid.cc",
+    "version.cc",
     "virtual_destructors.cc",
     "waitable_event.cc",
     "watchdog_posix.cc",
@@ -56,6 +57,10 @@ perfetto_component("base") {
 
   if (enable_perfetto_stderr_crash_dump) {
     deps += [ ":debug_crash_stack_trace" ]
+  }
+
+  if (enable_perfetto_version_gen) {
+    deps += [ "../../gn:gen_version_header" ]
   }
 }
 

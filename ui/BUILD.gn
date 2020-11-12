@@ -270,6 +270,7 @@ node_bin("transpile_all_ts") {
     ":dist_symlink",
     ":protos_to_ts",
     ":wasm_gen",
+    "../gn:gen_version_header",
   ]
   inputs = [ "tsconfig.json" ]
   outputs = [
