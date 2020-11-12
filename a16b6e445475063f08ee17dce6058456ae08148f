@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3102e14_690189f0",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-12T10:44:46Z",
+      "side": 1,
+      "message": "since you are here, calling this android-libbase might be nice. But also we crossed this point so no need to go there unless it\u0027s purely a search-replace",
+      "range": {
+        "startLine": 179,
+        "startChar": 27,
+        "endLine": 179,
+        "endChar": 34
+      },
+      "revId": "a16b6e445475063f08ee17dce6058456ae08148f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd02c2f_eaff2c48",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-12T10:44:46Z",
+      "side": 1,
+      "message": "ditto, android-libprocinfo",
+      "range": {
+        "startLine": 182,
+        "startChar": 27,
+        "endLine": 182,
+        "endChar": 38
+      },
+      "revId": "a16b6e445475063f08ee17dce6058456ae08148f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
