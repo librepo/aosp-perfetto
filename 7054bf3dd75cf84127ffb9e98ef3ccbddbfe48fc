@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb43b11_2e41a418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269255
+      },
+      "writtenOn": "2020-11-12T15:59:27Z",
+      "side": 1,
+      "message": "Can now no longer repro that bug, LGTM :)",
+      "revId": "7054bf3dd75cf84127ffb9e98ef3ccbddbfe48fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
