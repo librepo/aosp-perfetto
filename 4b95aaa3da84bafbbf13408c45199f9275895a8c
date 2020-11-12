@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032a73c6_7470f56b",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-12T16:40:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a8ec2db_99fc7758",
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b98edfd1_00b0b21c",
@@ -99,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b296dab9_f60fede1",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-12T16:40:58Z",
+      "side": 1,
+      "message": "I\u0027ve added a \"with const (vsync_padding, large_gap) ...\" to define them as constants with comments spelling out the times in ms.\n\nAlso corrected the \"100000000\" times later on that were supposed to 50000000.",
+      "parentUuid": "7eef4b12_09c3b6c4",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b32db415_42c87943",
@@ -136,6 +178,30 @@
       "side": 1,
       "message": "if it\u0027s only emitted on Android, then you would get 0 animation slices. That would mean all RAIL mode animation was interpreted as foreground_idle. I guess that\u0027s bad...",
       "parentUuid": "b32db415_42c87943",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 21
+      },
+      "revId": "4b95aaa3da84bafbbf13408c45199f9275895a8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b298c265_0ce3656c",
+        "filename": "src/trace_processor/metrics/chrome/modified_rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-12T16:40:58Z",
+      "side": 1,
+      "message": "This query isn\u0027t yet used by anything on the dashboard so I\u0027ll add something later ensures the output table is empty when the trace categories/platform are unsuitable. Tracked in b/173094735",
+      "parentUuid": "09dad48a_8fa0b09b",
       "range": {
         "startLine": 35,
         "startChar": 16,
