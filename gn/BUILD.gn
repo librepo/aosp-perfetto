@@ -374,3 +374,35 @@ if (enable_perfetto_fuzzers && use_libfuzzer) {
     public_deps = [ "//buildtools:libfuzzer" ]
   }
 }
+
+# This action generates a perfetto_version.gen.h which contains the git SHA1
+# of HEAD. The file can be included from C/C++ sources and exposes some
+# PERFETTO_VERSION_xxx() macros that contains the git revision and release
+# number from the CHANGELOG.
+if (enable_perfetto_version_gen) {
+  action("gen_version_header") {
+    script = "write_version_header.py"
+    generated_cpp_header = "${root_gen_dir}/perfetto_version.gen.h"
+    args = [
+      "--cpp_out",
+      rebase_path(generated_cpp_header, root_build_dir),
+    ]
+    inputs = [ "../CHANGELOG" ]  # TODO here if you change revision won't change
+    outputs = [ generated_cpp_header ]
+    public_configs = [ ":gen_include_path" ]
+
+    if (current_toolchain == host_toolchain) {
+      ui_out_dir = get_label_info("../ui", "target_out_dir")
+      generated_ts_header = "${ui_out_dir}/gen/perfetto_version.ts"
+      args += [
+        "--ts_out",
+        rebase_path(generated_ts_header, root_build_dir),
+      ]
+      outputs += [ generated_ts_header ]
+    }
+  }
+
+  config("gen_include_path") {
+    include_dirs = [ root_gen_dir ]
+  }
+}

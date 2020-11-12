@@ -28,6 +28,7 @@ import sys
 from compat import iteritems
 
 BUILDFLAGS_TARGET = '//gn:gen_buildflags'
+GEN_VERSION_TARGET = '//gn:gen_version_header'
 TARGET_TOOLCHAIN = '//gn/standalone/toolchain:gcc_like_host'
 HOST_TOOLCHAIN = '//gn/standalone/toolchain:gcc_like_host'
 LINKER_UNIT_TYPES = ('executable', 'shared_library', 'static_library')
@@ -386,7 +387,8 @@ class GnParser(object):
 
     # Don't descend further into third_party targets. Genrators are supposed
     # to either ignore them or route to other externally-provided targets.
-    if gn_target_name.startswith('//gn'):
+    if gn_target_name.startswith(
+        '//gn') and not gn_target_name.startswith(GEN_VERSION_TARGET):
       target.is_third_party_dep_ = True
       return target
 
