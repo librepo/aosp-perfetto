@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc24754_bafc5a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-12T15:05:17Z",
+      "side": 1,
+      "message": "This change breaks autoroller, can you PTAL into it?",
+      "revId": "cd3499443c99a478748f67989614006cad844de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
