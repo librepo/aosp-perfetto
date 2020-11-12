@@ -92,6 +92,7 @@ void HostImpl::OnNewIncomingConnection(
   clients_by_socket_[new_conn.get()] = client.get();
   client->id = client_id;
   client->sock = std::move(new_conn);
+  client->sock->SetTxTimeout(5000);
   clients_[client_id] = std::move(client);
 }
 
@@ -121,6 +122,8 @@ void HostImpl::OnDataAvailable(base::UnixSocket* sock) {
     if (!frame)
       break;
     OnReceivedFrame(client, *frame);
+    // if (PERFETTO_UNLIKELY(last_errno_ == EWOULD_BLOCK)) {
+    // OnDisconnect(client->sock.get()); client->sock->ShutDown()
   }
 }
 
@@ -236,7 +239,9 @@ void HostImpl::SendFrame(ClientConnection* client, const Frame& frame, int fd) {
   // socket buffer is full? We might want to either drop the request or throttle
   // the send and PostTask the reply later? Right now we are making Send()
   // blocking as a workaround. Propagate bakpressure to the caller instead.
+  PERFETTO_ELOG("Service sending");
   bool res = client->sock->Send(buf.data(), buf.size(), fd);
+  PERFETTO_ELOG("Service done sending");
   PERFETTO_CHECK(res || !client->sock->is_connected());
 }
 

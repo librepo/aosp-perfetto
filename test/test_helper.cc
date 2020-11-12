@@ -140,9 +140,11 @@ void TestHelper::ProduceStartupEventBatch(
 }
 
 void TestHelper::StartTracing(const TraceConfig& config,
-                              base::ScopedFile file) {
+                              base::ScopedFile file,
+                              std::string checkpoint_suffix) {
   trace_.clear();
-  on_stop_tracing_callback_ = CreateCheckpoint("stop.tracing");
+  on_stop_tracing_callback_ =
+      CreateCheckpoint(std::string("stop.tracing").append(checkpoint_suffix));
   endpoint_->EnableTracing(config, std::move(file));
 }
 
@@ -164,6 +166,10 @@ void TestHelper::ReadData(uint32_t read_count) {
   endpoint_->ReadBuffers();
 }
 
+void TestHelper::FreeBuffers() {
+  endpoint_->FreeBuffers();
+}
+
 void TestHelper::WaitForConsumerConnect() {
   RunUntilCheckpoint("consumer.connected." + std::to_string(cur_consumer_num_));
 }
@@ -176,8 +182,10 @@ void TestHelper::WaitForProducerEnabled() {
   RunUntilCheckpoint("producer.enabled");
 }
 
-void TestHelper::WaitForTracingDisabled(uint32_t timeout_ms) {
-  RunUntilCheckpoint("stop.tracing", timeout_ms);
+void TestHelper::WaitForTracingDisabled(uint32_t timeout_ms,
+                                        std::string checkpoint_suffix) {
+  RunUntilCheckpoint(std::string("stop.tracing").append(checkpoint_suffix),
+                     timeout_ms);
 }
 
 void TestHelper::WaitForReadData(uint32_t read_count, uint32_t timeout_ms) {
