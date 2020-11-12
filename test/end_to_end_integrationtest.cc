@@ -39,8 +39,10 @@
 #include "perfetto/tracing/core/tracing_service_state.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/utils.h"
+#include "src/ipc/client_impl.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/tracing/ipc/producer/producer_ipc_client_impl.h"
 #include "test/gtest_and_gmock.h"
 #include "test/test_helper.h"
 
@@ -53,6 +55,7 @@
 #include "protos/perfetto/trace/ftrace/ftrace_stats.gen.h"
 #include "protos/perfetto/trace/power/battery_counters.gen.h"
 #include "protos/perfetto/trace/test_event.gen.h"
+#include "protos/perfetto/trace/test_event.pbzero.h"
 #include "protos/perfetto/trace/trace.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -577,6 +580,133 @@ TEST_F(PerfettoTest, VeryLargePackets) {
     ASSERT_EQ(kMsgSize, msg_size);
     for (size_t i = 0; i < msg_size; i++)
       ASSERT_EQ(i < msg_size - 1 ? '.' : 0, packet.for_testing().str()[i]);
+  }
+}
+
+TEST_F(PerfettoTest, UnresponsiveProducer) {
+  class BadClientImpl : public ipc::ClientImpl {
+   public:
+    BadClientImpl(const char* socket_name, base::TaskRunner* runner)
+        : ClientImpl(socket_name, true, runner) {}
+    ~BadClientImpl() override {}
+
+    void OnDataAvailable(base::UnixSocket* sock) override {
+      if (should_read_data) {
+        ClientImpl::OnDataAvailable(sock);
+      }
+    }
+
+    void BecomeUnresponsive() { should_read_data = false; }
+
+   private:
+    bool should_read_data = true;
+  };
+
+  class BadProducer : public Producer {
+   public:
+    BadProducer(const char* socket_name, base::TaskRunner* runner)
+        : task_runner_(runner),
+          client_(new BadClientImpl(socket_name, runner)),
+          endpoint_(ProducerIPCClient::ConnectForTesting(
+              this,
+              "android.perfetto.bad_producer",
+              runner,
+              perfetto::TracingService::ProducerSMBScrapingMode::kEnabled,
+              0,
+              0,
+              nullptr,
+              nullptr,
+              std::unique_ptr<ipc::Client>(client_))) {
+      PERFETTO_CHECK(task_runner_);
+    }
+    ~BadProducer() override {}
+
+    void BecomeUnresponsive() { client_->BecomeUnresponsive(); }
+
+    // Producer Implementation
+    void OnConnect() override {
+      PERFETTO_ELOG("Yay!");
+      DataSourceDescriptor descriptor;
+      descriptor.set_name("android.perfetto.bad_producer");
+      endpoint_->RegisterDataSource(descriptor);
+    }
+    void OnDisconnect() override {
+      PERFETTO_FATAL("Disconnected unexpectedly");
+    }
+    void OnTracingSetup() override {}
+    void SetupDataSource(DataSourceInstanceID,
+                         const DataSourceConfig&) override {}
+    void StartDataSource(DataSourceInstanceID,
+                         const DataSourceConfig& config) override {
+      PERFETTO_ELOG("******************* StartDataSource ***********");
+      trace_writer_ = endpoint_->CreateTraceWriter(
+          static_cast<BufferID>(config.target_buffer()));
+      task_runner_->PostTask([this, config]() {
+        auto handle = trace_writer_->NewTracePacket();
+        handle->set_for_testing()->set_str("testing");
+      });
+    }
+    void StopDataSource(DataSourceInstanceID) override {
+      trace_writer_.reset();
+    }
+    void Flush(FlushRequestID flush_request_id,
+               const DataSourceInstanceID*,
+               size_t) override {
+      if (trace_writer_) {
+        trace_writer_->Flush();
+      }
+      endpoint_->NotifyFlushComplete(flush_request_id);
+    }
+    void ClearIncrementalState(const DataSourceInstanceID*, size_t) override {}
+
+   private:
+    base::TaskRunner* task_runner_ = nullptr;
+    BadClientImpl* client_ = nullptr;
+    std::unique_ptr<TraceWriter> trace_writer_;
+    std::unique_ptr<TracingService::ProducerEndpoint> endpoint_;
+  };
+
+  base::TestTaskRunner task_runner;
+
+  TestHelper helper(&task_runner);
+  helper.StartServiceIfRequired();
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  std::unique_ptr<BadProducer> producer(
+      new BadProducer(TestHelper::GetProducerSocketName(), &task_runner));
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(4096 * 10);
+  trace_config.set_duration_ms(500);
+  trace_config.set_flush_timeout_ms(600);
+  trace_config.set_data_source_stop_timeout_ms(600);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.bad_producer");
+  ds_config->set_target_buffer(0);
+
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData(/* read_count */ 0, /* timeout_ms */ 10000);
+
+  const auto& packets = helper.trace();
+  ASSERT_EQ(packets.size(), 1u);
+
+  ASSERT_TRUE(packets[0].has_for_testing());
+  ASSERT_EQ("testing", packets[0].for_testing().str());
+
+  helper.FreeBuffers();
+  PERFETTO_ELOG(
+      "*********************************** going unresponsive "
+      "*******************");
+  producer->BecomeUnresponsive();
+
+  for (int i = 0; i < 1000; i++) {
+    helper.StartTracing(trace_config, base::ScopedFile(), std::to_string(i));
+    helper.WaitForTracingDisabled(10000, std::to_string(i));
+    helper.FreeBuffers();
   }
 }
 
