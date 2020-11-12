@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7cac5f_e48c046b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-12T17:21:11Z",
+      "side": 1,
+      "message": "Florian: seems green, mind taking another look?",
+      "revId": "edddeded25c5186de09ca40cf24ee5b1bdc2343d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
