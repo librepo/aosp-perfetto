@@ -16,6 +16,24 @@
       "message": "This change breaks autoroller, can you PTAL into it?",
       "revId": "cd3499443c99a478748f67989614006cad844de6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f84015f_dda5ab98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-12T15:13:28Z",
+      "side": 1,
+      "message": "For the context: it looks like Mac builder tries to compile Linux-specific sources, resulting in build failure, https://ci.chromium.org/p/chromium/builders/try/mac-rel/530288?",
+      "parentUuid": "fbc24754_bafc5a78",
+      "revId": "cd3499443c99a478748f67989614006cad844de6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
