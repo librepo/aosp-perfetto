@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33376cb2_6b4e133e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-12T16:44:12Z",
+      "side": 1,
+      "message": "and this time I\u0027ve even uploaded patchset...",
+      "revId": "9a4c16caea941f2db8023081048c78aa5d23c25c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
