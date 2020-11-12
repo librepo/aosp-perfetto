@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d3adab_b1da8dfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-12T21:01:51Z",
+      "side": 1,
+      "message": "WDYT about this vs purely positional args? (please read CL description)",
+      "revId": "135038e160173886f809586d5f3b09111aee2424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
