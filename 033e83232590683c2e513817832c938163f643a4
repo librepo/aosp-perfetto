@@ -51,6 +51,24 @@
       "parentUuid": "c292a887_136adccb",
       "revId": "033e83232590683c2e513817832c938163f643a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c25d73_06bcd245",
+        "filename": "src/tracing/test/api_test_support.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-12T10:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357f6249_e7421ab4",
+      "revId": "033e83232590683c2e513817832c938163f643a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
