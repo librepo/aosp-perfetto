@@ -26,6 +26,9 @@
 #include "perfetto/ext/tracing/core/tracing_service.h"
 
 namespace perfetto {
+namespace ipc {
+class Client;
+}
 
 class Producer;
 
@@ -73,6 +76,18 @@ class PERFETTO_EXPORT ProducerIPCClient {
       std::unique_ptr<SharedMemory> shm = nullptr,
       std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr,
       ConnectionFlags = ConnectionFlags::kDefault);
+
+  static std::unique_ptr<TracingService::ProducerEndpoint> ConnectForTesting(
+      Producer*,
+      const std::string& producer_name,
+      base::TaskRunner*,
+      TracingService::ProducerSMBScrapingMode smb_scraping_mode =
+          TracingService::ProducerSMBScrapingMode::kDefault,
+      size_t shared_memory_size_hint_bytes = 0,
+      size_t shared_memory_page_size_hint_bytes = 0,
+      std::unique_ptr<SharedMemory> shm = nullptr,
+      std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr,
+      std::unique_ptr<ipc::Client> client = nullptr);
 
  protected:
   ProducerIPCClient() = delete;
