@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238591e7_f9fabc62",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-12T12:19:36Z",
+      "side": 1,
+      "message": "looks like chrome\u0027s ci doesn\u0027t like this [1]\n\nJust replace with std::atomic\u003cuint32_t\u003e\n\n[1] https://cr-buildbucket.appspot.com/build/8863837986058717056",
+      "range": {
+        "startLine": 382,
+        "startChar": 7,
+        "endLine": 382,
+        "endChar": 22
+      },
+      "revId": "295acad330e7386f9f3780efabb0e1d24633f47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
