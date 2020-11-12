@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d5b7b1_cbc423f9",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-12T12:27:40Z",
+      "side": 1,
+      "message": "nit: is this needed",
+      "range": {
+        "startLine": 89,
+        "startChar": 35,
+        "endLine": 89,
+        "endChar": 56
+      },
+      "revId": "798b615a2247e27a88feaeb3b06e5ba33dad7f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
