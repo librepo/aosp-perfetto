@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa9771b_fa584686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2020-11-12T14:37:21Z",
+      "side": 1,
+      "message": "Expanded comment in code and in commit message",
+      "revId": "292a92cdf5eb5829907fa1b41a2bdba899b9c83c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
