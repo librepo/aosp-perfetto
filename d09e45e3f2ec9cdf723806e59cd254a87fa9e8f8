@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "d09e45e3f2ec9cdf723806e59cd254a87fa9e8f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6988f8c_b353eb05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-13T12:50:41Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d09e45e3f2ec9cdf723806e59cd254a87fa9e8f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e01d70_175fb384",
+        "filename": "src/trace_processor/metrics/chrome/actual_power_by_category.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-13T12:50:41Z",
+      "side": 1,
+      "message": "Could we document the arguments to this metric somewhere at the top here? I tried looking for any existing practices but didn\u0027t really find anything.",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "d09e45e3f2ec9cdf723806e59cd254a87fa9e8f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
