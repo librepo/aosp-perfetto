@@ -23,6 +23,7 @@
 #include <memory>
 #include <string>
 
+#include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
@@ -150,7 +151,7 @@ class UnixSocketRaw {
 //                             | (failure or Shutdown())
 //                             V
 //                       OnDisconnect()
-class UnixSocket {
+class PERFETTO_EXPORT UnixSocket {
  public:
   class EventListener {
    public:
@@ -219,6 +220,12 @@ class UnixSocket {
                                                     TaskRunner*,
                                                     SockFamily,
                                                     SockType);
+  // Constructs a UnixSocket using the given connected socket.
+  static std::unique_ptr<UnixSocket> AdoptConnectedClient(ScopedFile,
+                                                          EventListener*,
+                                                          TaskRunner*,
+                                                          SockFamily,
+                                                          SockType);
 
   UnixSocket(const UnixSocket&) = delete;
   UnixSocket& operator=(const UnixSocket&) = delete;

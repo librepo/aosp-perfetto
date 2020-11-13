@@ -47,6 +47,9 @@ class Client {
   static std::unique_ptr<Client> CreateInstance(const char* socket_name,
                                                 bool socket_retry,
                                                 base::TaskRunner*);
+  static std::unique_ptr<Client> CreateInstance(base::ScopedFile fd,
+                                                bool socket_retry,
+                                                base::TaskRunner*);
   virtual ~Client();
 
   virtual void BindService(base::WeakPtr<ServiceProxy>) = 0;
