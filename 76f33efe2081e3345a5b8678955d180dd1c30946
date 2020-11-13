@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a048f5e_6215c65c",
+        "filename": "include/perfetto/ext/base/version.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-13T15:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36abc030_76a2b090",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eabf26b_7480748c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39d5560_4d9134f4",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-13T15:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eabf26b_7480748c",
+      "range": {
+        "startLine": 73,
+        "startChar": 71,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "227bf347_a8b3688c",
@@ -77,6 +125,24 @@
       "writtenOn": "2020-11-13T13:26:37Z",
       "side": 1,
       "message": "nit: #include \u003cstdio.h\u003e for snprintf",
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea5f1c3_b95f40ed",
+        "filename": "src/base/version.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-13T15:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "227bf347_a8b3688c",
       "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
