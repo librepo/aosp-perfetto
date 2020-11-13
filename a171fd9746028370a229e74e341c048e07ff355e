@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef88cc6_a5c66002",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-13T10:40:20Z",
+      "side": 1,
+      "message": "This passed CI when I modified the description, although it hasn\u0027t updated the Code-Review vote.",
+      "revId": "a171fd9746028370a229e74e341c048e07ff355e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
