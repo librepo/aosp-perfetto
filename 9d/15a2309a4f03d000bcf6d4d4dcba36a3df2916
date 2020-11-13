@@ -1,0 +1,7 @@
+Bypass-Presubmit+1: Colin Cross <ccross@android.com>
+Build-Cop-Override+1: Colin Cross <ccross@android.com>
+Submitted-by: Colin Cross <ccross@android.com>
+Submitted-at: Fri, 13 Nov 2020 22:51:34 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1499116
+Project: platform/external/perfetto
+Branch: refs/heads/master
