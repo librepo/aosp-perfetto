@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8770f9d_fa1032f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-13T12:39:47Z",
+      "side": 1,
+      "message": "LGTM looks great thanks!\n\nThe timeouts are unrelated flakes so bypassing presubmit.",
+      "revId": "5fc7ac1c52fa1308bf14869a325736ce4bed473e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
