@@ -61,7 +61,8 @@ class PERFETTO_EXPORT TracingMuxer {
   using DataSourceFactory = std::function<std::unique_ptr<DataSourceBase>()>;
   virtual bool RegisterDataSource(const DataSourceDescriptor&,
                                   DataSourceFactory,
-                                  DataSourceStaticState*) = 0;
+                                  DataSourceStaticState*,
+                                  bool is_interceptor) = 0;
 
   // It identifies the right backend and forwards the call to it.
   // The returned TraceWriter must be used within the same sequence (for most

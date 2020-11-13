@@ -146,6 +146,8 @@ struct DefaultDataSourceTraits {
            ds_tls->static_state->index == static_state->index);
     return ds_tls;
   }
+
+  static constexpr bool kIsInterceptor = false;
 };
 
 // Templated base class meant to be derived by embedders to create a custom data
@@ -401,8 +403,8 @@ class DataSource : public DataSourceBase {
     auto* tracing_impl = internal::TracingMuxer::Get();
     if (!tracing_impl)
       return false;
-    return tracing_impl->RegisterDataSource(descriptor, factory,
-                                            &static_state_);
+    return tracing_impl->RegisterDataSource(descriptor, factory, &static_state_,
+                                            DataSourceTraits::kIsInterceptor);
   }
 
  private:
