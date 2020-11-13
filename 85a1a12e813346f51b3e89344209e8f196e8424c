@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e869ab_e142eb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-13T20:39:39Z",
+      "side": 1,
+      "message": "Pascal, Joshua, forgot to CC you to this. Shouldn\u0027t break anything hopefully.\nThe major change is adding another entry to PERFETTO_CONFIG.deps called version_header.\nYou should be fine keeping that set to perfetto:cc_perfetto_version_header\".\nIf you start having any errors and can\u0027t figure out, just override the build config and set\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_VERSION_GEN() (0)\n\n",
+      "revId": "85a1a12e813346f51b3e89344209e8f196e8424c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
