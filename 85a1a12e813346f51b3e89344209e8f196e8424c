@@ -16,6 +16,23 @@
       "message": "Pascal, Joshua, forgot to CC you to this. Shouldn\u0027t break anything hopefully.\nThe major change is adding another entry to PERFETTO_CONFIG.deps called version_header.\nYou should be fine keeping that set to perfetto:cc_perfetto_version_header\".\nIf you start having any errors and can\u0027t figure out, just override the build config and set\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_VERSION_GEN() (0)\n\n",
       "revId": "85a1a12e813346f51b3e89344209e8f196e8424c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e18e81_befd1d4b",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 6275,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-13T22:26:40Z",
+      "side": 1,
+      "message": "You can\u0027t depend on .git/HEAD being present, the buildbots sometimes remove the .git directories when they are low on space, and some partners work with tarball trees that don\u0027t have .git directories.  For host tools, you can set `use_version_lib: true`, which will link in libbuildversion and allow you to call https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/libbuildversion/include/build/version.h;l\u003d25;drc\u003d86803cfe6e814d3699e842cfc41244cd9a6e0c30 to return the build number embedded in the binary.  You can then map from the build number back to the git shas using ab/.",
+      "revId": "85a1a12e813346f51b3e89344209e8f196e8424c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
