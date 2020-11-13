@@ -313,6 +313,7 @@ filegroup(
         "include/perfetto/ext/base/unix_task_runner.h",
         "include/perfetto/ext/base/utils.h",
         "include/perfetto/ext/base/uuid.h",
+        "include/perfetto/ext/base/version.h",
         "include/perfetto/ext/base/waitable_event.h",
         "include/perfetto/ext/base/watchdog.h",
         "include/perfetto/ext/base/watchdog_noop.h",
@@ -561,6 +562,7 @@ perfetto_cc_library(
         "src/base/unix_task_runner.cc",
         "src/base/utils.cc",
         "src/base/uuid.cc",
+        "src/base/version.cc",
         "src/base/virtual_destructors.cc",
         "src/base/waitable_event.cc",
         "src/base/watchdog_posix.cc",
@@ -568,6 +570,9 @@ perfetto_cc_library(
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
+    ],
+    deps = [
+        ":src_base_version_gen_h",
     ],
     linkstatic = True,
 )
@@ -583,6 +588,20 @@ perfetto_cc_library(
         ":include_perfetto_ext_base_base",
     ],
     linkstatic = True,
+)
+
+genrule(
+    name = "src_base_version_gen_h",
+    srcs = [
+        "CHANGELOG",
+    ],
+    outs = [
+        "perfetto_version.gen.h",
+    ],
+    cmd = "$(location gen_version_header_py) --cpp_out=$@",
+    exec_tools = [
+        ":gen_version_header_py",
+    ],
 )
 
 # GN target: //src/ipc:client
@@ -3402,6 +3421,20 @@ perfetto_py_binary(
     ],
     main = "tools/gen_cc_proto_descriptor.py",
     python_version = "PY3",
+)
+
+perfetto_py_binary(
+    name = "gen_version_header_py",
+    srcs = [
+        "gn/write_version_header.py",
+    ],
+    main = "gn/write_version_header.py",
+    python_version = "PY3",
+)
+
+perfetto_cc_library(
+    name = "cc_version_header",
+    hdrs = ["perfetto_version.gen.h"],
 )
 
 perfetto_java_proto_library(
