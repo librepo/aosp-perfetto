@@ -98,7 +98,8 @@ class TracingMuxerImpl : public TracingMuxer {
   // TracingMuxer implementation.
   bool RegisterDataSource(const DataSourceDescriptor&,
                           DataSourceFactory,
-                          DataSourceStaticState*) override;
+                          DataSourceStaticState*,
+                          bool is_interceptor) override;
   std::unique_ptr<TraceWriterBase> CreateTraceWriter(
       DataSourceState*,
       BufferExhaustedPolicy buffer_exhausted_policy) override;
@@ -337,6 +338,7 @@ class TracingMuxerImpl : public TracingMuxer {
     DataSourceDescriptor descriptor;
     DataSourceFactory factory{};
     DataSourceStaticState* static_state = nullptr;
+    bool is_interceptor = false;
   };
 
   struct RegisteredBackend {

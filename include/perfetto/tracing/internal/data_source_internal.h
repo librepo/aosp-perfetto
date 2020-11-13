@@ -60,6 +60,8 @@ struct DataSourceState {
   // doing extra pointr arithmetic.
   bool trace_lambda_enabled = false;
 
+  bool is_intercepted = false;
+
   // The central buffer id that all TraceWriter(s) created by this data source
   // must target.
   BufferId buffer_id = 0;

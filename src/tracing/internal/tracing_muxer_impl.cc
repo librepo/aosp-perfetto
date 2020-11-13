@@ -41,6 +41,11 @@
 #include "perfetto/tracing/tracing.h"
 #include "perfetto/tracing/tracing_backend.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "protos/perfetto/trace/interned_data/interned_data.gen.h"
+#include "protos/perfetto/trace/trace_packet.gen.h"
+#include "protos/perfetto/trace/track_event/track_event.gen.h"
+
 namespace perfetto {
 namespace internal {
 
@@ -637,7 +642,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 bool TracingMuxerImpl::RegisterDataSource(
     const DataSourceDescriptor& descriptor,
     DataSourceFactory factory,
-    DataSourceStaticState* static_state) {
+    DataSourceStaticState* static_state,
+    bool is_interceptor) {
   // Ignore repeated registrations.
   if (static_state->index != kMaxDataSources)
     return true;
@@ -658,14 +664,16 @@ bool TracingMuxerImpl::RegisterDataSource(
 
   static_state->index = new_index;
 
-  task_runner_->PostTask([this, descriptor, factory, static_state] {
-    data_sources_.emplace_back();
-    RegisteredDataSource& rds = data_sources_.back();
-    rds.descriptor = descriptor;
-    rds.factory = factory;
-    rds.static_state = static_state;
-    UpdateDataSourcesOnAllBackends();
-  });
+  task_runner_->PostTask(
+      [this, descriptor, factory, static_state, is_interceptor] {
+        data_sources_.emplace_back();
+        RegisteredDataSource& rds = data_sources_.back();
+        rds.descriptor = descriptor;
+        rds.factory = factory;
+        rds.static_state = static_state;
+        rds.is_interceptor = is_interceptor;
+        UpdateDataSourcesOnAllBackends();
+      });
   return true;
 }
 
@@ -679,9 +687,20 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
                 cfg.name().c_str());
   uint64_t config_hash = ComputeConfigHash(cfg);
 
+  bool is_interceptor = false;
   for (const auto& rds : data_sources_) {
     if (rds.descriptor.name() != cfg.name())
       continue;
+    if (rds.is_interceptor) {
+      is_interceptor = true;
+      break;
+    }
+  }
+
+  for (const auto& rds : data_sources_) {
+    if (!is_interceptor && rds.descriptor.name() != cfg.name())
+      continue;
+    printf("try start %s\n", rds.descriptor.name().c_str());
     DataSourceStaticState& static_state = *rds.static_state;
 
     // If this data source is already active for this exact config, don't start
@@ -710,6 +729,10 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
       continue;
     }
 
+    if (is_interceptor) {
+      // TODO: Check with interceptor if it is interested in this instance.
+    }
+
     for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
       // Find a free slot.
       if (static_state.TryGet(i))
@@ -733,18 +756,24 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
       // This must be made at the end. See matching acquire-load in
       // DataSource::Trace().
       static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
+      printf("start inst %d\n", i);
 
       DataSourceBase::SetupArgs setup_args;
       setup_args.config = &cfg;
       setup_args.internal_instance_index = i;
       internal_state->data_source->OnSetup(setup_args);
-      return;
+      if (!is_interceptor)
+        return;
+      internal_state->is_intercepted = true;
+      break;
     }
-    PERFETTO_ELOG(
-        "Maximum number of data source instances exhausted. "
-        "Dropping data source %" PRIu64,
-        instance_id);
-    break;
+    if (!is_interceptor) {
+      PERFETTO_ELOG(
+          "Maximum number of data source instances exhausted. "
+          "Dropping data source %" PRIu64,
+          instance_id);
+      break;
+    }
   }
 }
 
@@ -753,6 +782,40 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
                                        DataSourceInstanceID instance_id) {
   PERFETTO_DLOG("Starting data source %" PRIu64, instance_id);
   PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  bool is_interceptor = false;
+  for (const auto& rds : data_sources_) {
+    DataSourceStaticState* static_state = rds.static_state;
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      auto* internal_state = static_state->TryGet(i);
+      if (internal_state && internal_state->backend_id == backend_id &&
+          internal_state->data_source_instance_id == instance_id &&
+          rds.is_interceptor) {
+        is_interceptor = true;
+        break;
+      }
+    }
+  }
+
+  if (is_interceptor) {
+    for (const auto& rds : data_sources_) {
+      DataSourceStaticState* static_state = rds.static_state;
+      for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+        auto* internal_state = static_state->TryGet(i);
+        if (internal_state && internal_state->backend_id == backend_id &&
+            internal_state->data_source_instance_id == instance_id) {
+          std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
+          // FIXME: Turn this off in OnStop.
+          DataSourceBase::StartArgs start_args{};
+          start_args.internal_instance_index = i;
+          internal_state->trace_lambda_enabled = true;
+          internal_state->data_source->OnStart(start_args);
+          break;
+        }
+      }
+    }
+    return;
+  }
 
   auto ds = FindDataSource(backend_id, instance_id);
   if (!ds) {
@@ -774,6 +837,19 @@ void TracingMuxerImpl::StopDataSource_AsyncBegin(
     DataSourceInstanceID instance_id) {
   PERFETTO_DLOG("Stopping data source %" PRIu64, instance_id);
   PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  for (const auto& rds : data_sources_) {
+    DataSourceStaticState* static_state = rds.static_state;
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      auto* internal_state = static_state->TryGet(i);
+      if (internal_state && internal_state->backend_id == backend_id &&
+          internal_state->data_source_instance_id == instance_id &&
+          rds.is_interceptor) {
+        StopDataSource_AsyncEnd(backend_id, instance_id);
+        return;
+      }
+    }
+  }
 
   auto ds = FindDataSource(backend_id, instance_id);
   if (!ds) {
@@ -1213,10 +1289,71 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::FindDataSource(
   return FindDataSourceRes();
 }
 
+class HeapTraceWriter : public TraceWriterBase {
+ public:
+  ~HeapTraceWriter() override;
+
+  protozero::MessageHandle<protos::pbzero::TracePacket> NewTracePacket()
+      override;
+  void Flush(std::function<void()> callback = {}) override;
+  uint64_t written() const override;
+
+ private:
+  protozero::HeapBuffered<protos::pbzero::TracePacket> cur_packet_;
+
+  std::map<size_t, std::string> event_names_;
+};
+
+HeapTraceWriter::~HeapTraceWriter() {
+  Flush();
+}
+
+protozero::MessageHandle<protos::pbzero::TracePacket>
+HeapTraceWriter::NewTracePacket() {
+  Flush();
+  return TraceWriter::TracePacketHandle(cur_packet_.get());
+}
+
+void HeapTraceWriter::Flush(std::function<void()> callback) {
+  if (!cur_packet_.empty()) {
+    // TODO: Call into interceptor (but which one?)
+    auto data = cur_packet_.SerializeAsString();
+    printf("serialized bytes: %zu\n", data.size());
+    for (size_t i = 0; i < data.size(); i++)
+      printf("%02X ", static_cast<uint8_t>(data[i]));
+    printf("\n");
+    perfetto::protos::gen::TracePacket parsed_packet;
+    printf("parse: %d\n", parsed_packet.ParseFromString(data));
+    if (parsed_packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+      event_names_.clear();
+    }
+    for (const auto& entry : parsed_packet.interned_data().event_names()) {
+      event_names_[entry.iid()] = entry.name();
+    }
+    if (parsed_packet.has_track_event()) {
+      size_t name_iid = parsed_packet.track_event().name_iid();
+      printf("event: %s\n", event_names_[name_iid].c_str());
+    }
+    cur_packet_.Reset();
+  }
+  if (callback)
+    callback();
+}
+
+uint64_t HeapTraceWriter::written() const {
+  // FIXME
+  return 0;
+}
+
 // Can be called from any thread.
 std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
     DataSourceState* data_source,
     BufferExhaustedPolicy buffer_exhausted_policy) {
+  printf("creating tw: %d\n", data_source->is_intercepted);
+  if (data_source->is_intercepted) {
+    return std::unique_ptr<HeapTraceWriter>(new HeapTraceWriter());
+  }
   ProducerImpl* producer = backends_[data_source->backend_id].producer.get();
   // Atomically load the current service endpoint. We keep the pointer as a
   // shared pointer on the stack to guard against it from being concurrently

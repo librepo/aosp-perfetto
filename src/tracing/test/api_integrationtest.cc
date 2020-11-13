@@ -257,7 +257,8 @@ class MockTracingMuxer : public perfetto::internal::TracingMuxer {
   bool RegisterDataSource(
       const perfetto::DataSourceDescriptor& dsd,
       DataSourceFactory,
-      perfetto::internal::DataSourceStaticState* static_state) override {
+      perfetto::internal::DataSourceStaticState* static_state,
+      bool /*is_interceptor*/) override {
     data_sources.emplace_back(DataSource{dsd, static_state});
     return true;
   }
@@ -617,6 +618,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
 PerfettoApiTest* PerfettoApiTest::instance;
 
 void MockDataSource::OnSetup(const SetupArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_EQ(handle_, nullptr);
   auto it = PerfettoApiTest::instance->data_sources_.find(args.config->name());
 
@@ -629,6 +632,8 @@ void MockDataSource::OnSetup(const SetupArgs& args) {
 }
 
 void MockDataSource::OnStart(const StartArgs&) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->on_start_callback)
     handle_->on_start_callback();
@@ -636,6 +641,8 @@ void MockDataSource::OnStart(const StartArgs&) {
 }
 
 void MockDataSource::OnStop(const StopArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->handle_stop_asynchronously)
     handle_->async_stop_closure = args.HandleStopAsynchronously();
@@ -2831,6 +2838,41 @@ TEST_P(PerfettoApiTest, CategoryEnabledState) {
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic_2"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED(dynamic));
+}
+
+struct InterceptorDataSourceTraits : public perfetto::DefaultDataSourceTraits {
+  static constexpr bool kIsInterceptor = true;
+};
+
+class InterceptorDataSource
+    : public perfetto::DataSource<InterceptorDataSource,
+                                  InterceptorDataSourceTraits> {
+ public:
+  void OnSetup(const SetupArgs&) override {}
+  void OnStart(const StartArgs&) override {}
+  void OnStop(const StopArgs&) override {}
+};
+
+TEST_P(PerfettoApiTest, TracePacketInterception) {
+  // Register a second data source to get a bit more coverage.
+  perfetto::DataSourceDescriptor dsd;
+  dsd.set_name("interceptor");
+  InterceptorDataSource::Register(dsd);
+  perfetto::test::SyncProducers();
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("interceptor");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  tracing_session->get()->StopBlocking();
 }
 
 struct BackendTypeAsString {
