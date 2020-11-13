@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815f91d0_862a744d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-13T13:26:37Z",
+      "side": 1,
+      "message": "nice! it will be so good to have the version in crash reports! lgtm % a few nits",
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36abc030_76a2b090",
+        "filename": "include/perfetto/ext/base/version.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-13T13:26:37Z",
+      "side": 1,
+      "message": "nit: not needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eabf26b_7480748c",
+        "filename": "src/base/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-13T13:26:37Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 71,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227bf347_a8b3688c",
+        "filename": "src/base/version.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-13T13:26:37Z",
+      "side": 1,
+      "message": "nit: #include \u003cstdio.h\u003e for snprintf",
+      "revId": "76f33efe2081e3345a5b8678955d180dd1c30946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
