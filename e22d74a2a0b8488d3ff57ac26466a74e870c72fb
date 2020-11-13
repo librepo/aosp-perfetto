@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80f537d_900de5c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-13T16:48:53Z",
+      "side": 1,
+      "message": "Only the changes in unix_socket.h \u0026 host_impl.cc are actual changes to this code.\n\nThe rest is just reshuffling to allow me to write the integration test.\n\nPTAL and let me know if you want me to explicitly plumb the error up rather than just rely on sock disconnect doing the right thing like it currently does.",
+      "revId": "e22d74a2a0b8488d3ff57ac26466a74e870c72fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
