@@ -192,10 +192,12 @@ class TestHelper : public Consumer {
 
   void ConnectConsumer();
   void StartTracing(const TraceConfig& config,
-                    base::ScopedFile = base::ScopedFile());
+                    base::ScopedFile = base::ScopedFile(),
+                    uint32_t start_count = 0);
   void DisableTracing();
   void FlushAndWait(uint32_t timeout_ms);
   void ReadData(uint32_t read_count = 0);
+  void FreeBuffers();
   void DetachConsumer(const std::string& key);
   bool AttachConsumer(const std::string& key);
   void CreateProducerProvidedSmb();
@@ -205,7 +207,8 @@ class TestHelper : public Consumer {
   void WaitForConsumerConnect();
   void WaitForProducerSetup();
   void WaitForProducerEnabled();
-  void WaitForTracingDisabled(uint32_t timeout_ms = kDefaultTestTimeoutMs);
+  void WaitForTracingDisabled(uint32_t timeout_ms = kDefaultTestTimeoutMs,
+                              uint32_t start_count = 0);
   void WaitForReadData(uint32_t read_count = 0,
                        uint32_t timeout_ms = kDefaultTestTimeoutMs);
   void SyncAndWaitProducer();
