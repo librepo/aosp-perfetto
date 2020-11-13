@@ -1,0 +1,9 @@
+Code-Review+2: Andrew Shulaev <ddrone@google.com>
+Autosubmit+1: Andrew Shulaev <ddrone@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Fri, 13 Nov 2020 10:37:29 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1498696
+Project: platform/external/perfetto
+Branch: refs/heads/master
