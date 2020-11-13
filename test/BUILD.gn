@@ -35,6 +35,7 @@ if (!build_with_chromium) {
       "../protos/perfetto/trace/power:cpp",
       "../src/base:base",
       "../src/base:test_support",
+      "../src/ipc:perfetto_ipc",
       "../src/traced/probes/ftrace",
     ]
 
