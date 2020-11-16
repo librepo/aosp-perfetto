@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2370ce_04370f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "As always, feel free to ignore overly nitty nits.",
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2d1f66_05d5ac63",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "nit: leftover from a previous iteration?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e028a2d_e9abfede",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "optional nit: a more verbose arg name could help readability here. Also, as it\u0027s only invoked once, having a longer name is not a big penalty. I\u0027d propose |guardrail_hit_callback|, or similar.",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ad41b5_b354818c",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "nit: mismatch between comment and code?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b472e75_c0b43218",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "design question: is there a reason this guardrail is keeping the /proc/self/stat fd as state, while the memory guardrail reopens /proc/self/status on every check? It might be a consequence of what the existing proc status utils do, but it still looks odd when both of these guardrails are put into the same file.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9784751f_988b7a1a",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "nit: this could really use an extra word. E.g. \"Failed to read memory footprint.\". Otherwise seeing this in logcat will look scarier than it is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 41
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13190bbc_90902281",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "Would it make sense to provide a static factory function for this? Looks like setup that will otherwise duplicated.\n\nSomething like `base::Optional\u003cProfilerCpuGuardrails\u003e CreateCpuGuardrails();`",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 57
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f41a94a_d75dbca1",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "optional: I\u0027d throw in a [D]CHECK that profiler_cpu_guardrails_ is present. Just for sanity, in case we mess it up during a refactor.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 26
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f13cacd_affe82ae",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T17:08:25Z",
+      "side": 1,
+      "message": "optional: Does it make sense to include the units as a suffix here and for the memory? I.e. `GetCpuGuardrailSec()` and `GetMemoryGuardrailKB`. While these methods aren\u0027t used in many places, it could still help readability. Note that you\u0027re already doing this for `GetCpuStartSecs`.",
+      "range": {
+        "startLine": 233,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
