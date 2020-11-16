@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc65a39_cec436c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-16T13:13:08Z",
+      "side": 1,
+      "message": "hjd: PTAL at the delta from PS1 (original CLs) to latest CL.\n\nccross FYI. Sorry for the breakage. This should be uneventful (hopefully). I am avoiding all git invocations for now. Will reach out soon to ask about libbuildversion or alternatives for a followup.",
+      "revId": "50512c1ea86adf101f84356b49a4f543dc74158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
