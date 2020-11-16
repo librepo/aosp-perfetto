@@ -23,6 +23,7 @@
 #include <utility>
 
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/service_descriptor.h"
 #include "perfetto/ext/ipc/service_proxy.h"
@@ -45,6 +46,14 @@ std::unique_ptr<Client> Client::CreateInstance(const char* socket_name,
   return client;
 }
 
+// static
+std::unique_ptr<Client> Client::CreateInstance(base::ScopedFile socket_fd,
+                                               base::TaskRunner* task_runner) {
+  std::unique_ptr<Client> client(
+      new ClientImpl(std::move(socket_fd), task_runner));
+  return client;
+}
+
 ClientImpl::ClientImpl(const char* socket_name,
                        bool socket_retry,
                        base::TaskRunner* task_runner)
@@ -53,6 +62,17 @@ ClientImpl::ClientImpl(const char* socket_name,
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
   TryConnect();
+}
+
+ClientImpl::ClientImpl(base::ScopedFile socket_fd,
+                       base::TaskRunner* task_runner)
+    : socket_name_(nullptr),
+      socket_retry_(false),
+      task_runner_(task_runner),
+      weak_ptr_factory_(this) {
+  sock_ = base::UnixSocket::AdoptConnected(
+      std::move(socket_fd), this, task_runner_, base::SockFamily::kUnix,
+      base::SockType::kStream, /*read_peer_credentials=*/false);
 }
 
 ClientImpl::~ClientImpl() {

@@ -51,14 +51,36 @@ std::unique_ptr<TracingService::ProducerEndpoint> ProducerIPCClient::Connect(
     ConnectionFlags conn_flags) {
   return std::unique_ptr<TracingService::ProducerEndpoint>(
       new ProducerIPCClientImpl(
-          service_sock_name, producer, producer_name, task_runner,
-          smb_scraping_mode, shared_memory_size_hint_bytes,
+          service_sock_name, base::nullopt, producer, producer_name,
+          task_runner, smb_scraping_mode, shared_memory_size_hint_bytes,
           shared_memory_page_size_hint_bytes, std::move(shm),
           std::move(shm_arbiter), conn_flags));
 }
 
+// static. (Declared in include/tracing/ipc/producer_ipc_client.h).
+std::unique_ptr<TracingService::ProducerEndpoint>
+ProducerIPCClient::AdoptConnected(
+    base::ScopedFile socket_fd,
+    Producer* producer,
+    const std::string& producer_name,
+    base::TaskRunner* task_runner,
+    TracingService::ProducerSMBScrapingMode smb_scraping_mode,
+    size_t shared_memory_size_hint_bytes,
+    size_t shared_memory_page_size_hint_bytes,
+    std::unique_ptr<SharedMemory> shm,
+    std::unique_ptr<SharedMemoryArbiter> shm_arbiter) {
+  return std::unique_ptr<TracingService::ProducerEndpoint>(
+      new ProducerIPCClientImpl(base::nullopt, std::move(socket_fd), producer,
+                                producer_name, task_runner, smb_scraping_mode,
+                                shared_memory_size_hint_bytes,
+                                shared_memory_page_size_hint_bytes,
+                                std::move(shm), std::move(shm_arbiter),
+                                ProducerIPCClient::ConnectionFlags::kDefault));
+}
+
 ProducerIPCClientImpl::ProducerIPCClientImpl(
-    const char* service_sock_name,
+    base::Optional<const char*> service_sock_name,
+    base::Optional<base::ScopedFile> socket_fd,
     Producer* producer,
     const std::string& producer_name,
     base::TaskRunner* task_runner,
@@ -70,10 +92,6 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
     ProducerIPCClient::ConnectionFlags conn_flags)
     : producer_(producer),
       task_runner_(task_runner),
-      ipc_channel_(ipc::Client::CreateInstance(
-          service_sock_name,
-          conn_flags == ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable,
-          task_runner)),
       producer_port_(this /* event_listener */),
       shared_memory_(std::move(shm)),
       shared_memory_arbiter_(std::move(shm_arbiter)),
@@ -81,6 +99,17 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       shared_memory_page_size_hint_bytes_(shared_memory_page_size_hint_bytes),
       shared_memory_size_hint_bytes_(shared_memory_size_hint_bytes),
       smb_scraping_mode_(smb_scraping_mode) {
+  // Either |service_sock_name| or |socket_fd| should have value.
+  PERFETTO_CHECK(service_sock_name.has_value() != socket_fd.has_value());
+  if (service_sock_name.has_value())
+    ipc_channel_ = ipc::Client::CreateInstance(
+        *service_sock_name,
+        conn_flags == ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable,
+        task_runner);
+  else
+    ipc_channel_ =
+        ipc::Client::CreateInstance(std::move(*socket_fd), task_runner);
+
   // Check for producer-provided SMB (used by Chrome for startup tracing).
   if (shared_memory_) {
     // We also expect a valid (unbound) arbiter. Bind it to this endpoint now.
