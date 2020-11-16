@@ -22,6 +22,30 @@
       },
       "revId": "ced31b3a7d63842e485f044d359fc1adbe1b8b5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e728f261_1a002c49",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T14:38:08Z",
+      "side": 1,
+      "message": "Good catch. Added a return (debug builds don\u0027t seem to be complaining about unreachability after the dfatal).\n\nI am only checking the first frame since I don\u0027t believe anything else is possible with the current kernel code:\nhttps://github.com/torvalds/linux/blob/master/kernel/events/callchain.c#L199\n\nWhile there are constants for hypervisor frames and the like, I don\u0027t see mainline kernels ever emitting them.",
+      "parentUuid": "9bf31d6d_920143e8",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 74
+      },
+      "revId": "ced31b3a7d63842e485f044d359fc1adbe1b8b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
