@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86a898c_d425c800",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-16T10:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ccaede_576084a6",
+      "range": {
+        "startLine": 50,
+        "startChar": 65,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "97c70f478a34ddaec1bd2aef660766061c2c8131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ba6811_289d5669",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-13T17:13:22Z",
       "side": 1,
       "message": "does this still make sense? if it\u0027s connectd it\u0027s connected no?",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 65
+      },
+      "revId": "97c70f478a34ddaec1bd2aef660766061c2c8131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8129dd5_7c462c7a",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-16T10:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ba6811_289d5669",
       "range": {
         "startLine": 51,
         "startChar": 48,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3eba971_b42ccc6a",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-16T10:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b769649f_3c0de548",
+      "range": {
+        "startLine": 54,
+        "startChar": 36,
+        "endLine": 54,
+        "endChar": 48
+      },
+      "revId": "97c70f478a34ddaec1bd2aef660766061c2c8131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f3a4c2_191f8f25",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-11-13T17:13:22Z",
       "side": 1,
       "message": "all this logic cannot be duplicated, this is unmaintainable and is just going to cause problem.\nCan you figure out something else so that we don\u0027t have these dual parallel paths? it\u0027s unideal",
+      "range": {
+        "startLine": 122,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "97c70f478a34ddaec1bd2aef660766061c2c8131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfb5037_836fe4c7",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-16T10:54:28Z",
+      "side": 1,
+      "message": "Merged to one ctor with 2 optional args (it should be std::variant, but we don\u0027t have in Perfetto yet).",
+      "parentUuid": "46f3a4c2_191f8f25",
       "range": {
         "startLine": 122,
         "startChar": 5,
