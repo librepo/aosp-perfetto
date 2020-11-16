@@ -16,6 +16,29 @@
       "message": "hjd: PTAL at the delta from PS1 (original CLs) to latest CL.\n\nccross FYI. Sorry for the breakage. This should be uneventful (hopefully). I am avoiding all git invocations for now. Will reach out soon to ask about libbuildversion or alternatives for a followup.",
       "revId": "50512c1ea86adf101f84356b49a4f543dc74158f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d759c42_472280f2",
+        "filename": "tools/write_version_header.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-16T13:16:18Z",
+      "side": 1,
+      "message": "Think just missing quotes",
+      "range": {
+        "startLine": 99,
+        "startChar": 13,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "50512c1ea86adf101f84356b49a4f543dc74158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
