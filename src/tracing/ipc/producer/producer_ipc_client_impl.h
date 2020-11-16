@@ -51,8 +51,7 @@ class SharedMemoryArbiter;
 class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
                               public ipc::ServiceProxy::EventListener {
  public:
-  ProducerIPCClientImpl(const char* service_sock_name,
-                        Producer*,
+  ProducerIPCClientImpl(Producer*,
                         const std::string& producer_name,
                         base::TaskRunner*,
                         TracingService::ProducerSMBScrapingMode,
@@ -60,7 +59,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
                         size_t shared_memory_page_size_hint_bytes,
                         std::unique_ptr<SharedMemory> shm,
                         std::unique_ptr<SharedMemoryArbiter> shm_arbiter,
-                        ProducerIPCClient::ConnectionFlags);
+                        std::unique_ptr<ipc::Client> client);
   ~ProducerIPCClientImpl() override;
 
   // TracingService::ProducerEndpoint implementation.

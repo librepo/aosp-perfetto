@@ -39,8 +39,10 @@
 #include "perfetto/tracing/core/tracing_service_state.h"
 #include "src/base/test/test_task_runner.h"
 #include "src/base/test/utils.h"
+#include "src/ipc/client_impl.h"
 #include "src/traced/probes/ftrace/ftrace_controller.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/tracing/ipc/producer/producer_ipc_client_impl.h"
 #include "test/gtest_and_gmock.h"
 #include "test/test_helper.h"
 
@@ -53,6 +55,7 @@
 #include "protos/perfetto/trace/ftrace/ftrace_stats.gen.h"
 #include "protos/perfetto/trace/power/battery_counters.gen.h"
 #include "protos/perfetto/trace/test_event.gen.h"
+#include "protos/perfetto/trace/test_event.pbzero.h"
 #include "protos/perfetto/trace/trace.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -577,6 +580,160 @@ TEST_F(PerfettoTest, VeryLargePackets) {
     ASSERT_EQ(kMsgSize, msg_size);
     for (size_t i = 0; i < msg_size; i++)
       ASSERT_EQ(i < msg_size - 1 ? '.' : 0, packet.for_testing().str()[i]);
+  }
+}
+
+// This is a regression test see b/169051440 for context.
+//
+// In this test we ensure that traced will not crash if a Producer stops
+// responding or draining the socket (i.e. after we fill up the IPC buffer
+// traced doesn't block on trying to write to the IPC buffer and watchdog
+// doesn't kill it).
+//
+#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+// On Treehugger, this runs afoul of a bunch of weirdness related to the
+// 20 seconds of blocking UnixSocket::Send looking like a deadlock to the infra,
+// only run it on the CI and outside of android.
+TEST_F(PerfettoTest, DISABLED_UnresponsiveProducer) {
+#else
+TEST_F(PerfettoTest, UnresponsiveProducer) {
+#endif
+  // BadClientImpl lets ClientImpl handle all the IPC logic so its the same as
+  // production but when requested (by BecomeUnresponsive()) will stop draining
+  // any data from the sock.
+  class BadClientImpl : public ipc::ClientImpl {
+   public:
+    BadClientImpl(const char* socket_name, base::TaskRunner* runner)
+        : ClientImpl(socket_name, true, runner) {}
+    ~BadClientImpl() override {}
+
+    void OnDataAvailable(base::UnixSocket* sock) override {
+      if (should_read_data) {
+        ClientImpl::OnDataAvailable(sock);
+      }
+    }
+
+    void BecomeUnresponsive() { should_read_data = false; }
+
+   private:
+    bool should_read_data = true;
+  };
+
+  // Bad producer registers a normal ProducerIPCClientImpl, but injects a
+  // BadClientImpl so that eventually we can stop any IPCs from being read. It
+  // writes a single message on the StartDataSource call and sets the string
+  // "testing" in the for_testing().str() field of the TracePacket.
+  //
+  // Everything else is implemented to the bare minimum to be a fully working
+  // producer.
+  class BadProducer : public Producer {
+   public:
+    BadProducer(const char* socket_name, base::TaskRunner* runner)
+        : task_runner_(runner),
+          client_(new BadClientImpl(socket_name, runner)),
+          endpoint_(new ProducerIPCClientImpl(
+              this,
+              "android.perfetto.bad_producer",
+              runner,
+              perfetto::TracingService::ProducerSMBScrapingMode::kEnabled,
+              0,
+              0,
+              nullptr,
+              nullptr,
+              std::unique_ptr<ipc::Client>(client_))) {
+      PERFETTO_CHECK(task_runner_);
+    }
+    ~BadProducer() override {}
+
+    // Stop draining the IPC socket by making the BadClientImpl become
+    // unresponsive.
+    void BecomeUnresponsive() { client_->BecomeUnresponsive(); }
+
+    // Producer Implementation
+    void OnConnect() override {
+      DataSourceDescriptor descriptor;
+      descriptor.set_name("android.perfetto.bad_producer");
+      endpoint_->RegisterDataSource(descriptor);
+    }
+    void OnDisconnect() override {
+      PERFETTO_FATAL("Disconnected unexpectedly");
+    }
+
+    void OnTracingSetup() override {}
+    void SetupDataSource(DataSourceInstanceID,
+                         const DataSourceConfig&) override {}
+
+    void StartDataSource(DataSourceInstanceID,
+                         const DataSourceConfig& config) override {
+      trace_writer_ = endpoint_->CreateTraceWriter(
+          static_cast<BufferID>(config.target_buffer()));
+      auto handle = trace_writer_->NewTracePacket();
+      handle->set_for_testing()->set_str("testing");
+    }
+    void StopDataSource(DataSourceInstanceID) override {
+      trace_writer_.reset();
+    }
+
+    void Flush(FlushRequestID flush_request_id,
+               const DataSourceInstanceID*,
+               size_t) override {
+      if (trace_writer_) {
+        trace_writer_->Flush();
+      }
+      endpoint_->NotifyFlushComplete(flush_request_id);
+    }
+    void ClearIncrementalState(const DataSourceInstanceID*, size_t) override {}
+
+   private:
+    base::TaskRunner* task_runner_ = nullptr;
+    BadClientImpl* client_ = nullptr;
+    std::unique_ptr<TraceWriter> trace_writer_;
+    std::unique_ptr<TracingService::ProducerEndpoint> endpoint_;
+  };
+
+  base::TestTaskRunner task_runner;
+
+  TestHelper helper(&task_runner);
+  helper.StartServiceIfRequired();
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  std::unique_ptr<BadProducer> producer(
+      new BadProducer(TestHelper::GetProducerSocketName(), &task_runner));
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(4096 * 10);
+  trace_config.set_duration_ms(500);
+  trace_config.set_flush_timeout_ms(1);
+  trace_config.set_data_source_stop_timeout_ms(1);
+
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("android.perfetto.bad_producer");
+  ds_config->set_target_buffer(0);
+
+  // Run one legit trace, this ensures that the producer above is
+  // valid and correct and mirrors real life producers.
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData(/* read_count */ 0, /* timeout_ms */ 10000);
+
+  const auto& packets = helper.trace();
+  ASSERT_EQ(packets.size(), 1u);
+  ASSERT_TRUE(packets[0].has_for_testing());
+  ASSERT_EQ("testing", packets[0].for_testing().str());
+  helper.FreeBuffers();
+
+  // Switch the producer to ignoring the IPC socket. On a pixel 4 it took 76
+  // traces to fill up the IPC buffer and cause traced to block (and eventually
+  // watchdog to kill it).
+  producer->BecomeUnresponsive();
+  trace_config.set_duration_ms(500);
+  for (uint32_t i = 0u; i < 80u; i++) {
+    helper.StartTracing(trace_config, base::ScopedFile(), i + 1);
+    helper.WaitForTracingDisabled(/* timeout_ms = */ 30000, i + 1);
+    helper.FreeBuffers();
   }
 }
 
