@@ -146,6 +146,8 @@ struct DefaultDataSourceTraits {
            ds_tls->static_state->index == static_state->index);
     return ds_tls;
   }
+
+  static constexpr InterceptorCallback kInterceptorCallback = nullptr;
 };
 
 // Templated base class meant to be derived by embedders to create a custom data
@@ -291,6 +293,7 @@ class DataSource : public DataSourceBase {
   static void TraceWithInstances(uint32_t instances, Lambda tracing_fn) {
     PERFETTO_DCHECK(instances);
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    printf("instances %x\n", instances);
 
     // See tracing_muxer.h for the structure of the TLS.
     auto* tracing_impl = internal::TracingMuxer::Get();
@@ -325,6 +328,7 @@ class DataSource : public DataSourceBase {
           static_state_.TryGetCached(instances, i);
       if (!instance_state)
         continue;
+      printf("loop %d\n", i);
 
       // Even if we passed the check above, the DataSourceInstance might be
       // still destroyed concurrently while this code runs. The code below is
@@ -358,6 +362,7 @@ class DataSource : public DataSourceBase {
         instances =
             Traits::GetActiveInstances()->load(std::memory_order_acquire);
         instance_state = static_state_.TryGetCached(instances, i);
+        printf("lambda: %d\n", instance_state->trace_lambda_enabled);
         if (!instance_state || !instance_state->trace_lambda_enabled)
           return;
         tls_inst.backend_id = instance_state->backend_id;
@@ -378,6 +383,9 @@ class DataSource : public DataSourceBase {
       }
 
       tracing_fn(TraceContext(&tls_inst, i));
+      // FIXME: Make conditional on something else.
+      if (instance_state->interceptor_callback)
+        tls_inst.trace_writer->Flush();
     }
   }
 
@@ -401,6 +409,8 @@ class DataSource : public DataSourceBase {
     auto* tracing_impl = internal::TracingMuxer::Get();
     if (!tracing_impl)
       return false;
+    static_state_.interceptor_callback_ =
+        DataSourceTraits::kInterceptorCallback;
     return tracing_impl->RegisterDataSource(descriptor, factory,
                                             &static_state_);
   }

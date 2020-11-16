@@ -31,10 +31,16 @@
 #include "perfetto/tracing/internal/basic_types.h"
 #include "perfetto/tracing/trace_writer_base.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+
 namespace perfetto {
 
 class DataSourceBase;
 class TraceWriterBase;
+
+// TODO: Move elsewhere.
+using InterceptorCallback =
+    void (*)(protozero::HeapBuffered<protos::pbzero::TracePacket>&);
 
 namespace internal {
 
@@ -85,6 +91,9 @@ struct DataSourceState {
   // event).
   uint64_t config_hash = 0;
 
+  InterceptorCallback interceptor_callback = nullptr;
+  // bool is_intercepted = false;
+
   // This lock is not held to implement Trace() and it's used only if the trace
   // code wants to access its own data source state.
   // This is to prevent that accessing the data source on an arbitrary embedder
@@ -110,6 +119,8 @@ struct DataSourceStaticState {
   // i-th bit of the bitmap it's set, instances[i] is valid.
   std::atomic<uint32_t> valid_instances{};
   std::array<DataSourceStateStorage, kMaxDataSourceInstances> instances{};
+
+  InterceptorCallback interceptor_callback_ = nullptr;
 
   // Can be used with a cached |valid_instances| bitmap.
   DataSourceState* TryGetCached(uint32_t cached_bitmap, size_t n) {

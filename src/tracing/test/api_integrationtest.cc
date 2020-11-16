@@ -617,6 +617,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
 PerfettoApiTest* PerfettoApiTest::instance;
 
 void MockDataSource::OnSetup(const SetupArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_EQ(handle_, nullptr);
   auto it = PerfettoApiTest::instance->data_sources_.find(args.config->name());
 
@@ -629,6 +631,8 @@ void MockDataSource::OnSetup(const SetupArgs& args) {
 }
 
 void MockDataSource::OnStart(const StartArgs&) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->on_start_callback)
     handle_->on_start_callback();
@@ -636,6 +640,8 @@ void MockDataSource::OnStart(const StartArgs&) {
 }
 
 void MockDataSource::OnStop(const StopArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->handle_stop_asynchronously)
     handle_->async_stop_closure = args.HandleStopAsynchronously();
@@ -2831,6 +2837,68 @@ TEST_P(PerfettoApiTest, CategoryEnabledState) {
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic_2"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED(dynamic));
+}
+
+struct InterceptorDataSourceTraits : public perfetto::DefaultDataSourceTraits {
+  static void OnTraceEvent(
+      protozero::HeapBuffered<perfetto::protos::pbzero::TracePacket>& packet) {
+    auto data = packet.SerializeAsString();
+    printf("serialized bytes: %zu\n", data.size());
+    for (size_t i = 0; i < data.size(); i++)
+      printf("%02X ", static_cast<uint8_t>(data[i]));
+    printf("\n");
+#if 0
+    perfetto::protos::gen::TracePacket parsed_packet;
+    printf("parse: %d\n", parsed_packet.ParseFromString(data));
+    if (parsed_packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+      event_names_.clear();
+    }
+    for (const auto& entry : parsed_packet.interned_data().event_names()) {
+      event_names_[entry.iid()] = entry.name();
+    }
+    if (parsed_packet.has_track_event()) {
+      size_t name_iid = parsed_packet.track_event().name_iid();
+      printf("event: %s\n", event_names_[name_iid].c_str());
+    }
+#endif
+  }
+
+  static constexpr perfetto::InterceptorCallback kInterceptorCallback =
+      &InterceptorDataSourceTraits::OnTraceEvent;
+};
+
+class InterceptorDataSource
+    : public perfetto::DataSource<InterceptorDataSource,
+                                  InterceptorDataSourceTraits> {
+ public:
+  void OnSetup(const SetupArgs&) override { printf("interceptor OnSetup\n"); }
+
+  void OnStart(const StartArgs&) override { printf("interceptor OnStart\n"); }
+
+  void OnStop(const StopArgs&) override { printf("interceptor OnStop\n"); }
+};
+
+TEST_P(PerfettoApiTest, TracePacketInterception) {
+  // Register a second data source to get a bit more coverage.
+  perfetto::DataSourceDescriptor dsd;
+  dsd.set_name("interceptor");
+  InterceptorDataSource::Register(dsd);
+  perfetto::test::SyncProducers();
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("interceptor");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  tracing_session->get()->StopBlocking();
 }
 
 struct BackendTypeAsString {
