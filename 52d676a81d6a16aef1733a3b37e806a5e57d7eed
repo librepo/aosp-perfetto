@@ -16,6 +16,23 @@
       "message": "+lalit who had been working on the BUILD file more than me.",
       "revId": "52d676a81d6a16aef1733a3b37e806a5e57d7eed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9041bd_4a9c4b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-16T12:52:59Z",
+      "side": 1,
+      "message": "Discussed this with Florian offline and I think it would be better if we made the build generator script handle the Windows/Unix logic.\n\nFlorian: can you handle that CL?",
+      "revId": "52d676a81d6a16aef1733a3b37e806a5e57d7eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
