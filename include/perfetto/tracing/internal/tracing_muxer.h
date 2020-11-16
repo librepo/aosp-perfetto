@@ -75,6 +75,8 @@ class PERFETTO_EXPORT TracingMuxer {
 
   uint32_t generation(std::memory_order ord) { return generation_.load(ord); }
 
+  virtual void RegisterInterceptor(const char* name, InterceptorFactory) = 0;
+
  protected:
   explicit TracingMuxer(Platform* platform) : platform_(platform) {}
 
