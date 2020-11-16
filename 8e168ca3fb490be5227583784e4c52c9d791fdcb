@@ -46,6 +46,30 @@
       },
       "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e5450b_7fefad33",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-16T14:07:35Z",
+      "side": 1,
+      "message": "Ack. SGTM.",
+      "parentUuid": "a94a8ae4_37bbd40f",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
