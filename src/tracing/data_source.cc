@@ -20,6 +20,7 @@ namespace perfetto {
 
 DataSourceBase::StopArgs::~StopArgs() = default;
 DataSourceBase::~DataSourceBase() = default;
+TracePacketInterceptor::~TracePacketInterceptor() = default;
 void DataSourceBase::OnSetup(const SetupArgs&) {}
 void DataSourceBase::OnStart(const StartArgs&) {}
 void DataSourceBase::OnStop(const StopArgs&) {}

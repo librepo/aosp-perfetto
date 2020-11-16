@@ -103,6 +103,7 @@ class TracingMuxerImpl : public TracingMuxer {
       DataSourceState*,
       BufferExhaustedPolicy buffer_exhausted_policy) override;
   void DestroyStoppedTraceWritersForCurrentThread() override;
+  void RegisterInterceptor(const char* name, InterceptorFactory) override;
 
   std::unique_ptr<TracingSession> CreateTracingSession(BackendType);
 
@@ -339,6 +340,11 @@ class TracingMuxerImpl : public TracingMuxer {
     DataSourceStaticState* static_state = nullptr;
   };
 
+  struct RegisteredInterceptor {
+    std::string name;
+    InterceptorFactory factory{};
+  };
+
   struct RegisteredBackend {
     // Backends are supposed to have static lifetime.
     TracingBackend* backend = nullptr;
@@ -374,6 +380,7 @@ class TracingMuxerImpl : public TracingMuxer {
   std::unique_ptr<base::TaskRunner> task_runner_;
   std::vector<RegisteredDataSource> data_sources_;
   std::vector<RegisteredBackend> backends_;
+  std::vector<RegisteredInterceptor> interceptors_;
 
   std::atomic<TracingSessionGlobalID> next_tracing_session_id_{};
 
