@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc1a439_2807f596",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-16T11:05:33Z",
+      "side": 1,
+      "message": "nit, just an idea: potentially add a verb, like emit_kernel_frames? fine to submit like it is as well.",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
