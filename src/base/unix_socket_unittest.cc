@@ -471,6 +471,63 @@ TEST_F(UnixSocketTest, PeerCredentialsRetainedAfterDisconnect) {
 #endif
 }
 
+// Checks that the peer credentials are read from the socket FD only when
+// requested.
+TEST_F(UnixSocketTest, ReadPeerCredentialsOptionalInAdoptConnected) {
+  auto srv = UnixSocket::Listen(kSocketName, &event_listener_, &task_runner_,
+                                SockFamily::kUnix, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  UnixSocket* srv_client_conn = nullptr;
+  auto srv_connected = task_runner_.CreateCheckpoint("srv_connected");
+  EXPECT_CALL(event_listener_, OnNewIncomingConnection(srv.get(), _))
+      .WillOnce(Invoke(
+          [&srv_client_conn, srv_connected](UnixSocket*, UnixSocket* srv_conn) {
+            srv_client_conn = srv_conn;
+            EXPECT_EQ(geteuid(), static_cast<uint32_t>(srv_conn->peer_uid()));
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+            EXPECT_EQ(getpid(), static_cast<pid_t>(srv_conn->peer_pid()));
+#endif
+            srv_connected();
+          }));
+  auto cli_connected = task_runner_.CreateCheckpoint("cli_connected");
+  auto cli = UnixSocket::Connect(kSocketName, &event_listener_, &task_runner_,
+                                 SockFamily::kUnix, SockType::kStream);
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(cli_connected));
+
+  task_runner_.RunUntilCheckpoint("cli_connected");
+  task_runner_.RunUntilCheckpoint("srv_connected");
+  ASSERT_NE(nullptr, srv_client_conn);
+  ASSERT_TRUE(srv_client_conn->is_connected());
+
+  // Peer credentials are read in an established connection.
+  EXPECT_EQ(geteuid(), static_cast<uint32_t>(srv_client_conn->peer_uid()));
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  EXPECT_EQ(getpid(), static_cast<pid_t>(srv_client_conn->peer_pid()));
+#endif
+
+  auto cli_adopted = UnixSocket::AdoptConnected(
+      cli->ReleaseSocket().ReleaseFd(), &event_listener_, &task_runner_,
+      SockFamily::kUnix, SockType::kStream, false);
+  EXPECT_EQ(kInvalidUid, cli_adopted->peer_uid_unchecked_for_testing());
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  EXPECT_EQ(kInvalidPid,
+            static_cast<pid_t>(cli_adopted->peer_pid_unchecked_for_testing()));
+#endif
+
+  auto cli_adopted_with_cred = UnixSocket::AdoptConnected(
+      cli_adopted->ReleaseSocket().ReleaseFd(), &event_listener_, &task_runner_,
+      SockFamily::kUnix, SockType::kStream, true);
+  EXPECT_EQ(geteuid(), cli_adopted_with_cred->peer_uid());
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  EXPECT_EQ(getpid(), static_cast<pid_t>(cli_adopted_with_cred->peer_pid()));
+#endif
+}
+
 TEST_F(UnixSocketTest, BlockingSend) {
   auto srv = UnixSocket::Listen(kSocketName, &event_listener_, &task_runner_,
                                 SockFamily::kUnix, SockType::kStream);

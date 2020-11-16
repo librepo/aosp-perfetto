@@ -502,14 +502,19 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(const std::string& socket_name,
 
 // static
 std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
-    ScopedFile fd,
+    ScopedFile socket_fd,
     EventListener* event_listener,
     TaskRunner* task_runner,
     SockFamily sock_family,
-    SockType sock_type) {
-  return std::unique_ptr<UnixSocket>(
-      new UnixSocket(event_listener, task_runner, std::move(fd),
+    SockType sock_type,
+    bool read_peer_credentials) {
+  auto socket = std::unique_ptr<UnixSocket>(
+      new UnixSocket(event_listener, task_runner, std::move(socket_fd),
                      State::kConnected, sock_family, sock_type));
+  // Read peer credentials if requested.
+  if (read_peer_credentials)
+    socket->ReadPeerCredentials();
+  return socket;
 }
 
 UnixSocket::UnixSocket(EventListener* event_listener,
@@ -544,7 +549,6 @@ UnixSocket::UnixSocket(EventListener* event_listener,
     PERFETTO_DCHECK(adopt_fd);
     sock_raw_ = UnixSocketRaw(std::move(adopt_fd), sock_family, sock_type);
     state_ = State::kConnected;
-    ReadPeerCredentials();
   } else if (adopt_state == State::kListening) {
     // We get here from Listen().
 
@@ -690,6 +694,7 @@ void UnixSocket::OnEvent() {
       std::unique_ptr<UnixSocket> new_sock(new UnixSocket(
           event_listener_, task_runner_, std::move(new_fd), State::kConnected,
           sock_raw_.family(), sock_raw_.type()));
+      new_sock->ReadPeerCredentials();
       event_listener_->OnNewIncomingConnection(this, std::move(new_sock));
     }
   }

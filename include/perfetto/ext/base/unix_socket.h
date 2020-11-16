@@ -23,6 +23,7 @@
 #include <memory>
 #include <string>
 
+#include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
@@ -150,7 +151,7 @@ class UnixSocketRaw {
 //                             | (failure or Shutdown())
 //                             V
 //                       OnDisconnect()
-class UnixSocket {
+class PERFETTO_EXPORT UnixSocket {
  public:
   class EventListener {
    public:
@@ -214,11 +215,13 @@ class UnixSocket {
                                              SockType);
 
   // Constructs a UnixSocket using the given connected socket.
-  static std::unique_ptr<UnixSocket> AdoptConnected(ScopedFile,
-                                                    EventListener*,
-                                                    TaskRunner*,
-                                                    SockFamily,
-                                                    SockType);
+  static std::unique_ptr<UnixSocket> AdoptConnected(
+      ScopedFile,
+      EventListener*,
+      TaskRunner*,
+      SockFamily,
+      SockType,
+      bool read_peer_credentials = true);
 
   UnixSocket(const UnixSocket&) = delete;
   UnixSocket& operator=(const UnixSocket&) = delete;
@@ -286,6 +289,11 @@ class UnixSocket {
     return peer_uid_;
   }
 
+  uid_t peer_uid_unchecked_for_testing() const {
+    ignore_result(kInvalidPid);  // Silence warnings in amalgamated builds.
+    return peer_uid_;
+  }
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   // Process ID of the peer, as returned by the kernel. If the client
@@ -297,6 +305,8 @@ class UnixSocket {
     PERFETTO_DCHECK(!is_listening() && peer_pid_ != kInvalidPid);
     return peer_pid_;
   }
+
+  pid_t peer_pid_unchecked_for_testing() const { return peer_pid_; }
 #endif
 
   // This makes the UnixSocket unusable.
