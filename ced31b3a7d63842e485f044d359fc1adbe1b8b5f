@@ -70,6 +70,30 @@
       },
       "revId": "ced31b3a7d63842e485f044d359fc1adbe1b8b5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3ae32b_cd1f8e4a",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T15:41:55Z",
+      "side": 1,
+      "message": "Imo, the level of detail between the comment and the assertion are sufficient. Don\u0027t want to overdocument the possibilities that shouldn\u0027t show up in practice.",
+      "parentUuid": "82bede24_640b25a2",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 74
+      },
+      "revId": "ced31b3a7d63842e485f044d359fc1adbe1b8b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
