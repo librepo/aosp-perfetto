@@ -70,6 +70,30 @@
       },
       "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55916710_fcfa59a7",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-16T14:55:33Z",
+      "side": 1,
+      "message": "as-is sgtm, seems very pragmatic. it\u0027s not that different than what we have already w/ \"all_cpus\", you could make the same argument for \"profile_all_cpus\".",
+      "parentUuid": "78e5450b_7fefad33",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
