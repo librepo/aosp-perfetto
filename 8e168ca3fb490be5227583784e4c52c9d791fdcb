@@ -22,6 +22,30 @@
       },
       "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94a8ae4_37bbd40f",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-16T14:05:23Z",
+      "side": 1,
+      "message": "I had \"include_kernel_frames\" originally, but then decided that the verb is implied. Can see it either way as well. Will keep as-is unless someone has a stronger preference.",
+      "parentUuid": "5fc1a439_2807f596",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "8e168ca3fb490be5227583784e4c52c9d791fdcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
