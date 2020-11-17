@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa0fa4e_8c8be65f",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a2d1f66_05d5ac63",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e028a2d_e9abfede",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf775667_6c8ed4c5",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e028a2d_e9abfede",
+      "range": {
+        "startLine": 37,
+        "startChar": 44,
+        "endLine": 37,
+        "endChar": 46
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ad41b5_b354818c",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-16T17:08:25Z",
       "side": 1,
       "message": "nit: mismatch between comment and code?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608c050f_50ee7fec",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "no. elaborated.",
+      "parentUuid": "e0ad41b5_b354818c",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8970c113_de05b65f",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "That was mostly so I can reject configs with CPU guardrail if the file fails to open. OTOH we potentially want to do the same for memory. I don\u0027t care strongly either way, whatever you prefer.",
+      "parentUuid": "6b472e75_c0b43218",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9784751f_988b7a1a",
         "filename": "src/profiling/common/profiler_guardrails.h",
         "patchSetId": 6
@@ -123,6 +219,30 @@
       "writtenOn": "2020-11-16T17:08:25Z",
       "side": 1,
       "message": "nit: this could really use an extra word. E.g. \"Failed to read memory footprint.\". Otherwise seeing this in logcat will look scarier than it is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 41
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86085b62_5e3f9590",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9784751f_988b7a1a",
       "range": {
         "startLine": 102,
         "startChar": 19,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0cd1663_03a1a895",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "If you say this probably isn\u0027t going to be used by traced_perf, let\u0027s leave it like this.",
+      "parentUuid": "13190bbc_90902281",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 57
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f41a94a_d75dbca1",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba72ffb_63199caf",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f41a94a_d75dbca1",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 26
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f13cacd_affe82ae",
@@ -192,6 +360,30 @@
       "writtenOn": "2020-11-16T17:08:25Z",
       "side": 1,
       "message": "optional: Does it make sense to include the units as a suffix here and for the memory? I.e. `GetCpuGuardrailSec()` and `GetMemoryGuardrailKB`. While these methods aren\u0027t used in many places, it could still help readability. Note that you\u0027re already doing this for `GetCpuStartSecs`.",
+      "range": {
+        "startLine": 233,
+        "startChar": 13,
+        "endLine": 233,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074750a8_33acf51e",
+        "filename": "src/profiling/memory/heapprofd_producer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-17T15:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f13cacd_affe82ae",
       "range": {
         "startLine": 233,
         "startChar": 13,
