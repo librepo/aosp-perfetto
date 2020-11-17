@@ -48,10 +48,10 @@ perfetto_cc_binary(
     name = "ipc_plugin",
     srcs = [
         "src/ipc/protoc_plugin/ipc_plugin.cc",
-    ],
+    ]    })
     deps = [
         ":src_base_base",
-    ] + PERFETTO_CONFIG.deps.protoc_lib,
+    ] + PERFETTO_CONFIG.deps.protoc_lib    })
 )
 
 # GN target: //src/ipc:perfetto_ipc
@@ -61,18 +61,18 @@ perfetto_cc_library(
         ":src_ipc_client",
         ":src_ipc_common",
         ":src_ipc_host",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
         ":include_perfetto_ext_ipc_ipc",
         ":include_perfetto_protozero_protozero",
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_ipc_wire_protocol_cpp",
         ":src_base_base",
         ":src_base_unix_socket",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -81,10 +81,10 @@ perfetto_cc_binary(
     name = "cppgen_plugin",
     srcs = [
         "src/protozero/protoc_plugin/cppgen_plugin.cc",
-    ],
+    ]    })
     deps = [
         ":src_base_base",
-    ] + PERFETTO_CONFIG.deps.protoc_lib,
+    ] + PERFETTO_CONFIG.deps.protoc_lib    })
 )
 
 # GN target: //src/protozero/protoc_plugin:protozero_plugin
@@ -92,10 +92,10 @@ perfetto_cc_binary(
     name = "protozero_plugin",
     srcs = [
         "src/protozero/protoc_plugin/protozero_plugin.cc",
-    ],
+    ]    })
     deps = [
         ":src_base_base",
-    ] + PERFETTO_CONFIG.deps.protoc_lib,
+    ] + PERFETTO_CONFIG.deps.protoc_lib    })
 )
 
 # GN target: //src/protozero:protozero
@@ -113,14 +113,14 @@ perfetto_cc_library(
         "src/protozero/scattered_stream_writer.cc",
         "src/protozero/static_buffer.cc",
         "src/protozero/virtual_destructors.cc",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_protozero_protozero",
-    ],
+    ]    })
     deps = [
         ":src_base_base",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -133,7 +133,7 @@ perfetto_cc_binary(
         ":include_perfetto_protozero_protozero",
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
-    ],
+    ]    })
     deps = [
         ":libperfetto_client_experimental",
         ":protos_perfetto_common_cpp",
@@ -165,7 +165,7 @@ perfetto_cc_binary(
         ":protos_perfetto_trace_system_info_zero",
         ":protos_perfetto_trace_track_event_cpp",
         ":protos_perfetto_trace_track_event_zero",
-    ],
+    ]    })
 )
 
 # GN target: //:libperfetto
@@ -200,7 +200,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_consumer_consumer",
         ":src_tracing_ipc_producer_producer",
         ":src_tracing_ipc_service_service",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -214,7 +214,7 @@ perfetto_cc_library(
         ":include_perfetto_tracing_core_core",
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
-    ],
+    ]    })
     deps = [
         ":perfetto_ipc",
         ":protos_perfetto_common_cpp",
@@ -259,7 +259,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_track_event_zero",
         ":protozero",
         ":src_base_base",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -277,7 +277,7 @@ filegroup(
         "include/perfetto/base/task_runner.h",
         "include/perfetto/base/thread_utils.h",
         "include/perfetto/base/time.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/base:base
@@ -318,7 +318,7 @@ filegroup(
         "include/perfetto/ext/base/watchdog_noop.h",
         "include/perfetto/ext/base/watchdog_posix.h",
         "include/perfetto/ext/base/weak_ptr.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/ipc:ipc
@@ -335,7 +335,7 @@ filegroup(
         "include/perfetto/ext/ipc/service.h",
         "include/perfetto/ext/ipc/service_descriptor.h",
         "include/perfetto/ext/ipc/service_proxy.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/trace_processor:export_json
@@ -343,7 +343,7 @@ filegroup(
     name = "include_perfetto_ext_trace_processor_export_json",
     srcs = [
         "include/perfetto/ext/trace_processor/export_json.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/traced:sys_stats_counters
@@ -351,7 +351,7 @@ filegroup(
     name = "include_perfetto_ext_traced_sys_stats_counters",
     srcs = [
         "include/perfetto/ext/traced/sys_stats_counters.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/traced:traced
@@ -360,7 +360,7 @@ filegroup(
     srcs = [
         "include/perfetto/ext/traced/data_source_types.h",
         "include/perfetto/ext/traced/traced.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/tracing/core:core
@@ -380,7 +380,7 @@ filegroup(
         "include/perfetto/ext/tracing/core/trace_stats.h",
         "include/perfetto/ext/tracing/core/trace_writer.h",
         "include/perfetto/ext/tracing/core/tracing_service.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/ext/tracing/ipc:ipc
@@ -391,7 +391,7 @@ filegroup(
         "include/perfetto/ext/tracing/ipc/default_socket.h",
         "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/service_ipc_host.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/profiling:deobfuscator
@@ -399,7 +399,7 @@ filegroup(
     name = "include_perfetto_profiling_deobfuscator",
     srcs = [
         "include/perfetto/profiling/deobfuscator.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/profiling:pprof_builder
@@ -407,7 +407,7 @@ filegroup(
     name = "include_perfetto_profiling_pprof_builder",
     srcs = [
         "include/perfetto/profiling/pprof_builder.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/protozero:protozero
@@ -429,7 +429,7 @@ filegroup(
         "include/perfetto/protozero/scattered_stream_null_delegate.h",
         "include/perfetto/protozero/scattered_stream_writer.h",
         "include/perfetto/protozero/static_buffer.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/public:public
@@ -437,7 +437,7 @@ filegroup(
     name = "include_perfetto_public_public",
     srcs = [
         "include/perfetto/public/consumer_api.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/trace_processor:basic_types
@@ -446,7 +446,7 @@ filegroup(
     srcs = [
         "include/perfetto/trace_processor/basic_types.h",
         "include/perfetto/trace_processor/status.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/trace_processor:storage
@@ -454,7 +454,7 @@ filegroup(
     name = "include_perfetto_trace_processor_storage",
     srcs = [
         "include/perfetto/trace_processor/trace_processor_storage.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/trace_processor:trace_processor
@@ -464,7 +464,7 @@ filegroup(
         "include/perfetto/trace_processor/iterator.h",
         "include/perfetto/trace_processor/read_trace.h",
         "include/perfetto/trace_processor/trace_processor.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/tracing/core:core
@@ -477,7 +477,7 @@ filegroup(
         "include/perfetto/tracing/core/trace_config.h",
         "include/perfetto/tracing/core/tracing_service_capabilities.h",
         "include/perfetto/tracing/core/tracing_service_state.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/tracing/core:forward_decls
@@ -485,7 +485,7 @@ filegroup(
     name = "include_perfetto_tracing_core_forward_decls",
     srcs = [
         "include/perfetto/tracing/core/forward_decls.h",
-    ],
+    ]    })
 )
 
 # GN target: //include/perfetto/tracing:tracing
@@ -515,7 +515,7 @@ filegroup(
         "include/perfetto/tracing/track_event_category_registry.h",
         "include/perfetto/tracing/track_event_interned_data_index.h",
         "include/perfetto/tracing/track_event_legacy.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/android_internal:headers
@@ -527,7 +527,7 @@ filegroup(
         "src/android_internal/incident_service.h",
         "src/android_internal/power_stats_hal.h",
         "src/android_internal/statsd_logging.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/android_internal:lazy_library_loader
@@ -536,7 +536,7 @@ filegroup(
     srcs = [
         "src/android_internal/lazy_library_loader.cc",
         "src/android_internal/lazy_library_loader.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/base:base
@@ -564,11 +564,11 @@ perfetto_cc_library(
         "src/base/virtual_destructors.cc",
         "src/base/waitable_event.cc",
         "src/base/watchdog_posix.cc",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -577,11 +577,11 @@ perfetto_cc_library(
     name = "src_base_unix_socket",
     srcs = [
         "src/base/unix_socket.cc",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -592,7 +592,7 @@ filegroup(
         "src/ipc/client_impl.cc",
         "src/ipc/client_impl.h",
         "src/ipc/service_proxy.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/ipc:common
@@ -603,7 +603,7 @@ filegroup(
         "src/ipc/buffered_frame_deserializer.h",
         "src/ipc/deferred.cc",
         "src/ipc/virtual_destructors.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/ipc:host
@@ -612,7 +612,7 @@ filegroup(
     srcs = [
         "src/ipc/host_impl.cc",
         "src/ipc/host_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/perfetto_cmd:perfetto_atoms
@@ -620,7 +620,7 @@ filegroup(
     name = "src_perfetto_cmd_perfetto_atoms",
     srcs = [
         "src/perfetto_cmd/perfetto_atoms.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/perfetto_cmd:perfetto_cmd
@@ -638,7 +638,7 @@ filegroup(
         "src/perfetto_cmd/perfetto_config.descriptor.h",
         "src/perfetto_cmd/rate_limiter.cc",
         "src/perfetto_cmd/rate_limiter.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/perfetto_cmd:trigger_producer
@@ -647,7 +647,7 @@ filegroup(
     srcs = [
         "src/perfetto_cmd/trigger_producer.cc",
         "src/perfetto_cmd/trigger_producer.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/profiling/symbolizer:symbolize_database
@@ -656,7 +656,7 @@ filegroup(
     srcs = [
         "src/profiling/symbolizer/symbolize_database.cc",
         "src/profiling/symbolizer/symbolize_database.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/profiling/symbolizer:symbolizer
@@ -664,16 +664,24 @@ filegroup(
     name = "src_profiling_symbolizer_symbolizer",
     srcs = [
         "src/profiling/symbolizer/filesystem.h",
-        "src/profiling/symbolizer/filesystem_posix.cc",
         "src/profiling/symbolizer/local_symbolizer.cc",
         "src/profiling/symbolizer/local_symbolizer.h",
         "src/profiling/symbolizer/scoped_read_mmap.h",
-        "src/profiling/symbolizer/scoped_read_mmap_posix.cc",
         "src/profiling/symbolizer/subprocess.h",
-        "src/profiling/symbolizer/subprocess_posix.cc",
         "src/profiling/symbolizer/symbolizer.cc",
         "src/profiling/symbolizer/symbolizer.h",
-    ],
+    ] + select({
+        "//conditions:default": [
+            "src/profiling/symbolizer/filesystem_posix.cc",
+            "src/profiling/symbolizer/scoped_read_mmap_posix.cc",
+            "src/profiling/symbolizer/subprocess_posix.cc",
+        ],
+        "@perfetto//bazel:os_windows": [
+            "src/profiling/symbolizer/filesystem_windows.cc",
+            "src/profiling/symbolizer/scoped_read_mmap_windows.cc",
+            "src/profiling/symbolizer/subprocess_windows.cc",
+        ],
+    })
 )
 
 # GN target: //src/profiling:deobfuscator
@@ -681,7 +689,7 @@ filegroup(
     name = "src_profiling_deobfuscator",
     srcs = [
         "src/profiling/deobfuscator.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/analysis:analysis
@@ -690,7 +698,7 @@ filegroup(
     srcs = [
         "src/trace_processor/analysis/describe_slice.cc",
         "src/trace_processor/analysis/describe_slice.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/containers:containers
@@ -708,7 +716,7 @@ filegroup(
         "src/trace_processor/containers/row_map.h",
         "src/trace_processor/containers/string_pool.cc",
         "src/trace_processor/containers/string_pool.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/db:lib
@@ -722,7 +730,7 @@ filegroup(
         "src/trace_processor/db/table.h",
         "src/trace_processor/db/typed_column.h",
         "src/trace_processor/db/typed_column_internal.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/importers:common
@@ -747,37 +755,37 @@ filegroup(
         "src/trace_processor/importers/common/system_info_tracker.h",
         "src/trace_processor/importers/common/track_tracker.cc",
         "src/trace_processor/importers/common/track_tracker.h",
-    ],
+    ]    })
 )
 
 perfetto_cc_proto_descriptor(
     name = "src_trace_processor_importers_gen_cc_config_descriptor",
     deps = [
         ":protos_perfetto_config_descriptor",
-    ],
+    ]    })
     outs = [
         "src/trace_processor/importers/config.descriptor.h",
-    ],
+    ]    })
 )
 
 perfetto_cc_proto_descriptor(
     name = "src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
     deps = [
         ":protos_perfetto_metrics_chrome_descriptor",
-    ],
+    ]    })
     outs = [
         "src/trace_processor/metrics/chrome/all_chrome_metrics.descriptor.h",
-    ],
+    ]    })
 )
 
 perfetto_cc_proto_descriptor(
     name = "src_trace_processor_metrics_gen_cc_metrics_descriptor",
     deps = [
         ":protos_perfetto_metrics_descriptor",
-    ],
+    ]    })
     outs = [
         "src/trace_processor/metrics/metrics.descriptor.h",
-    ],
+    ]    })
 )
 
 genrule(
@@ -839,14 +847,14 @@ genrule(
         "src/trace_processor/metrics/chrome/test_chrome_metric.sql",
         "src/trace_processor/metrics/trace_metadata.sql",
         "src/trace_processor/metrics/webview/webview_power_usage.sql",
-    ],
+    ]    })
     outs = [
         "src/trace_processor/metrics/sql_metrics.h",
-    ],
+    ]    })
     cmd = "$(location gen_merged_sql_metrics_py) --cpp_out=$@ $(SRCS)",
     exec_tools = [
         ":gen_merged_sql_metrics_py",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/metrics:lib
@@ -855,7 +863,7 @@ filegroup(
     srcs = [
         "src/trace_processor/metrics/metrics.cc",
         "src/trace_processor/metrics/metrics.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/rpc:httpd
@@ -864,7 +872,7 @@ filegroup(
     srcs = [
         "src/trace_processor/rpc/httpd.cc",
         "src/trace_processor/rpc/httpd.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/rpc:rpc
@@ -875,7 +883,7 @@ filegroup(
         "src/trace_processor/rpc/query_result_serializer.h",
         "src/trace_processor/rpc/rpc.cc",
         "src/trace_processor/rpc/rpc.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/sqlite:sqlite
@@ -903,7 +911,7 @@ filegroup(
         "src/trace_processor/sqlite/stats_table.h",
         "src/trace_processor/sqlite/window_operator_table.cc",
         "src/trace_processor/sqlite/window_operator_table.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/storage:storage
@@ -914,7 +922,7 @@ filegroup(
         "src/trace_processor/storage/stats.h",
         "src/trace_processor/storage/trace_storage.cc",
         "src/trace_processor/storage/trace_storage.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/tables:tables
@@ -932,7 +940,7 @@ filegroup(
         "src/trace_processor/tables/slice_tables.h",
         "src/trace_processor/tables/table_destructors.cc",
         "src/trace_processor/tables/track_tables.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/types:types
@@ -950,7 +958,7 @@ filegroup(
         "src/trace_processor/types/variadic.cc",
         "src/trace_processor/types/variadic.h",
         "src/trace_processor/types/version_number.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/util:descriptors
@@ -959,7 +967,7 @@ filegroup(
     srcs = [
         "src/trace_processor/util/descriptors.cc",
         "src/trace_processor/util/descriptors.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/util:protozero_to_text
@@ -968,7 +976,7 @@ filegroup(
     srcs = [
         "src/trace_processor/util/protozero_to_text.cc",
         "src/trace_processor/util/protozero_to_text.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor/util:util
@@ -976,7 +984,7 @@ filegroup(
     name = "src_trace_processor_util_util",
     srcs = [
         "src/trace_processor/util/status_macros.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:export_json
@@ -985,7 +993,7 @@ filegroup(
     srcs = [
         "src/trace_processor/export_json.cc",
         "src/trace_processor/export_json.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:ftrace_descriptors
@@ -994,7 +1002,7 @@ filegroup(
     srcs = [
         "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
         "src/trace_processor/importers/ftrace/ftrace_descriptors.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:lib
@@ -1025,7 +1033,7 @@ filegroup(
         "src/trace_processor/trace_processor.cc",
         "src/trace_processor/trace_processor_impl.cc",
         "src/trace_processor/trace_processor_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:metatrace
@@ -1034,7 +1042,7 @@ filegroup(
     srcs = [
         "src/trace_processor/tp_metatrace.cc",
         "src/trace_processor/tp_metatrace.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:storage_full
@@ -1105,7 +1113,7 @@ filegroup(
         "src/trace_processor/importers/systrace/systrace_parser.h",
         "src/trace_processor/importers/systrace/systrace_trace_parser.cc",
         "src/trace_processor/importers/systrace/systrace_trace_parser.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:storage_minimal
@@ -1172,7 +1180,7 @@ filegroup(
         "src/trace_processor/trace_sorter.cc",
         "src/trace_processor/trace_sorter.h",
         "src/trace_processor/virtual_destructors.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/trace_processor:track_event_descriptor
@@ -1180,7 +1188,7 @@ filegroup(
     name = "src_trace_processor_track_event_descriptor",
     srcs = [
         "src/trace_processor/importers/proto/track_event.descriptor.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/android_log:android_log
@@ -1189,7 +1197,7 @@ filegroup(
     srcs = [
         "src/traced/probes/android_log/android_log_data_source.cc",
         "src/traced/probes/android_log/android_log_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/common:common
@@ -1198,7 +1206,7 @@ filegroup(
     srcs = [
         "src/traced/probes/common/cpu_freq_info.cc",
         "src/traced/probes/common/cpu_freq_info.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/filesystem:filesystem
@@ -1217,7 +1225,7 @@ filegroup(
         "src/traced/probes/filesystem/prefix_finder.h",
         "src/traced/probes/filesystem/range_tree.cc",
         "src/traced/probes/filesystem/range_tree.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/ftrace/kallsyms:kallsyms
@@ -1228,7 +1236,7 @@ filegroup(
         "src/traced/probes/ftrace/kallsyms/kernel_symbol_map.h",
         "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer.cc",
         "src/traced/probes/ftrace/kallsyms/lazy_kernel_symbolizer.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/ftrace:format_parser
@@ -1237,7 +1245,7 @@ filegroup(
     srcs = [
         "src/traced/probes/ftrace/format_parser.cc",
         "src/traced/probes/ftrace/format_parser.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/ftrace:ftrace
@@ -1275,7 +1283,7 @@ filegroup(
         "src/traced/probes/ftrace/ftrace_stats.h",
         "src/traced/probes/ftrace/proto_translation_table.cc",
         "src/traced/probes/ftrace/proto_translation_table.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/initial_display_state:initial_display_state
@@ -1284,7 +1292,7 @@ filegroup(
     srcs = [
         "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
         "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/metatrace:metatrace
@@ -1293,7 +1301,7 @@ filegroup(
     srcs = [
         "src/traced/probes/metatrace/metatrace_data_source.cc",
         "src/traced/probes/metatrace/metatrace_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/packages_list:packages_list
@@ -1302,7 +1310,7 @@ filegroup(
     srcs = [
         "src/traced/probes/packages_list/packages_list_data_source.cc",
         "src/traced/probes/packages_list/packages_list_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/power:power
@@ -1311,7 +1319,7 @@ filegroup(
     srcs = [
         "src/traced/probes/power/android_power_data_source.cc",
         "src/traced/probes/power/android_power_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/ps:ps
@@ -1320,7 +1328,7 @@ filegroup(
     srcs = [
         "src/traced/probes/ps/process_stats_data_source.cc",
         "src/traced/probes/ps/process_stats_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/sys_stats:sys_stats
@@ -1329,7 +1337,7 @@ filegroup(
     srcs = [
         "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "src/traced/probes/sys_stats/sys_stats_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes/system_info:system_info
@@ -1338,7 +1346,7 @@ filegroup(
     srcs = [
         "src/traced/probes/system_info/system_info_data_source.cc",
         "src/traced/probes/system_info/system_info_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes:data_source
@@ -1347,7 +1355,7 @@ filegroup(
     srcs = [
         "src/traced/probes/probes_data_source.cc",
         "src/traced/probes/probes_data_source.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes:probes
@@ -1355,7 +1363,7 @@ filegroup(
     name = "src_traced_probes_probes",
     srcs = [
         "src/traced/probes/probes.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/probes:probes_src
@@ -1364,7 +1372,7 @@ filegroup(
     srcs = [
         "src/traced/probes/probes_producer.cc",
         "src/traced/probes/probes_producer.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/service:service
@@ -1374,7 +1382,7 @@ filegroup(
         "src/traced/service/builtin_producer.cc",
         "src/traced/service/builtin_producer.h",
         "src/traced/service/service.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/consumer_api_deprecated:consumer_api_deprecated
@@ -1382,7 +1390,7 @@ filegroup(
     name = "src_tracing_consumer_api_deprecated_consumer_api_deprecated",
     srcs = [
         "src/tracing/consumer_api_deprecated/consumer_api_deprecated.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/core:core
@@ -1401,7 +1409,7 @@ filegroup(
         "src/tracing/core/trace_writer_impl.cc",
         "src/tracing/core/trace_writer_impl.h",
         "src/tracing/core/virtual_destructors.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/core:service
@@ -1416,7 +1424,7 @@ filegroup(
         "src/tracing/core/trace_buffer.h",
         "src/tracing/core/tracing_service_impl.cc",
         "src/tracing/core/tracing_service_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/ipc/consumer:consumer
@@ -1425,7 +1433,7 @@ filegroup(
     srcs = [
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/ipc/producer:producer
@@ -1434,7 +1442,7 @@ filegroup(
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/ipc/service:service
@@ -1447,7 +1455,7 @@ filegroup(
         "src/tracing/ipc/service/producer_ipc_service.h",
         "src/tracing/ipc/service/service_ipc_host_impl.cc",
         "src/tracing/ipc/service/service_ipc_host_impl.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing/ipc:common
@@ -1459,7 +1467,7 @@ filegroup(
         "src/tracing/ipc/memfd.h",
         "src/tracing/ipc/posix_shared_memory.cc",
         "src/tracing/ipc/posix_shared_memory.h",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing:client_api_without_backends
@@ -1478,7 +1486,7 @@ filegroup(
         "src/tracing/track_event_category_registry.cc",
         "src/tracing/track_event_legacy.cc",
         "src/tracing/virtual_destructors.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing:common
@@ -1486,7 +1494,7 @@ filegroup(
     name = "src_tracing_common",
     srcs = [
         "src/tracing/trace_writer_base.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing:in_process_backend
@@ -1494,7 +1502,7 @@ filegroup(
     name = "src_tracing_in_process_backend",
     srcs = [
         "src/tracing/internal/in_process_tracing_backend.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing:platform_posix
@@ -1502,7 +1510,7 @@ filegroup(
     name = "src_tracing_platform_posix",
     srcs = [
         "src/tracing/platform_posix.cc",
-    ],
+    ]    })
 )
 
 # GN target: //src/tracing:system_backend
@@ -1510,7 +1518,7 @@ filegroup(
     name = "src_tracing_system_backend",
     srcs = [
         "src/tracing/internal/system_tracing_backend.cc",
-    ],
+    ]    })
 )
 
 # GN target: //tools/trace_to_text:common
@@ -1531,7 +1539,7 @@ filegroup(
         "tools/trace_to_text/trace_to_systrace.cc",
         "tools/trace_to_text/trace_to_systrace.h",
         "tools/trace_to_text/trace_to_text.h",
-    ],
+    ]    })
 )
 
 # GN target: //tools/trace_to_text:full
@@ -1541,7 +1549,7 @@ filegroup(
         "tools/trace_to_text/proto_full_utils.cc",
         "tools/trace_to_text/proto_full_utils.h",
         "tools/trace_to_text/trace_to_text.cc",
-    ],
+    ]    })
 )
 
 # GN target: //tools/trace_to_text:pprofbuilder
@@ -1549,7 +1557,7 @@ filegroup(
     name = "tools_trace_to_text_pprofbuilder",
     srcs = [
         "tools/trace_to_text/pprof_builder.cc",
-    ],
+    ]    })
 )
 
 # GN target: //tools/trace_to_text:utils
@@ -1558,7 +1566,7 @@ filegroup(
     srcs = [
         "tools/trace_to_text/utils.cc",
         "tools/trace_to_text/utils.h",
-    ],
+    ]    })
 )
 
 # ##############################################################################
@@ -1570,7 +1578,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_common_cpp",
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/common:lite
@@ -1578,7 +1586,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_common_lite",
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/common:zero
@@ -1597,10 +1605,10 @@ perfetto_proto_library(
         "protos/perfetto/common/tracing_service_capabilities.proto",
         "protos/perfetto/common/tracing_service_state.proto",
         "protos/perfetto/common/track_event_descriptor.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/common:zero
@@ -1608,7 +1616,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_common_zero",
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/android:cpp
@@ -1617,7 +1625,7 @@ perfetto_cc_protocpp_library(
     deps = [
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_common_cpp",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/android:lite
@@ -1625,7 +1633,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_android_lite",
     deps = [
         ":protos_perfetto_config_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/android:zero
@@ -1635,13 +1643,13 @@ perfetto_proto_library(
         "protos/perfetto/config/android/android_log_config.proto",
         "protos/perfetto/config/android/android_polled_state_config.proto",
         "protos/perfetto/config/android/packages_list_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/android:zero
@@ -1649,7 +1657,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_android_zero",
     deps = [
         ":protos_perfetto_config_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:cpp
@@ -1667,7 +1675,7 @@ perfetto_cc_protocpp_library(
         ":protos_perfetto_config_power_cpp",
         ":protos_perfetto_common_cpp",
         ":protos_perfetto_config_sys_stats_cpp",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:descriptor
@@ -1675,10 +1683,10 @@ perfetto_proto_descriptor(
     name = "protos_perfetto_config_descriptor",
     deps = [
         ":protos_perfetto_config_protos",
-    ],
+    ]    })
     outs = [
         "protos_perfetto_config_descriptor.bin",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/ftrace:cpp
@@ -1686,7 +1694,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_ftrace_cpp",
     deps = [
         ":protos_perfetto_config_ftrace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/ftrace:lite
@@ -1694,7 +1702,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_ftrace_lite",
     deps = [
         ":protos_perfetto_config_ftrace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/ftrace:zero
@@ -1702,10 +1710,10 @@ perfetto_proto_library(
     name = "protos_perfetto_config_ftrace_protos",
     srcs = [
         "protos/perfetto/config/ftrace/ftrace_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/ftrace:zero
@@ -1713,7 +1721,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_ftrace_zero",
     deps = [
         ":protos_perfetto_config_ftrace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/gpu:cpp
@@ -1721,7 +1729,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_gpu_cpp",
     deps = [
         ":protos_perfetto_config_gpu_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/gpu:lite
@@ -1729,7 +1737,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_gpu_lite",
     deps = [
         ":protos_perfetto_config_gpu_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/gpu:zero
@@ -1738,10 +1746,10 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/config/gpu/gpu_counter_config.proto",
         "protos/perfetto/config/gpu/vulkan_memory_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/gpu:zero
@@ -1749,7 +1757,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_gpu_zero",
     deps = [
         ":protos_perfetto_config_gpu_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/inode_file:cpp
@@ -1757,7 +1765,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_inode_file_cpp",
     deps = [
         ":protos_perfetto_config_inode_file_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/inode_file:lite
@@ -1765,7 +1773,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_inode_file_lite",
     deps = [
         ":protos_perfetto_config_inode_file_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/inode_file:zero
@@ -1773,10 +1781,10 @@ perfetto_proto_library(
     name = "protos_perfetto_config_inode_file_protos",
     srcs = [
         "protos/perfetto/config/inode_file/inode_file_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/inode_file:zero
@@ -1784,7 +1792,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_inode_file_zero",
     deps = [
         ":protos_perfetto_config_inode_file_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:lite
@@ -1792,7 +1800,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_lite",
     deps = [
         ":protos_perfetto_config_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:merged_config
@@ -1800,7 +1808,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_merged_config",
     deps = [
         ":protos_perfetto_config_merged_config_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:merged_config
@@ -1808,7 +1816,7 @@ perfetto_proto_library(
     name = "protos_perfetto_config_merged_config_protos",
     srcs = [
         "protos/perfetto/config/perfetto_config.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
 )
 
@@ -1817,7 +1825,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_power_cpp",
     deps = [
         ":protos_perfetto_config_power_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/power:lite
@@ -1825,7 +1833,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_power_lite",
     deps = [
         ":protos_perfetto_config_power_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/power:zero
@@ -1833,10 +1841,10 @@ perfetto_proto_library(
     name = "protos_perfetto_config_power_protos",
     srcs = [
         "protos/perfetto/config/power/android_power_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/power:zero
@@ -1844,7 +1852,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_power_zero",
     deps = [
         ":protos_perfetto_config_power_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/process_stats:cpp
@@ -1852,7 +1860,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_process_stats_cpp",
     deps = [
         ":protos_perfetto_config_process_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/process_stats:lite
@@ -1860,7 +1868,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_process_stats_lite",
     deps = [
         ":protos_perfetto_config_process_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/process_stats:zero
@@ -1868,10 +1876,10 @@ perfetto_proto_library(
     name = "protos_perfetto_config_process_stats_protos",
     srcs = [
         "protos/perfetto/config/process_stats/process_stats_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/process_stats:zero
@@ -1879,7 +1887,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_process_stats_zero",
     deps = [
         ":protos_perfetto_config_process_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/profiling:cpp
@@ -1887,7 +1895,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_profiling_cpp",
     deps = [
         ":protos_perfetto_config_profiling_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/profiling:lite
@@ -1895,7 +1903,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_profiling_lite",
     deps = [
         ":protos_perfetto_config_profiling_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/profiling:zero
@@ -1905,10 +1913,10 @@ perfetto_proto_library(
         "protos/perfetto/config/profiling/heapprofd_config.proto",
         "protos/perfetto/config/profiling/java_hprof_config.proto",
         "protos/perfetto/config/profiling/perf_event_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/profiling:zero
@@ -1916,7 +1924,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_profiling_zero",
     deps = [
         ":protos_perfetto_config_profiling_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:zero
@@ -1928,7 +1936,7 @@ perfetto_proto_library(
         "protos/perfetto/config/stress_test_config.proto",
         "protos/perfetto/config/test_config.proto",
         "protos/perfetto/config/trace_config.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
         ":protos_perfetto_common_protos",
@@ -1941,7 +1949,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_profiling_protos",
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/sys_stats:cpp
@@ -1950,7 +1958,7 @@ perfetto_cc_protocpp_library(
     deps = [
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_common_cpp",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/sys_stats:lite
@@ -1958,7 +1966,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_sys_stats_lite",
     deps = [
         ":protos_perfetto_config_sys_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/sys_stats:zero
@@ -1966,13 +1974,13 @@ perfetto_proto_library(
     name = "protos_perfetto_config_sys_stats_protos",
     srcs = [
         "protos/perfetto/config/sys_stats/sys_stats_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/sys_stats:zero
@@ -1980,7 +1988,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_sys_stats_zero",
     deps = [
         ":protos_perfetto_config_sys_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/track_event:cpp
@@ -1988,7 +1996,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_track_event_cpp",
     deps = [
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/track_event:lite
@@ -1996,7 +2004,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_config_track_event_lite",
     deps = [
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/track_event:zero
@@ -2004,10 +2012,10 @@ perfetto_proto_library(
     name = "protos_perfetto_config_track_event_protos",
     srcs = [
         "protos/perfetto/config/track_event/track_event_config.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config/track_event:zero
@@ -2015,7 +2023,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_track_event_zero",
     deps = [
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/config:zero
@@ -2023,7 +2031,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_zero",
     deps = [
         ":protos_perfetto_config_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/ipc:cpp
@@ -2042,7 +2050,7 @@ perfetto_cc_protocpp_library(
         ":protos_perfetto_config_power_cpp",
         ":protos_perfetto_common_cpp",
         ":protos_perfetto_config_sys_stats_cpp",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/ipc:ipc
@@ -2062,7 +2070,7 @@ perfetto_cc_ipc_library(
         ":protos_perfetto_config_power_cpp",
         ":protos_perfetto_ipc_cpp",
         ":protos_perfetto_config_sys_stats_cpp",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/ipc:ipc
@@ -2071,10 +2079,10 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/ipc/consumer_port.proto",
         "protos/perfetto/ipc/producer_port.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_config_android_protos",
@@ -2087,7 +2095,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_protos",
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/ipc:wire_protocol_cpp
@@ -2095,7 +2103,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_ipc_wire_protocol_cpp",
     deps = [
         ":protos_perfetto_ipc_wire_protocol_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/ipc:wire_protocol_cpp
@@ -2103,10 +2111,10 @@ perfetto_proto_library(
     name = "protos_perfetto_ipc_wire_protocol_protos",
     srcs = [
         "protos/perfetto/ipc/wire_protocol.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/metrics/android:lite
@@ -2114,7 +2122,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_metrics_android_lite",
     deps = [
         ":protos_perfetto_metrics_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/metrics/android:source_set
@@ -2143,7 +2151,7 @@ perfetto_proto_library(
         "protos/perfetto/metrics/android/task_names.proto",
         "protos/perfetto/metrics/android/thread_time_in_state_metric.proto",
         "protos/perfetto/metrics/android/unsymbolized_frames.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
 )
 
@@ -2152,10 +2160,10 @@ perfetto_proto_descriptor(
     name = "protos_perfetto_metrics_chrome_descriptor",
     deps = [
         ":protos_perfetto_metrics_chrome_protos",
-    ],
+    ]    })
     outs = [
         "protos_perfetto_metrics_chrome_descriptor.bin",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/metrics/chrome:source_set
@@ -2164,15 +2172,15 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
         "protos/perfetto/metrics/chrome/test_chrome_metric.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_metrics_android_protos",
         ":protos_perfetto_metrics_custom_options_protos",
         ":protos_perfetto_metrics_protos",
-    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto    })
 )
 
 # GN target: //protos/perfetto/metrics:custom_options_source_set
@@ -2180,12 +2188,12 @@ perfetto_proto_library(
     name = "protos_perfetto_metrics_custom_options_protos",
     srcs = [
         "protos/perfetto/metrics/custom_options.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
-    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto    })
 )
 
 # GN target: //protos/perfetto/metrics:descriptor
@@ -2193,10 +2201,10 @@ perfetto_proto_descriptor(
     name = "protos_perfetto_metrics_descriptor",
     deps = [
         ":protos_perfetto_metrics_protos",
-    ],
+    ]    })
     outs = [
         "protos_perfetto_metrics_descriptor.bin",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/metrics:lite
@@ -2204,7 +2212,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_metrics_lite",
     deps = [
         ":protos_perfetto_metrics_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/metrics:source_set
@@ -2212,11 +2220,11 @@ perfetto_proto_library(
     name = "protos_perfetto_metrics_protos",
     srcs = [
         "protos/perfetto/metrics/metrics.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
         ":protos_perfetto_metrics_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/android:lite
@@ -2224,7 +2232,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_android_lite",
     deps = [
         ":protos_perfetto_trace_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/android:zero
@@ -2237,13 +2245,13 @@ perfetto_proto_library(
         "protos/perfetto/trace/android/graphics_frame_event.proto",
         "protos/perfetto/trace/android/initial_display_state.proto",
         "protos/perfetto/trace/android/packages_list.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/android:zero
@@ -2251,7 +2259,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_android_zero",
     deps = [
         ":protos_perfetto_trace_android_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/chrome:lite
@@ -2259,7 +2267,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_chrome_lite",
     deps = [
         ":protos_perfetto_trace_chrome_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/chrome:zero
@@ -2269,10 +2277,10 @@ perfetto_proto_library(
         "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto",
         "protos/perfetto/trace/chrome/chrome_metadata.proto",
         "protos/perfetto/trace/chrome/chrome_trace_event.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/chrome:zero
@@ -2280,7 +2288,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_chrome_zero",
     deps = [
         ":protos_perfetto_trace_chrome_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/filesystem:lite
@@ -2288,7 +2296,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_filesystem_lite",
     deps = [
         ":protos_perfetto_trace_filesystem_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/filesystem:zero
@@ -2296,10 +2304,10 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_filesystem_protos",
     srcs = [
         "protos/perfetto/trace/filesystem/inode_file_map.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/filesystem:zero
@@ -2307,7 +2315,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_filesystem_zero",
     deps = [
         ":protos_perfetto_trace_filesystem_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ftrace:lite
@@ -2315,7 +2323,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_ftrace_lite",
     deps = [
         ":protos_perfetto_trace_ftrace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ftrace:zero
@@ -2364,10 +2372,10 @@ perfetto_proto_library(
         "protos/perfetto/trace/ftrace/thermal.proto",
         "protos/perfetto/trace/ftrace/vmscan.proto",
         "protos/perfetto/trace/ftrace/workqueue.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ftrace:zero
@@ -2375,7 +2383,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_ftrace_zero",
     deps = [
         ":protos_perfetto_trace_ftrace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/gpu:lite
@@ -2383,7 +2391,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_gpu_lite",
     deps = [
         ":protos_perfetto_trace_gpu_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/gpu:zero
@@ -2395,13 +2403,13 @@ perfetto_proto_library(
         "protos/perfetto/trace/gpu/gpu_render_stage_event.proto",
         "protos/perfetto/trace/gpu/vulkan_api_event.proto",
         "protos/perfetto/trace/gpu/vulkan_memory_event.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/gpu:zero
@@ -2409,7 +2417,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_gpu_zero",
     deps = [
         ":protos_perfetto_trace_gpu_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/interned_data:lite
@@ -2417,7 +2425,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_interned_data_lite",
     deps = [
         ":protos_perfetto_trace_interned_data_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/interned_data:zero
@@ -2425,16 +2433,16 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_interned_data_protos",
     srcs = [
         "protos/perfetto/trace/interned_data/interned_data.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_trace_gpu_protos",
         ":protos_perfetto_trace_profiling_protos",
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/interned_data:zero
@@ -2442,7 +2450,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_interned_data_zero",
     deps = [
         ":protos_perfetto_trace_interned_data_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:merged_trace
@@ -2450,7 +2458,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_merged_trace",
     deps = [
         ":protos_perfetto_trace_merged_trace_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:merged_trace
@@ -2458,7 +2466,7 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_merged_trace_protos",
     srcs = [
         "protos/perfetto/trace/perfetto_trace.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
 )
 
@@ -2467,7 +2475,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_minimal_lite",
     deps = [
         ":protos_perfetto_trace_minimal_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:minimal_zero
@@ -2477,10 +2485,10 @@ perfetto_proto_library(
         "protos/perfetto/trace/clock_snapshot.proto",
         "protos/perfetto/trace/system_info.proto",
         "protos/perfetto/trace/trigger.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
         ":protos_perfetto_config_android_protos",
@@ -2493,7 +2501,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_protos",
         ":protos_perfetto_config_sys_stats_protos",
         ":protos_perfetto_config_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:minimal_zero
@@ -2501,7 +2509,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_minimal_zero",
     deps = [
         ":protos_perfetto_trace_minimal_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:non_minimal_lite
@@ -2509,7 +2517,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_non_minimal_lite",
     deps = [
         ":protos_perfetto_trace_non_minimal_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:non_minimal_zero
@@ -2522,7 +2530,7 @@ perfetto_proto_library(
         "protos/perfetto/trace/trace.proto",
         "protos/perfetto/trace/trace_packet.proto",
         "protos/perfetto/trace/trace_packet_defaults.proto",
-    ],
+    ]    })
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
         ":protos_perfetto_common_protos",
@@ -2550,7 +2558,7 @@ perfetto_proto_library(
         ":protos_perfetto_trace_sys_stats_protos",
         ":protos_perfetto_trace_system_info_protos",
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace:non_minimal_zero
@@ -2558,7 +2566,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_non_minimal_zero",
     deps = [
         ":protos_perfetto_trace_non_minimal_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/perfetto:lite
@@ -2566,7 +2574,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_perfetto_lite",
     deps = [
         ":protos_perfetto_trace_perfetto_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/perfetto:zero
@@ -2575,10 +2583,10 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/trace/perfetto/perfetto_metatrace.proto",
         "protos/perfetto/trace/perfetto/tracing_service_event.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/perfetto:zero
@@ -2586,7 +2594,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_perfetto_zero",
     deps = [
         ":protos_perfetto_trace_perfetto_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/power:lite
@@ -2594,7 +2602,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_power_lite",
     deps = [
         ":protos_perfetto_trace_power_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/power:zero
@@ -2603,10 +2611,10 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/trace/power/battery_counters.proto",
         "protos/perfetto/trace/power/power_rails.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/power:zero
@@ -2614,7 +2622,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_power_zero",
     deps = [
         ":protos_perfetto_trace_power_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace_processor:metrics_impl_zero
@@ -2622,10 +2630,10 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_processor_metrics_impl_protos",
     srcs = [
         "protos/perfetto/trace_processor/metrics_impl.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace_processor:metrics_impl_zero
@@ -2633,7 +2641,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_processor_metrics_impl_zero",
     deps = [
         ":protos_perfetto_trace_processor_metrics_impl_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace_processor:zero
@@ -2641,13 +2649,13 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_processor_protos",
     srcs = [
         "protos/perfetto/trace_processor/trace_processor.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace_processor:zero
@@ -2655,7 +2663,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_processor_zero",
     deps = [
         ":protos_perfetto_trace_processor_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/profiling:lite
@@ -2663,7 +2671,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_profiling_lite",
     deps = [
         ":protos_perfetto_trace_profiling_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/profiling:zero
@@ -2675,10 +2683,10 @@ perfetto_proto_library(
         "protos/perfetto/trace/profiling/profile_common.proto",
         "protos/perfetto/trace/profiling/profile_packet.proto",
         "protos/perfetto/trace/profiling/smaps.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/profiling:zero
@@ -2686,7 +2694,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_profiling_zero",
     deps = [
         ":protos_perfetto_trace_profiling_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ps:lite
@@ -2694,7 +2702,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_ps_lite",
     deps = [
         ":protos_perfetto_trace_ps_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ps:zero
@@ -2703,10 +2711,10 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/trace/ps/process_stats.proto",
         "protos/perfetto/trace/ps/process_tree.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/ps:zero
@@ -2714,7 +2722,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_ps_zero",
     deps = [
         ":protos_perfetto_trace_ps_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/sys_stats:lite
@@ -2722,7 +2730,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_sys_stats_lite",
     deps = [
         ":protos_perfetto_trace_sys_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/sys_stats:zero
@@ -2730,13 +2738,13 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_sys_stats_protos",
     srcs = [
         "protos/perfetto/trace/sys_stats/sys_stats.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/sys_stats:zero
@@ -2744,7 +2752,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_sys_stats_zero",
     deps = [
         ":protos_perfetto_trace_sys_stats_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/system_info:lite
@@ -2752,7 +2760,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_system_info_lite",
     deps = [
         ":protos_perfetto_trace_system_info_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/system_info:zero
@@ -2760,10 +2768,10 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_system_info_protos",
     srcs = [
         "protos/perfetto/trace/system_info/cpu_info.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/system_info:zero
@@ -2771,7 +2779,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_system_info_zero",
     deps = [
         ":protos_perfetto_trace_system_info_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/track_event:cpp
@@ -2779,7 +2787,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_trace_track_event_cpp",
     deps = [
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/track_event:lite
@@ -2787,7 +2795,7 @@ perfetto_cc_proto_library(
     name = "protos_perfetto_trace_track_event_lite",
     deps = [
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/track_event:zero
@@ -2817,10 +2825,10 @@ perfetto_proto_library(
         "protos/perfetto/trace/track_event/thread_descriptor.proto",
         "protos/perfetto/trace/track_event/track_descriptor.proto",
         "protos/perfetto/trace/track_event/track_event.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/perfetto/trace/track_event:zero
@@ -2828,7 +2836,7 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_track_event_zero",
     deps = [
         ":protos_perfetto_trace_track_event_protos",
-    ],
+    ]    })
 )
 
 # GN target: //protos/third_party/pprof:zero
@@ -2836,10 +2844,10 @@ perfetto_proto_library(
     name = "protos_third_party_pprof_protos",
     srcs = [
         "protos/third_party/pprof/profile.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # GN target: //protos/third_party/pprof:zero
@@ -2847,7 +2855,7 @@ perfetto_cc_protozero_library(
     name = "protos_third_party_pprof_zero",
     deps = [
         ":protos_third_party_pprof_protos",
-    ],
+    ]    })
 )
 
 # GN target: //src/perfetto_cmd:protos
@@ -2855,7 +2863,7 @@ perfetto_cc_protocpp_library(
     name = "src_perfetto_cmd_protos",
     deps = [
         ":src_perfetto_cmd_protos_protos",
-    ],
+    ]    })
 )
 
 # GN target: //src/perfetto_cmd:protos
@@ -2863,10 +2871,10 @@ perfetto_proto_library(
     name = "src_perfetto_cmd_protos_protos",
     srcs = [
         "src/perfetto_cmd/perfetto_cmd_state.proto",
-    ],
+    ]    })
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
-    ],
+    ]    })
 )
 
 # ##############################################################################
@@ -2888,7 +2896,7 @@ perfetto_cc_library(
         ":src_tracing_ipc_service_service",
         ":src_tracing_platform_posix",
         ":src_tracing_system_backend",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -2900,10 +2908,10 @@ perfetto_cc_library(
         ":include_perfetto_tracing_core_forward_decls",
         ":include_perfetto_tracing_tracing",
         "include/perfetto/tracing.h",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
         ":perfetto_ipc",
         ":protos_perfetto_common_cpp",
@@ -2948,7 +2956,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_track_event_zero",
         ":protozero",
         ":src_base_base",
-    ],
+    ]    })
     linkstatic = True,
 )
 
@@ -2977,10 +2985,10 @@ perfetto_cc_binary(
         ":src_tracing_ipc_common",
         ":src_tracing_ipc_consumer_consumer",
         ":src_tracing_ipc_producer_producer",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
         ":perfetto_ipc",
         ":protos_perfetto_common_cpp",
@@ -3026,7 +3034,7 @@ perfetto_cc_binary(
         ":protozero",
         ":src_base_base",
         ":src_perfetto_cmd_protos",
-    ] + PERFETTO_CONFIG.deps.zlib,
+    ] + PERFETTO_CONFIG.deps.zlib    })
 )
 
 # GN target: //src/trace_processor:trace_processor
@@ -3052,7 +3060,7 @@ perfetto_cc_library(
         ":src_trace_processor_util_descriptors",
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_util",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -3062,10 +3070,10 @@ perfetto_cc_library(
         ":include_perfetto_trace_processor_basic_types",
         ":include_perfetto_trace_processor_storage",
         ":include_perfetto_trace_processor_trace_processor",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
                ":protos_perfetto_common_zero",
                ":protos_perfetto_config_android_zero",
@@ -3105,7 +3113,7 @@ perfetto_cc_library(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_merged_sql_metrics",
-    ],
+    ]           })
     linkstatic = True,
 )
 
@@ -3147,10 +3155,10 @@ perfetto_cc_binary(
         ":src_trace_processor_util_descriptors",
         ":src_trace_processor_util_protozero_to_text",
         ":src_trace_processor_util_util",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
                ":protos_perfetto_common_zero",
                ":protos_perfetto_config_android_zero",
@@ -3193,7 +3201,7 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_merged_sql_metrics",
-    ],
+    ]           })
 )
 
 # GN target: //src/traced/probes:traced_probes
@@ -3202,13 +3210,13 @@ perfetto_cc_binary(
     srcs = [
         "src/traced/probes/main.cc",
         ":include_perfetto_ext_traced_traced",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
         ":libperfetto",
-    ],
+    ]    })
 )
 
 # GN target: //src/traced/service:traced
@@ -3217,13 +3225,13 @@ perfetto_cc_binary(
     srcs = [
         "src/traced/service/main.cc",
         ":include_perfetto_ext_traced_traced",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
         ":libperfetto",
-    ],
+    ]    })
 )
 
 # GN target: //tools/trace_to_text:libpprofbuilder
@@ -3235,7 +3243,7 @@ perfetto_cc_library(
         ":src_profiling_symbolizer_symbolizer",
         ":tools_trace_to_text_pprofbuilder",
         ":tools_trace_to_text_utils",
-    ],
+    ]    })
     hdrs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
@@ -3245,10 +3253,10 @@ perfetto_cc_library(
         ":include_perfetto_trace_processor_basic_types",
         ":include_perfetto_trace_processor_storage",
         ":include_perfetto_trace_processor_trace_processor",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
         ":protos_perfetto_common_zero",
         ":protos_perfetto_config_android_zero",
@@ -3277,7 +3285,7 @@ perfetto_cc_library(
         ":protos_perfetto_trace_system_info_zero",
         ":protos_perfetto_trace_track_event_zero",
         ":protos_third_party_pprof_zero",
-    ] + PERFETTO_CONFIG.deps.zlib,
+    ] + PERFETTO_CONFIG.deps.zlib    })
     linkstatic = True,
 )
 
@@ -3321,10 +3329,10 @@ perfetto_cc_binary(
         ":tools_trace_to_text_full",
         ":tools_trace_to_text_pprofbuilder",
         ":tools_trace_to_text_utils",
-    ],
+    ]    })
     visibility = [
         "//visibility:public",
-    ],
+    ]    })
     deps = [
                ":protos_perfetto_common_zero",
                ":protos_perfetto_config_android_zero",
@@ -3366,7 +3374,7 @@ perfetto_cc_binary(
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
            PERFETTO_CONFIG.deps.zlib + [
         ":cc_merged_sql_metrics",
-    ],
+    ]           })
 )
 
 # Content from BUILD.extras
@@ -3449,6 +3457,84 @@ perfetto_gensignature_internal_only(
         "__TRACE_PROCESSOR_SIG_TAG1",
         "__TRACE_PROCESSOR_SIG_TAG2",
     ],
+)
+
+# Autogen defaults to generating the posix groups
+# Windows groups need to be added manually
+filegroup(
+    name = "src_profiling_symbolizer_symbolizer_windows",
+    srcs = [
+        "src/profiling/symbolizer/filesystem.h",
+        "src/profiling/symbolizer/filesystem_windows.cc",
+        "src/profiling/symbolizer/local_symbolizer.cc",
+        "src/profiling/symbolizer/local_symbolizer.h",
+        "src/profiling/symbolizer/scoped_read_mmap.h",
+        "src/profiling/symbolizer/scoped_read_mmap_windows.cc",
+        "src/profiling/symbolizer/subprocess.h",
+        "src/profiling/symbolizer/subprocess_windows.cc",
+        "src/profiling/symbolizer/symbolizer.cc",
+        "src/profiling/symbolizer/symbolizer.h",
+    ],
+)
+
+# Platform dependent libraries.
+# The libsymbolizer is used by studio when processing traces
+perfetto_cc_library(
+    name = "libsymbolizer",
+    srcs = [
+        ":src_profiling_deobfuscator",
+        ":src_profiling_symbolizer_symbolize_database",
+    ] + select({
+            "@perfetto//bazel:os_windows": [
+                ":src_profiling_symbolizer_symbolizer_windows",
+            ],
+            "//conditions:default": [
+                ":src_profiling_symbolizer_symbolizer",
+            ],
+    }),
+    hdrs = [
+        ":include_perfetto_base_base",
+        ":include_perfetto_ext_base_base",
+        ":include_perfetto_profiling_deobfuscator",
+        ":include_perfetto_profiling_pprof_builder",
+        ":include_perfetto_protozero_protozero",
+        ":include_perfetto_trace_processor_basic_types",
+        ":include_perfetto_trace_processor_storage",
+        ":include_perfetto_trace_processor_trace_processor",
+    ],
+    visibility = [
+        "//visibility:public",
+    ],
+    deps = [
+        ":protos_perfetto_common_zero",
+        ":protos_perfetto_config_android_zero",
+        ":protos_perfetto_config_ftrace_zero",
+        ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_inode_file_zero",
+        ":protos_perfetto_config_power_zero",
+        ":protos_perfetto_config_process_stats_zero",
+        ":protos_perfetto_config_profiling_zero",
+        ":protos_perfetto_config_sys_stats_zero",
+        ":protos_perfetto_config_track_event_zero",
+        ":protos_perfetto_config_zero",
+        ":protos_perfetto_trace_android_zero",
+        ":protos_perfetto_trace_chrome_zero",
+        ":protos_perfetto_trace_filesystem_zero",
+        ":protos_perfetto_trace_ftrace_zero",
+        ":protos_perfetto_trace_gpu_zero",
+        ":protos_perfetto_trace_interned_data_zero",
+        ":protos_perfetto_trace_minimal_zero",
+        ":protos_perfetto_trace_non_minimal_zero",
+        ":protos_perfetto_trace_perfetto_zero",
+        ":protos_perfetto_trace_power_zero",
+        ":protos_perfetto_trace_profiling_zero",
+        ":protos_perfetto_trace_ps_zero",
+        ":protos_perfetto_trace_sys_stats_zero",
+        ":protos_perfetto_trace_system_info_zero",
+        ":protos_perfetto_trace_track_event_zero",
+        ":protos_third_party_pprof_zero",
+    ] + PERFETTO_CONFIG.deps.zlib,
+    linkstatic = True,
 )
 
 # Noop targets used to represent targets of the protobuf library.

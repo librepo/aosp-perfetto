@@ -128,13 +128,14 @@ def gen_cc_metrics_descriptor(target):
 
 
 custom_actions = {
-    '//src/trace_processor/metrics:gen_merged_sql_metrics': gen_sql_metrics,
+    '//src/trace_processor/metrics:gen_merged_sql_metrics':
+        gen_sql_metrics,
     '//src/trace_processor/metrics:gen_cc_metrics_descriptor':
-      gen_cc_metrics_descriptor,
+        gen_cc_metrics_descriptor,
     '//src/trace_processor/metrics:gen_cc_all_chrome_metrics_descriptor':
-      gen_cc_metrics_descriptor,
+        gen_cc_metrics_descriptor,
     '//src/trace_processor/importers:gen_cc_config_descriptor':
-      gen_cc_metrics_descriptor,
+        gen_cc_metrics_descriptor,
 }
 
 # ------------------------------------------------------------------------------
@@ -160,12 +161,14 @@ class BazelLabel(object):
     self.tools = []
     self.exec_tools = []
     self.outs = []
+    self.platform_srcs = {}
 
   def __lt__(self, other):
     if isinstance(other, self.__class__):
       return self.name < other.name
-    raise TypeError('\'<\' not supported between instances of \'%s\' and \'%s\''
-                    % (type(self).__name__, type(other).__name__))
+    raise TypeError(
+        '\'<\' not supported between instances of \'%s\' and \'%s\'' %
+        (type(self).__name__, type(other).__name__))
 
   def __str__(self):
     """Converts the object into a Bazel Starlark label."""
@@ -174,14 +177,14 @@ class BazelLabel(object):
     res += '%s(\n' % self.type
     any_deps = len(self.deps) + len(self.external_deps) > 0
     ORD = [
-      'name','srcs', 'hdrs', 'visibility', 'deps', 'outs', 'cmd', 'tools',
-      'exec_tools'
+        'name', 'srcs', 'hdrs', 'visibility', 'deps', 'outs', 'cmd', 'tools',
+        'exec_tools'
     ]
     hasher = lambda x: sum((99,) + tuple(ord(c) for c in x))
     key_sorter = lambda kv: ORD.index(kv[0]) if kv[0] in ORD else hasher(kv[0])
     for k, v in sorted(iteritems(self.__dict__), key=key_sorter):
-      if k in ('type', 'comment',
-               'external_deps') or v is None or (v == [] and
+      if k in ('type', 'comment', 'external_deps',
+               'platform_srcs') or v is None or (v == [] and
                                                  (k != 'deps' or not any_deps)):
         continue
       res += '    %s = ' % k
@@ -214,7 +217,17 @@ class BazelLabel(object):
               res += '    ]'
             else:
               res += ' +\n%s%s' % (indent, edep)
-        res += ',\n'
+        if k == 'srcs' and self.platform_srcs:
+          res += ' + select({\n'
+          for platform in self.platform_srcs:
+            if platform == 'WINDOWS':
+              res += '%s    "@perfetto//bazel:os_windows": [\n' % indent
+            elif platform == 'DEFAULT':
+              res += '%s    "//conditions:default": [\n' % indent
+            for entry in self.platform_srcs[platform]:
+              res += '%s        "%s",\n' % (indent, entry)
+            res += '%s    ],\n' % indent
+        res += '%s})\n' % indent
       else:
         raise Error('Unsupported value %s', type(v))
     res += ')\n\n'
@@ -394,6 +407,25 @@ def gen_target(gn_target):
   # starting with : to be sorted to the end.
   label.srcs = sorted(label.srcs, key=lambda x: x.replace(':', '|'))
 
+  # The symbolizer target has sources for windows seperate from linux.
+  # While generating sources for this project we need too tell bazel
+  # to conditionally include sources for each platform
+  if (gn_target.name == '//src/profiling/symbolizer:symbolizer' and
+      bazel_type == 'filegroup'):
+    label.platform_srcs['DEFAULT'] = [
+        s for s in label.srcs
+        if s.endswith('_posix.cc' or s.endswith('_posix.h'))
+    ]
+    label.platform_srcs['WINDOWS'] = [
+        s.replace('_posix', '_windows')
+        for s in label.srcs
+        if s.endswith('_posix.cc' or s.endswith('_posix.h'))
+    ]
+    label.srcs = [
+        s for s in label.srcs
+        if not (s.endswith('_posix.cc' or s.endswith('_posix.h')))
+    ]
+
   label.deps = sorted(label.deps)
   label.hdrs = sorted(label.hdrs)
   return [label]
@@ -405,7 +437,7 @@ def gen_target_str(gn_target):
 
 def generate_build(gn_desc, targets, extras):
   gn = gn_utils.GnParser(gn_desc)
-  res = '''
+  res = """
 # Copyright (C) 2019 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -447,7 +479,7 @@ licenses(["notice"])
 
 exports_files(["NOTICE"])
 
-'''.format(__file__).lstrip()
+""".format(__file__).lstrip()
 
   # Public targets need to be computed at the beginning (to figure out the
   # intermediate deps) but printed at the end (because declaration order matters
@@ -457,12 +489,12 @@ exports_files(["NOTICE"])
     target = gn.get_target(target_name)
     public_str += gen_target_str(target)
 
-  res += '''
+  res += """
 # ##############################################################################
 # Internal targets
 # ##############################################################################
 
-'''.lstrip()
+""".lstrip()
   # Generate the other non-public targets.
   for target_name in sorted(set(default_targets) - set(public_targets)):
     target = gn.get_target(target_name)
@@ -474,12 +506,12 @@ exports_files(["NOTICE"])
       continue
     res += gen_target_str(target)
 
-  res += '''
+  res += """
 # ##############################################################################
 # Proto libraries
 # ##############################################################################
 
-'''.lstrip()
+""".lstrip()
   # Force discovery of explicilty listed root proto targets.
   for target_name in sorted(proto_targets):
     gn.get_target(target_name)
@@ -499,12 +531,12 @@ exports_files(["NOTICE"])
 
   res += ''.join(str(x) for x in sorted(itervalues(labels)))
 
-  res += '''
+  res += """
 # ##############################################################################
 # Public targets
 # ##############################################################################
 
-'''.lstrip()
+""".lstrip()
   res += public_str
   res += '# Content from BUILD.extras\n\n'
   res += extras
@@ -514,6 +546,7 @@ exports_files(["NOTICE"])
     checker = gn_utils.ODRChecker(gn, target_name)
 
   return res
+
 
 def main():
   parser = argparse.ArgumentParser(
