@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f2353c_3f2477cb",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T16:59:24Z",
+      "side": 1,
+      "message": "I think the |ret.frames.reserve()| above must follow this? Otherwise we\u0027re reserving extra capacity, only to immediately override the vector with the move-assingment of |kernel_frames|, which is at its natural capacity.",
+      "range": {
+        "startLine": 379,
+        "startChar": 2,
+        "endLine": 379,
+        "endChar": 40
+      },
+      "revId": "3bc5d56a758094f52bace9a2f490aff1fd8ea165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff1659d_db0cdf13",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T16:59:24Z",
+      "side": 1,
+      "message": "optional nitty nit: I\u0027d put the frame append first, the build_id append second.",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 46
+      },
+      "revId": "3bc5d56a758094f52bace9a2f490aff1fd8ea165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
