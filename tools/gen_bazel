@@ -170,6 +170,7 @@ class BazelLabel(object):
     self.tools = []
     self.exec_tools = []
     self.outs = []
+    self.platform_srcs = {}
 
   def __lt__(self, other):
     if isinstance(other, self.__class__):
@@ -184,14 +185,14 @@ class BazelLabel(object):
     res += '%s(\n' % self.type
     any_deps = len(self.deps) + len(self.external_deps) > 0
     ORD = [
-      'name','srcs', 'hdrs', 'visibility', 'deps', 'outs', 'cmd', 'tools',
+        'name', 'srcs', 'hdrs', 'visibility', 'deps', 'outs', 'cmd', 'tools',
       'exec_tools'
     ]
     hasher = lambda x: sum((99,) + tuple(ord(c) for c in x))
     key_sorter = lambda kv: ORD.index(kv[0]) if kv[0] in ORD else hasher(kv[0])
     for k, v in sorted(iteritems(self.__dict__), key=key_sorter):
-      if k in ('type', 'comment',
-               'external_deps') or v is None or (v == [] and
+      if k in ('type', 'comment', 'external_deps',
+               'platform_srcs') or v is None or (v == [] and
                                                  (k != 'deps' or not any_deps)):
         continue
       res += '    %s = ' % k
@@ -224,6 +225,17 @@ class BazelLabel(object):
               res += '    ]'
             else:
               res += ' +\n%s%s' % (indent, edep)
+        if k == 'srcs' and self.platform_srcs:
+          res += ' + select({\n'
+          for platform in self.platform_srcs:
+            if platform == 'WINDOWS':
+              res += '%s    "@perfetto//bazel:os_windows": [\n' % indent
+            elif platform == 'DEFAULT':
+              res += '%s    "//conditions:default": [\n' % indent
+            for entry in self.platform_srcs[platform]:
+              res += '%s        "%s",\n' % (indent, entry)
+            res += '%s    ],\n' % indent
+          res += '%s})' % indent
         res += ',\n'
       else:
         raise Error('Unsupported value %s', type(v))
@@ -403,6 +415,25 @@ def gen_target(gn_target):
   # As | > all other normal ASCII characters, this will lead to all : targets
   # starting with : to be sorted to the end.
   label.srcs = sorted(label.srcs, key=lambda x: x.replace(':', '|'))
+
+  # The symbolizer target has sources for windows seperate from linux.
+  # While generating sources for this project we need too tell bazel
+  # to conditionally include sources for each platform
+  if (gn_target.name == '//src/profiling/symbolizer:symbolizer' and
+      bazel_type == 'filegroup'):
+    label.platform_srcs['DEFAULT'] = [
+        s for s in label.srcs
+        if s.endswith('_posix.cc' or s.endswith('_posix.h'))
+    ]
+    label.platform_srcs['WINDOWS'] = [
+        s.replace('_posix', '_windows')
+        for s in label.srcs
+        if s.endswith('_posix.cc' or s.endswith('_posix.h'))
+    ]
+    label.srcs = [
+        s for s in label.srcs
+        if not (s.endswith('_posix.cc' or s.endswith('_posix.h')))
+    ]
 
   label.deps = sorted(label.deps)
   label.hdrs = sorted(label.hdrs)
