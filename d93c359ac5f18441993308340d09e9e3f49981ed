@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5fe4a9_7021d5bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T16:18:11Z",
+      "side": 1,
+      "message": "Looks reasonable besides one logical issue. If/when you have an idea of how the frame vector reuse will look like, I\u0027m interested in taking a look.",
+      "revId": "d93c359ac5f18441993308340d09e9e3f49981ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038819dc_b3fadce3",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T16:18:11Z",
+      "side": 1,
+      "message": "nit: std::move here as well, for consistency.",
+      "range": {
+        "startLine": 132,
+        "startChar": 29,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "d93c359ac5f18441993308340d09e9e3f49981ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d13175_13ea8285",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T16:18:11Z",
+      "side": 1,
+      "message": "bug: this whole block looks incorrect now.\n\nFor the frames, we should be concatenating |kernel_frames| with |unwind_frames| into |ret.frames|.\nBuild IDs - yes, empty for the kernel frames, and lookups for the userspace frames.",
+      "range": {
+        "startLine": 374,
+        "startChar": 25,
+        "endLine": 374,
+        "endChar": 38
+      },
+      "revId": "d93c359ac5f18441993308340d09e9e3f49981ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
