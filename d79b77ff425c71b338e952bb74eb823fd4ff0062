@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2d7ebc_ff23c341",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f912fea_fc80d425",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 10
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af070705_749f9552",
@@ -77,6 +101,30 @@
       "writtenOn": "2020-11-17T09:06:56Z",
       "side": 1,
       "message": "can we make it 10s? Not a big difference but at least is also consistent with what we assumed in tests (that is: \"if something takes more than 10s, the system is busted\")",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ac7922_5b219f04",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason not to, I just arbitrarily picked 20 second.",
+      "parentUuid": "af070705_749f9552",
       "range": {
         "startLine": 96,
         "startChar": 29,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa8ded6_d1dbfb07",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d793d8_b2bd0e40",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 65
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec8c711_daa4e2e4",
@@ -123,6 +195,30 @@
       "writtenOn": "2020-11-17T09:06:56Z",
       "side": 1,
       "message": "note that you can avoid reimplementing a producer here.\nWhat I\u0027d do is more simply\n\n1. Expose the FD of the socket in FakeProducer, something like:\n   int FakeProducer::socket_fd(). At the time of calling ProducerIPCClient::Connect you can static_Cast\u003cProducerIpcClientImpl\u003e the endpoint (it\u0027s a test, you can rely on knowing the impl). From there you can get the ipc::Client, cast it to ipc::ClientImpl, from there get the socket()\n2. Simply task_runner.RemoveFileDescriptorWatch(fd)\n\nThis will stop responding to incoming data.\n\nYour test has another drawback, I believe: by not reading the data in OnDataAvailable, the poll() in TaskRunner will keep re-posting over and over (i.e. you will keep receiving the OnDataAvailable() callback forever untile you read the data).\nThis means that the messageloop will keep being constantly pumped, which can slow down the test (or even cause a livelock, depending on the task ordering) while you try to run the rest of the test.\n\nRemoving the FD watch would fix also that.",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 693,
+        "endChar": 0
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d737a21_02c577fb",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dec8c711_daa4e2e4",
       "range": {
         "startLine": 601,
         "startChar": 1,
@@ -179,6 +275,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bff2e3_64f9dbd8",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Done, couldn\u0027t use 4096 \u0026 2048 because the test couldn\u0027t run the valid trace, and it just disconnected the producer (I assume this is some limitation we\u0027re hitting).\n\nWent with 1024 (though 1536 also worked but was a difference between session 39 \u0026 38).",
+      "parentUuid": "d0d60b70_6a8f3ead",
+      "range": {
+        "startLine": 732,
+        "startChar": 2,
+        "endLine": 732,
+        "endChar": 14
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321b9cc9_3b409be6",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Yup sorry setting it to 500 ms when I set it to 500 ms for the valid trace above doesn\u0027t make sense. Copy and paste error :) meant for it to be 1.",
+      "parentUuid": "61270abb_9724ab44",
+      "range": {
+        "startLine": 732,
+        "startChar": 31,
+        "endLine": 732,
+        "endChar": 34
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a13e41_85494733",
@@ -192,6 +336,30 @@
       "writtenOn": "2020-11-17T09:06:56Z",
       "side": 1,
       "message": "instead of pushing this to the caller, can we assume that we never do overlapping tracing session and keep the count in a member field of TestHelper?\n(you could even check that we don\u0027t try to overlap there)",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da05e51b_a99b52de",
+        "filename": "test/test_helper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a13e41_85494733",
       "range": {
         "startLine": 144,
         "startChar": 39,
