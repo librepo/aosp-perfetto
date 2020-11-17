@@ -323,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3cfde4_44f1f1db",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T18:33:11Z",
+      "side": 1,
+      "message": "Actually this was fixed after I fixed the \"asan\", I misread the std::string(const char*, size_t) to be repeated chars, but its actually from a sequence which caused an overflow and thus a crash.\n\nSwitched it up to 8192 which fills the buffer in 13 traces.",
+      "parentUuid": "d4bff2e3_64f9dbd8",
+      "range": {
+        "startLine": 732,
+        "startChar": 2,
+        "endLine": 732,
+        "endChar": 14
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a13e41_85494733",
