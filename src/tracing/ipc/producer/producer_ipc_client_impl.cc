@@ -48,7 +48,7 @@ std::unique_ptr<TracingService::ProducerEndpoint> ProducerIPCClient::Connect(
     size_t shared_memory_page_size_hint_bytes,
     std::unique_ptr<SharedMemory> shm,
     std::unique_ptr<SharedMemoryArbiter> shm_arbiter,
-    ConnectionFlags conn_flags) {
+    ProducerIPCClient::ConnectionFlags conn_flags) {
   return std::unique_ptr<TracingService::ProducerEndpoint>(
       new ProducerIPCClientImpl(
           service_sock_name, producer, producer_name, task_runner,
