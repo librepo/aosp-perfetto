@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc0c26d_cab47bbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "I think at this point the title and description should be updated here. This is not just adding the test, this fixes a bug in the production code.\n\nCan you also plz update the CHANGELOG, with something like:\n\nTracing service and probes:\n * Fixed crash of tracing service if a client in unresponsive on the IPC channel. Clients are disconnected if they don\u0027t respond to IPCs for 20s.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b23dada_52a5aa29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "Thanks a lot for fixing this. A bunch of comments below.",
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f912fea_fc80d425",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "instead of bool can you make this a void and wrap this in a PERFETTO_CHECK.\nFeels like we should know if this is failing rather than keep going without a timeout.",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 10
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af070705_749f9552",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "can we make it 10s? Not a big difference but at least is also consistent with what we assumed in tests (that is: \"if something takes more than 10s, the system is busted\")",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d793d8_b2bd0e40",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "can you remove this? I think at this point this is never going to happen, this seems a more realistic and reliable fix",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 65
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec8c711_daa4e2e4",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "note that you can avoid reimplementing a producer here.\nWhat I\u0027d do is more simply\n\n1. Expose the FD of the socket in FakeProducer, something like:\n   int FakeProducer::socket_fd(). At the time of calling ProducerIPCClient::Connect you can static_Cast\u003cProducerIpcClientImpl\u003e the endpoint (it\u0027s a test, you can rely on knowing the impl). From there you can get the ipc::Client, cast it to ipc::ClientImpl, from there get the socket()\n2. Simply task_runner.RemoveFileDescriptorWatch(fd)\n\nThis will stop responding to incoming data.\n\nYour test has another drawback, I believe: by not reading the data in OnDataAvailable, the poll() in TaskRunner will keep re-posting over and over (i.e. you will keep receiving the OnDataAvailable() callback forever untile you read the data).\nThis means that the messageloop will keep being constantly pumped, which can slow down the test (or even cause a livelock, depending on the task ordering) while you try to run the rest of the test.\n\nRemoving the FD watch would fix also that.",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 693,
+        "endChar": 0
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61270abb_9724ab44",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "can this be 1ms? The ipc traffic should be roughly the same but reduces the overall test time?",
+      "range": {
+        "startLine": 732,
+        "startChar": 31,
+        "endLine": 732,
+        "endChar": 34
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d60b70_6a8f3ead",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "you can probably reduce the number of iterations required if you inflate the size of the DataSourceCOnfig message that it gets sent to the producer on each tracing session.\nSomething like\n\nds_config-\u003eset_legacy_config(\"veeeeeeeery long string to inflate the IPC message size\");\n\nmaybe you can programmatically generate that via some std::string(\u0027.\u0027, 4096) or similar",
+      "range": {
+        "startLine": 732,
+        "startChar": 2,
+        "endLine": 732,
+        "endChar": 14
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a13e41_85494733",
+        "filename": "test/test_helper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T09:06:56Z",
+      "side": 1,
+      "message": "instead of pushing this to the caller, can we assume that we never do overlapping tracing session and keep the count in a member field of TestHelper?\n(you could even check that we don\u0027t try to overlap there)",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "d79b77ff425c71b338e952bb74eb823fd4ff0062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
