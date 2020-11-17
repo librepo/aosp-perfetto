@@ -22,6 +22,30 @@
       },
       "revId": "02698fca6744e1d70ec852038b1ae231f960b7d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ceb7d1f_c7a4dc28",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T15:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "542aa987_ec27dab0",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "02698fca6744e1d70ec852038b1ae231f960b7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
