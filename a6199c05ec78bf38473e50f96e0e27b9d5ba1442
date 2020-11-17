@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baaa999b_32b7fd7a",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T15:50:51Z",
+      "side": 1,
+      "message": "It\u0027d be nice for them to be consistent (either both have the state, or reopen per sample, as well as whether the early rejection is present). Otherwise the using code looks misleading - one rail gets the fd as an input, with appropriate error-checking on the open(), while the other is just constructed (implying that there\u0027s nothing that can fail?).\n\nOTOH, this code is sufficiently off to the side that I\u0027m not going to insist. Feel free to do nothing, or slap a TODO on it, as a note for the future.",
+      "parentUuid": "8970c113_de05b65f",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9784751f_988b7a1a",
         "filename": "src/profiling/common/profiler_guardrails.h",
         "patchSetId": 6
