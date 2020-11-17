@@ -6271,15 +6271,13 @@ filegroup {
 // GN: //src/base:version_gen_h
 genrule {
   name: "perfetto_src_base_version_gen_h",
-  srcs: [
-    "CHANGELOG",
-  ],
   cmd: "python3 $(location tools/write_version_header.py) --no_git --cpp_out=$(out)",
   out: [
     "perfetto_version.gen.h",
   ],
   tool_files: [
     "tools/write_version_header.py",
+    "CHANGELOG",
   ],
 }
 
