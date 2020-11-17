@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d82f6e_ad358ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T11:02:11Z",
+      "side": 1,
+      "message": "Hey Ching-lin, I took this on the side while reviewing this cl.\nBut this is so subtle that I wanted to look deep into the full details (and I ended up re-writing it), as it impacts 99% of the code that we ship on Android.",
+      "revId": "74448d3b3401f0b482d7b82cb81b966c7ea10a1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
