@@ -85,6 +85,30 @@
       },
       "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bfd4962_de22db66",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-17T21:16:23Z",
+      "side": 1,
+      "message": "My understanding is that that even with the SyncAndWaitProducer() call 1 ms might not be sufficient for the producer to start (producer takes O(ms) to start) and the FakeProducer to write out the packet (the packet will be ignored I believe if StopDataSource has already been called).\n\nThis seems to bare up because when I set this to 1 results in the test failing on the \n```  \nASSERT_EQ(packets.size(), 1u);\n```\ncheck with the packet missing. Unless I\u0027m misunderstanding something?",
+      "parentUuid": "31933c5a_3bb0cfda",
+      "range": {
+        "startLine": 604,
+        "startChar": 31,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
