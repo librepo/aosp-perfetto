@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7363c641_35bb9678",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6280,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-17T23:22:10Z",
+      "side": 1,
+      "message": "Alternatively, the script could have a --changelog argument to override the automatically detected location.",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a00380_89724d3c",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-17T23:22:10Z",
+      "side": 1,
+      "message": "Sandboxing also fails for this rule, which is accessing both build/soong/cc/config/global.go and llvm-strip without dependencies.",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
