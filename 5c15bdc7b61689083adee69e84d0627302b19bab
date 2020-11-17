@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e6ed90_01b6f208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:47:56Z",
+      "side": 1,
+      "message": "LGTM thanks a lot.\nFeel free to ignore the naming nits if you don\u0027t have any other reason to upload a new patchset.",
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6127e662_ad48a94c",
+        "filename": "src/ipc/client_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:47:56Z",
+      "side": 1,
+      "message": "micro-nit: +Get (GetUnix...) or unix_socket_for_testing()",
+      "range": {
+        "startLine": 70,
+        "startChar": 20,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f7ebfe_45479181",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:47:56Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31933c5a_3bb0cfda",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:47:56Z",
+      "side": 1,
+      "message": "out of curiosity, can this be just 1?",
+      "range": {
+        "startLine": 604,
+        "startChar": 31,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
