@@ -93,6 +93,30 @@
       },
       "revId": "3bc5d56a758094f52bace9a2f490aff1fd8ea165",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9312042_58de2fb2",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-17T17:05:10Z",
+      "side": 1,
+      "message": "You\u0027re right, this is more natural given that we\u0027re ultimately moving the frame. I forgot about that aspect for a second.",
+      "parentUuid": "44ef32b1_a47564de",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 46
+      },
+      "revId": "3bc5d56a758094f52bace9a2f490aff1fd8ea165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
