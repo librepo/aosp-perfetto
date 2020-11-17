@@ -1027,7 +1027,8 @@ TEST_F(CpuReaderTableTest, ParseAllFields) {
   ProtoTranslationTable table(
       &ftrace_, events, std::move(common_fields),
       ProtoTranslationTable::DefaultPageHeaderSpecForTesting(),
-      InvalidCompactSchedEventFormatForTesting());
+      InvalidCompactSchedEventFormatForTesting(),
+      std::map<uint64_t, std::string>());
 
   FakeEventProvider provider(base::kPageSize);
 
