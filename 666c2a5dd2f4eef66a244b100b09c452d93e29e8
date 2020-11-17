@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ef8fd1_fe77fd0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T11:25:35Z",
+      "side": 1,
+      "message": "heya thanks for this. a couple of comments:\n1. See aosp/1497751 for the socket changes, it was a bit subtle. I ended up skipping that completely for all IPC client cases, because there is no call today in any OS.\n2. For the dual path for the client, the Client::CreateInstance(fd) makes ssense to me. IN the internal plumbing can you take a look to nuskos\u0027s cl (aosp/1497751) and see if that way of re-shuffling the creation by passing the std::unique_ptr instance helps here?",
+      "revId": "666c2a5dd2f4eef66a244b100b09c452d93e29e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08dfb49_d3c89965",
+        "filename": "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T11:25:35Z",
+      "side": 1,
+      "message": "note that this might be addressed by nuskos\u0027s aosp/1497751. That is not fixing this but is touching the same code and IMHO fixing some of the composibility issues here as a side effect.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 0
+      },
+      "revId": "666c2a5dd2f4eef66a244b100b09c452d93e29e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
