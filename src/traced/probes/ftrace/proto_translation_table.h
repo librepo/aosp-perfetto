@@ -31,6 +31,7 @@
 #include "src/traced/probes/ftrace/compact_sched.h"
 #include "src/traced/probes/ftrace/event_info.h"
 #include "src/traced/probes/ftrace/format_parser.h"
+#include "src/traced/probes/ftrace/printk_formats_parser.h"
 
 namespace perfetto {
 
@@ -99,7 +100,8 @@ class ProtoTranslationTable {
                         const std::vector<Event>& events,
                         std::vector<Field> common_fields,
                         FtracePageHeaderSpec ftrace_page_header_spec,
-                        CompactSchedEventFormat compact_sched_format);
+                        CompactSchedEventFormat compact_sched_format,
+                        std::map<uint64_t, std::string> printk_formats);
 
   size_t largest_id() const { return largest_id_; }
 
@@ -164,6 +166,13 @@ class ProtoTranslationTable {
     return compact_sched_format_;
   }
 
+  base::StringView PrintkFormat(uint64_t address) const {
+    if (printk_formats_.count(address)) {
+      return base::StringView(printk_formats_.at(address));
+    }
+    return base::StringView();
+  }
+
  private:
   ProtoTranslationTable(const ProtoTranslationTable&) = delete;
   ProtoTranslationTable& operator=(const ProtoTranslationTable&) = delete;
@@ -184,6 +193,7 @@ class ProtoTranslationTable {
   FtracePageHeaderSpec ftrace_page_header_spec_{};
   std::set<std::string> interned_strings_;
   CompactSchedEventFormat compact_sched_format_;
+  std::map<uint64_t, std::string> printk_formats_;
 };
 
 // Class for efficient 'is event with id x enabled?' checks.

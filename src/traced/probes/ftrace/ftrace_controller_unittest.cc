@@ -87,7 +87,8 @@ std::unique_ptr<Table> FakeTable(FtraceProcfs* ftrace) {
   return std::unique_ptr<Table>(
       new Table(ftrace, events, std::move(common_fields),
                 ProtoTranslationTable::DefaultPageHeaderSpecForTesting(),
-                InvalidCompactSchedEventFormatForTesting()));
+                InvalidCompactSchedEventFormatForTesting(),
+                std::map<uint64_t, std::string>()));
 }
 
 std::unique_ptr<FtraceConfigMuxer> FakeModel(FtraceProcfs* ftrace,
