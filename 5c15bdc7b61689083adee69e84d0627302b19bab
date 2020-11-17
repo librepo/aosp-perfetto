@@ -109,6 +109,30 @@
       },
       "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e518dd_b4f410e4",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T21:34:40Z",
+      "side": 1,
+      "message": "I think that the issue is that SyncAndWaitProducer is more like a release-store for the producer: it guarnatees that all pending actions that the producer did before have been seen by the service.\nHere you need more some sort of \"acquire-load\" barrier: you want to wait for the service to have seen the producer registration and acked the start.\nMaybe a combination of:\nWaitForProducerEnabled() + SyncAndWaitProducer() should work (or even just the former)?)",
+      "parentUuid": "5bfd4962_de22db66",
+      "range": {
+        "startLine": 604,
+        "startChar": 31,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
