@@ -151,8 +151,8 @@ void StartHeapprofdIfStatic() {
 
 // This is called by AHeapProfile_initSession (client_api.cc) to construct a
 // client.
-std::shared_ptr<Client> ConstructClient(
-    UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator) {
+std::shared_ptr<Client> ConstructClient(void* (*malloc_fn)(size_t),
+                                        void (*free_fn)(void*)) {
   if (!g_client_sock)
     return nullptr;
 
@@ -172,7 +172,7 @@ std::shared_ptr<Client> ConstructClient(
   // Send the session socket to the service.
   g_client_sock->Send(" ", 1, &fd, 1);
   return perfetto::profiling::Client::CreateAndHandshake(
-      std::move(client_session_sock), unhooked_allocator);
+      std::move(client_session_sock), malloc_fn, free_fn);
 }
 
 }  // namespace profiling
