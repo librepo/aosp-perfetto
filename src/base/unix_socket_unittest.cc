@@ -471,6 +471,29 @@ TEST_F(UnixSocketTest, PeerCredentialsRetainedAfterDisconnect) {
 #endif
 }
 
+// Tests the SockPeerCred::kIgnore logic.
+TEST_F(UnixSocketTest, IgnorePeerCredentials) {
+  auto srv = UnixSocket::Listen(kSocketName, &event_listener_, &task_runner_,
+                                SockFamily::kUnix, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  auto cli_connected = task_runner_.CreateCheckpoint("cli_connected");
+  auto cli = UnixSocket::Connect(kSocketName, &event_listener_, &task_runner_,
+                                 SockFamily::kUnix, SockType::kStream,
+                                 SockPeerCred::kIgnore);
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(cli_connected));
+
+  task_runner_.RunUntilCheckpoint("cli_connected");
+
+  ASSERT_EQ(cli->peer_uid(/*skip_check_for_testing=*/true), kInvalidUid);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  ASSERT_EQ(cli->peer_pid(/*skip_check_for_testing=*/true), kInvalidPid);
+#endif
+
+  cli.reset();
+}
+
 TEST_F(UnixSocketTest, BlockingSend) {
   auto srv = UnixSocket::Listen(kSocketName, &event_listener_, &task_runner_,
                                 SockFamily::kUnix, SockType::kStream);

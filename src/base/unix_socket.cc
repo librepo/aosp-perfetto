@@ -483,9 +483,9 @@ std::unique_ptr<UnixSocket> UnixSocket::Listen(ScopedFile fd,
                                                TaskRunner* task_runner,
                                                SockFamily sock_family,
                                                SockType sock_type) {
-  return std::unique_ptr<UnixSocket>(
-      new UnixSocket(event_listener, task_runner, std::move(fd),
-                     State::kListening, sock_family, sock_type));
+  return std::unique_ptr<UnixSocket>(new UnixSocket(
+      event_listener, task_runner, std::move(fd), State::kListening,
+      sock_family, sock_type, SockPeerCred::kReadOnConnect));
 }
 
 // static
@@ -493,9 +493,10 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(const std::string& socket_name,
                                                 EventListener* event_listener,
                                                 TaskRunner* task_runner,
                                                 SockFamily sock_family,
-                                                SockType sock_type) {
-  std::unique_ptr<UnixSocket> sock(
-      new UnixSocket(event_listener, task_runner, sock_family, sock_type));
+                                                SockType sock_type,
+                                                SockPeerCred peer_cred) {
+  std::unique_ptr<UnixSocket> sock(new UnixSocket(
+      event_listener, task_runner, sock_family, sock_type, peer_cred));
   sock->DoConnect(socket_name);
   return sock;
 }
@@ -506,30 +507,35 @@ std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
     EventListener* event_listener,
     TaskRunner* task_runner,
     SockFamily sock_family,
-    SockType sock_type) {
+    SockType sock_type,
+    SockPeerCred peer_cred) {
   return std::unique_ptr<UnixSocket>(
       new UnixSocket(event_listener, task_runner, std::move(fd),
-                     State::kConnected, sock_family, sock_type));
+                     State::kConnected, sock_family, sock_type, peer_cred));
 }
 
 UnixSocket::UnixSocket(EventListener* event_listener,
                        TaskRunner* task_runner,
                        SockFamily sock_family,
-                       SockType sock_type)
+                       SockType sock_type,
+                       SockPeerCred peer_cred)
     : UnixSocket(event_listener,
                  task_runner,
                  ScopedFile(),
                  State::kDisconnected,
                  sock_family,
-                 sock_type) {}
+                 sock_type,
+                 peer_cred) {}
 
 UnixSocket::UnixSocket(EventListener* event_listener,
                        TaskRunner* task_runner,
                        ScopedFile adopt_fd,
                        State adopt_state,
                        SockFamily sock_family,
-                       SockType sock_type)
-    : event_listener_(event_listener),
+                       SockType sock_type,
+                       SockPeerCred peer_cred)
+    : peer_cred_(peer_cred),
+      event_listener_(event_listener),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
   state_ = State::kDisconnected;
@@ -544,7 +550,8 @@ UnixSocket::UnixSocket(EventListener* event_listener,
     PERFETTO_DCHECK(adopt_fd);
     sock_raw_ = UnixSocketRaw(std::move(adopt_fd), sock_family, sock_type);
     state_ = State::kConnected;
-    ReadPeerCredentials();
+    if (peer_cred_ == SockPeerCred::kReadOnConnect)
+      ReadPeerCredentials();
   } else if (adopt_state == State::kListening) {
     // We get here from Listen().
 
@@ -629,6 +636,7 @@ void UnixSocket::ReadPeerCredentials() {
   // Peer credentials are supported only on AF_UNIX sockets.
   if (sock_raw_.family() != SockFamily::kUnix)
     return;
+  PERFETTO_CHECK(peer_cred_ != SockPeerCred::kIgnore);
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -666,7 +674,8 @@ void UnixSocket::OnEvent() {
     if (res == 0 && sock_err == EINPROGRESS)
       return;  // Not connected yet, just a spurious FD watch wakeup.
     if (res == 0 && sock_err == 0) {
-      ReadPeerCredentials();
+      if (peer_cred_ == SockPeerCred::kReadOnConnect)
+        ReadPeerCredentials();
       state_ = State::kConnected;
       return event_listener_->OnConnect(this, true /* connected */);
     }
@@ -689,7 +698,7 @@ void UnixSocket::OnEvent() {
         return;
       std::unique_ptr<UnixSocket> new_sock(new UnixSocket(
           event_listener_, task_runner_, std::move(new_fd), State::kConnected,
-          sock_raw_.family(), sock_raw_.type()));
+          sock_raw_.family(), sock_raw_.type(), peer_cred_));
       event_listener_->OnNewIncomingConnection(this, std::move(new_sock));
     }
   }
