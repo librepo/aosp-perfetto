@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37db7e19_18038c90",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 0,
+      "message": "it was your destiny after all :D it was all written (like, remember my todos when we were bringin up perfetto in P?)",
+      "range": {
+        "startLine": 714,
+        "startChar": 0,
+        "endLine": 714,
+        "endChar": 49
+      },
+      "revId": "652a580c977e4e45b3f91a69ed4c0bc9eb39fc34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

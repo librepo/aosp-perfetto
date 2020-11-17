@@ -16,6 +16,161 @@
       "message": "ptal, thanks!",
       "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cacce70_24630928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "Thanks so much for this! a bunch of small comments but overall the architecture/plumbing makes sense!",
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdf50a9_b6e7beed",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be sizeof() - size?\nsizeof is always 8, size is either 4 or 8.\nthis code as is will be either 0 or some very large number due to wrapping ;)\nIf I did the math right, in the case of a 4 pointer, this would write @ n -4, not n+4 (Because of wrapping).\nI guess you got lucky because typically kernel and userspace have same pointer size.",
+      "range": {
+        "startLine": 722,
+        "startChar": 22,
+        "endLine": 722,
+        "endChar": 38
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be64c89d_9ee84df3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "wrap in AssumeLittleEndian? (just for doc purposes?)\nalso, hold on, shouldn\u0027t the offset be constant here?\nAssuming little endian (which we assume elsewhere):\nsay you have a 4 byte value being 12345678, in hex that is 0xbc614e.\nThe way it\u0027s store in memory in a uint32_t is [4e,61,bc,00]. \nThe way that would be stored in a uint64_t would be [4e,61,bc,00, 00,00,00,00].\nIn both cases, you copy that into offset 0.\nSo this should be really just\n\nuint64_t n\u003d0;\nmemcpy(\u0026n, field_start, std::min(ftrace_size, sizeof(n)))\n\nor am I missing something?",
+      "range": {
+        "startLine": 723,
+        "startChar": 13,
+        "endLine": 723,
+        "endChar": 25
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bb4243_ca5c448b",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "imho this should be either a FlatSet or a vector\u003cpair\u003cuint, string\u003e\u003e *. map is way slower to lookup as it\u0027s way more pointery.\n\n(* under the hoods, Flatset is precisely a vector\u003c\u003e iirc)\n\nAlso maybe somewhere alias that to a type, like using PrintkOptionsMap \u003d ... so we keep copu pasting this",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9937ec_95c328b2",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "typo, duplicated",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389711da_bba65891",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "StringToUInt64(raw_address, 16)",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db57fdde_d4b23c17",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-17T20:13:59Z",
+      "side": 1,
+      "message": "LookupTraceString?\nthis sounds too much like a StringFormat",
+      "range": {
+        "startLine": 169,
+        "startChar": 19,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
