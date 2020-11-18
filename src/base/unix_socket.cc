@@ -504,14 +504,14 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(
 
 // static
 std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
-    ScopedFile fd,
+    ScopedFile socket_fd,
     EventListener* event_listener,
     TaskRunner* task_runner,
     SockFamily sock_family,
     SockType sock_type,
     SockPeerCredMode peer_cred_mode) {
   return std::unique_ptr<UnixSocket>(new UnixSocket(
-      event_listener, task_runner, std::move(fd), State::kConnected,
+      event_listener, task_runner, std::move(socket_fd), State::kConnected,
       sock_family, sock_type, peer_cred_mode));
 }
 

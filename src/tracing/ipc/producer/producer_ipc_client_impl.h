@@ -22,6 +22,7 @@
 #include <set>
 #include <vector>
 
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_checker.h"
 #include "perfetto/ext/ipc/service_proxy.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -52,6 +53,7 @@ class ProducerIPCClientImpl : public TracingService::ProducerEndpoint,
                               public ipc::ServiceProxy::EventListener {
  public:
   ProducerIPCClientImpl(const char* service_sock_name,
+                        base::ScopedFile socket_fd,
                         Producer*,
                         const std::string& producer_name,
                         base::TaskRunner*,
