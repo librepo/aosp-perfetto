@@ -16,6 +16,161 @@
       "message": "Per comment in aosp/1497139.\n\nI uploaded this as a separate CL incase Lalit has strong opinions one way or the other.",
       "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2776704a_6b8bd375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "lg",
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a9d4f6_cda0e620",
+        "filename": "src/profiling/symbolizer/filesystem_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "nit: this could be in the if",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e1046f_e2213081",
+        "filename": "src/profiling/symbolizer/filesystem_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9f9f90_58772859",
+        "filename": "src/profiling/symbolizer/scoped_read_mmap_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711b7914_b02bb0e2",
+        "filename": "src/profiling/symbolizer/scoped_read_mmap_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063edce8_d2e63ba4",
+        "filename": "src/profiling/symbolizer/subprocess_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aa5dad_6371f80a",
+        "filename": "src/profiling/symbolizer/subprocess_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-18T19:34:19Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
