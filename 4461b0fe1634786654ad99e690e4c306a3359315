@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7285794_62a97dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "Nice, definitely something to highlight in the release notes!",
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d28140c_61356890",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "\"within the specified timeout\"?",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 18
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6a4cc1_5ef75655",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "This would be a service change, but should we also support something like \"-1\" to say \"wait forever\"? Definitely not as a default, but it would be good to have the option of doing that. Could live without this too.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df80690_6f9aae31",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "Could also mention the workaround of calling DataSource::Flush() manually on each affected thread.",
+      "range": {
+        "startLine": 234,
+        "startChar": 70,
+        "endLine": 235,
+        "endChar": 20
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b80aab2_ec189aed",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "nit: Most of the other *Blocking variants are implemented as non-virtual methods in tracing.cc. Maybe this could be there too for consistency.",
+      "range": {
+        "startLine": 242,
+        "startChar": 15,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c5dfff_d96482ff",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-18T11:03:14Z",
+      "side": 1,
+      "message": "Should we also keep the DCHECK here to trigger a crash too in debug builds?",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
