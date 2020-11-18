@@ -53,7 +53,6 @@ class ProfilerCpuGuardrails {
     }
 
     uint64_t cputime_sec = *opt_cputime_sec;
-
     for (auto it = begin; it != end; ++it) {
       auto& ds = it->second;
       uint64_t ds_max_cpu = ds.GetCpuGuardrailSecs();
