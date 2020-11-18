@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5738cb40_58b23369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:29:43Z",
+      "side": 1,
+      "message": "Per comment in aosp/1497139.\n\nI uploaded this as a separate CL incase Lalit has strong opinions one way or the other.",
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
