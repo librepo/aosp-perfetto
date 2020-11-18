@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c48dddd_dcd4bd99",
+        "filename": "src/ipc/client_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-18T19:05:42Z",
+      "side": 1,
+      "message": "Went with GetUnixSocketForTesting() to match function names and the fact that the private variable is called sock() so doesn\u0027t normally get snake case per style.",
+      "parentUuid": "6127e662_ad48a94c",
+      "range": {
+        "startLine": 70,
+        "startChar": 20,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62f7ebfe_45479181",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-17T20:47:56Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817e7a42_6ae420d3",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-18T19:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62f7ebfe_45479181",
       "range": {
         "startLine": 94,
         "startChar": 15,
@@ -125,6 +173,30 @@
       "side": 1,
       "message": "I think that the issue is that SyncAndWaitProducer is more like a release-store for the producer: it guarnatees that all pending actions that the producer did before have been seen by the service.\nHere you need more some sort of \"acquire-load\" barrier: you want to wait for the service to have seen the producer registration and acked the start.\nMaybe a combination of:\nWaitForProducerEnabled() + SyncAndWaitProducer() should work (or even just the former)?)",
       "parentUuid": "5bfd4962_de22db66",
+      "range": {
+        "startLine": 604,
+        "startChar": 31,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "5c15bdc7b61689083adee69e84d0627302b19bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881dbe94_7ffc31ea",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-18T19:05:42Z",
+      "side": 1,
+      "message": "Yeah WaitForProducerEnabled seem to make it become mostly successful, but still get a frequent flake on\n\n```\nfake_producer.cc:181    PERFETTO_CHECK(trace_writer_) (errno: 0, Success)\nFrom inside\n#01  perfetto::FakeProducer::EmitEventBatchOnTaskRunner(std::__ndk1::function\u003cvoid ()\u003e)\n```\n\nThis happens because StartDataSource \u0026 StopDataSource is queued and then in StartDataSource the FakeProducer PostTasks to actually emit the packets and assumes we won\u0027t have received a stop data source already.\n\nI however was able to decrease this down to 100 without issues after adding WaitForProducerEnabled().",
+      "parentUuid": "f2e518dd_b4f410e4",
       "range": {
         "startLine": 604,
         "startChar": 31,
