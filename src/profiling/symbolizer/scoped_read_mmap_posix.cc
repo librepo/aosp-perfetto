@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include "src/profiling/symbolizer/scoped_read_mmap.h"
 
 #include "perfetto/base/logging.h"
@@ -43,3 +45,5 @@ bool ScopedReadMmap::IsValid() {
 
 }  // namespace profiling
 }  // namespace perfetto
+
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

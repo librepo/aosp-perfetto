@@ -15,6 +15,8 @@
  * limitations under the License.
  */
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include "src/profiling/symbolizer/subprocess.h"
 
 #include <sstream>
@@ -125,3 +127,5 @@ int64_t Subprocess::Read(char* buffer, size_t size) {
 
 }  // namespace profiling
 }  // namespace perfetto
+
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

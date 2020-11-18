@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include "src/profiling/symbolizer/filesystem.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
@@ -65,3 +67,5 @@ size_t GetFileSize(const std::string&) {
 
 }  // namespace profiling
 }  // namespace perfetto
+
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

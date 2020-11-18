@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include "src/profiling/symbolizer/filesystem.h"
 
 #define WIN32_MEAN_AND_LEAN
@@ -69,3 +71,5 @@ size_t GetFileSize(const std::string& file_path) {
 
 }  // namespace profiling
 }  // namespace perfetto
+
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
