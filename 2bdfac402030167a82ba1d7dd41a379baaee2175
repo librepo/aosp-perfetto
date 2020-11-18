@@ -181,6 +181,24 @@
       "parentUuid": "5a50162f_0b751583",
       "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f5aefb_035f4c2f",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-18T18:45:52Z",
+      "side": 1,
+      "message": "Ideally it would be something like:\n\n    strip: {\n        keep_symbols: true,\n    },\n\nBut that\u0027s not implemented for host modules yet, so if you need it we\u0027ll have to implement it.",
+      "parentUuid": "5985e992_4653deda",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
