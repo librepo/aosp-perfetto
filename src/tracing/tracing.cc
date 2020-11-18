@@ -28,8 +28,11 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
   static bool was_initialized = false;
   static TracingInitArgs init_args;
   if (was_initialized) {
-    // Should not be reinitialized with different args.
-    PERFETTO_DCHECK(init_args == args);
+    if (init_args != args) {
+      PERFETTO_ELOG(
+          "Tracing::Initialize() called more than once with different args. "
+          "This is not supported, only the first call will have effect.");
+    }
     return;
   }
 

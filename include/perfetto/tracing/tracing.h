@@ -215,6 +215,32 @@ class PERFETTO_EXPORT TracingSession {
   // callback will be invoked on an internal perfetto thread.
   virtual void SetOnErrorCallback(std::function<void(TracingError)>) = 0;
 
+  // Issues a flush request, asking all data sources to ack the request, within
+  // the specified). A Flush is a fence to ensure visibility of data in the
+  // async tracing pipeline. It guarantees that all data written before
+  // the call will be visible in the trace buffer and hence by the ReadTrace() /
+  // ReadTraceBlocking() methods.
+  // Args:
+  //  callback: will be invoked on an internal perfetto thread when all data
+  //      sources have acked, or the timeout has been reached. The bool argument
+  //      will be true if all data sources acked within the timeout, false if
+  //      the timeout was hit or some other error occurred (e.g. the tracing
+  //      session wasn't started or ended).
+  //  timeout_ms: how much time the service will wait for data source acks. If
+  //    0, the global timeout specified in the TraceConfig (flush_timeout_ms)
+  //    will be used. If flush_timeout_ms is also unspecified, a default value
+  //    of 5s will be used.
+  // Known issues:
+  //  - Because flushing is still based on service-side scraping, the very last
+  //    trace packet for each data source thread will not be visible. Fixing
+  //    this requires either propagating the Flush() to the data sources or
+  //    changing the order of atomic operations in the service (b/162206162).
+  virtual void Flush(std::function<void(bool)>, uint32_t timeout_ms = 0) = 0;
+
+  // Blocking version of Flush(). Waits until all data sources have acked and
+  // returns the success/failure status.
+  virtual bool FlushBlocking(uint32_t timeout_ms = 0) = 0;
+
   // Disable tracing asynchronously.
   // Use SetOnStopCallback() to get a notification when the tracing session is
   // fully stopped and all data sources have acked.
@@ -246,8 +272,12 @@ class PERFETTO_EXPORT TracingSession {
 
   // Reads back the trace data (raw protobuf-encoded bytes) asynchronously.
   // Can be called at any point during the trace, typically but not necessarily,
-  // after stopping. Reading the trace data is a destructive operation w.r.t.
-  // contents of the trace buffer and is not idempotent.
+  // after stopping. If this is called before the end of the trace, in almost
+  // al cases you need to call Flush/FlushBlocking() before this, to ensure that
+  // tracing data in-flight in the data sources is committed into the tracing
+  // buffers.
+  // Reading the trace data is a destructive operation w.r.t. contents of the
+  // trace buffer and is not idempotent.
   // A single ReadTrace() call can yield >1 callback invocations, until
   // |has_more| is false.
   using ReadTraceCallback = std::function<void(ReadTraceCallbackArgs)>;
