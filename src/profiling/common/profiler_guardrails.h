@@ -53,12 +53,12 @@ class ProfilerCpuGuardrails {
     }
 
     uint64_t cputime_sec = *opt_cputime_sec;
-
     for (auto it = begin; it != end; ++it) {
       auto& ds = it->second;
       uint64_t ds_max_cpu = ds.GetCpuGuardrailSecs();
       if (ds_max_cpu > 0) {
         auto start_cputime_sec = ds.GetCpuStartSecs();
+
         // We reject data-sources with CPU guardrails if we cannot read the
         // initial value, which means we get a non-nullopt value here.
         PERFETTO_CHECK(start_cputime_sec);
