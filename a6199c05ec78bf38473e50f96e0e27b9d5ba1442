@@ -254,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e231c6_2ae6e38f",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-18T16:38:39Z",
+      "side": 1,
+      "message": "Thanks, this looks less surprising.",
+      "parentUuid": "fd1e7477_19c7e972",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "a6199c05ec78bf38473e50f96e0e27b9d5ba1442",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9784751f_988b7a1a",
