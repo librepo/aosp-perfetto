@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0554ef0e_18eec52d",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d28140c_61356890",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 18
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d6a4cc1_5ef75655",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "853cb789_a7db3996",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:49:12Z",
+      "side": 1,
+      "message": "not sure tbh, seems a very niche case. Do you ever want to wait forever (or say more than 30 seconds?)",
+      "parentUuid": "9d6a4cc1_5ef75655",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 16
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9df80690_6f9aae31",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 1
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-18T11:03:14Z",
       "side": 1,
       "message": "Could also mention the workaround of calling DataSource::Flush() manually on each affected thread.",
+      "range": {
+        "startLine": 234,
+        "startChar": 70,
+        "endLine": 235,
+        "endChar": 20
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346147f0_4d3e52cb",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df80690_6f9aae31",
       "range": {
         "startLine": 234,
         "startChar": 70,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d86d8050_6ca37497",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:49:12Z",
+      "side": 1,
+      "message": "ooh I didn\u0027t realize.\nI think we should fix also StopBlocking (I happened to have looked at that and that seems also wrong)",
+      "parentUuid": "5b80aab2_ec189aed",
+      "range": {
+        "startLine": 242,
+        "startChar": 15,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14c5dfff_d96482ff",
         "filename": "src/tracing/tracing.cc",
         "patchSetId": 1
@@ -123,6 +219,30 @@
       "writtenOn": "2020-11-18T11:03:14Z",
       "side": 1,
       "message": "Should we also keep the DCHECK here to trigger a crash too in debug builds?",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "4461b0fe1634786654ad99e690e4c306a3359315",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89029e6_c963c138",
+        "filename": "src/tracing/tracing.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14c5dfff_d96482ff",
       "range": {
         "startLine": 32,
         "startChar": 6,
