@@ -77,6 +77,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2aaa05_15ac7613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-18T18:49:02Z",
+      "side": 1,
+      "message": "We\u0027ve always had sandboxing of genrule outputs, the command gets run with all the $(out) paths pointing to a temporary directory, and then only the expected outputs get copied into the intermediates directory.  I\u0027m working on adding sandboxing for tools as part of b/124313442, which will hardlink or copy the tool files into the temporary directory as well.  No sandboxing for inputs yet, although I\u0027d like to do that too.",
+      "parentUuid": "114c88d4_440be610",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7363c641_35bb9678",
