@@ -91,6 +91,11 @@ source_set("client_api_without_backends") {
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/track_event:cpp",
+
+    # TODO: Remove
+    "../../protos/perfetto/trace:cpp",
+    "../../protos/perfetto/trace/interned_data:cpp",
+    "../../protos/perfetto/trace/track_event:cpp",
     "../base",
     "core",
   ]
