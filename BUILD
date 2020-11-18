@@ -519,6 +519,16 @@ filegroup(
     ],
 )
 
+perfetto_cc_proto_descriptor(
+    name = "protos_third_party_chromium_gen_cc_chrome_track_event_descriptor",
+    deps = [
+        ":protos_third_party_chromium_chrome_track_event",
+    ],
+    outs = [
+        "protos/third_party/chromium/chrome_track_event.descriptor.h",
+    ],
+)
+
 # GN target: //src/android_internal:headers
 filegroup(
     name = "src_android_internal_headers",
@@ -2853,6 +2863,28 @@ perfetto_cc_protozero_library(
     ],
 )
 
+# GN target: //protos/third_party/chromium:chrome_track_event
+perfetto_proto_descriptor(
+    name = "protos_third_party_chromium_chrome_track_event",
+    deps = [
+        ":protos_third_party_chromium_chrome_track_event_protos",
+    ],
+    outs = [
+        "protos_third_party_chromium_chrome_track_event.bin",
+    ],
+)
+
+# GN target: //protos/third_party/chromium:chrome_track_event
+perfetto_proto_library(
+    name = "protos_third_party_chromium_chrome_track_event_protos",
+    srcs = [
+        "protos/third_party/chromium/chrome_track_event.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
 # GN target: //protos/third_party/pprof:zero
 perfetto_proto_library(
     name = "protos_third_party_pprof_protos",
@@ -3117,6 +3149,7 @@ perfetto_cc_library(
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
+               ":protos_third_party_chromium_gen_cc_chrome_track_event_descriptor",
                ":protozero",
                ":src_base_base",
                ":src_trace_processor_importers_gen_cc_config_descriptor",
@@ -3202,6 +3235,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
+               ":protos_third_party_chromium_gen_cc_chrome_track_event_descriptor",
                ":protozero",
                ":src_base_base",
                ":src_base_unix_socket",
@@ -3376,6 +3410,7 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_sys_stats_zero",
                ":protos_perfetto_trace_system_info_zero",
                ":protos_perfetto_trace_track_event_zero",
+               ":protos_third_party_chromium_gen_cc_chrome_track_event_descriptor",
                ":protos_third_party_pprof_zero",
                ":protozero",
                ":src_base_base",
