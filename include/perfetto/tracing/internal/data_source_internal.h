@@ -31,10 +31,57 @@
 #include "perfetto/tracing/internal/basic_types.h"
 #include "perfetto/tracing/trace_writer_base.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+
 namespace perfetto {
 
 class DataSourceBase;
 class TraceWriterBase;
+
+namespace internal {
+struct DataSourceStaticState;
+}
+
+namespace protos {
+namespace gen {
+class DataSourceConfig;
+}
+}  // namespace protos
+
+class InterceptorBase {
+ public:
+  class ThreadLocalState {
+   public:
+    virtual ~ThreadLocalState();
+  };
+
+  using Factory = std::function<std::unique_ptr<InterceptorBase>()>;
+
+  // Note: stateless.
+  using TLSFactory = std::unique_ptr<ThreadLocalState> (*)();
+
+  // TODO: Add enough information here so we can get to the data source lock.
+  struct TracePacketCallbackArgs {
+    internal::DataSourceStaticState* static_state;
+    uint32_t instance_index;
+    const protozero::ContiguousMemoryRange* ranges;
+    size_t num_ranges;
+    ThreadLocalState* tls;
+  };
+  // Note: stateless.
+  using TracePacketCallback = void (*)(TracePacketCallbackArgs);
+
+  virtual ~InterceptorBase();
+
+  struct SetupArgs {
+    const protos::gen::DataSourceConfig& config;
+  };
+  virtual void OnSetup(const SetupArgs&) {}
+  struct StartArgs {};
+  virtual void OnStart(const StartArgs&) {}
+  struct StopArgs {};
+  virtual void OnStop(const StopArgs&) {}
+};
 
 namespace internal {
 
@@ -85,6 +132,22 @@ struct DataSourceState {
   // event).
   uint64_t config_hash = 0;
 
+  // So we've got a problem of how to configure sessions in the interceptor?
+  // Using the atrace one as an example, where and how do you open the file
+  // descriptor to the kernel file? The simplest way is to push that problem
+  // over to the implementor: implement your own refcounting scheme to keep
+  // track of sessions and open the fd in the first one? So in the interceptor
+  // creation callback you'd need to do some fairly elaborate dance to parse the
+  // config and open the fd just once. The fd might not get closed until the
+  // instance is swept away.
+  // Maybe we should model the data source flow a bit more closely instead: we
+  // explicitly set up a session for each intercepted data source, giving a way
+  // to prepare some piece of shared data which then gets passed to the
+  // interceptor callback.
+  // Problem: have to be careful about not deallocating that data while any
+  // thread could be in an intercepted trace point.
+  uint32_t interceptor_id = 0;
+
   // This lock is not held to implement Trace() and it's used only if the trace
   // code wants to access its own data source state.
   // This is to prevent that accessing the data source on an arbitrary embedder
@@ -92,6 +155,7 @@ struct DataSourceState {
   // because of a end-of-tracing notification from the service.
   std::recursive_mutex lock;
   std::unique_ptr<DataSourceBase> data_source;
+  std::unique_ptr<InterceptorBase> interceptor;
 };
 
 // This is to allow lazy-initialization and avoid static initializers and

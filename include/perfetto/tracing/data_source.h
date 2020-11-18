@@ -62,6 +62,61 @@ template <typename, const internal::TrackEventCategoryRegistry*>
 class TrackEventDataSource;
 }  // namespace internal
 
+template <class InterceptorType>
+class PERFETTO_EXPORT Interceptor : public InterceptorBase {
+ public:
+  class TracePacketContext {
+   public:
+    TracePacketContext(TracePacketCallbackArgs args)
+        : ranges(args.ranges),
+          num_ranges(args.num_ranges),
+          static_state_(args.static_state),
+          instance_index_(args.instance_index),
+          tls_(args.tls) {}
+
+    LockedHandle<InterceptorType> GetInterceptorLocked() {
+      auto* internal_state = static_state_->TryGet(instance_index_);
+      if (!internal_state)
+        return LockedHandle<InterceptorType>();
+      return LockedHandle<InterceptorType>(
+          &internal_state->lock,
+          static_cast<InterceptorType*>(internal_state->interceptor.get()));
+    }
+
+    typename InterceptorType::ThreadLocalState& GetThreadLocalState() {
+      return reinterpret_cast<typename InterceptorType::ThreadLocalState&>(
+          *tls_);
+    }
+
+    const protozero::ContiguousMemoryRange* ranges;
+    size_t num_ranges;
+
+   private:
+    internal::DataSourceStaticState* const static_state_;
+    const uint32_t instance_index_;
+    InterceptorBase::ThreadLocalState* const tls_;
+  };
+
+  static bool Register(const protos::gen::InterceptorDescriptor& descriptor) {
+    auto factory = []() {
+      return std::unique_ptr<InterceptorBase>(new InterceptorType());
+    };
+    auto tls_factory = []() {
+      return std::unique_ptr<typename InterceptorBase::ThreadLocalState>(
+          new typename InterceptorType::ThreadLocalState());
+    };
+    auto on_trace_packet = [](TracePacketCallbackArgs args) {
+      InterceptorType::OnTracePacket(TracePacketContext(std::move(args)));
+    };
+    auto* tracing_impl = internal::TracingMuxer::Get();
+    if (!tracing_impl)
+      return false;
+    tracing_impl->RegisterInterceptor(descriptor, factory, tls_factory,
+                                      on_trace_packet);
+    return true;
+  }
+};
+
 // Base class with the virtual methods to get start/stop notifications.
 // Embedders are supposed to derive the templated version below, not this one.
 class PERFETTO_EXPORT DataSourceBase {
@@ -291,6 +346,7 @@ class DataSource : public DataSourceBase {
   static void TraceWithInstances(uint32_t instances, Lambda tracing_fn) {
     PERFETTO_DCHECK(instances);
     constexpr auto kMaxDataSourceInstances = internal::kMaxDataSourceInstances;
+    printf("instances %x\n", instances);
 
     // See tracing_muxer.h for the structure of the TLS.
     auto* tracing_impl = internal::TracingMuxer::Get();
@@ -325,6 +381,7 @@ class DataSource : public DataSourceBase {
           static_state_.TryGetCached(instances, i);
       if (!instance_state)
         continue;
+      printf("loop %d\n", i);
 
       // Even if we passed the check above, the DataSourceInstance might be
       // still destroyed concurrently while this code runs. The code below is
@@ -358,6 +415,7 @@ class DataSource : public DataSourceBase {
         instances =
             Traits::GetActiveInstances()->load(std::memory_order_acquire);
         instance_state = static_state_.TryGetCached(instances, i);
+        printf("lambda: %d\n", instance_state->trace_lambda_enabled);
         if (!instance_state || !instance_state->trace_lambda_enabled)
           return;
         tls_inst.backend_id = instance_state->backend_id;
@@ -366,7 +424,8 @@ class DataSource : public DataSourceBase {
         tls_inst.data_source_instance_id =
             instance_state->data_source_instance_id;
         tls_inst.trace_writer = tracing_impl->CreateTraceWriter(
-            instance_state, DataSourceType::kBufferExhaustedPolicy);
+            &static_state_, i, instance_state,
+            DataSourceType::kBufferExhaustedPolicy);
         CreateIncrementalState(
             &tls_inst,
             static_cast<typename DataSourceTraits::IncrementalStateType*>(
@@ -378,6 +437,9 @@ class DataSource : public DataSourceBase {
       }
 
       tracing_fn(TraceContext(&tls_inst, i));
+      // FIXME: Make conditional on something else.
+      if (instance_state->interceptor_id)
+        tls_inst.trace_writer->Flush();
     }
   }
 

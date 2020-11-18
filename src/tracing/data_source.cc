@@ -20,6 +20,8 @@ namespace perfetto {
 
 DataSourceBase::StopArgs::~StopArgs() = default;
 DataSourceBase::~DataSourceBase() = default;
+InterceptorBase::~InterceptorBase() = default;
+InterceptorBase::ThreadLocalState::~ThreadLocalState() = default;
 void DataSourceBase::OnSetup(const SetupArgs&) {}
 void DataSourceBase::OnStart(const StartArgs&) {}
 void DataSourceBase::OnStop(const StopArgs&) {}

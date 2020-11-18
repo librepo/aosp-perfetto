@@ -28,9 +28,16 @@
 namespace perfetto {
 
 class DataSourceBase;
+class InterceptorDescriptor;
 class TraceWriterBase;
 struct TracingInitArgs;
 class TracingSession;
+
+namespace protos {
+namespace gen {
+class InterceptorDescriptor;
+}  // namespace gen
+}  // namespace protos
 
 namespace internal {
 
@@ -68,12 +75,19 @@ class PERFETTO_EXPORT TracingMuxer {
   // projects this means "same thread"). Alternatively the client needs to take
   // care of using synchronization primitives to prevent concurrent accesses.
   virtual std::unique_ptr<TraceWriterBase> CreateTraceWriter(
+      DataSourceStaticState*,
+      uint32_t instance_index,
       DataSourceState*,
       BufferExhaustedPolicy buffer_exhausted_policy) = 0;
 
   virtual void DestroyStoppedTraceWritersForCurrentThread() = 0;
 
   uint32_t generation(std::memory_order ord) { return generation_.load(ord); }
+
+  virtual void RegisterInterceptor(const protos::gen::InterceptorDescriptor&,
+                                   InterceptorBase::Factory,
+                                   InterceptorBase::TLSFactory,
+                                   InterceptorBase::TracePacketCallback) = 0;
 
  protected:
   explicit TracingMuxer(Platform* platform) : platform_(platform) {}
