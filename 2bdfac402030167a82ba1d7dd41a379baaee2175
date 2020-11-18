@@ -217,6 +217,24 @@
       "parentUuid": "5985e992_4653deda",
       "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b87c16_949a2ed2",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T18:49:37Z",
+      "side": 1,
+      "message": "Is there some other Android.bp change (even if not a one liner, sorry I think I stressed the \"one line\" too much, that wasn\u0027t the goal) I can do on my side without you implementing all this.\nChanging the build system for a one-off feature seems overkill. I am fine doing something dirty that works with your sandboxing for this (unless you prefer doing the keep_symbols).",
+      "parentUuid": "44f5aefb_035f4c2f",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
