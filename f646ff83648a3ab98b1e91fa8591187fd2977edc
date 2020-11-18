@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29108b87_45110418",
+        "filename": "BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T14:57:57Z",
+      "side": 1,
+      "message": "Drive by:\nbecause things like this are hard to maintain in the various buildystems, can we just add always them and wrap with \n#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) and the like?\n\nlike we do elsewhere?\nOtherwise maintaining this in the various build systems becomes too hairy (and impossible in the amalgamated builds)",
+      "range": {
+        "startLine": 702,
+        "startChar": 7,
+        "endLine": 712,
+        "endChar": 10
+      },
+      "revId": "f646ff83648a3ab98b1e91fa8591187fd2977edc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
