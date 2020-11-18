@@ -41,6 +41,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72447197_13c3f3c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-18T00:29:09Z",
+      "side": 1,
+      "message": "Not a big rush, it\u0027s going to be a while before I can get all the dependencies in to enable sandboxing.",
+      "parentUuid": "45257cd2_94c9c300",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7363c641_35bb9678",
@@ -107,6 +125,24 @@
       "side": 1,
       "message": "is there a more proper way to strip a binary in Android.bp?\nTBH I don\u0027t even remember why we strip the host one. It comes from aosp/1264479 but that cl is very non-verbose .",
       "parentUuid": "57a00380_89724d3c",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a50162f_0b751583",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-11-18T00:29:09Z",
+      "side": 1,
+      "message": "Make never supported stripping host modules, so we\u0027ve never implemented it for host modules in Soong, but if you need it it shouldn\u0027t be hard to enable it but keep it off by default.",
+      "parentUuid": "06698e78_6f00d39d",
       "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
