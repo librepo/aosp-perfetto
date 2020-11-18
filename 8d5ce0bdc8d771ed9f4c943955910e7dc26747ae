@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70892e72_7e96d0a0",
+        "filename": "src/profiling/symbolizer/filesystem_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a9d4f6_cda0e620",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e1046f_e2213081",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-18T19:34:19Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e989a913_27701c1d",
+        "filename": "src/profiling/symbolizer/filesystem_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e1046f_e2213081",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb12d7e_0cb72de3",
+        "filename": "src/profiling/symbolizer/scoped_read_mmap_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9f9f90_58772859",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711b7914_b02bb0e2",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-11-18T19:34:19Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137f7bee_ef0df2ae",
+        "filename": "src/profiling/symbolizer/scoped_read_mmap_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "711b7914_b02bb0e2",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1167dc95_8097bb16",
+        "filename": "src/profiling/symbolizer/subprocess_posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063edce8_d2e63ba4",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34aa5dad_6371f80a",
@@ -163,6 +283,30 @@
       "writtenOn": "2020-11-18T19:34:19Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "8d5ce0bdc8d771ed9f4c943955910e7dc26747ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63248913_9c178ab2",
+        "filename": "src/profiling/symbolizer/subprocess_windows.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-11-18T19:46:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34aa5dad_6371f80a",
       "range": {
         "startLine": 18,
         "startChar": 0,
