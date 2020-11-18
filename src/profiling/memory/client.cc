@@ -45,6 +45,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "src/profiling/memory/sampler.h"
 #include "src/profiling/memory/scoped_spinlock.h"
+#include "src/profiling/memory/unhooked_allocator.h"
 #include "src/profiling/memory/wire_protocol.h"
 
 namespace perfetto {
@@ -157,9 +158,9 @@ base::Optional<base::UnixSocketRaw> Client::ConnectToHeapprofd(
 }
 
 // static
-std::shared_ptr<Client> Client::CreateAndHandshake(
-    base::UnixSocketRaw sock,
-    UnhookedAllocator<Client> unhooked_allocator) {
+std::shared_ptr<Client> Client::CreateAndHandshake(base::UnixSocketRaw sock,
+                                                   void* (*malloc_fn)(size_t),
+                                                   void (*free_fn)(void*)) {
   if (!sock) {
     PERFETTO_DFATAL_OR_ELOG("Socket not connected.");
     return nullptr;
@@ -244,13 +245,16 @@ std::shared_ptr<Client> Client::CreateAndHandshake(
   }
 
   sock.SetBlocking(false);
+  UnhookedAllocator<Client> unhooked_allocator(malloc_fn, free_fn);
   // note: the shared_ptr will retain a copy of the unhooked_allocator
-  return std::allocate_shared<Client>(unhooked_allocator, std::move(sock),
-                                      client_config, std::move(shmem.value()),
-                                      getpid(), GetMainThreadStackRange());
+  return std::allocate_shared<Client>(
+      unhooked_allocator, malloc_fn, free_fn, std::move(sock), client_config,
+      std::move(shmem.value()), getpid(), GetMainThreadStackRange());
 }
 
-Client::Client(base::UnixSocketRaw sock,
+Client::Client(void* (*const unhooked_malloc)(size_t),
+               void (*const unhooked_free)(void*),
+               base::UnixSocketRaw sock,
                ClientConfiguration client_config,
                SharedRingBuffer shmem,
                pid_t pid_at_creation,
@@ -260,7 +264,8 @@ Client::Client(base::UnixSocketRaw sock,
       sock_(std::move(sock)),
       main_thread_stack_range_(main_thread_stack_range),
       shmem_(std::move(shmem)),
-      pid_at_creation_(pid_at_creation) {}
+      pid_at_creation_(pid_at_creation),
+      sampled_allocations_({unhooked_malloc, unhooked_free}) {}
 
 Client::~Client() {
   // This is work-around for code like the following:
@@ -343,6 +348,30 @@ bool Client::IsPostFork() {
     return true;
   }
   return false;
+}
+
+void Client::AddSampledAddressLocked(uint32_t heap_id, uint64_t alloc_address) {
+  if (sampled_allocations_failed_open_)
+    return;
+  if (sampled_allocations_.size() > client_config_.client_address_cache_size) {
+    sampled_allocations_failed_open_ = true;
+    sampled_allocations_.clear();
+    return;
+  }
+  sampled_allocations_.emplace(std::make_pair(heap_id, alloc_address));
+}
+
+bool Client::CheckAndRemoveSampledAddressLocked(uint32_t heap_id,
+                                                uint64_t alloc_address) {
+  if (sampled_allocations_failed_open_)
+    return true;
+
+  auto it = sampled_allocations_.find(std::make_pair(heap_id, alloc_address));
+  if (it == sampled_allocations_.end())
+    return false;
+
+  sampled_allocations_.erase(it);
+  return true;
 }
 
 // The stack grows towards numerically smaller addresses, so the stack layout

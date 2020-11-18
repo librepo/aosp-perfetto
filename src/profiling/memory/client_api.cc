@@ -309,6 +309,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
       return false;
 
     client = *g_client_ptr;  // owning copy
+    client->AddSampledAddressLocked(heap_id, id);
   }                          // unlock
 
   if (!client->RecordMalloc(heap_id, sampled_alloc_sz, size, id)) {
@@ -338,6 +339,7 @@ AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
     }
 
     client = *g_client_ptr;  // owning copy
+    client->AddSampledAddressLocked(heap_id, id);
   }                          // unlock
 
   if (!client->RecordMalloc(heap_id, size, size, id)) {
@@ -365,6 +367,10 @@ __attribute__((visibility("default"))) void AHeapProfile_reportFree(
 
     if (s.blocked_us()) {
       client->AddClientSpinlockBlockedUs(s.blocked_us());
+    }
+
+    if (!client->CheckAndRemoveSampledAddressLocked(heap_id, id)) {
+      return;
     }
   }
 
@@ -406,15 +412,10 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
 
   old_client.reset();
 
-  // The dispatch table never changes, so let the custom allocator retain the
-  // function pointers directly.
-  UnhookedAllocator<perfetto::profiling::Client> unhooked_allocator(malloc_fn,
-                                                                    free_fn);
-
   // These factory functions use heap objects, so we need to run them without
   // the spinlock held.
   std::shared_ptr<perfetto::profiling::Client> client =
-      perfetto::profiling::ConstructClient(unhooked_allocator);
+      perfetto::profiling::ConstructClient(malloc_fn, free_fn);
 
   if (!client) {
     PERFETTO_LOG("%s: heapprofd_client not initialized, not installing hooks.",

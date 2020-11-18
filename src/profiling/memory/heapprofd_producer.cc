@@ -108,6 +108,8 @@ bool HeapprofdConfigToClientConfiguration(
       heapprofd_config.disable_vfork_detection();
   cli_config->block_client_timeout_us =
       heapprofd_config.block_client_timeout_us();
+  cli_config->client_address_cache_size =
+      heapprofd_config.client_address_cache_size();
   cli_config->all_heaps = heapprofd_config.all_heaps();
   size_t n = 0;
   std::vector<std::string> heaps = heapprofd_config.heaps();

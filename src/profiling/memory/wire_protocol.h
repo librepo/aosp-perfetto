@@ -60,6 +60,7 @@ struct ClientConfiguration {
   PERFETTO_CROSS_ABI_ALIGNED(uint64_t) block_client_timeout_us;
   PERFETTO_CROSS_ABI_ALIGNED(uint64_t) num_heaps;
   alignas(8) ClientConfigurationHeap heaps[64];
+  PERFETTO_CROSS_ABI_ALIGNED(uint32_t) client_address_cache_size;
   PERFETTO_CROSS_ABI_ALIGNED(bool) block_client;
   PERFETTO_CROSS_ABI_ALIGNED(bool) disable_fork_teardown;
   PERFETTO_CROSS_ABI_ALIGNED(bool) disable_vfork_detection;
