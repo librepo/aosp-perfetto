@@ -59,6 +59,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114c88d4_440be610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T16:00:24Z",
+      "side": 1,
+      "message": "ok got to this, see aosp/1502931 .\nOut of curiosity how does the sandboxing works? Bazel does sandboxing for genrules also but they recreate a folder structure that re-calls the original one (essentially they create symlinks in a /tmp directory that has ./CHANGELOG and ./tools/write_version_header.py) and they pickup the output back.",
+      "parentUuid": "72447197_13c3f3c3",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7363c641_35bb9678",
@@ -143,6 +161,24 @@
       "side": 1,
       "message": "Make never supported stripping host modules, so we\u0027ve never implemented it for host modules in Soong, but if you need it it shouldn\u0027t be hard to enable it but keep it off by default.",
       "parentUuid": "06698e78_6f00d39d",
+      "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5985e992_4653deda",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 9192,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-18T16:00:24Z",
+      "side": 1,
+      "message": "maybe it\u0027s overkill doing this for just one off.\nNow i recall: we strip this because this binary is pulled by engprod in perf tests and stripping reduced bot cycle time.\n\nWhat\u0027s the right way to strip this? If you give me .bp one-line I can figure out the plumbing in our generator.",
+      "parentUuid": "5a50162f_0b751583",
       "revId": "2bdfac402030167a82ba1d7dd41a379baaee2175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
