@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "081fb8b66802a58bc864b3431aba4a8751954a1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520120ce_2f994349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-19T19:06:19Z",
+      "side": 1,
+      "message": "less code always lgtm! ",
+      "revId": "081fb8b66802a58bc864b3431aba4a8751954a1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
