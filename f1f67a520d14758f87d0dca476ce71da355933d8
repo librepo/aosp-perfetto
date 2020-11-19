@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c5b1c3_f00c4265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-19T18:00:27Z",
+      "side": 1,
+      "message": "Nice work. The tests are great!\n\nI\u0027m happy to land this % nits, but let\u0027s have Sid have another look too.",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d470aaf1_0263790b",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-19T18:00:27Z",
+      "side": 1,
+      "message": "Do we need to update ExportJson() to handle the data from this fake process correctly, or does that already happen? (Fine to do in a separate patch if we still need to fix it.)\n\nalso let\u0027s add a TODO here for future reference:\n\n// TODO(sylwester.blaszczyk@mobica.com): Track the shared memory graph in a separate table.",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c106aeb_a1f82a0e",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-19T18:00:27Z",
+      "side": 1,
+      "message": "Do we need to set it back to -1? AFAICT it should be set to a different timestamp afterwards anyway. Probably fine to remove this line.",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
