@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69639723_d4cf111b",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-19T08:57:41Z",
+      "side": 1,
+      "message": "instead of duplicating all the CreateInstance and Connect methods can we:\n\n1. Define a ConnectArgs in ipc/client.h, like this:\n\n   struct ConnectArgs {\n     ConnectArgs(base::ScopedFile fd) : socked_fd(fd) {} \n     ConnectArgs(const std::string\u0026 name, bool retry) : socket_name(name), retry(r) {} \n\n     base::ScopedFile socked_fd;\n     std::string socket_name; \n     bool retry;   // Only for socket_name.\n   }\n\n2. In all the places that right now take a const char* socket_name, pass a ConnectArgs instead.\n\n\n3. When you get in ClientImpl you can handle the switch only within TryConnect()\n\nThat avoids most of the double plumbing and makes the code imho easier to reason about.",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "2806121d5933cb108f49713b8b56fa695d43fba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
