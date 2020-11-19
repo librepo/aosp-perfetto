@@ -46,9 +46,11 @@
 // yyy.gen.h includes are for the test readback path (the code in the test that
 // checks that the results are valid).
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/common/interceptor_descriptor.gen.h"
 #include "protos/perfetto/common/trace_stats.gen.h"
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.gen.h"
+#include "protos/perfetto/config/interceptor_config.gen.h"
 #include "protos/perfetto/config/track_event/track_event_config.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/gpu/gpu_render_stage_event.gen.h"
@@ -76,6 +78,9 @@
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
+
+// FIXME: Remove.
+#include "src/tracing/internal/tracing_muxer_impl.h"
 
 // Events in categories starting with "dynamic" will use dynamic category
 // lookup.
@@ -263,12 +268,19 @@ class MockTracingMuxer : public perfetto::internal::TracingMuxer {
   }
 
   std::unique_ptr<perfetto::TraceWriterBase> CreateTraceWriter(
+      perfetto::internal::DataSourceStaticState*,
+      uint32_t,
       perfetto::internal::DataSourceState*,
       perfetto::BufferExhaustedPolicy) override {
     return nullptr;
   }
 
   void DestroyStoppedTraceWritersForCurrentThread() override {}
+  void RegisterInterceptor(
+      const perfetto::protos::gen::InterceptorDescriptor&,
+      InterceptorFactory,
+      perfetto::InterceptorBase::TLSFactory,
+      perfetto::InterceptorBase::TracePacketCallback) override {}
 
   std::vector<DataSource> data_sources;
 
@@ -617,6 +629,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
 PerfettoApiTest* PerfettoApiTest::instance;
 
 void MockDataSource::OnSetup(const SetupArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_EQ(handle_, nullptr);
   auto it = PerfettoApiTest::instance->data_sources_.find(args.config->name());
 
@@ -629,6 +643,8 @@ void MockDataSource::OnSetup(const SetupArgs& args) {
 }
 
 void MockDataSource::OnStart(const StartArgs&) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->on_start_callback)
     handle_->on_start_callback();
@@ -636,6 +652,8 @@ void MockDataSource::OnStart(const StartArgs&) {
 }
 
 void MockDataSource::OnStop(const StopArgs& args) {
+  if (!handle_)
+    return;
   EXPECT_NE(handle_, nullptr);
   if (handle_->handle_stop_asynchronously)
     handle_->async_stop_closure = args.HandleStopAsynchronously();
@@ -2831,6 +2849,93 @@ TEST_P(PerfettoApiTest, CategoryEnabledState) {
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic_2"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED(dynamic));
+}
+
+class MyInterceptor : public perfetto::Interceptor<MyInterceptor> {
+ public:
+  struct ThreadLocalState : public perfetto::InterceptorBase::ThreadLocalState {
+    ThreadLocalState() { printf("tls\n"); }
+    ~ThreadLocalState() override { printf("~tls\n"); }
+
+    std::map<size_t, std::string> event_names;
+  };
+
+  ~MyInterceptor() override = default;
+
+  void OnSetup(const SetupArgs&) override {
+    // Open fd here.
+    enabled_ = true;
+  }
+
+  void OnStop(const StopArgs&) override {
+    // Close fd here.
+    enabled_ = false;
+  }
+
+  static void OnTracePacket(InterceptorContext context) {
+    perfetto::protos::gen::TracePacket parsed_packet;
+    if (context.num_ranges == 1) {
+      printf("parse: %ld bytes, %d\n",
+             context.ranges->end - context.ranges->begin,
+             parsed_packet.ParseFromArray(
+                 context.ranges->begin,
+                 static_cast<size_t>(context.ranges->end -
+                                     context.ranges->begin)));
+    } else {
+      std::vector<uint8_t> stitched_data;
+      for (size_t i = 0; i < context.num_ranges; i++) {
+        stitched_data.insert(stitched_data.end(), context.ranges[i].begin,
+                             context.ranges[i].end);
+      }
+      printf("parse stitch: %d\n",
+             parsed_packet.ParseFromArray(stitched_data.data(),
+                                          stitched_data.size()));
+    }
+
+    {
+      auto self = context.GetInterceptorLocked();
+      if (self) {
+        ASSERT_TRUE(self->enabled_);
+      }
+    }
+
+    auto& tls = context.GetThreadLocalState();
+    if (parsed_packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+      tls.event_names.clear();
+    }
+    for (const auto& entry : parsed_packet.interned_data().event_names()) {
+      printf("has intern\n");
+      tls.event_names[entry.iid()] = entry.name();
+    }
+    if (parsed_packet.has_track_event()) {
+      printf("has track\n");
+      size_t name_iid = parsed_packet.track_event().name_iid();
+      printf("event: %s\n", tls.event_names[name_iid].c_str());
+    }
+    auto self = context.GetInterceptorLocked();
+  }
+
+  bool enabled_ = false;
+};
+
+TEST_P(PerfettoApiTest, TracePacketInterception) {
+  perfetto::protos::gen::InterceptorDescriptor desc;
+  desc.set_name("my_interceptor");
+  MyInterceptor::Register(desc);
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->mutable_interceptor_config()->set_name("my_interceptor");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  tracing_session->get()->StopBlocking();
 }
 
 struct BackendTypeAsString {

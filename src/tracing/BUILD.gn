@@ -91,6 +91,11 @@ source_set("client_api_without_backends") {
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/track_event:cpp",
+
+    # TODO: Remove
+    "../../protos/perfetto/trace:cpp",
+    "../../protos/perfetto/trace/interned_data:cpp",
+    "../../protos/perfetto/trace/track_event:cpp",
     "../base",
     "core",
   ]
@@ -102,6 +107,8 @@ source_set("client_api_without_backends") {
     "data_source.cc",
     "debug_annotation.cc",
     "event_context.cc",
+    "interceptor.cc",
+    "internal/interceptor_trace_writer.cc",
     "internal/tracing_muxer_impl.cc",
     "internal/tracing_muxer_impl.h",
     "internal/track_event_internal.cc",
