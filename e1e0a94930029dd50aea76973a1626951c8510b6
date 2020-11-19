@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b06a03_099da0b6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdf50a9_b6e7beed",
+      "range": {
+        "startLine": 722,
+        "startChar": 22,
+        "endLine": 722,
+        "endChar": 38
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be64c89d_9ee84df3",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-11-17T20:13:59Z",
       "side": 1,
       "message": "wrap in AssumeLittleEndian? (just for doc purposes?)\nalso, hold on, shouldn\u0027t the offset be constant here?\nAssuming little endian (which we assume elsewhere):\nsay you have a 4 byte value being 12345678, in hex that is 0xbc614e.\nThe way it\u0027s store in memory in a uint32_t is [4e,61,bc,00]. \nThe way that would be stored in a uint64_t would be [4e,61,bc,00, 00,00,00,00].\nIn both cases, you copy that into offset 0.\nSo this should be really just\n\nuint64_t n\u003d0;\nmemcpy(\u0026n, field_start, std::min(ftrace_size, sizeof(n)))\n\nor am I missing something?",
+      "range": {
+        "startLine": 723,
+        "startChar": 13,
+        "endLine": 723,
+        "endChar": 25
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041d298d_16019243",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "Good point I had it backwards, thanks!",
+      "parentUuid": "be64c89d_9ee84df3",
       "range": {
         "startLine": 723,
         "startChar": 13,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59235d28_063aeb14",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "updated to use flat set",
+      "parentUuid": "f5bb4243_ca5c448b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a9937ec_95c328b2",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-11-17T20:13:59Z",
       "side": 1,
       "message": "typo, duplicated",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea35b67_620d2edf",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9937ec_95c328b2",
       "range": {
         "startLine": 34,
         "startChar": 18,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d19d02_09963864",
+        "filename": "src/traced/probes/ftrace/printk_formats_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389711da_bba65891",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db57fdde_d4b23c17",
@@ -163,6 +283,30 @@
       "writtenOn": "2020-11-17T20:13:59Z",
       "side": 1,
       "message": "LookupTraceString?\nthis sounds too much like a StringFormat",
+      "range": {
+        "startLine": 169,
+        "startChar": 19,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "e1e0a94930029dd50aea76973a1626951c8510b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda507db_d6b2d7b8",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-19T12:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db57fdde_d4b23c17",
       "range": {
         "startLine": 169,
         "startChar": 19,
