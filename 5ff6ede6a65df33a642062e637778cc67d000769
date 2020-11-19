@@ -50,6 +50,24 @@
       "message": "\\n after title\n(FYI https://marketplace.visualstudio.com/items?itemName\u003dDavidAnson.vscode-markdownlint has a bunch of linting for things like this)",
       "revId": "5ff6ede6a65df33a642062e637778cc67d000769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a877664c_936ae4b5",
+        "filename": "docs/visualization/perfetto-ui.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2020-11-19T16:08:15Z",
+      "side": 1,
+      "message": "Done. Also fixed some other lint errors from that extension.",
+      "parentUuid": "4180ed1c_3dfea6f5",
+      "revId": "5ff6ede6a65df33a642062e637778cc67d000769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
