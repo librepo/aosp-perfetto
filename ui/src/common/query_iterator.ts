@@ -13,16 +13,21 @@
 // limitations under the License.
 
 import {RawQueryResult} from './protos';
+import {QueryResult} from './query_result';
+import { StreamingRowIterator } from './streaming_row_iterator';
 
-// Union of all the query result formats that we can turn into forward
-// iterators.
-// TODO(hjd): Replace someOtherEncoding place holder with the real new
-// format.
-type QueryResult = RawQueryResult|{someOtherEncoding: string};
+export const NUM = 0;
+export const STR = 'str';
+export const NUM_NULL: number|null = 1;
+export const STR_NULL: string|null = 'str_null';
 
-// One row extracted from an SQL result:
-interface Row {
-  [key: string]: string|number|null;
+// export type ColumnType =
+//     (typeof NUM)|(typeof STR)|(typeof NUM_NULL)|(typeof STR_NULL);
+
+export type ColumnType = string | number | null;
+
+export interface Row {
+  [key: string]: ColumnType;
 }
 
 // API:
@@ -37,17 +42,10 @@ export interface RowIterator<T extends Row> {
   row: T;
 }
 
-export const NUM = 0;
-export const STR = 'str';
-export const NUM_NULL: number|null = 1;
-export const STR_NULL: string|null = 'str_null';
-export type ColumnType =
-    (typeof NUM)|(typeof STR)|(typeof NUM_NULL)|(typeof STR_NULL);
 
 // Exported for testing
 export function findColumnIndex(
-    result: RawQueryResult, name: string, columnType: number|null|string):
-    number {
+    result: RawQueryResult, name: string, columnType: ColumnType): number {
   let matchingDescriptorIndex = -1;
   const disallowNulls = columnType === STR || columnType === NUM;
   const expectsStrings = columnType === STR || columnType === STR_NULL;
@@ -163,20 +161,21 @@ function iterFromColumns<T extends Row>(
 }
 
 
-function isColumnarQueryResult(result: QueryResult): result is RawQueryResult {
+function isColumnarQueryResult(result: QueryResult|
+                               RawQueryResult): result is RawQueryResult {
   return (result as RawQueryResult).columnDescriptors !== undefined;
 }
 
 export function iter<T extends Row>(
-    spec: T, result: QueryResult): RowIterator<T> {
+    spec: T, result: QueryResult|RawQueryResult): RowIterator<T> {
   if (isColumnarQueryResult(result)) {
     return iterFromColumns(spec, result);
   } else {
-    throw new Error('Unsuported format');
+    return new StreamingRowIterator(spec, result as QueryResult);
   }
 }
 
-export function slowlyCountRows(result: QueryResult): number {
+export function slowlyCountRows(result: QueryResult|RawQueryResult): number {
   if (isColumnarQueryResult(result)) {
     // This isn't actually slow for columnar data but it might be for other
     // formats.

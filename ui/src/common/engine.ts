@@ -22,7 +22,8 @@ import {
   RawQueryArgs,
   RawQueryResult,
 } from './protos';
-import {slowlyCountRows, QueryResult} from './query_iterator';
+import {slowlyCountRows} from './query_iterator';
+import {QueryResult, QueryResultImpl} from './query_result';
 import {TimeSpan} from './time';
 
 export interface LoadingTracker {
@@ -119,24 +120,23 @@ export abstract class Engine {
     }
   }
 
-  queryV2(sqlQuery: string, userQuery = false): QueryResult {
+  queryV2(sqlQuery: string, userQuery = false): Promise<QueryResult> | QueryResult {
     const args = new RawQueryArgs();  // TODO use other object.
     args.sqlQuery = sqlQuery;
     args.timeQueuedNs = Math.floor(performance.now() * 1e6);
     const argsEncoded = RawQueryArgs.encode(args).finish();
     const respStream = this.streamingQuery(argsEncoded);
-    const result = new QueryResult();
+    const result = new QueryResultImpl();
     respStream.attachStreamReader((evt: StreamEvent<Uint8Array>) => {
       if (evt.error !== undefined) {
         if (!userQuery) {
           // Query failed, throw an error since it was not a user query
           throw new Error(`Query error "${sqlQuery}": ${result.error}`);
         } else {
-          // result.
-          // TODO serialize error somehow. DNS
+          throw new Error(`TODO do something here "${sqlQuery}": ${result.error}`);  // DNS
         }
       } else {
-        result.appendQueryResult(assertExists(evt.data));
+        result.appendResultBatch(assertExists(evt.data));
       }
     });
     return result;
