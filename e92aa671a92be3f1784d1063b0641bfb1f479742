@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4065add_88bf59c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-19T15:03:27Z",
+      "side": 1,
+      "message": "I\u0027m sending the service + sdk fixes included here for review separately:\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1505634\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1505635\n\nOnce those two are landed, please rebase 😊",
+      "revId": "e92aa671a92be3f1784d1063b0641bfb1f479742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
