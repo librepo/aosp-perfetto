@@ -31,6 +31,7 @@ source_set("tracing") {
     "data_source.h",
     "debug_annotation.h",
     "event_context.h",
+    "interceptor.h",
     "internal/basic_types.h",
     "internal/data_source_internal.h",
     "internal/in_process_tracing_backend.h",
