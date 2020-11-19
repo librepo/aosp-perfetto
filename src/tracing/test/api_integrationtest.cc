@@ -46,9 +46,11 @@
 // yyy.gen.h includes are for the test readback path (the code in the test that
 // checks that the results are valid).
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/common/interceptor_descriptor.gen.h"
 #include "protos/perfetto/common/trace_stats.gen.h"
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 #include "protos/perfetto/common/track_event_descriptor.gen.h"
+#include "protos/perfetto/config/interceptor_config.gen.h"
 #include "protos/perfetto/config/track_event/track_event_config.gen.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/gpu/gpu_render_stage_event.gen.h"
@@ -263,12 +265,19 @@ class MockTracingMuxer : public perfetto::internal::TracingMuxer {
   }
 
   std::unique_ptr<perfetto::TraceWriterBase> CreateTraceWriter(
+      perfetto::internal::DataSourceStaticState*,
+      uint32_t,
       perfetto::internal::DataSourceState*,
       perfetto::BufferExhaustedPolicy) override {
     return nullptr;
   }
 
   void DestroyStoppedTraceWritersForCurrentThread() override {}
+  void RegisterInterceptor(
+      const perfetto::protos::gen::InterceptorDescriptor&,
+      InterceptorFactory,
+      perfetto::InterceptorBase::TLSFactory,
+      perfetto::InterceptorBase::TracePacketCallback) override {}
 
   std::vector<DataSource> data_sources;
 
@@ -2841,6 +2850,140 @@ TEST_P(PerfettoApiTest, CategoryEnabledState) {
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("dynamic_2"));
   EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED(dynamic));
+}
+
+class MyInterceptor : public perfetto::Interceptor<MyInterceptor> {
+ public:
+  static MyInterceptor* instance;
+
+  struct ThreadLocalState : public perfetto::InterceptorBase::ThreadLocalState {
+    std::map<size_t, std::string> event_names;
+  };
+
+  MyInterceptor() {
+    // Note: some tests in this suite register multiple track event data
+    // sources. We only track data for the first on this test.
+    if (!instance)
+      instance = this;
+  }
+
+  ~MyInterceptor() override {
+    EXPECT_TRUE(setup_called);
+    EXPECT_TRUE(start_called);
+    EXPECT_TRUE(stop_called);
+    if (instance == this)
+      instance = nullptr;
+  }
+
+  void OnSetup(const SetupArgs&) override {
+    EXPECT_FALSE(setup_called);
+    EXPECT_FALSE(start_called);
+    EXPECT_FALSE(stop_called);
+    setup_called = true;
+  }
+
+  void OnStart(const StartArgs&) override {
+    EXPECT_TRUE(setup_called);
+    EXPECT_FALSE(start_called);
+    EXPECT_FALSE(stop_called);
+    start_called = true;
+  }
+
+  void OnStop(const StopArgs&) override {
+    EXPECT_TRUE(setup_called);
+    EXPECT_TRUE(start_called);
+    EXPECT_FALSE(stop_called);
+    stop_called = true;
+  }
+
+  static void OnTracePacket(InterceptorContext context) {
+    perfetto::protos::gen::TracePacket parsed_packet;
+    if (context.num_ranges == 1) {
+      EXPECT_TRUE(parsed_packet.ParseFromArray(
+          context.ranges->begin,
+          static_cast<size_t>(context.ranges->end - context.ranges->begin)));
+    } else {
+      std::vector<uint8_t> stitched_data;
+      for (size_t i = 0; i < context.num_ranges; i++) {
+        stitched_data.insert(stitched_data.end(), context.ranges[i].begin,
+                             context.ranges[i].end);
+      }
+      EXPECT_TRUE(parsed_packet.ParseFromArray(stitched_data.data(),
+                                               stitched_data.size()));
+    }
+
+    {
+      auto self = context.GetInterceptorLocked();
+      ASSERT_TRUE(self);
+      EXPECT_TRUE(self->setup_called);
+      EXPECT_TRUE(self->start_called);
+      EXPECT_FALSE(self->stop_called);
+    }
+
+    auto& tls = context.GetThreadLocalState();
+    if (parsed_packet.sequence_flags() &
+        perfetto::protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+      tls.event_names.clear();
+    }
+    for (const auto& entry : parsed_packet.interned_data().event_names()) {
+      tls.event_names[static_cast<size_t>(entry.iid())] = entry.name();
+    }
+    if (parsed_packet.has_track_event()) {
+      size_t name_iid = parsed_packet.track_event().name_iid();
+      auto self = context.GetInterceptorLocked();
+      self->events.push_back(tls.event_names[name_iid].c_str());
+    }
+  }
+
+  bool setup_called = false;
+  bool start_called = false;
+  bool stop_called = false;
+  std::vector<std::string> events;
+};
+
+MyInterceptor* MyInterceptor::instance;
+
+TEST_P(PerfettoApiTest, TracePacketInterception) {
+  perfetto::protos::gen::InterceptorDescriptor desc;
+  desc.set_name("my_interceptor");
+  MyInterceptor::Register(desc);
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->mutable_interceptor_config()->set_name("my_interceptor");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  EXPECT_EQ(0u, MyInterceptor::instance->events.size());
+
+  // The interceptor should see an event immediately without any explicit
+  // flushing.
+  TRACE_EVENT_BEGIN("foo", "Hip");
+  EXPECT_THAT(MyInterceptor::instance->events, ElementsAre("Hip"));
+
+  // Emit another event with the same title to test interning.
+  TRACE_EVENT_BEGIN("foo", "Hip");
+  EXPECT_THAT(MyInterceptor::instance->events, ElementsAre("Hip", "Hip"));
+
+  // Emit an event from another thread. It should still reach the same
+  // interceptor instance.
+  std::thread thread([] { TRACE_EVENT_BEGIN("foo", "Hooray"); });
+  thread.join();
+  EXPECT_THAT(MyInterceptor::instance->events,
+              ElementsAre("Hip", "Hip", "Hooray"));
+
+  // Emit a packet that spans multiple segments and must be stitched together.
+  MyInterceptor::instance->events.clear();
+  static char long_title[8192];
+  memset(long_title, 'a', sizeof(long_title) - 1);
+  long_title[sizeof(long_title) - 1] = 0;
+  TRACE_EVENT_BEGIN("foo", long_title);
+  EXPECT_THAT(MyInterceptor::instance->events, ElementsAre(long_title));
+
+  tracing_session->get()->StopBlocking();
 }
 
 struct BackendTypeAsString {
