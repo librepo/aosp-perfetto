@@ -16,6 +16,46 @@
       "message": "Sami, PTAL 😊",
       "revId": "651e8e58ea0d99e9b18485369463367c25f935d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f663875b_4411872b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-19T15:09:24Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing this!",
+      "revId": "651e8e58ea0d99e9b18485369463367c25f935d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c52f06_8353f622",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-19T15:09:24Z",
+      "side": 1,
+      "message": "Let\u0027s mention this only happens since Android S / Perfetto v.next?",
+      "range": {
+        "startLine": 387,
+        "startChar": 44,
+        "endLine": 387,
+        "endChar": 68
+      },
+      "revId": "651e8e58ea0d99e9b18485369463367c25f935d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
