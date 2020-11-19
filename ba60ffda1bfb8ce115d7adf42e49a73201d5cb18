@@ -266,6 +266,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7200152d_53dcffe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1723485
+      },
+      "writtenOn": "2020-11-19T13:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8ac26a_98d311b9",
+      "revId": "ba60ffda1bfb8ce115d7adf42e49a73201d5cb18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee0b69a_4a3d064e",
