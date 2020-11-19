@@ -16,6 +16,40 @@
       "message": "Added some docs on debug slices, PTAL! Also added a very, very sparse blurb on the UI itself. Wasn\u0027t sure how much to write about the UI because there\u0027s so much to write about, but I think we can maybe flesh it out more over time? Right now the overview section (http://localhost:8080/docs/#trace-visualization) actually has a better summary of the UI.",
       "revId": "5ff6ede6a65df33a642062e637778cc67d000769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0d4120_ba597cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-19T08:42:23Z",
+      "side": 1,
+      "message": "LGTM, let\u0027s start with this.  at some point we should expand a bit the UI docs",
+      "revId": "5ff6ede6a65df33a642062e637778cc67d000769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4180ed1c_3dfea6f5",
+        "filename": "docs/visualization/perfetto-ui.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-19T08:42:23Z",
+      "side": 1,
+      "message": "\\n after title\n(FYI https://marketplace.visualstudio.com/items?itemName\u003dDavidAnson.vscode-markdownlint has a bunch of linting for things like this)",
+      "revId": "5ff6ede6a65df33a642062e637778cc67d000769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
