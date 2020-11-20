@@ -69,6 +69,24 @@
       "parentUuid": "28fc7141_bf208c61",
       "revId": "e92aa671a92be3f1784d1063b0641bfb1f479742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d1c179_34e5155f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-11-20T18:59:32Z",
+      "side": 1,
+      "message": "Ok, thanks!.",
+      "parentUuid": "ad7e6931_81659e0d",
+      "revId": "e92aa671a92be3f1784d1063b0641bfb1f479742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
