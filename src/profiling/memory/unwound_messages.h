@@ -35,8 +35,9 @@ struct AllocRecord {
   uint64_t data_source_instance_id;
   uint64_t timestamp;
   AllocMetadata alloc_metadata;
-  std::vector<unwindstack::FrameData> frames;
-  std::vector<std::string> build_ids;
+  size_t num_frames = 0;                       // Number of 'frames' and 'build_ids' below.
+  std::vector<unwindstack::FrameData> frames;  // Reused. May contain extra obsolete data.
+  std::vector<std::string> build_ids;          // Reused. May contain extra obsolete data.
 };
 
 // Batch of deallocations.

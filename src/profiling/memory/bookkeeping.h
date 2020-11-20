@@ -130,7 +130,8 @@ class HeapTracker {
   explicit HeapTracker(GlobalCallstackTrie* callsites, bool dump_at_max_mode)
       : callsites_(callsites), dump_at_max_mode_(dump_at_max_mode) {}
 
-  void RecordMalloc(const std::vector<unwindstack::FrameData>& callstack,
+  void RecordMalloc(size_t num_frames,
+                    const std::vector<unwindstack::FrameData>& callstack,
                     const std::vector<std::string>& build_ids,
                     uint64_t address,
                     uint64_t sample_size,
