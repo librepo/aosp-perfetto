@@ -22,6 +22,30 @@
       },
       "revId": "bb0977bb7d5ef1ea088bb4f1d5257680f131e74e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e835fff6_60f0fe7f",
+        "filename": "src/profiling/common/profiler_guardrails_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:44:52Z",
+      "side": 1,
+      "message": "Oh, I accidentally added VmRSS + VmSwap AND had the wrong assertion, so the two mistakes canceled out. Thanks.",
+      "parentUuid": "a8be41bd_7be1689b",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "bb0977bb7d5ef1ea088bb4f1d5257680f131e74e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
