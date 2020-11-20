@@ -141,6 +141,8 @@ class HeapBuffered {
 
   bool empty() const { return shb_.slices().empty(); }
 
+  ScatteredHeapBuffer& scattered_heap_buffer() { return shb_; }
+
   std::vector<uint8_t> SerializeAsArray() {
     msg_.Finalize();
     return shb_.StitchSlices();
