@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8be41bd_7be1689b",
+        "filename": "src/profiling/common/profiler_guardrails_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-20T15:39:23Z",
+      "side": 1,
+      "message": "Unless I\u0027m missing something, this test is also not exceeding the guardrail (and asserting the wrong outcome, given its name)?\n-\u003e 10+68 footprint, 81 limit, and an assertion that the guardrail callback did NOT fire",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 37
+      },
+      "revId": "bb0977bb7d5ef1ea088bb4f1d5257680f131e74e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
