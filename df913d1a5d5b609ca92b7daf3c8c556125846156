@@ -204,6 +204,30 @@
       },
       "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de64f835_767b6332",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:32:50Z",
+      "side": 1,
+      "message": "might be good to add this to AllocRecord like so\n\n\n  void GrowIfNeeded(size_t n) {\n    build_ids.resize(std::max\u003csize_t\u003e(out-\u003ebuild_ids.size(), n));\n    frames.resize(std::max\u003csize_t\u003e(out-\u003ebuild_ids.size(), n));\n  }",
+      "parentUuid": "c1bb6974_1a1f3960",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
