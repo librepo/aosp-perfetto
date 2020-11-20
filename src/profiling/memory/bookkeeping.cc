@@ -30,6 +30,7 @@ namespace perfetto {
 namespace profiling {
 
 void HeapTracker::RecordMalloc(
+    size_t num_frames,
     const std::vector<unwindstack::FrameData>& callstack,
     const std::vector<std::string>& build_ids,
     uint64_t address,
@@ -37,10 +38,9 @@ void HeapTracker::RecordMalloc(
     uint64_t alloc_size,
     uint64_t sequence_number,
     uint64_t timestamp) {
-  PERFETTO_CHECK(callstack.size() == build_ids.size());
   std::vector<Interned<Frame>> frames;
-  frames.reserve(callstack.size());
-  for (size_t i = 0; i < callstack.size(); ++i) {
+  frames.reserve(num_frames);
+  for (size_t i = 0; i < num_frames; ++i) {
     const unwindstack::FrameData& loc = callstack[i];
     const std::string& build_id = build_ids[i];
     auto frame_it = frame_cache_.find(loc.pc);

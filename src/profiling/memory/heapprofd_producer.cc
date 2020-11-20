@@ -1031,7 +1031,8 @@ void HeapprofdProducer::HandleAllocRecord(AllocRecord* alloc_rec) {
 
   const auto& prefixes = ds.config.skip_symbol_prefix();
   if (!prefixes.empty()) {
-    for (unwindstack::FrameData& frame_data : alloc_rec->frames) {
+    for (size_t i = 0; i < alloc_rec->num_frames; i++) {
+      unwindstack::FrameData& frame_data = alloc_rec->frames[i];
       const std::string& map = frame_data.map_name;
       if (std::find_if(prefixes.cbegin(), prefixes.cend(),
                        [&map](const std::string& prefix) {
@@ -1060,7 +1061,8 @@ void HeapprofdProducer::HandleAllocRecord(AllocRecord* alloc_rec) {
     heap_tracker.ClearFrameCache();
 
   heap_tracker.RecordMalloc(
-      alloc_rec->frames, alloc_rec->build_ids, alloc_metadata.alloc_address,
+      alloc_rec->num_frames, alloc_rec->frames, alloc_rec->build_ids,
+      alloc_metadata.alloc_address,
       alloc_metadata.sample_size, alloc_metadata.alloc_size,
       alloc_metadata.sequence_number,
       alloc_metadata.clock_monotonic_coarse_timestamp);

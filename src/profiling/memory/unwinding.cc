@@ -131,10 +131,11 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
     frame_data.function_name = "ERROR READING REGISTERS";
     frame_data.map_name = "ERROR";
 
-    out->frames.clear();
-    out->build_ids.clear();
-    out->frames.emplace_back(std::move(frame_data));
-    out->build_ids.emplace_back("");
+    out->num_frames = 1;
+    out->frames.resize(std::max<size_t>(out->frames.size(), 1));
+    out->frames[0] = frame_data;
+    out->build_ids.resize(std::max<size_t>(out->build_ids.size(), 1));
+    out->build_ids[0] = "";
     out->error = true;
     return false;
   }
@@ -172,16 +173,16 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
       unwinder.SetDexFiles(metadata->dex_files.get());
 #endif
     }
-    unwinder.Unwind(&kSkipMaps, /*map_suffixes_to_ignore=*/nullptr);
+    unwinder.Unwind(&kSkipMaps, /*map_suffixes_to_ignore=*/nullptr,
+                    &out->frames, &out->num_frames);
     error_code = unwinder.LastErrorCode();
     if (error_code != unwindstack::ERROR_INVALID_MAP &&
         (unwinder.warnings() & unwindstack::WARNING_DEX_PC_NOT_IN_MAP) == 0) {
       break;
     }
   }
-  out->frames = unwinder.ConsumeFrames();
-  out->build_ids.resize(out->frames.size());
-  for (size_t i = 0; i < out->frames.size(); ++i) {
+  out->build_ids.resize(out->num_frames);
+  for (size_t i = 0; i < out->num_frames; i++) {
     out->build_ids[i] = metadata->GetBuildId(out->frames[i]);
   }
 
@@ -192,8 +193,11 @@ bool DoUnwind(WireMessage* msg, UnwindingMetadata* metadata, AllocRecord* out) {
         "ERROR " + StringifyLibUnwindstackError(error_code);
     frame_data.map_name = "ERROR";
 
-    out->frames.emplace_back(std::move(frame_data));
-    out->build_ids.emplace_back("");
+    out->num_frames = 1;
+    out->frames.resize(std::max<size_t>(out->frames.size(), 1));
+    out->frames[0] = frame_data;
+    out->build_ids.resize(std::max<size_t>(out->build_ids.size(), 1));
+    out->build_ids[0] = "";
     out->error = true;
   }
   return true;
