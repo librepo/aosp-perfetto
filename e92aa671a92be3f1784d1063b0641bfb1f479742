@@ -51,6 +51,24 @@
       "message": "I tried to use Witold\u0027s change in my task (switching from mojo to perfetto in chrome TracingHandler) but it looks like it generates some errors for me. \n\nBy adding ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED here, below DCHECK  from perfetto_tracing_backend will fail :\nhttps://chromium.googlesource.com/chromium/src.git/+/refs/heads/master/services/tracing/public/cpp/perfetto/perfetto_tracing_backend.cc#496\n\nEric, Primiano, what do you think about it?",
       "revId": "e92aa671a92be3f1784d1063b0641bfb1f479742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7e6931_81659e0d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-20T16:49:39Z",
+      "side": 1,
+      "message": "That sounds like a problem caused by too new a version of perfetto in your chromium checkout. Sami fixed this today: https://chromium-review.googlesource.com/c/chromium/src/+/2551123\n\nSo, I think you just have to pull chromium head and rebase.",
+      "parentUuid": "28fc7141_bf208c61",
+      "revId": "e92aa671a92be3f1784d1063b0641bfb1f479742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
