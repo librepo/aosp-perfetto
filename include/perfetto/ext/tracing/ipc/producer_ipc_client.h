@@ -21,6 +21,7 @@
 #include <string>
 
 #include "perfetto/base/export.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/tracing/core/shared_memory.h"
 #include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
@@ -73,6 +74,20 @@ class PERFETTO_EXPORT ProducerIPCClient {
       std::unique_ptr<SharedMemory> shm = nullptr,
       std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr,
       ConnectionFlags = ConnectionFlags::kDefault);
+
+  // Similar to Connect() except that the producer endpoint is created using an
+  // already connected socket file descriptor, |socket_fd|.
+  static std::unique_ptr<TracingService::ProducerEndpoint> AdoptConnected(
+      base::ScopedFile socket_fd,
+      Producer*,
+      const std::string& producer_name,
+      base::TaskRunner*,
+      TracingService::ProducerSMBScrapingMode smb_scraping_mode =
+          TracingService::ProducerSMBScrapingMode::kDefault,
+      size_t shared_memory_size_hint_bytes = 0,
+      size_t shared_memory_page_size_hint_bytes = 0,
+      std::unique_ptr<SharedMemory> shm = nullptr,
+      std::unique_ptr<SharedMemoryArbiter> shm_arbiter = nullptr);
 
  protected:
   ProducerIPCClient() = delete;

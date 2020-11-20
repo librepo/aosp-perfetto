@@ -38,22 +38,24 @@ namespace perfetto {
 namespace ipc {
 
 // static
-std::unique_ptr<Client> Client::CreateInstance(const char* socket_name,
-                                               bool socket_retry,
+std::unique_ptr<Client> Client::CreateInstance(ConnArgs& conn_args,
                                                base::TaskRunner* task_runner) {
-  std::unique_ptr<Client> client(
-      new ClientImpl(socket_name, socket_retry, task_runner));
+  std::unique_ptr<Client> client(new ClientImpl(conn_args, task_runner));
   return client;
 }
 
-ClientImpl::ClientImpl(const char* socket_name,
-                       bool socket_retry,
-                       base::TaskRunner* task_runner)
-    : socket_name_(socket_name),
-      socket_retry_(socket_retry),
+ClientImpl::ClientImpl(ConnArgs& conn_args, base::TaskRunner* task_runner)
+    : socket_name_(conn_args.socket_name),
+      socket_retry_(conn_args.retry),
       task_runner_(task_runner),
       weak_ptr_factory_(this) {
-  TryConnect();
+  if (socket_name_)
+    TryConnect();
+  else
+    sock_ = base::UnixSocket::AdoptConnected(
+        std::move(conn_args.socket_fd), this, task_runner_,
+        base::SockFamily::kUnix, base::SockType::kStream,
+        base::SockPeerCredMode::kIgnore);
 }
 
 ClientImpl::~ClientImpl() {
