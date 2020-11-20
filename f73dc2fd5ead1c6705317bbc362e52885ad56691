@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6e57d0_d6342991",
+        "filename": "src/profiling/memory/scoped_spinlock.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-11-20T16:01:14Z",
+      "side": 1,
+      "message": "The compiler will 100% see through the compile-time power of two constant, please keep the modulus for readability.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "f73dc2fd5ead1c6705317bbc362e52885ad56691",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
