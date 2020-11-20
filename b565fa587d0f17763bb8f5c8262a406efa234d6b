@@ -67,6 +67,24 @@
       "message": "Peiyong, can you  mark the change as ready for review, append %ready to your push request per the instructions in https://gerrit-review.googlesource.com/Documentation/intro-user.html#wip?",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e2464e_3fd06bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267775
+      },
+      "writtenOn": "2020-11-20T22:48:46Z",
+      "side": 1,
+      "message": "I have no permission to change this patch, technically this patch is owned by `Automerger Merge Worker`, you need to ask whoever that sets up this to resolve the permission issue.",
+      "parentUuid": "5a9ee991_8ce815f4",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
