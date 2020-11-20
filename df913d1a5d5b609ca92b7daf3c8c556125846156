@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb082831_1d84598b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2020-11-20T15:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81783a69_7c9ae84c",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12a32e44_9742fac4",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-20T15:04:38Z",
       "side": 1,
       "message": "Bug: 169842943",
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b50bce_41ba0e1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2020-11-20T15:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12a32e44_9742fac4",
       "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c64dca4_930c08cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2020-11-20T15:22:49Z",
+      "side": 1,
+      "message": "I will leave that up to you.  \nIn any case, I would do that later:\n1) If it proves to be a problem.\n2) Note that there many batched unwinds, which might be a larger consumer of memory.\n3) In short terms, I would like to avoiding adding the noise, the so that we know the remaining alloc/frees in the profiles come from growing, not speculative shrinking.",
+      "parentUuid": "7e84e82b_5b4d77f1",
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b8f9e4_a8102f7d",
@@ -88,6 +148,30 @@
       "writtenOn": "2020-11-20T15:04:38Z",
       "side": 1,
       "message": "Nit: maybe make \n\n  template \u003ctypename T\u003e\n  void GrowIfNeeded(std::vector\u003cT\u003e* v, size_t s) {\n    v-\u003eresize(std::max\u003csize_t\u003e(v-\u003esize(), s));\n  }",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5783793b_3d3af8b6",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2020-11-20T15:22:49Z",
+      "side": 1,
+      "message": "Isn\u0027t that overkill?",
+      "parentUuid": "19b8f9e4_a8102f7d",
       "range": {
         "startLine": 135,
         "startChar": 4,
