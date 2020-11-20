@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c60d83b_0cd77ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-20T11:41:04Z",
+      "side": 1,
+      "message": "Ready for a first look now. Will do a follow-up to add documentation and a console interceptor.",
+      "revId": "28d89178d11a66eb8a66a3ffb759513083985d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
