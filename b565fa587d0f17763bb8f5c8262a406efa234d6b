@@ -50,6 +50,23 @@
       "message": "Since this work-in-progress status is not allowing the CL to be submitted, can the merge conflict be skipped for now and the original CL be cp\u0027d the aosp-android10-tests-dev instead?",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9ee991_8ce815f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1244622
+      },
+      "writtenOn": "2020-11-20T20:20:44Z",
+      "side": 1,
+      "message": "Peiyong, can you  mark the change as ready for review, append %ready to your push request per the instructions in https://gerrit-review.googlesource.com/Documentation/intro-user.html#wip?",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
