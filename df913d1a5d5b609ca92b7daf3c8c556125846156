@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81783a69_7c9ae84c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:04:38Z",
+      "side": 1,
+      "message": "nit typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a32e44_9742fac4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:04:38Z",
+      "side": 1,
+      "message": "Bug: 169842943",
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e84e82b_5b4d77f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:04:38Z",
+      "side": 1,
+      "message": "lg, but i think we should consider shrinking to some sensible value once we return an AllocRecord to the arena. otherwise one unwind that has a lot of frames will cause memory use for a long time.",
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b8f9e4_a8102f7d",
+        "filename": "src/profiling/memory/unwinding.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-20T15:04:38Z",
+      "side": 1,
+      "message": "Nit: maybe make \n\n  template \u003ctypename T\u003e\n  void GrowIfNeeded(std::vector\u003cT\u003e* v, size_t s) {\n    v-\u003eresize(std::max\u003csize_t\u003e(v-\u003esize(), s));\n  }",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "df913d1a5d5b609ca92b7daf3c8c556125846156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
