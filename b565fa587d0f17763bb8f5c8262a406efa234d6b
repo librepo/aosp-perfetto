@@ -85,6 +85,23 @@
       "parentUuid": "5a9ee991_8ce815f4",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579fd299_02f07784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1244622
+      },
+      "writtenOn": "2020-11-21T00:27:30Z",
+      "side": 1,
+      "message": "Xin, is this something you can assist to change this CL to \"active\" or \"ready\"? \n\nPeiyong, another approach is to abandon this change and do a direct cp of the original CL from android10-tests-dev to android11-tests-dev. ",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
