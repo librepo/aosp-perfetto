@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d758db0_5d98c598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1804584
+      },
+      "writtenOn": "2020-11-21T16:14:01Z",
+      "side": 1,
+      "message": "I don\u0027t have access to dry run and can\u0027t commit.",
+      "revId": "372366b4180533f27d3250a50810828370d697b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
