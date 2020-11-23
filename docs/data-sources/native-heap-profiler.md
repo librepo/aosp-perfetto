@@ -429,7 +429,7 @@ Then, Ctrl-C the Perfetto invocation and upload ~/heapprofd-trace to the
 
 ## Known Issues
 
-### Android 11
+### {#known-issues-android11} Android 11
 
 * 32-bit programs cannot be targeted on 64-bit devices.
 * Setting `sampling_interval_bytes` to 0 crashes the target process.
@@ -437,7 +437,7 @@ Then, Ctrl-C the Perfetto invocation and upload ~/heapprofd-trace to the
 * For startup profiles, some frame names might be missing. This will be
   resolved in Android 12.
 
-### Android 10
+### {#known-issues-android10} Android 10
 
 * On ARM32, the bottom-most frame is always `ERROR 2`. This is harmless and
   the callstacks are still complete.
