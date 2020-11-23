@@ -118,7 +118,7 @@ class ThreadStateTrackController extends TrackController<Config, Data> {
           'ts': NUM,
           'dur': NUM,
           'cpu': NUM_NULL,
-          'state': STR,
+          'state': STR_NULL,
           'io_wait': NUM_NULL,
           'id': NUM_NULL,
         },
