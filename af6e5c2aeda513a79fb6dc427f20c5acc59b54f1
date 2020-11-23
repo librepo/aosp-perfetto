@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba7a5dc_940a1968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T12:42:28Z",
+      "side": 1,
+      "message": "Decided not to try to be fancy here and directly parse the scattered representation, since \u003e1 range is meant to be the slow fallback path anyway. That would increase binding code size somewhat too.",
+      "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
