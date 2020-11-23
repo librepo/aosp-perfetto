@@ -241,6 +241,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "816839fe_4b7f8b44",
+        "filename": "protos/perfetto/common/interceptor_descriptor.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T17:54:39Z",
+      "side": 1,
+      "message": "Ah, makes sense (making them available in the UI through sending the descriptor to the service).",
+      "parentUuid": "7a75e21a_ff77e6bd",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708d1f47_d0eec5ed",
@@ -272,6 +290,24 @@
       "side": 1,
       "message": "Done (although it\u0027s all client lib ones, not just a subset?)",
       "parentUuid": "708d1f47_d0eec5ed",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f88bea_654b2fce",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T17:54:39Z",
+      "side": 1,
+      "message": "I was thinking, some interceptors may only support specific data sources. Which is a slightly different angle though, arguably 😊",
+      "parentUuid": "6cc03d08_0fa37c6e",
       "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
