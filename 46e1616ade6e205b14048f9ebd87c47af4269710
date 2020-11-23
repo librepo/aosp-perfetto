@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771b6e87_63323975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:14:27Z",
+      "side": 1,
+      "message": "Actually, looks like we can more cleanly handle this at the interception API level. Let\u0027s not add any baggage to protozero for this.",
+      "revId": "46e1616ade6e205b14048f9ebd87c47af4269710",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
