@@ -16,6 +16,23 @@
       "message": "I don\u0027t have access to dry run and can\u0027t commit.",
       "revId": "372366b4180533f27d3250a50810828370d697b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f820eb_7ab637c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-23T09:31:21Z",
+      "side": 1,
+      "message": "LGTM.\n\nConfirmed author as CLA.",
+      "revId": "372366b4180533f27d3250a50810828370d697b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
