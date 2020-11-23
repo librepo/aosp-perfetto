@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b03fa2_7ecbc52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T10:01:02Z",
+      "side": 1,
+      "message": "lg % two rebasing nits 😊",
+      "revId": "0aab3ae0f7fa7314abf95801ffd85a28bdee2d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2dc04c_9e9a5e77",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T10:01:02Z",
+      "side": 1,
+      "message": "Remove this please - probably snuck back in during rebasing?",
+      "revId": "0aab3ae0f7fa7314abf95801ffd85a28bdee2d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
