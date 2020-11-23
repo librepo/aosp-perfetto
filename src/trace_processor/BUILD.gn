@@ -135,6 +135,7 @@ source_set("storage_minimal") {
   deps = [
     ":track_event_descriptor",
     "../../gn:default_deps",
+    "../../protos/third_party/chromium:gen_cc_chrome_track_event_descriptor",
     "../base",
     "../protozero",
     "containers",
