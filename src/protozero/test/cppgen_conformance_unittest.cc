@@ -18,6 +18,7 @@
 #include <memory>
 #include <vector>
 
+#include "perfetto/protozero/field.h"
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/protozero/packed_repeated_fields.h"
 #include "test/gtest_and_gmock.h"
@@ -338,5 +339,49 @@ TEST(ProtoCppConformanceTest, PackedRepeatedFields) {
     ASSERT_THAT(msg.field_sfixed64(), ElementsAreArray(exp_sfixed64));
   }
 }
+
+TEST(ProtoCppConformanceTest, ParseScatteredArray) {
+  pbgold::EveryField msg;
+  SetTestingFields(&msg);
+  std::string serialized = msg.SerializeAsString();
+
+  const uint8_t* data = reinterpret_cast<const uint8_t*>(serialized.data());
+  size_t data_size = serialized.size();
+
+  // One range for entire message.
+  {
+    pbtest::EveryField parsed_msg;
+    ConstBytes range{data, data_size};
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&range, 1u));
+    CheckTestingFields(parsed_msg);
+  }
+
+  // Two ranges.
+  {
+    pbtest::EveryField parsed_msg;
+    std::array<ConstBytes, 2> ranges = {{
+        {data, data_size / 2},
+        {data + data_size / 2, data_size / 2},
+    }};
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&ranges[0], ranges.size()));
+    CheckTestingFields(parsed_msg);
+  }
+
+  // Many ranges.
+  {
+    pbtest::EveryField parsed_msg;
+    std::vector<ConstBytes> ranges;
+    constexpr size_t kSegmentSize = 3;
+    for (size_t i = 0; i < data_size; i += kSegmentSize) {
+      ranges.emplace_back(ConstBytes{
+          data + i, static_cast<size_t>(
+                        std::min(data + data_size, data + i + kSegmentSize) -
+                        (data + i))});
+    }
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&ranges[0], ranges.size()));
+    CheckTestingFields(parsed_msg);
+  }
+}
+
 }  // namespace
 }  // namespace protozero
