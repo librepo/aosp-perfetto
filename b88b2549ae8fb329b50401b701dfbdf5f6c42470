@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9262e617_138f0a1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0edf1982_66bade00",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "891c9b22_96793e3b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ce3225_1f3e9c0f",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2dc54de_4c6c59b0",
+      "range": {
+        "startLine": 20,
+        "startChar": 62,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "958ba3d6_ab8633c5",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-11-23T13:56:07Z",
       "side": 1,
       "message": "One thing I was wondering here: Would it make sense for the interceptor to access the interned data index that the client lib tracks at runtime (for TrackEvents at least)? -- i.e. use TrackEventInternedDataIndex directly for lookup, instead of keeping additional maps.",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45edbd9c_f57340e5",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "It would in theory, but I shied away from making details like that part of the public API to limit the complexity here. I think we could consider that as a future optimization, but for now I\u0027d prefer to keep things simpler.",
+      "parentUuid": "958ba3d6_ab8633c5",
       "range": {
         "startLine": 34,
         "startChar": 46,
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6eb216d_3baa564b",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9c149d_cbe52b3e",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd073e55_fa71e4e1",
@@ -123,6 +219,24 @@
       "writtenOn": "2020-11-23T13:56:07Z",
       "side": 1,
       "message": "Does it make sense for this to be a proto message? (I can\u0027t tell why it isn\u0027t just a struct)",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a75e21a_ff77e6bd",
+        "filename": "protos/perfetto/common/interceptor_descriptor.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "At this point it\u0027s mostly for consistency with data sources, but I could also imagine us one day making these introspectable from the UI along with data sources. It could be a plain struct too -- happy to change to that if you prefer.",
+      "parentUuid": "bd073e55_fa71e4e1",
       "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +258,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc03d08_0fa37c6e",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "Done (although it\u0027s all client lib ones, not just a subset?)",
+      "parentUuid": "708d1f47_d0eec5ed",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb0de4fe_fa31e320",
@@ -157,6 +289,24 @@
       "writtenOn": "2020-11-23T13:56:07Z",
       "side": 1,
       "message": ".. in the SDK? (or similar)",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10a63c7_32d00cdc",
+        "filename": "protos/perfetto/config/interceptor_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T17:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0de4fe_fa31e320",
       "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
