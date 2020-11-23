@@ -102,6 +102,7 @@ perfetto_cc_binary(
 perfetto_cc_library(
     name = "protozero",
     srcs = [
+        "src/protozero/cpp_message_obj.cc",
         "src/protozero/field.cc",
         "src/protozero/message.cc",
         "src/protozero/message_arena.cc",
@@ -112,7 +113,6 @@ perfetto_cc_library(
         "src/protozero/scattered_stream_null_delegate.cc",
         "src/protozero/scattered_stream_writer.cc",
         "src/protozero/static_buffer.cc",
-        "src/protozero/virtual_destructors.cc",
     ],
     hdrs = [
         ":include_perfetto_base_base",

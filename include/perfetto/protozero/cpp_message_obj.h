@@ -26,6 +26,8 @@
 
 namespace protozero {
 
+struct ConstBytes;
+
 // Base class for generated .gen.h classes, which are full C++ objects that
 // support both ser and deserialization (but are not zero-copy).
 // This is only used by the "cpp" targets not the "pbzero" ones.
@@ -39,6 +41,8 @@ class PERFETTO_EXPORT CppMessageObj {
   bool ParseFromString(const std::string& str) {
     return ParseFromArray(str.data(), str.size());
   }
+
+  bool ParseFromScatteredArray(const ConstBytes* ranges, size_t num_ranges);
 };
 
 }  // namespace protozero

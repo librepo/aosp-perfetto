@@ -29,6 +29,7 @@ perfetto_component("protozero") {
     "../base",
   ]
   sources = [
+    "cpp_message_obj.cc",
     "field.cc",
     "message.cc",
     "message_arena.cc",
@@ -39,7 +40,6 @@ perfetto_component("protozero") {
     "scattered_stream_null_delegate.cc",
     "scattered_stream_writer.cc",
     "static_buffer.cc",
-    "virtual_destructors.cc",
   ]
 }
 
