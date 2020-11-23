@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edf1982_66bade00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891c9b22_96793e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "This is shaping up very nicely, I\u0027m super happy with the design that we landed on here. 😊",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dc54de_4c6c59b0",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 20,
+        "startChar": 62,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958ba3d6_ab8633c5",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "One thing I was wondering here: Would it make sense for the interceptor to access the interned data index that the client lib tracks at runtime (for TrackEvents at least)? -- i.e. use TrackEventInternedDataIndex directly for lookup, instead of keeping additional maps.",
+      "range": {
+        "startLine": 34,
+        "startChar": 46,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9c149d_cbe52b3e",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "typo: accessed",
+      "range": {
+        "startLine": 90,
+        "startChar": 52,
+        "endLine": 90,
+        "endChar": 58
+      },
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd073e55_fa71e4e1",
+        "filename": "protos/perfetto/common/interceptor_descriptor.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "Does it make sense for this to be a proto message? (I can\u0027t tell why it isn\u0027t just a struct)",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708d1f47_d0eec5ed",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": "should we mention somewhere that this is supported by (some subset of) client-lib data sources only?",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0de4fe_fa31e320",
+        "filename": "protos/perfetto/config/interceptor_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T13:56:07Z",
+      "side": 1,
+      "message": ".. in the SDK? (or similar)",
+      "revId": "b88b2549ae8fb329b50401b701dfbdf5f6c42470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
