@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "perfetto/base/export.h"
+#include "perfetto/protozero/scattered_heap_buffer.h"
 
 namespace protozero {
 
@@ -38,6 +39,26 @@ class PERFETTO_EXPORT CppMessageObj {
 
   bool ParseFromString(const std::string& str) {
     return ParseFromArray(str.data(), str.size());
+  }
+
+  bool ParseFromScatteredArray(const ContiguousMemoryRange* ranges,
+                               size_t num_ranges) {
+    if (num_ranges == 1) {
+      return ParseFromArray(ranges->begin,
+                            static_cast<size_t>(ranges->end - ranges->begin));
+    } else {
+      size_t total_size = 0;
+      for (size_t i = 0; i < num_ranges; i++) {
+        total_size += static_cast<size_t>(ranges[i].end - ranges[i].begin);
+      }
+      std::vector<uint8_t> stitched_data;
+      stitched_data.reserve(total_size);
+      for (size_t i = 0; i < num_ranges; i++) {
+        stitched_data.insert(stitched_data.end(), ranges[i].begin,
+                             ranges[i].end);
+      }
+      return ParseFromArray(stitched_data.data(), stitched_data.size());
+    }
   }
 };
 

@@ -338,5 +338,48 @@ TEST(ProtoCppConformanceTest, PackedRepeatedFields) {
     ASSERT_THAT(msg.field_sfixed64(), ElementsAreArray(exp_sfixed64));
   }
 }
+
+TEST(ProtoCppConformanceTest, ParseScatteredArray) {
+  pbgold::EveryField msg;
+  SetTestingFields(&msg);
+  std::string serialized = msg.SerializeAsString();
+
+  uint8_t* data =
+      const_cast<uint8_t*>(reinterpret_cast<const uint8_t*>(serialized.data()));
+  size_t data_size = serialized.size();
+
+  // One range for entire message.
+  {
+    pbtest::EveryField parsed_msg;
+    ContiguousMemoryRange range{data, data + data_size};
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&range, 1u));
+    CheckTestingFields(parsed_msg);
+  }
+
+  // Two ranges.
+  {
+    pbtest::EveryField parsed_msg;
+    std::array<ContiguousMemoryRange, 2> ranges = {{
+        {data, data + data_size / 2},
+        {data + data_size / 2, data + data_size},
+    }};
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&ranges[0], ranges.size()));
+    CheckTestingFields(parsed_msg);
+  }
+
+  // Many ranges.
+  {
+    pbtest::EveryField parsed_msg;
+    std::vector<ContiguousMemoryRange> ranges;
+    constexpr size_t kSegmentSize = 3;
+    for (size_t i = 0; i < data_size; i += kSegmentSize) {
+      ranges.emplace_back(ContiguousMemoryRange{
+          data + i, std::min(data + data_size, data + i + kSegmentSize)});
+    }
+    EXPECT_TRUE(parsed_msg.ParseFromScatteredArray(&ranges[0], ranges.size()));
+    CheckTestingFields(parsed_msg);
+  }
+}
+
 }  // namespace
 }  // namespace protozero
