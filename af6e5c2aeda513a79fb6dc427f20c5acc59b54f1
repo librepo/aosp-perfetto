@@ -16,6 +16,46 @@
       "message": "Decided not to try to be fancy here and directly parse the scattered representation, since \u003e1 range is meant to be the slow fallback path anyway. That would increase binding code size somewhat too.",
       "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49e00d6_ce639cb7",
+        "filename": "include/perfetto/protozero/cpp_message_obj.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-23T13:27:01Z",
+      "side": 1,
+      "message": "a bit of a tangential question: why the interceptor uses the .gen.h and not .pbzero.h ?\npbzero has decoders as well, which are quite minimalistic but fast.\ngen.h classes are based on pbzero decoders but they add the \"let\u0027s make a c++ object with member fields and std::vector\u003c\u003es fields\" which makes it easier to use (looks just like a protobuf\u0027s xxx.pb.h) but also less efficient.\n\nI mean, what to use is ultimately up to who writes the interceptor, you could use either. but maybe we should try encourage people using the .pbzero ones? also for the SDK I think we don\u0027t include the .gen classes into the SDK to avoid bloating binary size further (not sure, but I think we only add a very few .gen classes that we use in tracing/core)",
+      "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c03982_b3e140a6",
+        "filename": "include/perfetto/protozero/cpp_message_obj.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-23T13:27:01Z",
+      "side": 1,
+      "message": "not sure if this will end up hitting the memzero internal vector code.\nI would probably do a unique_ptr\u003cuint8_t\u003e and and keep doing something like wptr +\u003d memcpy(begin, end...), especially given this is an inline (btw why is this not out of lined?)\nvector always spews ton of code for little reasons, e.g:\nhttps://godbolt.org/z/Pvz31c vs https://godbolt.org/z/fvx5f1",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
