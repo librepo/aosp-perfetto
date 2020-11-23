@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7aee954_2589db15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T17:24:52Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "3cbb5645848d8f9d7efea1c788c20d9e60a6fb5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0407987f_a7b2505f",
@@ -37,6 +54,47 @@
         "endLine": 33,
         "endChar": 0
       },
+      "revId": "3cbb5645848d8f9d7efea1c788c20d9e60a6fb5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9051916b_542cb21f",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T17:24:52Z",
+      "side": 1,
+      "message": "We could probably put this in trace_processor/importers/proto/BUILD.gn, and generate it next to the regular track_event descriptor (which lives at trace_processor/importers/proto)? Or next to gen_cc_config_descriptor in trace_processor/importers/BUILD.gn?",
+      "parentUuid": "0407987f_a7b2505f",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "3cbb5645848d8f9d7efea1c788c20d9e60a6fb5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f010d1a7_45e92f90",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-23T17:24:52Z",
+      "side": 1,
+      "message": "Did we confirm that importing a trace with an included newer version of the descriptor won\u0027t cause issues/crashes when it overlaps or conflicts with this one? 😊",
       "revId": "3cbb5645848d8f9d7efea1c788c20d9e60a6fb5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
