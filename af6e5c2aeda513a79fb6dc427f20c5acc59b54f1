@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89441702_191983b4",
+        "filename": "include/perfetto/protozero/cpp_message_obj.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T16:02:14Z",
+      "side": 1,
+      "message": "Hmm, true, I didn\u0027t think of going the protozero route for the decoder. I think it probably makes sense to provide both options, but still nudge people toward the pbzero route. Thanks for the reminder!\n\nI don\u0027t think it really makes sense to expose anything similar in for pbzero in ProtoDecoder because we\u0027d need to hang on to the stitched memory during decoding. What I\u0027ll do instead is add a helper to the context object in the interceptor API to give a pointer to a temporary stitched buffer.",
+      "parentUuid": "c49e00d6_ce639cb7",
+      "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c03982_b3e140a6",
@@ -48,6 +66,30 @@
       "writtenOn": "2020-11-23T13:27:01Z",
       "side": 1,
       "message": "not sure if this will end up hitting the memzero internal vector code.\nI would probably do a unique_ptr\u003cuint8_t\u003e and and keep doing something like wptr +\u003d memcpy(begin, end...), especially given this is an inline (btw why is this not out of lined?)\nvector always spews ton of code for little reasons, e.g:\nhttps://godbolt.org/z/Pvz31c vs https://godbolt.org/z/fvx5f1",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "af6e5c2aeda513a79fb6dc427f20c5acc59b54f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003ca239_c7ed65d3",
+        "filename": "include/perfetto/protozero/cpp_message_obj.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-23T16:02:14Z",
+      "side": 1,
+      "message": "Good point, made non-inline and switched to bare memory block allocation.",
+      "parentUuid": "83c03982_b3e140a6",
       "range": {
         "startLine": 54,
         "startChar": 6,
