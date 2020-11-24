@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79157d21_94a2a6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T09:55:45Z",
+      "side": 1,
+      "message": "Very nice! thanks for the hard work here.\nLGTM with some final comments",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bdf1af_750f7489",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T09:55:45Z",
+      "side": 1,
+      "message": "just for future ourselves, can you add a comment saying:\n// This code path will never hit OnConnect().",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec7d0dd_fac9f035",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T09:55:45Z",
+      "side": 1,
+      "message": "at this point you can leave it where it was (in the initializer list) and just add the braces.\nBetter to not have to think about what happens if we change the initiliazation order (should be fine, but let\u0027s remove a risk of having to debug some subtle problem)",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
