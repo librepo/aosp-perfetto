@@ -39,6 +39,30 @@
       },
       "revId": "2198c2aca567069ad13ea06d91140952752479f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc78c24_7cd1389e",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-24T14:39:53Z",
+      "side": 1,
+      "message": "just pbtext, json is handled by https://source.corp.google.com/android/external/perfetto/src/trace_processor/util/proto_to_json.cc;l\u003d33. Since I was looking at that I actually saw they already had a proper thing for escaping strings for I moved it to string_utils.h. Also added a test",
+      "parentUuid": "daa96b59_6b77ca3f",
+      "range": {
+        "startLine": 117,
+        "startChar": 42,
+        "endLine": 117,
+        "endChar": 45
+      },
+      "revId": "2198c2aca567069ad13ea06d91140952752479f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
