@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb39d34d_4f3c933a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-11-24T17:21:12Z",
+      "side": 1,
+      "message": "I dont think you need to find a pid for the global nodes. I\u0027d also suggest just leave it 0 and see if something breaks in the legacy UI.",
+      "parentUuid": "ff47e650_ddc0c44d",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c106aeb_a1f82a0e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 16
@@ -191,6 +209,24 @@
       "side": 1,
       "message": "Trace processor does a sort by timestamp before parsing these packets, so the order of emitting should not be important here 😊 Flushing is probably not necessary after each packet, but we should make sure that the data source acts on service-instructed flushes (e.g. final flush) or that we flush after writing all packets of a full dump, so we don\u0027t lose the last packet on the sequence. It seems that right now, the trace writer should be destroyed on StopTracing(), which is probably good enough. That said, we might want to hook up Flush() to also call trace_writer_-\u003eFlush(): https://source.chromium.org/chromium/chromium/src/+/master:services/resource_coordinator/public/cpp/memory_instrumentation/tracing_observer_proto.cc;drc\u003d3e4244d8f328164b9594b2cce70d105a243a995c;bpv\u003d1;bpt\u003d1;l\u003d149?q\u003dtracing_observer_proto",
       "parentUuid": "0c67e855_cd049051",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b20209_6d2ca6f8",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-11-24T17:21:12Z",
+      "side": 1,
+      "message": "sent https://chromium-review.googlesource.com/c/chromium/src/+/2557880\n\nplease also add the dcheck as suggested in previous comment.",
+      "parentUuid": "586a1e45_7a352658",
       "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
