@@ -16,6 +16,92 @@
       "message": "This should fix the test flake, PTAL. The consumer interface is already protected by a weak pointer like this.",
       "revId": "378605c038784288e6831227408d6acd53b4eb36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaf522e_98692168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T16:22:06Z",
+      "side": 1,
+      "message": "ah thanks! lgtm with some minor comments",
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa46d2f6_dfc10bcc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T16:22:06Z",
+      "side": 1,
+      "message": "micro nit but\nif(weak_ptr)\n  weakptr..OnConnect()\n\nkeeps it more compact and a bit more readable/scrol-friendly imho (for some definition of scroll-friendly in this enormous file)",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 5
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ef0994_98936ba8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T16:22:06Z",
+      "side": 1,
+      "message": "IIRC TracingServiceIMpl can access all private methods of ProducerEndpointIMpl, so there should be no need of creating this wrapiing GetWeakPtr function (just do endpoint-\u003eweak_ptr_factory_.GetWeakPtr() ) ?\nIf it doexn\u0027t work no worries",
+      "range": {
+        "startLine": 3146,
+        "startChar": 42,
+        "endLine": 3146,
+        "endChar": 52
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2453c1_70eb48d3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-24T16:22:06Z",
+      "side": 1,
+      "message": "IIRC weakptrfactory has a threadchecker of its own, no need for this",
+      "range": {
+        "startLine": 3147,
+        "startChar": 0,
+        "endLine": 3147,
+        "endChar": 42
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
