@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "706cd580_ff415500",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1736361
+      },
+      "writtenOn": "2020-11-24T07:35:39Z",
+      "side": 1,
+      "message": "So currently export_json puts shared nodes in separate event with pid \u003d 0.\n\nNow I recall a discussion about finding pid of the first process in snapshot. We eventually got rid of it, but I\u0027m starting to thing this is where it suppose to go.\n\nShould I set this event with a valid pid or just leave it with pid \u003d 0 or maybe put shared nodes in one of events for valid process?",
+      "parentUuid": "96265bd5_f66d090a",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c106aeb_a1f82a0e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 16
