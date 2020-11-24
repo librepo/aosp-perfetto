@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5eee632e_2d64dadd",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-24T09:14:36Z",
+      "side": 1,
+      "message": "I think Chrome uses a valid pid (that of the browser process), so we might have to find the first valid pid and use that. But if pid\u003d0 is easier, I\u0027d try converting the example proto memory snapshot trace using \"trace_to_text json\" (compiled with this patch), and checking if it loads and shows valid shared memory nodes in chrome://tracing. It might just work ... ;)",
+      "parentUuid": "706cd580_ff415500",
+      "revId": "f1f67a520d14758f87d0dca476ce71da355933d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c106aeb_a1f82a0e",
         "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
         "patchSetId": 16
