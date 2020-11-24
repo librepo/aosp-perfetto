@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a647290_48c45f0e",
+        "filename": "tools/heap_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-24T17:08:02Z",
+      "side": 1,
+      "message": "https://docs.python.org/3/library/contextlib.html#contextlib.ExitStack is also an option to avoid spliting the with over many lines but up to you",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 69
+      },
+      "revId": "cad84b70cb8c23a5a60c4c7af37c0c52a02d39e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
