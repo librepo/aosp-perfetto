@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea0190e_6bb92b25",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-24T16:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa46d2f6_dfc10bcc",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 333,
+        "endChar": 5
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ef0994_98936ba8",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c223e29_252cf615",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-24T16:41:20Z",
+      "side": 1,
+      "message": "In my deference this was all copy-pasted from the Consumer version of the same thing :D I\u0027ve now gone and cleaned that one up too.",
+      "parentUuid": "69ef0994_98936ba8",
+      "range": {
+        "startLine": 3146,
+        "startChar": 42,
+        "endLine": 3146,
+        "endChar": 52
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2453c1_70eb48d3",
@@ -94,6 +142,30 @@
       "writtenOn": "2020-11-24T16:22:06Z",
       "side": 1,
       "message": "IIRC weakptrfactory has a threadchecker of its own, no need for this",
+      "range": {
+        "startLine": 3147,
+        "startChar": 0,
+        "endLine": 3147,
+        "endChar": 42
+      },
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b79aa44_7bc78a39",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-24T16:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2453c1_70eb48d3",
       "range": {
         "startLine": 3147,
         "startChar": 0,
