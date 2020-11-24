@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_PERFETTO_CMD_PERFETTO_ATOMS_H_
-#define SRC_PERFETTO_CMD_PERFETTO_ATOMS_H_
+#ifndef SRC_ANDROID_INTERNAL_PERFETTO_ATOMS_H_
+#define SRC_ANDROID_INTERNAL_PERFETTO_ATOMS_H_
 
 namespace perfetto {
 
@@ -26,29 +26,45 @@ enum class PerfettoStatsdAtom {
 
   kTraceBegin = 1,
   kBackgroundTraceBegin = 2,
-
   kOnConnect = 3,
   kOnTracingDisabled = 4,
-
-  kUploadDropboxBegin = 5,
-  kUploadDropboxSuccess = 6,
-  kUploadDropboxFailure = 7,
-
   kUploadIncidentBegin = 8,
-  kUploadIncidentSuccess = 9,
   kUploadIncidentFailure = 10,
-
   kFinalizeTraceAndExit = 11,
-
   kTriggerBegin = 12,
-  kTriggerSuccess = 13,
   kTriggerFailure = 14,
+  kOnTimeout = 16,
+
+  kTracedEnableTracing = 36,
+
+  kTracedEnableTracingExistingTraceSession = 18,
+  kTracedEnableTracingTooLongTrace = 19,
+  kTracedEnableTracingInvalidTriggerTimeout = 20,
+  kTracedEnableTracingDurationWithTrigger = 21,
+  kTracedEnableTracingStopTracingWriteIntoFile = 22,
+  kTracedEnableTracingDuplicateTriggerName = 23,
+  kTracedEnableTracingInvalidDeferredStart = 24,
+  kTracedEnableTracingInvalidBufferSize = 25,
+  kTracedEnableTracingBufferSizeTooLarge = 26,
+  kTracedEnableTracingTooManyBuffers = 27,
+  kTracedEnableTracingDuplicateSessionName = 28,
+  kTracedEnableTracingSessionNameTooRecent = 29,
+  kTracedEnableTracingTooManySessionsForUid = 30,
+  kTracedEnableTracingTooManyConcurrentSessions = 31,
+  kTracedEnableTracingInvalidFdOutputFile = 32,
+  kTracedEnableTracingFailedToCreateFile = 33,
+  kTracedEnableTracingOom = 34,
+  kTracedStartTracingInvalidSessionState = 35,
+
+  kUploadIncidentSuccess = 9,
+
+  kTriggerSuccess = 13,
 
   kHitGuardrails = 15,
-  kOnTimeout = 16,
+
   kNotUploadingEmptyTrace = 17,
 };
 
 }  // namespace perfetto
 
-#endif  // SRC_PERFETTO_CMD_PERFETTO_ATOMS_H_
+#endif  // SRC_ANDROID_INTERNAL_PERFETTO_ATOMS_H_

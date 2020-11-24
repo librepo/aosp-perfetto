@@ -24,10 +24,7 @@ shared_library("libperfetto_android_internal") {
 }
 
 source_set("headers") {
-  deps = [
-    "../../gn:default_deps",
-    "../../src/perfetto_cmd:perfetto_atoms",
-  ]
+  deps = [ "../../gn:default_deps" ]
   sources = [
     "atrace_hal.h",
     "health_hal.h",
@@ -48,6 +45,10 @@ source_set("lazy_library_loader") {
     "lazy_library_loader.h",
   ]
   libs = [ "dl" ]
+}
+
+source_set("perfetto_atoms") {
+  sources = [ "perfetto_atoms.h" ]
 }
 
 # This target proxies calls to Android internal libraries that are not part of
