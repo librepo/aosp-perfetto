@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {defer} from '../base/deferred';
-import {assertExists, assertTrue} from '../base/logging';
+import {assertTrue} from '../base/logging';
 import * as init_trace_processor from '../gen/trace_processor';
 
 // The Initialize() call will allocate a buffer of REQ_BUF_SIZE bytes which
@@ -32,21 +32,27 @@ export interface WasmBridgeRequest {
 export interface WasmBridgeResponse {
   id: number;
   data: Uint8Array;
+  hasMore: boolean;
 }
+
+export type WasmResponseHandler = (resp: WasmBridgeResponse) => void;
 
 export class WasmBridge {
   // When this promise has resolved it is safe to call callWasm.
   whenInitialized: Promise<void>;
+  wasmResponseHandler: WasmResponseHandler;
 
   private aborted: boolean;
-  private currentRequestResult: WasmBridgeResponse|null;
+  private currentRequestId = -1;
   private connection: init_trace_processor.Module;
   private reqBufferAddr = 0;
   private lastStderr: string[] = [];
 
-  constructor(init: init_trace_processor.InitWasm) {
+
+  constructor(
+      init: init_trace_processor.InitWasm, respHandler: WasmResponseHandler) {
+    this.wasmResponseHandler = respHandler;
     this.aborted = false;
-    this.currentRequestResult = null;
 
     const deferredRuntimeInitialized = defer<void>();
     this.connection = init({
@@ -56,22 +62,23 @@ export class WasmBridge {
       onRuntimeInitialized: () => deferredRuntimeInitialized.resolve(),
     });
     this.whenInitialized = deferredRuntimeInitialized.then(() => {
-      const fn = this.connection.addFunction(this.onReply.bind(this), 'iii');
+      const fn = this.connection.addFunction(this.onReply.bind(this), 'iiii');
       this.reqBufferAddr = this.connection.ccall(
           'Initialize',
           /*return=*/ 'number',
-          /*args=*/['number', 'number'],
+          /*args=*/['number', 'number', 'number'],
           [fn, REQ_BUF_SIZE]);
     });
   }
 
-  callWasm(req: WasmBridgeRequest): WasmBridgeResponse {
+  callWasm(req: WasmBridgeRequest) {
     if (this.aborted) {
       throw new Error('Wasm module crashed');
     }
     assertTrue(req.data.length <= REQ_BUF_SIZE);
     const endAddr = this.reqBufferAddr + req.data.length;
     this.connection.HEAPU8.subarray(this.reqBufferAddr, endAddr).set(req.data);
+    this.currentRequestId = req.id;
     try {
       this.connection.ccall(
           req.methodName,    // C method name.
@@ -79,10 +86,8 @@ export class WasmBridge {
           ['number'],        // Arg types.
           [req.data.length]  // Args.
       );
-      const result = assertExists(this.currentRequestResult);
-      this.currentRequestResult = null;
-      result.id = req.id;
-      return result;
+      // The called C++ code in wasm_bridge.cc will invoke onReply (below)
+      // within the same call stack (i.e. before ccall() returns).
     } catch (err) {
       this.aborted = true;
       let abortReason = `${err}`;
@@ -91,16 +96,20 @@ export class WasmBridge {
       }
       abortReason += '\n\nstderr: \n' + this.lastStderr.join('\n');
       throw new Error(abortReason);
+    } finally {
+      this.currentRequestId = -1;
     }
   }
 
   // This is invoked from ccall in the same call stack as callWasm.
-  private onReply(heapPtr: number, size: number) {
+  private onReply(heapPtr: number, size: number, hasMore: boolean) {
+    assertTrue(this.currentRequestId >= 0);
     const data = this.connection.HEAPU8.slice(heapPtr, heapPtr + size);
-    this.currentRequestResult = {
-      id: 0,  // Will be set by callWasm()'s epilogue.
+    this.wasmResponseHandler({
+      id: this.currentRequestId,
       data,
-    };
+      hasMore,
+    });
   }
 
   private appendAndLogErr(line: string) {

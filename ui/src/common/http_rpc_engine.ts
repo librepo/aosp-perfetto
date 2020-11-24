@@ -15,6 +15,7 @@
 import {defer, Deferred} from '../base/deferred';
 import {fetchWithTimeout} from '../base/http_utils';
 import {assertExists, assertTrue} from '../base/logging';
+import {createStream, Stream} from '../base/stream';
 import {StatusResult} from '../common/protos';
 
 import {Engine, LoadingTracker} from './engine';
@@ -59,6 +60,25 @@ export class HttpRpcEngine extends Engine {
     await this.enqueueRequest('restore_initial_tables');
   }
 
+  streamingQuery(queryArgs: Uint8Array): Stream<Uint8Array> {
+    // TODO(primiano): this defeats the streaming as it will accumulate all the
+    // chunks in one big ArrayBuffer and present the glued version (which is
+    // still a valid proto) to the caller only at the end of all chunks.
+    // Unfortunately we cannot just pass-through the fetch() stream because the
+    // browser can (and will) re-fragment the chunks received from trace
+    // processor (i.e. fetch() does not preserve atomicity of chunks received
+    // through a `Transfer-Encoding: chunked` response).
+    // We could perform a proto-level message glueing-and-re-chunking here.
+    // However it's not worth it though as this interface will be switch this to
+    // WebSockets very soon.
+    const stream = createStream<Uint8Array>();
+    this.enqueueRequest('streaming_query', queryArgs)
+        .then((arrBuf: Uint8Array) => stream.append(arrBuf, /*hasMore=*/ false))
+        .catch((err: Error) => stream.reject(err));
+    return stream;
+  }
+
+  // DEPRECATED. Use streamingQuery intead.
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
     return this.enqueueRequest('raw_query', rawQueryArgs);
   }
