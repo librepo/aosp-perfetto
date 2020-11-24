@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc01c8da_a43dc84b",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b852063_aa09e549",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ad9c8b8_c70dd711",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Since we decide to move it, we can just construct a temp argument without introducing the extra variable |conn_args| if possible.",
       "parentUuid": "d8249d5b_a433b8dc",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4344824_b9504f65",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92cbf40_b8b4e217",
       "range": {
         "startLine": 57,
         "startChar": 10,

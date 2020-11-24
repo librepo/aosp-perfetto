@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac24846_44adb494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "I saw ASAN crash with RemoteProducer that I can\u0027t reproduce locally: https://ci.perfetto.dev/#!/logs/20201124092255--cls-1440891-9--linux-clang-x86-asan_lsan\n\nIs this a know issue or I hit a valid failure?",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd07e12_a61b6a36",
@@ -48,6 +65,24 @@
       "writtenOn": "2020-11-24T10:28:28Z",
       "side": 1,
       "message": "nit: add {} around multi-line if/else please :)",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a7f05e_754d4e90",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd07e12_a61b6a36",
       "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +104,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92cfe45_089c6580",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30bdf1af_750f7489",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec7d0dd_fac9f035",
@@ -82,6 +135,30 @@
       "writtenOn": "2020-11-24T09:55:45Z",
       "side": 1,
       "message": "at this point you can leave it where it was (in the initializer list) and just add the braces.\nBetter to not have to think about what happens if we change the initiliazation order (should be fine, but let\u0027s remove a risk of having to debug some subtle problem)",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 57
+      },
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e698b92_cb280e09",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T12:13:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec7d0dd_fac9f035",
       "range": {
         "startLine": 51,
         "startChar": 2,
