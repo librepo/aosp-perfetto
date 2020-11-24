@@ -22,6 +22,30 @@
       },
       "revId": "2806121d5933cb108f49713b8b56fa695d43fba7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61106dc8_7c124045",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69639723_d4cf111b",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "2806121d5933cb108f49713b8b56fa695d43fba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

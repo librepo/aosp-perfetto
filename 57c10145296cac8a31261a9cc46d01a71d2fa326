@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "602e3e11_f0374d2b",
+        "filename": "include/perfetto/ext/tracing/ipc/producer_ipc_client.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Sounds good to me.\n\nNote that connection retry is added to Client::ConnArgs. This makes the ConnectionFlags argument in this file redundant. This requires downstream changes so I\u0027ll leave this interface  intact for now and leave the refactor to you.",
+      "parentUuid": "15dcb543_07579c4a",
+      "range": {
+        "startLine": 80,
+        "startChar": 59,
+        "endLine": 80,
+        "endChar": 73
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1070c54_1d73804b",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b852063_aa09e549",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "socket_name_ is nullptr only when we are connecting using a FD, but we make this path not retrying in the ConnArgs constructor. Even if the FD is not connected when it\u0027s adopted, it will report to the upper layer instead of retrying in the Client layer.\n\nIt looks clearer if we PERFETTO_DCHECK() it in TryConnect() to make this condition explicit instead of have TryConnect fail silently. WDYT?",
+      "parentUuid": "e1070c54_1d73804b",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ad9c8b8_c70dd711",
         "filename": "src/ipc/client_impl.h",
         "patchSetId": 8
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-23T10:52:23Z",
       "side": 1,
       "message": "either +const (i.e. const ConnArgs\u0026) or pass by value (without the \u0026).\nGiven that I think you want to std::move() out the fd, pass by value.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bf1dcd_80d7029b",
+        "filename": "src/ipc/client_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad9c8b8_c70dd711",
       "range": {
         "startLine": 49,
         "startChar": 13,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a92cbf40_b8b4e217",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Since we decide to move it, we can just construct a temp argument without introducing the extra variable |conn_args| if possible.",
+      "parentUuid": "d8249d5b_a433b8dc",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1befc3e_a9945e2d",
         "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "patchSetId": 8
@@ -106,6 +202,30 @@
       "writtenOn": "2020-11-23T10:52:23Z",
       "side": 1,
       "message": "std::move",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4b2767_ba10e5d8",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1befc3e_a9945e2d",
       "range": {
         "startLine": 77,
         "startChar": 10,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ceada_16642d44",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db3a7692_7a33dae8",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 26
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b57b962_3f7dcc09",
@@ -152,6 +296,30 @@
       "writtenOn": "2020-11-23T10:52:23Z",
       "side": 1,
       "message": "std::move",
+      "range": {
+        "startLine": 94,
+        "startChar": 47,
+        "endLine": 94,
+        "endChar": 56
+      },
+      "revId": "57c10145296cac8a31261a9cc46d01a71d2fa326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b651d4_d185df58",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2020-11-24T09:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b57b962_3f7dcc09",
       "range": {
         "startLine": 94,
         "startChar": 47,
