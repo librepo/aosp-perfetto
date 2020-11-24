@@ -78,6 +78,7 @@ export class WasmBridge {
     assertTrue(req.data.length <= REQ_BUF_SIZE);
     const endAddr = this.reqBufferAddr + req.data.length;
     this.connection.HEAPU8.subarray(this.reqBufferAddr, endAddr).set(req.data);
+    assertTrue(this.currentRequestId === -1);
     this.currentRequestId = req.id;
     try {
       this.connection.ccall(

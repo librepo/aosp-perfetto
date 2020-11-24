@@ -27,7 +27,7 @@ anySelf.onmessage = (msg: MessageEvent) => {
 };
 
 function onWasmResponse(resp: WasmBridgeResponse) {
-  const transferList = resp.data !== undefined ? [resp.data] : [];
+  const transferList = resp.data !== undefined ? [resp.data.buffer] : [];
   anySelf.postMessage(resp, transferList);
 }
 

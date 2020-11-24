@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertExists} from 'src/base/logging';
+import {assertExists} from '../base/logging';
 
 import {Stream, StreamEvent} from '../base/stream';
 
@@ -22,7 +22,8 @@ import {
   RawQueryArgs,
   RawQueryResult,
 } from './protos';
-import {slowlyCountRows, QueryResult} from './query_iterator';
+import {slowlyCountRows} from './query_iterator';
+import {QueryResult, createQueryResult} from './query_result';
 import {TimeSpan} from './time';
 
 export interface LoadingTracker {
@@ -119,24 +120,25 @@ export abstract class Engine {
     }
   }
 
-  queryV2(sqlQuery: string, userQuery = false): QueryResult {
+  queryV2(sqlQuery: string, userQuery = false): Promise<QueryResult> & QueryResult {
+    console.log('Query v2', sqlQuery);  // DNS
     const args = new RawQueryArgs();  // TODO use other object.
     args.sqlQuery = sqlQuery;
     args.timeQueuedNs = Math.floor(performance.now() * 1e6);
     const argsEncoded = RawQueryArgs.encode(args).finish();
     const respStream = this.streamingQuery(argsEncoded);
-    const result = new QueryResult();
+    const result = createQueryResult();
     respStream.attachStreamReader((evt: StreamEvent<Uint8Array>) => {
-      if (evt.error !== undefined) {
+      console.error('on batch: ', evt.error);  // DNS
+      if (evt.error === undefined) {
+        result.appendResultBatch(assertExists(evt.data));
+      } else {
         if (!userQuery) {
           // Query failed, throw an error since it was not a user query
-          throw new Error(`Query error "${sqlQuery}": ${result.error}`);
+          throw new Error(`Query error "${sqlQuery}": ${evt.error}`);
         } else {
-          // result.
-          // TODO serialize error somehow. DNS
+          throw new Error(`TODO do something here "${sqlQuery}": ${evt.error}`);  // DNS
         }
-      } else {
-        result.appendQueryResult(assertExists(evt.data));
       }
     });
     return result;
