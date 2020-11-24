@@ -174,7 +174,7 @@ perfetto_cc_library(
     srcs = [
         ":src_android_internal_headers",
         ":src_android_internal_lazy_library_loader",
-        ":src_perfetto_cmd_perfetto_atoms",
+        ":src_android_internal_perfetto_atoms",
         ":src_traced_probes_android_log_android_log",
         ":src_traced_probes_common_common",
         ":src_traced_probes_data_source",
@@ -539,6 +539,14 @@ filegroup(
     ],
 )
 
+# GN target: //src/android_internal:perfetto_atoms
+filegroup(
+    name = "src_android_internal_perfetto_atoms",
+    srcs = [
+        "src/android_internal/perfetto_atoms.h",
+    ],
+)
+
 # GN target: //src/base:base
 perfetto_cc_library(
     name = "src_base_base",
@@ -548,6 +556,7 @@ perfetto_cc_library(
         "src/base/logging.cc",
         "src/base/metatrace.cc",
         "src/base/paged_memory.cc",
+        "src/base/perfetto_atoms.h",
         "src/base/pipe.cc",
         "src/base/status.cc",
         "src/base/string_splitter.cc",
@@ -612,14 +621,6 @@ filegroup(
     srcs = [
         "src/ipc/host_impl.cc",
         "src/ipc/host_impl.h",
-    ],
-)
-
-# GN target: //src/perfetto_cmd:perfetto_atoms
-filegroup(
-    name = "src_perfetto_cmd_perfetto_atoms",
-    srcs = [
-        "src/perfetto_cmd/perfetto_atoms.h",
     ],
 )
 
@@ -2877,6 +2878,9 @@ perfetto_proto_library(
 perfetto_cc_library(
     name = "libperfetto_client_experimental",
     srcs = [
+        ":src_android_internal_headers",
+        ":src_android_internal_lazy_library_loader",
+        ":src_android_internal_perfetto_atoms",
         ":src_tracing_client_api_without_backends",
         ":src_tracing_common",
         ":src_tracing_core_core",
@@ -2969,7 +2973,7 @@ perfetto_cc_binary(
         ":include_perfetto_tracing_tracing",
         ":src_android_internal_headers",
         ":src_android_internal_lazy_library_loader",
-        ":src_perfetto_cmd_perfetto_atoms",
+        ":src_android_internal_perfetto_atoms",
         ":src_perfetto_cmd_perfetto_cmd",
         ":src_perfetto_cmd_trigger_producer",
         ":src_tracing_common",
