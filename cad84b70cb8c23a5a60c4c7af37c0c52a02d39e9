@@ -22,6 +22,30 @@
       },
       "revId": "cad84b70cb8c23a5a60c4c7af37c0c52a02d39e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2713ebc8_b6b01a1e",
+        "filename": "tools/heap_profile",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-11-24T17:10:29Z",
+      "side": 1,
+      "message": "\u003e New in version 3.3.\n\nAFAICT we are still having some best effort Python 2 support, so leaving for now.",
+      "parentUuid": "0a647290_48c45f0e",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 69
+      },
+      "revId": "cad84b70cb8c23a5a60c4c7af37c0c52a02d39e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
