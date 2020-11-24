@@ -16,6 +16,29 @@
       "message": "pta(nother)l",
       "revId": "112ef54d6ce9f6c45e6e2379793b7b82dd85a0d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba808cb0_d67235d5",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-11-24T14:41:45Z",
+      "side": 1,
+      "message": "Just checking: are these rules definitely the same for protobuf-text and JSON?\n\nIMHO \"escape()\" functions should always document what they are escaping for.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "112ef54d6ce9f6c45e6e2379793b7b82dd85a0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
