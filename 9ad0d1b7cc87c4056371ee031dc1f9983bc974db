@@ -18,6 +18,40 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedb9d32_e5f7fe26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-24T10:28:28Z",
+      "side": 1,
+      "message": "drive-by nit, lgtm!",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd07e12_a61b6a36",
+        "filename": "src/ipc/client_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-24T10:28:28Z",
+      "side": 1,
+      "message": "nit: add {} around multi-line if/else please :)",
+      "revId": "9ad0d1b7cc87c4056371ee031dc1f9983bc974db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30bdf1af_750f7489",
