@@ -84,6 +84,8 @@ class TracingServiceImpl : public TracingService {
                          bool smb_scraping_enabled);
     ~ProducerEndpointImpl() override;
 
+    base::WeakPtr<ProducerEndpointImpl> GetWeakPtr();
+
     // TracingService::ProducerEndpoint implementation.
     void RegisterDataSource(const DataSourceDescriptor&) override;
     void UnregisterDataSource(const std::string& name) override;

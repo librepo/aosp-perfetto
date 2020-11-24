@@ -326,7 +326,13 @@ TracingServiceImpl::ConnectProducer(Producer* producer,
 
   // Producer::OnConnect() should run before Producer::OnTracingSetup(). The
   // latter may be posted by SetupSharedMemory() below, so post OnConnect() now.
-  task_runner_->PostTask(std::bind(&Producer::OnConnect, endpoint->producer_));
+  auto weak_ptr = endpoint->GetWeakPtr();
+  task_runner_->PostTask([weak_ptr] {
+    if (!weak_ptr) {
+      return;
+    }
+    weak_ptr->producer_->OnConnect();
+  });
 
   if (shm) {
     // The producer supplied an SMB. This is used only by Chrome; in the most
@@ -3134,6 +3140,12 @@ TracingServiceImpl::ProducerEndpointImpl::ProducerEndpointImpl(
 TracingServiceImpl::ProducerEndpointImpl::~ProducerEndpointImpl() {
   service_->DisconnectProducer(id_);
   producer_->OnDisconnect();
+}
+
+base::WeakPtr<TracingServiceImpl::ProducerEndpointImpl>
+TracingServiceImpl::ProducerEndpointImpl::GetWeakPtr() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  return weak_ptr_factory_.GetWeakPtr();
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::RegisterDataSource(
