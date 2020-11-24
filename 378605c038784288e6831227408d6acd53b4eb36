@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5262f48f_e1e01b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-24T16:03:00Z",
+      "side": 1,
+      "message": "This should fix the test flake, PTAL. The consumer interface is already protected by a weak pointer like this.",
+      "revId": "378605c038784288e6831227408d6acd53b4eb36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
