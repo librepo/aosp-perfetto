@@ -63,6 +63,30 @@
       },
       "revId": "112ef54d6ce9f6c45e6e2379793b7b82dd85a0d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5a484e_435b8f14",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2020-11-25T13:09:44Z",
+      "side": 1,
+      "message": "So the JSON spec does not seem to require escaping question marks or single quotes, but I just tested chrome and firefox and they both cope if you do.",
+      "parentUuid": "d9fc7262_7cbd76f6",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 50
+      },
+      "revId": "112ef54d6ce9f6c45e6e2379793b7b82dd85a0d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
