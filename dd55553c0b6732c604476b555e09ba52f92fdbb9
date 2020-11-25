@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f73d80c_df6a65ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-25T21:32:14Z",
+      "side": 1,
+      "message": "PTAL. (Btw the CI failure is yet another flake, but this time in a different test suite :P)",
+      "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
