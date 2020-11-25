@@ -890,25 +890,60 @@ void TracingMuxerImpl::StopDataSource_AsyncEnd(
 void TracingMuxerImpl::SyncProducersForTesting() {
   std::mutex mutex;
   std::condition_variable cv;
-  size_t countdown = std::numeric_limits<size_t>::max();
 
-  task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+  bool did_reconnect = false;
+  while (true) {
+    size_t countdown = std::numeric_limits<size_t>::max();
+    task_runner_->PostTask([this, &mutex, &cv, &countdown] {
+      {
+        std::unique_lock<std::mutex> countdown_lock(mutex);
+        countdown = backends_.size();
+      }
+      for (auto& backend : backends_) {
+        auto* producer = backend.producer.get();
+        producer->service_->Sync([&mutex, &cv, &countdown] {
+          std::unique_lock<std::mutex> countdown_lock(mutex);
+          countdown--;
+          cv.notify_one();
+        });
+      }
+    });
+
     {
       std::unique_lock<std::mutex> countdown_lock(mutex);
-      countdown = backends_.size();
+      cv.wait(countdown_lock, [&countdown] { return !countdown; });
     }
-    for (auto& backend : backends_) {
-      backend.producer->service_->Sync([&mutex, &cv, &countdown] {
-        std::unique_lock<std::mutex> countdown_lock(mutex);
-        countdown--;
-        cv.notify_one();
-      });
-    }
-  });
 
-  {
-    std::unique_lock<std::mutex> countdown_lock(mutex);
-    cv.wait(countdown_lock, [&countdown] { return !countdown; });
+    // IPC-based producers don't report connection errors explicitly for each
+    // command, but instead with an asynchronous callback
+    // (ProducerImpl::OnDisconnected). This means that the sync commands above
+    // may have completed but failed to reach the service because of a
+    // disconnection, but we can't tell until the disconnection message comes
+    // through. To guard against this, we check that all producers are still
+    // connected after the sync round-trip. If not, sync again once to check
+    // that reconnection has completed.
+    bool done = false;
+    bool all_producers_connected = true;
+    task_runner_->PostTask(
+        [this, &mutex, &cv, &done, &all_producers_connected] {
+          for (auto& backend : backends_)
+            all_producers_connected &= backend.producer->connected_;
+          std::unique_lock<std::mutex> lock(mutex);
+          done = true;
+          cv.notify_one();
+        });
+
+    {
+      std::unique_lock<std::mutex> lock(mutex);
+      cv.wait(lock, [&done] { return done; });
+    }
+
+    if (!all_producers_connected && !did_reconnect) {
+      did_reconnect = true;
+      continue;
+    }
+    PERFETTO_DCHECK(all_producers_connected);
+    break;
   }
 }
 
