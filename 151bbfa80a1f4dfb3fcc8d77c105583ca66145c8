@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fd2bb6_0a5b5c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-25T11:54:35Z",
+      "side": 1,
+      "message": "Thanks for landing json support everywhere! 😊",
+      "revId": "151bbfa80a1f4dfb3fcc8d77c105583ca66145c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
