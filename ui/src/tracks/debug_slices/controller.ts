@@ -14,7 +14,12 @@
 
 import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {
+  iter,
+  NUM,
+  slowlyCountRows,
+  STR_NULL
+} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {globals} from '../../controller/globals';
 import {
@@ -41,6 +46,8 @@ class DebugSliceTrackController extends TrackController<Config, Data> {
     const rawResult = await this.query(
         `select id, name, ts, dur, depth from debug_slices where
         (ts + dur) >= ${toNs(start)} and ts <= ${toNs(end)}`);
+
+    iter({id: NUM, name: STR_NULL, ts: NUM, dur: NUM, depth: NUM}, rawResult);
 
     assertTrue(rawResult.columns.length === 5);
     const [idCol, nameCol, tsCol, durCol, depthCol] = rawResult.columns;

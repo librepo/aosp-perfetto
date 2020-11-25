@@ -141,15 +141,17 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     }
 
     const minTsFreq = await this.query(`
-      select ifnull(max(ts), 0) from ${this.tableName('freq')}
+      select ifnull(max(ts), 0) as minTsFreq from ${this.tableName('freq')}
       where ts < ${startNs}
     `);
+    iter({'minTsFreq': NUM}, minTsFreq);
     let minTs = minTsFreq.columns[0].longValues![0];
     if (this.config.idleTrackId !== undefined) {
       const minTsIdle = await this.query(`
-        select ifnull(max(ts), 0) from ${this.tableName('idle')}
+        select ifnull(max(ts), 0) as minTsIdle from ${this.tableName('idle')}
         where ts < ${startNs}
       `);
+      iter({'minTsIdle': NUM}, minTsIdle);
       minTs = Math.min(minTsIdle.columns[0].longValues![0], minTs);
     }
     const geqConstraint = this.config.idleTrackId === undefined ?
@@ -180,15 +182,17 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
   }
 
   private async queryMaxSourceDur(): Promise<number> {
-    const maxDurFreqResult =
-        await this.query(`select max(dur) from ${this.tableName('freq')}`);
+    const maxDurFreqResult = await this.query(
+        `select max(dur) as maxDurFreq from ${this.tableName('freq')}`);
+    iter({'maxDurFreq': NUM}, maxDurFreqResult);
     const maxFreqDurNs = maxDurFreqResult.columns[0].longValues![0];
     if (this.config.idleTrackId === undefined) {
       return maxFreqDurNs;
     }
 
-    const maxDurIdleResult =
-        await this.query(`select max(dur) from ${this.tableName('idle')}`);
+    const maxDurIdleResult = await this.query(
+        `select max(dur) as maxDurIdle from ${this.tableName('idle')}`);
+    iter({maxDurIdle: NUM}, maxDurIdleResult);
     return Math.max(maxFreqDurNs, maxDurIdleResult.columns[0].longValues![0]);
   }
 

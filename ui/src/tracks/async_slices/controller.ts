@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows, STR} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -42,6 +42,7 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
         from experimental_slice_layout
         where filter_track_ids = '${this.config.trackIds.join(',')}'
       `);
+      iter({max_dur: NUM}, maxDurResult);
       if (slowlyCountRows(maxDurResult) === 1) {
         this.maxDurNs = maxDurResult.columns[0].longValues![0];
       }
@@ -66,6 +67,18 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
       order by tsq, layout_depth
     `);
 
+    iter(
+        {
+          tsq: NUM,
+          ts: NUM,
+          dur: NUM,
+          layout_depth: NUM,
+          name: STR,
+          id: NUM,
+          is_instant: NUM,
+          is_incomplete: NUM
+        },
+        rawResult);
     const numRows = slowlyCountRows(rawResult);
     const slices: Data = {
       start,

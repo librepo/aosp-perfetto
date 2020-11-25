@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../../base/logging';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -41,9 +41,10 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
     `);
 
     const rawResult = await this.query(`
-      select max(dur), count(1)
+      select max(dur) as maxDur, count(1) as cnt
       from ${this.tableName('sched')}
     `);
+    iter({maxDur: NUM, cnt: NUM}, rawResult);
     this.maxDurNs = rawResult.columns[0].longValues![0];
 
     const rowCount = rawResult.columns[1].longValues![0];
@@ -104,6 +105,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       group by tsq
       order by tsq
     `);
+    iter({tsq: NUM, ts: NUM, dur: NUM, utid: NUM, id: NUM}, rawResult);
 
     const numRows = slowlyCountRows(rawResult);
     const slices: Data = {

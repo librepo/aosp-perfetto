@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNsCeil, toNsFloor} from '../../common/time';
 import {LIMIT} from '../../common/track_data';
 import {
@@ -37,11 +37,13 @@ class AndroidLogTrackController extends TrackController<Config, Data> {
       select
         cast(ts / ${quantNs} as integer) * ${quantNs} as ts_quant,
         prio,
-        count(prio)
+        count(prio) as prio_count
       from android_logs
       where ts >= ${startNs} and ts <= ${endNs}
       group by ts_quant, prio
       order by ts_quant, prio limit ${LIMIT};`);
+
+    iter({ts_quant: NUM, prio: NUM, prio_count: NUM}, rawResult);
 
     const rowCount = slowlyCountRows(rawResult);
     const result = {
