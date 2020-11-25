@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows, STR} from '../../common/query_iterator';
 import {
   TrackController,
   trackControllerRegistry
@@ -47,6 +47,7 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
         heap_graph_object
         where upid = ${this.config.upid}) order by ts`);
     const numRows = slowlyCountRows(result);
+    iter({ts: NUM, type: STR}, result);
     const data: Data = {
       start,
       end,

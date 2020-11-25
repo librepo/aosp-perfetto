@@ -72,18 +72,20 @@ class CounterTrackController extends TrackController<Config, Data> {
           select
             max(
               iif(dur != -1, dur, (select end_ts from trace_bounds) - ts)
-            )
+            ) as max_dur
           from ${this.tableName('counter_view')}
       `);
+      iter({max_dur: NUM}, maxDurResult);
       if (slowlyCountRows(maxDurResult) === 1) {
         this.maxDurNs = maxDurResult.columns[0].longValues![0];
       }
 
       const result = await this.query(`
-        select max(value), min(value)
+        select max(value) as maxValue, min(value) as minValue
         from ${this.tableName('counter_view')}`);
       this.maximumValueSeen = +result.columns[0].doubleValues![0];
       this.minimumValueSeen = +result.columns[1].doubleValues![0];
+      iter({maxValue: NUM, minValue: NUM}, result);
 
       this.setup = true;
     }
