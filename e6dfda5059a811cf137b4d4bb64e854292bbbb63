@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafc5f89_0e60cd0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-25T19:35:57Z",
+      "side": 1,
+      "message": "Hector: see screen/5SkiywmZPRmxX6i for a preview of how this looks.",
+      "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
