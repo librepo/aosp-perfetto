@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
 import {
   TrackController,
   trackControllerRegistry
@@ -35,6 +35,7 @@ class CpuProfileTrackController extends TrackController<Config, Data> {
     const result = await this.query(query);
 
     const numRows = slowlyCountRows(result);
+    iter({id: NUM, ts: NUM}, result);
     const data: Data = {
       start,
       end,

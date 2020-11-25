@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows, STR} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -39,9 +39,10 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     const tableName = this.namespaceTable('slice');
 
     if (this.maxDurNs === 0) {
-      const query = `SELECT max(dur) FROM ${tableName} WHERE track_id = ${
-          this.config.trackId}`;
+      const query = `SELECT max(dur) as max_dur FROM ${
+          tableName} WHERE track_id = ${this.config.trackId}`;
       const rawResult = await this.query(query);
+      iter({max_dur: NUM}, rawResult);
       if (slowlyCountRows(rawResult) === 1) {
         this.maxDurNs = rawResult.columns[0].longValues![0];
       }
@@ -51,7 +52,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       SELECT
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
         ts,
-        max(dur),
+        max(dur) as max_dur,
         depth,
         id as slice_id,
         name,
@@ -63,6 +64,18 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
         ts <= ${endNs}
       GROUP BY depth, tsq`;
     const rawResult = await this.query(query);
+
+    iter(
+        {
+          tsq: NUM,
+          ts: NUM,
+          max_dur: NUM,
+          slice_id: NUM,
+          name: STR,
+          is_instant: NUM,
+          is_incomplete: NUM
+        },
+        rawResult);
 
     const numRows = slowlyCountRows(rawResult);
     const slices: Data = {
