@@ -14,7 +14,7 @@
 
 import {assertTrue} from '../../base/logging';
 import {RawQueryResult} from '../../common/protos';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -46,9 +46,10 @@ class ProcessSchedulingTrackController extends TrackController<Config, Data> {
     this.maxCpu = Math.max(...cpus) + 1;
 
     const result = await this.query(`
-      select max(dur), count(1)
+      select max(dur) as maxDur, count(1) as cnt
       from ${this.tableName('process_sched')}
     `);
+    iter({maxDur: NUM, cnt: NUM}, result);
     this.maxDurNs = result.columns[0].longValues![0];
 
     const rowCount = result.columns[1].longValues![0];
@@ -89,6 +90,7 @@ class ProcessSchedulingTrackController extends TrackController<Config, Data> {
         Math.max(Math.round(resolutionNs * this.pxSize() / 2) * 2, 1);
 
     const rawResult = await this.queryData(startNs, endNs, bucketNs);
+    iter({tsq: NUM, ts: NUM, dur: NUM, cpu: NUM, utid: NUM}, rawResult);
 
     const numRows = slowlyCountRows(rawResult);
     const slices: Data = {
