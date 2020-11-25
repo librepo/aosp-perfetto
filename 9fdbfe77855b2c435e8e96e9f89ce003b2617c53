@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393a3e8b_b224004b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-25T16:26:37Z",
+      "side": 1,
+      "message": "I changed the description, to force CI to rerun and it passes so bypassing presubmit.",
+      "revId": "9fdbfe77855b2c435e8e96e9f89ce003b2617c53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
