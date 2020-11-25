@@ -139,6 +139,7 @@ source_set("storage_minimal") {
     "../protozero",
     "containers",
     "importers:common",
+    "importers:gen_cc_chrome_track_event_descriptor",
     "storage",
     "tables",
     "types",

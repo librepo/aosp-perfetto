@@ -8244,3 +8244,17 @@ message TestExtensionChild {
 }
 
 // End of protos/perfetto/trace/test_extensions.proto
+
+// Begin of protos/third_party/chromium/chrome_track_event.proto
+
+enum ChromeAppState {
+  APP_STATE_FOREGROUND = 1;
+  APP_STATE_BACKGROUND = 2;
+}
+
+message ChromeTrackEvent {
+  // Extension range for Chrome: 1000-1099
+  extend TrackEvent { optional ChromeAppState chrome_app_state = 1000; }
+}
+
+// End of protos/third_party/chromium/chrome_track_event.proto
