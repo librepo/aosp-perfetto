@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36f895b_a60570c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T14:04:05Z",
+      "side": 1,
+      "message": "Thanks for the very quick turnaround on this! LGTM with just one nit.",
+      "revId": "e1d34384161e2b7c4acffa40381bf70044055b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721c8b35_3b4cdc43",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T14:04:05Z",
+      "side": 1,
+      "message": "Can we define this lambda in a variable at the top of the switch to avoid repeating this many times?",
+      "range": {
+        "startLine": 330,
+        "startChar": 24,
+        "endLine": 336,
+        "endChar": 25
+      },
+      "revId": "e1d34384161e2b7c4acffa40381bf70044055b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
