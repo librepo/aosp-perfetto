@@ -50,6 +50,24 @@
       "message": "This is cool! I think it\u0027s a missing a lot of states that will exist in the final case though right?\n\nAlso separately, I can\u0027t see how we can tell the difference between a AOT session that crashes between PERFETTO_CMD_FINALIZE_TRACE_AND_EXIT and PERFETTO_CMD_UPLOAD_INCIDENT and one where we\u0027re just missing the final atom for some reason.\n\nAlso what happens in the case of start triggers, will there be a PERFETTO_TRACED_TRIGGER_START_TRACING atom? And if so will it be before or after the PERFETTO_TRACED_ENABLE_TRACING?",
       "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b8b0e3_a227061d",
+        "filename": "docs/reference/checkpoint-atoms.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T15:47:35Z",
+      "side": 1,
+      "message": "Updated as discussed offline. This is what the new diagram looks like now - screen/AMzWbtbjJp9uMfg\n\n1.  I added back PERFETTO_CMD_NOT_UPLOADING_EMPTY_TRACE to account for the terminal state when no trigger happens.\n2. Your point about start triggers is a good one (I hadn\u0027t accounted for that), so added some atoms to handle that.\n3. I also added a few states around disabling in traced because that code is quite complex so could use some more instrumentation.\n4. Finally, added another section with the two count metrics for the trigger_perfetto and perfetto_cmd atoms.",
+      "parentUuid": "c2de8d04_31a77e16",
+      "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
