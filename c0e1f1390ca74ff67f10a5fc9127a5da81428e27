@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3735339_85ed64c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T16:04:28Z",
+      "side": 1,
+      "message": "PTAnotherL reused /query and covered the test. The API seems to work as-is (the default behavior of httplib seems to glue all chunks)",
+      "revId": "c0e1f1390ca74ff67f10a5fc9127a5da81428e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
