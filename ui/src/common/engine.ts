@@ -16,9 +16,10 @@ import {
   ComputeMetricArgs,
   ComputeMetricResult,
   RawQueryArgs,
-  RawQueryResult
+  RawQueryResult,
 } from './protos';
 import {slowlyCountRows} from './query_iterator';
+import {QueryResult, createQueryResult, WritableQueryResult} from './query_result';
 import {TimeSpan} from './time';
 
 export interface LoadingTracker {
@@ -68,7 +69,19 @@ export abstract class Engine {
   abstract restoreInitialTables(): void;
 
   /*
+   * Performs a SQL query using the new streaming endpoint.
+   * Arguments:
+   *  queryArgs: a proto-encoded trace_processor.QueryArgs message. It contains
+   *     the input SQL query string.
+   * response: a WritableQueryResult object that the engine will fill calling
+   *     response.appendResultBatch(Uint8Array) one or more times.
+   *     The first batch contains also the column names and other metadata.
+   */
+  abstract streamingQuery(queryArgs: Uint8Array, result: WritableQueryResult): void;
+
+  /*
    * Performs a SQL query and retruns a proto-encoded RawQueryResult object.
+   * DEPRECATED. Used streamingQuery instead.
    */
   abstract rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array>;
 
@@ -105,6 +118,20 @@ export abstract class Engine {
     } finally {
       this.loadingTracker.endLoading();
     }
+  }
+
+  queryV2(sqlQuery: string): Promise<QueryResult> & QueryResult {
+    // TODO(primiano): we should create a dedicated proto for the request.
+    // However right now it would be identical as the only thing we need is the
+    // query string and the timestamp. Once we delete the legacy endpoint we can
+    // rename RawQueryArgs to just QueryArgs.
+    const args = new RawQueryArgs();
+    args.sqlQuery = sqlQuery;
+    args.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    const argsEncoded = RawQueryArgs.encode(args).finish();
+    const result = createQueryResult();
+    this.streamingQuery(argsEncoded, result);
+    return result;
   }
 
   /**

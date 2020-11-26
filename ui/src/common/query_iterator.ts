@@ -14,40 +14,46 @@
 
 import {RawQueryResult} from './protos';
 
-// Union of all the query result formats that we can turn into forward
-// iterators.
-// TODO(hjd): Replace someOtherEncoding place holder with the real new
-// format.
-type QueryResult = RawQueryResult|{someOtherEncoding: string};
+// These types are used both for the new streaming query iterator and the old
+// columnar RawQueryResult.
+
+export const NUM = 0;
+export const STR = 'str';
+export const NUM_NULL: number|null = 1;
+export const STR_NULL: string|null = 'str_null';
+
+export type ColumnType = string | number | null;
 
 // One row extracted from an SQL result:
-interface Row {
-  [key: string]: string|number|null;
+export interface Row {
+  [key: string]: ColumnType;
 }
 
-// API:
-// const result = await engine.query("select 42 as n;");
-// const it = getRowIterator({"answer": NUM}, result);
-// for (; it.valid(); it.next()) {
-//   console.log(it.row.answer);
-// }
+// This can be obtained in two modes:
+// 1. Legacy, going away:
+//   const result = await engine.query("select 42 as n;");
+//   const it = getRowIterator({"answer": NUM}, result);
+// 2. New streaming query:
+//   const result = await engine.queryV2("select 42 as n;");
+//   const it = result.iter({"answer": NUM});
+//
+// In both cases:
+//   for (; it.valid(); it.next()) {
+//     console.log(it.row.answer);
+//   }
 export interface RowIterator<T extends Row> {
   valid(): boolean;
   next(): void;
   row: T;
 }
 
-export const NUM = 0;
-export const STR = 'str';
-export const NUM_NULL: number|null = 1;
-export const STR_NULL: string|null = 'str_null';
-export type ColumnType =
-    (typeof NUM)|(typeof STR)|(typeof NUM_NULL)|(typeof STR_NULL);
+// TODO(primiano): the types and helpers in the rest of this file are
+// transitional and will be removed once we migrate everything to the streaming
+// query API.
 
 // Exported for testing
 export function findColumnIndex(
-    result: RawQueryResult, name: string, columnType: number|null|string):
-    number {
+    result: RawQueryResult, name: string, columnType: ColumnType): number {
   let matchingDescriptorIndex = -1;
   const disallowNulls = columnType === STR || columnType === NUM;
   const expectsStrings = columnType === STR || columnType === STR_NULL;
@@ -162,26 +168,13 @@ function iterFromColumns<T extends Row>(
   return iter as unknown as RowIterator<T>;
 }
 
-
-function isColumnarQueryResult(result: QueryResult): result is RawQueryResult {
-  return (result as RawQueryResult).columnDescriptors !== undefined;
-}
-
 export function iter<T extends Row>(
-    spec: T, result: QueryResult): RowIterator<T> {
-  if (isColumnarQueryResult(result)) {
+    spec: T, result: RawQueryResult): RowIterator<T> {
     return iterFromColumns(spec, result);
-  } else {
-    throw new Error('Unsuported format');
-  }
 }
 
-export function slowlyCountRows(result: QueryResult): number {
-  if (isColumnarQueryResult(result)) {
+export function slowlyCountRows(result: RawQueryResult): number {
     // This isn't actually slow for columnar data but it might be for other
     // formats.
     return +result.numRecords;
-  } else {
-    throw new Error('Unsuported format');
-  }
 }

@@ -13,10 +13,11 @@
 // limitations under the License.
 
 import {defer, Deferred} from '../base/deferred';
-import {assertTrue} from '../base/logging';
+import {assertExists, assertTrue} from '../base/logging';
 import {WasmBridgeRequest, WasmBridgeResponse} from '../engine/wasm_bridge';
 
 import {Engine, LoadingTracker} from './engine';
+import { WritableQueryResult } from './query_result';
 
 const activeWorkers = new Map<string, Worker>();
 let warmWorker: null|Worker = null;
@@ -63,10 +64,20 @@ export function warmupWasmEngine(): void {
   warmWorker = createWorker();
 }
 
-interface PendingRequest {
-  id: number;
+interface PendingRequestSingle {
+  type: 'SINGLE';
   respHandler: Deferred<Uint8Array>;
 }
+
+interface PendingRequestStream {
+  type: 'STREAM';
+  // TODO(primiano): here we should have a Stream<> abstraction. Not worth the
+  // complexity of doing this right now as the whole WASM interop will be
+  // replaced by a simpler bidirectional byte-stream interface.
+  respStream: WritableQueryResult;
+}
+
+type PendingRequest = {id: number} & (PendingRequestSingle | PendingRequestStream);
 
 /**
  * This implementation of Engine uses a WASM backend hosted in a separate
@@ -96,13 +107,18 @@ export class WasmEngineProxy extends Engine {
     // We don't care about the response data (the method is actually a void). We
     // just want to linearize and wait for the call to have been completed on
     // the worker.
-    await this.queueRequest('trace_processor_notify_eof', new Uint8Array());
+    await this.queueRequest(
+        'trace_processor_notify_eof', new Uint8Array());
   }
 
   restoreInitialTables(): Promise<void> {
     // We should never get here, restoreInitialTables() should be called only
     // when using the HttpRpcEngine.
     throw new Error('restoreInitialTables() not supported by the WASM engine');
+  }
+
+  streamingQuery(queryArgs: Uint8Array, respStream: WritableQueryResult) : void {
+    return this.queueStreamingRequest('trace_processor_query', queryArgs, respStream);
   }
 
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
@@ -133,15 +149,31 @@ export class WasmEngineProxy extends Engine {
     const respHandler = defer<Uint8Array>();
     const id = this.nextRequestId++;
     const request: WasmBridgeRequest = {id, methodName, data: reqData};
-    this.pendingRequests.push({id, respHandler});
+    this.pendingRequests.push({type: 'SINGLE', id, respHandler});
     this.worker.postMessage(request);
     return respHandler;
   }
 
+  // Enqueues a streaming request via postMessage(). Each response batch will
+  // be appended into the respStream via appendResultBatch(Uint8Array).
+  private queueStreamingRequest(methodName: string, reqData: Uint8Array, respStream: WritableQueryResult) : void {
+    const id = this.nextRequestId++;
+    const request: WasmBridgeRequest = {id, methodName, data: reqData};
+    this.pendingRequests.push({type: 'STREAM', id, respStream});
+    this.worker.postMessage(request);
+  }
+
   onMessage(m: MessageEvent) {
     const response = m.data as WasmBridgeResponse;
-    assertTrue(this.pendingRequests.length > 0);
-    const request = this.pendingRequests.shift()!;
+    // Note: 'STREAM' requests can receive more than one response (e.g. queries
+    // that return lot of rows and get batched).
+    const request = assertExists(this.pendingRequests[0]);
+    if (!response.hasMore) {
+      this.pendingRequests.shift();
+    } else {
+      // Only STREAM requests can have more than one reply.
+      assertTrue(request.type === 'STREAM');
+    }
 
     // Requests should be executed and ACKed by the worker in the same order
     // they came in.
@@ -151,6 +183,12 @@ export class WasmEngineProxy extends Engine {
     // error in wasm_bridge.ts and show the crash dialog. In no case we can
     // gracefully handle a Wasm crash, so we fail fast there rather than
     // propagating the error here rejecting the promise.
-    request.respHandler.resolve(response.data);
+    if (request.type === 'SINGLE') {
+      request.respHandler.resolve(response.data);
+    } else {
+      // For now the only type of 'STREAM' request is the streaming
+      // trace_processor_query().
+      request.respStream.appendResultBatch(response.data);
+    }
   }
 }
