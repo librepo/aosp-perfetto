@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { assertExists } from '../../base/logging';
 import {slowlyCountRows} from '../../common/query_iterator';
 import {
   TrackController,
@@ -38,6 +39,7 @@ class HeapProfileTrackController extends TrackController<Config, Data> {
         types: new Array<string>()
       };
     }
+    assertExists(this.config.upid);
     const result = await this.query(`
     select * from
     (select distinct(ts) as ts, 'native' as type from heap_profile_allocation
