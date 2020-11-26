@@ -33,7 +33,8 @@ using RequestID = uint32_t;
 // The function is generic and thankfully we need just one for all methods
 // because the output is always a protobuf buffer.
 using ReplyFunction = void (*)(const char* /*proto_reply_data*/,
-                               uint32_t /*len*/);
+                               uint32_t /*len*/,
+                               bool /*has_more*/);
 
 namespace {
 Rpc* g_trace_processor_rpc;
@@ -67,7 +68,7 @@ void trace_processor_parse(size_t size) {
   // See https://github.com/WebAssembly/design/issues/1162.
   auto status = g_trace_processor_rpc->Parse(g_req_buf, size);
   if (status.ok()) {
-    g_reply("", 0);
+    g_reply("", 0, /*has_more=*/false);
   } else {
     PERFETTO_FATAL("Fatal failure while parsing the trace: %s",
                    status.c_message());
@@ -79,14 +80,28 @@ void trace_processor_parse(size_t size) {
 void EMSCRIPTEN_KEEPALIVE trace_processor_notify_eof(uint32_t);
 void trace_processor_notify_eof(uint32_t /* size, not used. */) {
   g_trace_processor_rpc->NotifyEndOfFile();
-  g_reply("", 0);
+  g_reply("", 0, /*has_more=*/false);
 }
 
+// New batched streaming query endpoint. Can return >1 batch if the response
+// is large. The returned data is a trace_processor.QueryResult proto.
+void EMSCRIPTEN_KEEPALIVE trace_processor_query(uint32_t);
+void trace_processor_query(uint32_t size) {
+  auto query_result_callback = [](const uint8_t* resp, size_t len,
+                                  bool has_more) {
+    g_reply(reinterpret_cast<const char*>(resp), static_cast<uint32_t>(len),
+            has_more);
+  };
+  g_trace_processor_rpc->Query(g_req_buf, size, query_result_callback);
+}
+
+// Legacy, non-batched API. Always returns one big batch in one reply.
+// The returned data is a trace_processor.RawQueryResult proto.
 void EMSCRIPTEN_KEEPALIVE trace_processor_raw_query(uint32_t);
 void trace_processor_raw_query(uint32_t size) {
   std::vector<uint8_t> res = g_trace_processor_rpc->RawQuery(g_req_buf, size);
   g_reply(reinterpret_cast<const char*>(res.data()),
-          static_cast<uint32_t>(res.size()));
+          static_cast<uint32_t>(res.size()), /*has_more=*/false);
 }
 
 void EMSCRIPTEN_KEEPALIVE trace_processor_compute_metric(uint32_t);
@@ -94,7 +109,7 @@ void trace_processor_compute_metric(uint32_t size) {
   std::vector<uint8_t> res =
       g_trace_processor_rpc->ComputeMetric(g_req_buf, size);
   g_reply(reinterpret_cast<const char*>(res.data()),
-          static_cast<uint32_t>(res.size()));
+          static_cast<uint32_t>(res.size()), /*has_more=*/false);
 }
 
 void EMSCRIPTEN_KEEPALIVE trace_processor_get_metric_descriptors(uint32_t);
@@ -102,20 +117,20 @@ void trace_processor_get_metric_descriptors(uint32_t size) {
   std::vector<uint8_t> res =
       g_trace_processor_rpc->GetMetricDescriptors(g_req_buf, size);
   g_reply(reinterpret_cast<const char*>(res.data()),
-          static_cast<uint32_t>(res.size()));
+          static_cast<uint32_t>(res.size()), /*has_more=*/false);
 }
 
 void EMSCRIPTEN_KEEPALIVE trace_processor_enable_metatrace(uint32_t);
 void trace_processor_enable_metatrace(uint32_t) {
   g_trace_processor_rpc->EnableMetatrace();
-  g_reply("", 0);
+  g_reply("", 0, /*has_more=*/false);
 }
 
 void EMSCRIPTEN_KEEPALIVE trace_processor_disable_and_read_metatrace(uint32_t);
 void trace_processor_disable_and_read_metatrace(uint32_t) {
   std::vector<uint8_t> res = g_trace_processor_rpc->DisableAndReadMetatrace();
   g_reply(reinterpret_cast<const char*>(res.data()),
-          static_cast<uint32_t>(res.size()));
+          static_cast<uint32_t>(res.size()), /*has_more=*/false);
 }
 
 }  // extern "C"
