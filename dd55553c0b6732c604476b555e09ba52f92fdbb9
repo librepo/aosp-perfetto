@@ -16,6 +16,40 @@
       "message": "PTAL. (Btw the CI failure is yet another flake, but this time in a different test suite :P)",
       "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5529b12b_5313ded0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T14:10:36Z",
+      "side": 1,
+      "message": "lgtm assuming the answer to below question is \"yes\" 😊",
+      "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543b7a1f_b99d4b25",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T14:10:36Z",
+      "side": 1,
+      "message": "Is it fine if disconnection happens, the sync command doesn\u0027t reach the service and then reconnection occurs before the second task executes (and checks connected_)?",
+      "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
