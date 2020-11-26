@@ -139,4 +139,12 @@ void PerfettoCmd::LogUploadEventAndroid(PerfettoStatsdAtom atom) {
   log_event_fn(atom, uuid.lsb(), uuid.msb());
 }
 
+void PerfettoCmd::LogTriggerEventAndroid(PerfettoTriggerAtom atom,
+                                         const std::string& trigger_name) {
+  if (!is_uploading_)
+    return;
+  PERFETTO_LAZY_LOAD(android_internal::StatsdLogTriggerEvent, log_event_fn);
+  log_event_fn(atom, trigger_name.c_str());
+}
+
 }  // namespace perfetto

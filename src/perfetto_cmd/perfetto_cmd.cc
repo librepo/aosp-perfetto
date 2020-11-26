@@ -605,7 +605,22 @@ int PerfettoCmd::Main(int argc, char** argv) {
   // connect as a consumer or run the trace. So bail out after processing all
   // the options.
   if (!triggers_to_activate.empty()) {
+    auto log_trigger_fn = [this,
+                           triggers_to_activate](PerfettoTriggerAtom atom) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+      for (const std::string& trigger_name : triggers_to_activate) {
+        LogTriggerEventAndroid(atom, trigger_name);
+      }
+#else
+      base::ignore_result(this);
+      base::ignore_result(atom);
+      base::ignore_result(triggers_to_activate);
+#endif
+    };
+
     LogUploadEvent(PerfettoStatsdAtom::kTriggerBegin);
+    log_trigger_fn(PerfettoTriggerAtom::kCmdTrigger);
+
     bool finished_with_success = false;
     TriggerProducer producer(
         &task_runner_,
@@ -619,6 +634,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
       LogUploadEvent(PerfettoStatsdAtom::kTriggerSuccess);
     } else {
       LogUploadEvent(PerfettoStatsdAtom::kTriggerFailure);
+      log_trigger_fn(PerfettoTriggerAtom::kCmdTriggerFail);
     }
     return finished_with_success ? 0 : 1;
   }
