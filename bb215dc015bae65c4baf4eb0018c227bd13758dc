@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c00a96_0c49e6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T09:09:33Z",
+      "side": 1,
+      "message": "I think there might be some issue on aosp/1506156 this might be depending on.\nAt the same time, the queryV2 which has the same interface is nearly done at this point. let\u0027s chat offline on plans",
+      "revId": "bb215dc015bae65c4baf4eb0018c227bd13758dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
