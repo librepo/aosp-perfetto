@@ -33,6 +33,23 @@
       "message": "Hector: see screen/5SkiywmZPRmxX6i for a preview of how this looks.",
       "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2de8d04_31a77e16",
+        "filename": "docs/reference/checkpoint-atoms.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-26T14:00:27Z",
+      "side": 1,
+      "message": "This is cool! I think it\u0027s a missing a lot of states that will exist in the final case though right?\n\nAlso separately, I can\u0027t see how we can tell the difference between a AOT session that crashes between PERFETTO_CMD_FINALIZE_TRACE_AND_EXIT and PERFETTO_CMD_UPLOAD_INCIDENT and one where we\u0027re just missing the final atom for some reason.\n\nAlso what happens in the case of start triggers, will there be a PERFETTO_TRACED_TRIGGER_START_TRACING atom? And if so will it be before or after the PERFETTO_TRACED_ENABLE_TRACING?",
+      "revId": "e6dfda5059a811cf137b4d4bb64e854292bbbb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
