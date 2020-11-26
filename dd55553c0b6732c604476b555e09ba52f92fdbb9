@@ -68,6 +68,24 @@
       "parentUuid": "543b7a1f_b99d4b25",
       "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7947ba_f7e39b11",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T15:02:29Z",
+      "side": 1,
+      "message": "Makes sense. Yeah this seems safer 😊",
+      "parentUuid": "b78004f6_7615c7ef",
+      "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

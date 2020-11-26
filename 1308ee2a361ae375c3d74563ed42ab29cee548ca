@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1c4fec_a2aeca41",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T15:02:29Z",
+      "side": 1,
+      "message": "uber-nit: update 😊",
+      "revId": "1308ee2a361ae375c3d74563ed42ab29cee548ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2deb072_92e241f1",
