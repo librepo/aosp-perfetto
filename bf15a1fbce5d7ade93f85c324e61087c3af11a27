@@ -56,6 +56,24 @@
       "message": "Nice find! Let\u0027s move this to the end of TraceProcessorStorageImpl::NotifyEndOfFile() instead, seems like something that we should always do at the end of a trace. +Lalit FYI",
       "revId": "bf15a1fbce5d7ade93f85c324e61087c3af11a27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a7c120_4444b4ff",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T13:56:03Z",
+      "side": 1,
+      "message": "+1 makes sense to me.",
+      "parentUuid": "517b77d7_954d0e2a",
+      "revId": "bf15a1fbce5d7ade93f85c324e61087c3af11a27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
