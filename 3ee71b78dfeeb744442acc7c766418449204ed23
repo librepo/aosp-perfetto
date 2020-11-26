@@ -87,6 +87,30 @@
       },
       "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a830d25_ecddca98",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T14:05:49Z",
+      "side": 1,
+      "message": "ooh wait I didn\u0027t realize that the python API was already using this. In fact tests are broken because of this :D\nMaybe I should just keep the name as-is (assuming the python side doesn\u0027t require any change)",
+      "parentUuid": "377e36de_f9991519",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 323,
+        "endChar": 38
+      },
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
