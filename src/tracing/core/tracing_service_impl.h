@@ -609,6 +609,9 @@ class TracingServiceImpl : public TracingService {
   void OnStartTriggersTimeout(TracingSessionID tsid);
   void LogStatsdEventAndroid(const TraceConfig&, PerfettoStatsdAtom atom);
   void LogStatsdEventAndroid(TracingSession*, PerfettoStatsdAtom atom);
+  void LogStatsdTriggerAndEventAndroid(TracingSession* tracing_session,
+                                       PerfettoStatsdAtom atom,
+                                       const std::string& trigger_name);
 
   base::TaskRunner* const task_runner_;
   std::unique_ptr<SharedMemory::Factory> shm_factory_;

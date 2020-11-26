@@ -33,6 +33,12 @@ StatsdLogUploadEvent(PerfettoStatsdAtom atom,
                      int64_t uuid_msb);
 
 void __attribute__((visibility("default")))
+StatsdLogUploadEventWithTrigger(PerfettoStatsdAtom atom,
+                                int64_t uuid_lsb,
+                                int64_t uuid_msb,
+                                const char* trigger_name);
+
+void __attribute__((visibility("default")))
 StatsdLogTriggerEvent(PerfettoTriggerAtom atom, const char* trigger_name);
 
 }  // extern "C"
