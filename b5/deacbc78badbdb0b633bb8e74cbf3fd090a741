@@ -1,0 +1,11 @@
+Bypass-Presubmit+1: Sami Kyostila <skyostil@google.com>
+Code-Review+2: Sami Kyostila <skyostil@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Autosubmit+1: Sami Kyostila <skyostil@google.com>
+Presubmit-Ready+1: Sami Kyostila <skyostil@google.com>
+Submitted-by: Sami Kyostila <skyostil@google.com>
+Submitted-at: Thu, 26 Nov 2020 17:22:59 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1510973
+Project: platform/external/perfetto
+Branch: refs/heads/master
