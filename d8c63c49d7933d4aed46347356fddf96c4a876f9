@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ab9608_74aa4831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T18:46:55Z",
+      "side": 1,
+      "message": "Dear sirs of ze Perfetto UI,\nI would like to submit to your attention this outstanding CL I just crafted.\nThis exquisite gem of post-industrial innovation introduces a beautifully\nengineered proto binary format that will improve the pipelining, speed, memory,\nCO2 footprint and gamma ray emission of your queries.\n\nOustandingly curated tests will follow in a patchset in the upcoming hours.\n\nBest regards.",
+      "revId": "d8c63c49d7933d4aed46347356fddf96c4a876f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
