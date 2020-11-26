@@ -26,8 +26,16 @@ namespace android_internal {
 void StatsdLogUploadEvent(PerfettoStatsdAtom atom,
                           int64_t uuid_lsb,
                           int64_t uuid_msb) {
-  stats_write(PERFETTO_UPLOADED, static_cast<int32_t>(atom), uuid_lsb,
-              uuid_msb);
+  stats_write(PERFETTO_UPLOADED, static_cast<int32_t>(atom), uuid_lsb, uuid_msb,
+              "");
+}
+
+void StatsdLogUploadEventWithTrigger(PerfettoStatsdAtom atom,
+                                     int64_t uuid_lsb,
+                                     int64_t uuid_msb,
+                                     const char* trigger_name) {
+  stats_write(PERFETTO_UPLOADED, static_cast<int32_t>(atom), uuid_lsb, uuid_msb,
+              trigger_name);
 }
 
 void StatsdLogTriggerEvent(PerfettoTriggerAtom atom, const char* trigger_name) {

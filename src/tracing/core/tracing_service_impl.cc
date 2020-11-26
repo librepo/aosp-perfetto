@@ -1321,6 +1321,10 @@ void TracingServiceImpl::ActivateTriggers(
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
                         " with duration of %" PRIu32 "ms.",
                         iter->name().c_str(), tsid, iter->stop_delay_ms());
+          LogStatsdTriggerAndEventAndroid(
+              &tracing_session, PerfettoStatsdAtom::kTracedTriggerStartTracing,
+              iter->name());
+
           // We override the trace duration to be the trigger's requested
           // value, this ensures that the trace will end after this amount
           // of time has passed.
@@ -1338,6 +1342,10 @@ void TracingServiceImpl::ActivateTriggers(
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
                         " with duration of %" PRIu32 "ms.",
                         iter->name().c_str(), tsid, iter->stop_delay_ms());
+          LogStatsdTriggerAndEventAndroid(
+              &tracing_session, PerfettoStatsdAtom::kTracedTriggerStopTracing,
+              iter->name());
+
           // Now that we've seen a trigger we need to stop, flush, and disable
           // this session after the configured |stop_delay_ms|.
           task_runner_->PostDelayedTask(
@@ -2920,6 +2928,31 @@ void TracingServiceImpl::LogStatsdEventAndroid(const TraceConfig& cfg,
   log_event_fn(atom, cfg.trace_uuid_lsb(), cfg.trace_uuid_msb());
 #else
   perfetto::base::ignore_result(atom);
+#endif
+}
+
+void TracingServiceImpl::LogStatsdTriggerAndEventAndroid(
+    TracingSession* tracing_session,
+    PerfettoStatsdAtom atom,
+    const std::string& trigger_name) {
+  // Only log events when extra guardrails are enabled.
+  if (!tracing_session->config.enable_extra_guardrails())
+    return;
+
+  // If the UUID is not set for some reason, don't log anything.
+  if (tracing_session->config.trace_uuid_lsb() == 0 &&
+      tracing_session->config.trace_uuid_msb() == 0)
+    return;
+
+    // We can only log on Android builds.
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  PERFETTO_LAZY_LOAD(android_internal::StatsdLogUploadEventWithTrigger,
+                     log_event_fn);
+  log_event_fn(atom, tracing_session->config.trace_uuid_lsb(),
+               tracing_session->config.trace_uuid_msb(), trigger_name.c_str());
+#else
+  perfetto::base::ignore_result(atom);
+  perfetto::base::ignore_result(trigger_name);
 #endif
 }
 
