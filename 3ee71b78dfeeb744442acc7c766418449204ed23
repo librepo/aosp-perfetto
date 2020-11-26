@@ -111,6 +111,30 @@
       },
       "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252814b2_02432157",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T14:07:28Z",
+      "side": 1,
+      "message": "Yeah keeping the name would make sense - the name can be changed later once we have a decision on which of 1/2 we do.",
+      "parentUuid": "0a830d25_ecddca98",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 323,
+        "endChar": 38
+      },
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
