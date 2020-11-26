@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4f2f1f_2684c270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T10:41:17Z",
+      "side": 1,
+      "message": "Two more nits, but lgtm.\n\n+Lalit FYI for comment below",
+      "revId": "bf15a1fbce5d7ade93f85c324e61087c3af11a27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15db73e2_068db43a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T10:41:17Z",
+      "side": 1,
+      "message": "nit: name this NotifyEndOfFile to match what it is called everywhere else in TP 😊",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "bf15a1fbce5d7ade93f85c324e61087c3af11a27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b77d7_954d0e2a",
+        "filename": "src/trace_processor/importers/proto/memory_tracker_snapshot_parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-11-26T10:41:17Z",
+      "side": 1,
+      "message": "Nice find! Let\u0027s move this to the end of TraceProcessorStorageImpl::NotifyEndOfFile() instead, seems like something that we should always do at the end of a trace. +Lalit FYI",
+      "revId": "bf15a1fbce5d7ade93f85c324e61087c3af11a27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
