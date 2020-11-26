@@ -22,7 +22,13 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/traced/traced.h"
+#include "src/android_internal/lazy_library_loader.h"
+#include "src/android_internal/perfetto_atoms.h"
 #include "src/perfetto_cmd/trigger_producer.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include "src/android_internal/statsd_logging.h"
+#endif
 
 namespace perfetto {
 namespace {
@@ -65,6 +71,20 @@ TriggerPerfettoMain(int argc, char** argv) {
     return PrintUsage(argv[0]);
   }
 
+  auto log_trigger_fn = [triggers_to_activate](PerfettoTriggerAtom atom) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    for (const std::string& trigger_name : triggers_to_activate) {
+      PERFETTO_LAZY_LOAD(android_internal::StatsdLogTriggerEvent, log_event_fn);
+      log_event_fn(atom, trigger_name.c_str());
+    }
+#else
+    base::ignore_result(atom);
+    base::ignore_result(triggers_to_activate);
+#endif
+  };
+
+  log_trigger_fn(PerfettoTriggerAtom::kTriggerPerfettoTrigger);
+
   bool finished_with_success = false;
   base::UnixTaskRunner task_runner;
   TriggerProducer producer(
@@ -76,7 +96,11 @@ TriggerPerfettoMain(int argc, char** argv) {
       &triggers_to_activate);
   task_runner.Run();
 
-  return finished_with_success ? 0 : 1;
+  if (!finished_with_success) {
+    log_trigger_fn(PerfettoTriggerAtom::kTriggerPerfettoTriggerFail);
+    return 1;
+  }
+  return 0;
 }
 
 }  // namespace perfetto
