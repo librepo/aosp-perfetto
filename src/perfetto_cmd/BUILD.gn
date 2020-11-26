@@ -88,6 +88,8 @@ source_set("trigger_perfetto_cmd") {
   deps = [
     ":trigger_producer",
     "../../gn:default_deps",
+    "../android_internal:lazy_library_loader",
+    "../android_internal:perfetto_atoms",
     "../base",
     "../tracing/ipc/producer",
   ]
