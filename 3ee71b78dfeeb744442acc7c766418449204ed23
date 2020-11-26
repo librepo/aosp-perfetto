@@ -39,6 +39,30 @@
       },
       "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7af74b_3d147f80",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T13:59:18Z",
+      "side": 1,
+      "message": "Let me see, I need to decide if:\n1. Switch to websocket soon, in which case I\u0027ll switch the Python API directly to that and we\u0027ll pretend that this endpoint never existed.\n\n2. Find a way to fix chunking on the typescript side and keep using this for a while.\n\nWill try 1 next week and backtrack if it gets too hairy.",
+      "parentUuid": "7eb0637b_b4c89227",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 323,
+        "endChar": 38
+      },
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
