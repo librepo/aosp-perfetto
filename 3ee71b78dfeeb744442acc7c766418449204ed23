@@ -63,6 +63,30 @@
       },
       "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "377e36de_f9991519",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T14:02:06Z",
+      "side": 1,
+      "message": "Does that mean we\u0027re not going to land this patch until either 1/2 is done? My comment was that, if you\u0027re landing this, you need to keep around the /query endpoint (as that\u0027s what the Python API uses right now) or update the API to use /streaming_query and do a second migration later if needed.",
+      "parentUuid": "2c7af74b_3d147f80",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 323,
+        "endChar": 38
+      },
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
