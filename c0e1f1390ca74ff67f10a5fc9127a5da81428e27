@@ -16,6 +16,46 @@
       "message": "PTAnotherL reused /query and covered the test. The API seems to work as-is (the default behavior of httplib seems to glue all chunks)",
       "revId": "c0e1f1390ca74ff67f10a5fc9127a5da81428e27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19e93ae_f48a3a22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T16:17:40Z",
+      "side": 1,
+      "message": "LGTM with a small nit I noticed.",
+      "revId": "c0e1f1390ca74ff67f10a5fc9127a5da81428e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f84ec3_2bc36ee9",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T16:17:40Z",
+      "side": 1,
+      "message": "nit: would use strncpy here with base::ArraySize just in case",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 10
+      },
+      "revId": "c0e1f1390ca74ff67f10a5fc9127a5da81428e27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
