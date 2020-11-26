@@ -18,6 +18,7 @@ import {assertExists, assertTrue} from '../base/logging';
 import {StatusResult} from '../common/protos';
 
 import {Engine, LoadingTracker} from './engine';
+import {WritableQueryResult} from './query_result';
 
 export const RPC_URL = 'http://127.0.0.1:9001/';
 const RPC_CONNECT_TIMEOUT_MS = 2000;
@@ -59,6 +60,22 @@ export class HttpRpcEngine extends Engine {
     await this.enqueueRequest('restore_initial_tables');
   }
 
+  streamingQuery(queryArgs: Uint8Array, result: WritableQueryResult): void {
+    // TODO(primiano): this defeats the streaming as it will accumulate all the
+    // chunks in one big ArrayBuffer and present the glued version (which is
+    // still a valid proto) to the caller only at the end of all chunks.
+    // Unfortunately we cannot just pass-through the fetch() stream because the
+    // browser can (and will) re-fragment the chunks received from trace
+    // processor (i.e. fetch() does not preserve atomicity of chunks received
+    // through a `Transfer-Encoding: chunked` response).
+    // We could perform a proto-level message glueing-and-re-chunking here.
+    // However it's not worth it as the TP interface will switch to WebSockets
+    // soon.
+    this.enqueueRequest('query', queryArgs)
+        .then((arrBuf: Uint8Array) => result.appendResultBatch(arrBuf));
+  }
+
+  // TODO(primiano): remove this once everything is moved to streamingQuery().
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
     return this.enqueueRequest('raw_query', rawQueryArgs);
   }
