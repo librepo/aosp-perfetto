@@ -16,6 +16,299 @@
       "message": "Thanks!",
       "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e9a82e_3b55ec28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "LG with some comments. \nOverall comment:\n1. maybe we should always expose the stitched buffer rather than the ranges + helper. The more I think about that, the more I feel will be hard to write a decoder that works without stitching (e.g. because then you need to handle the case of a 64-bit int being broken across two ranges and such)\n\n2. we should try to not expose ::protos::gen in public headers and alias them instead (or wrap them). If for any reason we change our mind that makes it harder to go back",
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a429f0c3_a5376545",
+        "filename": "include/perfetto/protozero/scattered_heap_buffer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "hmm probably better to expose something like GetSlices() which calls:\n finalize + adjust and use it both for StichSlices() (in the existing code path) and InterceptorTraceWriter::Flush().\nExposing this as-is is a bit of a footgun as clients need to know that they need to finalize the message and call Adjust, which is very hard to keep track of.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 63
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e63f3d_1eaa8aeb",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "clarify that registering an interceptor does not enable it by default?",
+      "range": {
+        "startLine": 52,
+        "startChar": 78,
+        "endLine": 52,
+        "endChar": 79
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0d3e73_7ec036de",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "here I got a bit lost. Where does the context come from here? I guess what I am missing while reading this is \"what is the interceptor function?\"",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79aaf2a_087847dd",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "static_cast if this is a subclass?",
+      "range": {
+        "startLine": 260,
+        "startChar": 13,
+        "endLine": 260,
+        "endChar": 29
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2278e68a_607bbbe5",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "just checking, are these deliberately not initialized?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 22
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e73a8d_ac2e7676",
+        "filename": "include/perfetto/tracing/interceptor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "can we alias this with a using InterceptorDescriptor \u003d ...\nso we avoid people directly referring to protos::gen?\n(so if at some point we want to make it just a struct we can do without breaking API)",
+      "range": {
+        "startLine": 309,
+        "startChar": 28,
+        "endLine": 309,
+        "endChar": 63
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6979d1_f8a9570e",
+        "filename": "include/perfetto/tracing/internal/interceptor_trace_writer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "maybe add a comment to what instance_index is, I keep getting lost on this in the various hops (I think it\u0027s the index of the Interceptor in the global map, but worth clarifying with some comment like:\n// ... some_map[instance_index_] \u003d\u003d this",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88f69fa_6482819e",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "what is this instance_index for? is this for \"which\" instance? (sry too many objects around)",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f895aa5_790d6bca",
+        "filename": "src/tracing/interceptor.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "should this elog or check?\nthis should happen only in the case when the interceptor is registered before tracing::initialize right?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbe146e_6a53d68a",
+        "filename": "src/tracing/internal/interceptor_trace_writer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "i wonder if we should just do the stitching here, rather than saying \"hey do you want to try to use the slices on their own or use the helper to stitch them\".\nThere is nearly 0 chance anybody can make use of the slices as-is. writing a decoder for something where a fixed32 can be split across slices is tricky.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad7c134_3fb86916",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "dlog/elog?",
+      "range": {
+        "startLine": 693,
+        "startChar": 12,
+        "endLine": 693,
+        "endChar": 18
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d81ffd_cfa1429e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-26T10:04:22Z",
+      "side": 1,
+      "message": "lol",
+      "range": {
+        "startLine": 2971,
+        "startChar": 26,
+        "endLine": 2971,
+        "endChar": 48
+      },
+      "revId": "7bd1c21f9f08f6e7097bf86c57d90fbc0fb1b9f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
