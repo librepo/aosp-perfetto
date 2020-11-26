@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f13853b_01681458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T13:54:37Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb0637b_b4c89227",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-26T13:54:37Z",
+      "side": 1,
+      "message": "Since we\u0027re changing this, we should also update the Python API to use this new method.",
+      "range": {
+        "startLine": 322,
+        "startChar": 63,
+        "endLine": 323,
+        "endChar": 38
+      },
+      "revId": "3ee71b78dfeeb744442acc7c766418449204ed23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
