@@ -50,6 +50,24 @@
       "message": "Is it fine if disconnection happens, the sync command doesn\u0027t reach the service and then reconnection occurs before the second task executes (and checks connected_)?",
       "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78004f6_7615c7ef",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-26T14:58:49Z",
+      "side": 1,
+      "message": "Good catch, I think that might still be racy. I earlier thought it\u0027s fine, because data sources are registered directly in the ProducerImpl::OnConnect callback (which also sets connected_ \u003d true), but that\u0027s still not enough of a guarantee that the service has seen those registrations. I think the way to make this reliable is to always run two sets of sync commands regardless of whether we see a disconnection or not.",
+      "parentUuid": "543b7a1f_b99d4b25",
+      "revId": "dd55553c0b6732c604476b555e09ba52f92fdbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
