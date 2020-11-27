@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165a4e04_e8bc3b79",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-27T14:13:47Z",
+      "side": 1,
+      "message": "I think we\u0027ll end up with this pattern in three places, maybe we could extract a function+all the ifdef stuff and includes to a single place",
+      "revId": "f203b1fa104461c975debe2ee92230c2b2b5e784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
