@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b72fca_5ddd6151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-27T14:15:00Z",
+      "side": 1,
+      "message": "LGTM for owners but I\u0027ll let Ioannis review properly.",
+      "revId": "2b506e6d2c4a45bc4c7430a9b403588cf97c4e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
