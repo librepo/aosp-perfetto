@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e12ddb_2aa0151d",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-27T14:21:58Z",
+      "side": 1,
+      "message": "What you really want to look at for IO time here is ((state \u003d \u0027D\u0027 OR state \u003d \u0027DK\u0027) AND io_wait) OR (state \u003d \u0027DK\u0027 \u0026 io_wait IS NULL).\n\nFor reference, DK was used on old kernels to represent time in IO sleep but was removed in new kernels so we use instead use the io_wait field from sched_blocked_reason.",
+      "range": {
+        "startLine": 178,
+        "startChar": 43,
+        "endLine": 182,
+        "endChar": 27
+      },
+      "revId": "5df261bf0caa2227490bf51aabc77c92d93003fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
