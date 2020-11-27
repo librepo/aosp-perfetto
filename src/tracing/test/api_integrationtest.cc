@@ -2981,6 +2981,46 @@ TEST_P(PerfettoApiTest, TracePacketInterception) {
   tracing_session->get()->StopBlocking();
 }
 
+TEST_P(PerfettoApiTest, ConsoleInterceptor) {
+  perfetto::ConsoleInterceptor::Register();
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->mutable_interceptor_config()->set_name("console");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  {
+    TRACE_EVENT_INSTANT("foo", "Instant event");
+    TRACE_EVENT("foo", "Scoped event");
+    TRACE_EVENT_BEGIN("foo", "Nested event");
+    TRACE_EVENT_INSTANT("foo", "Instant event");
+    TRACE_EVENT_END("foo");
+    uint64_t async_id = 4004;
+    auto track = perfetto::Track(async_id, perfetto::ThreadTrack::Current());
+    perfetto::TrackEvent::SetTrackDescriptor(
+        track, [](perfetto::protos::pbzero::TrackDescriptor* desc) {
+          desc->set_name("AsyncTrack");
+        });
+    TRACE_EVENT_BEGIN("test", "AsyncEvent", track);
+
+    std::thread thread([&] {
+      TRACE_EVENT("foo", "EventFromAnotherThread");
+      TRACE_EVENT_INSTANT("foo", "Instant event");
+      TRACE_EVENT_END("test", track);
+    });
+    thread.join();
+
+    TRACE_EVENT_INSTANT("foo", "Annotated event", "foo", 1, "bar", 2);
+  }
+
+  tracing_session->get()->StopBlocking();
+}
+
 struct BackendTypeAsString {
   std::string operator()(
       const ::testing::TestParamInfo<perfetto::BackendType>& info) const {
