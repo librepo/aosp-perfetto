@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e17f2b2_4de4e6b6",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2020-11-27T14:37:49Z",
+      "side": 1,
+      "message": "nit: Use",
+      "range": {
+        "startLine": 89,
+        "startChar": 20,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "27b66a6de4a1eb1f1b087418320a28bdc68618c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
