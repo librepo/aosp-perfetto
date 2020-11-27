@@ -16,6 +16,24 @@
       "message": "I\u0027m OOO until the 7th so I can take a look then but I think we can (and need to) simplify the query quite a bit more to get the performance improvements.",
       "revId": "22a542a09263fa14f8c09b8719a4ef2b1a39dca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c20da1_0c454f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-27T14:36:16Z",
+      "side": 1,
+      "message": "Okay I\u0027m out after December 3rd, so maybe you could pick it up again? I don\u0027t understand the query enough. Or maybe oysteine would know? Let me rope him in.",
+      "parentUuid": "f5805ac3_76540719",
+      "revId": "22a542a09263fa14f8c09b8719a4ef2b1a39dca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
