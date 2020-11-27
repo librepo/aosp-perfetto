@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb32bce_ed9bb724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1808060
+      },
+      "writtenOn": "2020-11-27T16:14:07Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Verified+1 Presubmit-Ready+1\n\u003e \n\u003e This change is ready for review.\n\n",
+      "revId": "d585eaad01b1cf080b411d20e3185ff61084dc50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
