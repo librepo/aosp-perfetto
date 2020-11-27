@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5805ac3_76540719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-11-27T14:16:22Z",
+      "side": 1,
+      "message": "I\u0027m OOO until the 7th so I can take a look then but I think we can (and need to) simplify the query quite a bit more to get the performance improvements.",
+      "revId": "22a542a09263fa14f8c09b8719a4ef2b1a39dca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
