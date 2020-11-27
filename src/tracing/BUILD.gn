@@ -99,6 +99,7 @@ source_set("client_api_without_backends") {
     "../../include/perfetto/tracing",
   ]
   sources = [
+    "console_interceptor.cc",
     "data_source.cc",
     "debug_annotation.cc",
     "event_context.cc",
