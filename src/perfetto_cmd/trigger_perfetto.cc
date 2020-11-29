@@ -40,7 +40,7 @@ Usage: %s TRIGGER...
 
 int __attribute__((visibility("default")))
 TriggerPerfettoMain(int argc, char** argv) {
-  static const struct option long_options[] = {
+  static const option long_options[] = {
       {"help", no_argument, nullptr, 'h'}, {nullptr, 0, nullptr, 0}};
 
   int option_index = 0;

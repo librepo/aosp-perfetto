@@ -29,6 +29,12 @@ _buildtools_visibility = [
   "../gn/standalone:*",
 ]
 
+if (is_win) {
+  _isystem = "-I"
+} else {
+  _isystem = "-isystem"
+}
+
 # Used to suppress warnings coming from googletest macros expansions.
 # These suppressions apply both to gtest/gmock haders and to perfetto's
 # test translation units. See test/gtest_and_gmock.h for the subset of
@@ -62,18 +68,18 @@ config("libunwindstack_config") {
     # Using -isystem instead of include_dirs (-I), so we don't need to suppress
     # warnings coming from libunwindstack headers. Doing so would mask warnings
     # in our own code.
-    "-isystem",
+    _isystem,
     rebase_path("android-unwinding/libunwindstack/include", root_build_dir),
-    "-isystem",
+    _isystem,
     rebase_path("android-libprocinfo/include", root_build_dir),
-    "-isystem",
+    _isystem,
     rebase_path("android-libbase/include", root_build_dir),
-    "-isystem",
+    _isystem,
     rebase_path("android-core/demangle/include", root_build_dir),
   ]
   if (is_android) {
     cflags += [
-      "-isystem",
+      _isystem,
       rebase_path("bionic/libc/include", root_build_dir),
     ]
   }
@@ -139,6 +145,11 @@ config("protobuf_config") {
     ]
   } else {  # implies gcc
     cflags = [ "-Wno-return-type" ]
+  }
+  if (is_win) {
+    cflags += [
+      "-Wno-inconsistent-missing-override",
+    ]
   }
 }
 
@@ -219,7 +230,10 @@ source_set("protobuf_lite") {
     "protobuf/src/google/protobuf/wire_format_lite.cc",
     "protobuf/src/google/protobuf/wire_format_lite.h",
   ]
-  configs -= [ "//gn/standalone:extra_warnings" ]
+  configs -= [
+    "//gn/standalone:extra_warnings",
+    "//gn/standalone:win32_lean_and_mean",
+  ]
   configs += [ ":protobuf_config" ]
   public_configs = [ "//gn:protobuf_gen_config" ]
   deps = [ "//gn:default_deps" ]
@@ -347,7 +361,10 @@ source_set("protobuf_full") {
     "protobuf/src/google/protobuf/wrappers.pb.cc",
     "protobuf/src/google/protobuf/wrappers.pb.h",
   ]
-  configs -= [ "//gn/standalone:extra_warnings" ]
+  configs -= [
+    "//gn/standalone:extra_warnings",
+    "//gn/standalone:win32_lean_and_mean",
+  ]
   configs += [ ":protobuf_config" ]
   public_configs = [ "//gn:protobuf_gen_config" ]
 }
@@ -526,7 +543,10 @@ source_set("protoc_lib") {
     "protobuf/src/google/protobuf/compiler/zip_writer.cc",
     "protobuf/src/google/protobuf/compiler/zip_writer.h",
   ]
-  configs -= [ "//gn/standalone:extra_warnings" ]
+  configs -= [
+    "//gn/standalone:extra_warnings",
+    "//gn/standalone:win32_lean_and_mean",
+  ]
   configs += [ ":protobuf_config" ]
   public_configs = [ "//gn:protobuf_gen_config" ]
 }
@@ -539,7 +559,10 @@ if (current_toolchain == host_toolchain) {
       "//gn:default_deps",
     ]
     sources = [ "protobuf/src/google/protobuf/compiler/main.cc" ]
-    configs -= [ "//gn/standalone:extra_warnings" ]
+    configs -= [
+      "//gn/standalone:extra_warnings",
+      "//gn/standalone:win32_lean_and_mean",
+    ]
   }
 }  # host_toolchain
 
@@ -553,9 +576,11 @@ if (use_custom_libcxx) {
       "_LIBCPP_OVERRIDABLE_FUNC_VIS=__attribute__((__visibility__(\"default\")))",
     ]
     cflags = [
-      "-fPIC",
       "-fstrict-aliasing",
     ]
+    if (!is_win) {
+      # cflags += [ "-fPIC" ]
+    }
   }
 
   source_set("libunwind") {
@@ -890,26 +915,32 @@ source_set("lzma") {
 source_set("zlib") {
   visibility = _buildtools_visibility
   sources = [
-    "zlib/src/adler32.c",
-    "zlib/src/compress.c",
-    "zlib/src/crc32.c",
-    "zlib/src/deflate.c",
-    "zlib/src/gzclose.c",
-    "zlib/src/gzlib.c",
-    "zlib/src/gzread.c",
-    "zlib/src/gzwrite.c",
-    "zlib/src/infback.c",
-    "zlib/src/inffast.c",
-    "zlib/src/inflate.c",
-    "zlib/src/inftrees.c",
-    "zlib/src/trees.c",
-    "zlib/src/uncompr.c",
-    "zlib/src/zutil.c",
+    "zlib/adler32.c",
+    "zlib/compress.c",
+    "zlib/crc32.c",
+    "zlib/cpu_features.c",
+    "zlib/deflate.c",
+    "zlib/gzclose.c",
+    "zlib/gzlib.c",
+    "zlib/gzread.c",
+    "zlib/gzwrite.c",
+    "zlib/infback.c",
+    "zlib/inffast.c",
+    "zlib/inflate.c",
+    "zlib/inftrees.c",
+    "zlib/trees.c",
+    "zlib/uncompr.c",
+    "zlib/zutil.c",
   ]
   configs -= [ "//gn/standalone:extra_warnings" ]
   cflags = []
   public_configs = [ ":zlib_config" ]
   deps = [ "//gn:default_deps" ]
+  # TODO(primiano): look into ADLER32_SIMD_SSSE3 ?
+  if (is_win) {
+    cflags += [ "-Wno-deprecated-declarations", "-Wno-microsoft-include" ]
+    defines = [ "X86_WINDOWS" ]
+  }
 }
 
 config("zlib_config") {
@@ -919,8 +950,8 @@ config("zlib_config") {
     # Using -isystem instead of include_dirs (-I), so we don't need to suppress
     # warnings coming from third-party headers. Doing so would mask warnings in
     # our own code.
-    "-isystem",
-    rebase_path("zlib/src", root_build_dir),
+    _isystem,
+    rebase_path("zlib", root_build_dir),
   ]
 }
 
@@ -993,7 +1024,7 @@ source_set("libunwindstack") {
 config("bionic_kernel_uapi_headers") {
   visibility = _buildtools_visibility
   cflags = [
-    "-isystem",
+    _isystem,
     rebase_path("bionic/libc/kernel", root_build_dir),
   ]
 }
@@ -1006,7 +1037,7 @@ config("jsoncpp_config") {
     # Using -isystem instead of include_dirs (-I), so we don't need to suppress
     # warnings coming from third-party headers. Doing so would mask warnings in
     # our own code.
-    "-isystem",
+    _isystem,
     rebase_path("jsoncpp/include", root_build_dir),
   ]
 }
@@ -1029,7 +1060,7 @@ config("linenoise_config") {
     # Using -isystem instead of include_dirs (-I), so we don't need to suppress
     # warnings coming from third-party headers. Doing so would mask warnings in
     # our own code.
-    "-isystem",
+    _isystem,
     rebase_path("linenoise", root_build_dir),
   ]
 }

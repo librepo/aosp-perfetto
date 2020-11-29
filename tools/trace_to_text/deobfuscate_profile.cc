@@ -28,22 +28,18 @@ namespace trace_to_text {
 namespace {
 
 bool ParseFile(profiling::ProguardParser* p, FILE* f) {
-  std::vector<std::string> lines;
   size_t n = 0;
-  char* line = nullptr;
-  ssize_t rd = 0;
   bool success = true;
   do {
-    rd = getline(&line, &n, f);
-    // Do not read empty line that terminates the output.
-    if (rd > 1) {
-      // Remove newline character.
-      PERFETTO_DCHECK(line[rd - 1] == '\n');
-      line[rd - 1] = '\0';
+    char* line = nullptr;
+    fscanf(f, "%ms\n", &line);
+    if (line) {
       success = p->AddLine(line);
+      free(line);
+    } else {
+      success = false;
     }
-  } while (rd > 1 && success);
-  free(line);
+  } while (success);
   return success;
 }
 }  // namespace

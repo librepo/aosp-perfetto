@@ -121,7 +121,6 @@ template("protozero_library") {
 template("protozero_cpp_library") {
   proto_library(target_name) {
     perfetto_root_path = invoker.perfetto_root_path
-
     generate_cc = false
     generate_python = false
     generator_plugin_label =

@@ -77,7 +77,7 @@ ssize_t WriteAll(int fd, const void* buf, size_t count) {
   size_t written = 0;
   while (written < count) {
     ssize_t wr = PERFETTO_EINTR(
-        write(fd, static_cast<const char*>(buf) + written, count - written));
+        write(fd, static_cast<const char*>(buf) + written, static_cast<uint32_t>(count - written)));
     if (wr == 0)
       break;
     if (wr < 0)

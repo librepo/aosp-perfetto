@@ -70,6 +70,8 @@ if (!defined(is_nacl)) {
   is_nacl = false
 }
 
+perfetto_enable_wasm = host_os != "win"
+
 declare_args() {
   # The Android blueprint file generator set this to true (as well as
   # is_perfetto_build_generator). This is just about being built in the
@@ -133,13 +135,13 @@ if (build_with_chromium) {
 declare_args() {
   # Platform-wide tracing executables (traced, traced_probes, perfetto_cmd).
   enable_perfetto_platform_services =
-      perfetto_build_standalone || perfetto_build_with_android
+      (perfetto_build_standalone && !is_win) || perfetto_build_with_android
 
   # Allow the embedder to use the IPC layer. In turn this allows to use the
   # system backend in the client library.
   # This includes building things that rely on POSIX sockets, this places
   # limitations on the supported operating systems.
-  enable_perfetto_ipc = !is_win && !is_fuchsia && !is_nacl &&
+  enable_perfetto_ipc = !is_fuchsia && !is_nacl && !is_win &&
                         (perfetto_build_standalone ||
                          perfetto_build_with_android || build_with_chromium)
 
@@ -181,9 +183,9 @@ declare_args() {
                               build_with_chromium || perfetto_build_with_android
 
   enable_perfetto_integration_tests =
-      perfetto_build_standalone || perfetto_build_with_android
+      (perfetto_build_standalone && !is_win) || perfetto_build_with_android
 
-  enable_perfetto_benchmarks = perfetto_build_standalone
+  enable_perfetto_benchmarks = perfetto_build_standalone && !is_win
 
   enable_perfetto_fuzzers =
       perfetto_build_standalone && defined(is_fuzzer) && is_fuzzer
@@ -209,7 +211,7 @@ declare_args() {
   # the stack and prints the stack trace on stderr. Requires a dependency on
   # libbacktrace when enabled.
   enable_perfetto_stderr_crash_dump =
-      is_debug && perfetto_build_standalone && !is_wasm
+      is_debug && perfetto_build_standalone && !is_wasm && !is_win
 }
 
 declare_args() {
@@ -239,7 +241,7 @@ declare_args() {
   # Enables httpd RPC support in the trace processor.
   # Further per-OS conditionals are applied in gn/BUILD.gn.
   enable_perfetto_trace_processor_httpd =
-      enable_perfetto_trace_processor && perfetto_build_standalone
+      (enable_perfetto_trace_processor && !is_win) && perfetto_build_standalone
 
   # Enables Zlib support. This is used both by the "perfetto" cmdline client
   # (for compressing traces) and by trace processor (for compressed traces).
@@ -254,7 +256,7 @@ declare_args() {
 
   # Allows to build the UI (TypeScript/ HTML / WASM)
   enable_perfetto_ui =
-      perfetto_build_standalone && enable_perfetto_trace_processor_sqlite
+      perfetto_build_standalone && enable_perfetto_trace_processor_sqlite && perfetto_enable_wasm
 
   # Skip buildtools dependency checks (needed for ChromeOS).
   skip_buildtools_check = false
@@ -283,9 +285,6 @@ assert(!build_with_chromium || perfetto_build_with_embedder)
 # If |perfetto_build_with_android| is true then also
 # |is_perfetto_build_generator| must be true.
 assert(!perfetto_build_with_android || is_perfetto_build_generator)
-
-# The IPC layer based on UNIX sockets can't be built on Win.
-assert(!enable_perfetto_ipc || !is_win)
 
 # We should never end up in a state where is_perfetto_embedder=true but
 # perfetto_build_with_embedder=false.
