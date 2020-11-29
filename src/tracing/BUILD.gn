@@ -60,6 +60,10 @@ if (is_linux || is_mac || is_android) {
     ]
     sources = [ "platform_posix.cc" ]
   }
+} else {
+  group("platform_posix") {
+    # TODO(primiano): remove this once Windows support improves.
+  }
 }
 
 # Fake platform that allows buiding the client lib on all OSes. You can only use

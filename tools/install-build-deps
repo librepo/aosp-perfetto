@@ -54,6 +54,11 @@ BUILD_DEPS_HOST = [
         'https://storage.googleapis.com/perfetto/gn-linux64-1695-83dad00a',
         '4f589364153f182b05cd845e93407489d6ce8acc03290c897928a7bd22b20cce',
         'linux'),
+    # Dependency(
+    #     'buildtools/win/gn.zip',
+    #     'https://chrome-infra-packages.appspot.com/dl/gn/gn/windows-amd64/+/git_revision:53d92014bf94c3893886470a1c7c1289f8818db0',
+    #     '76d9220f64534502ddbf8d1f8509a23256d2a2abc1e1f8541753d83da546d29f',
+    #     'windows'),
 
     # clang-format
     # From https://chromium.googlesource.com/chromium/src/buildtools/+/refs/heads/master/mac/clang-format.sha1
@@ -187,7 +192,7 @@ BUILD_DEPS_HOST = [
                '7851dce6f4ca17f5caa1c93a4e0a45686b1d56c3', 'all'),
     Dependency('buildtools/zlib',
                'https://android.googlesource.com/platform/external/zlib.git',
-               'dfa0646a03b4e1707469e04dc931b09774968fe6', 'all'),
+               '5c85a2da4c13eda07f69d81a1579a5afddd35f59', 'all'),
     Dependency('buildtools/bionic',
                'https://android.googlesource.com/platform/bionic.git',
                'a60488109cda997dfd83832731c8527feaa2825e', 'all'),
@@ -343,6 +348,7 @@ def CheckoutGitRepo(path, git_url, revision, check_only):
     return False
   if check_only:
     return True
+  path = path.replace('/', os.sep)
   if os.path.exists(path):
     shutil.rmtree(path)
   MkdirRecursive(path)

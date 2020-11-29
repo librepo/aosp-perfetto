@@ -270,13 +270,23 @@ config("protobuf_gen_config") {
   ]
 
   if (!perfetto_use_system_protobuf) {
+    if (is_win) {
+      _isystem = "-I"
+    } else {
+      _isystem = "-isystem"
+    }
+
     cflags += [
       # Using -isystem instead of include_dirs (-I), so we don't need to
       # suppress warnings coming from libprotobuf headers. Doing so would mask
       # warnings in our own code.
-      "-isystem",
+      _isystem,
       rebase_path("../buildtools/protobuf/src", root_build_dir),
     ]
+
+    if (is_clang && is_win) {
+      cflags += [ "-Wno-microsoft-unqualified-friend" ]
+   }
   }
 }
 
