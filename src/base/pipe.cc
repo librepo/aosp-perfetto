@@ -14,13 +14,14 @@
  * limitations under the License.
  */
 
-#include "perfetto/base/build_config.h"
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-
 #include "perfetto/ext/base/pipe.h"
 
+#include "perfetto/base/build_config.h"
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <sys/types.h>
 #include <unistd.h>
+#endif
 
 #include "perfetto/base/logging.h"
 
@@ -30,6 +31,8 @@ namespace base {
 Pipe::Pipe() = default;
 Pipe::Pipe(Pipe&&) noexcept = default;
 Pipe& Pipe::operator=(Pipe&&) = default;
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 Pipe Pipe::Create(Flags flags) {
   int fds[2];
@@ -55,7 +58,8 @@ Pipe Pipe::Create(Flags flags) {
   return p;
 }
 
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 }  // namespace base
 }  // namespace perfetto
 
-#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
