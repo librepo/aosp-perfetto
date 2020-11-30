@@ -46,22 +46,23 @@ void InterceptorTraceWriter::Flush(std::function<void()> callback) {
       bytes_written_ += static_cast<uint64_t>(args.packet_data.size);
       packet_callback_(std::move(args));
     } else {
-      // Fallback: stitch to together multiple slices.
-      size_t total_size = 0u;
+      // Fallback: stitch together multiple slices.
+      size_t stitched_size = 0u;
       for (size_t i = 0; i < slices.size(); i++)
-        total_size += slices[i].size();
+        stitched_size += slices[i].size();
 
-      std::unique_ptr<uint8_t[]> stitched_data(new uint8_t[total_size]);
+      std::unique_ptr<uint8_t[]> stitched_data(new uint8_t[stitched_size]);
       uint8_t* write_ptr = stitched_data.get();
-      for (size_t i = 0; i < slices.size(); i++) {
-        auto slice_range = slices[i].GetUsedRange();
+      for (const auto& slice : slices) {
+        auto slice_range = slice.GetUsedRange();
         size_t range_size =
             static_cast<size_t>(slice_range.end - slice_range.begin);
         memcpy(write_ptr, slice_range.begin, range_size);
         write_ptr += range_size;
       }
-      args.packet_data = protozero::ConstBytes{stitched_data.get(), total_size};
-      bytes_written_ += static_cast<uint64_t>(total_size);
+      args.packet_data =
+          protozero::ConstBytes{stitched_data.get(), stitched_size};
+      bytes_written_ += static_cast<uint64_t>(stitched_size);
       packet_callback_(std::move(args));
     }
     cur_packet_.Reset();

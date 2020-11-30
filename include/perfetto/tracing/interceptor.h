@@ -40,7 +40,7 @@
 //   // below for how to safely access shared interceptor data from here.
 //   static void OnTracePacket(InterceptorContext context) {
 //     perfetto::protos::pbzero::TracePacket::Decoder packet(
-//         context.packet_data.data, .packet_data.size);
+//         context.packet_data.data, context.packet_data.size);
 //     // ... Write |packet| to the desired destination ...
 //   }
 // };
@@ -117,6 +117,7 @@
 //          : public perfetto::InterceptorBase::ThreadLocalState {
 //        ThreadLocalState(ThreadLocalStateArgs&) override = default;
 //        ~ThreadLocalState() override = default;
+//
 //        std::map<size_t, std::string> event_names;
 //      };
 //    };
@@ -134,9 +135,7 @@
 //          tls.event_names.clear();
 //        }
 //        for (const auto& entry : parsed_packet.interned_data().event_names())
-//        {
 //          tls.event_names[entry.iid()] = entry.name();
-//        }
 //
 //        // Looking up interned data.
 //        if (parsed_packet.has_track_event()) {
@@ -251,6 +250,8 @@ class PERFETTO_EXPORT Interceptor : public InterceptorBase {
    public:
     ~ThreadLocalStateArgs() = default;
 
+    // Return a locked reference to the interceptor session. The session object
+    // will remain valid as long as the returned handle is in scope.
     LockedHandle<InterceptorType> GetInterceptorLocked() {
       auto* internal_state = static_state_->TryGet(data_source_instance_index_);
       if (!internal_state)
