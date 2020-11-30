@@ -14,18 +14,22 @@
  * limitations under the License.
  */
 
-#include "perfetto/base/build_config.h"
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-
 #include "perfetto/ext/base/temp_file.h"
 
+#include "perfetto/base/build_config.h"
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <stdlib.h>
 #include <unistd.h>
+#endif
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 
 namespace perfetto {
 namespace base {
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 std::string GetSysTempDir() {
   const char* tmpdir = getenv("TMPDIR");
@@ -91,7 +95,22 @@ TempDir::~TempDir() {
   PERFETTO_CHECK(rmdir(path_.c_str()) == 0);
 }
 
+#else
+
+TempFile::TempFile(TempFile&&) noexcept = default;
+TempFile& TempFile::operator=(TempFile&&) = default;
+TempFile::~TempFile() = default;
+
+TempFile TempFile::CreateUnlinked() {
+  PERFETTO_FATAL("TempFile not supported on Windows");
+}
+
+TempFile TempFile::Create() {
+  PERFETTO_FATAL("TempFile not supported on Windows");
+}
+
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 }  // namespace base
 }  // namespace perfetto
 
-#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

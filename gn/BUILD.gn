@@ -115,6 +115,9 @@ group("default_deps") {
     if (is_android) {
       public_deps += [ "//gn/standalone:check_build_deps_android" ]
     }
+    if (is_win) {
+      public_deps += [ "//src/third_party_getopt" ]
+    }
   }
 }
 

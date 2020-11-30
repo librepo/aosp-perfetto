@@ -104,7 +104,11 @@ set_defaults("executable") {
   configs += [ "//gn/standalone:android_liblog" ]
 }
 
-_default_toolchain = "//gn/standalone/toolchain:gcc_like"
+if (is_win) {
+  _default_toolchain = "//gn/standalone/toolchain:msvc"
+} else {
+  _default_toolchain = "//gn/standalone/toolchain:gcc_like"
+}
 set_default_toolchain(_default_toolchain)
 
 if (is_cross_compiling) {

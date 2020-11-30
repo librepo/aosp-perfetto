@@ -41,4 +41,6 @@ if (is_linux_host) {
 
   # _mac_toolchain_dirs[0] contains the mac toolchain dir.
   mac_clangrt_dir = _mac_toolchain_dirs[1]
+} else if (host_os == "win" && is_clang && !is_system_compiler) {
+  # TODO here
 }
