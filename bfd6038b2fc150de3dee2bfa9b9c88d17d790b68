@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978db476_c5d96fd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "Looks good, but makes me wish we had a good way to test this :\\ I seem to recall there being some golden diff tests for trace processor, but I can\u0027t seem to find them now.\n\nJust one overall question below about pairing begin/end events.\n\nAlso, +Stephen for an opinion on whether we should use flow events[1] here instead of gluing together the slices like this. I think this works too, but maybe there\u0027s an opportunity to reuse queries somehow.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:/third_party/perfetto/src/trace_processor/metrics/chrome/scroll_flow_event.sql",
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5942ce7e_5dfda859",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "will even appear?",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 37
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ecba93_3517525e",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "Mind adding pointer events here too? https://source.chromium.org/chromium/chromium/src/+/master:third_party/blink/public/mojom/input/input_event.mojom;drc\u003d10a556eaed00284ab35e04693c71874618fb61fe;l\u003d133\n\nI think the down/up correspond to begin/end here with a separate one for cancellation.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2076b524_71fd7c06",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it\u0027s necessary to do the begin/end pairing like this, or could we rely on the fact that there\u0027s a GestureScrollUpdate for each frame during the scroll and glue them together? I think the same applies for all other gestures too.",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425cdfe7_78e3c698",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "Should we just talk about input events rather than touch events here and below since scroll covers mouse wheel scrolling too?",
+      "range": {
+        "startLine": 224,
+        "startChar": 60,
+        "endLine": 224,
+        "endChar": 65
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5933129_c9955634",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T12:28:21Z",
+      "side": 1,
+      "message": "This is just a cosmetic clean-up, right? There\u0027s no algorithmic reason why we\u0027d need this? Just curious.",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 434,
+        "endChar": 37
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
