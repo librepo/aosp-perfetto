@@ -130,15 +130,19 @@ config("protobuf_config") {
   configs = [ "//gn:protobuf_gen_config" ]
 
   defines = [ "HAVE_PTHREAD=1" ]
+  cflags = []
   if (is_clang) {
-    cflags = [
+    cflags += [
       "-Wno-unknown-warning-option",
       "-Wno-enum-compare-switch",
       "-Wno-user-defined-warnings",
       "-Wno-tautological-constant-compare",
     ]
   } else {  # implies gcc
-    cflags = [ "-Wno-return-type" ]
+    cflags += [ "-Wno-return-type" ]
+  }
+  if (is_win) {
+    cflags += [ "/W0" ]
   }
 }
 

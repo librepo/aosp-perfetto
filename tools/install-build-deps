@@ -471,7 +471,7 @@ def Main():
         logging.fatal('SHA-256 mismatch for {} expected {} was {}'.format(
             download_path, dep.checksum, actual_checksum))
         return 1
-      os.rename(download_path, local_path)
+      shutil.move(download_path, local_path)
       if 'nodejs' in dep.target_folder:
         nodejs_updated = True
 

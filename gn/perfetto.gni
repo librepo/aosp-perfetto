@@ -266,7 +266,7 @@ declare_args() {
 }
 
 if (is_win) {
-  perfetto_isystem_cflag = "/external:I"
+  perfetto_isystem_cflag = "/I"
 } else {
   perfetto_isystem_cflag = "-isystem"
 }

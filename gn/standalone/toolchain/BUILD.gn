@@ -49,7 +49,7 @@ declare_args() {
 #    This is used by OSSFuzz and CrOS ebuilds.
 
 # _llvm_win_path = "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\Llvm\x64\bin"
-_llvm_win_path = "D:\Progetti\perfetto\buildtools\clang\bin"
+_llvm_win_path = rebase_path("//buildtools/clang/bin", root_build_dir)
 
 declare_args() {
   sysroot = ""
@@ -347,36 +347,14 @@ toolchain("msvc") {
   lib_switch = ""
   lib_dir_switch = "/LIBPATH:"
 
-  clang_win = "D:\Progetti\perfetto\buildtools\clang"
-  bin = "TODO"
-  link_pool_depth = -1
-
-  # bin = "$win_vc/Tools/MSVC/$win_toolchain_version/bin/HostX64/$target_cpu"
-
-  env_setup = ""
-
-  if (clang_win != "") {
-    cl = "\"$clang_win/bin/clang-cl.exe\""
-    lib = "\"$clang_win/bin/lld-link.exe\" /lib"
-    link = "\"$clang_win/bin/lld-link.exe\""
-  } else {
-    cl = "\"$bin/cl.exe\""
-    lib = "\"$bin/lib.exe\""
-    link = "\"$bin/link.exe\""
-  }
-
-  tool("asm") {
-    _ml = "ml64"
-    command = "$env_setup \"$bin/$_ml.exe\" {{asmflags}} /nologo /c /Fo {{output}} {{source}}"
-    outputs =
-        [ "{{source_out_dir}}/{{target_output_name}}.{{source_name_part}}.obj" ]
-    description = "assemble {{source}}"
-  }
+  sys_lib_flags = "/LIBPATH:\"C:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Tools\\MSVC\\14.28.29333\\lib\\x64\" "  # TODO
+  sys_lib_flags += "/LIBPATH:\"C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.19041.0\\ucrt\\x64\" "
+  sys_lib_flags += "/LIBPATH:\"C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.19041.0\\um\\x64\" "
 
   tool("cc") {
     precompiled_header_type = "msvc"
     pdbname = "{{target_out_dir}}/{{label_name}}_c.pdb"
-    command = "$env_setup $cc_wrapper $cl /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} /c {{source}} /Fo{{output}} /Fd\"$pdbname\""
+    command = "$cc_wrapper $cc /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_c}} /c {{source}} /Fo{{output}} /Fd\"$pdbname\""
     depsformat = "msvc"
     outputs =
         [ "{{source_out_dir}}/{{target_output_name}}.{{source_name_part}}.obj" ]
@@ -386,7 +364,7 @@ toolchain("msvc") {
   tool("cxx") {
     precompiled_header_type = "msvc"
     pdbname = "{{target_out_dir}}/{{label_name}}_c.pdb"
-    command = "$env_setup $cc_wrapper $cl /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_cc}} /c {{source}} /Fo{{output}} /Fd\"$pdbname\""
+    command = "$cc_wrapper $cxx /nologo /showIncludes /FC {{defines}} {{include_dirs}} {{cflags}} {{cflags_cc}} /c {{source}} /Fo{{output}} /Fd\"$pdbname\""
     depsformat = "msvc"
     outputs =
         [ "{{source_out_dir}}/{{target_output_name}}.{{source_name_part}}.obj" ]
@@ -395,7 +373,7 @@ toolchain("msvc") {
 
   tool("alink") {
     rspfile = "{{output}}.rsp"
-    command = "$env_setup $lib /nologo /ignore:4221 {{arflags}} /OUT:{{output}} @$rspfile"
+    command = "$linker /lib /nologo /ignore:4221 {{arflags}} /OUT:{{output}} @$rspfile"
     outputs = [
       # Ignore {{output_extension}} and always use .lib, there's no reason to
       # allow targets to override this extension on Windows.
@@ -407,9 +385,6 @@ toolchain("msvc") {
     # inputs_newline works around a fixed per-line buffer size in the linker.
     rspfile_content = "{{inputs_newline}}"
     description = "link {{output}}"
-    if (0 <= link_pool_depth) {
-      pool = ":link_pool($default_toolchain)"
-    }
   }
 
   tool("solink") {
@@ -418,7 +393,7 @@ toolchain("msvc") {
     pdbname = "${dllname}.pdb"
     rspfile = "${dllname}.rsp"
 
-    command = "$env_setup $link /nologo /IMPLIB:$libname /DLL /OUT:$dllname /PDB:$pdbname @$rspfile"
+    command = "$linker /nologo /IMPLIB:$libname ${sys_lib_flags} /DLL /OUT:$dllname /PDB:$pdbname @$rspfile"
     outputs = [
       dllname,
       libname,
@@ -440,9 +415,6 @@ toolchain("msvc") {
     # inputs_newline works around a fixed per-line buffer size in the linker.
     rspfile_content = "{{inputs_newline}} {{libs}} {{solibs}} {{ldflags}}"
     description = "link {{output}}"
-    if (0 <= link_pool_depth) {
-      pool = ":link_pool($default_toolchain)"
-    }
   }
 
   tool("link") {
@@ -450,7 +422,7 @@ toolchain("msvc") {
     pdbname = "$exename.pdb"
     rspfile = "$exename.rsp"
 
-    command = "$env_setup $link /nologo /OUT:$exename /PDB:$pdbname @$rspfile"
+    command = "$linker /nologo /OUT:$exename ${sys_lib_flags} /PDB:$pdbname @$rspfile"
     default_output_extension = ".exe"
     default_output_dir = "{{root_out_dir}}"
     outputs = [ exename ]
@@ -458,9 +430,6 @@ toolchain("msvc") {
     # inputs_newline works around a fixed per-line buffer size in the linker.
     rspfile_content = "{{inputs_newline}} {{libs}} {{solibs}} {{ldflags}}"
     description = "link {{output}}"
-    if (0 <= link_pool_depth) {
-      pool = ":link_pool($default_toolchain)"
-    }
   }
 
   tool("stamp") {
@@ -469,8 +438,6 @@ toolchain("msvc") {
   }
 
   tool("copy") {
-    # cp_py = rebase_path("../cp.py")
-    # command = "$shell python \"$cp_py\" {{source}} {{output}}"
     command = "cp {{source}} {{output}}"
     description = "copy {{source}} {{output}}"
   }
