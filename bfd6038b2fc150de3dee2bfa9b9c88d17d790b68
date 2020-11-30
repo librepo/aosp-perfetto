@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65449f2b_767da029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "I\u0027ll work on adding some basic tests now",
+      "parentUuid": "978db476_c5d96fd2",
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5942ce7e_5dfda859",
         "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-30T12:28:21Z",
       "side": 1,
       "message": "will even appear?",
+      "range": {
+        "startLine": 182,
+        "startChar": 21,
+        "endLine": 182,
+        "endChar": 37
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86bb8657_4f9b0459",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5942ce7e_5dfda859",
       "range": {
         "startLine": 182,
         "startChar": 21,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2a55b9_0296fb9e",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "Done. I\u0027ll make a note to look into the keyboard ones as well.",
+      "parentUuid": "85ecba93_3517525e",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2076b524_71fd7c06",
@@ -77,6 +143,30 @@
       "writtenOn": "2020-11-30T12:28:21Z",
       "side": 1,
       "message": "I\u0027m wondering if it\u0027s necessary to do the begin/end pairing like this, or could we rely on the fact that there\u0027s a GestureScrollUpdate for each frame during the scroll and glue them together? I think the same applies for all other gestures too.",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1450d4_430cf358",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "The gesture scroll event will happen periodically, but if the user\u0027s finger pauses then there won\u0027t be any events.\n\nBefore I added these paired events I saw back and forth between animation and response that you now don\u0027t see as much. You could potentially eliminate that by blurring the response time slice boundaries by adding say 20-50ms either side, but with this I don\u0027t think that\u0027s necessary.",
+      "parentUuid": "2076b524_71fd7c06",
       "range": {
         "startLine": 208,
         "startChar": 18,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0019af58_23c8b0b3",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "Good point. Renamed lots of stuff to input.",
+      "parentUuid": "425cdfe7_78e3c698",
+      "range": {
+        "startLine": 224,
+        "startChar": 60,
+        "endLine": 224,
+        "endChar": 65
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5933129_c9955634",
@@ -123,6 +237,30 @@
       "writtenOn": "2020-11-30T12:28:21Z",
       "side": 1,
       "message": "This is just a cosmetic clean-up, right? There\u0027s no algorithmic reason why we\u0027d need this? Just curious.",
+      "range": {
+        "startLine": 434,
+        "startChar": 3,
+        "endLine": 434,
+        "endChar": 37
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a08c29_31edbbc0",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-11-30T18:50:59Z",
+      "side": 1,
+      "message": "Yes it\u0027s cosmetic. In terms of the metrics, you should get the same power numbers, but when visualising the results it makes it easier to see what\u0027s happening if the slices don\u0027t break since then you have more chance of seeing the full word without it being truncated. Especially since perfetto chooses the same colour for response as for load.",
+      "parentUuid": "f5933129_c9955634",
       "range": {
         "startLine": 434,
         "startChar": 3,
