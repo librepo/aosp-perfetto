@@ -22,6 +22,30 @@
       },
       "revId": "42433abb9596f1f471251070f7fd7d135c3e9df0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8997d7a7_835c448c",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-11-30T23:14:05Z",
+      "side": 1,
+      "message": "yep perfetto_fuzzer_test is defined only if is_fuzzer.\nWill add comment in the cl on top given this is the only comment, to avoid waiting an extra day for one roll.\nthanks!",
+      "parentUuid": "0e4c1a2e_109f0593",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "42433abb9596f1f471251070f7fd7d135c3e9df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
