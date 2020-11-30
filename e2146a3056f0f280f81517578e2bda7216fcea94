@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed233df_efa34086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-11-30T18:44:27Z",
+      "side": 1,
+      "message": "Thanks, all addressed!\n\n\u003e 1. maybe we should always expose the stitched buffer rather than the ranges + helper.\n\nYeah, agreed, I don\u0027t see anyone parsing split messages like that (although IIRC we never split short fields over slices like that, but it\u0027d be a brittle thing to depend on anyway.) If we end up needing to feed the non-stitched slices to something, we can always add a fast path for that later.\n \n\u003e 2. we should try to not expose ::protos::gen in public headers and alias them instead (or wrap them).\n\nDone, added an alias.",
+      "revId": "e2146a3056f0f280f81517578e2bda7216fcea94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
