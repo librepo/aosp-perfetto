@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4c1a2e_109f0593",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-11-30T21:03:54Z",
+      "side": 1,
+      "message": "Don\u0027t these fuzzer_tests now refer to \"test_helper\" source set defined down below but it won\u0027t exist if it fails the if conditions below? Should this be wrapped in an if as well? or does perfetto_fuzzer_test already check \"is_fuzzer\" inside the template? In which case maybe add a comment?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "42433abb9596f1f471251070f7fd7d135c3e9df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
