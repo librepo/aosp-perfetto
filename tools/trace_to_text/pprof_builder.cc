@@ -60,10 +60,10 @@ struct View {
 };
 
 void MaybeDemangle(std::string* name) {
-  int ignored;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   char* data = nullptr;
 #else
+  int ignored;
   char* data = abi::__cxa_demangle(name->c_str(), nullptr, nullptr, &ignored);
 #endif
   if (data) {
