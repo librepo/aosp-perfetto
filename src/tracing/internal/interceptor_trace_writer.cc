@@ -48,8 +48,8 @@ void InterceptorTraceWriter::Flush(std::function<void()> callback) {
     } else {
       // Fallback: stitch together multiple slices.
       size_t stitched_size = 0u;
-      for (size_t i = 0; i < slices.size(); i++)
-        stitched_size += slices[i].size();
+      for (const auto& slice : slices)
+        stitched_size += slice.size() - slice.unused_bytes();
 
       std::unique_ptr<uint8_t[]> stitched_data(new uint8_t[stitched_size]);
       uint8_t* write_ptr = stitched_data.get();
