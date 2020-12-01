@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdcb8ad_1193481d",
+        "filename": "src/tracing/internal/interceptor_trace_writer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T17:10:11Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "4b52487b_e14b457c",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1dcdc85_b5bb42db",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-01T16:11:50Z",
       "side": 1,
       "message": "Can we use StitchSlices() from the ScatteredHeapBuffer for the stitching? (and maybe update that to preallocate the correct vector size)",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0571fef_5b7f56d0",
+        "filename": "src/tracing/internal/interceptor_trace_writer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T17:10:11Z",
+      "side": 1,
+      "message": "Ah, somehow I forgot we had this already implemented there. Done :P (Added the prealloc too)",
+      "parentUuid": "e1dcdc85_b5bb42db",
       "range": {
         "startLine": 49,
         "startChar": 19,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccad3dc_388e2f0a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T17:10:11Z",
+      "side": 1,
+      "message": "Agreed -- copied the blocklist over here.",
+      "parentUuid": "3c063210_88be0e49",
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "590e0d42_311bba0b",
@@ -94,6 +160,30 @@
       "writtenOn": "2020-12-01T16:11:50Z",
       "side": 1,
       "message": "nit: test_interceptor? (if we need to reference it in non-test code for the allow-listing of interceptor names)",
+      "range": {
+        "startLine": 3074,
+        "startChar": 17,
+        "endLine": 3074,
+        "endChar": 31
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c3d2ef_b0b3fa14",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T17:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "590e0d42_311bba0b",
       "range": {
         "startLine": 3074,
         "startChar": 17,
