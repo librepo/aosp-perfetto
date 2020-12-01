@@ -201,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cf1f8f_4e36eaf9",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-01T16:56:05Z",
+      "side": 1,
+      "message": "Even if we could get rid of it for gesture scroll events, the real reason this is there is for flings. Flings definitely don\u0027t emit touch events in the middle of the fling. So sequences of fast scrolling involving repeated flings will oscillate between response and animation. Thinking of the way I scroll sometimes I would expect many 0.5-1+s gaps.\n\nIf we need to handle that paired event, then there is very little extra complexity in handling all of them.",
+      "parentUuid": "d05ddbdb_ed4251ed",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "425cdfe7_78e3c698",
