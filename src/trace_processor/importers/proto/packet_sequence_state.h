@@ -190,6 +190,7 @@ class PacketSequenceStateGeneration {
   }
 
   PacketSequenceState* state() const { return state_; }
+  size_t generation_index() const { return generation_index_; }
 
  private:
   friend class PacketSequenceState;

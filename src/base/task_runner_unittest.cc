@@ -14,11 +14,18 @@
  * limitations under the License.
  */
 
+#include "perfetto/base/build_config.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include "perfetto/ext/base/task_runner_windows.h"
+#define TaskRunnerType TaskRunnerWindows
+#else
 #include "perfetto/ext/base/unix_task_runner.h"
+#define TaskRunnerType UnixTaskRunner
+#endif
 
 #include <thread>
 
-#include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/scoped_file.h"
@@ -32,7 +39,7 @@ namespace {
 
 class TaskRunnerTest : public ::testing::Test {
  public:
-  UnixTaskRunner task_runner;
+  TaskRunnerType task_runner;
 };
 
 struct TestPipe : Pipe {
@@ -276,7 +283,7 @@ TEST_F(TaskRunnerTest, RunAgain) {
   EXPECT_EQ(2, counter);
 }
 
-void RepeatingTask(UnixTaskRunner* task_runner) {
+void RepeatingTask(TaskRunnerType* task_runner) {
   task_runner->PostTask(std::bind(&RepeatingTask, task_runner));
 }
 
@@ -289,7 +296,7 @@ TEST_F(TaskRunnerTest, FileDescriptorWatchesNotStarved) {
   task_runner.Run();
 }
 
-void CountdownTask(UnixTaskRunner* task_runner, int* counter) {
+void CountdownTask(TaskRunnerType* task_runner, int* counter) {
   if (!--(*counter)) {
     task_runner->Quit();
     return;
