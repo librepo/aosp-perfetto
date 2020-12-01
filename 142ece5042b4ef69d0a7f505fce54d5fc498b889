@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5a0ac1_9778f3b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:11:50Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b52487b_e14b457c",
+        "filename": "src/tracing/internal/interceptor_trace_writer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:11:50Z",
+      "side": 1,
+      "message": "Should we set packet_sequence_id on this packet from here? (see comment on the console interceptor patch)",
+      "range": {
+        "startLine": 29,
+        "startChar": 40,
+        "endLine": 29,
+        "endChar": 51
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1dcdc85_b5bb42db",
+        "filename": "src/tracing/internal/interceptor_trace_writer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:11:50Z",
+      "side": 1,
+      "message": "Can we use StitchSlices() from the ScatteredHeapBuffer for the stitching? (and maybe update that to preallocate the correct vector size)",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c063210_88be0e49",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:11:50Z",
+      "side": 1,
+      "message": "should we make this defunct for anything but the test interceptor, before we land it? (similar to what you did in the console interceptor patch)",
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590e0d42_311bba0b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 3074,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:11:50Z",
+      "side": 1,
+      "message": "nit: test_interceptor? (if we need to reference it in non-test code for the allow-listing of interceptor names)",
+      "range": {
+        "startLine": 3074,
+        "startChar": 17,
+        "endLine": 3074,
+        "endChar": 31
+      },
+      "revId": "142ece5042b4ef69d0a7f505fce54d5fc498b889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
