@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "test/cts/utils.h"
+#include "test/android_test_utils.h"
 
 #include <stdlib.h>
 #include <sys/system_properties.h>
