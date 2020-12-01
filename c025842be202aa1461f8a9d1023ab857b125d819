@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd3576a_4a48d991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "Quite complex, this \"simple\" interceptor.. but makes sense given the complexity of the trace format 😊",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242c551b_8ba3d406",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "Fancy 😊\n\nIs it OK to hold the lock while you\u0027re writing to the fd though? I guess the buffering might help a bit with this problem, e.g. maybe we could only end up flushing to the fd under lock if the message exceeds the buffer?",
+      "range": {
+        "startLine": 168,
+        "startChar": 7,
+        "endLine": 168,
+        "endChar": 11
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542aeedc_c512e2c4",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "I remember we talked about moving some of this into reusable helpers in the client library, so not every track event interceptor has to rebuild support for (common) incremental data... are you still planning to do this?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efe9fbe_da41120a",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "what if incremental state is cleared in between begin \u0026 end? (same for category_iid)\n\n(maybe it\u0027s good enough, but may be good to call out in a comment that this could happen)",
+      "range": {
+        "startLine": 244,
+        "startChar": 49,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca02745_ec7c243d",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "should we release the lock before we flush? (if we are holding one)",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7d5206_422041fa",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "Maybe: \"In case of buffer overflow, flush to the fd and write to it directly instead.\"\n\n(took a second look before I followed what this was attempting.)",
+      "range": {
+        "startLine": 340,
+        "startChar": 5,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5894a2be_2dc75746",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "bikeshed: UpdateIncrementalState?",
+      "range": {
+        "startLine": 393,
+        "startChar": 25,
+        "endLine": 393,
+        "endChar": 44
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1691df8d_d3c5c5ac",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "I wonder if we should add some way to verify that the packet sequence id isn\u0027t changing. Initially I thought we could just store \u0026 compare the packet_sequence_id from the TracePacket.. but that\u0027s set by the service, so won\u0027t be in the packet ... 😊\n\nI guess we could pass the trace writer\u0027s ID (or object identity). Right now we\u0027d only use it for a DCHECK or similar. But if you wanted to intercept data from an arbitrary data source (which may or may not limit the trace writer\u0027s use to a single thread), you\u0027d have to key the incremental state data by writer ID instead of thread.",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df9d1d6_ec250018",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "should we also clear the defaults?",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae6de69_2ac9d517",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:02:37Z",
+      "side": 1,
+      "message": "The client lib emits these on the correct threads then yes? 😊",
+      "range": {
+        "startLine": 478,
+        "startChar": 70,
+        "endLine": 479,
+        "endChar": 54
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
