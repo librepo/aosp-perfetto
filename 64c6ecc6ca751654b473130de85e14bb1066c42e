@@ -16,6 +16,52 @@
       "message": "I hope I am not breaking anything, but CC +josh just in case ",
       "revId": "64c6ecc6ca751654b473130de85e14bb1066c42e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eac25ec_98f06927",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-01T12:00:01Z",
+      "side": 1,
+      "message": "Does this work on Windows?",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "64c6ecc6ca751654b473130de85e14bb1066c42e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf437f8_72502a95",
+        "filename": "tools/trace_to_text/deobfuscate_profile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-01T12:00:01Z",
+      "side": 1,
+      "message": "We might need to revisit that for large proguard maps.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "64c6ecc6ca751654b473130de85e14bb1066c42e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
