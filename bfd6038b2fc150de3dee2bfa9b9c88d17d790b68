@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05ddbdb_ed4251ed",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T16:30:02Z",
+      "side": 1,
+      "message": "Do you happen to have an example of the back and forth? If the state is constant during longer gestures but oscillates at the ends, maybe that\u0027d still be good enough? The reason I\u0027m asking is that the pairing logic seems to add a lot of complexity here.",
+      "parentUuid": "6f1450d4_430cf358",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "425cdfe7_78e3c698",
