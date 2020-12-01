@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1817303_a51779f3",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Good point -- I think we can drop the lock before flushing. Something to watch out for here is that things that point to data behind self() -- such as |track| -- musn\u0027t escape the scope either.",
+      "parentUuid": "242c551b_8ba3d406",
+      "range": {
+        "startLine": 168,
+        "startChar": 7,
+        "endLine": 168,
+        "endChar": 11
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "542aeedc_c512e2c4",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-01T16:02:37Z",
       "side": 1,
       "message": "I remember we talked about moving some of this into reusable helpers in the client library, so not every track event interceptor has to rebuild support for (common) incremental data... are you still planning to do this?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e30799f_767e2689",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Yeah, given how subtle tracking all this state ended up being, I\u0027ll see if I can add something like a TrackEventInterceptor utility that hides most of the complexity. (Not done yet.)",
+      "parentUuid": "542aeedc_c512e2c4",
       "range": {
         "startLine": 179,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee74b88_88345dfe",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t think of that :) I think we can convert any existing stack frames to non-interned ones when the reset happens to support this.",
+      "parentUuid": "4efe9fbe_da41120a",
+      "range": {
+        "startLine": 244,
+        "startChar": 49,
+        "endLine": 244,
+        "endChar": 57
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca02745_ec7c243d",
@@ -100,6 +172,24 @@
       "writtenOn": "2020-12-01T16:02:37Z",
       "side": 1,
       "message": "should we release the lock before we flush? (if we are holding one)",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ffaae6_82758a79",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca02745_ec7c243d",
       "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844796d5_ed3de810",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Agreed, my version of the comment wasn\u0027t really helping here :)",
+      "parentUuid": "ff7d5206_422041fa",
+      "range": {
+        "startLine": 340,
+        "startChar": 5,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5894a2be_2dc75746",
@@ -140,6 +254,30 @@
       "writtenOn": "2020-12-01T16:02:37Z",
       "side": 1,
       "message": "bikeshed: UpdateIncrementalState?",
+      "range": {
+        "startLine": 393,
+        "startChar": 25,
+        "endLine": 393,
+        "endChar": 44
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54e441e_cac77351",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5894a2be_2dc75746",
       "range": {
         "startLine": 393,
         "startChar": 25,
@@ -185,6 +323,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb08ec4b_9bd69c58",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Right, I don\u0027t think we need to support more than writer sequence per thread. Added setting the sequence id in the base patch and introduced a DCHECK here.",
+      "parentUuid": "59254194_c9da38bf",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df9d1d6_ec250018",
@@ -202,6 +358,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a747c_56eba61b",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df9d1d6_ec250018",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae6de69_2ac9d517",
@@ -215,6 +389,30 @@
       "writtenOn": "2020-12-01T16:02:37Z",
       "side": 1,
       "message": "The client lib emits these on the correct threads then yes? 😊",
+      "range": {
+        "startLine": 478,
+        "startChar": 70,
+        "endLine": 479,
+        "endChar": 54
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb3192b_b531a121",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Right, this works fine with the client library, but if someone writes their events manually through a different thread we\u0027re out of luck here. I don\u0027t think we need to worry about that in practice though.",
+      "parentUuid": "dae6de69_2ac9d517",
       "range": {
         "startLine": 478,
         "startChar": 70,

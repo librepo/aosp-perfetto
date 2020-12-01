@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14aa3d1a_eeadf2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-01T18:37:57Z",
+      "side": 1,
+      "message": "Thanks! Addressed all but the one about extracting the state tracking to a helper.",
+      "revId": "a4737e595dde819b338f3923e4b7f0e7be8f940c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
