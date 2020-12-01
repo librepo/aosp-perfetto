@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e894fc88_065d1cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-01T13:57:37Z",
+      "side": 1,
+      "message": "found some other small things.\nAlso removing a bunch of WIN32_MEAN_AND_LEAN. the real one is WIN32_LEAN_AND_MEAN so these are just placebo.",
+      "revId": "b730b11e1bab3528a75879ab1671dc3d0822577b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
