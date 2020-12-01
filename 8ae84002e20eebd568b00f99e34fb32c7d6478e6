@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe95d6a1_036dc06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T12:52:50Z",
+      "side": 1,
+      "message": "lg % nit. Thanks!",
+      "revId": "8ae84002e20eebd568b00f99e34fb32c7d6478e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32885850_0cbe5923",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T12:52:50Z",
+      "side": 1,
+      "message": "nit: Let\u0027s mention why we do this too, e.g.:\n\n// Shared memory nodes are imported into a fake process with pid 0. Catapult\n// expects them to be associated with one of the real processes of the\n// snapshot, so we choose the first one we can find and replace the pid.",
+      "range": {
+        "startLine": 1461,
+        "startChar": 11,
+        "endLine": 1461,
+        "endChar": 48
+      },
+      "revId": "8ae84002e20eebd568b00f99e34fb32c7d6478e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
