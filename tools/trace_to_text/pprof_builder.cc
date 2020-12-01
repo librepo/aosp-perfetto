@@ -60,6 +60,9 @@ struct View {
 };
 
 void MaybeDemangle(std::string* name) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  char* data = nullptr;
+#else
   int ignored;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   char* data = nullptr;
