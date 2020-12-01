@@ -72,7 +72,7 @@ void EventFd::Notify() {
 #endif
 
   if (ret <= 0 && errno != EAGAIN) {
-    PERFETTO_DFATAL("EventFd::Notify()");
+    PERFETTO_FATAL("EventFd::Notify()");
   }
 }
 
@@ -91,7 +91,7 @@ void EventFd::Clear() {
   ssize_t ret = read(event_handle_.get(), &buffer[0], sizeof(buffer));
 #endif
   if (ret <= 0 && errno != EAGAIN)
-    PERFETTO_DPLOG("EventFd::Clear()");
+    PERFETTO_LOG("EventFd::Clear()");
 }
 
 }  // namespace base

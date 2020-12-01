@@ -164,7 +164,7 @@ inline typename std::make_signed<T>::type ZigZagDecode(T value) {
   using UnsignedType = typename std::make_unsigned<T>::type;
   auto u_value = static_cast<UnsignedType>(value);
   return static_cast<typename std::make_signed<T>::type>(
-      ((u_value >> 1) ^ -(u_value & 1)));
+      ((u_value >> 1) ^ -static_cast<typename std::make_signed<T>::type>(u_value & 1)));
 }
 
 template <typename T>
