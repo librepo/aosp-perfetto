@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e357a86_a014391f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T18:26:01Z",
+      "side": 1,
+      "message": "Should we link to this from somewhere so you can find it on docs.perfetto.dev, e.g. from toc.md or other client lib docs? 😊",
+      "revId": "a04c84bfb67841cc3cd6e8a82b06d9edfe08b520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
