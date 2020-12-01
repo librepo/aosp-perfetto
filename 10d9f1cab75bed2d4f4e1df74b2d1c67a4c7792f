@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "383786af_136084d2",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2020-12-01T19:37:43Z",
+      "side": 1,
+      "message": "typo: ChromeOS",
+      "range": {
+        "startLine": 14,
+        "startChar": 53,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "10d9f1cab75bed2d4f4e1df74b2d1c67a4c7792f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0ea0695_db7d3f09",
         "filename": "CHANGELOG",
         "patchSetId": 1
