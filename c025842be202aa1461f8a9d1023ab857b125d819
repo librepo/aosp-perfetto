@@ -169,6 +169,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59254194_c9da38bf",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-01T16:06:21Z",
+      "side": 1,
+      "message": "Actually maybe the InterceptorTraceWriter could write a custom packet_sequence_id into the packets from within InterceptorTraceWriter::NewTracePacket()?",
+      "parentUuid": "1691df8d_d3c5c5ac",
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3df9d1d6_ec250018",
         "filename": "src/tracing/console_interceptor.cc",
         "patchSetId": 20
