@@ -22,11 +22,23 @@ import("//gn/standalone/wasm.gni")
 hermetic_clang_suppressions = [ "-Wno-c99-designator" ]
 
 config("extra_warnings") {
+  if (is_win) {
   cflags = [
-    "-Wall",
-    "-Wextra",
-    "-Wpedantic",
+    "/W2",
+    "/wd4244",  # conversion from 'float' to 'int', possible loss of data
+    "/wd4267",  # conversion from 'size_t' to 'int', possible loss of data
+    "-Wno-float-equal",
+    "-Wno-documentation-unknown-command",
+    "-Wno-unused-macros",
+    "-Wno-old-style-cast",
   ]
+  } else {
+    cflags = [
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+    ]
+  }
 
   # Disable variadic macro warning as we make extensive use of them in trace
   # processor and client API.
@@ -59,24 +71,44 @@ config("extra_warnings") {
 }
 
 config("no_exceptions") {
-  cflags_cc = [ "-fno-exceptions" ]
+  if (!is_win) {
+    cflags_cc = [ "-fno-exceptions" ]
+  }
 }
 
 config("no_rtti") {
-  cflags_cc = [ "-fno-rtti" ]
+  if (is_win) {
+    cflags_cc = [ "/GR-" ]
+  } else {
+    cflags_cc = [ "-fno-rtti" ]
+  }
 }
 
 config("c++11") {
-  cflags_cc = [ "-std=c++11" ]
+  if (!is_win) {
+    cflags_cc = [ "-std=c++11" ]
+  }
 }
 
 # This is needed to compile libunwindstack.
 config("c++17") {
-  cflags_cc = [ "-std=c++17" ]
+  if (is_win) {
+    cflags_cc = [ "/std:c++17" ]
+  } else {
+    cflags_cc = [ "-std=c++17" ]
+  }
 }
 
 config("visibility_hidden") {
-  cflags = [ "-fvisibility=hidden" ]
+  if (!is_win) {
+    cflags = [ "-fvisibility=hidden" ]
+  }
+}
+
+config("win32_lean_and_mean") {
+  if (is_win) {
+    defines = [ "WIN32_LEAN_AND_MEAN" ]
+  }
 }
 
 config("default") {
@@ -94,22 +126,36 @@ config("default") {
 
   cflags += [
     "-fstrict-aliasing",
-    "-fstack-protector-strong",
-    "-fPIC",
-    "-g",
     "-Wformat",
   ]
+  if (is_win) {
+    cflags += [ "-Wno-deprecated-declarations" ]
+    defines += [
+      "_CRT_SECURE_NO_WARNINGS",  # Disables warnings about sscanf().
+      "_HAS_EXCEPTIONS=0",  # Disables exceptions in MSVC STL.
+      "NOMINMAX",
+    ]
+  } else {
+    cflags += [
+      "-g",
+      "-fPIC",
+      "-fstack-protector-strong",
+    ]
+  }
 
   if (!is_fuzzer) {
-    cflags += [ "-Werror" ]
+    if (is_win) {
+      cflags += [ "/WX" ]
+    } else {
+      cflags += [ "-Werror" ]
+    }
   }
 
   if (is_clang) {
-    cflags += [
-      # Color compiler output, see https://github.com/ninja-build/ninja/wiki/FAQ
-      "-fcolor-diagnostics",
-      "-fdiagnostics-show-template-tree",
-    ]
+    cflags += [ "-fcolor-diagnostics" ]
+    if (!is_win) {
+      cflags += [ "-fdiagnostics-show-template-tree" ]
+    }
   }
 
   if (is_hermetic_clang && is_linux && !is_wasm) {
@@ -152,7 +198,12 @@ config("default") {
   }
 
   if (is_debug) {
-    libs += [ "dl" ]
+    if (is_win) {
+      cflags += [ "/Z7", "-gcodeview-ghash" ]
+      ldflags = [ "/DEBUG:GHASH" ]
+    } else {
+      libs += [ "dl" ]
+    }
   }
 
   if (is_android) {
@@ -207,19 +258,30 @@ config("default") {
 }
 
 config("debug_symbols") {
-  cflags = [ "-O0" ]
+  cflags = []
+  if (!is_win) {
+    cflags = [ "-O0" ]
+  }
   if (is_android || is_linux) {
     cflags += [ "-funwind-tables" ]
   }
 }
 
 config("release") {
-  cflags = [
-    "-fdata-sections",
-    "-ffunction-sections",
-  ]
+  cflags = []
+  if (!is_win) {
+    cflags = [
+      "-fdata-sections",
+      "-ffunction-sections",
+    ]
+  }
   if (is_android) {
     cflags += [ "-O2" ]
+  } else if (is_win) {
+    cflags += [
+      "/O2",
+      "/Zc:inline",
+    ]
   } else if (is_fuzzer) {
     cflags += [ "-O1" ]
   } else {
@@ -227,7 +289,7 @@ config("release") {
   }
   if (is_mac) {
     ldflags = [ "-dead_strip" ]
-  } else {
+  } else if (!is_win) {
     ldflags = [
       "-Wl,--gc-sections",
       "-Wl,--icf=all",

@@ -15,13 +15,18 @@
  */
 
 #include "perfetto/base/build_config.h"
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 #include "perfetto/ext/base/unix_task_runner.h"
 
 #include <errno.h>
 #include <stdlib.h>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <Windows.h>
+#include <synchapi.h>
+#else
 #include <unistd.h>
+#endif
 
 #include <limits>
 
@@ -56,13 +61,20 @@ void UnixTaskRunner::Run() {
       poll_timeout_ms = GetDelayMsToNextTaskLocked();
       UpdateWatchTasksLocked();
     }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    DWORD timeout = poll_timeout_ms >= 0 ?  static_cast<DWORD>(poll_timeout_ms) : INFINITE;
+    DWORD ret = WaitForMultipleObjects(static_cast<DWORD>(poll_fds_.size(), &poll_fds_[0], /*bWaitAll=*/ false, timeout);
+    PostFileDescriptorWatches(ret);
+#else
     int ret = PERFETTO_EINTR(poll(
         &poll_fds_[0], static_cast<nfds_t>(poll_fds_.size()), poll_timeout_ms));
     PERFETTO_CHECK(ret >= 0);
+    PostFileDescriptorWatches();
+#endif
 
     // To avoid starvation we always interleave all types of tasks -- immediate,
     // delayed and file descriptor watches.
-    PostFileDescriptorWatches();
     RunImmediateAndDelayedTask();
   }
 }
@@ -90,8 +102,14 @@ void UnixTaskRunner::UpdateWatchTasksLocked() {
   watch_tasks_changed_ = false;
   poll_fds_.clear();
   for (auto& it : watch_tasks_) {
-    it.second.poll_fd_index = poll_fds_.size();
-    poll_fds_.push_back({it.first, POLLIN | POLLHUP, 0});
+    PlatformHandle handle = it.first;
+    WatchTask& watch_task = it.second;
+    watch_task.poll_fd_index = poll_fds_.size();
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    poll_fds_.push_back(handle);
+#else
+    poll_fds_.push_back({handle, POLLIN | POLLHUP, 0});
+#endif
   }
 }
 
@@ -201,7 +219,7 @@ void UnixTaskRunner::PostDelayedTask(std::function<void()> task,
   WakeUp();
 }
 
-void UnixTaskRunner::AddFileDescriptorWatch(int fd,
+void UnixTaskRunner::AddFileDescriptorWatch(Platformhandle handle,
                                             std::function<void()> task) {
   PERFETTO_DCHECK(fd >= 0);
   {
@@ -230,5 +248,3 @@ bool UnixTaskRunner::RunsTasksOnCurrentThread() const {
 
 }  // namespace base
 }  // namespace perfetto
-
-#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

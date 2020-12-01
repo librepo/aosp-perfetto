@@ -15,67 +15,83 @@
  */
 
 #include "perfetto/base/build_config.h"
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
+#include <errno.h>
 #include <stdint.h>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <Windows.h>
+#include <synchapi.h>
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+      PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <unistd.h>
+#include <sys/eventfd.h>
+#else  // Mac, Fuchsia and other non-Linux UNIXes
+#include <unistd.h>
+#endif
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/utils.h"
 
-#if PERFETTO_USE_EVENTFD()
-#include <sys/eventfd.h>
-#endif
-
 namespace perfetto {
 namespace base {
 
 EventFd::EventFd() {
-#if PERFETTO_USE_EVENTFD()
-  fd_.reset(eventfd(/* start value */ 0, EFD_CLOEXEC | EFD_NONBLOCK));
-  PERFETTO_CHECK(fd_);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  event_handle_.reset(CreateEventA(nullptr, /*manual_reset=*/true,
+                                   /*initial_state=*/false, /*name=*/nullptr));
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  event_handle_.reset(eventfd(/* start value */ 0, EFD_CLOEXEC | EFD_NONBLOCK));
+  PERFETTO_CHECK(event_handle_);
 #else
   // Make the pipe non-blocking so that we never block the waking thread (either
   // the main thread or another one) when scheduling a wake-up.
   Pipe pipe = Pipe::Create(Pipe::kBothNonBlock);
-  fd_ = std::move(pipe.rd);
+  event_handle_ = std::move(pipe.rd);
   write_fd_ = std::move(pipe.wr);
-#endif  // !PERFETTO_USE_EVENTFD()
+#endif
 }
 
 EventFd::~EventFd() = default;
 
 void EventFd::Notify() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  errno = 0;
+  int ret = SetEvent(event_handle_.get()) ? 1 : 0;
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   const uint64_t value = 1;
-
-#if PERFETTO_USE_EVENTFD()
-  ssize_t ret = write(fd_.get(), &value, sizeof(value));
+  ssize_t ret = write(event_handle_.get(), &value, sizeof(value));
 #else
+  const uint64_t value = 1;
   ssize_t ret = write(write_fd_.get(), &value, sizeof(uint8_t));
 #endif
 
   if (ret <= 0 && errno != EAGAIN) {
-    PERFETTO_DFATAL("write()");
+    PERFETTO_DFATAL("EventFd::Notify()");
   }
 }
 
 void EventFd::Clear() {
-#if PERFETTO_USE_EVENTFD()
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  errno = 0;
+  int ret = ResetEvent(event_handle_.get()) ? 1 : 0;
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   uint64_t value;
-  ssize_t ret = read(fd_.get(), &value, sizeof(value));
+  ssize_t ret = read(event_handle_.get(), &value, sizeof(value));
 #else
   // Drain the byte(s) written to the wake-up pipe. We can potentially read
   // more than one byte if several wake-ups have been scheduled.
   char buffer[16];
-  ssize_t ret = read(fd_.get(), &buffer[0], sizeof(buffer));
+  ssize_t ret = read(event_handle_.get(), &buffer[0], sizeof(buffer));
 #endif
   if (ret <= 0 && errno != EAGAIN)
-    PERFETTO_DPLOG("read()");
+    PERFETTO_DPLOG("EventFd::Clear()");
 }
 
 }  // namespace base
 }  // namespace perfetto
-
-#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)

@@ -67,8 +67,8 @@ class UnixTaskRunner : public TaskRunner {
   // TaskRunner implementation:
   void PostTask(std::function<void()>) override;
   void PostDelayedTask(std::function<void()>, uint32_t delay_ms) override;
-  void AddFileDescriptorWatch(int fd, std::function<void()>) override;
-  void RemoveFileDescriptorWatch(int fd) override;
+  void AddFileDescriptorWatch(PlatformHandle, std::function<void()>) override;
+  void RemoveFileDescriptorWatch(PlatformHandle) override;
   bool RunsTasksOnCurrentThread() const override;
 
   // Returns true if the task runner is quitting, or has quit and hasn't been
@@ -89,11 +89,13 @@ class UnixTaskRunner : public TaskRunner {
   ThreadChecker thread_checker_;
   PlatformThreadId created_thread_id_ = GetThreadId();
 
-  // On Linux, an eventfd(2) used to waking up the task runner when a new task
-  // is posted. Otherwise the read end of a pipe used for the same purpose.
   EventFd event_;
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  std::vector<PlatformHandle> poll_fds_;
+#else
   std::vector<struct pollfd> poll_fds_;
+#endif
 
   // --- Begin lock-protected members ---
 
@@ -108,7 +110,7 @@ class UnixTaskRunner : public TaskRunner {
     size_t poll_fd_index;  // Index into |poll_fds_|.
   };
 
-  std::map<int, WatchTask> watch_tasks_;
+  std::map<PlatformHandle, WatchTask> watch_tasks_;
   bool watch_tasks_changed_ = false;
 
   // --- End lock-protected members ---

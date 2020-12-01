@@ -24,7 +24,9 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
     !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)
-#include <corecrt_io.h>
+#include <Windows.h>
+#include <handleapi.h>  // For CloseHandle()
+#include <io.h>
 typedef int mode_t;
 #else
 #include <dirent.h>
@@ -35,6 +37,7 @@ typedef int mode_t;
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/platform_handle.h"
 
 namespace perfetto {
 namespace base {
@@ -97,11 +100,19 @@ inline static ScopedFile OpenFile(const std::string& path,
 #endif
   return fd;
 }
+
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using ScopedDir = ScopedResource<DIR*, closedir, nullptr>;
 #endif
 
 using ScopedFstream = ScopedResource<FILE*, fclose, nullptr>;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+using ScopedPlatformHandle = ScopedResource<HANDLE, CloseHandle, nullptr>;
+#else
+using ScopedPlatformHandle = ScopedFile;
+#endif
+
 
 }  // namespace base
 }  // namespace perfetto
