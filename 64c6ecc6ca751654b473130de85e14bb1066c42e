@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc3a03d3_19bed6b8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-01T12:16:38Z",
+      "side": 1,
+      "message": "I knew you would have asked. yes ;)\nhttps://docs.microsoft.com/en-us/cpp/c-runtime-library/reference/mkdir-wmkdir?view\u003dmsvc-160",
+      "parentUuid": "1eac25ec_98f06927",
+      "range": {
+        "startLine": 88,
+        "startChar": 30,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "64c6ecc6ca751654b473130de85e14bb1066c42e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "acf437f8_72502a95",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-01T12:00:01Z",
       "side": 1,
       "message": "We might need to revisit that for large proguard maps.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "64c6ecc6ca751654b473130de85e14bb1066c42e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1e4af8_38641ac7",
+        "filename": "tools/trace_to_text/deobfuscate_profile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-01T12:16:38Z",
+      "side": 1,
+      "message": "how large are those?",
+      "parentUuid": "acf437f8_72502a95",
       "range": {
         "startLine": 33,
         "startChar": 0,
