@@ -112,6 +112,12 @@ service ConsumerPort {
   // backward/forward compatibility and feature detection.
   rpc QueryCapabilities(QueryCapabilitiesRequest)
       returns (QueryCapabilitiesResponse) {}
+
+  // ----------------------------------------------------
+  // All methods below have been introduced in Android S.
+  // ----------------------------------------------------
+  rpc SaveTraceForBugreport(SaveTraceForBugreportRequest)
+      returns (SaveTraceForBugreportResponse) {}
 }
 
 // Arguments for rpc EnableTracing().
@@ -246,4 +252,12 @@ message QueryCapabilitiesRequest {}
 
 message QueryCapabilitiesResponse {
   optional TracingServiceCapabilities capabilities = 1;
+}
+
+// Arguments for rpc SaveTraceForBugreport.
+message SaveTraceForBugreportRequest {}
+
+message SaveTraceForBugreportResponse {
+  optional bool success = 1;
+  optional string message = 2;
 }

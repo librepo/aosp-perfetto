@@ -18,11 +18,13 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/tracing/core/basic_types.h"
 
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
 #include <string.h>
+#include <sys/fcntl.h>
 #include <regex>
 #include <unordered_set>
 
@@ -105,6 +107,16 @@ constexpr uint32_t kMaxTracingDurationMillis = 7 * 24 * kMillisPerHour;
 // These apply only if enable_extra_guardrails is true.
 constexpr uint32_t kGuardrailsMaxTracingBufferSizeKb = 128 * 1024;
 constexpr uint32_t kGuardrailsMaxTracingDurationMillis = 24 * kMillisPerHour;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+const char kBugreportTracePath[] =
+    "/data/misc/perfetto-traces/bugreport.pftrace";
+const char kBugreportTracePathTmp[] =
+    "/data/misc/perfetto-traces/bugreport.pftrace.tmp";
+#else
+const char kBugreportTracePath[] = "/tmp/bugreport.pftrace";
+const char kBugreportTracePathTmp[] = "/tmp/bugreport.pftrace.tmp";
+#endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
 struct iovec {
@@ -227,7 +239,7 @@ bool NameMatchesFilter(const std::string& name,
 }
 
 // Used when write_into_file == true and output_path is not empty.
-base::ScopedFile CreateTraceFile(const std::string& path) {
+base::ScopedFile CreateTraceFile(const std::string& path, bool overwrite) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
   static const char kBase[] = "/data/misc/perfetto-traces/";
   if (!base::StartsWith(path, kBase) || path.rfind('/') != strlen(kBase) - 1) {
@@ -237,13 +249,16 @@ base::ScopedFile CreateTraceFile(const std::string& path) {
   }
 #endif
   // O_CREAT | O_EXCL will fail if the file exists already.
-  auto fd = base::OpenFile(path, O_RDWR | O_CREAT | O_EXCL, 0600);
-  if (!fd)
-    PERFETTO_PLOG("Failed to create %s", path.c_str());
+  const int flags = O_RDWR | O_CREAT | (overwrite ? O_TRUNC : O_EXCL);
+  auto fd = base::OpenFile(path, flags, 0600);
+  if (fd) {
 #if defined(PERFETTO_HAS_CHMOD)
-  // Passing 0644 directly above won't work because of umask.
-  PERFETTO_CHECK(fchmod(*fd, 0644) == 0);
+    // Passing 0644 directly above won't work because of umask.
+    PERFETTO_CHECK(fchmod(*fd, 0644) == 0);
 #endif
+  } else {
+    PERFETTO_PLOG("Failed to create %s", path.c_str());
+  }
   return fd;
 }
 
@@ -651,7 +666,7 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
           "output_path must be populated (but not both)");
     }
     if (!cfg.output_path().empty()) {
-      fd = CreateTraceFile(cfg.output_path());
+      fd = CreateTraceFile(cfg.output_path(), /*overwrite=*/false);
       if (!fd) {
         tracing_sessions_.erase(tsid);
         return PERFETTO_SVC_ERR("Failed to create the trace file %s",
@@ -1349,6 +1364,12 @@ void TracingServiceImpl::DisableTracingNotifyConsumerAndFlushFile(
   if (tracing_session->write_into_file) {
     tracing_session->write_period_ms = 0;
     ReadBuffers(tracing_session->id, nullptr);
+  }
+
+  if (tracing_session->on_disable_callback_for_bugreport) {
+    std::move(tracing_session->on_disable_callback_for_bugreport)();
+    tracing_session->on_disable_callback_for_bugreport =
+        std::function<void()>();
   }
 
   if (tracing_session->consumer_maybe_null)
@@ -2840,6 +2861,44 @@ void TracingServiceImpl::MaybeEmitReceivedTriggers(
   }
 }
 
+bool TracingServiceImpl::MaybeSaveTraceForBugreport(
+    std::function<void()> callback) {
+  TracingSession* max_session = nullptr;
+  TracingSessionID max_tsid = 0;
+  for (auto& session_id_and_session : tracing_sessions_) {
+    auto& session = session_id_and_session.second;
+    const int32_t score = session.config.bugreport_score();
+    // Exclude sessions with 0 (or below) score. By default tracing sessions
+    // should NOT be eligible to be attached to bugreports.
+    if (score <= 0 || session.state != TracingSession::STARTED)
+      continue;
+    if (!max_session || score > max_session->config.bugreport_score()) {
+      max_session = &session;
+      max_tsid = session_id_and_session.first;
+    }
+  }
+
+  // No eligible trace found.
+  if (!max_session)
+    return false;
+
+  auto br_fd = CreateTraceFile(kBugreportTracePathTmp, /*overwrite=*/true);
+  if (!br_fd)
+    return false;
+  max_session->write_into_file = std::move(br_fd);
+  max_session->on_disable_callback_for_bugreport = std::move(callback);
+
+  // Post a task to avoid that early FlushAndDisableTracing() failures invoke
+  // the callback before we return. That would re-enter in a weird way the
+  // callstack of the calling ConsumerEndpointImpl::SaveTraceForBugreport().
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  task_runner_->PostTask([weak_this, max_tsid] {
+    if (weak_this)
+      weak_this->FlushAndDisableTracing(max_tsid);
+  });
+  return true;
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 // TracingServiceImpl::ConsumerEndpointImpl implementation
 ////////////////////////////////////////////////////////////////////////////////
@@ -3103,6 +3162,23 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryCapabilities(
                     ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED,
                 "");
   callback(caps);
+}
+
+void TracingServiceImpl::ConsumerEndpointImpl::SaveTraceForBugreport(
+    SaveTraceForBugreportCallback consumer_callback) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto on_complete_callback = [consumer_callback] {
+    if (rename(kBugreportTracePathTmp, kBugreportTracePath)) {
+      consumer_callback(false, std::string("rename(") + kBugreportTracePathTmp +
+                                   ", " + kBugreportTracePath + ") failed (" +
+                                   strerror(errno) + ")");
+    } else {
+      consumer_callback(true, kBugreportTracePath);
+    }
+  };
+  if (!service_->MaybeSaveTraceForBugreport(std::move(on_complete_callback))) {
+    consumer_callback(false, "No trace eligible for bugreport was found.");
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////

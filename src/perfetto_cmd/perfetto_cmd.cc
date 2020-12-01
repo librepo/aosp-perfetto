@@ -144,6 +144,8 @@ int PerfettoCmd::PrintUsage(const char* argv0) {
 Usage: %s
   --background     -d      : Exits immediately and continues tracing in
                              background
+  --bugreport              : If a trace with bugreport_score > 0 is running, it
+                             saves it into a file. Outputs the path when done.
   --config         -c      : /path/to/trace/config/file or - for stdin
   --out            -o      : /path/to/out/trace/file or - for stdout
   --upload                 : Upload field trace (Android only)
@@ -189,6 +191,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
 
   enum LongOption {
     OPT_ALERT_ID = 1000,
+    OPT_BUGREPORT,
     OPT_CONFIG_ID,
     OPT_CONFIG_UID,
     OPT_SUBSCRIPTION_ID,
@@ -211,6 +214,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
       {"config", required_argument, nullptr, 'c'},
       {"out", required_argument, nullptr, 'o'},
       {"background", no_argument, nullptr, 'd'},
+      {"bugreport", no_argument, nullptr, OPT_BUGREPORT},
       {"time", required_argument, nullptr, 't'},
       {"buffer", required_argument, nullptr, 'b'},
       {"size", required_argument, nullptr, 's'},
@@ -406,6 +410,11 @@ int PerfettoCmd::Main(int argc, char** argv) {
       return 0;
     }
 
+    if (option == OPT_BUGREPORT) {
+      bugreport_ = true;
+      continue;
+    }
+
     return PrintUsage(argv[0]);
   }
 
@@ -434,6 +443,12 @@ int PerfettoCmd::Main(int argc, char** argv) {
     return 1;
   }
 
+  if (bugreport_ &&
+      (is_attach() | is_detach() || query_service_ || has_config_options)) {
+    PERFETTO_ELOG("--bugreport cannot take any other argument");
+    return 1;
+  }
+
   // Parse the trace config. It can be either:
   // 1) A proto-encoded file/stdin (-c ...).
   // 2) A proto-text file/stdin (-c ... --txt).
@@ -444,7 +459,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
 
   std::vector<std::string> triggers_to_activate;
   bool parsed = false;
-  const bool will_trace = !is_attach() && !query_service_;
+  const bool will_trace = !is_attach() && !query_service_ && !bugreport_;
   if (!will_trace) {
     if ((!trace_config_raw.empty() || has_config_options)) {
       PERFETTO_ELOG("Cannot specify a trace config with this option");
@@ -623,7 +638,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
     return finished_with_success ? 0 : 1;
   }
 
-  if (query_service_) {
+  if (query_service_ || bugreport_) {
     consumer_endpoint_ =
         ConsumerIPCClient::Connect(GetConsumerSocket(), this, &task_runner_);
     task_runner_.Run();
@@ -704,6 +719,19 @@ void PerfettoCmd::OnConnect() {
           PrintServiceState(success, svc_state);
           fflush(stdout);
           exit(success ? 0 : 1);
+        });
+    return;
+  }
+
+  if (bugreport_) {
+    consumer_endpoint_->SaveTraceForBugreport(
+        [](bool success, const std::string& msg) {
+          if (success) {
+            PERFETTO_ILOG("Bugreport trace saved into %s", msg.c_str());
+            exit(0);
+          }
+          PERFETTO_ELOG("Bugreport error: %s", msg.c_str());
+          exit(1);
         });
     return;
   }
