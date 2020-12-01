@@ -723,7 +723,8 @@ void TracingMuxerImpl::RegisterInterceptor(
           }
         }
         // Only allow certain interceptors for now.
-        if (descriptor.name() != "test_interceptor") {
+        if (descriptor.name() != "test_interceptor" &&
+            descriptor.name() != "console") {
           PERFETTO_ELOG(
               "Interceptors are experimental. If you want to use them, please "
               "get in touch with the project maintainers "
@@ -731,6 +732,7 @@ void TracingMuxerImpl::RegisterInterceptor(
               "getting-started#community).");
           return;
         }
+
         interceptors_.emplace_back();
         RegisteredInterceptor& interceptor = interceptors_.back();
         interceptor.descriptor = descriptor;
