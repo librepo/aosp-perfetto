@@ -1,0 +1,11 @@
+Autosubmit+1: Primiano Tucci <primiano@google.com>
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Bypass-Presubmit+1: Primiano Tucci <primiano@google.com>
+Code-Review-1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Wed, 02 Dec 2020 08:44:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1510986
+Project: platform/external/perfetto
+Branch: refs/heads/master
