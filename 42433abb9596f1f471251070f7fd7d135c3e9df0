@@ -46,6 +46,30 @@
       },
       "revId": "42433abb9596f1f471251070f7fd7d135c3e9df0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc93bca_c8162c55",
+        "filename": "test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-02T09:17:59Z",
+      "side": 1,
+      "message": "FYI addressing this now on this other CL  https://android-review.googlesource.com/c/platform/external/perfetto/+/1513882/2/test/BUILD.gn",
+      "parentUuid": "8997d7a7_835c448c",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "42433abb9596f1f471251070f7fd7d135c3e9df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
