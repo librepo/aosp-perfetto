@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a1e2fd_772de064",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-02T09:20:04Z",
+      "side": 0,
+      "message": "FYI looks like io.h does include corecrt_io under the hoods.\nRemoving this as MSDN examples just mention io.h",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "daf9e6464cffd7f8ebea663207afcb47e80479a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
