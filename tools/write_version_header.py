@@ -43,7 +43,7 @@ def get_latest_release(changelog_path):
   """Returns a string like 'v9.0'.
 
   It does so by searching the latest version mentioned in the CHANGELOG."""
-  if not changelog_path:
+  if not changelog_path or not os.path.exists(changelog_path):
     if os.path.exists('CHANGELOG'):
       changelog_path = 'CHANGELOG'
     else:
