@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab50438_9e249cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T22:37:17Z",
+      "side": 1,
+      "message": "LGTM if this is blocking something, but maybe we should fix the bazel rule instead of letting it point to the wrong file and fixing it in the script?",
+      "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
