@@ -16,6 +16,24 @@
       "message": "LGTM if this is blocking something, but maybe we should fix the bazel rule instead of letting it point to the wrong file and fixing it in the script?",
       "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d5931c_65e56861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-12-03T22:58:47Z",
+      "side": 1,
+      "message": "We can fix the bazel rule, however I am not sure what it should be that would work for all builds. \n\ncurrently it is\n\u0027cmd \u003d \"$(location gen_version_header_py) --cpp_out\u003d$@ --changelog\u003dCHANGELOG\"\u0027\n\nI would expect CHANGELOG to work assuming bazel sets the working directory properly. It looks like the build is running it runs under  c:\\temp\\bazel_[hash]\\runfiles\\perfetto\\... and the CHANGELOG file is located there at root. However using \"./CHANGELOG\" or \"CHANGELOG\" doesn\u0027t seem to do what I would expect. \nas such not exactly sure what to point this too that would work cross OS, and for the multiple build dependencies both perfetto / studio have.",
+      "parentUuid": "cab50438_9e249cab",
+      "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
