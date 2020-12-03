@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b88660_2031e635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Added a marker to the original trace to tell it has been seized + tests.\nthanks!",
+      "revId": "5641cb634e0607d5a2ac1b16af284461726fbd5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

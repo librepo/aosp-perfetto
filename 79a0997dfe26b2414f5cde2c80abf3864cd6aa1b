@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7104c93b_c6fd4ace",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7745e806_5da3f937",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb16fe5b_c9bee4b4",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-02T12:59:44Z",
       "side": 1,
       "message": "Update this comment to mention bugreports (or remove it completely)",
+      "range": {
+        "startLine": 240,
+        "startChar": 1,
+        "endLine": 240,
+        "endChar": 2
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4bb1f59_4df8e39a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb16fe5b_c9bee4b4",
       "range": {
         "startLine": 240,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c327b22f_d55f38e1",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce993a6_23456ef7",
+      "range": {
+        "startLine": 1371,
+        "startChar": 8,
+        "endLine": 1371,
+        "endChar": 32
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad864979_e57217af",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-12-02T12:59:44Z",
       "side": 1,
       "message": "Check that we\u0027re not already writing into a file?",
+      "range": {
+        "startLine": 2887,
+        "startChar": 15,
+        "endLine": 2887,
+        "endChar": 30
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410b49ee_b9859a5a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Good point. Done",
+      "parentUuid": "ad864979_e57217af",
       "range": {
         "startLine": 2887,
         "startChar": 15,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b3e2ca_3d5fa6eb",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3a698b_92b2cd3a",
+      "range": {
+        "startLine": 2888,
+        "startChar": 15,
+        "endLine": 2888,
+        "endChar": 48
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab031457_792c18f5",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-12-02T12:59:44Z",
       "side": 1,
       "message": "s/capabilities/bugreport/",
+      "range": {
+        "startLine": 443,
+        "startChar": 29,
+        "endLine": 443,
+        "endChar": 41
+      },
+      "revId": "79a0997dfe26b2414f5cde2c80abf3864cd6aa1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e178ad2_58caef86",
+        "filename": "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T14:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab031457_792c18f5",
       "range": {
         "startLine": 443,
         "startChar": 29,
