@@ -33,6 +33,24 @@
       "message": "Could you add some context in the CL description regarding the intent of these changes (or add a bug explaining)?",
       "revId": "9b96a28e8ba1644ea62082b7ec6efa93ad0f2436",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6e4c07_d6e43ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-03T12:21:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a33c5e7d_b42d1cda",
+      "revId": "9b96a28e8ba1644ea62082b7ec6efa93ad0f2436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
