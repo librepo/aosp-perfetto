@@ -34,6 +34,24 @@
       "parentUuid": "cab50438_9e249cab",
       "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0645c99_c9e0de41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-03T23:14:57Z",
+      "side": 1,
+      "message": "uh? what happens if you put some os.listdir(.) or print cwd in the script?\nfeels like the cwd is wrong?\nI tried this on bazel+mac, not sure why on windows this is so different. can you help with some debugging?",
+      "parentUuid": "d2d5931c_65e56861",
+      "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
