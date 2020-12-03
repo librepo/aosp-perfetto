@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5edc1bf_485c0e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-03T18:45:05Z",
+      "side": 1,
+      "message": "Is there a better way of getting at the proto enum values rather than hard-coding them into the python script?\n\nAlso please let me know if there\u0027s some better helper stuff to generate this that I\u0027ve missed.",
+      "revId": "3e8330d0878533884e4e64a585539f6116fea41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
