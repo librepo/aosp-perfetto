@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa71b64_0be18e04",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-12-03T18:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59350c88_2886078d",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "a196caef7fb38f926f1222e092bde1b0df455982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f878db0_cbf5ad9f",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-03T11:30:48Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "a196caef7fb38f926f1222e092bde1b0df455982",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05028931_b7657f6e",
+        "filename": "protos/perfetto/trace/android/frame_timeline_event.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2020-12-03T18:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f878db0_cbf5ad9f",
       "range": {
         "startLine": 108,
         "startChar": 19,
