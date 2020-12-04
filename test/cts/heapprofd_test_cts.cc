@@ -79,8 +79,11 @@ std::vector<protos::gen::TracePacket> ProfileRuntime(
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
   trace_config.set_duration_ms(4000);
+<<<<<<< HEAD   (580c47 [automerger skipped] Increase timeout in HeapprofdCtsTest. a)
   trace_config.set_enable_extra_guardrails(enable_extra_guardrails);
   trace_config.set_unique_session_name(RandomSessionName().c_str());
+=======
+>>>>>>> BRANCH (fb0ab4 Merge "Increase trace duration of runtime HeapprofdCtsTest.")
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("android.heapprofd");
