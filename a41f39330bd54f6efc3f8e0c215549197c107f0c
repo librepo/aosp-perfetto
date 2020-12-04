@@ -70,6 +70,24 @@
       "parentUuid": "a0645c99_c9e0de41",
       "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a366f4cc_74b3ae6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-04T15:49:38Z",
+      "side": 1,
+      "message": "yeah that sounds the right. I just tried this and seems to still work on mac+bazel:\n```\ndiff --git a/BUILD b/BUILD\nindex d0b4f9ec4..3d8fc5b97 100644\n--- a/BUILD\n+++ b/BUILD\n@@ -613,7 +613,7 @@ genrule(\n     outs \u003d [\n         \"perfetto_version.gen.h\",\n     ],\n-    cmd \u003d \"$(location gen_version_header_py) --cpp_out\u003d$@ --changelog\u003dCHANGELOG\",\n+    cmd \u003d \"$(location gen_version_header_py) --cpp_out\u003d$@ --changelog\u003d$(location CHANGELOG)\",\n     exec_tools \u003d [\n         \":gen_version_header_py\",\n     ],\ndiff --git a/tools/gen_bazel b/tools/gen_bazel\nindex 61627ac4d..c6b7698f9 100755\n--- a/tools/gen_bazel\n+++ b/tools/gen_bazel\n@@ -124,7 +124,7 @@ def gen_version_header(target):\n   label.srcs +\u003d [re.sub(\u0027^//\u0027, \u0027\u0027, x) for x in sorted(target.inputs)]\n   label.outs +\u003d target.outputs\n   label.cmd \u003d r\u0027$(location gen_version_header_py)\u0027\n-  label.cmd +\u003d r\u0027 --cpp_out\u003d$@ --changelog\u003dCHANGELOG\u0027\n+  label.cmd +\u003d r\u0027 --cpp_out\u003d$@ --changelog\u003d$(location CHANGELOG)\u0027\n   label.exec_tools +\u003d [\u0027:gen_version_header_py\u0027]\n   return [label]\n\n```",
+      "parentUuid": "62b8e2a1_aea39c6f",
+      "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
