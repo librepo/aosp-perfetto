@@ -16,6 +16,24 @@
       "message": "We still need to make a copy regardless, right?",
       "revId": "b64ba5d9631171fcc8442950acf8a4e4b5099f05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0eef4d_d529697d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T16:28:58Z",
+      "side": 1,
+      "message": "How? We assign to the AllocRecord from the arena. If we copy in UnwindMetadata, we have to destroy one of them. If we don\u0027t we can override the existing one.",
+      "parentUuid": "d91ad97a_0f0bb48f",
+      "revId": "b64ba5d9631171fcc8442950acf8a4e4b5099f05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
