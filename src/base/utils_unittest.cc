@@ -81,14 +81,14 @@ TEST(UtilsTest, PipeBlockingRW) {
     while (!tx.empty()) {
       size_t wsize = static_cast<size_t>(rnd_engine() % 4096) + 1;
       wsize = std::min(wsize, tx.size());
-      WriteAll(*pipe.wr, &tx[0], wsize);
+      HandleWriteAll(*pipe.wr, &tx[0], wsize);
       tx.erase(0, wsize);
     }
     pipe.wr.reset();
   });
 
   std::string actual;
-  ASSERT_TRUE(ReadFileDescriptor(*pipe.rd, &actual));
+  ASSERT_TRUE(ReadPlatformHandle(*pipe.rd, &actual));
   ASSERT_EQ(actual, expected);
   writer.join();
 }

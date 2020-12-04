@@ -16,7 +16,14 @@
 
 #include "perfetto/ext/base/subprocess.h"
 
-#if PERFETTO_HAS_SUBPROCESS()
+#include "perfetto/base/build_config.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/base/time.h"
+#include "perfetto/ext/base/utils.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 
 #include <fcntl.h>
 #include <poll.h>
@@ -30,11 +37,6 @@
 #include <algorithm>
 #include <thread>
 #include <tuple>
-
-#include "perfetto/base/build_config.h"
-#include "perfetto/base/logging.h"
-#include "perfetto/base/time.h"
-#include "perfetto/ext/base/utils.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -475,4 +477,4 @@ std::string Subprocess::Args::GetCmdString() const {
 }  // namespace base
 }  // namespace perfetto
 
-#endif  // PERFETTO_HAS_SUBPROCESS()
+#endif

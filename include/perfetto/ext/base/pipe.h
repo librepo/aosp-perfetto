@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_PIPE_H_
 
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/base/platform_handle.h"
 
 namespace perfetto {
 namespace base {
@@ -26,11 +27,9 @@ class Pipe {
  public:
   enum Flags {
     kBothBlock = 0,
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
     kBothNonBlock,
     kRdNonBlock,
     kWrNonBlock,
-#endif
   };
 
   static Pipe Create(Flags = kBothBlock);
@@ -39,8 +38,8 @@ class Pipe {
   Pipe(Pipe&&) noexcept;
   Pipe& operator=(Pipe&&);
 
-  ScopedFile rd;
-  ScopedFile wr;
+  ScopedPlatformHandle rd;
+  ScopedPlatformHandle wr;
 };
 
 }  // namespace base

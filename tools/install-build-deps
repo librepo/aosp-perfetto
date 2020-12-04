@@ -19,6 +19,7 @@ import logging
 import os
 import shutil
 import subprocess
+import stat
 import sys
 import tempfile
 import zipfile
@@ -366,8 +367,16 @@ def CheckoutGitRepo(path, git_url, revision, check_only):
   if check_only:
     return True
   path = path.replace('/', os.sep)
+
+  # Git creates read-only files on windows, which cause failures with rmtree.
+  # This seems the socially accepted way to deal with it.
+  # See https://bugs.python.org/issue19643 .
+  def del_read_only_for_windows(_action, name, _exc):
+    os.chmod(name, stat.S_IWRITE)
+    os.remove(name)
+
   if os.path.exists(path):
-    shutil.rmtree(path)
+    shutil.rmtree(path, onerror=del_read_only_for_windows)
   MkdirRecursive(path)
   logging.info('Fetching %s @ %s into %s', git_url, revision, path)
   subprocess.check_call(['git', 'init', path], cwd=path)

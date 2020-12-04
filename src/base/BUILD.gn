@@ -37,6 +37,7 @@ perfetto_component("base") {
     "string_utils.cc",
     "string_view.cc",
     "subprocess.cc",
+    "subprocess_windows.cc",
     "temp_file.cc",
     "thread_checker.cc",
     "time.cc",
@@ -175,6 +176,15 @@ perfetto_unittest_source_set("unittests") {
       sources += [ "unix_socket_unittest.cc" ]
     }
   }
+}
+
+# TODO remove this, used only for local testing. DNS
+test("base_unittests") {
+  deps = [
+    "../../gn:default_deps",
+    ":unittests",
+    "../../gn:gtest_main",
+  ]
 }
 
 if (enable_perfetto_benchmarks) {
