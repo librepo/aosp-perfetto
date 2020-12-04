@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75306caf_00a2459f",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T15:55:08Z",
+      "side": 1,
+      "message": "If __debugbreak enters the debugger, won\u0027t that potentially make the __assume(0) invalid if the user continues?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a745fa2c_cc15635a",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T15:55:08Z",
+      "side": 1,
+      "message": "What\u0027s wrong with strerror? AFAICT that exists on Windows.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32baa7e2_bf88c089",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T15:55:08Z",
+      "side": 1,
+      "message": "What is this change about?",
+      "range": {
+        "startLine": 192,
+        "startChar": 55,
+        "endLine": 193,
+        "endChar": 63
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f08926d_d872b613",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T15:55:08Z",
+      "side": 1,
+      "message": "What is this about? This warrants a comment.\n\n\u0027?\u0027 should just be true?",
+      "range": {
+        "startLine": 2290,
+        "startChar": 36,
+        "endLine": 2290,
+        "endChar": 58
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
