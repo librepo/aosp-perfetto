@@ -46,6 +46,30 @@
       },
       "revId": "34cd11b2d80425611326c33dc6927853aaf2ace7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "754c7964_de0bcac9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T17:12:48Z",
+      "side": 1,
+      "message": "I uses that for the patchset message. To change the CL message, you need to use `git cl description`.",
+      "parentUuid": "cfc4ad12_154602da",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "34cd11b2d80425611326c33dc6927853aaf2ace7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
