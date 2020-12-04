@@ -75,6 +75,30 @@ bool ReadFileDescriptor(int fd, std::string* out) {
   }
 }
 
+bool ReadPlatformHandle(PlatformHandle h, std::string* out) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  // Do not override existing data in string.
+  size_t i = out->size();
+
+  for (;;) {
+    if (out->size() < i + kBufSize)
+      out->resize(out->size() + kBufSize);
+
+    DWORD bytes_read = 0;
+    auto res = ::ReadFile(h, &((*out)[i]), kBufSize, &bytes_read, nullptr);
+    // PERFETTO_CHECK(res);  // TODO here
+    if (res && bytes_read > 0) {
+      i += static_cast<size_t>(bytes_read);
+    } else {
+      out->resize(i);
+      return bytes_read == 0;
+    }
+  }
+#else
+  return ReadFileDescriptor(h, out);
+#endif
+}
+
 bool ReadFileStream(FILE* f, std::string* out) {
   return ReadFileDescriptor(fileno(f), out);
 }
@@ -102,6 +126,19 @@ ssize_t WriteAll(int fd, const void* buf, size_t count) {
     written += static_cast<size_t>(wr);
   }
   return static_cast<ssize_t>(written);
+}
+
+ssize_t HandleWriteAll(PlatformHandle h, const void* buf, size_t count) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  DWORD wsize = 0;
+  if (WriteFile(h, buf, static_cast<DWORD>(count), &wsize, nullptr)) {
+    return wsize;
+  } else {
+    return -1;
+  }
+#else
+  return WriteAll(h, buf, count);
+#endif
 }
 
 bool FlushFile(int fd) {

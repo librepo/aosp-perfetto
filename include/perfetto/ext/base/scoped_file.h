@@ -81,17 +81,25 @@ int PERFETTO_EXPORT CloseFile(int fd);
 
 // Use this for file resources obtained via open() and similar APIs.
 using ScopedFile = ScopedResource<int, CloseFile, -1>;
+using ScopedFstream = ScopedResource<FILE*, fclose, nullptr>;
 
 // Use this for resources that are HANDLE on Windows. See comments in
 // platform_handle.h
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using ScopedPlatformHandle =
     ScopedResource<PlatformHandle, ClosePlatformHandle, InvalidPlatformHandle>;
+#else
+// On non-windows systems we alias ScopedPlatformHandle to ScopedFile because
+// they are really the same. This is to allow assignments between the two in
+// Linux-specific code paths that predate ScopedPlatformHandle.
+static_assert(std::is_same<int, PlatformHandle>::value, "");
+static_assert(InvalidPlatformHandle == -1, "");
+using ScopedPlatformHandle = ScopedFile;
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+// DIR* does not exist on Windows.
 using ScopedDir = ScopedResource<DIR*, closedir, nullptr>;
 #endif
 
-using ScopedFstream = ScopedResource<FILE*, fclose, nullptr>;
 
 }  // namespace base
 }  // namespace perfetto
