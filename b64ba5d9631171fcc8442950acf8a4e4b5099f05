@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91ad97a_0f0bb48f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2020-12-04T16:27:24Z",
+      "side": 1,
+      "message": "We still need to make a copy regardless, right?",
+      "revId": "b64ba5d9631171fcc8442950acf8a4e4b5099f05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
