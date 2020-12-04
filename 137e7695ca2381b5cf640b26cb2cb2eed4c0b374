@@ -34,6 +34,24 @@
       "parentUuid": "2470a712_6057f6d1",
       "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db0df07_fce5161d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T13:47:54Z",
+      "side": 1,
+      "message": "I don\u0027t see why this has to be an atomic change though. Our approach will keep working, and we can, as you said, catch up.",
+      "parentUuid": "f05b8f67_ec21b9b5",
+      "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
