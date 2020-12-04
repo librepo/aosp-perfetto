@@ -102,6 +102,24 @@
       "message": "Xin, is this something you can assist to change this CL to \"active\" or \"ready\"? \n\nPeiyong, another approach is to abandon this change and do a direct cp of the original CL from android10-tests-dev to android11-tests-dev. ",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb472a0_01405bc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086523
+      },
+      "writtenOn": "2020-12-04T01:03:23Z",
+      "side": 1,
+      "message": "It\u0027s weird -- how did the CL entered this state? Note that the last revision made this CL a skip merge (the diff from parent 1 and latest is empty now), maybe it\u0027s better to just click on \"Skip\" from the automerger dashboard?",
+      "parentUuid": "579fd299_02f07784",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
