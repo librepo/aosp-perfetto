@@ -22,6 +22,30 @@
       },
       "revId": "34cd11b2d80425611326c33dc6927853aaf2ace7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc4ad12_154602da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-12-04T17:11:57Z",
+      "side": 1,
+      "message": "Oh interesting. I figured cl upload would take the latest local commit change.. not sure why it didn\u0027t",
+      "parentUuid": "6b3eb8f2_4ec57c86",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "34cd11b2d80425611326c33dc6927853aaf2ace7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
