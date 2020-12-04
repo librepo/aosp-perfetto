@@ -46,13 +46,16 @@ using ssize_t = long;
 #endif
 #endif
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+using uid_t = unsigned int;
+using pid_t = unsigned int;
+#endif
+
 namespace perfetto {
 namespace base {
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 constexpr uid_t kInvalidUid = static_cast<uid_t>(-1);
 constexpr pid_t kInvalidPid = static_cast<pid_t>(-1);
-#endif
 
 // Do not add new usages of kPageSize, consider using GetSysPageSize() below.
 // TODO(primiano): over time the semantic of kPageSize became too ambiguous.
@@ -102,6 +105,8 @@ inline bool IsAgain(int err) {
 // This forces the allocator to release freed memory. This is used to work
 // around various Scudo inefficiencies. See b/170217718.
 void MaybeReleaseAllocatorMemToOS();
+
+uid_t GetCurrentUserId();
 
 }  // namespace base
 }  // namespace perfetto

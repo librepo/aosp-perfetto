@@ -23,7 +23,14 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <time.h>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <consoleapi.h>
+#include <io.h>
+#else
 #include <unistd.h>
+#endif
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -205,8 +212,9 @@ Detach mode. DISCOURAGED, read https://perfetto.dev/docs/concepts/detached-mode 
 }
 
 int PerfettoCmd::Main(int argc, char** argv) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   umask(0000);  // make sure that file creation is not affected by umask.
-
+#endif
   enum LongOption {
     OPT_ALERT_ID = 1000,
     OPT_BUGREPORT,
@@ -560,7 +568,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
           "trace config");
       return 1;
     }
-    if (access(trace_config_->output_path().c_str(), F_OK) == 0) {
+    if (base::FileExists(trace_config_->output_path())) {
       PERFETTO_ELOG(
           "The output_path must not exist, the service cannot overwrite "
           "existing files for security reasons. Remove %s or use a different "
@@ -611,6 +619,9 @@ int PerfettoCmd::Main(int argc, char** argv) {
   }
 
   if (background) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PERFETTO_FATAL("--background is not supported on Windows");
+#else
     pid_t pid;
     switch (pid = fork()) {
       case -1:
@@ -632,6 +643,7 @@ int PerfettoCmd::Main(int argc, char** argv) {
         printf("%d\n", pid);
         exit(0);
     }
+#endif  // OS_WIN
   }
 
   // If we are just activating triggers then we don't need to rate limit,
@@ -888,7 +900,11 @@ bool PerfettoCmd::OpenOutputFile() {
     fd = OpenDropboxTmpFile();
 #endif
   } else if (trace_out_path_ == "-") {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    fd.reset(_dup(_fileno(stdout)));
+#else
     fd.reset(dup(STDOUT_FILENO));
+#endif
   } else {
     fd = base::OpenFile(trace_out_path_, O_RDWR | O_CREAT | O_TRUNC, 0600);
   }
@@ -906,6 +922,16 @@ bool PerfettoCmd::OpenOutputFile() {
 }
 
 void PerfettoCmd::SetupCtrlCSignalHandler() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  auto handler = [] (DWORD type) -> int {
+    if (type == CTRL_C_EVENT) {
+      g_consumer_cmd->SignalCtrlC();
+      return true;
+    }
+    return false;
+  };
+  ::SetConsoleCtrlHandler(handler, true);
+#else
   // Setup signal handler.
   struct sigaction sa {};
 
@@ -919,6 +945,7 @@ void PerfettoCmd::SetupCtrlCSignalHandler() {
 #pragma GCC diagnostic pop
   sigaction(SIGINT, &sa, nullptr);
   sigaction(SIGTERM, &sa, nullptr);
+#endif
 
   task_runner_.AddFileDescriptorWatch(ctrl_c_evt_.fd(), [this] {
     PERFETTO_LOG("SIGINT/SIGTERM received: disabling tracing.");

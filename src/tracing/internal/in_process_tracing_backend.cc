@@ -42,7 +42,7 @@ class InProcessShm : public SharedMemory {
   ~InProcessShm() override;
   void* start() const override;
   size_t size() const override;
-  int fd() const override;
+  base::PlatformHandle fd() const override;
 
  private:
   base::PagedMemory mem_;
@@ -67,8 +67,8 @@ size_t InProcessShm::size() const {
   return mem_.size();
 }
 
-int InProcessShm::fd() const {
-  return -1;
+base::PlatformHandle InProcessShm::fd() const {
+  return base::kInvalidPlatformHandle;
 }
 
 InProcessShmFactory::~InProcessShmFactory() = default;

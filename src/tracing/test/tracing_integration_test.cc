@@ -15,7 +15,7 @@
  */
 
 #include <inttypes.h>
-#include <unistd.h>
+// #include <unistd.h>
 
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/tracing/core/consumer.h"

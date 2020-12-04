@@ -35,8 +35,12 @@ if (enable_perfetto_platform_services) {
     "src/perfetto_cmd:perfetto",
     "src/perfetto_cmd:trigger_perfetto",
     "src/traced/service:traced",
-    "src/traced/probes:traced_probes",
   ]
+  if (!is_win) {
+    all_targets += [
+      "src/traced/probes:traced_probes",
+    ]
+  }
 }
 
 if (enable_perfetto_trace_processor && enable_perfetto_trace_processor_sqlite) {
@@ -208,10 +212,14 @@ if (enable_perfetto_platform_services) {
     }
     deps = [
       "gn:default_deps",
-      "src/traced/probes",
       "src/traced/service",
-      "src/tracing/consumer_api_deprecated",
     ]
+    if (!is_win) {
+      deps += [
+        "src/traced/probes",
+        "src/tracing/consumer_api_deprecated",
+      ]
+    }
   }
 }
 

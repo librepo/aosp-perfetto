@@ -34,6 +34,7 @@ namespace base {
 // Windows.h typedefs HANDLE to void*. We use void* here to avoid leaking
 // Windows.h through our headers.
 using PlatformHandle = void*;
+constexpr PlatformHandle kInvalidPlatformHandle = nullptr;
 
 // On Windows both nullptr and 0xffff... (INVALID_HANDLE_VALUE) are invalid.
 struct PlatformHandleChecker {
@@ -43,6 +44,7 @@ struct PlatformHandleChecker {
 };
 #else
 using PlatformHandle = int;
+constexpr PlatformHandle kInvalidPlatformHandle = -1;
 struct PlatformHandleChecker {
   static inline bool IsValid(PlatformHandle h) { return h >= 0; }
 };

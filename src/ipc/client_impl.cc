@@ -18,7 +18,7 @@
 
 #include <fcntl.h>
 #include <inttypes.h>
-#include <unistd.h>
+// #include <unistd.h>
 
 #include <utility>
 
@@ -53,10 +53,14 @@ ClientImpl::ClientImpl(ConnArgs conn_args, base::TaskRunner* task_runner)
   if (conn_args.socket_fd) {
     // Create the client using a connected socket. This code path will never hit
     // OnConnect().
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PERFETTO_CHECK(false);  // Not implemented on Windows.
+#else
     sock_ = base::UnixSocket::AdoptConnected(
         std::move(conn_args.socket_fd), this, task_runner_,
         base::SockFamily::kUnix, base::SockType::kStream,
         base::SockPeerCredMode::kIgnore);
+#endif
   } else {
     // Connect using the socket name.
     TryConnect();
@@ -200,8 +204,10 @@ void ClientImpl::OnDataAvailable(base::UnixSocket*) {
     rsize = sock_->Receive(buf.data, buf.size, &fd);
     if (fd) {
       PERFETTO_DCHECK(!received_fd_);
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
       int res = fcntl(*fd, F_SETFD, FD_CLOEXEC);
       PERFETTO_DCHECK(res == 0);
+#endif
       received_fd_ = std::move(fd);
     }
     if (!frame_deserializer_.EndReceive(rsize)) {
