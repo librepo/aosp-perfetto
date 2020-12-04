@@ -504,12 +504,11 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
 }
 
 bool HeapprofdProducer::IsPidProfiled(pid_t pid) {
-  for (const auto& pair : data_sources_) {
-    const DataSource& ds = pair.second;
-    if (ds.process_states.find(pid) != ds.process_states.cend())
-      return true;
-  }
-  return false;
+  return std::any_of(data_sources_.cbegin(), data_sources_.cend(),
+                     [pid](const std::pair<pid_t, DataSource>& p) {
+                       const DataSource& ds = p.second;
+                       return ds.process_states.count(pid) > 0;
+                     });
 }
 
 void HeapprofdProducer::SetStartupProperties(DataSource* data_source) {
