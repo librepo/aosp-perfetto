@@ -52,6 +52,24 @@
       "parentUuid": "f05b8f67_ec21b9b5",
       "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcadf1f8_ae06fcdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-04T17:22:54Z",
+      "side": 1,
+      "message": "My change is necessary so I can submit tool sandboxing (aosp/1513607), which will prevent the genrule from accessing the Soong source code and the llvm-strip binary.  It doesn\u0027t have to all go atomically though, it\u0027s going to take me some time to work through the changes.  I just need them in a topic for presubmit.\n\nI think I have everything passing presubmit now, so I can pull out the Soong host stripping change and submit that, then you can update the generator and then I can abandon this change.",
+      "parentUuid": "9db0df07_fce5161d",
+      "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
