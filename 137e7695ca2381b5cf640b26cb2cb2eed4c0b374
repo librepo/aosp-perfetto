@@ -70,6 +70,24 @@
       "parentUuid": "9db0df07_fce5161d",
       "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ceee66a_f120dd90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-04T18:26:33Z",
+      "side": 1,
+      "message": "I submitted aosp/1514992, so you can update the generator.",
+      "parentUuid": "dcadf1f8_ae06fcdb",
+      "revId": "137e7695ca2381b5cf640b26cb2cb2eed4c0b374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
