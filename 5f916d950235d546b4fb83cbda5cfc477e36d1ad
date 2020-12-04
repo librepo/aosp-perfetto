@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83c1d89_6f5ca9a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-04T11:57:33Z",
+      "side": 1,
+      "message": "lgtm with a question.",
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9155d36_55f59ba1",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-04T11:57:33Z",
+      "side": 1,
+      "message": "Can you call this twice for the same data source / interceptor class, but with different arguments? Otherwise the args don\u0027t add much value.",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
