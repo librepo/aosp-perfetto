@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "395ee47b_48fed630",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-04T16:38:25Z",
+      "side": 1,
+      "message": "So... this is a long story.\n\nShort version: chromium does this see [1].\n\nLong story: we had some long discussion in various CLs in the history of chromium [2,3].\nIIRC eventually folks concluded that you could continue even through a ud2 (undefined instruction) so your bets are off anyways.\nStill chromium does both int3 (which is __debugbreak) AND ud2 (which is undefined instruction) to mitigate that (At least you have to continue twice).\nThe problem is that on MSVC you can\u0027t emit inline asm, so hey that\u0027s the best we can get without going too deep.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:base/immediate_crash.h;l\u003d96?q\u003df:base%20%20__builtin_trap\u0026ss\u003dchromium\n\n[2] https://codereview.chromium.org/2502953003/\n[3] https://bugs.chromium.org/p/chromium/issues/detail?id\u003d694670",
+      "parentUuid": "75306caf_00a2459f",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a745fa2c_cc15635a",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-04T15:55:08Z",
       "side": 1,
       "message": "What\u0027s wrong with strerror? AFAICT that exists on Windows.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 61
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15a4863_43dc58f6",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-04T16:38:25Z",
+      "side": 1,
+      "message": "the problem is not strerror, is the fact that __VA_ARGS__ expands in a different order in MSVC. It\u0027s a mess, it\u0027s easier to just skip this. Note this is only on MSVC, not clang-cl",
+      "parentUuid": "a745fa2c_cc15635a",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff245694_f46c2073",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-04T16:38:25Z",
+      "side": 1,
+      "message": "MSVC is smarter and figures that generation_index_ is not used in debug builds (I think treats differently some DCHECK and elides the code before running the \"unused variable\" checks).\nThis makes it believe that is always exported.",
+      "parentUuid": "32baa7e2_bf88c089",
+      "range": {
+        "startLine": 192,
+        "startChar": 55,
+        "endLine": 193,
+        "endChar": 63
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f08926d_d872b613",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-04T15:55:08Z",
       "side": 1,
       "message": "What is this about? This warrants a comment.\n\n\u0027?\u0027 should just be true?",
+      "range": {
+        "startLine": 2290,
+        "startChar": 36,
+        "endLine": 2290,
+        "endChar": 58
+      },
+      "revId": "229e2fe3a12cd91bcea4d916c407279b79cab9f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286c16ed_06c34b42",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-04T16:38:25Z",
+      "side": 1,
+      "message": "TBH the code seemed wrong even in the past. Maybe this was a copy/paste mistake.\nI put true and test still passes. So seems better this way, without an awkward cast.",
+      "parentUuid": "4f08926d_d872b613",
       "range": {
         "startLine": 2290,
         "startChar": 36,
