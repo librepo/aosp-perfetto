@@ -16,6 +16,8 @@
 
 #include "perfetto/ext/base/unix_socket.h"
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include <errno.h>
 #include <fcntl.h>
 #include <netdb.h>
@@ -819,3 +821,5 @@ void UnixSocket::EventListener::OnDataAvailable(UnixSocket*) {}
 
 }  // namespace base
 }  // namespace perfetto
+
+#endif
