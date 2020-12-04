@@ -23,19 +23,23 @@
 #include "perfetto/ext/tracing/core/basic_types.h"
 
 #include <stdlib.h>
-#include <unistd.h>
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <unistd.h>  // For access() in UseRunPerfettoBaseDir().
+#endif
 
 namespace perfetto {
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 // On non-Android platforms, check /run/perfetto/ before using /tmp/ as the
 // socket base directory.
 namespace {
-const char* kRunPerfettoBaseDir = "/run/perfetto/";
 
 bool UseRunPerfettoBaseDir() {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  static const char* kRunPerfettoBaseDir = "/run/perfetto/";
+
   // Note that the trailing / in |kRunPerfettoBaseDir| ensures we are checking
   // against a directory, not a file.
   int res = PERFETTO_EINTR(access(kRunPerfettoBaseDir, X_OK));
@@ -62,7 +66,9 @@ static_assert(kInvalidUid == ipc::kInvalidUid, "kInvalidUid mismatching");
 const char* GetProducerSocket() {
   const char* name = getenv("PERFETTO_PRODUCER_SOCK_NAME");
   if (name == nullptr) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    name = "./traced_producer";
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     name = "/dev/socket/traced_producer";
 #else
     // Use /run/perfetto if it exists. Then fallback to /tmp.
@@ -77,8 +83,11 @@ const char* GetProducerSocket() {
 
 const char* GetConsumerSocket() {
   const char* name = getenv("PERFETTO_CONSUMER_SOCK_NAME");
+  base::ignore_result(&UseRunPerfettoBaseDir);
   if (name == nullptr) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    name = "./traced_consumer";
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
     name = "/dev/socket/traced_consumer";
 #else
     // Use /run/perfetto if it exists. Then fallback to /tmp.
