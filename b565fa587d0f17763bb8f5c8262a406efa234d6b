@@ -120,6 +120,23 @@
       "parentUuid": "579fd299_02f07784",
       "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6714a3ec_9999f4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1244622
+      },
+      "writtenOn": "2020-12-04T02:21:42Z",
+      "side": 1,
+      "message": "Peiyong, can you take a look? ",
+      "revId": "b565fa587d0f17763bb8f5c8262a406efa234d6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
