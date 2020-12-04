@@ -52,6 +52,24 @@
       "parentUuid": "d2d5931c_65e56861",
       "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b8e2a1_aea39c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-04T12:07:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that be $(location CHANGELOG) technically?",
+      "parentUuid": "a0645c99_c9e0de41",
+      "revId": "a41f39330bd54f6efc3f8e0c215549197c107f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
