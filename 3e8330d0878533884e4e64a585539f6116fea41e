@@ -16,6 +16,52 @@
       "message": "Is there a better way of getting at the proto enum values rather than hard-coding them into the python script?\n\nAlso please let me know if there\u0027s some better helper stuff to generate this that I\u0027ve missed.",
       "revId": "3e8330d0878533884e4e64a585539f6116fea41e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d4cb9c_380c06b6",
+        "filename": "test/trace_processor/chrome/combined_rail_modes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-04T01:21:26Z",
+      "side": 1,
+      "message": "There are better ways to refer to these constants but I think they\u0027re fine for now in this patch.\n\nAll I\u0027d suggest is that you pull them out as constants in synth_common (like we do with CLONE_THREAD etc.), file a bug \u0026 assign to me to remove the hardcoding + leave a TODO linking to the bug to refactor that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "3e8330d0878533884e4e64a585539f6116fea41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7279ac29_b69ef988",
+        "filename": "test/trace_processor/chrome/combined_rail_modes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-04T01:21:26Z",
+      "side": 1,
+      "message": "nit: can we refactor some of these and move this to the synth_common class? Seems like a lot of these would work as generic helper functions.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "3e8330d0878533884e4e64a585539f6116fea41e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
