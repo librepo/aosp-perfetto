@@ -17,10 +17,17 @@
 #include <stdlib.h>
 #include <sys/system_properties.h>
 #include <sys/types.h>
+#include <sys/utsname.h>
 #include <sys/wait.h>
 
 #include <random>
 
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
+=======
+#include <string>
+
+#include "gtest/gtest.h"
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
 #include "perfetto/base/logging.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "src/base/test/test_task_runner.h"
@@ -78,9 +85,13 @@ std::vector<protos::gen::TracePacket> ProfileRuntime(
 
   TraceConfig trace_config;
   trace_config.add_buffers()->set_size_kb(10 * 1024);
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
   trace_config.set_duration_ms(4000);
   trace_config.set_enable_extra_guardrails(enable_extra_guardrails);
   trace_config.set_unique_session_name(RandomSessionName().c_str());
+=======
+  trace_config.set_duration_ms(2000);
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
 
   auto* ds_config = trace_config.add_data_sources()->mutable_config();
   ds_config->set_name("android.heapprofd");
@@ -186,7 +197,28 @@ void AssertNoProfileContents(
   }
 }
 
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
 TEST(HeapprofdCtsTest, DebuggableAppRuntime) {
+=======
+void StopApp(std::string app_name) {
+  std::string stop_cmd = "am force-stop " + app_name;
+  system(stop_cmd.c_str());
+}
+
+// TODO(b/118428762): look into unwinding issues on x86.
+bool IsUnameX86() {
+  struct utsname uname_data;
+  uname(&uname_data);
+  std::string machine = uname_data.machine;
+  // Matches both i386 and x86_64.
+  return machine.find("86") != std::string::npos;
+}
+
+TEST(HeapprofdCtsTest, DebuggableAppRuntime) {
+  if (IsUnameX86()) {
+    GTEST_SKIP() << "Test is disabled on x86 devices";
+  }
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
   std::string app_name = "android.perfetto.cts.app.debuggable";
   const auto& packets = ProfileRuntime(app_name);
   AssertExpectedAllocationsPresent(packets);
@@ -194,12 +226,19 @@ TEST(HeapprofdCtsTest, DebuggableAppRuntime) {
 }
 
 TEST(HeapprofdCtsTest, DebuggableAppStartup) {
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
+=======
+  if (IsUnameX86()) {
+    GTEST_SKIP() << "Test is disabled on x86 devices";
+  }
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
   std::string app_name = "android.perfetto.cts.app.debuggable";
   const auto& packets = ProfileStartup(app_name);
   AssertExpectedAllocationsPresent(packets);
   StopApp(app_name);
 }
 
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
 TEST(HeapprofdCtsTest, ProfileableAppRuntime) {
   std::string app_name = "android.perfetto.cts.app.profileable";
   const auto& packets = ProfileRuntime(app_name);
@@ -239,6 +278,12 @@ TEST(HeapprofdCtsTest, ProfileableAppStartupExtraGuardrails) {
 }
 
 TEST(HeapprofdCtsTest, ReleaseAppRuntime) {
+=======
+TEST(HeapprofdCtsTest, ReleaseAppRuntime) {
+  if (IsUnameX86()) {
+    GTEST_SKIP() << "Test is disabled on x86 devices";
+  }
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
   std::string app_name = "android.perfetto.cts.app.release";
   const auto& packets = ProfileRuntime(app_name);
 
@@ -251,6 +296,12 @@ TEST(HeapprofdCtsTest, ReleaseAppRuntime) {
 }
 
 TEST(HeapprofdCtsTest, ReleaseAppStartup) {
+<<<<<<< TARGET BRANCH (cdf1b7 [automerger skipped] Merge "Increase trace duration of runti)
+=======
+  if (IsUnameX86()) {
+    GTEST_SKIP() << "Test is disabled on x86 devices";
+  }
+>>>>>>> SOURCE BRANCH (542ce2 Skip native-bridged tests on x86)
   std::string app_name = "android.perfetto.cts.app.release";
   const auto& packets = ProfileStartup(app_name);
 
