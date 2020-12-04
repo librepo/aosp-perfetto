@@ -34,7 +34,12 @@ base::UnixTaskRunner* g_task_runner = nullptr;
 uint32_t ExtractInt(const char* s) {
   for (; *s != '\0'; s++) {
     if (*s == ':') {
-      return static_cast<uint32_t>(atoi(s + 1));
+      auto opt_val = base::CStringToUInt32(s + 1);
+      if (!opt_val) {
+        PERFETTO_ELOG("Failed to parse integer: %s", s + 1);
+        return 0;
+      }
+      return *opt_val;
     }
   }
   return 0;

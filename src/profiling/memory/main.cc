@@ -25,6 +25,7 @@
 
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/watchdog.h"
 #include "perfetto/ext/tracing/ipc/default_socket.h"
@@ -80,21 +81,33 @@ int HeapprofdMain(int argc, char** argv) {
       case kCleanupCrash:
         cleanup_crash = true;
         break;
-      case kTargetPid:
+      case kTargetPid: {
         if (target_pid != base::kInvalidPid)
           PERFETTO_FATAL("Duplicate exclusive-for-pid");
-        target_pid = static_cast<pid_t>(atoi(optarg));
+        auto opt_target_pid = base::StringToInt32(optarg);
+        if (!opt_target_pid) {
+          PERFETTO_ELOG("Failed to parse --exclusive-for-pid: %s", optarg);
+          return 1;
+        }
+        target_pid = *opt_target_pid;
         break;
+      }
       case kTargetCmd:  // assumed to be already normalized
         if (!target_cmdline.empty())
           PERFETTO_FATAL("Duplicate exclusive-for-cmdline");
         target_cmdline = std::string(optarg);
         break;
-      case kInheritFd:  // repetition not supported
+      case kInheritFd: {  // repetition not supported
         if (inherited_sock_fd)
           PERFETTO_FATAL("Duplicate inherit-socket-fd");
-        inherited_sock_fd = base::ScopedFile(atoi(optarg));
+        auto opt_sock_fd = base::StringToInt32(optarg);
+        if (!opt_sock_fd) {
+          PERFETTO_ELOG("Failed to parse --interhit-socket-fd: %s", optarg);
+          return 1;
+        }
+        inherited_sock_fd = base::ScopedFile(*opt_sock_fd);
         break;
+      }
       default:
         PERFETTO_ELOG("Usage: %s [--cleanup-after-crash]", argv[0]);
         return 1;

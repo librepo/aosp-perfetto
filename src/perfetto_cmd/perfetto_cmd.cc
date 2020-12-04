@@ -24,6 +24,7 @@
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
+#include "perfetto/ext/base/string_utils.h"
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -341,22 +342,42 @@ int PerfettoCmd::Main(int argc, char** argv) {
     }
 
     if (option == OPT_ALERT_ID) {
-      statsd_metadata.set_triggering_alert_id(atoll(optarg));
+      auto opt_intarg = base::StringToInt64(optarg);
+      if (!opt_intarg) {
+        PERFETTO_ELOG("Failed to read --alert-id: %s", optarg);
+        return 1;
+      }
+      statsd_metadata.set_triggering_alert_id(*opt_intarg);
       continue;
     }
 
     if (option == OPT_CONFIG_ID) {
-      statsd_metadata.set_triggering_config_id(atoll(optarg));
+      auto opt_intarg = base::StringToInt64(optarg);
+      if (!opt_intarg) {
+        PERFETTO_ELOG("Failed to read --config-id: %s", optarg);
+        return 1;
+      }
+      statsd_metadata.set_triggering_config_id(*opt_intarg);
       continue;
     }
 
     if (option == OPT_CONFIG_UID) {
-      statsd_metadata.set_triggering_config_uid(atoi(optarg));
+      auto opt_intarg = base::StringToInt32(optarg);
+      if (!opt_intarg) {
+        PERFETTO_ELOG("Failed to read --config-uid: %s", optarg);
+        return 1;
+      }
+      statsd_metadata.set_triggering_config_uid(*opt_intarg);
       continue;
     }
 
     if (option == OPT_SUBSCRIPTION_ID) {
-      statsd_metadata.set_triggering_subscription_id(atoll(optarg));
+      auto opt_intarg = base::StringToInt64(optarg);
+      if (!opt_intarg) {
+        PERFETTO_ELOG("Failed to read --subscription-id: %s", optarg);
+        return 1;
+      }
+      statsd_metadata.set_triggering_subscription_id(*opt_intarg);
       continue;
     }
 
