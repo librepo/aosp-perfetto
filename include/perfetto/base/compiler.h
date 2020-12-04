@@ -47,6 +47,12 @@
 #endif
 
 #if defined(__GNUC__) || defined(__clang__)
+#define PERFETTO_NORETURN __attribute__((__noreturn__))
+#else
+#define PERFETTO_NORETURN __declspec(noreturn)
+#endif
+
+#if defined(__GNUC__) || defined(__clang__)
 #define PERFETTO_DEBUG_FUNCTION_IDENTIFIER() __PRETTY_FUNCTION__
 #elif defined(_MSC_VER)
 #define PERFETTO_DEBUG_FUNCTION_IDENTIFIER() __FUNCSIG__
@@ -93,6 +99,19 @@ extern "C" void __asan_unpoison_memory_region(void const volatile*, size_t);
 #define PERFETTO_ASAN_POISON(addr, size)
 #define PERFETTO_ASAN_UNPOISON(addr, size)
 #endif  // __clang__
+
+#if defined(__GNUC__) || defined(__clang__)
+#define PERFETTO_IS_LITTLE_ENDIAN() __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#else
+// Assume all MSVC targets are little endian.
+#define PERFETTO_IS_LITTLE_ENDIAN() 1
+#endif
+
+#if defined(__GNUC__) || defined(__clang__)
+#define PERFETTO_EXPORT_SYMBOL __attribute__((visibility("default")))
+#else
+#define PERFETTO_EXPORT_SYMBOL
+#endif
 
 namespace perfetto {
 namespace base {

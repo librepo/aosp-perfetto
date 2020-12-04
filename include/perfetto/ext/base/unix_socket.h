@@ -23,6 +23,7 @@
 #include <memory>
 #include <string>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/scoped_file.h"
@@ -33,6 +34,19 @@ struct msghdr;
 
 namespace perfetto {
 namespace base {
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+// TODO explain that sockets are supersets of HANDLEs.
+using SocketHandle = uintptr_t;  // SOCKET
+int DestroySocket(SocketHandle);
+constexpr SocketHandle kInvalidSocketHandle =
+    static_cast<SocketHandle>(-1);  // INVALID_SOCKET
+using ScopedSocketHandle =
+    ScopedResource<SocketHandle, DestroySocket, kInvalidSocketHandle>;
+#else
+using SocketHandle = int;
+using ScopedSocketHandle = ScopedFile;
+#endif
 
 class TaskRunner;
 
@@ -71,7 +85,7 @@ class UnixSocketRaw {
 
   // Creates a unix socket adopting an existing file descriptor. This is
   // typically used to inherit fds from init via environment variables.
-  UnixSocketRaw(ScopedFile, SockFamily, SockType);
+  UnixSocketRaw(ScopedSocketHandle, SockFamily, SockType);
 
   ~UnixSocketRaw() = default;
   UnixSocketRaw(UnixSocketRaw&&) noexcept = default;
@@ -88,10 +102,10 @@ class UnixSocketRaw {
   void RetainOnExec();
   SockType type() const { return type_; }
   SockFamily family() const { return family_; }
-  int fd() const { return *fd_; }
+  SocketHandle fd() const { return *fd_; }
   explicit operator bool() const { return !!fd_; }
 
-  ScopedFile ReleaseFd() { return std::move(fd_); }
+  ScopedSocketHandle ReleaseFd() { return std::move(fd_); }
 
   ssize_t Send(const void* msg,
                size_t len,
@@ -112,13 +126,20 @@ class UnixSocketRaw {
   // bytes have already been sent.
   static void ShiftMsgHdr(size_t n, struct msghdr* msg);
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PlatformHandle event_handle() const { return *event_handle_; }
+#endif
+
  private:
   UnixSocketRaw(SockFamily, SockType);
 
   UnixSocketRaw(const UnixSocketRaw&) = delete;
   UnixSocketRaw& operator=(const UnixSocketRaw&) = delete;
 
-  ScopedFile fd_;
+  ScopedSocketHandle fd_;
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  ScopedPlatformHandle event_handle_;
+#endif
   SockFamily family_ = SockFamily::kUnix;
   SockType type_ = SockType::kStream;
 };
@@ -210,7 +231,7 @@ class PERFETTO_EXPORT UnixSocket {
 
   // Attaches to a pre-existing socket. The socket must have been created in
   // SOCK_STREAM mode and the caller must have called bind() on it.
-  static std::unique_ptr<UnixSocket> Listen(ScopedFile,
+  static std::unique_ptr<UnixSocket> Listen(ScopedSocketHandle,
                                             EventListener*,
                                             TaskRunner*,
                                             SockFamily,
@@ -229,7 +250,7 @@ class PERFETTO_EXPORT UnixSocket {
 
   // Constructs a UnixSocket using the given connected socket.
   static std::unique_ptr<UnixSocket> AdoptConnected(
-      ScopedFile,
+      ScopedSocketHandle,
       EventListener*,
       TaskRunner*,
       SockFamily,
@@ -296,7 +317,7 @@ class PERFETTO_EXPORT UnixSocket {
 
   bool is_connected() const { return state_ == State::kConnected; }
   bool is_listening() const { return state_ == State::kListening; }
-  int fd() const { return sock_raw_.fd(); }
+  SocketHandle fd() const { return sock_raw_.fd(); }
   int last_error() const { return last_error_; }
 
   // User ID of the peer, as returned by the kernel. If the client disconnects
@@ -334,7 +355,7 @@ class PERFETTO_EXPORT UnixSocket {
              SockPeerCredMode);
   UnixSocket(EventListener*,
              TaskRunner*,
-             ScopedFile,
+             ScopedSocketHandle,
              State,
              SockFamily,
              SockType,

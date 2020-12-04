@@ -16,6 +16,8 @@
 
 #include "src/tracing/ipc/posix_shared_memory.h"
 
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -144,3 +146,4 @@ TEST(PosixSharedMemoryTest, CreateAndMap) {
 
 }  // namespace
 }  // namespace perfetto
+#endif  // !OS_WIN

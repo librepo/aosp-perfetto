@@ -24,3 +24,5 @@ TAGS
 *.code-workspace
 /fuzz_out/
 /bazel-*
+traced_producer
+traced_consumer
