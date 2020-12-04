@@ -29,7 +29,12 @@
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/trace_config.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include "src/tracing/ipc/shared_memory_windows.h"
+#else
 #include "src/tracing/ipc/posix_shared_memory.h"
+#endif
 
 // TODO(fmayer): think to what happens when ProducerIPCClientImpl gets destroyed
 // w.r.t. the Producer pointer. Also think to lifetime of the Producer* during
@@ -158,8 +163,12 @@ void ProducerIPCClientImpl::OnConnect() {
 
   int shm_fd = -1;
   if (shared_memory_) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+PERFETTO_CHECK(false);  // TODO here
+#else
     shm_fd = shared_memory_->fd();
     req.set_producer_provided_shmem(true);
+#endif
   }
 
 #if PERFETTO_DCHECK_IS_ON()
@@ -253,15 +262,24 @@ void ProducerIPCClientImpl::OnServiceRequest(
   }
 
   if (cmd.has_setup_tracing()) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  const std::string& shm_key = cmd.setup_tracing().shm_key_windows();
+  if (!shm_key.empty()) {
+    shared_memory_ = SharedMemoryWindows::Attach(shm_key);
+  }
+#else
     base::ScopedFile shmem_fd = ipc_channel_->TakeReceivedFD();
     if (shmem_fd) {
-      // This is the nominal case used in most configurations, where the service
-      // provides the SMB.
-      PERFETTO_CHECK(!is_shmem_provided_by_producer_ && !shared_memory_);
       // TODO(primiano): handle mmap failure in case of OOM.
       shared_memory_ =
           PosixSharedMemory::AttachToFd(std::move(shmem_fd),
                                         /*require_seals_if_supported=*/false);
+    }
+#endif
+    if (shared_memory_) {
+      // This is the nominal case used in most configurations, where the service
+      // provides the SMB.
+      PERFETTO_CHECK(!is_shmem_provided_by_producer_ && !shared_memory_);
       shared_buffer_page_size_kb_ =
           cmd.setup_tracing().shared_buffer_page_size_kb();
       shared_memory_arbiter_ = SharedMemoryArbiter::CreateInstance(

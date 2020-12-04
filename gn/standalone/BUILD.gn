@@ -157,7 +157,7 @@ config("default") {
   if (is_win) {
     cflags += [
       "/bigobj",  # Some of our files are bigger than the regular limits.
-      "/Gy",  # Enable function-level linking.
+      "/Gw",  # Enable function-level linking.
     ]
     defines += [
       "_CRT_NONSTDC_NO_WARNINGS",
