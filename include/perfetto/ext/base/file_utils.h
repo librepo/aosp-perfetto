@@ -21,6 +21,7 @@
 
 #include <string>
 
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 
 namespace perfetto {
@@ -29,6 +30,10 @@ namespace base {
 bool ReadFileDescriptor(int fd, std::string* out);
 bool ReadFileStream(FILE* f, std::string* out);
 bool ReadFile(const std::string& path, std::string* out);
+
+// A wrapper around read(2). It deals with Linux vs Windows includes. It also
+// deals with handling EINTR. Has the same semantics of UNIX's read(2).
+ssize_t Read(int fd, void* dst, size_t dst_size);
 
 // Call write until all data is written or an error is detected.
 //
@@ -39,10 +44,24 @@ bool ReadFile(const std::string& path, std::string* out);
 //   succeeds, and returns the number of bytes written.
 ssize_t WriteAll(int fd, const void* buf, size_t count);
 
+// Defined in base/file_utils.cc.
+ScopedFile OpenFile(const std::string& path,
+                    int flags,
+                    FileOpenMode = kInvalidMode);
+
+// This is an alias for close(). It's to avoid leaking Windows.h in headers.
+int CloseFile(int fd);
+
 bool FlushFile(int fd);
 
 // Returns true if mkdir succeeds, false if it fails (see errno in that case).
 bool Mkdir(const std::string& path);
+
+// Calls rmdir() on UNIX, _rmdir() on Windows.
+bool Rmdir(const std::string& path);
+
+// Wrapper around access(path, F_OK).
+bool FileExists(const std::string& path);
 
 }  // namespace base
 }  // namespace perfetto
