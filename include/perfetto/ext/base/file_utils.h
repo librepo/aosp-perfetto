@@ -39,10 +39,16 @@ bool ReadFile(const std::string& path, std::string* out);
 //   succeeds, and returns the number of bytes written.
 ssize_t WriteAll(int fd, const void* buf, size_t count);
 
+// This is an alias for close(). It's to avoid leaking Windows.h in headers.
+int CloseFile(int fd);
+
 bool FlushFile(int fd);
 
 // Returns true if mkdir succeeds, false if it fails (see errno in that case).
 bool Mkdir(const std::string& path);
+
+// Calls rmdir() on UNIX, _rmdir() on Windows.
+bool Rmdir(const std::string& path);
 
 }  // namespace base
 }  // namespace perfetto
