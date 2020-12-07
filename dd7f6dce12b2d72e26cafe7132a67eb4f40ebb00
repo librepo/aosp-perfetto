@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c182f333_3627f875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-07T14:02:40Z",
+      "side": 1,
+      "message": "Going to land this change as it\u0027s needed for the follow up in aosp/1517954 which actually fixes all the perf issues.",
+      "revId": "dd7f6dce12b2d72e26cafe7132a67eb4f40ebb00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
