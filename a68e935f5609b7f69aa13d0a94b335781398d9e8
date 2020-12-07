@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13489949_0966df98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T12:55:21Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e738434_8fab06b2",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T12:55:21Z",
+      "side": 1,
+      "message": "s/does// (below too)",
+      "range": {
+        "startLine": 243,
+        "startChar": 14,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa867fbd_83e0bfab",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T12:55:21Z",
+      "side": 1,
+      "message": "typo: builds on",
+      "range": {
+        "startLine": 205,
+        "startChar": 24,
+        "endLine": 205,
+        "endChar": 32
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e00182_70bfd36d",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T12:55:21Z",
+      "side": 1,
+      "message": "Might want to set /Gy to get the same with msvc. I think the equivalent of gc-sections is on by default in the linker.",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 26
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347e0797_ab612a51",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T12:55:21Z",
+      "side": 1,
+      "message": "Should this be \"copy\"?",
+      "range": {
+        "startLine": 449,
+        "startChar": 15,
+        "endLine": 449,
+        "endChar": 17
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
