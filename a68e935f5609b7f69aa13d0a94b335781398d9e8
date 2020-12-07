@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0762df48_a483838e",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T15:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e738434_8fab06b2",
+      "range": {
+        "startLine": 243,
+        "startChar": 14,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa867fbd_83e0bfab",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-07T12:55:21Z",
       "side": 1,
       "message": "typo: builds on",
+      "range": {
+        "startLine": 205,
+        "startChar": 24,
+        "endLine": 205,
+        "endChar": 32
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0866825_a6daf0ee",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T15:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa867fbd_83e0bfab",
       "range": {
         "startLine": 205,
         "startChar": 24,
@@ -89,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d10ecfc4_dcdaed27",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T15:28:31Z",
+      "side": 1,
+      "message": "Done. also added a bunch from chromium in the same place where they do /Gy:\n      \"/OPT:REF\",\n      \"/OPT:ICF\",\n      \"/INCREMENTAL:NO\",\n      \"/FIXED:NO\",",
+      "parentUuid": "97e00182_70bfd36d",
+      "range": {
+        "startLine": 336,
+        "startChar": 8,
+        "endLine": 336,
+        "endChar": 26
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0922afbb_ed140a0d",
         "filename": "gn/standalone/toolchain/BUILD.gn",
         "patchSetId": 5
@@ -100,6 +172,24 @@
       "writtenOn": "2020-12-07T13:04:02Z",
       "side": 1,
       "message": "haha, sounds like a reasonable strategy 😊",
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee9d2b3_abd0519f",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T15:28:31Z",
+      "side": 1,
+      "message": "ahaah actually it comes form here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/skia/gn/toolchain/BUILD.gn?q\u003d%22Aping%20Chrome%22\u0026ss\u003dchromium\n\nI improved it copy/pasting the better explanation from the chromium GN files:\nhttps://source.chromium.org/chromium/chromium/src/+/master:build/toolchain/win/BUILD.gn;l\u003d337?q\u003d%22restat%20%3D%20true%22%20f:%5C.gn*\u0026ss\u003dchromium",
+      "parentUuid": "0922afbb_ed140a0d",
       "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -117,6 +207,30 @@
       "writtenOn": "2020-12-07T12:55:21Z",
       "side": 1,
       "message": "Should this be \"copy\"?",
+      "range": {
+        "startLine": 449,
+        "startChar": 15,
+        "endLine": 449,
+        "endChar": 17
+      },
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debb9dd3_189c3b05",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T15:28:31Z",
+      "side": 1,
+      "message": "oh yeah.\nI suppose we never use this rule. Turns out copy itself is not enough, we need a python wrapper. added it.",
+      "parentUuid": "347e0797_ab612a51",
       "range": {
         "startLine": 449,
         "startChar": 15,
