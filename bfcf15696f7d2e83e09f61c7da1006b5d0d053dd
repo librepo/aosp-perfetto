@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a646a227_43449130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-12-07T13:59:05Z",
+      "side": 1,
+      "message": "Hi, \n\nI would like to ask you to review my code.\n\nThanks.\n",
+      "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
