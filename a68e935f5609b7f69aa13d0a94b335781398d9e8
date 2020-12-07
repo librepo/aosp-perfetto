@@ -87,6 +87,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0922afbb_ed140a0d",
+        "filename": "gn/standalone/toolchain/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-07T13:04:02Z",
+      "side": 1,
+      "message": "haha, sounds like a reasonable strategy 😊",
+      "revId": "a68e935f5609b7f69aa13d0a94b335781398d9e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "347e0797_ab612a51",
