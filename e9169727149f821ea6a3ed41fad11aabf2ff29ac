@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9759613e_18f6637c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T21:25:35Z",
+      "side": 1,
+      "message": "Thanks!\nNote I did move the PlatformHandle changes into another CL (aosp/1519760).\nhwennborg@ convinced me that if I start #include \u003cwindows.h\u003e in our public headers we\u0027ll be doomed to a life of misery with the SDK. But cleaning that up had further implications so I decided to split it out.",
+      "revId": "e9169727149f821ea6a3ed41fad11aabf2ff29ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
