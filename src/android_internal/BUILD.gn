@@ -54,6 +54,16 @@ source_set("perfetto_atoms") {
   sources = [ "perfetto_atoms.h" ]
 }
 
+source_set("statsd_logging_helper") {
+  deps = [
+    ":lazy_library_loader",
+    "../../gn:default_deps",
+    "../../include/perfetto/base",
+  ]
+  public_deps = [ ":perfetto_atoms" ]
+  sources = [ "statsd_logging_helper.h" ]
+}
+
 # This target proxies calls to Android internal libraries that are not part of
 # the NDK. See README.md.
 source_set("android_internal") {
