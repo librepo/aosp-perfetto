@@ -111,6 +111,30 @@
       },
       "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f2b295_94982965",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-07T16:37:54Z",
+      "side": 1,
+      "message": "SG. Do we have some checks in place that prevent users from calling Register() twice? (From a first look, it seemed like it might just work if you register the same data source with two different descriptors.. they\u0027ll share the static data, but really most of that is per instance. So you\u0027d probably end up with a smaller number of total instances per data source, but it might still \"just work\"? If we don\u0027t want to support this, maybe we should prevent it 😊)",
+      "parentUuid": "a778586a_8faae93d",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
