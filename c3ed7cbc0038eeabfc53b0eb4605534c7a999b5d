@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd499d9_e1afbb7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T19:02:26Z",
+      "side": 1,
+      "message": "Stumbled upon this while refactoring some code: imho there is very little need of templates heres.\nThis could have been a non-inline function that either:\n1. just takes a lambda invoker\n2. has a virtual function that returns what you need for guardail\n\nCan we plz avoid introducing templates unless there is no other option? It\u0027s fine for containers or small utils (which is not the case here), but otherwise:\n1. They spew no-less-binary-size than out-of-line versions\n2. They are harder to read and reason about.\n3. Headers leak others and creates creep w.r.t. headers we leak with our own.\n\nThanks!",
+      "revId": "c3ed7cbc0038eeabfc53b0eb4605534c7a999b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
