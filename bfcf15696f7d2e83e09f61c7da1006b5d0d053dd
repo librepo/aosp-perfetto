@@ -16,6 +16,23 @@
       "message": "Hi, \n\nI would like to ask you to review my code.\n\nThanks.\n",
       "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfa976a_8d299dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-07T14:01:11Z",
+      "side": 1,
+      "message": "Ah hold on, do we need to regnerate the merged protos? Try tools/gen_all or tools/gen_merged_protos.",
+      "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
