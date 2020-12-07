@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "e6f751f53e83a30f45b885b4d40f9b7dbc75a393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e478d4_762e45a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T14:25:04Z",
+      "side": 1,
+      "message": "NICE!\nCan\u0027t make too much sense of the old query but the new one makes sense to me.\nI guess one way is try that and see what happens?\n\nDId you try A/B eye-balling? If not ask gab@ or oysteine@ for some traces.\n",
+      "revId": "e6f751f53e83a30f45b885b4d40f9b7dbc75a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31f06b5_33bfa874",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T14:25:04Z",
+      "side": 1,
+      "message": "given that you have the logic cache-hot in your brain, can you add some comment to sort of explain in human words what this does? something like:\n\nWe want to achieve this:\n- start from the leaft node\n- traverse to get all the leaves\n- join with symbols\n\nyada yada",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 6
+      },
+      "revId": "e6f751f53e83a30f45b885b4d40f9b7dbc75a393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
