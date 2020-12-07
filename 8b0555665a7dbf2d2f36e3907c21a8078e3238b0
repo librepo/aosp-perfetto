@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1713398_77a53f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T21:13:22Z",
+      "side": 1,
+      "message": "Pulling out PlatfromHandle from aosp/1517038 since basic thing as read() require small tweaks.\n(Thanks Windows.h  for posix-like-but-not-actually-same-signature APIs)",
+      "revId": "8b0555665a7dbf2d2f36e3907c21a8078e3238b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
