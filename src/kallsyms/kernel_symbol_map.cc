@@ -16,6 +16,7 @@
 
 #include "src/kallsyms/kernel_symbol_map.h"
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/paged_memory.h"
@@ -26,6 +27,13 @@
 
 #include <inttypes.h>
 #include <stdio.h>
+
+// For read().
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 
 #include <algorithm>
 #include <functional>
