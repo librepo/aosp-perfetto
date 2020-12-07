@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2e8379_dccd78f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-07T22:53:11Z",
+      "side": 1,
+      "message": "Moving this back to sami, I splitted the other parts into another CL (Aosp/1519765) because this was also growing too much",
+      "revId": "b1a2b3f70a7cb2885ced06dac6be188c5dd5a74c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
