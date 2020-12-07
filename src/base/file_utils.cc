@@ -23,6 +23,7 @@
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/platform_handle.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 
@@ -133,6 +134,17 @@ bool Rmdir(const std::string& path) {
 
 int CloseFile(int fd) {
   return close(fd);
+}
+
+// Declared in base/platform_handle.h.
+
+int ClosePlatformHandle(PlatformHandle handle) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  // Make the return value UNIX-style.
+  return CloseHandle(handle) ? 0 : -1;
+#else
+  return close(handle);
+#endif
 }
 
 ScopedFile OpenFile(const std::string& path, int flags, mode_t mode) {
