@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5e2c7b0_ad2fbfe7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-12-07T15:58:29Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "503b78ac_5a43cf1b",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a646a227_43449130",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2020-12-07T14:01:11Z",
       "side": 1,
       "message": "Ah hold on, do we need to regnerate the merged protos? Try tools/gen_all or tools/gen_merged_protos.",
+      "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686e8ae8_3cc4422a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2020-12-07T15:58:29Z",
+      "side": 1,
+      "message": "Ok, I hope now it\u0027s fine.",
+      "parentUuid": "6dfa976a_8d299dc3",
       "revId": "bfcf15696f7d2e83e09f61c7da1006b5d0d053dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
