@@ -87,6 +87,30 @@
       },
       "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a778586a_8faae93d",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T16:16:47Z",
+      "side": 1,
+      "message": "Yes, you can get to the same results with globals, but this could be slightly cleaner in terms of being explicit about which inputs the interceptor depends on. Command line flags and other things that don\u0027t make sense to have in the trace config come to mind, but OTOH I don\u0027t have an immediate need for this in mind so we can definitely live without it too.\n\nRegistering multiple versions of the same data source won\u0027t work because the static data is the same for each one, but interceptors won\u0027t have that limitation. If you had multiple \"personalities\" of the same interceptor that could be helpful, but I don\u0027t have a concrete use in mind.",
+      "parentUuid": "7ea29fd5_96c24770",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
