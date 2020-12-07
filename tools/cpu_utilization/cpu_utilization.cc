@@ -28,6 +28,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 
 // Periodically prints an un-normalized cpu usage ratio (full use of a single
 // core = 1.0) of a target process. Based on /proc/pid/stat utime (userspace) &
@@ -75,15 +76,33 @@ int CpuUtilizationMain(int argc, char** argv) {
   int c;
   while ((c = getopt_long(argc, argv, "", long_options, &option_index)) != -1) {
     switch (c) {
-      case 'p':
-        target_pid = atoi(optarg);
+      case 'p': {
+        auto opt_val = base::CStringToInt32(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -p: %s", optarg);
+          return 1;
+        }
+        target_pid = *opt_val;
         break;
-      case 't':
-        sleep_duration_us = static_cast<unsigned>(atoi(optarg));
+      }
+      case 't': {
+        auto opt_val = base::CStringToUInt32(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -t: %s", optarg);
+          return 1;
+        }
+        sleep_duration_us = *opt_val;
         break;
-      case 'n':
-        sleep_intervals = atoi(optarg);
+      }
+      case 'n': {
+        auto opt_val = base::CStringToInt32(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -n: %s", optarg);
+          return 1;
+        }
+        sleep_intervals = *opt_val;
         break;
+      }
       default:
         break;
     }

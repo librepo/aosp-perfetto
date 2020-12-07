@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 
 #define PERFETTO_HAVE_PTHREADS                \
   (PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -117,19 +118,43 @@ int BusyThreadsMain(int argc, char** argv) {
       case 'd':
         background = true;
         break;
-      case 't':
-        num_threads = atol(optarg);
+      case 't': {
+        auto opt_val = base::CStringToInt64(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -t: %s", optarg);
+          return 1;
+        }
+        num_threads = *opt_val;
         break;
-      case 'p':
-        period_us = atol(optarg);
+      }
+      case 'p': {
+        auto opt_val = base::CStringToInt64(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -p: %s", optarg);
+          return 1;
+        }
+        period_us = *opt_val;
         break;
-      case 'c':
-        duty_cycle = atol(optarg);
+      }
+      case 'c': {
+        auto opt_val = base::CStringToInt64(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -c: %s", optarg);
+          return 1;
+        }
+        duty_cycle = *opt_val;
         break;
+      }
 #if PERFETTO_HAVE_PTHREADS
-      case 'r':
-        thread_name_count = static_cast<uint32_t>(atoi(optarg));
+      case 'r': {
+        auto opt_val = base::CStringToUInt32(optarg);
+        if (!opt_val) {
+          PERFETTO_ELOG("Failed to parse -r: %s", optarg);
+          return 1;
+        }
+        thread_name_count = *opt_val;
         break;
+      }
 #endif
       default:
         break;
