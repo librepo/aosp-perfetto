@@ -39,6 +39,30 @@
       },
       "revId": "76015ad9b06e4ef2fbc9a257b2dcdac18af38f70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c3afe3_58d375e0",
+        "filename": "src/perfetto_cmd/rate_limiter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-07T16:15:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb6c97ce_7d4ac089",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "76015ad9b06e4ef2fbc9a257b2dcdac18af38f70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
