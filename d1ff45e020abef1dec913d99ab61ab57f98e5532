@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d4fa14_831fd0fc",
+        "filename": "test/synth_common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-07T13:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71574ed9_4184e9ea",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 21
+      },
+      "revId": "d1ff45e020abef1dec913d99ab61ab57f98e5532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c79197f_192ae2e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-07T13:46:00Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 450,
+        "startChar": 6,
+        "endLine": 450,
+        "endChar": 19
+      },
+      "revId": "d1ff45e020abef1dec913d99ab61ab57f98e5532",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d06aab5_c1d23621",
+        "filename": "test/synth_common.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-07T13:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c79197f_192ae2e4",
       "range": {
         "startLine": 450,
         "startChar": 6,
