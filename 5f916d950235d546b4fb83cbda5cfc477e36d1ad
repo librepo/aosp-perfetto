@@ -39,6 +39,30 @@
       },
       "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6515bb_7d5eaa3d",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-07T13:09:27Z",
+      "side": 1,
+      "message": "No, you can only call this once when registering for the first time. I don\u0027t think we want to introduce a side channel into the data source, since it might be hard to coordinate that with any ongoing tracing sessions. This is only meant for global and \"constant\" things like \"here\u0027s the set of command line arguments that might affect the behavior of this data source.\" Seems useful enough to allow that, or WDYT?",
+      "parentUuid": "e9155d36_55f59ba1",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
