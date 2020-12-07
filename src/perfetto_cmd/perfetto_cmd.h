@@ -80,6 +80,8 @@ class PerfettoCmd : public Consumer {
   void SaveTraceIntoDropboxAndIncidentOrCrash();
   void SaveOutputToIncidentTraceOrCrash();
   void LogUploadEventAndroid(PerfettoStatsdAtom atom);
+  void LogTriggerEventAndroid(PerfettoTriggerAtom atom,
+                              const std::string& trigger_name);
 #endif
   void LogUploadEvent(PerfettoStatsdAtom atom);
 
