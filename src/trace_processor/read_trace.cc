@@ -42,6 +42,13 @@
 #include <aio.h>
 #endif
 
+// For read().
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
+
 namespace perfetto {
 namespace trace_processor {
 namespace {

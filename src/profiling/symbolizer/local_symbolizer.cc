@@ -17,14 +17,22 @@
 
 #include "src/profiling/symbolizer/local_symbolizer.h"
 
+#include "perfetto/base/build_config.h"
+
 #include <fcntl.h>
+
+// For read().
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <io.h>
+#else
+#include <unistd.h>
+#endif
 
 #include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
 
-#include "perfetto/base/build_config.h"
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/optional.h"
