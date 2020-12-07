@@ -19,27 +19,31 @@
 
 #include "perfetto/base/build_config.h"
 
-#include <fcntl.h>
+#include <fcntl.h>  // For O_RDONLY and the like. Exists also also on Windows.
 #include <stdio.h>
+#include <sys/types.h>
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
-    !PERFETTO_BUILDFLAG(PERFETTO_COMPILER_GCC)
-#include <corecrt_io.h>
-typedef int mode_t;
-#else
-#include <dirent.h>
-#include <unistd.h>
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <dirent.h>  // For DIR* / opendir().
 #endif
 
 #include <string>
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/platform_handle.h"
+#include "perfetto/ext/base/file_utils.h"
 
 namespace perfetto {
 namespace base {
 
-constexpr mode_t kInvalidMode = static_cast<mode_t>(-1);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+using FileOpenMode = int;
+#else
+using FileOpenMode = mode_t;
+#endif
+
+constexpr FileOpenMode kInvalidMode = static_cast<FileOpenMode>(-1);
 
 // RAII classes for auto-releasing fds and dirs.
 template <typename T,
@@ -83,20 +87,19 @@ class PERFETTO_EXPORT ScopedResource {
   T t_;
 };
 
-using ScopedFile = ScopedResource<int, close, -1>;
-inline static ScopedFile OpenFile(const std::string& path,
-                                  int flags,
-                                  mode_t mode = kInvalidMode) {
-  PERFETTO_DCHECK((flags & O_CREAT) == 0 || mode != kInvalidMode);
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-  // Always use O_BINARY on Windows, to avoid silly EOL translations.
-  ScopedFile fd(open(path.c_str(), flags | O_BINARY, mode));
-#else
-  // Always open a ScopedFile with O_CLOEXEC so we can safely fork and exec.
-  ScopedFile fd(open(path.c_str(), flags | O_CLOEXEC, mode));
-#endif
-  return fd;
-}
+// Use this for file resources obtained via open() and similar APIs.
+using ScopedFile = ScopedResource<int, CloseFile, -1>;
+
+// Use this for resources that are HANDLE on Windows. See comments in
+// platform_handle.h
+using ScopedPlatformHandle =
+    ScopedResource<PlatformHandle, ClosePlatformHandle, InvalidPlatformHandle>;
+
+// Defined in base/file_utils.cc.
+ScopedFile OpenFile(const std::string& path,
+                    int flags,
+                    FileOpenMode = kInvalidMode);
+
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using ScopedDir = ScopedResource<DIR*, closedir, nullptr>;
 #endif
