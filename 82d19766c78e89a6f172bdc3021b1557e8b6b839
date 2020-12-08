@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "67726929_f5372290",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:20:57Z",
+      "side": 1,
+      "message": "\u003e Oh you mean because javascript could render it as 1,123e10 or something like that?\n\nI am more thinking to:\n- things like not agreeing on \u0027.\u0027 vs \u0027,\u0027 \n- rounding errors that cause things being quantized on the wrong bucket (probably not a problem here, but if we used the same logic, could become a problem elsewhere)\n\nI dunno, every time I used floating point in my life, I just created some bigger problem elsewhere.\nThere was a point in time in the early ui stages where I thought the right way to do everything was to represent all time in seconds and use floating point everywhere (that\u0027s the reason why some pieces of code still use time in S as unit and why we have toNs). That eneded up being a disaster, slices randomly overlapping with each other and all sort of flakes.\nI stopped believing in floating point as a concept. We should just rip out FPUs from CPU and reuse that die area for i/d cache, this world would be a better place. I am a floating point negationist, I guess.\n\n\u003e \n\u003e https://tc39.es/ecma262/#sec-numeric-types-number-tostring (called by Number.prototype.toString) doesn\u0027t seem to use localization. sqlite literals seem to have a non-locale dependent format as well: https://sqlite.org/syntax/numeric-literal.html\n\nOh thanks for the research, makes me feel better.\n\n\u003e \n\u003e As to why this is necessary:\n\u003e \n\u003e If you have a trace that\u0027s say 50ns, then the timeline overview is completely wrong due to quantization errors, because stepSecNs becomes 1 or even worse 0. For a 50ns trace, you should have stepSecNs of 0.55, with buckets of the same size. This goes wrong because the code that draws the heatmap doesn\u0027t do this rounding\n\u003e \n\u003e The result is the heatmap is squashed into the first half and trying to use it doesn\u0027t work.\n\u003e \n\u003e Admittedly 50ns is ridiculously short for real traces. With a 500ns trace you should have step size of 5.5 so the heatmap would be squashed by about 10%. Since there are 100 steps I think, you need a trace of at least 50us to get to the point you probably won\u0027t ever notice an error with the current scheme although I guess that depends on resolution as well.\n\u003e \n\u003e It only comes up for me because I made a synthetic trace and probably should create a clock multiplier so all my times are in microseconds instead, but since the UI accepts such a trace, I think it should probably render it properly.\n\u003e \n\u003e Alternative fixes:\n\u003e a) Always pad the end time to say at least 50us.\n\u003e b) Complain on load that the trace may not display properly (or outright reject it).\n\u003e c) Multiply by stepSecNs on line 422 instead.\n\u003e \n\u003e I went too deep here. Sorry about that. Maybe (c) is the best solution.\n\nMy main point is: do 50ns traces really matter? If we have this problem here, likely we made some similarly wrong assumption elsewhere?\n\nDunno the risk of this seems low, but I think trying to deal with traces that have \"less nanoseconds than pixels on screen\" might require breaking assumptions all over the places. If you use the logic here, then somebody one day might go \"oh so this is the right way to do it\" and apply the same logic elsewhere. But elsewhere things might break if you try to use FP to reason about slice boundaries because of the rounding.\n\nOverall, up to you, imho feels to me we are buying into some risk for the future for a very marginal benefit (opening \u003c1ms traces). If anything maybe I\u0027d do A in trace_bounds and just decide that traces cannot be smaller than 10ms or something like that.",
+      "parentUuid": "4dcefc23_e470253d",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 36
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "83965e20_7a21a4ea",
