@@ -853,6 +853,7 @@ cc_binary {
     ":perfetto_src_android_internal_headers",
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_android_stats_perfetto_atoms",
+    ":perfetto_src_android_stats_statsd_logging_helper",
     ":perfetto_src_base_base",
     ":perfetto_src_base_unix_socket",
     ":perfetto_src_ipc_client",
@@ -6228,6 +6229,11 @@ filegroup {
   name: "perfetto_src_android_stats_perfetto_atoms",
 }
 
+// GN: //src/android_stats:statsd_logging_helper
+filegroup {
+  name: "perfetto_src_android_stats_statsd_logging_helper",
+}
+
 // GN: //src/base:base
 filegroup {
   name: "perfetto_src_base_base",
@@ -8345,6 +8351,7 @@ cc_test {
     ":perfetto_src_android_internal_headers",
     ":perfetto_src_android_internal_lazy_library_loader",
     ":perfetto_src_android_stats_perfetto_atoms",
+    ":perfetto_src_android_stats_statsd_logging_helper",
     ":perfetto_src_base_base",
     ":perfetto_src_base_test_support",
     ":perfetto_src_base_unittests",
