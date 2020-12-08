@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07a2921_61ef737f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T20:12:34Z",
+      "side": 1,
+      "message": "nice, like the desing way more. some comments\n",
+      "revId": "d3e17294827a68f69681a4d84f1c0b0b61c3eb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68593fa3_8fcbcc96",
+        "filename": "src/android_stats/statsd_logging_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T20:12:34Z",
+      "side": 1,
+      "message": "this needs to be PERFETTO_ANDROID_BUILD, otherwise this is enable also on chromium-on-android",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "d3e17294827a68f69681a4d84f1c0b0b61c3eb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1541cfec_2d3b66ea",
+        "filename": "src/android_stats/statsd_logging_helper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T20:12:34Z",
+      "side": 1,
+      "message": "can we make these not inline, so we can avoid leaking android_internal headers?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "d3e17294827a68f69681a4d84f1c0b0b61c3eb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb9f6d1_e22452e4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T20:12:34Z",
+      "side": 1,
+      "message": "given the android_stats namespace, we could just call these Maybexxx, like MaybeLogTrigger ... wdyt?",
+      "range": {
+        "startLine": 625,
+        "startChar": 35,
+        "endLine": 625,
+        "endChar": 44
+      },
+      "revId": "d3e17294827a68f69681a4d84f1c0b0b61c3eb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
