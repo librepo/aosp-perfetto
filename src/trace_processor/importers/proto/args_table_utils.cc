@@ -36,9 +36,11 @@ ProtoToArgsTable::ProtoToArgsTable(TraceProcessorContext* context)
 
 util::Status ProtoToArgsTable::AddProtoFileDescriptor(
     const uint8_t* proto_descriptor_array,
-    size_t proto_descriptor_array_size) {
+    size_t proto_descriptor_array_size,
+    bool check_duplicate_messages) {
   return pool_.AddFromFileDescriptorSet(proto_descriptor_array,
-                                        proto_descriptor_array_size);
+                                        proto_descriptor_array_size,
+                                        check_duplicate_messages);
 }
 
 util::Status ProtoToArgsTable::InternProtoFieldsIntoArgsTable(
