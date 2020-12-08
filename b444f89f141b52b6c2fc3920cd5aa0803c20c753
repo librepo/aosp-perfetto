@@ -16,6 +16,41 @@
       "message": "uhm give me a sec to see what\u0027s going on.\nseems some missing dependency on the chromium side?",
       "revId": "b444f89f141b52b6c2fc3920cd5aa0803c20c753",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9505304a_5b7ca6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:38:58Z",
+      "side": 1,
+      "message": "Trying fix in aosp/1520784 , if it doesn\u0027t work will revert",
+      "revId": "b444f89f141b52b6c2fc3920cd5aa0803c20c753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13e24fa_0565ff68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:38:58Z",
+      "side": 1,
+      "message": "ah it\u0027s a missing PERFETTO_EXPORT, as usual. sending a cl for this.",
+      "parentUuid": "86a9c575_555271a6",
+      "revId": "b444f89f141b52b6c2fc3920cd5aa0803c20c753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
