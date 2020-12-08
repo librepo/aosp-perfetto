@@ -39,6 +39,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681c9ecf_458d0bb1",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-08T14:11:50Z",
+      "side": 1,
+      "message": "Actually I think we really ought to merge these descriptors. Simply pushing back into the descriptors_ of the pool doesn\u0027t seem to work well with the lookup mechanism AFAICT.\n\ne.g. during lookup, it seems we just iterate until we find a descriptor with a matching name: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/util/descriptors.cc;l\u003d228;drc\u003d02f28360f2f6588ca2428ef93c8129e0a8cc231c",
+      "parentUuid": "36957f97_737ef430",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
