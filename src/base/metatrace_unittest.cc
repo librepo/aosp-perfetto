@@ -15,6 +15,7 @@
  */
 
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <deque>
 #include <thread>
@@ -190,8 +191,11 @@ TEST_F(MetatraceTest, InterleavedReadWrites) {
       const int kCapacity = static_cast<int>(m::RingBuffer::kCapacity);
 
       // Wait for the reader to avoid overruns.
-      while (i - last_value_read >= kCapacity - 1)
-        std::this_thread::sleep_for(std::chrono::nanoseconds(1));
+      for (int us = 1;
+           i - last_value_read.load(std::memory_order_acquire) >= kCapacity - 1;
+           us *= 2) {
+        std::this_thread::sleep_for(std::chrono::microseconds(us));
+      }
     }
     task_runner_.PostTask(writer_done);
   });
