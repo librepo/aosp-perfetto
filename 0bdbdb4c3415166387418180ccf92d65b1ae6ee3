@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5d96ad_fbe2ebfd",
+        "filename": "src/android_internal/perfetto_atoms.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:43:14Z",
+      "side": 1,
+      "message": "instead of having one atom per possible failure, can we have one in total (kTracedEnableTracingFailure) + one byte for the cause.\nThe deal is, now if I am adding some more code to tracing_service and want do add a new failure mode, I need to change atoms, which is a pain.\nWould be nice if the error codes could live in perfetto, and only the event \"EnableTracing\" failed lived in the atoms.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "0bdbdb4c3415166387418180ccf92d65b1ae6ee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
