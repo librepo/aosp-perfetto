@@ -63,6 +63,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ae8592_1504742e",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T14:18:31Z",
+      "side": 1,
+      "message": "+1 we should *override* the descriptors rather than ignoring duplicates. The duplication logic was added recently to prevent subtle bugs like this where we use outdated descriptors for one message but new descriptors for others.",
+      "parentUuid": "681c9ecf_458d0bb1",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
