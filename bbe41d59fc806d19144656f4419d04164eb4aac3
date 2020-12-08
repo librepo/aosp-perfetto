@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "767dcb52_74708006",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T17:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a92c8f78_e0e829fd",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f70d6283_60323c5c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5723d5_b6f63f34",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T17:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f70d6283_60323c5c",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52815515_95844a16",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-08T14:53:26Z",
       "side": 1,
       "message": "This will be nullptr if you call PERFETTO_LAZY_LOAD on a standalone android build.\nIf you want this code to work on generic parts of the codebase, it needs to deal with that.\n\nAlso maybe this should have some global g_android_logging enabled to make it explicit we don\u0027t even try to call this code on other build configurations?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d1bfff_6724ce2d",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T17:06:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52815515_95844a16",
       "range": {
         "startLine": 36,
         "startChar": 2,
