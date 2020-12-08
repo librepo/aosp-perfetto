@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f39223a_02ceafa1",
+        "filename": "src/base/event_fd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Right I basically meant splitting into complete separate parts like you already did in the linked patch. Looks like that resolves the issue with errno (i.e., always setting errno to 0 on Windows since there wasn\u0027t a real errno there.)",
+      "parentUuid": "359a91a8_44b04ba2",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "12f911b9cfe997c51ecdc3d26f349af523b9adea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "050658c8_454499f2",
