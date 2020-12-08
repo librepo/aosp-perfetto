@@ -1,0 +1,9 @@
+Presubmit-Ready+1: Primiano Tucci <primiano@google.com>
+Code-Review+2: Florian Mayer <fmayer@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Bypass-Presubmit+1: Primiano Tucci <primiano@google.com>
+Submitted-by: Primiano Tucci <primiano@google.com>
+Submitted-at: Tue, 08 Dec 2020 10:57:59 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1519765
+Project: platform/external/perfetto
+Branch: refs/heads/master
