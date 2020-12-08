@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92c8f78_e0e829fd",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:53:26Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70d6283_60323c5c",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:53:26Z",
+      "side": 1,
+      "message": "these should live somewhere else outside of android_internal as this function can be called on any platform.\nOtherwise it will be very weird in codereview when people add an #include to android_itnernal in some code that is supposed to work on chromium",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52815515_95844a16",
+        "filename": "src/android_internal/statsd_logging_helper.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T14:53:26Z",
+      "side": 1,
+      "message": "This will be nullptr if you call PERFETTO_LAZY_LOAD on a standalone android build.\nIf you want this code to work on generic parts of the codebase, it needs to deal with that.\n\nAlso maybe this should have some global g_android_logging enabled to make it explicit we don\u0027t even try to call this code on other build configurations?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "bbe41d59fc806d19144656f4419d04164eb4aac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
