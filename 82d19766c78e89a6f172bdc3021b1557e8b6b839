@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bf3b04_9d2cf319",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T13:02:02Z",
+      "side": 1,
+      "message": "hmm won\u0027t this end up in a query that may or may not valid depending on the locale?\nIIUC here the javascript locale and the wasm/sqlite locale need to agree. Not sure what\u0027s the chance of that 😄\n\nHow come we need sub.ns resolution?",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 36
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
