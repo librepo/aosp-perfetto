@@ -22,6 +22,53 @@
       },
       "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dcefc23_e470253d",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-08T13:52:09Z",
+      "side": 1,
+      "message": "Oh you mean because javascript could render it as 1,123e10 or something like that?\n\nhttps://tc39.es/ecma262/#sec-numeric-types-number-tostring (called by Number.prototype.toString) doesn\u0027t seem to use localization. sqlite literals seem to have a non-locale dependent format as well: https://sqlite.org/syntax/numeric-literal.html\n\nAs to why this is necessary:\n\nIf you have a trace that\u0027s say 50ns, then the timeline overview is completely wrong due to quantization errors, because stepSecNs becomes 1 or even worse 0. For a 50ns trace, you should have stepSecNs of 0.55, with buckets of the same size. This goes wrong because the code that draws the heatmap doesn\u0027t do this rounding\n\nThe result is the heatmap is squashed into the first half and trying to use it doesn\u0027t work.\n\nAdmittedly 50ns is ridiculously short for real traces. With a 500ns trace you should have step size of 5.5 so the heatmap would be squashed by about 10%. Since there are 100 steps I think, you need a trace of at least 50us to get to the point you probably won\u0027t ever notice an error with the current scheme although I guess that depends on resolution as well.\n\nIt only comes up for me because I made a synthetic trace and probably should create a clock multiplier so all my times are in microseconds instead, but since the UI accepts such a trace, I think it should probably render it properly.\n\nAlternative fixes:\na) Always pad the end time to say at least 50us.\nb) Complain on load that the trace may not display properly (or outright reject it).\nc) Multiply by stepSecNs on line 422 instead.\n\nI went too deep here. Sorry about that. Maybe (c) is the best solution.",
+      "parentUuid": "c8bf3b04_9d2cf319",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 36
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83965e20_7a21a4ea",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-08T13:52:09Z",
+      "side": 1,
+      "message": "This is where the bad values emerge. If stepSec is 0.55, then for ts \u003d 50 and start \u003d 0, bucket \u003d (50 - 0)/1 \u003d 50, which leads to startSec \u003d 0 + 0.55 * 50 \u003d 27.5.",
+      "range": {
+        "startLine": 422,
+        "startChar": 41,
+        "endLine": 422,
+        "endChar": 57
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
