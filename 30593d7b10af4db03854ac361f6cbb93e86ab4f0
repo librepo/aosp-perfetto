@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab47b35_51311a58",
+        "filename": "src/profiling/common/profiler_guardrails.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-08T18:02:55Z",
+      "side": 1,
+      "message": "This is for ScopedFile, which I hope is still in scoped_file. Added file_utils for OpenFile to the cc file.",
+      "parentUuid": "60ffd3a9_f47f51e3",
+      "range": {
+        "startLine": 21,
+        "startChar": 28,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "30593d7b10af4db03854ac361f6cbb93e86ab4f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae362750_93b5cc90",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-08T17:12:22Z",
       "side": 1,
       "message": "ForCurrentProcess ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "30593d7b10af4db03854ac361f6cbb93e86ab4f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d12aab_9f685bcd",
+        "filename": "src/profiling/common/profiler_guardrails.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-08T18:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae362750_93b5cc90",
       "range": {
         "startLine": 32,
         "startChar": 25,
