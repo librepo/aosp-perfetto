@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1f3c02_46386111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T16:30:48Z",
+      "side": 1,
+      "message": "Moved everything to the android_stats folder as discussed offline.",
+      "revId": "531b59eef9ac29cd2c2d834127029d7b18589e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

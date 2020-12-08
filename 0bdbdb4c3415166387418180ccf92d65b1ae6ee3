@@ -22,6 +22,30 @@
       },
       "revId": "0bdbdb4c3415166387418180ccf92d65b1ae6ee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627af34a_0a13492a",
+        "filename": "src/android_internal/perfetto_atoms.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-08T16:30:48Z",
+      "side": 1,
+      "message": "Changed as discussed offline. We now have EnableTracingUnknown atom which exists as a fallback if we want to land something without adding an atom.",
+      "parentUuid": "7b5d96ad_fbe2ebfd",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "0bdbdb4c3415166387418180ccf92d65b1ae6ee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
