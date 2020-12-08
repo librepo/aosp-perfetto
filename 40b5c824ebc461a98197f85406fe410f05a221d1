@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf94e26_318c65e7",
+        "filename": "src/base/metatrace_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T12:57:17Z",
+      "side": 1,
+      "message": "yeah this was not the key. see comment.",
+      "parentUuid": "2bf08b2b_c8ab15f9",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 41
+      },
+      "revId": "40b5c824ebc461a98197f85406fe410f05a221d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae101808_f7c25ed6",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-08T12:09:23Z",
       "side": 1,
       "message": "Should this be counter_value now?",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 31
+      },
+      "revId": "40b5c824ebc461a98197f85406fe410f05a221d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637b09a6_6566081d",
+        "filename": "src/base/metatrace_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T12:57:17Z",
+      "side": 1,
+      "message": "re-rewritten",
+      "parentUuid": "ae101808_f7c25ed6",
       "range": {
         "startLine": 178,
         "startChar": 6,
