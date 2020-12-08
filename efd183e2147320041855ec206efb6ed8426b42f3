@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fa85ef2_f159aa3a",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T10:47:13Z",
+      "side": 1,
+      "message": "I meant the return value and arguments. The EINTR is the only divergency, which is quite explicitly listed. Is this ambiguous?",
+      "parentUuid": "42f3e48c_9edcbde1",
+      "range": {
+        "startLine": 44,
+        "startChar": 70,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "efd183e2147320041855ec206efb6ed8426b42f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f23ba1a8_3d33df00",
         "filename": "include/perfetto/ext/base/file_utils.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-08T10:43:14Z",
       "side": 1,
       "message": "Aren\u0027t all of the functions here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "efd183e2147320041855ec206efb6ed8426b42f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bea2a57_bfe06a61",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T10:47:13Z",
+      "side": 1,
+      "message": "yeah sorry stale comment from before coming up with this CL. removed.",
+      "parentUuid": "f23ba1a8_3d33df00",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-08T10:43:14Z",
       "side": 1,
       "message": "If that is the case, should this be in the #if PERFETTO_TP_LINENOISE above?",
+      "range": {
+        "startLine": 76,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "efd183e2147320041855ec206efb6ed8426b42f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef6837b_599c7b4d",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T10:47:13Z",
+      "side": 1,
+      "message": "true, fixed.",
+      "parentUuid": "f69fdc7b_f9f45db9",
       "range": {
         "startLine": 76,
         "startChar": 19,
