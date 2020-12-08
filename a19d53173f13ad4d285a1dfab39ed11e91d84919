@@ -16,6 +16,24 @@
       "message": "imho this is wrong. you cannot tell upfront it these metrics get uploaded or not. they are uploaded only if you define a metric in statsd. imho the old name was better",
       "revId": "a19d53173f13ad4d285a1dfab39ed11e91d84919",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5be0ef_f92c47af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T15:17:08Z",
+      "side": 1,
+      "message": "ah ignore this comment. I understand now what you meant with this. it\u0027s to distinguish from non-upload event.",
+      "parentUuid": "c4c756b7_55e831e4",
+      "revId": "a19d53173f13ad4d285a1dfab39ed11e91d84919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
