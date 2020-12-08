@@ -87,6 +87,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ad3bda_f96ed444",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-08T14:46:51Z",
+      "side": 1,
+      "message": "If we just override, we would have to be \"clever\" somehow. For example, if I have a trace with two different versions of Chrome (Chrome Stable + Chrome Canary), then I\u0027d want to take the descriptor from Canary, but ignore the one from Stable. And maybe I\u0027d want to use Canary over the one built-in to trace processor.\n\nIdeally we would attempt to merge the descriptors, so that e.g. a field we deprecated/removed from the protos, but is still present in Chrome Stable, would end up being taken from Stable\u0027s descriptor. But I can see how that might be rather complicated 😊",
+      "parentUuid": "75ae8592_1504742e",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
