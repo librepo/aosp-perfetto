@@ -394,7 +394,9 @@ export class TraceController extends Controller<States> {
 
     // Slices overview.
     const traceStartNs = toNs(traceTime.start);
-    const stepSecNs = toNs(stepSec);
+    // Don't use toNs here as it will round which introduces rounding errors
+    // for very short traces.
+    const stepSecNs = stepSec * 1e9;
     const sliceSummaryQuery = await engine.query(`select
            bucket,
            upid,
