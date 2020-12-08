@@ -16,6 +16,63 @@
       "message": "Moved everything to the android_stats folder as discussed offline.",
       "revId": "531b59eef9ac29cd2c2d834127029d7b18589e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcd4f97_b588de97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T16:37:20Z",
+      "side": 1,
+      "message": "lg % minor comments",
+      "revId": "531b59eef9ac29cd2c2d834127029d7b18589e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9f3b6f_ed3aca28",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T16:37:20Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "531b59eef9ac29cd2c2d834127029d7b18589e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb44847_61f58718",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-08T16:37:20Z",
+      "side": 1,
+      "message": "mention that 5-6-7 are reserved, refer to a deprecated dropbox code",
+      "revId": "531b59eef9ac29cd2c2d834127029d7b18589e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
