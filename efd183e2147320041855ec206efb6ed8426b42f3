@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ed5d22_ef911d7c",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-08T10:54:49Z",
+      "side": 1,
+      "message": "Either way is fine. I think this sentence might cause more confusion than help, given that it just calls through (maybe with a cast) to the OS functions, so it\u0027s a bit unclear what this means.",
+      "parentUuid": "7fa85ef2_f159aa3a",
+      "range": {
+        "startLine": 44,
+        "startChar": 70,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "efd183e2147320041855ec206efb6ed8426b42f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23ba1a8_3d33df00",
