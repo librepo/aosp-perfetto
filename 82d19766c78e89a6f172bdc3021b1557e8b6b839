@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb61f132_b3bfd88a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-08T15:22:24Z",
+      "side": 1,
+      "message": "You mean say that trace_bounds \u003d [start_ts, start_ts + min(end_ts - start_ts, 10ms)]?\n\nSeems just as arbitrary and likely to break queries that makes assumptions like that there is at least one slice that ends at end_ts. Also pushes the problem into trace_processor when currently this is just a UI problem.\n\nSolution (c) gets us back to integer ns and so avoids your fp problem (well slightly since we\u0027re using floating point here anyway, we\u0027re just converting back to a more integral floating point number). Still fails for traces less than 50ns where then you get 0ns step sizes.\n\nSolution (b) put up a banner/warning that says the trace is too short and may not display properly. There are definitely other issues with too short traces. Zooming with W doesn\u0027t work (because why would you), but you can via timeline view and then W/S always resets to 100%.\n\nFrom what you\u0027re saying I think (b) is probably the best bet. Perhaps we could just add something to ui/src/frontend/trace_info_page.ts in such a case and make sure that the warning/error icon shows up in right-hand corner.\n\nI\u0027ll file a bug for this and drop this patch.",
+      "parentUuid": "67726929_f5372290",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 36
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "83965e20_7a21a4ea",
