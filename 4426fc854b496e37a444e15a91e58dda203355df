@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "039c07c5_3861be9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-08T12:51:19Z",
+      "side": 1,
+      "message": "I think it\u0027s OK to have it a bit misaligned for now, it\u0027s still an improvement as we show the root cause around the time it happened (vs not showing it at all)",
+      "parentUuid": "f25112b3_5e82da91",
+      "revId": "4426fc854b496e37a444e15a91e58dda203355df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c3589d9_81c510e5",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-08T11:37:03Z",
       "side": 1,
       "message": "Can you add a TODO here (b/175098682) to switch this to async slices when available.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "4426fc854b496e37a444e15a91e58dda203355df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095bd9fd_0e520bde",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-08T12:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c3589d9_81c510e5",
       "range": {
         "startLine": 278,
         "startChar": 0,
