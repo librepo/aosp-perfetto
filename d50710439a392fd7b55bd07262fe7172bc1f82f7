@@ -46,6 +46,30 @@
       },
       "revId": "d50710439a392fd7b55bd07262fe7172bc1f82f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40931e6a_4f80dc5d",
+        "filename": "src/base/metatrace_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-08T10:55:36Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "dd790a2c_f9cc8616",
+      "range": {
+        "startLine": 195,
+        "startChar": 15,
+        "endLine": 195,
+        "endChar": 62
+      },
+      "revId": "d50710439a392fd7b55bd07262fe7172bc1f82f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
