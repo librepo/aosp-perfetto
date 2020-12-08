@@ -16,6 +16,29 @@
       "message": "So apparently the CL has been failing when there is an extensions descriptor in the trace, which is the case for trace in buildtools/test_data/chrome_memory_snapshot.pftrace\n\nI\u0027ve added a new flag whether the existing messages should be checked when a descriptor is loaded - it is set to false for in-trace descriptor. PTAL",
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36957f97_737ef430",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-08T14:05:51Z",
+      "side": 1,
+      "message": "maybe \"allow_duplicate_messages\"?\n\nWhat do we do in this case, ignore the new message?",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
