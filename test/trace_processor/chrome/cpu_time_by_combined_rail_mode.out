@@ -1,0 +1,7 @@
+
+"id","ts","dur","rail_mode","cpu_dur"
+1,0,1000,"response",2600
+2,1000,2000,"load",2000
+3,3000,500,"background",800
+4,3500,1000,"animation",2100
+5,4500,1000,"background",100
