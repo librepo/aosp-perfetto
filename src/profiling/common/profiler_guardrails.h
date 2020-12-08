@@ -17,6 +17,9 @@
 #ifndef SRC_PROFILING_COMMON_PROFILER_GUARDRAILS_H_
 #define SRC_PROFILING_COMMON_PROFILER_GUARDRAILS_H_
 
+#include <map>
+
+#include <fcntl.h>
 #include <inttypes.h>
 
 #include "perfetto/ext/base/file_utils.h"
@@ -28,101 +31,64 @@
 namespace perfetto {
 namespace profiling {
 
+base::Optional<uint64_t> GetCputimeSec();
+// For testing.
+base::Optional<uint64_t> GetCputimeSec(base::ScopedFile stat_fd);
+
 class ProfilerCpuGuardrails {
  public:
-  explicit ProfilerCpuGuardrails(base::ScopedFile stat_fd)
-      : stat_fd_(std::move(stat_fd)) {}
+  class Delegate {
+   public:
+    virtual uint64_t GetCpuGuardrailSecs() const = 0;
+    virtual base::Optional<uint64_t> GetCpuStartSecs() const = 0;
+    virtual ~Delegate();
+  };
 
-  template <typename T, typename F>
-  void CheckDataSourceCpu(T begin, T end, F guardrail_hit_callback) {
-    bool any_guardrail = false;
-    for (auto it = begin; it != end; ++it) {
-      auto& ds = it->second;
-      if (ds.GetCpuGuardrailSecs() > 0) {
-        any_guardrail = true;
-        break;
-      }
-    }
-    if (!any_guardrail)
-      return;
+  explicit ProfilerCpuGuardrails()
+      : ProfilerCpuGuardrails(base::ScopedFile()) {}
 
-    base::Optional<uint64_t> opt_cputime_sec = GetCputimeSec();
-    if (!opt_cputime_sec) {
+  // For testing.
+  explicit ProfilerCpuGuardrails(base::ScopedFile stat_fd) {
+    opt_cputime_sec_ = GetCputimeSec(std::move(stat_fd));
+    if (!opt_cputime_sec_) {
       PERFETTO_ELOG("Failed to get CPU time.");
-      return;
-    }
-
-    uint64_t cputime_sec = *opt_cputime_sec;
-
-    for (auto it = begin; it != end; ++it) {
-      auto& ds = it->second;
-      uint64_t ds_max_cpu = ds.GetCpuGuardrailSecs();
-      if (ds_max_cpu > 0) {
-        auto start_cputime_sec = ds.GetCpuStartSecs();
-        // We reject data-sources with CPU guardrails if we cannot read the
-        // initial value, which means we get a non-nullopt value here.
-        PERFETTO_CHECK(start_cputime_sec);
-        uint64_t cpu_diff = cputime_sec - *start_cputime_sec;
-        if (cputime_sec > *start_cputime_sec && cpu_diff > ds_max_cpu) {
-          PERFETTO_ELOG(
-              "Exceeded data-source CPU guardrail "
-              "(%" PRIu64 " > %" PRIu64 "). Shutting down.",
-              cpu_diff, ds_max_cpu);
-          guardrail_hit_callback(&ds);
-        }
-      }
     }
   }
 
-  base::Optional<uint64_t> GetCputimeSec();
+  bool DataSourceOverCpu(const Delegate* ds);
 
  private:
-  base::ScopedFile stat_fd_;
+  base::Optional<uint64_t> opt_cputime_sec_;
 };
 
 class ProfilerMemoryGuardrails {
  public:
-  explicit ProfilerMemoryGuardrails(base::ScopedFile status_fd)
-      : status_fd_(std::move(status_fd)) {}
+  class Delegate {
+   public:
+    virtual uint32_t GetMemoryGuardrailKb() const = 0;
+    virtual ~Delegate();
+  };
 
-  template <typename T, typename F>
-  void CheckDataSourceMemory(T begin, T end, F guardrail_hit_callback) {
-    bool any_guardrail = false;
-    for (auto it = begin; it != end; ++it) {
-      auto& ds = it->second;
-      if (ds.GetMemoryGuardrailKb() > 0) {
-        any_guardrail = true;
-        break;
-      }
-    }
-    if (!any_guardrail)
-      return;
+  ProfilerMemoryGuardrails()
+      : ProfilerMemoryGuardrails(
+            base::OpenFile("/proc/self/status", O_RDONLY)) {}
 
-    base::Optional<uint32_t> anon_and_swap;
+  // For testing.
+  explicit ProfilerMemoryGuardrails(base::ScopedFile status_fd) {
     std::string status;
-    lseek(status_fd_.get(), 0, SEEK_SET);
-    if (base::ReadFileDescriptor(*status_fd_, &status))
-      anon_and_swap = GetRssAnonAndSwap(status);
+    if (base::ReadFileDescriptor(*status_fd, &status))
+      anon_and_swap_ = GetRssAnonAndSwap(status);
 
-    if (!anon_and_swap) {
+    if (!anon_and_swap_) {
       PERFETTO_ELOG("Failed to read memory usage.");
       return;
     }
-
-    for (auto it = begin; it != end; ++it) {
-      auto& ds = it->second;
-      uint32_t ds_max_mem = ds.GetMemoryGuardrailKb();
-      if (ds_max_mem > 0 && *anon_and_swap > ds_max_mem) {
-        PERFETTO_ELOG("Exceeded data-source memory guardrail (%" PRIu32
-                      " > %" PRIu32 "). Shutting down.",
-                      *anon_and_swap, ds_max_mem);
-        guardrail_hit_callback(&ds);
-      }
-    }
   }
 
+  bool DataSourceOverMemory(const Delegate* ds);
+
  private:
-  base::ScopedFile status_fd_;
+  base::Optional<uint32_t> anon_and_swap_;
 };
 
 }  // namespace profiling

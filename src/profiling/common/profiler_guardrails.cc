@@ -18,24 +18,64 @@
 
 #include <algorithm>
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/watchdog_posix.h"
 
 namespace perfetto {
 namespace profiling {
 
-base::Optional<uint64_t> ProfilerCpuGuardrails::GetCputimeSec() {
-  if (!stat_fd_) {
+base::Optional<uint64_t> GetCputimeSec() {
+  return GetCputimeSec(base::OpenFile("/proc/self/stat", O_RDONLY));
+}
+
+base::Optional<uint64_t> GetCputimeSec(base::ScopedFile stat_fd) {
+  if (!stat_fd)
     return base::nullopt;
-  }
-  lseek(stat_fd_.get(), 0, SEEK_SET);
   base::ProcStat stat;
-  if (!ReadProcStat(stat_fd_.get(), &stat)) {
+  if (!ReadProcStat(stat_fd.get(), &stat)) {
     PERFETTO_ELOG("Failed to read stat file to enforce guardrails.");
     return base::nullopt;
   }
   return (stat.utime + stat.stime) /
          static_cast<unsigned long>(sysconf(_SC_CLK_TCK));
 }
+
+bool ProfilerMemoryGuardrails::DataSourceOverMemory(const Delegate* ds) {
+  uint32_t ds_max_mem = ds->GetMemoryGuardrailKb();
+  if (!ds_max_mem || !anon_and_swap_)
+    return false;
+
+  if (ds_max_mem > 0 && *anon_and_swap_ > ds_max_mem) {
+    PERFETTO_ELOG("Exceeded data-source memory guardrail (%" PRIu32
+                  " > %" PRIu32 "). Shutting down.",
+                  *anon_and_swap_, ds_max_mem);
+    return true;
+  }
+  return false;
+}
+
+bool ProfilerCpuGuardrails::DataSourceOverCpu(const Delegate* ds) {
+  uint64_t ds_max_cpu = ds->GetCpuGuardrailSecs();
+  if (!ds_max_cpu || !opt_cputime_sec_)
+    return false;
+  uint64_t cputime_sec = *opt_cputime_sec_;
+
+  auto start_cputime_sec = ds->GetCpuStartSecs();
+  // We reject data-sources with CPU guardrails if we cannot read the
+  // initial value, which means we get a non-nullopt value here.
+  PERFETTO_CHECK(start_cputime_sec);
+  uint64_t cpu_diff = cputime_sec - *start_cputime_sec;
+  if (cputime_sec > *start_cputime_sec && cpu_diff > ds_max_cpu) {
+    PERFETTO_ELOG("Exceeded data-source CPU guardrail (%" PRIu64 " > %" PRIu64
+                  "). Shutting down.",
+                  cpu_diff, ds_max_cpu);
+    return true;
+  }
+  return false;
+}
+
+ProfilerMemoryGuardrails::Delegate::~Delegate() = default;
+ProfilerCpuGuardrails::Delegate::~Delegate() = default;
 
 }  // namespace profiling
 }  // namespace perfetto

@@ -221,21 +221,32 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     }
   };
 
-  struct DataSource {
+  struct DataSource : public ProfilerCpuGuardrails::Delegate,
+                      public ProfilerMemoryGuardrails::Delegate {
     explicit DataSource(std::unique_ptr<TraceWriter> tw)
         : trace_writer(std::move(tw)) {
       // Make MSAN happy.
       memset(&client_configuration, 0, sizeof(client_configuration));
     }
 
-    // For ProfilerCpuGuardrails.
-    uint64_t GetCpuGuardrailSecs() { return config.max_heapprofd_cpu_secs(); }
+    DataSource() = default;
+    DataSource(DataSource&&) = default;
+    ~DataSource() override;
 
     // For ProfilerCpuGuardrails.
-    base::Optional<uint64_t> GetCpuStartSecs() { return start_cputime_sec; }
+    uint64_t GetCpuGuardrailSecs() const override {
+      return config.max_heapprofd_cpu_secs();
+    }
+
+    // For ProfilerCpuGuardrails.
+    base::Optional<uint64_t> GetCpuStartSecs() const override {
+      return start_cputime_sec;
+    }
 
     // For CheckDataSourceMemory.
-    uint32_t GetMemoryGuardrailKb() { return config.max_heapprofd_memory_kb(); }
+    uint32_t GetMemoryGuardrailKb() const override {
+      return config.max_heapprofd_memory_kb();
+    }
 
     DataSourceInstanceID id;
     std::unique_ptr<TraceWriter> trace_writer;
@@ -340,8 +351,6 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   base::Optional<std::function<void()>> data_source_callback_;
 
   SocketDelegate socket_delegate_;
-  base::Optional<ProfilerCpuGuardrails> profiler_cpu_guardrails_;
-  base::Optional<ProfilerMemoryGuardrails> profiler_memory_guardrails_;
 
   base::WeakPtrFactory<HeapprofdProducer> weak_factory_;  // Keep last.
 };
