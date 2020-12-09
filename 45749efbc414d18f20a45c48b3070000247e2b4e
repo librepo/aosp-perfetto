@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "86a17d8d_0dbc0185",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-09T12:44:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05f79f19_90c8dc32",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ee1b225_f5a3eb8b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2020-12-09T12:30:57Z",
       "side": 1,
       "message": "lgtm. why was the query written as a subquery before?",
+      "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6212d38_a5ed5195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-09T12:44:42Z",
+      "side": 1,
+      "message": "These queries were written way back when we first wrote the UI and trace processor; we were significantly less experienced with writing good queries then :P",
+      "parentUuid": "f0dbfcf3_8743c864",
       "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
