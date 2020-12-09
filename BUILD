@@ -564,6 +564,15 @@ filegroup(
     ],
 )
 
+# GN target: //src/android_stats:statsd_logging_helper
+filegroup(
+    name = "src_android_stats_statsd_logging_helper",
+    srcs = [
+        "src/android_stats/statsd_logging_helper.cc",
+        "src/android_stats/statsd_logging_helper.h",
+    ],
+)
+
 # GN target: //src/base:base
 perfetto_cc_library(
     name = "src_base_base",
@@ -3033,6 +3042,7 @@ perfetto_cc_binary(
         ":src_android_internal_headers",
         ":src_android_internal_lazy_library_loader",
         ":src_android_stats_perfetto_atoms",
+        ":src_android_stats_statsd_logging_helper",
         ":src_perfetto_cmd_perfetto_cmd",
         ":src_perfetto_cmd_trigger_producer",
         ":src_tracing_common",
