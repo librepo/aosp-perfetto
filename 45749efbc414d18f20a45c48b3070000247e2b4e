@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f79f19_90c8dc32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-09T12:30:57Z",
+      "side": 1,
+      "message": "http://github.com/google/perfetto/issues/76?",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7ee1b225_f5a3eb8b",
@@ -14,6 +37,23 @@
       "writtenOn": "2020-12-08T19:10:37Z",
       "side": 1,
       "message": "PTAL thanks!",
+      "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dbfcf3_8743c864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-09T12:30:57Z",
+      "side": 1,
+      "message": "lgtm. why was the query written as a subquery before?",
       "revId": "45749efbc414d18f20a45c48b3070000247e2b4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
