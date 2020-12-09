@@ -51,6 +51,24 @@
       "parentUuid": "d56ac701_0d777092",
       "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3374981a_ba9a765b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1782841
+      },
+      "writtenOn": "2020-12-09T22:13:24Z",
+      "side": 1,
+      "message": "Daniel did take a look at the doc and replied that his recommendation would be templates over ADL. I\u0027ve also looked into gtest and updated the doc with the description of what they are doing — there isn\u0027t really a big difference there, so I\u0027d be tempted to say yes?\n\nAlso this particular patch is independent from the template discussion and I think that it can definitely be reviewed right away.",
+      "parentUuid": "84b3b773_426f6ad4",
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
