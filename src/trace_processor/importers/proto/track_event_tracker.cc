@@ -185,26 +185,31 @@ base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
 }
 
 base::Optional<TrackId> TrackEventTracker::GetDescriptorTrackImpl(
-    uint64_t uuid,
-    std::vector<uint64_t>* descendent_uuids) {
-  auto it = resolved_descriptor_tracks_.find(uuid);
-  if (it != resolved_descriptor_tracks_.end())
+    uint64_t uuid) {
+  auto it = descriptor_tracks_.find(uuid);
+  if (it != descriptor_tracks_.end())
     return it->second;
 
-  auto reservation_it = reserved_descriptor_tracks_.find(uuid);
-  if (reservation_it == reserved_descriptor_tracks_.end())
+  base::Optional<ResolvedDescriptorTrack> resolved_track =
+      ResolveDescriptorTrack(uuid, nullptr);
+  if (!resolved_track)
     return base::nullopt;
 
+  // The reservation must exist as |resolved_track| would have been nullopt
+  // otherwise.
+  auto reserved_it = reserved_descriptor_tracks_.find(uuid);
+  PERFETTO_CHECK(reserved_it != reserved_descriptor_tracks_.end());
+
   TrackId track_id =
-      ResolveDescriptorTrack(uuid, reservation_it->second, descendent_uuids);
-  resolved_descriptor_tracks_[uuid] = track_id;
+      CreateTrackFromResolved(uuid, reserved_it->second, *resolved_track);
+  descriptor_tracks_[uuid] = track_id;
   return track_id;
 }
 
-TrackId TrackEventTracker::ResolveDescriptorTrack(
+TrackId TrackEventTracker::CreateTrackFromResolved(
     uint64_t uuid,
     const DescriptorTrackReservation& reservation,
-    std::vector<uint64_t>* descendent_uuids) {
+    ResolvedDescriptorTrack track) {
   auto set_track_name_and_return = [this, &reservation](TrackId track_id) {
     if (reservation.name.is_null())
       return track_id;
@@ -217,10 +222,108 @@ TrackId TrackEventTracker::ResolveDescriptorTrack(
     return track_id;
   };
 
+  if (track.is_root_in_scope()) {
+    switch (track.scope()) {
+      case ResolvedDescriptorTrack::Scope::kThread:
+        return set_track_name_and_return(
+            context_->track_tracker->InternThreadTrack(track.utid()));
+      case ResolvedDescriptorTrack::Scope::kProcess:
+        return set_track_name_and_return(
+            context_->track_tracker->InternProcessTrack(track.upid()));
+      case ResolvedDescriptorTrack::Scope::kGlobal:
+        PERFETTO_FATAL("Global track cannot be root in scope");
+    }
+  }
+
+  TrackId track_id;
+  switch (track.scope()) {
+    case ResolvedDescriptorTrack::Scope::kThread: {
+      if (track.is_counter()) {
+        tables::ThreadCounterTrackTable::Row row;
+        row.utid = track.utid();
+
+        auto* thread_counter_tracks =
+            context_->storage->mutable_thread_counter_track_table();
+        track_id = thread_counter_tracks->Insert(row).id;
+      } else {
+        // Thread slice track.
+        tables::ThreadTrackTable::Row row;
+        row.utid = track.utid();
+
+        auto* thread_tracks = context_->storage->mutable_thread_track_table();
+        track_id = thread_tracks->Insert(row).id;
+      }
+      break;
+    }
+    case ResolvedDescriptorTrack::Scope::kProcess: {
+      if (track.is_counter()) {
+        tables::ProcessCounterTrackTable::Row row;
+        row.upid = track.upid();
+
+        auto* process_counter_tracks =
+            context_->storage->mutable_process_counter_track_table();
+        track_id = process_counter_tracks->Insert(row).id;
+      } else {
+        tables::ProcessTrackTable::Row row;
+        row.upid = track.upid();
+
+        auto* process_tracks = context_->storage->mutable_process_track_table();
+        track_id = process_tracks->Insert(row).id;
+      }
+      break;
+    }
+    case ResolvedDescriptorTrack::Scope::kGlobal: {
+      if (track.is_counter()) {
+        track_id =
+            context_->storage->mutable_counter_track_table()->Insert({}).id;
+      } else {
+        track_id = context_->storage->mutable_track_table()->Insert({}).id;
+      }
+      break;
+    }
+  }
+
+  auto args = context_->args_tracker->AddArgsTo(track_id);
+  args.AddArg(source_key_, Variadic::String(descriptor_source_))
+      .AddArg(source_id_key_, Variadic::Integer(static_cast<int64_t>(uuid)));
+  // TODO(lalitm): ask Eric if this is necessary or just a FYI debugging tool.
+  // if (parent_track_id) {
+  //   args.AddArg(parent_track_id_key_,
+  //               Variadic::Integer(parent_track_id->value));
+  // }
+  if (reservation.category != kNullStringId) {
+    args.AddArg(category_key_, Variadic::String(reservation.category));
+  }
+  return set_track_name_and_return(track_id);
+}
+
+base::Optional<TrackEventTracker::ResolvedDescriptorTrack>
+TrackEventTracker::ResolveDescriptorTrack(
+    uint64_t uuid,
+    std::vector<uint64_t>* descendent_uuids) {
+  auto it = resolved_descriptor_tracks_.find(uuid);
+  if (it != resolved_descriptor_tracks_.end())
+    return it->second;
+
+  auto reservation_it = reserved_descriptor_tracks_.find(uuid);
+  if (reservation_it == reserved_descriptor_tracks_.end())
+    return base::nullopt;
+
+  auto resolved_track = ResolveDescriptorTrackImpl(uuid, reservation_it->second,
+                                                   descendent_uuids);
+  resolved_descriptor_tracks_[uuid] = resolved_track;
+  return resolved_track;
+}
+
+TrackEventTracker::ResolvedDescriptorTrack
+TrackEventTracker::ResolveDescriptorTrackImpl(
+    uint64_t uuid,
+    const DescriptorTrackReservation& reservation,
+    std::vector<uint64_t>* descendent_uuids) {
   static constexpr size_t kMaxAncestors = 10;
 
   // Try to resolve any parent tracks recursively, too.
-  base::Optional<TrackId> parent_track_id;
+  base::Optional<ResolvedDescriptorTrack> parent_resolved_track;
   if (reservation.parent_uuid) {
     // Input data may contain loops or extremely long ancestor track chains. To
     // avoid stack overflow in these situations, we keep track of the ancestors
@@ -244,9 +347,9 @@ TrackId TrackEventTracker::ResolveDescriptorTrack(
           " with parent %" PRIu64,
           uuid, reservation.parent_uuid);
     } else {
-      parent_track_id =
-          GetDescriptorTrackImpl(reservation.parent_uuid, descendent_uuids);
-      if (!parent_track_id) {
+      parent_resolved_track =
+          ResolveDescriptorTrack(reservation.parent_uuid, descendent_uuids);
+      if (!parent_resolved_track) {
         PERFETTO_ELOG("Unknown parent track %" PRIu64 " for track %" PRIu64,
                       reservation.parent_uuid, uuid);
       }
@@ -284,8 +387,8 @@ TrackId TrackEventTracker::ResolveDescriptorTrack(
 
       descriptor_uuids_by_utid_[utid] = uuid;
     }
-    return set_track_name_and_return(
-        context_->track_tracker->InternThreadTrack(utid));
+    return ResolvedDescriptorTrack::Thread(utid, false /* is_counter */,
+                                           true /* is_root*/);
   }
 
   if (reservation.pid) {
@@ -311,95 +414,52 @@ TrackId TrackEventTracker::ResolveDescriptorTrack(
 
       descriptor_uuids_by_upid_[upid] = uuid;
     }
-    return set_track_name_and_return(
-        context_->track_tracker->InternProcessTrack(upid));
+    return ResolvedDescriptorTrack::Process(upid, false /* is_counter */,
+                                            true /* is_root*/);
   }
 
-  base::Optional<TrackId> track_id;
-  if (parent_track_id) {
-    // If parent is a thread track, create another thread-associated track.
-    auto* thread_tracks = context_->storage->mutable_thread_track_table();
-    base::Optional<uint32_t> thread_track_index =
-        thread_tracks->id().IndexOf(*parent_track_id);
-    if (thread_track_index) {
-      if (reservation.is_counter) {
-        // Thread counter track.
-        auto* thread_counter_tracks =
-            context_->storage->mutable_thread_counter_track_table();
-        tables::ThreadCounterTrackTable::Row row;
-        row.utid = thread_tracks->utid()[*thread_track_index];
-        track_id = thread_counter_tracks->Insert(row).id;
-      } else {
-        // Thread slice track.
-        tables::ThreadTrackTable::Row row;
-        row.utid = thread_tracks->utid()[*thread_track_index];
-        track_id = thread_tracks->Insert(row).id;
+  if (parent_resolved_track) {
+    switch (parent_resolved_track->scope()) {
+      case ResolvedDescriptorTrack::Scope::kThread: {
+        // If parent is a thread track, create another thread-associated track.
+        return ResolvedDescriptorTrack::Thread(parent_resolved_track->utid(),
+                                               reservation.is_counter,
+                                               false /* is_root*/);
       }
-    } else {
-      // If parent is a process track, create another process-associated track.
-      auto* process_tracks = context_->storage->mutable_process_track_table();
-      base::Optional<uint32_t> process_track_index =
-          process_tracks->id().IndexOf(*parent_track_id);
-      if (process_track_index) {
-        if (reservation.is_counter) {
-          // Process counter track.
-          auto* process_counter_tracks =
-              context_->storage->mutable_process_counter_track_table();
-          tables::ProcessCounterTrackTable::Row row;
-          row.upid = process_tracks->upid()[*process_track_index];
-          track_id = process_counter_tracks->Insert(row).id;
-        } else {
-          // Process slice track.
-          tables::ProcessTrackTable::Row row;
-          row.upid = process_tracks->upid()[*process_track_index];
-          track_id = process_tracks->Insert(row).id;
-        }
+      case ResolvedDescriptorTrack::Scope::kProcess: {
+        // If parent is a process track, create another process-associated
+        // track.
+        return ResolvedDescriptorTrack::Process(parent_resolved_track->upid(),
+                                                reservation.is_counter,
+                                                false /* is_root*/);
       }
+      case ResolvedDescriptorTrack::Scope::kGlobal:
+        break;
     }
   }
 
   // Otherwise create a global track.
-  if (!track_id) {
-    if (reservation.is_counter) {
-      // Global counter track.
-      tables::CounterTrackTable::Row row;
-      track_id =
-          context_->storage->mutable_counter_track_table()->Insert(row).id;
-    } else {
-      // Global slice track.
-      tables::TrackTable::Row row;
-      track_id = context_->storage->mutable_track_table()->Insert(row).id;
-    }
-    // The global track with no uuid is the default global track (e.g. for
-    // global instant events). Any other global tracks are considered children
-    // of the default track.
-    if (!parent_track_id && uuid) {
-      // Detect loops where the default track has a parent that itself is a
-      // global track (and thus should be parent of the default track).
-      if (descendent_uuids &&
-          std::find(descendent_uuids->begin(), descendent_uuids->end(),
-                    kDefaultDescriptorTrackUuid) != descendent_uuids->end()) {
-        PERFETTO_ELOG(
-            "Loop detected in parent_track_uuid hierarchy at track %" PRIu64
-            " with parent %" PRIu64,
-            uuid, kDefaultDescriptorTrackUuid);
-      } else {
-        parent_track_id = GetOrCreateDefaultDescriptorTrack();
-      }
-    }
-  }
 
-  auto args = context_->args_tracker->AddArgsTo(*track_id);
-  args.AddArg(source_key_, Variadic::String(descriptor_source_))
-      .AddArg(source_id_key_, Variadic::Integer(static_cast<int64_t>(uuid)));
-  if (parent_track_id) {
-    args.AddArg(parent_track_id_key_,
-                Variadic::Integer(parent_track_id->value));
+  // The global track with no uuid is the default global track (e.g. for
+  // global instant events). Any other global tracks are considered children
+  // of the default track.
+  if (!parent_resolved_track && uuid) {
+    // Detect loops where the default track has a parent that itself is a
+    // global track (and thus should be parent of the default track).
+    if (descendent_uuids &&
+        std::find(descendent_uuids->begin(), descendent_uuids->end(),
+                  kDefaultDescriptorTrackUuid) != descendent_uuids->end()) {
+      PERFETTO_ELOG(
+          "Loop detected in parent_track_uuid hierarchy at track %" PRIu64
+          " with parent %" PRIu64,
+          uuid, kDefaultDescriptorTrackUuid);
+    } else {
+      // Ensure that the default descriptor track is created to act as a parent
+      // for this track.
+      GetOrCreateDefaultDescriptorTrack();
+    }
   }
-  if (reservation.category != kNullStringId) {
-    args.AddArg(category_key_, Variadic::String(reservation.category));
-  }
-  return set_track_name_and_return(*track_id);
+  return ResolvedDescriptorTrack::Global(reservation.is_counter);
 }
 
 TrackId TrackEventTracker::GetOrCreateDefaultDescriptorTrack() {
