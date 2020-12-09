@@ -22,6 +22,7 @@
 #include <stdlib.h>
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <algorithm>
 #include <Windows.h>
 #include <synchapi.h>
 #else
