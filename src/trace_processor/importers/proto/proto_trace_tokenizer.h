@@ -60,7 +60,7 @@ class ProtoTraceTokenizer {
       uint8_t proto_field_tag = *pos;
       uint64_t field_size = 0;
       const uint8_t* next = protozero::proto_utils::ParseVarInt(
-          ++pos, &*partial_buf_.end(), &field_size);
+          ++pos, &partial_buf_.front() + partial_buf_.size(), &field_size);
       bool parse_failed = next == pos;
       pos = next;
       if (proto_field_tag != kTracePacketTag || field_size == 0 ||
