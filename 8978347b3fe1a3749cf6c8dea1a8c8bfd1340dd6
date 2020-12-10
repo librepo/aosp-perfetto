@@ -63,6 +63,30 @@
       },
       "revId": "8978347b3fe1a3749cf6c8dea1a8c8bfd1340dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b957b5_e7319fcd",
+        "filename": "src/base/unix_task_runner.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1210963
+      },
+      "writtenOn": "2020-12-10T16:27:08Z",
+      "side": 1,
+      "message": "I built this using bazel in the studio pipeline, I believe our windows c++ pipeline uses MSVC and STL.",
+      "parentUuid": "a392bd62_d3e9a933",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "8978347b3fe1a3749cf6c8dea1a8c8bfd1340dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
