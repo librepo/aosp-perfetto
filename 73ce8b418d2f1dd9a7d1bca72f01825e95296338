@@ -33,6 +33,23 @@
       "message": "lgtm, no worries :)",
       "revId": "73ce8b418d2f1dd9a7d1bca72f01825e95296338",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2141fe54_d09877f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-10T17:19:55Z",
+      "side": 1,
+      "message": "CI is failing for an unrelated reason in: PerfettoTest.KernelAddressSymbolization",
+      "revId": "73ce8b418d2f1dd9a7d1bca72f01825e95296338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
