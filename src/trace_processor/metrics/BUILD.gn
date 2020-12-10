@@ -75,6 +75,7 @@ sql_files = [
   "chrome/scroll_flow_event.sql",
   "chrome/scroll_flow_event_queuing_delay.sql",
   "chrome/test_chrome_metric.sql",
+  "chrome/test_chrome_metric2.sql",
   "webview/webview_power_usage.sql",
 ]
 
