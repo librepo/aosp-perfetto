@@ -16,6 +16,92 @@
       "message": "Turns out work-around for partition limitation was very simple:)",
       "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8559d2_a1c349c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-10T12:56:37Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd2200f_da4b112b",
+        "filename": "src/trace_processor/metrics/chrome/actual_power_by_category.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-10T12:56:37Z",
+      "side": 1,
+      "message": "Should this comment be above the table we create above?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72037e2a_8a492957",
+        "filename": "test/trace_processor/chrome/actual_power_by_combined_rail_mode.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-10T12:56:37Z",
+      "side": 1,
+      "message": "Could we add a helper like milliseconds(N) or ms_to_ns(N) to make these slightly more readable? Too bad Python doesn\u0027t do user defined number literals yet as far as I can tell :P",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef27e96a_af2eaaba",
+        "filename": "test/trace_processor/chrome/actual_power_by_combined_rail_mode.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-10T12:56:37Z",
+      "side": 1,
+      "message": "Slightly weird that these take milliseconds directly...",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
