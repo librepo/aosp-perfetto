@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d68a59_a1c9a2f5",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-10T12:04:36Z",
+      "side": 1,
+      "message": "Filed b/175110985 for this. Abandoning this now.",
+      "parentUuid": "eb61f132_b3bfd88a",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 36
+      },
+      "revId": "82d19766c78e89a6f172bdc3021b1557e8b6b839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "83965e20_7a21a4ea",
