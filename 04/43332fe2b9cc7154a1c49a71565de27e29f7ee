@@ -1,0 +1,8 @@
+Code-Review+2: Ioannis Ilkos <ilkos@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Thu, 10 Dec 2020 12:48:38 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1523059
+Project: platform/external/perfetto
+Branch: refs/heads/master
