@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "577168e0_dfd44024",
+        "filename": "src/trace_processor/metrics/chrome/actual_power_by_category.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-10T13:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd2200f_da4b112b",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72037e2a_8a492957",
@@ -83,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f24a351e_47d6439d",
+        "filename": "test/trace_processor/chrome/actual_power_by_combined_rail_mode.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-10T13:29:08Z",
+      "side": 1,
+      "message": "sadly no user-literals. I\u0027ve added ms_to_ns to synth_common and imported that here.",
+      "parentUuid": "72037e2a_8a492957",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 22
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef27e96a_af2eaaba",
         "filename": "test/trace_processor/chrome/actual_power_by_combined_rail_mode.py",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2020-12-10T12:56:37Z",
       "side": 1,
       "message": "Slightly weird that these take milliseconds directly...",
+      "range": {
+        "startLine": 114,
+        "startChar": 15,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "5f63ffa578b0e13c6c01e6c7364b1441a14b6dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c271442d_2a59b266",
+        "filename": "test/trace_processor/chrome/actual_power_by_combined_rail_mode.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-10T13:29:08Z",
+      "side": 1,
+      "message": "It comes from android itself: https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/power/stats/1.0/IPowerStats.hal\nWhy they\u0027re not converted to ns by perfetto, I don\u0027t know...",
+      "parentUuid": "ef27e96a_af2eaaba",
       "range": {
         "startLine": 114,
         "startChar": 15,
