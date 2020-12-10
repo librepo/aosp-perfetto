@@ -237,6 +237,14 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         window_size_ns = static_cast<int64_t>(kDefaultWindowNs);
       }
       context_->sorter->SetWindowSizeNs(window_size_ns);
+    } else if (trace_config.has_flush_period_ms() &&
+               trace_config.flush_period_ms() > 0) {
+      // Experimental change for streaming: flush data based on the flush
+      // period.
+      int64_t window_size_ns =
+          static_cast<int64_t>(trace_config.flush_period_ms()) * 2 * 1000 *
+          1000;
+      context_->sorter->SetWindowSizeNs(window_size_ns);
     }
   }
 
