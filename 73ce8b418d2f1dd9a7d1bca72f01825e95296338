@@ -16,6 +16,23 @@
       "message": "Oops, bit of a git cl fail on the last change where I didn\u0027t notice it didn\u0027t upload my fixes for your comments.",
       "revId": "73ce8b418d2f1dd9a7d1bca72f01825e95296338",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945897de_d0a477c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-10T15:05:23Z",
+      "side": 1,
+      "message": "lgtm, no worries :)",
+      "revId": "73ce8b418d2f1dd9a7d1bca72f01825e95296338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
