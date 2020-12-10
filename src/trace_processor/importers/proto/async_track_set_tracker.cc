@@ -120,8 +120,10 @@ AsyncTrackSetTracker::GetOrCreateTrackForCookie(TrackSet& set, int64_t cookie) {
         return state.slice_type == TrackState::SliceType::kCookie &&
                state.nest_count == 0;
       });
-  if (it != set.tracks.end())
+  if (it != set.tracks.end()) {
+    it->cookie = cookie;
     return *it;
+  }
 
   TrackState state;
   state.id = CreateTrackForSet(set);
