@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d895abbb_1ecbe87d",
+        "filename": "src/android_stats/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-10T19:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4274c4a4_d1fec941",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "e33731f0a0f506ee1670f015f8f34432969d23a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143446b5_bf347672",
@@ -75,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b439975_1f95c3ab",
+        "filename": "src/android_stats/statsd_logging_helper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-10T19:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143446b5_bf347672",
+      "revId": "e33731f0a0f506ee1670f015f8f34432969d23a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e88e024_27cdc300",
@@ -88,6 +130,30 @@
       "writtenOn": "2020-12-10T09:11:52Z",
       "side": 1,
       "message": "add a comment explaining  that this is 1 out of 2 mechanism to prevent accidental looggin here. The other one is the check in the lazy_loader that will return nullptr on non-in-tree builds",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 46
+      },
+      "revId": "e33731f0a0f506ee1670f015f8f34432969d23a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bbe64c_a3abf6f5",
+        "filename": "src/android_stats/statsd_logging_helpr.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-10T19:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e88e024_27cdc300",
       "range": {
         "startLine": 28,
         "startChar": 0,
