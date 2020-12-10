@@ -20,7 +20,9 @@ package perfetto.protos;
 
 import "protos/perfetto/metrics/metrics.proto";
 import "protos/perfetto/metrics/chrome/test_chrome_metric.proto";
+import "protos/perfetto/metrics/chrome/test_chrome_metric2.proto";
 
 extend TraceMetrics {
   optional TestChromeMetric test_chrome_metric = 1001;
+  optional TestChromeMetric2 test_chrome_metric2 = 1002;
 }
