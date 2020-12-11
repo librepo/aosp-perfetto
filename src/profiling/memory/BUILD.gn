@@ -103,7 +103,7 @@ shared_library("heapprofd_standalone_client") {
   ]
 }
 
-shared_library("heapprofd_standalone_client_noop") {
+shared_library("heapprofd_api_noop") {
   deps = [ "../../../gn:default_deps" ]
   ldflags = [
     "-Wl,--version-script",
