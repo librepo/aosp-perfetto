@@ -34,6 +34,24 @@
       "parentUuid": "165a4e04_e8bc3b79",
       "revId": "f203b1fa104461c975debe2ee92230c2b2b5e784",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb38396_65cad994",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-11T12:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64e7297_044f4173",
+      "revId": "f203b1fa104461c975debe2ee92230c2b2b5e784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
