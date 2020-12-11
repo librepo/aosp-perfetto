@@ -22,6 +22,30 @@
       },
       "revId": "ab421a2c4cc841497ab91e5ae954dfce25e318c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea63df64_eda54f3a",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-11T12:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "815d8c9c_ac791d7c",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "ab421a2c4cc841497ab91e5ae954dfce25e318c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
