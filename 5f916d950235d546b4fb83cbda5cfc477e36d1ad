@@ -159,6 +159,30 @@
       },
       "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46eed5d_1d007dde",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-11T15:16:02Z",
+      "side": 1,
+      "message": "Ah, great. I saw there\u0027s this check, so I agree we should be good :) \nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/tracing/internal/tracing_muxer_impl.cc;l\u003d688;drc\u003dc6b95e6511da9afc58debb10a67fceb6b230341a;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "507bb1e7_622ea501",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
