@@ -3130,6 +3130,51 @@ struct BackendTypeAsString {
   }
 };
 
+class TestFileInterceptor : public perfetto::Interceptor<TestFileInterceptor> {
+ public:
+  struct ThreadLocalState : public perfetto::InterceptorBase::ThreadLocalState {
+    ThreadLocalState(ThreadLocalStateArgs& args) {
+      if (auto self = args.GetInterceptorLocked())
+        file = self->file;
+    }
+
+    std::shared_ptr<FILE> file;
+  };
+
+  void OnSetup(const SetupArgs&) override {
+    file.reset(fopen("output.pftrace", "wb"));
+  }
+
+  static void OnTracePacket(InterceptorContext context) {
+    auto& tls = context.GetThreadLocalState();
+    fwrite(context.packet_data.data, context.packet_data.size, 1u,
+           tls.file.get());
+  }
+
+  std::shared_ptr<FILE> file;
+};
+
+TEST_P(PerfettoApiTest, TracePacketFileInterception) {
+  perfetto::InterceptorDescriptor desc;
+  desc.set_name("test_file_interceptor");
+  TestFileInterceptor::Register(desc);
+
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+  ds_cfg->mutable_interceptor_config()->set_name("test_file_interceptor");
+
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  TRACE_EVENT_BEGIN("foo", "Hello");
+  std::thread thread([] { TRACE_EVENT_BEGIN("foo", "World"); });
+  thread.join();
+
+  tracing_session->get()->StopBlocking();
+}
+
 INSTANTIATE_TEST_SUITE_P(PerfettoApiTest,
                          PerfettoApiTest,
                          ::testing::Values(perfetto::kInProcessBackend,
