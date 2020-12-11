@@ -135,6 +135,30 @@
       },
       "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507bb1e7_622ea501",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-11T15:11:30Z",
+      "side": 1,
+      "message": "You can\u0027t register using the same static data twice, because static data is where we keep the global index of the data source. You can do so for interceptors, but you\u0027ll need to use a different descriptor (i.e., name) for each instance. I think the latter should match Doug\u0027s use case.\n\nIn any case, I don\u0027t think we want to support registering the *same* data source multiple times. That might lead to people adding a redundant side channel for configuring data sources instead of using the trace config. Given that this is already prevented in practice for both data sources and interceptors I think we\u0027re good.",
+      "parentUuid": "76f2b295_94982965",
+      "range": {
+        "startLine": 402,
+        "startChar": 14,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "5f916d950235d546b4fb83cbda5cfc477e36d1ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
