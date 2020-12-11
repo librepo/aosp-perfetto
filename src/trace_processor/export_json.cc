@@ -764,7 +764,9 @@ class JsonExporter {
       if (track_args_id) {
         track_args = &args_builder_.GetArgs(*track_args_id);
         legacy_chrome_track = (*track_args)["source"].asString() == "chrome";
-        is_child_track = track_args->isMember("parent_track_id");
+
+        bool is_root_in_scope = (*track_args)["is_root_in_scope"].asBool();
+        is_child_track = !is_root_in_scope;
       }
 
       const auto& thread_track = storage_->thread_track_table();
