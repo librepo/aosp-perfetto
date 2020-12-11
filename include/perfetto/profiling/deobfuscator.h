@@ -42,6 +42,7 @@ class ProguardParser {
   // A return value of false means this line failed to parse. This leaves the
   // parser in an undefined state and it should no longer be used.
   bool AddLine(std::string line);
+  bool AddLines(std::string contents);
 
   std::map<std::string, ObfuscatedClass> ConsumeMapping() {
     return std::move(mapping_);

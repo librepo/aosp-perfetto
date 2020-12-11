@@ -65,8 +65,12 @@ void ForEachPacketBlobInTrace(
 base::Optional<std::vector<ProguardMap>> GetPerfettoProguardMapPath();
 
 bool ReadTrace(trace_processor::TraceProcessor* tp, std::istream* input);
+void IngestTraceOrDie(trace_processor::TraceProcessor* tp,
+                      const std::string& trace_proto);
 
-void WriteTracePacket(const std::string& str, std::ostream* output);
+bool ReadProguardMapsToDeobfuscationPackets(
+    const std::vector<ProguardMap>& maps,
+    std::function<void(std::string)> fn);
 
 // Generate ObfuscationMapping protos for all obfuscated java names in the
 // database.

@@ -25,7 +25,9 @@
 #include <utility>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
@@ -50,16 +52,6 @@ using ::protozero::proto_utils::MakeTagLengthDelimited;
 using ::protozero::proto_utils::WriteVarInt;
 
 }  // namespace
-
-void WriteTracePacket(const std::string& str, std::ostream* output) {
-  constexpr char kPreamble =
-      MakeTagLengthDelimited(protos::pbzero::Trace::kPacketFieldNumber);
-  uint8_t length_field[10];
-  uint8_t* end = WriteVarInt(str.size(), length_field);
-  *output << kPreamble;
-  *output << std::string(length_field, end);
-  *output << str;
-}
 
 void ForEachPacketBlobInTrace(
     std::istream* input,
@@ -165,11 +157,50 @@ bool ReadTrace(trace_processor::TraceProcessor* tp, std::istream* input) {
   return true;
 }
 
+void IngestTraceOrDie(trace_processor::TraceProcessor* tp,
+                      const std::string& trace_proto) {
+  std::unique_ptr<uint8_t[]> buf(new uint8_t[trace_proto.size()]);
+  memcpy(buf.get(), trace_proto.data(), trace_proto.size());
+  auto status = tp->Parse(std::move(buf), trace_proto.size());
+  if (!status.ok()) {
+    PERFETTO_DFATAL_OR_ELOG("Failed to parse: %s", status.message().c_str());
+  }
+}
+
+bool ReadProguardMapsToDeobfuscationPackets(
+    const std::vector<ProguardMap>& maps,
+    std::function<void(std::string)> fn) {
+  for (const ProguardMap& map : maps) {
+    const char* filename = map.filename.c_str();
+    base::ScopedFstream f(fopen(filename, "r"));
+    if (!f) {
+      PERFETTO_ELOG("Failed to open %s", filename);
+      return false;
+    }
+    profiling::ProguardParser parser;
+    std::string contents;
+    PERFETTO_CHECK(base::ReadFileStream(*f, &contents));
+    if (!parser.AddLines(std::move(contents))) {
+      PERFETTO_ELOG("Failed to parse %s", filename);
+      return false;
+    }
+    std::map<std::string, profiling::ObfuscatedClass> obfuscation_map =
+        parser.ConsumeMapping();
+
+    // TODO(fmayer): right now, we don't use the profile we are given. We can
+    // filter the output to only contain the classes actually seen in the
+    // profile.
+    MakeDeobfuscationPackets(map.package, obfuscation_map, fn);
+  }
+  return true;
+}
+
 void MakeDeobfuscationPackets(
     const std::string& package_name,
     const std::map<std::string, profiling::ObfuscatedClass>& mapping,
     std::function<void(const std::string&)> callback) {
-  protozero::HeapBuffered<perfetto::protos::pbzero::TracePacket> packet;
+  protozero::HeapBuffered<perfetto::protos::pbzero::Trace> trace;
+  auto* packet = trace->add_packet();
   // TODO(fmayer): Add handling for package name and version code here so we
   // can support multiple dumps in the same trace.
   auto* proto_mapping = packet->set_deobfuscation_mapping();
@@ -196,7 +227,7 @@ void MakeDeobfuscationPackets(
       proto_member->set_deobfuscated_name(deobfuscated_method_name);
     }
   }
-  callback(packet.SerializeAsString());
+  callback(trace.SerializeAsString());
 }
 
 TraceWriter::TraceWriter(std::ostream* output) : output_(output) {}

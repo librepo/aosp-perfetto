@@ -183,5 +183,13 @@ bool ProguardParser::AddLine(std::string line) {
   return true;
 }
 
+bool ProguardParser::AddLines(std::string contents) {
+  for (base::StringSplitter lines(std::move(contents), '\n'); lines.Next();) {
+    if (!AddLine(lines.cur_token()))
+      return false;
+  }
+  return true;
+}
+
 }  // namespace profiling
 }  // namespace perfetto
