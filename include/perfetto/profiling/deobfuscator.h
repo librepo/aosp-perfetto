@@ -42,6 +42,7 @@ class ProguardParser {
   // A return value of false means this line failed to parse. This leaves the
   // parser in an undefined state and it should no longer be used.
   bool AddLine(std::string line);
+  bool AddLines(std::string contents);
 
   std::map<std::string, ObfuscatedClass> ConsumeMapping() {
     return std::move(mapping_);
@@ -51,6 +52,22 @@ class ProguardParser {
   std::map<std::string, ObfuscatedClass> mapping_;
   ObfuscatedClass* current_class_ = nullptr;
 };
+
+struct ProguardMap {
+  std::string package;
+  std::string filename;
+};
+
+void MakeDeobfuscationPackets(
+    const std::string& package_name,
+    const std::map<std::string, profiling::ObfuscatedClass>& mapping,
+    std::function<void(const std::string&)> callback);
+
+std::vector<ProguardMap> GetPerfettoProguardMapPath();
+
+bool ReadProguardMapsToDeobfuscationPackets(
+    const std::vector<ProguardMap>& maps,
+    std::function<void(std::string)> fn);
 
 }  // namespace profiling
 }  // namespace perfetto
