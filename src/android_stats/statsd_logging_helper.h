@@ -18,6 +18,7 @@
 #define SRC_ANDROID_STATS_STATSD_LOGGING_HELPER_H_
 
 #include <stdint.h>
+#include <string>
 #include <vector>
 
 #include "src/android_stats/perfetto_atoms.h"
@@ -32,7 +33,8 @@ namespace android_stats {
 // Logs the upload event to statsd if built in the Android tree.
 void MaybeLogUploadEvent(PerfettoStatsdAtom atom,
                          int64_t uuid_lsb,
-                         int64_t uuid_msb);
+                         int64_t uuid_msb,
+                         const std::string& trigger_name = "");
 
 // Logs the trigger events to statsd if built in the Android tree.
 void MaybeLogTriggerEvents(PerfettoTriggerAtom atom,
