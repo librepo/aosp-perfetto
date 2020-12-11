@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ac4b7b_6ee13a2d",
+        "filename": "src/trace_processor/importers/proto/track_event_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-11T14:21:00Z",
+      "side": 1,
+      "message": "we use the arg during json export here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/export_json.cc;l\u003d767?q\u003dparent_track_id%20f:perfetto%2F\n\nother than that, I believe it\u0027s currently just a debugging tool. So we could probably replace it with an \"is_root_in_scope\" or some slightly more abstractly named arg 😊",
+      "revId": "27f80e7ba132a48e2c543498601e06f121a01bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
