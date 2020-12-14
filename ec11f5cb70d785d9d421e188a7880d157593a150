@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6a4d77_3eadf123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-12-14T19:48:45Z",
+      "side": 1,
+      "message": "Hi,\n\nI just rebased your change and stripped out the UI changes. can you tell me what are the things that need to be done to move this forward? I can spare time to fix this. Thanks.",
+      "revId": "ec11f5cb70d785d9d421e188a7880d157593a150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
