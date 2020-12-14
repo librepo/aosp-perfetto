@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b657189e_c47eb23f",
+        "filename": "src/profiling/deobfuscator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2020-12-14T15:33:46Z",
+      "side": 1,
+      "message": "How does this handle mappings to different classes? E.g.\na.a -\u003e Class1.method\na.a -\u003e Class2.method\n\nI\u0027d expect we do something like Class1.method | Class2.method for this",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 42
+      },
+      "revId": "cb27508fd6d14751f7d903c062144f880603bdc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
