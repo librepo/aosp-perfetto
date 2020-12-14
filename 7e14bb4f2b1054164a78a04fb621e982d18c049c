@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85542f20_ecff9cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-14T23:23:29Z",
+      "side": 1,
+      "message": "Is this going to one uploaded-atom-per attempt? or just a count?\nAlso note that this is only ever going to fail if traced is crashed/unreachable. In al other cases (inculding no tracing runniing at the time of the trigger) I think this is NOT going to fail here (but traced can tell).\nSoo this is really just a \"things a are going terribyl bad, we cannot reach traced\" (the only realistic case here is missing selinux rules imo)",
+      "revId": "7e14bb4f2b1054164a78a04fb621e982d18c049c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
