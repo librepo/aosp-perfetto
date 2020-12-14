@@ -32,7 +32,6 @@
 #include "src/profiling/symbolizer/symbolizer.h"
 
 namespace {
-
 constexpr const char* kDefaultTmp = "/tmp";
 
 std::string GetTemp() {
@@ -43,22 +42,22 @@ std::string GetTemp() {
     return tmp;
   return kDefaultTmp;
 }
-
 }  // namespace
 
 namespace perfetto {
 namespace trace_to_text {
 
-int TraceToProfile(std::istream* input,
-                   std::ostream* output,
-                   uint64_t pid,
-                   std::vector<uint64_t> timestamps) {
+int TraceToHeapProfile(std::istream* input,
+                       std::ostream* output,
+                       uint64_t pid,
+                       std::vector<uint64_t> timestamps) {
   std::unique_ptr<profiling::Symbolizer> symbolizer =
       profiling::LocalSymbolizerOrDie(profiling::GetPerfettoBinaryPath(),
                                       getenv("PERFETTO_SYMBOLIZER_MODE"));
 
   std::vector<SerializedProfile> profiles;
-  TraceToPprof(input, &profiles, symbolizer.get(), pid, timestamps);
+  TraceToPprof(input, &profiles, symbolizer.get(), ConversionMode::kHeapProfile,
+               pid, timestamps);
   if (profiles.empty()) {
     return 0;
   }
@@ -71,6 +70,38 @@ int TraceToProfile(std::istream* input,
     std::string filename = temp_dir + "/heap_dump." + std::to_string(++itr) +
                            "." + std::to_string(profile.pid) + "." +
                            profile.heap_name + ".pb";
+    base::ScopedFile fd(base::OpenFile(filename, O_CREAT | O_WRONLY, 0700));
+    if (!fd)
+      PERFETTO_FATAL("Failed to open %s", filename.c_str());
+    PERFETTO_CHECK(base::WriteAll(*fd, profile.serialized.c_str(),
+                                  profile.serialized.size()) ==
+                   static_cast<ssize_t>(profile.serialized.size()));
+  }
+  *output << "Wrote profiles to " << temp_dir << std::endl;
+  return 0;
+}
+
+int TraceToPerfProfile(std::istream* input,
+                       std::ostream* output,
+                       uint64_t pid,
+                       std::vector<uint64_t> timestamps) {
+  std::unique_ptr<profiling::Symbolizer> symbolizer =
+      profiling::LocalSymbolizerOrDie(profiling::GetPerfettoBinaryPath(),
+                                      getenv("PERFETTO_SYMBOLIZER_MODE"));
+
+  std::vector<SerializedProfile> profiles;
+  TraceToPprof(input, &profiles, symbolizer.get(), ConversionMode::kPerfProfile,
+               pid, timestamps);
+  if (profiles.empty()) {
+    return 0;
+  }
+
+  std::string temp_dir = GetTemp() + "/perf_profile-XXXXXXX";
+  PERFETTO_CHECK(mkdtemp(&temp_dir[0]));
+  size_t itr = 0;
+  for (const auto& profile : profiles) {
+    std::string filename = temp_dir + "/profile." + std::to_string(++itr) +
+                           "." + std::to_string(profile.pid) + ".pb";
     base::ScopedFile fd(base::OpenFile(filename, O_CREAT | O_WRONLY, 0700));
     if (!fd)
       PERFETTO_FATAL("Failed to open %s", filename.c_str());

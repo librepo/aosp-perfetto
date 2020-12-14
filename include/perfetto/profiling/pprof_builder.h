@@ -33,28 +33,34 @@ class Symbolizer;
 
 namespace trace_to_text {
 
-struct SerializedProfile {
-  uint64_t pid;
-  std::string heap_name;
-  std::string serialized;
+enum class ProfileType {
+  kHeapProfile = 0,
+  kPerfProfile,
 };
 
-bool TraceToPprof(trace_processor::TraceProcessor*,
+struct SerializedProfile {
+  ProfileType profile_type;
+  uint64_t pid;
+  std::string serialized;
+  // non-empty if profile_type == kHeapProfile
+  std::string heap_name;
+};
+
+enum class ConversionMode { kHeapProfile = 0, kPerfProfile };
+
+bool TraceToPprof(trace_processor::TraceProcessor* tp,
                   std::vector<SerializedProfile>* output,
                   profiling::Symbolizer* symbolizer = nullptr,
+                  ConversionMode mode = ConversionMode::kHeapProfile,
                   uint64_t pid = 0,
                   const std::vector<uint64_t>& timestamps = {});
 
 bool TraceToPprof(std::istream* input,
                   std::vector<SerializedProfile>* output,
                   profiling::Symbolizer* symbolizer,
-                  uint64_t pid = 0,
-                  const std::vector<uint64_t>& timestamps = {});
-
-bool TraceToPprof(std::istream* input,
-                  std::vector<SerializedProfile>* output,
-                  uint64_t pid = 0,
-                  const std::vector<uint64_t>& timestamps = {});
+                  ConversionMode mode,
+                  uint64_t pid,
+                  const std::vector<uint64_t>& timestamps);
 
 }  // namespace trace_to_text
 }  // namespace perfetto
