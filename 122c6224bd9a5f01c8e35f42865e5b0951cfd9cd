@@ -16,6 +16,115 @@
       "message": "PTAL. It would seem that we\u0027re both poking at the pprof converter. Let\u0027s order the changes (also, I have some questions on offline symbolisation) after the weekly today.",
       "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eecf9438_ae0b439f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-14T19:15:29Z",
+      "side": 1,
+      "message": "overall approach lgtm",
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa999504_7e914e2f",
+        "filename": "include/perfetto/profiling/pprof_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-14T19:15:29Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc0d773_08c2f516",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-14T19:15:29Z",
+      "side": 1,
+      "message": "Isn\u0027t this base::Join(..., \u0027,\u0027)?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 1
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fb8fe8_c663343d",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-14T19:15:29Z",
+      "side": 1,
+      "message": "These don\u0027t technically need to be members, right?",
+      "range": {
+        "startLine": 417,
+        "startChar": 33,
+        "endLine": 419,
+        "endChar": 37
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995b1c5a_a4e319e6",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-14T19:15:29Z",
+      "side": 1,
+      "message": "swich / case so you don\u0027t need the FATAL?",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 46
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
