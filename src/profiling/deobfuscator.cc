@@ -168,6 +168,7 @@ bool ProguardParser::AddLine(std::string line) {
         auto p = current_class_->deobfuscated_methods.emplace(
             opt_member->obfuscated_name, opt_member->deobfuscated_name);
         if (!p.second && p.first->second != opt_member->deobfuscated_name) {
+          p.first->second = "[ambiguous]";
           // TODO(fmayer): Add docs that explain method redefinition.
           PERFETTO_ELOG(
               "Member redefinition: %s.%s. Some methods will not get "
