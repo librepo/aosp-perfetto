@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dea0da_7e875a9e",
+        "filename": "src/tracing/console_interceptor.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-14T13:30:18Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "4e30799f_767e2689",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "c025842be202aa1461f8a9d1023ab857b125d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4efe9fbe_da41120a",

@@ -16,6 +16,23 @@
       "message": "Alright, I\u0027ve now spun out a standalone TrackEventStateTracker class which should be useful for anyone intercepting track events. PTAL!",
       "revId": "254387a3bd971aabeff8ef649f0a5644fed08bc3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fcc0be_ee60ac4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-14T13:30:18Z",
+      "side": 1,
+      "message": "Neat!",
+      "revId": "254387a3bd971aabeff8ef649f0a5644fed08bc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
