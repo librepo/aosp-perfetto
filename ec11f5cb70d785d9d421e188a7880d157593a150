@@ -16,6 +16,24 @@
       "message": "Hi,\n\nI just rebased your change and stripped out the UI changes. can you tell me what are the things that need to be done to move this forward? I can spare time to fix this. Thanks.",
       "revId": "ec11f5cb70d785d9d421e188a7880d157593a150",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4307fe21_dee8c8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-12-14T21:26:14Z",
+      "side": 1,
+      "message": "Things need to be done from discussion, so i don\u0027t forget:\n1) a test.\nProbably just adding it to https://cs.android.com/android/platform/superproject/+/master:external/perfetto/test/trace_processor/dynamic/connected_flow.sql?q\u003df:perfetto%20CONNECTED_FLOW would be enough.\n2) good naming.\nc) update docs",
+      "parentUuid": "ac6a4d77_3eadf123",
+      "revId": "ec11f5cb70d785d9d421e188a7880d157593a150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
