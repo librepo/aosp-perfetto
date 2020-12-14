@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3ad5e6_36f22bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-14T19:07:40Z",
+      "side": 1,
+      "message": "Just a question",
+      "revId": "0f981c50b9ec4fe7f7597807d8c81a234e62d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbed3f96_766dfb88",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-14T19:07:40Z",
+      "side": 1,
+      "message": "Will more than one thread\u0027s thread state be returned here? If so, you will need to add PARTITIONED utid to the span join clause.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 0
+      },
+      "revId": "0f981c50b9ec4fe7f7597807d8c81a234e62d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf2ac22_f2743992",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-14T19:07:40Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "0f981c50b9ec4fe7f7597807d8c81a234e62d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
