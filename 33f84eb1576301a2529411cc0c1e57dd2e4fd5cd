@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee066dc4_e46fd0d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-14T23:18:49Z",
+      "side": 1,
+      "message": "lg with one comment",
+      "revId": "33f84eb1576301a2529411cc0c1e57dd2e4fd5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2740d477_ef2368ab",
+        "filename": "src/perfetto_cmd/rate_limiter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-14T23:18:49Z",
+      "side": 1,
+      "message": "kNotAllowedOnUserBuild ... or something that makes it clear this is a \"No\". All the other ones seem fine, but this is  a bit ambiguous.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "33f84eb1576301a2529411cc0c1e57dd2e4fd5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
