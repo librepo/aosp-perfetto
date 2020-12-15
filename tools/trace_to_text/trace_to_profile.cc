@@ -19,9 +19,8 @@
 #include <string>
 #include <vector>
 
-#include "perfetto/trace_processor/trace_processor.h"
-#include "src/profiling/symbolizer/local_symbolizer.h"
 #include "src/profiling/symbolizer/symbolize_database.h"
+#include "src/profiling/symbolizer/local_symbolizer.h"
 #include "tools/trace_to_text/utils.h"
 
 #include "perfetto/base/logging.h"
@@ -49,52 +48,17 @@ std::string GetTemp() {
 
 namespace perfetto {
 namespace trace_to_text {
-namespace {
-
-void MaybeSymbolize(trace_processor::TraceProcessor* tp) {
-  std::unique_ptr<profiling::Symbolizer> symbolizer =
-      profiling::LocalSymbolizerOrDie(profiling::GetPerfettoBinaryPath(),
-                                      getenv("PERFETTO_SYMBOLIZER_MODE"));
-  if (!symbolizer)
-    return;
-  profiling::SymbolizeDatabase(tp, symbolizer.get(),
-                               [tp](const std::string& trace_proto) {
-                                 IngestTraceOrDie(tp, trace_proto);
-                               });
-  tp->NotifyEndOfFile();
-}
-
-void MaybeDeobfuscate(trace_processor::TraceProcessor* tp) {
-  auto maybe_map = profiling::GetPerfettoProguardMapPath();
-  if (maybe_map.empty()) {
-    return;
-  }
-  profiling::ReadProguardMapsToDeobfuscationPackets(
-      maybe_map, [tp](const std::string& trace_proto) {
-        IngestTraceOrDie(tp, trace_proto);
-      });
-  tp->NotifyEndOfFile();
-}
-
-}  // namespace
 
 int TraceToProfile(std::istream* input,
                    std::ostream* output,
                    uint64_t pid,
                    std::vector<uint64_t> timestamps) {
+  std::unique_ptr<profiling::Symbolizer> symbolizer =
+      profiling::LocalSymbolizerOrDie(profiling::GetPerfettoBinaryPath(),
+                                      getenv("PERFETTO_SYMBOLIZER_MODE"));
+
   std::vector<SerializedProfile> profiles;
-  trace_processor::Config config;
-  std::unique_ptr<trace_processor::TraceProcessor> tp =
-      trace_processor::TraceProcessor::CreateInstance(config);
-
-  if (!ReadTrace(tp.get(), input))
-    return false;
-
-  tp->NotifyEndOfFile();
-  MaybeSymbolize(tp.get());
-  MaybeDeobfuscate(tp.get());
-
-  TraceToPprof(tp.get(), &profiles, pid, timestamps);
+  TraceToPprof(input, &profiles, symbolizer.get(), pid, timestamps);
   if (profiles.empty()) {
     return 0;
   }

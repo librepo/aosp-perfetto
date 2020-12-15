@@ -733,8 +733,7 @@ void TracingMuxerImpl::RegisterInterceptor(
           }
         }
         // Only allow certain interceptors for now.
-        if (descriptor.name() != "test_interceptor" &&
-            descriptor.name() != "console") {
+        if (descriptor.name() != "test_interceptor") {
           PERFETTO_ELOG(
               "Interceptors are experimental. If you want to use them, please "
               "get in touch with the project maintainers "
