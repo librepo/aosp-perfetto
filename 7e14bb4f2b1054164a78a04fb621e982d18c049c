@@ -16,6 +16,41 @@
       "message": "Is this going to one uploaded-atom-per attempt? or just a count?\nAlso note that this is only ever going to fail if traced is crashed/unreachable. In al other cases (inculding no tracing runniing at the time of the trigger) I think this is NOT going to fail here (but traced can tell).\nSoo this is really just a \"things a are going terribyl bad, we cannot reach traced\" (the only realistic case here is missing selinux rules imo)",
       "revId": "7e14bb4f2b1054164a78a04fb621e982d18c049c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88d15f1_b39f23b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-15T16:19:31Z",
+      "side": 1,
+      "message": "Currently, this is a noop. We need to roll out a config with the metric on top of this - when we do, we\u0027ll just be collecting counts.\n\nYes this is super unlikely to fail but I\u0027m being through in covering all my bases here :) And covering for SELinux failure seems reasonable to me.",
+      "parentUuid": "85542f20_ecff9cda",
+      "revId": "7e14bb4f2b1054164a78a04fb621e982d18c049c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212f9473_ff4d7270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-15T16:19:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7e14bb4f2b1054164a78a04fb621e982d18c049c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
