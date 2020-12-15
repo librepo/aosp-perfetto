@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b0982e_848cf93f",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-15T17:16:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "44738047_9a8ff090",
+      "range": {
+        "startLine": 167,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 27
+      },
+      "revId": "c5e3a8346a6ff3cd67739256560fb2d14df638c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0adb386a_e8774f77",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-15T14:05:03Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "c5e3a8346a6ff3cd67739256560fb2d14df638c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1823a2_5ce49c79",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-15T17:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0adb386a_e8774f77",
       "range": {
         "startLine": 188,
         "startChar": 20,
