@@ -180,15 +180,15 @@ void MakeDeobfuscationPackets(
 
     auto* proto_class = proto_mapping->add_obfuscated_classes();
     proto_class->set_obfuscated_name(obfuscated_class_name);
-    proto_class->set_deobfuscated_name(cls.deobfuscated_name);
-    for (const auto& field_p : cls.deobfuscated_fields) {
+    proto_class->set_deobfuscated_name(cls.deobfuscated_name());
+    for (const auto& field_p : cls.deobfuscated_fields()) {
       const std::string& obfuscated_field_name = field_p.first;
       const std::string& deobfuscated_field_name = field_p.second;
       auto* proto_member = proto_class->add_obfuscated_members();
       proto_member->set_obfuscated_name(obfuscated_field_name);
       proto_member->set_deobfuscated_name(deobfuscated_field_name);
     }
-    for (const auto& field_p : cls.deobfuscated_methods) {
+    for (const auto& field_p : cls.deobfuscated_methods()) {
       const std::string& obfuscated_method_name = field_p.first;
       const std::string& deobfuscated_method_name = field_p.second;
       auto* proto_member = proto_class->add_obfuscated_methods();
