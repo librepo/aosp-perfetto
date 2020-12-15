@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8a15a0_096a40a2",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-15T14:00:22Z",
+      "side": 1,
+      "message": "Thanks! I expect only one main thread but there could be multiple render threads. Added PARTITIONED to both virtual tables",
+      "parentUuid": "bbed3f96_766dfb88",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 0
+      },
+      "revId": "0f981c50b9ec4fe7f7597807d8c81a234e62d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf2ac22_f2743992",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-14T19:07:40Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "0f981c50b9ec4fe7f7597807d8c81a234e62d023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b521964a_825169fa",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2020-12-15T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf2ac22_f2743992",
       "range": {
         "startLine": 176,
         "startChar": 0,
