@@ -16,6 +16,23 @@
       "message": "lgtm, thanks for adding this!",
       "revId": "2d8ca45a5d7e865d37d5892cc9785882327fcc14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3d68da_37149f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-15T11:53:47Z",
+      "side": 1,
+      "message": "Once again bypassing because of flaky tests:(",
+      "revId": "2d8ca45a5d7e865d37d5892cc9785882327fcc14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
