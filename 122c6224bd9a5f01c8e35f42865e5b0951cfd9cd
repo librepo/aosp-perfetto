@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "602d63e9_97e81350",
+        "filename": "include/perfetto/profiling/pprof_builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-15T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa999504_7e914e2f",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cc0d773_08c2f516",
@@ -71,6 +95,30 @@
       "writtenOn": "2020-12-14T19:15:29Z",
       "side": 1,
       "message": "Isn\u0027t this base::Join(..., \u0027,\u0027)?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 1
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347e553c_5689c140",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-15T23:40:00Z",
+      "side": 1,
+      "message": "base::Join expects a vector of strings.\nI could either:\n* make base::Join templated\n* transform to a vector of strings here (but C++ will make it overly verbose anyway though)\n* keep the local helper\n\nGoing with the last until you make a suggestion.",
+      "parentUuid": "9cc0d773_08c2f516",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7b46ec_52a54a56",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-15T23:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fb8fe8_c663343d",
+      "range": {
+        "startLine": 417,
+        "startChar": 33,
+        "endLine": 419,
+        "endChar": 37
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995b1c5a_a4e319e6",
@@ -117,6 +189,30 @@
       "writtenOn": "2020-12-14T19:15:29Z",
       "side": 1,
       "message": "swich / case so you don\u0027t need the FATAL?",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 759,
+        "endChar": 46
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a05261_c52b904b",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-15T23:40:00Z",
+      "side": 1,
+      "message": "Done, though FATAL needs to stay for some compilation configurations.",
+      "parentUuid": "995b1c5a_a4e319e6",
       "range": {
         "startLine": 754,
         "startChar": 0,
