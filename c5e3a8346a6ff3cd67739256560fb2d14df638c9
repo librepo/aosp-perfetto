@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44738047_9a8ff090",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-15T14:05:03Z",
+      "side": 1,
+      "message": "Also just realised this but I\u0027m not sure summing io_wait makes much sense. io_wait is a boolean indicating whether `state` involves IO waiting and you should probably GROUP BY on it rather than summing.",
+      "range": {
+        "startLine": 167,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 27
+      },
+      "revId": "c5e3a8346a6ff3cd67739256560fb2d14df638c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0adb386a_e8774f77",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-15T14:05:03Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 188,
+        "startChar": 20,
+        "endLine": 189,
+        "endChar": 27
+      },
+      "revId": "c5e3a8346a6ff3cd67739256560fb2d14df638c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
