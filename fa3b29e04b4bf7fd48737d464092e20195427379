@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1099b6d_7f0f86e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-16T15:55:45Z",
+      "side": 1,
+      "message": "Couple of comments but seems reasonable otherwise.",
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e57ad06_914ad1f0",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-16T15:55:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this need to be inverted for right joins? And also what about behaviour for outer joins?",
+      "range": {
+        "startLine": 391,
+        "startChar": 31,
+        "endLine": 391,
+        "endChar": 69
+      },
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af95e247_d1eb7229",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-16T15:55:45Z",
+      "side": 1,
+      "message": "Would invert this if as that\u0027s generally the style in trace processor for handling status.ok()",
+      "range": {
+        "startLine": 594,
+        "startChar": 33,
+        "endLine": 600,
+        "endChar": 3
+      },
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
