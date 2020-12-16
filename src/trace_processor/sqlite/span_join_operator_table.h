@@ -166,7 +166,9 @@ class SpanJoinOperatorTable : public SqliteTable {
     Query& operator=(Query&&) = default;
 
     // Initializes the query with the given constraints and query parameters.
-    util::Status Initialize(const QueryConstraints& qc, sqlite3_value** argv);
+    util::Status Initialize(const QueryConstraints& qc,
+                            sqlite3_value** argv,
+                            bool is_left_join = false);
 
     // Forwards the query to the next valid slice.
     util::Status Next();
