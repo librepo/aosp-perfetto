@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79dd789d_b9d9ba6e",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-16T16:18:09Z",
+      "side": 1,
+      "message": "Ah my bad I thought we did have right joins but guess I followed SQLite\u0027s lead in not implementing them and relying people to flip the tables around.\n\nRe outer joins: awesome. Will keep the complexity down",
+      "parentUuid": "c6984175_129198cd",
+      "range": {
+        "startLine": 391,
+        "startChar": 31,
+        "endLine": 391,
+        "endChar": 69
+      },
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af95e247_d1eb7229",
