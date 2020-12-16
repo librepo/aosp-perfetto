@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c1c047f_c38bd865",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-16T16:55:55Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "347e553c_5689c140",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 1
+      },
+      "revId": "122c6224bd9a5f01c8e35f42865e5b0951cfd9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53fb8fe8_c663343d",
