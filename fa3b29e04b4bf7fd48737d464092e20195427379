@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6984175_129198cd",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-16T16:14:43Z",
+      "side": 1,
+      "message": "Right joins: it would be, but do we have them? I only see span_join, span_left_join and span_outer_join: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/sqlite/span_join_operator_table.cc;l\u003d81;drc\u003de53a00b3a3ef8c7efb10b196c3cdf7b082920432\nOr do you mean inner joins (which don\u0027t have this problem because the empty table is the correct result for them)?\n\nOuter joins: these can only be partitioned and they use a very different code path where this doesn\u0027t matter.",
+      "parentUuid": "8e57ad06_914ad1f0",
+      "range": {
+        "startLine": 391,
+        "startChar": 31,
+        "endLine": 391,
+        "endChar": 69
+      },
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af95e247_d1eb7229",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-16T15:55:45Z",
       "side": 1,
       "message": "Would invert this if as that\u0027s generally the style in trace processor for handling status.ok()",
+      "range": {
+        "startLine": 594,
+        "startChar": 33,
+        "endLine": 600,
+        "endChar": 3
+      },
+      "revId": "fa3b29e04b4bf7fd48737d464092e20195427379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45321331_8bd3b901",
+        "filename": "src/trace_processor/sqlite/span_join_operator_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-16T16:14:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af95e247_d1eb7229",
       "range": {
         "startLine": 594,
         "startChar": 33,
