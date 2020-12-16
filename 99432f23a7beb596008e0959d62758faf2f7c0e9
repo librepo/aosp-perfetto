@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a32feb_3642eb3a",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-16T16:51:41Z",
+      "side": 1,
+      "message": "Note to self: https://abseil.io/tips/119.\n\nDone.",
+      "parentUuid": "230f654a_1de8fe11",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "99432f23a7beb596008e0959d62758faf2f7c0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dcadbc6_c4f7103f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96e60e9_e2d5fd77",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-16T16:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dcadbc6_c4f7103f",
+      "range": {
+        "startLine": 528,
+        "startChar": 7,
+        "endLine": 532,
+        "endChar": 9
+      },
+      "revId": "99432f23a7beb596008e0959d62758faf2f7c0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50ae5084_15823469",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-16T16:15:26Z",
       "side": 1,
       "message": "I think this was wrong before and should be profile_pid?",
+      "range": {
+        "startLine": 572,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 40
+      },
+      "revId": "99432f23a7beb596008e0959d62758faf2f7c0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc5394a_8b5d5dea",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-16T16:51:41Z",
+      "side": 1,
+      "message": "You\u0027re correct, done.",
+      "parentUuid": "50ae5084_15823469",
       "range": {
         "startLine": 572,
         "startChar": 4,

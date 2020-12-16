@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5218da60_8414bb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-16T16:51:41Z",
+      "side": 1,
+      "message": "Confirmed that offline symbolisation works (recovered inlined frames).",
+      "revId": "822ff9561f0d6bf2d1b460092893c883d48da662",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
