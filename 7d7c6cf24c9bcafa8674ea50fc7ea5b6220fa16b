@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "7d7c6cf24c9bcafa8674ea50fc7ea5b6220fa16b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b3c1a3_77f3f3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-17T18:37:09Z",
+      "side": 1,
+      "message": "Just a driveby I noticed.",
+      "revId": "7d7c6cf24c9bcafa8674ea50fc7ea5b6220fa16b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6330fc2f_7eb71ad9",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2020-12-17T18:37:09Z",
+      "side": 1,
+      "message": "Should we maybe restrict this to !PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) here?",
+      "range": {
+        "startLine": 384,
+        "startChar": 74,
+        "endLine": 385,
+        "endChar": 20
+      },
+      "revId": "7d7c6cf24c9bcafa8674ea50fc7ea5b6220fa16b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
