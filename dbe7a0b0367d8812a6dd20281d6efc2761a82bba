@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0db6ae_9cea9c40",
+        "filename": "src/traced/probes/packages_list/packages_list_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T16:46:04Z",
+      "side": 1,
+      "message": "Remind me, what was the issue with using libpackagelistparser for the parsing?",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "dbe7a0b0367d8812a6dd20281d6efc2761a82bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

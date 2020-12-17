@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6327791f_ce7834f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T16:46:04Z",
+      "side": 1,
+      "message": "First pass with some questions.",
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d66ca4_e5aef754",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T16:46:04Z",
+      "side": 1,
+      "message": "Worth having a short comment stating why kFork doesn\u0027t check this? (At least at the current state of the codebase, even if we kill off kFork shortly.)",
+      "range": {
+        "startLine": 946,
+        "startChar": 6,
+        "endLine": 946,
+        "endChar": 38
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435e9468_b2b68d07",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T16:46:04Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m missing something - what happens for native processes? They won\u0027t be present in packages.list.",
+      "range": {
+        "startLine": 947,
+        "startChar": 7,
+        "endLine": 947,
+        "endChar": 17
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268cea4a_6d76b567",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T16:46:04Z",
+      "side": 1,
+      "message": "Perhaps this will be iterated upon, but the actual semantics of this function are unclear to me:\n* name is generic (CanProfile)\n* however inside, it checks for extra_guardrails (specific semantics)\n* and then it allows packages that are profileable from shell (is it supposed to be allowed under extra_guardrails?)",
+      "range": {
+        "startLine": 1265,
+        "startChar": 17,
+        "endLine": 1265,
+        "endChar": 40
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
