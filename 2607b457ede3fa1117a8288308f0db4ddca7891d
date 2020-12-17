@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dbc856e_9c3dca26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-17T13:09:10Z",
+      "side": 1,
+      "message": "It\u0027ll be interesting to see how this affects the amount of foreground_idle we see.",
+      "revId": "2607b457ede3fa1117a8288308f0db4ddca7891d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
