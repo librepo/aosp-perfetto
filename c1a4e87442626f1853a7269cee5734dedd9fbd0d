@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de601bc1_4b3904ca",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T17:06:18Z",
+      "side": 1,
+      "message": "Its current implementation allows for either, imo.\n\nAs I mention in the CL description, I don\u0027t think that sharing the work of parsing the /proc/ is important, as it shouldn\u0027t be a common op/scenario.",
+      "parentUuid": "818e8327_8af90817",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 35
+      },
+      "revId": "c1a4e87442626f1853a7269cee5734dedd9fbd0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a3b9aab_ada60807",
         "filename": "src/profiling/perf/unwinding.cc",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-17T11:22:28Z",
       "side": 1,
       "message": "if (!data_sources_.erase(ds_id))\n    return;",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 26
+      },
+      "revId": "c1a4e87442626f1853a7269cee5734dedd9fbd0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5454f1da_d57f4a21",
+        "filename": "src/profiling/perf/unwinding.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-17T17:06:18Z",
+      "side": 1,
+      "message": "I\u0027m erring on the side of keeping it as is, with the soft reasons of:\n* consistent with the rest of the file, where we always do an iterator search, and then deal with it\n* erase() has different return types based on the overload. I had to go and double-check that the key-based overload indeed returns the success. I don\u0027t think that possible ambiguity is worth having for one instance.",
+      "parentUuid": "4a3b9aab_ada60807",
       "range": {
         "startLine": 500,
         "startChar": 0,
