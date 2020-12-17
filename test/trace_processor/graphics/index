@@ -25,3 +25,6 @@ gpu_metric.py android_gpu gpu_metric.out
 
 # Android SysUI CUJs metrics
 android_sysui_cuj.py android_sysui_cuj android_sysui_cuj.out
+
+# Android Jank metrics
+android_jank.py android_jank android_jank.out
