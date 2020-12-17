@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17c5338_556d948e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-17T15:50:42Z",
+      "side": 1,
+      "message": "I\u0027ve fleshed out all the tests for previously added metrics and this one adds a new test that generates a scroll to force some animation time into response.",
+      "parentUuid": "65449f2b_767da029",
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5942ce7e_5dfda859",
@@ -239,6 +257,30 @@
       "side": 1,
       "message": "Wait, I thought flings end up generating synthetic GestureScrollUpdates? Did that change at some point?",
       "parentUuid": "14cf1f8f_4e36eaf9",
+      "range": {
+        "startLine": 208,
+        "startChar": 18,
+        "endLine": 208,
+        "endChar": 34
+      },
+      "revId": "bfd6038b2fc150de3dee2bfa9b9c88d17d790b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42893ee_00477f17",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-17T15:50:42Z",
+      "side": 1,
+      "message": "We talked about this at the time and I have traces where these don\u0027t occur. It\u0027s possible there is overscroll at these times, but arguably this should still be characterised as response since it\u0027s still part of the scroll.",
+      "parentUuid": "e682bd48_f86e732b",
       "range": {
         "startLine": 208,
         "startChar": 18,
