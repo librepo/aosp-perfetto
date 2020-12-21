@@ -1,0 +1,10 @@
+Autosubmit+1: delphick <delphick@google.com>
+Presubmit-Ready+1: delphick <delphick@google.com>
+Code-Review+2: Sami Kyostila <skyostil@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Bypass-Presubmit+1: delphick <delphick@google.com>
+Submitted-by: delphick <delphick@google.com>
+Submitted-at: Mon, 21 Dec 2020 16:29:46 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1533438
+Project: platform/external/perfetto
+Branch: refs/heads/master
