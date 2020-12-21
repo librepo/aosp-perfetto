@@ -93,6 +93,30 @@
       },
       "revId": "2730293d50225a9797a28ad482da682aadb328ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df9588b_4db9165b",
+        "filename": "include/perfetto/ext/base/scoped_file.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:46:05Z",
+      "side": 1,
+      "message": "I am pretty sure you can? https://godbolt.org/z/xTWqv9",
+      "parentUuid": "aba77beb_48b4e525",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "2730293d50225a9797a28ad482da682aadb328ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
