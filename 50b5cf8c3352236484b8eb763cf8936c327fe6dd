@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efc72b9_d3254e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T12:53:15Z",
+      "side": 1,
+      "message": "lgtm, thanks for adding the tests!\n\nI\u0027m still a little unsure about whether we need the individual +/- 1 balance counters for each event, but I think once we have the events emitted by the power scheduler we can transition this to use those as ground truth. That\u0027s likely going to be more reliable than trying to add more complexity here.",
+      "revId": "50b5cf8c3352236484b8eb763cf8936c327fe6dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
