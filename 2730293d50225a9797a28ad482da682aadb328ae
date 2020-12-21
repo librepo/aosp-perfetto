@@ -117,6 +117,30 @@
       },
       "revId": "2730293d50225a9797a28ad482da682aadb328ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b78416_d3b97d9a",
+        "filename": "include/perfetto/ext/base/scoped_file.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:47:07Z",
+      "side": 1,
+      "message": "ah, nevermind. i was being stupid. lgtm.",
+      "parentUuid": "9df9588b_4db9165b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "2730293d50225a9797a28ad482da682aadb328ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
