@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025f4b23_a15c8b87",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-12-21T21:53:34Z",
+      "side": 1,
+      "message": "Done, just realized there is copy of the same logic there. tried to reuse code since this can potentially change in the future.",
+      "parentUuid": "f4c36950_da6a6337",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "ec11f5cb70d785d9d421e188a7880d157593a150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10ca727d_c34c4435",
@@ -106,6 +130,30 @@
       "writtenOn": "2020-12-15T10:09:16Z",
       "side": 1,
       "message": "drive-by: while we\u0027re here, we should probably rename all these enum values to kConnectedFlow style",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "ec11f5cb70d785d9d421e188a7880d157593a150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef32812_c2f6fdbf",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2020-12-21T21:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10ca727d_c34c4435",
       "range": {
         "startLine": 44,
         "startChar": 4,
