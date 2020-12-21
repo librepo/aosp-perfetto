@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffdb80c6_5255750e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-21T14:43:12Z",
+      "side": 1,
+      "message": "usable in WaitForMultiplpeObjects / task runner watches",
+      "parentUuid": "2e34f540_7542256a",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "2730293d50225a9797a28ad482da682aadb328ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70c15132_73d64b55",
         "filename": "include/perfetto/ext/base/scoped_file.h",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-21T14:35:09Z",
       "side": 1,
       "message": "Can\u0027t this just be a function?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "2730293d50225a9797a28ad482da682aadb328ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba77beb_48b4e525",
+        "filename": "include/perfetto/ext/base/scoped_file.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2020-12-21T14:43:12Z",
+      "side": 1,
+      "message": "No, this is used in templates, where looks like you need a class (can\u0027t pass a function as a template argument)",
+      "parentUuid": "70c15132_73d64b55",
       "range": {
         "startLine": 40,
         "startChar": 0,
