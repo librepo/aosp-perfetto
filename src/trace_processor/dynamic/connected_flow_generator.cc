@@ -20,14 +20,17 @@
 #include <queue>
 #include <set>
 
+#include "src/trace_processor/dynamic/ancestor_generator.h"
+#include "src/trace_processor/dynamic/descendant_slice_generator.h"
+#include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-ConnectedFlowGenerator::ConnectedFlowGenerator(Direction direction,
+ConnectedFlowGenerator::ConnectedFlowGenerator(Mode mode,
                                                TraceProcessorContext* context)
-    : context_(context), direction_(direction) {}
+    : mode_(mode), context_(context) {}
 
 ConnectedFlowGenerator::~ConnectedFlowGenerator() = default;
 
@@ -48,40 +51,136 @@ util::Status ConnectedFlowGenerator::ValidateConstraints(
              : util::ErrStatus("Failed to find required constraints");
 }
 
-std::vector<uint32_t> ConnectedFlowGenerator::GetConnectedFlowRows(
-    SliceId start_id,
-    Direction dir) {
-  PERFETTO_DCHECK(dir != Direction::BOTH);
-  std::vector<uint32_t> result_rows;
+namespace {
 
-  // TODO: add hash function for SliceId and change this to unordered_set
-  std::set<SliceId> visited_slice_ids;
-  std::queue<SliceId> slice_id_queue({start_id});
+enum class FlowDirection {
+  INCOMING,
+  OUTGOING,
+};
 
-  const auto& flow = context_->storage->flow_table();
-  const TypedColumn<SliceId>& start_col =
-      (dir == Direction::FOLLOWING ? flow.slice_out() : flow.slice_in());
-  const TypedColumn<SliceId>& end_col =
-      (dir == Direction::FOLLOWING ? flow.slice_in() : flow.slice_out());
+enum FlowVisitMode {
+  INCOMING = 1 << 0,
+  OUTGOING = 1 << 1,
+  BOTH = INCOMING | OUTGOING,
+};
 
-  while (!slice_id_queue.empty()) {
-    SliceId current_slice_id = slice_id_queue.front();
-    slice_id_queue.pop();
-    auto rows = flow.FilterToRowMap({start_col.eq(current_slice_id.value)});
-    for (auto row_it = rows.IterateRows(); row_it; row_it.Next()) {
-      SliceId next_slice_id = end_col[row_it.row()];
-      if (visited_slice_ids.find(next_slice_id) != visited_slice_ids.end()) {
-        continue;
+enum RelativesVisitMode : uint8_t {
+  NONE = 0,
+  ANCESTORS = 1 << 0,
+  DESCENDANTS = 1 << 1,
+};
+
+class BFS {
+ public:
+  BFS(TraceProcessorContext* context) : context_(context) {}
+
+  RowMap GetResultingFlows() && { return RowMap(std::move(flow_rows_)); }
+
+  BFS& Start(SliceId start_id) {
+    slices_to_visit_.push({start_id, VisitType::START});
+    known_slices_.insert(start_id);
+    return *this;
+  }
+
+  void VisitAll(uint8_t visit_flow, RelativesVisitMode visit_relatives) {
+    while (!slices_to_visit_.empty()) {
+      SliceId slice_id = slices_to_visit_.front().first;
+      VisitType visit_type = slices_to_visit_.front().second;
+      slices_to_visit_.pop();
+
+      // If the given slice is being visited due to being ancestor or descendant
+      // of a previous one, do not compute ancestors or descendants again as the
+      // result is going to be the same.
+      if (visit_type != VisitType::VIA_RELATIVE) {
+        GoToRelatives(slice_id, visit_relatives);
       }
 
-      visited_slice_ids.insert(next_slice_id);
-      slice_id_queue.push(next_slice_id);
-      result_rows.push_back(row_it.row());
+      // If the slice was visited by a flow, do not try to go back.
+      if ((visit_flow & INCOMING) &&
+          visit_type != VisitType::VIA_OUTGOING_FLOW) {
+        GoByFlow(slice_id, FlowDirection::INCOMING);
+      }
+      if ((visit_flow & OUTGOING) &&
+          visit_type != VisitType::VIA_INCOMING_FLOW) {
+        GoByFlow(slice_id, FlowDirection::OUTGOING);
+      }
     }
   }
 
-  return result_rows;
-}
+  BFS& GoToRelatives(SliceId slice_id, RelativesVisitMode visit_relatives) {
+    if (visit_relatives & ANCESTORS) {
+      base::Optional<RowMap> ancestors = AncestorGenerator::BuildAncestorSlices(
+          context_->storage->slice_table(), slice_id);
+      if (ancestors)
+        GoToRelativesImpl(ancestors->IterateRows());
+    }
+    if (visit_relatives & DESCENDANTS) {
+      base::Optional<RowMap> descendants =
+          DescendantSliceGenerator::BuildDescendantRowMap(
+              context_->storage->slice_table(), slice_id);
+      GoToRelativesImpl(descendants->IterateRows());
+    }
+    return *this;
+  }
+
+ private:
+  enum class VisitType {
+    START,
+    VIA_INCOMING_FLOW,
+    VIA_OUTGOING_FLOW,
+    VIA_RELATIVE,
+  };
+
+  void GoByFlow(SliceId slice_id, FlowDirection flow_direction) {
+    PERFETTO_DCHECK(known_slices_.count(slice_id) != 0);
+
+    const auto& flow = context_->storage->flow_table();
+
+    const TypedColumn<SliceId>& start_col =
+        (flow_direction == FlowDirection::OUTGOING ? flow.slice_out()
+                                                   : flow.slice_in());
+    const TypedColumn<SliceId>& end_col =
+        (flow_direction == FlowDirection::OUTGOING ? flow.slice_in()
+                                                   : flow.slice_out());
+
+    auto rows = flow.FilterToRowMap({start_col.eq(slice_id.value)});
+
+    for (auto row_it = rows.IterateRows(); row_it; row_it.Next()) {
+      flow_rows_.push_back(row_it.row());
+      SliceId next_slice_id = end_col[row_it.row()];
+      if (known_slices_.count(next_slice_id) != 0) {
+        continue;
+      }
+
+      known_slices_.insert(next_slice_id);
+      slices_to_visit_.push(
+          {next_slice_id, flow_direction == FlowDirection::INCOMING
+                              ? VisitType::VIA_INCOMING_FLOW
+                              : VisitType::VIA_OUTGOING_FLOW});
+    }
+
+    return;
+  }
+
+  void GoToRelativesImpl(RowMap::Iterator it) {
+    const auto& slice = context_->storage->slice_table();
+    for (; it; it.Next()) {
+      auto relative_slice_id = slice.id()[it.row()];
+      if (known_slices_.count(relative_slice_id))
+        continue;
+      known_slices_.insert(relative_slice_id);
+      slices_to_visit_.push({relative_slice_id, VisitType::VIA_RELATIVE});
+    }
+  }
+
+  std::queue<std::pair<SliceId, VisitType>> slices_to_visit_;
+  std::set<SliceId> known_slices_;
+  std::vector<uint32_t> flow_rows_;
+
+  TraceProcessorContext* context_;
+};
+
+}  // namespace
 
 std::unique_ptr<Table> ConnectedFlowGenerator::ComputeTable(
     const std::vector<Constraint>& cs,
@@ -102,18 +201,31 @@ std::unique_ptr<Table> ConnectedFlowGenerator::ComputeTable(
     return nullptr;
   }
 
-  std::vector<uint32_t> result_rows;
+  BFS bfs(context_);
 
-  if (direction_ != Direction::PRECEDING) {
-    // FOLLOWING or ALL_CONNECTED
-    auto rows = GetConnectedFlowRows(start_id, Direction::FOLLOWING);
-    result_rows.insert(result_rows.begin(), rows.begin(), rows.end());
+  switch (mode_) {
+    case Mode::kConnectedFlow:
+      bfs.Start(start_id).VisitAll(INCOMING | OUTGOING, NONE);
+      break;
+    case Mode::kConnectedToAncestorFlow:
+      bfs.Start(start_id)
+          .GoToRelatives(start_id, ANCESTORS)
+          .VisitAll(INCOMING | OUTGOING, NONE);
+      break;
+    case Mode::kConnectedToDescendantFlow:
+      bfs.Start(start_id)
+          .GoToRelatives(start_id, DESCENDANTS)
+          .VisitAll(INCOMING | OUTGOING, NONE);
+      break;
+    case Mode::kFollowingFlow:
+      bfs.Start(start_id).VisitAll(OUTGOING, DESCENDANTS);
+      break;
+    case Mode::kPrecedingFlow:
+      bfs.Start(start_id).VisitAll(INCOMING, ANCESTORS);
+      break;
   }
-  if (direction_ != Direction::FOLLOWING) {
-    // PRECEDING or ALL_CONNECTED
-    auto rows = GetConnectedFlowRows(start_id, Direction::PRECEDING);
-    result_rows.insert(result_rows.begin(), rows.begin(), rows.end());
-  }
+
+  RowMap result_rows = std::move(bfs).GetResultingFlows();
 
   // Aditional column for start_id
   std::unique_ptr<NullableVector<uint32_t>> start_ids(
@@ -139,12 +251,16 @@ Table::Schema ConnectedFlowGenerator::CreateSchema() {
 }
 
 std::string ConnectedFlowGenerator::TableName() {
-  switch (direction_) {
-    case Direction::BOTH:
+  switch (mode_) {
+    case Mode::kConnectedFlow:
       return "connected_flow";
-    case Direction::FOLLOWING:
+    case Mode::kConnectedToAncestorFlow:
+      return "connected_to_ancestor_flow";
+    case Mode::kConnectedToDescendantFlow:
+      return "connected_to_descendant_flow";
+    case Mode::kFollowingFlow:
       return "following_flow";
-    case Direction::PRECEDING:
+    case Mode::kPrecedingFlow:
       return "preceding_flow";
   }
   PERFETTO_FATAL("Unexpected ConnectedFlowType");
