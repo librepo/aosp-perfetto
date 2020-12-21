@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecc77cd_0d200b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T13:11:34Z",
+      "side": 1,
+      "message": "PTAL. We need something like this in Chrome, and others have been asking for a similar API too.",
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
