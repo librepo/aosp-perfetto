@@ -16,6 +16,23 @@
       "message": "I\u0027ve merged in the change to use input events which of course changes all the golden files.",
       "revId": "e603bf7f6cb19c20254103c2d167831f93294bb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0b4fb3_b691344d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T16:16:28Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "e603bf7f6cb19c20254103c2d167831f93294bb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
