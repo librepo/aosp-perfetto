@@ -348,31 +348,51 @@ FROM interesting_slices
 ```
 
 ### Following/Preceding/Connected flows
-following_flow, preceding_flow, connected_flow are custom operator tables that
-take a [slice table's id column](/docs/analysis/sql-tables.autogen#slice) and
-collect all entries of [flow table](/docs/analysis/sql-tables.autogen#flow),
-that are directly or indirectly connected to the given starting slice.
+
+CONNECTED_(\*)FLOW, FOLLOWING_FLOW, and PRECEDING_FLOW are custom operator
+tables that take a
+[slice table's id column](/docs/analysis/sql-tables.autogen#slice) and collect
+all entries of [flow table](/docs/analysis/sql-tables.autogen#flow), that are
+directly or indirectly connected to the given starting slice.
+
+`CONNECTED_FLOW(start_slice_id)` - contains all entries of
+[flow table](/docs/analysis/sql-tables.autogen#flow) that are present in any
+chain of kind: `flow[0] -> flow[1] -> ... -> flow[n]`, where the given
+`start_slice_id` is part of (incoming/outgoing).
+
+WARNING: `CONNECTED_FLOW` is NOT a super set of Following/Preceding flows, which
+trace through relative slices.
+
+`CONNECTED_TO_ANCESTOR_FLOW(start_slice_id)` - contains all entries of
+[flow table](/docs/analysis/sql-tables.autogen#flow) that are present in any
+chain of kind: `flow[0] -> flow[1] -> ... -> flow[n]`, where the given
+`start_slice_id` or **any of its direct ancestor** is part of. It is equivalent
+to `CONNECTED_FLOW(ANCESTOR_SLICE(start_slice_id))`.
+
+`CONNECTED_TO_DESCENDANT_FLOW(start_slice_id)` - contains all entries of
+[flow table](/docs/analysis/sql-tables.autogen#flow) that are present in any
+chain of kind: `flow[0] -> flow[1] -> ... -> flow[n]`, where the given
+`start_slice_id` or **any of its direct descendants** is part of. It is
+equivalent to `CONNECTED_FLOW(DESCENDANT_SLICE(start_slice_id))`
 
 `FOLLOWING_FLOW(start_slice_id)` - contains all entries of
-[flow table](/docs/analysis/sql-tables.autogen#flow)
-that are present in any chain of kind: `flow[0] -> flow[1] -> ... -> flow[n]`,
-where `flow[i].slice_out = flow[i+1].slice_in` and
-`flow[0].slice_out = start_slice_id`.
+[flow table](/docs/analysis/sql-tables.autogen#flow) that are present in any
+chain of kind: `flow[0] -> flow[1] -> ... -> flow[n]`, where `flow[i].slice_out
+IN DESCENDANT_SLICE(flow[i+1].slice_in)` and `flow[0].slice_out =
+start_slice_id`. It follows the outgoing flows by including any flows connected
+to descendant slices of all the slices reached.
 
 `PRECEDING_FLOW(start_slice_id)` - contains all entries of
-[flow table](/docs/analysis/sql-tables.autogen#flow)
-that are present in any chain of kind: `flow[n] -> flow[n-1] -> ... -> flow[0]`,
-where `flow[i].slice_in = flow[i+1].slice_out` and
-`flow[0].slice_in = start_slice_id`.
-
-`CONNECTED_FLOW(start_slice_id)` - contains a union of both
-`FOLLOWING_FLOW(start_slice_id)` and `PRECEDING_FLOW(start_slice_id)` tables.
+[flow table](/docs/analysis/sql-tables.autogen#flow) that are present in any
+chain of kind: `flow[n] -> flow[n-1] -> ... -> flow[0]`, where `flow[i].slice_in
+IN ANCESTOR_SLICE(flow[i+1].slice_out)` and `flow[0].slice_in = start_slice_id`.
+It follows the incoming flows by including any flows connected to ancestor
+slices of all the slices reached.
 
 ```sql
 --number of following flows for each slice
 SELECT (SELECT COUNT(*) FROM FOLLOWING_FLOW(slice_id)) as following FROM slice;
 ```
-
 ## Metrics
 
 TIP: To see how to add to add a new metric to trace processor, see the checklist
