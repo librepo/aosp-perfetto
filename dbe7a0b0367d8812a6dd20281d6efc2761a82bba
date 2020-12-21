@@ -22,6 +22,30 @@
       },
       "revId": "dbe7a0b0367d8812a6dd20281d6efc2761a82bba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fc4a85_21b8c4f8",
+        "filename": "src/traced/probes/packages_list/packages_list_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:49:28Z",
+      "side": 1,
+      "message": "I think so the packages list data source can be NDK clean.",
+      "parentUuid": "1c0db6ae_9cea9c40",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "dbe7a0b0367d8812a6dd20281d6efc2761a82bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

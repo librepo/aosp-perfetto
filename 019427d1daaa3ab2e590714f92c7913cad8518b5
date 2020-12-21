@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd34ee0_3c601b0c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d66ca4_e5aef754",
+      "range": {
+        "startLine": 946,
+        "startChar": 6,
+        "endLine": 946,
+        "endChar": 38
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "435e9468_b2b68d07",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7696c692_13872fa5",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435e9468_b2b68d07",
+      "range": {
+        "startLine": 947,
+        "startChar": 7,
+        "endLine": 947,
+        "endChar": 17
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "268cea4a_6d76b567",
@@ -77,6 +125,30 @@
       "writtenOn": "2020-12-17T16:46:04Z",
       "side": 1,
       "message": "Perhaps this will be iterated upon, but the actual semantics of this function are unclear to me:\n* name is generic (CanProfile)\n* however inside, it checks for extra_guardrails (specific semantics)\n* and then it allows packages that are profileable from shell (is it supposed to be allowed under extra_guardrails?)",
+      "range": {
+        "startLine": 1265,
+        "startChar": 17,
+        "endLine": 1265,
+        "endChar": 40
+      },
+      "revId": "019427d1daaa3ab2e590714f92c7913cad8518b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765abab8_2dc16e8b",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-21T14:49:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268cea4a_6d76b567",
       "range": {
         "startLine": 1265,
         "startChar": 17,
