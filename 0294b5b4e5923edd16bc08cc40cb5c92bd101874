@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e569f9_8b6dd093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-21T13:38:16Z",
+      "side": 1,
+      "message": "Added https://b.corp.google.com/issues/176078470 to description",
+      "parentUuid": "f651ebc8_05b905d3",
+      "revId": "0294b5b4e5923edd16bc08cc40cb5c92bd101874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6dd4974_3f4d0057",
@@ -31,6 +49,30 @@
       "writtenOn": "2020-12-21T12:37:45Z",
       "side": 1,
       "message": "s/Updated/Update/",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 19
+      },
+      "revId": "0294b5b4e5923edd16bc08cc40cb5c92bd101874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd0890f_cefbc09b",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-21T13:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6dd4974_3f4d0057",
       "range": {
         "startLine": 344,
         "startChar": 12,
