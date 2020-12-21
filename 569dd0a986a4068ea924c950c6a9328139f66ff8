@@ -16,6 +16,69 @@
       "message": "PTAL. We need something like this in Chrome, and others have been asking for a similar API too.",
       "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577d56d4_91cba4f3",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-21T14:34:56Z",
+      "side": 1,
+      "message": "nit: update method/argument names here and for OnStart below, they don\u0027t correspond to the comments right now 😊",
+      "range": {
+        "startLine": 455,
+        "startChar": 7,
+        "endLine": 455,
+        "endChar": 14
+      },
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6a0312_7645a4ca",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-21T14:34:56Z",
+      "side": 1,
+      "message": "any?",
+      "range": {
+        "startLine": 470,
+        "startChar": 36,
+        "endLine": 470,
+        "endChar": 37
+      },
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db0f694_68cce425",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3334,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-21T14:34:56Z",
+      "side": 1,
+      "message": "Might be worth also testing a situation where \u003e\u003d 1 observers are registered at the same time, given the fancy iteration logic.. (it seems correct though)",
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
