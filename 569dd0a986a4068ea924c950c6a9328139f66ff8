@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "413041fd_b6da79a0",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T16:13:12Z",
+      "side": 1,
+      "message": "D\u0027oh, we need a compiler for markdown :P",
+      "parentUuid": "577d56d4_91cba4f3",
+      "range": {
+        "startLine": 455,
+        "startChar": 7,
+        "endLine": 455,
+        "endChar": 14
+      },
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd6a0312_7645a4ca",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855f2915_e6ab8a14",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T16:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6a0312_7645a4ca",
+      "range": {
+        "startLine": 470,
+        "startChar": 36,
+        "endLine": 470,
+        "endChar": 37
+      },
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db0f694_68cce425",
@@ -77,6 +125,24 @@
       "writtenOn": "2020-12-21T14:34:56Z",
       "side": 1,
       "message": "Might be worth also testing a situation where \u003e\u003d 1 observers are registered at the same time, given the fancy iteration logic.. (it seems correct though)",
+      "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8c38d8_87af4aed",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3334,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-21T16:13:12Z",
+      "side": 1,
+      "message": "Good idea -- added a couple of tests for that case too.",
+      "parentUuid": "2db0f694_68cce425",
       "revId": "569dd0a986a4068ea924c950c6a9328139f66ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
