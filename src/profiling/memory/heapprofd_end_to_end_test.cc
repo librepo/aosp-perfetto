@@ -1397,7 +1397,7 @@ TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
 
   // Wait for the child and assert that it exited successfully.
   EXPECT_TRUE(child.Wait(30000));
-  EXPECT_EQ(child.status(), base::Subprocess::kExited);
+  EXPECT_EQ(child.status(), base::Subprocess::kTerminated);
   EXPECT_EQ(child.returncode(), 0);
 
   // Assert that we did profile the process.
