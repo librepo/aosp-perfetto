@@ -18,6 +18,16 @@ JOIN CONNECTED_FLOW(s.id) c
 JOIN slice s1 ON s1.id = c.slice_out
 JOIN slice s2 ON s2.id = c.slice_in
 UNION
+SELECT "connected_to_ancestor" as type, s.name, s1.name as start_name, s2.name as end_name  FROM slice s
+JOIN CONNECTED_TO_ANCESTOR_FLOW(s.id) c
+JOIN slice s1 ON s1.id = c.slice_out
+JOIN slice s2 ON s2.id = c.slice_in
+UNION
+SELECT "connected_to_descendant" as type, s.name, s1.name as start_name, s2.name as end_name  FROM slice s
+JOIN CONNECTED_TO_DESCENDANT_FLOW(s.id) c
+JOIN slice s1 ON s1.id = c.slice_out
+JOIN slice s2 ON s2.id = c.slice_in
+UNION
 SELECT "following" as type, s.name, s1.name as start_name, s2.name as end_name  FROM slice s
 JOIN FOLLOWING_FLOW(s.id) c
 JOIN slice s1 ON s1.id = c.slice_out
