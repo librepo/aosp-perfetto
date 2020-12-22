@@ -497,16 +497,17 @@ class PERFETTO_EXPORT TrackEventLegacy {
         TrackEventLegacy::AddDebugAnnotations(&ctx, ##__VA_ARGS__); \
       })
 
-#define INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(category, name, bind_id, \
-                                                  flags, ...)              \
-  PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(                                    \
-      category, ::perfetto::StaticString{name},                            \
-      [&](perfetto::EventContext ctx) {                                    \
-        using ::perfetto::internal::TrackEventLegacy;                      \
-        ::perfetto::internal::LegacyTraceId trace_id{bind_id};             \
-        TrackEventLegacy::WriteLegacyEventWithIdAndTid(                    \
-            std::move(ctx), TRACE_EVENT_PHASE_BEGIN, flags, trace_id,      \
-            TRACE_EVENT_API_CURRENT_THREAD_ID, ##__VA_ARGS__);             \
+#define INTERNAL_TRACE_EVENT_ADD_SCOPED_WITH_FLOW(category, name, bind_id,   \
+                                                  flags, ...)                \
+  PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(                                      \
+      category, ::perfetto::StaticString{name},                              \
+      [&](perfetto::EventContext ctx) {                                      \
+        using ::perfetto::internal::TrackEventLegacy;                        \
+        ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){bind_id}; \
+        TrackEventLegacy::WriteLegacyEventWithIdAndTid(                      \
+            std::move(ctx), TRACE_EVENT_PHASE_BEGIN, flags,                  \
+            PERFETTO_UID(trace_id), TRACE_EVENT_API_CURRENT_THREAD_ID,       \
+            ##__VA_ARGS__);                                                  \
       })
 
 #define INTERNAL_TRACE_EVENT_ADD_WITH_TIMESTAMP(phase, category, name,   \
@@ -521,17 +522,18 @@ class PERFETTO_EXPORT TrackEventLegacy {
                                            ##__VA_ARGS__);               \
       })
 
-#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                    \
-    phase, category, name, id, thread_id, timestamp, flags, ...)               \
-  PERFETTO_INTERNAL_TRACK_EVENT(                                               \
-      category, ::perfetto::StaticString{name},                                \
-      ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),              \
-      ::perfetto::legacy::ConvertTimestampToTraceTimeNs(timestamp),            \
-      [&](perfetto::EventContext ctx) {                                        \
-        using ::perfetto::internal::TrackEventLegacy;                          \
-        ::perfetto::internal::LegacyTraceId trace_id{id};                      \
-        TrackEventLegacy::WriteLegacyEventWithIdAndTid(                        \
-            std::move(ctx), phase, flags, trace_id, thread_id, ##__VA_ARGS__); \
+#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                  \
+    phase, category, name, id, thread_id, timestamp, flags, ...)             \
+  PERFETTO_INTERNAL_TRACK_EVENT(                                             \
+      category, ::perfetto::StaticString{name},                              \
+      ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),            \
+      ::perfetto::legacy::ConvertTimestampToTraceTimeNs(timestamp),          \
+      [&](perfetto::EventContext ctx) {                                      \
+        using ::perfetto::internal::TrackEventLegacy;                        \
+        ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){id};      \
+        TrackEventLegacy::WriteLegacyEventWithIdAndTid(                      \
+            std::move(ctx), phase, flags, PERFETTO_UID(trace_id), thread_id, \
+            ##__VA_ARGS__);                                                  \
       })
 
 #define INTERNAL_TRACE_EVENT_ADD_WITH_ID(phase, category, name, id, flags, \
@@ -541,9 +543,9 @@ class PERFETTO_EXPORT TrackEventLegacy {
       ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),          \
       [&](perfetto::EventContext ctx) {                                    \
         using ::perfetto::internal::TrackEventLegacy;                      \
-        ::perfetto::internal::LegacyTraceId trace_id{id};                  \
+        ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){id};    \
         TrackEventLegacy::WriteLegacyEventWithIdAndTid(                    \
-            std::move(ctx), phase, flags, trace_id,                        \
+            std::move(ctx), phase, flags, PERFETTO_UID(trace_id),          \
             TRACE_EVENT_API_CURRENT_THREAD_ID, ##__VA_ARGS__);             \
       })
 
@@ -989,6 +991,12 @@ class PERFETTO_EXPORT TrackEventLegacy {
   INTERNAL_TRACE_EVENT_ADD_WITH_ID(                                            \
       TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN, category_group, name, id,        \
       TRACE_EVENT_FLAG_NONE, arg1_name, arg1_val, arg2_name, arg2_val)
+#define TRACE_EVENT_NESTABLE_ASYNC_BEGIN_WITH_TIMESTAMP1(                  \
+    category_group, name, id, timestamp, arg1_name, arg1_val)              \
+  INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                      \
+      TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN, category_group, name, id,    \
+      TRACE_EVENT_API_CURRENT_THREAD_ID, timestamp, TRACE_EVENT_FLAG_NONE, \
+      arg1_name, arg1_val)
 
 // Async end events.
 #define TRACE_EVENT_NESTABLE_ASYNC_END0(category_group, name, id)        \
@@ -1074,6 +1082,13 @@ class PERFETTO_EXPORT TrackEventLegacy {
   INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                 \
       TRACE_EVENT_PHASE_NESTABLE_ASYNC_END, category_group, name, id, \
       TRACE_EVENT_API_CURRENT_THREAD_ID, timestamp, TRACE_EVENT_FLAG_COPY)
+#define TRACE_EVENT_NESTABLE_ASYNC_END_WITH_TIMESTAMP2(                    \
+    category_group, name, id, timestamp, arg1_name, arg1_val, arg2_name,   \
+    arg2_val)                                                              \
+  INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                      \
+      TRACE_EVENT_PHASE_NESTABLE_ASYNC_END, category_group, name, id,      \
+      TRACE_EVENT_API_CURRENT_THREAD_ID, timestamp, TRACE_EVENT_FLAG_NONE, \
+      arg1_name, arg1_val, arg2_name, arg2_val)
 
 // Legacy flow events.
 #define TRACE_EVENT_FLOW_BEGIN0(category_group, name, id)        \
@@ -1157,18 +1172,18 @@ class PERFETTO_EXPORT TrackEventLegacy {
 
 // Special strongly typed trace events.
 // TODO(skyostil): Migrate these to regular track event trace points.
-#define TRACE_TASK_EXECUTION(run_function, task) \
-  if (false) {                                   \
-    base::ignore_result(run_function);           \
-    base::ignore_result(task);                   \
-  }
-
-#define TRACE_LOG_MESSAGE(file, message, line) \
-  if (false) {                                 \
-    base::ignore_result(file);                 \
-    base::ignore_result(message);              \
-    base::ignore_result(line);                 \
-  }
+//#define TRACE_TASK_EXECUTION(run_function, task) \
+//  if (false) {                                   \
+//    base::ignore_result(run_function);           \
+//    base::ignore_result(task);                   \
+//  }
+//
+//#define TRACE_LOG_MESSAGE(file, message, line) \
+//  if (false) {                                 \
+//    base::ignore_result(file);                 \
+//    base::ignore_result(message);              \
+//    base::ignore_result(line);                 \
+//  }
 
 // Metadata events.
 #define TRACE_EVENT_METADATA1(category_group, name, arg1_name, arg1_val) \
@@ -1236,8 +1251,7 @@ class PERFETTO_EXPORT TrackEventLegacy {
 // ----------------------------------------------------------------------------
 
 // We can implement the following subset of the legacy tracing API without
-// involvement from the embedder. APIs such as TRACE_EVENT_API_ADD_TRACE_EVENT
-// are still up to the embedder to define.
+// involvement from the embedder.
 
 #define TRACE_STR_COPY(str) (str)
 
@@ -1257,17 +1271,48 @@ class PERFETTO_EXPORT TrackEventLegacy {
 // non-zero indicates at least one tracing session for this category is active.
 // Note that callers should not make any assumptions at what each bit represents
 // in the status byte. Does not support dynamic categories.
-#define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(category)                 \
-  reinterpret_cast<const uint8_t*>(                                          \
-      [&] {                                                                  \
-        static_assert(                                                       \
-            !::PERFETTO_TRACK_EVENT_NAMESPACE::internal::IsDynamicCategory(  \
-                category),                                                   \
-            "Enabled flag pointers are not supported for dynamic trace "     \
-            "categories.");                                                  \
-      },                                                                     \
-      ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::kConstExprCategoryRegistry \
-          .GetCategoryState(PERFETTO_GET_CATEGORY_INDEX(category)))
+#define TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(category) \
+  reinterpret_cast<                                                                         \
+      const uint8_t*>(/*[&] {                                                               \
+                        static_assert(                                                      \
+                            !::PERFETTO_TRACK_EVENT_NAMESPACE::internal::IsDynamicCategory( \
+                                category),                                                  \
+                            "Enabled flag pointers are not supported for                    \
+                      dynamic trace " "categories.");                                       \
+                      },*/                                                                  \
+                      /*PERFETTO_DCHECK(                                                      \
+                          ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::                      \
+                              kCategoryRegistry.Find(category,                              \
+                                                     false) !=               \
+                          ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::                      \
+                              kConstExprCategoryRegistry::                                  \
+                                  kInvalidCategoryIndex),*/                                   \
+                      ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::                          \
+                          kConstExprCategoryRegistry.GetCategoryState(                      \
+                              ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::                  \
+                                  kCategoryRegistry.Find(                                   \
+                                      category, /*is_dynamic=*/false)))
+
+// TODO(skyostil): Implement binary-efficient trace events.
+#define TRACE_EVENT_BINARY_EFFICIENT0 TRACE_EVENT0
+#define TRACE_EVENT_BINARY_EFFICIENT1 TRACE_EVENT1
+#define TRACE_EVENT_BINARY_EFFICIENT2 TRACE_EVENT2
+
+#define TRACE_EVENT_API_ADD_TRACE_EVENT(phase, category_group_enabled, name, \
+                                        scope, id, args, flags)              \
+  /* TODO(skyostil): Look up the category. */                                \
+  /* TODO(skyostil): Add support for args? */                                \
+  /* TODO(skyostil): Add support for scope? */                               \
+  INTERNAL_TRACE_EVENT_ADD_WITH_ID((phase) == TRACE_EVENT_PHASE_COMPLETE     \
+                                       ? TRACE_EVENT_PHASE_BEGIN             \
+                                       : (phase),                            \
+                                   "toplevel", name, id, flags)
+
+#define TRACE_EVENT_API_UPDATE_TRACE_EVENT_DURATION(category_group_enabled,   \
+                                                    name, trace_event_handle) \
+  /* TODO(skyostil): Look up the category. */                                 \
+  INTERNAL_TRACE_EVENT_ADD(TRACE_EVENT_PHASE_END, "toplevel", name,           \
+                           TRACE_EVENT_FLAG_NONE)
 
 #endif  // PERFETTO_ENABLE_LEGACY_TRACE_EVENTS
 
