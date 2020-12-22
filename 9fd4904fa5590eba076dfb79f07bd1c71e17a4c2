@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc07a142_f9824ff2",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "optional nitty-nit: |packages_list_path| might be less ambiguous as to whether it\u0027s the file contents, or the file path.",
+      "range": {
+        "startLine": 1276,
+        "startChar": 42,
+        "endLine": 1276,
+        "endChar": 60
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242d16a2_7e06128c",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "Afaiu this is not referring to android tree constants for portability of the tests. But it\u0027d be nice to at least include a comment pointing at the header/constants (i.e. AID_APP_START...) that are being replicated.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1279,
+        "endChar": 41
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7c9e60_e2123bd9",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "highlighting that afaiu, this is a change in behaviour: previously, shell could heap-profile other native (at least shell-owned) processes.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1292,
+        "endChar": 3
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9345cb3d_b49d3335",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "optional: consider at least one case that covers a debuggable app",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 4
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52b71da_7666ee60",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "Why sync before the write? And do we actually need to sync, given that this should be the same process?",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 28
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d12565_bc5fc579",
+        "filename": "src/traced/probes/packages_list/packages_list_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:27:37Z",
+      "side": 1,
+      "message": "not necessarily for this cl: I presume we should move this out of /traced/probes/ now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
