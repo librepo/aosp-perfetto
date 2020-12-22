@@ -39,11 +39,20 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Test(object):
 
-  def __init__(self, type, trace_path, query_path_or_metric, expected_path):
+  def __init__(self,
+               type,
+               trace_path,
+               query_path_or_metric,
+               expected_path,
+               env=None):
     self.type = type
     self.trace_path = trace_path
     self.query_path_or_metric = query_path_or_metric
     self.expected_path = expected_path
+    if env is not None:
+      self.env = env
+    else:
+      self.env = {}
 
 
 class PerfResult(object):
@@ -125,8 +134,14 @@ def run_metrics_test(trace_processor_path, gen_trace_path, metric,
                     actual_text, stderr.decode('utf8'), tp.returncode)
 
 
-def run_query_test(trace_processor_path, gen_trace_path, query_path,
-                   expected_path, perf_path):
+def run_query_test(trace_processor_path,
+                   gen_trace_path,
+                   query_path,
+                   expected_path,
+                   perf_path,
+                   env=None):
+  if env is None:
+    env = {}
   with open(expected_path, 'r') as expected_file:
     expected = expected_file.read()
 
@@ -139,7 +154,8 @@ def run_query_test(trace_processor_path, gen_trace_path, query_path,
       perf_path,
   ]
 
-  tp = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  tp = subprocess.Popen(
+      cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
   (stdout, stderr) = tp.communicate()
   return TestResult('query', query_path, gen_trace_path, cmd, expected,
                     stdout.decode('utf8'), stderr.decode('utf8'), tp.returncode)
@@ -192,7 +208,7 @@ def run_all_tests(trace_processor, trace_descriptor_path,
           continue
 
         result = run_query_test(trace_processor, gen_trace_path, query_path,
-                                expected_path, tmp_perf_path)
+                                expected_path, tmp_perf_path, test.env)
       elif test.type == 'metrics':
         result = run_metrics_test(trace_processor, gen_trace_path,
                                   test.query_path_or_metric, expected_path,
@@ -274,9 +290,19 @@ def read_all_tests_from_index(index_path, query_metric_pattern, trace_pattern):
     index_lines = index_file.readlines()
 
   tests = []
+  env = {}
   for line in index_lines:
     stripped = line.strip()
     if stripped.startswith('#'):
+      continue
+    elif stripped.startswith('$'):
+      key, value = stripped.split('=')
+      # Remove $.
+      key = key[1:]
+      if value:
+        env[key] = value.format(root=ROOT_DIR)
+      else:
+        del env[key]
       continue
     elif not stripped:
       continue
@@ -300,7 +326,8 @@ def read_all_tests_from_index(index_path, query_metric_pattern, trace_pattern):
       query_path_or_metric = query_fname_or_metric
 
     tests.append(
-        Test(test_type, trace_path, query_path_or_metric, expected_path))
+        Test(test_type, trace_path, query_path_or_metric, expected_path,
+             dict(env)))
   return tests
 
 
