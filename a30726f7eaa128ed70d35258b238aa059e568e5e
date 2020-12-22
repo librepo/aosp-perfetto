@@ -16,6 +16,138 @@
       "message": "fmayer, I heard you are very good at revieweing Windows Subprocess impliementations :P\n\nJoking aside, if this works and stick we should look into removing src/profiling private copy and use this. BUt let\u0027s see if it sticks in chrome first.",
       "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bee68b_237b52c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff3251d_5add44ec",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "Should we mark this final given the interesting things the move assignments etc. are doing? :)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c657493_bac3531b",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "typo: successfully",
+      "range": {
+        "startLine": 103,
+        "startChar": 59,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4530eeeb_4fdc037c",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "Note to self: need to figure out to support stuff like this in the amalgamator. Maybe we could run it multiple times for each supported gn arg permutation and guard the non-unique files with appropriate ifdefs...",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a86531_1fb8744a",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "nit: Should we PERFETTO_CHECK(exec_cmd[i].find(\u0027\\\"\u0027) \u003d\u003d std::string::npos)?",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992a55bb_be96a129",
+        "filename": "src/base/subprocess_windows.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2020-12-22T11:34:34Z",
+      "side": 1,
+      "message": "Stale comment?",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
