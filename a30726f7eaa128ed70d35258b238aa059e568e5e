@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5129959a_77c227c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-22T11:59:59Z",
+      "side": 1,
+      "message": "Generally, I am a bit concerned with how far and we now have ifdefs sprinkled across the codebase. That makes the code hard to change and understand.",
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff3251d_5add44ec",
