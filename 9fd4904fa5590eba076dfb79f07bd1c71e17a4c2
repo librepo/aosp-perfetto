@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9408a768_039b791f",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2020-12-22T18:49:57Z",
+      "side": 1,
+      "message": "addendum: do we need to care about special ids such as AID_SYSTEM (1000)? Some platform parts run with those UIDs (e.g. com.android.setting on my device).\n\nThis may or may not be a relevant reference (though the comment kinda lost me):\nhttps://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/grp_pwd.cpp;l\u003d218;drc\u003dmaster",
+      "range": {
+        "startLine": 1290,
+        "startChar": 6,
+        "endLine": 1290,
+        "endChar": 40
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa7c9e60_e2123bd9",
         "filename": "src/profiling/memory/heapprofd_producer.cc",
         "patchSetId": 7
