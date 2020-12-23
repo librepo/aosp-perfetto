@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ced53d5_e7886e12",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1276,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc07a142_f9824ff2",
+      "range": {
+        "startLine": 1276,
+        "startChar": 42,
+        "endLine": 1276,
+        "endChar": 60
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "242d16a2_7e06128c",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-22T18:27:37Z",
       "side": 1,
       "message": "Afaiu this is not referring to android tree constants for portability of the tests. But it\u0027d be nice to at least include a comment pointing at the header/constants (i.e. AID_APP_START...) that are being replicated.",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1279,
+        "endChar": 41
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e102f0b_b00757a5",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "242d16a2_7e06128c",
       "range": {
         "startLine": 1277,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d063a43a_566adf34",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Because we only allow apps on user, I don\u0027t think we need for now. Added a TODO, because we want to relax the strict \"only apps on user\" eventually.",
+      "parentUuid": "9408a768_039b791f",
+      "range": {
+        "startLine": 1290,
+        "startChar": 6,
+        "endLine": 1290,
+        "endChar": 40
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa7c9e60_e2123bd9",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-22T18:27:37Z",
       "side": 1,
       "message": "highlighting that afaiu, this is a change in behaviour: previously, shell could heap-profile other native (at least shell-owned) processes.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 0,
+        "endLine": 1292,
+        "endChar": 3
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348ec695_228587f7",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa7c9e60_e2123bd9",
       "range": {
         "startLine": 1289,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18c3c51_7c6083b9",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9345cb3d_b49d3335",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 4
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c52b71da_7666ee60",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e13b1f_56d7b337",
+        "filename": "src/profiling/memory/heapprofd_producer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52b71da_7666ee60",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 28
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62d12565_bc5fc579",
@@ -152,6 +296,30 @@
       "writtenOn": "2020-12-22T18:27:37Z",
       "side": 1,
       "message": "not necessarily for this cl: I presume we should move this out of /traced/probes/ now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "9fd4904fa5590eba076dfb79f07bd1c71e17a4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69c216b_d4ec425b",
+        "filename": "src/traced/probes/packages_list/packages_list_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2020-12-23T11:00:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62d12565_bc5fc579",
       "range": {
         "startLine": 17,
         "startChar": 12,
