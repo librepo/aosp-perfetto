@@ -16,6 +16,138 @@
       "message": "thanks ptal.",
       "revId": "5d74094054927c3834ef36683ea785946d76204b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28038045_58acb4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "Couple of higher level questions. (Sorry to be a pain, Sid!)",
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6d0346_744a6e53",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "I wonder if we should rectify this.. it\u0027s a little surprising that connected_flow behaves so differently.\n\nMaybe we could make connected_flow the union of following_flow + preceding_flow (as it was before), and have separate operators for \"directly\" connected flows?\n\nConceptually we seem to have these sets:\n A) all flows \"directly connected\" to slice X, which is union {B, C}\n B) all \"directly preceding\" flows of slice X, which is union {all flows where slice X is source, set B of the target of each of these flows}\n C) all \"directly following\" flows of slice X, which is union {all flows where slice X is target, set C of the source of each of these flows}\n D) all flows \"connected\" to slice X, which is union {E, F}\n E) all \"following\" flows of slice X, i.e. traversing also descendents of X and descendents of flow targets in each step of the recursion from B\n F) all \"preceding\" flows of slice X, i.e. traversing also ancestors of X and ancestors of flow sources in each step of the recursion from C\n\nFrom my PoV, at least B,C,E,F seem reasonable to support as operators, because none of them is simple to solve in SQL -- they all require some form of special recursive traversal logic. A and D seem fair too, assuming that the unions of these pairs of sets are used frequently. \n\nNote that I\u0027m not sure about naming .. can\u0027t come up with anything better than \"directly\" prefixes right now... 😊\n\nWe also have singled out \"A of all ancestors of X\" / \"A of all descendents of X\" with the connected_to_ancestor/descendent_flow operators below. I find these a little arbitrary to support as special operators, because these sets don\u0027t require any further recursive traversal on top of the operators for the sets above (it should be fairly simple to combine ancestor_slice/descendent_slice and connected_flow in SQL), and I\u0027m not aware of a generic use case for them. I think altimin@ wanted to add an option in the UI to follow just these - But could we do that without the special operators, thus keeping the total number of flow operators lower?\n\nStephen and Lalit might have opinions here too 😊",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0e0503_1d42e3c8",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "nit: ancestors",
+      "range": {
+        "startLine": 369,
+        "startChar": 53,
+        "endLine": 369,
+        "endChar": 61
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fc7883_9f41e048",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "Is this valid SQL? (If so, do we need the connected_to_ancestor/descendant_flow operators?)",
+      "range": {
+        "startLine": 370,
+        "startChar": 18,
+        "endLine": 370,
+        "endChar": 64
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebf8f57_043c052b",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "should this be \".. IN DESCENDANT_SLICE(start_slice_id)\" instead of \" \u003d start_slice_id\"?",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 14
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0519e5_e9ac3ff3",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2020-12-23T14:26:54Z",
+      "side": 1,
+      "message": "IN ANCESTOR_SLICE(start_slice_id)?",
+      "range": {
+        "startLine": 388,
+        "startChar": 64,
+        "endLine": 388,
+        "endChar": 78
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
