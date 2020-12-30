@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "src/profiling/memory/client_api.h"
 #include "perfetto/profiling/memory/heap_profile.h"
 
 #include <inttypes.h>
