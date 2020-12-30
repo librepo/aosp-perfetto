@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f11cd6_1f2542bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2020-12-30T15:16:46Z",
+      "side": 1,
+      "message": "This got submitted along with https://android-review.googlesource.com/c/platform/external/perfetto/+/1533438\n",
+      "revId": "3183abf8d2499bf1325a93f57488dbfdd91c6013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
