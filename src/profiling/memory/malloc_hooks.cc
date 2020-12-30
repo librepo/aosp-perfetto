@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/profiling/memory/heap_profile.h"
+#include "src/profiling/memory/client_api.h"
 
 #include "src/profiling/memory/wrap_allocators.h"
 
