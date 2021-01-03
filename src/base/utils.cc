@@ -17,11 +17,24 @@
 #include "perfetto/ext/base/utils.h"
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/hash.h"
+#include "perfetto/ext/base/scoped_file.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-#include <unistd.h>  // For getpagesize().
-#elif PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+#include <memory>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+
+#include <unistd.h>  // For getpagesize() and geteuid().
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <Windows.h>
+
+#include <sddl.h>
+#endif
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <mach/vm_page_size.h>
 #endif
 
@@ -79,6 +92,45 @@ uint32_t GetSysPageSize() {
   return static_cast<uint32_t>(vm_page_size);
 #else
   return 4096;
+#endif
+}
+
+uid_t GetCurrentUserId() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  return geteuid();
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  // In Windows we hash the user's SID, which is the closest approximation to
+  // a user id. MSYS2 does something similar to implement geteuid(), although
+  // the SID mangling algorithm is different and more convoluted.
+  // The result of this is only uses for debugging purporses.
+  HANDLE token{};
+  if (!::OpenProcessToken(::GetCurrentProcess(), TOKEN_QUERY, &token))
+    return 0;
+  ScopedPlatformHandle token_scoped(token);
+  DWORD size = sizeof(TOKEN_USER) + SECURITY_MAX_SID_SIZE;
+  std::unique_ptr<char[]> user_bytes(new char[size]);
+  TOKEN_USER* user = reinterpret_cast<TOKEN_USER*>(user_bytes.get());
+  if (!::GetTokenInformation(token, TokenUser, user, size, &size))
+    return 0;
+  if (!user->User.Sid)
+    return 0;
+  const SID& sid = *reinterpret_cast<const SID*>(user->User.Sid);
+  Hash hasher;
+  for (uint32_t i = 0; i < sid.SubAuthorityCount; i++)
+    hasher.Update(sid.SubAuthority[i]);
+  return static_cast<uid_t>(hasher.digest());
+#else
+  return 0;
+#endif
+}
+
+void SetEnv(const std::string& key, const std::string& value) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PERFETTO_CHECK(::_putenv_s(key.c_str(), value.c_str()) == 0);
+#else
+  PERFETTO_CHECK(::setenv(key.c_str(), value.c_str(), /*overwrite=*/true) == 0);
 #endif
 }
 

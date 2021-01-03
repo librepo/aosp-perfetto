@@ -354,10 +354,17 @@ class PERFETTO_EXPORT UnixSocket {
   // and the socket goes into the kDisconnected state, it retains the uid of
   // the last peer.
   uid_t peer_uid(bool skip_check_for_testing = false) const {
+    ignore_result(kInvalidPid);  // Silence warnings in amalgamated builds.
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    ignore_result(skip_check_for_testing);
+    return 0;
+    // Windows doesn't seem to have a way to obtain socket peer info.
+#else
     PERFETTO_DCHECK((!is_listening() && peer_uid_ != kInvalidUid) ||
                     skip_check_for_testing);
-    ignore_result(kInvalidPid);  // Silence warnings in amalgamated builds.
+
     return peer_uid_;
+#endif
   }
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
@@ -401,7 +408,10 @@ class PERFETTO_EXPORT UnixSocket {
   UnixSocketRaw sock_raw_;
   State state_ = State::kDisconnected;
   SockPeerCredMode peer_cred_mode_ = SockPeerCredMode::kDefault;
+
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   uid_t peer_uid_ = kInvalidUid;
+#endif
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   pid_t peer_pid_ = kInvalidPid;

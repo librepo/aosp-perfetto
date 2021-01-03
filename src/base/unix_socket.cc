@@ -408,8 +408,7 @@ ssize_t UnixSocketRaw::Send(const void* msg,
 ssize_t UnixSocketRaw::Receive(void* msg,
                                size_t len,
                                ScopedFile* /*fd_vec*/,
-                               size_t max_files) {
-  PERFETTO_DCHECK(max_files == 0);
+                               size_t /*max_files*/) {
   return recv(*fd_, static_cast<char*>(msg), static_cast<int>(len), 0);
 }
 

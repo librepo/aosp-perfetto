@@ -28,6 +28,7 @@ perfetto_component("base") {
   sources = [
     "ctrl_c_handler.cc",
     "event_fd.cc",
+    "file.cc",
     "file_utils.cc",
     "getopt_compat.cc",
     "logging.cc",
@@ -65,6 +66,11 @@ perfetto_component("base") {
 
   if (enable_perfetto_version_gen) {
     deps += [ ":version_gen_h" ]
+  }
+
+  if (is_win && perfetto_build_standalone) {
+    # For OpenProcessToken() and GetTokenInformation() in utils.cc
+    libs = [ "Advapi32.lib" ]
   }
 }
 
@@ -177,6 +183,15 @@ perfetto_unittest_source_set("unittests") {
     sources += [ "unix_socket_unittest.cc" ]
     deps += [ ":unix_socket" ]
   }
+}
+
+# TODO remove this, used only for local testing. DNS
+test("base_unittests") {
+  deps = [
+    ":unittests",
+    "../../gn:default_deps",
+    "../../gn:gtest_main",
+  ]
 }
 
 if (enable_perfetto_benchmarks) {

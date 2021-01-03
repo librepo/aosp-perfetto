@@ -158,6 +158,9 @@ config("default") {
     cflags += [
       "/bigobj",  # Some of our files are bigger than the regular limits.
       "/Gy",  # Enable function-level linking.
+      "/FS",  # Preserve previous PDB behavior.
+      "/utf-8",  # Assume UTF-8 by default to avoid code page dependencies.
+      "/Z7",
     ]
     defines += [
       "_CRT_NONSTDC_NO_WARNINGS",
@@ -242,18 +245,20 @@ config("default") {
     include_dirs = win_msvc_inc_dirs  # Defined in msvc.gni.
   }
 
-  if (is_debug) {
-    if (is_win) {
-      cflags += [ "/Z7" ]
-      if (is_clang) {
-        # Required to see symbols in windbg when building with clang-cl.exe.
-        cflags += [ "-gcodeview-ghash" ]
-        ldflags = [ "/DEBUG:GHASH" ]
-      }
+  # if (is_debug) {
+  if (is_win) {
+    if (is_clang) {
+      # Required to see symbols in windbg when building with clang-cl.exe.
+      cflags += [ "-gcodeview-ghash" ]
+      ldflags = [ "/DEBUG:GHASH" ]
     } else {
-      libs += [ "dl" ]
+      ldflags = [ "/DEBUG:FASTLINK" ]
     }
+  } else {
+    libs += [ "dl" ]
   }
+
+  # }
 
   if (is_android) {
     asmflags += [ "--target=$android_abi_target" ]
