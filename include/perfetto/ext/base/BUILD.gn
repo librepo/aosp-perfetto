@@ -21,6 +21,7 @@ source_set("base") {
     "ctrl_c_handler.h",
     "endian.h",
     "event_fd.h",
+    "file.h",
     "file_utils.h",
     "getopt.h",
     "getopt_compat.h",
