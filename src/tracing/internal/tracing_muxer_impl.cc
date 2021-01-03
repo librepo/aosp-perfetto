@@ -44,7 +44,9 @@
 
 #include "protos/perfetto/config/interceptor_config.gen.h"
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <io.h>  // For dup()
+#else
 #include <unistd.h>  // For dup()
 #endif
 
@@ -448,13 +450,16 @@ void TracingMuxerImpl::TracingSessionImpl::Setup(const TraceConfig& cfg,
   std::shared_ptr<TraceConfig> trace_config(new TraceConfig(cfg));
   if (fd >= 0) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-    PERFETTO_FATAL(
-        "Passing a file descriptor to TracingSession::Setup() is not supported "
-        "on Windows yet. Use TracingSession::ReadTrace() instead");
-#else
+    auto* consumer = muxer->FindConsumer(session_id);
+    if (consumer && consumer->backend_type_ != kInProcessBackend) {
+      PERFETTO_FATAL(
+          "Passing a file descriptor to TracingSession::Setup() is only "
+          "supportedwith the kInProcessBackend on Windows. Use "
+          "TracingSession::ReadTrace() instead");
+    }
+#endif
     trace_config->set_write_into_file(true);
     fd = dup(fd);
-#endif
   }
   muxer->task_runner_->PostTask([muxer, session_id, trace_config, fd] {
     muxer->SetupTracingSession(session_id, trace_config, base::ScopedFile(fd));

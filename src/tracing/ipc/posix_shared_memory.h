@@ -17,6 +17,8 @@
 #ifndef SRC_TRACING_IPC_POSIX_SHARED_MEMORY_H_
 #define SRC_TRACING_IPC_POSIX_SHARED_MEMORY_H_
 
+#include "perfetto/base/build_config.h"
+
 #include <stddef.h>
 
 #include <memory>
@@ -50,7 +52,7 @@ class PosixSharedMemory : public SharedMemory {
 
   ~PosixSharedMemory() override;
 
-  int fd() const override { return fd_.get(); }
+  base::PlatformHandle fd() const { return fd_.get(); }
 
   // SharedMemory implementation.
   void* start() const override { return start_; }
