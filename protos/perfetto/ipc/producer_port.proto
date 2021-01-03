@@ -264,7 +264,10 @@ message GetAsyncCommandResponse {
 
   // This message also transports the file descriptor for the shared memory
   // buffer (not a proto field).
-  message SetupTracing { optional uint32 shared_buffer_page_size_kb = 1; }
+  message SetupTracing {
+    optional uint32 shared_buffer_page_size_kb = 1;
+    optional string shm_key_windows = 2;
+  }
 
   message Flush {
     // The instance id (i.e. StartDataSource.new_instance_id) of the data
