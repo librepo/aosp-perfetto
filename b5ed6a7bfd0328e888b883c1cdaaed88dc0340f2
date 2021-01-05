@@ -16,6 +16,23 @@
       "message": "Linker script LGTM, rest rubber-stamped.",
       "revId": "b5ed6a7bfd0328e888b883c1cdaaed88dc0340f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746ca51d_bb489b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T11:07:09Z",
+      "side": 1,
+      "message": "Hey John. We need an NDK-API-Review+2. This is not currently exposed in the NDK, but only to Mainline modules (after this CL). Thanks!",
+      "revId": "b5ed6a7bfd0328e888b883c1cdaaed88dc0340f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
