@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f61ced38_74774227",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-05T14:24:22Z",
+      "side": 1,
+      "message": "It\u0027s not super easy to filter to B/C from E/F (because of the recursive nature of the \"direct\" vs. \"relatives\" traversal). That said, I\u0027d be happy with just E + F (and maybe D for convenience?) for now as well.",
+      "parentUuid": "241d42ac_423dc137",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f0e0503_1d42e3c8",
         "filename": "docs/analysis/trace-processor.md",
         "patchSetId": 8
