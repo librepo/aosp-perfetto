@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "014f463c_29d8cf34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T09:59:54Z",
+      "side": 1,
+      "message": "Linker script LGTM, rest rubber-stamped.",
+      "revId": "b5ed6a7bfd0328e888b883c1cdaaed88dc0340f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
