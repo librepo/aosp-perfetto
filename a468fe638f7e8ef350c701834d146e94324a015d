@@ -46,6 +46,30 @@
       },
       "revId": "a468fe638f7e8ef350c701834d146e94324a015d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8526bdda_529b553b",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T11:20:39Z",
+      "side": 1,
+      "message": "That\u0027s better, thanks.",
+      "parentUuid": "b5721232_a47bfae9",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "a468fe638f7e8ef350c701834d146e94324a015d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
