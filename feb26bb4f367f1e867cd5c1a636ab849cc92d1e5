@@ -46,6 +46,30 @@
       },
       "revId": "feb26bb4f367f1e867cd5c1a636ab849cc92d1e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b76fb19_f7ef4206",
+        "filename": "src/android_stats/statsd_logging_helper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-05T13:36:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa6d54b3_a6b07932",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "feb26bb4f367f1e867cd5c1a636ab849cc92d1e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
