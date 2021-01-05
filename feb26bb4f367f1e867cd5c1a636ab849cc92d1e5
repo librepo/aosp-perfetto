@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6d55a2_a0f0eb23",
+        "filename": "src/android_stats/statsd_logging_helper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-05T13:15:57Z",
+      "side": 1,
+      "message": "Since this variable is no longer defined, should we get rid of this here and below?",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "feb26bb4f367f1e867cd5c1a636ab849cc92d1e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
