@@ -135,6 +135,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9f6ab9_117aa38a",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-05T13:04:05Z",
+      "side": 1,
+      "message": "One concern about merging that I currently have is that it is going to require search for existing fields and enum values in this class describing a message: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/util/descriptors.h;l\u003d72;drc\u003de45616a746204e7405d3e2414675978597817414;bpv\u003d1;bpt\u003d1\n\nFields and enum values are stored as a vectors. Should I replace them with unordered_map\u003cint, T\u003e instead? Otherwise merging descriptors can be quadratic wrt its size.",
+      "parentUuid": "0f11760f_b684a920",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
