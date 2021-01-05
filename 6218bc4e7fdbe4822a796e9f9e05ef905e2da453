@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b28054d_cb99d4d7",
+        "filename": "src/profiling/memory/heapprofd_client_api.map.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2021-01-05T17:47:49Z",
+      "side": 1,
+      "message": "missing `#apex` indicator since this appears to be only intended for that.\n\nAlso system API (which is what #apex is) is subject to \"full\" API review \u0026 requirements - meaning you need test coverage of all of this, too.",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "6218bc4e7fdbe4822a796e9f9e05ef905e2da453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
