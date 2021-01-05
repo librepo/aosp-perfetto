@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a5e5c2_907746ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T15:04:44Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3b50b3ab5aba630331df9e290c02b372e5158fea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a1a38d_17c467f4",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T15:04:44Z",
+      "side": 1,
+      "message": "q: do compilers complain about dead code if the else-branch is not if-def\u0027d out?",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 17
+      },
+      "revId": "3b50b3ab5aba630331df9e290c02b372e5158fea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
