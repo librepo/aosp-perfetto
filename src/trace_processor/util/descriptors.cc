@@ -105,7 +105,8 @@ void DescriptorPool::AddNestedProtoDescriptors(
     const std::string& package_name,
     base::Optional<uint32_t> parent_idx,
     protozero::ConstBytes descriptor_proto,
-    std::vector<ExtensionInfo>* extensions) {
+    std::vector<ExtensionInfo>* extensions,
+    bool check_duplicate_messages) {
   protos::pbzero::DescriptorProto::Decoder decoder(descriptor_proto);
 
   auto parent_name =
@@ -113,7 +114,9 @@ void DescriptorPool::AddNestedProtoDescriptors(
   auto full_name =
       parent_name + "." + base::StringView(decoder.name()).ToStdString();
 
-  CheckPreviousDefinition(file_name, full_name);
+  if (check_duplicate_messages) {
+    CheckPreviousDefinition(file_name, full_name);
+  }
 
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   ProtoDescriptor proto_descriptor(file_name, package_name, full_name,
@@ -126,10 +129,12 @@ void DescriptorPool::AddNestedProtoDescriptors(
 
   auto idx = static_cast<uint32_t>(descriptors_.size()) - 1;
   for (auto it = decoder.enum_type(); it; ++it) {
-    AddEnumProtoDescriptors(file_name, package_name, idx, *it);
+    AddEnumProtoDescriptors(file_name, package_name, idx, *it,
+                            check_duplicate_messages);
   }
   for (auto it = decoder.nested_type(); it; ++it) {
-    AddNestedProtoDescriptors(file_name, package_name, idx, *it, extensions);
+    AddNestedProtoDescriptors(file_name, package_name, idx, *it, extensions,
+                              check_duplicate_messages);
   }
   for (auto ext_it = decoder.extension(); ext_it; ++ext_it) {
     extensions->emplace_back(package_name, *ext_it);
@@ -140,7 +145,8 @@ void DescriptorPool::AddEnumProtoDescriptors(
     const std::string& file_name,
     const std::string& package_name,
     base::Optional<uint32_t> parent_idx,
-    protozero::ConstBytes descriptor_proto) {
+    protozero::ConstBytes descriptor_proto,
+    bool check_duplicate_messages) {
   protos::pbzero::EnumDescriptorProto::Decoder decoder(descriptor_proto);
 
   auto parent_name =
@@ -148,7 +154,9 @@ void DescriptorPool::AddEnumProtoDescriptors(
   auto full_name =
       parent_name + "." + base::StringView(decoder.name()).ToStdString();
 
-  CheckPreviousDefinition(file_name, full_name);
+  if (check_duplicate_messages) {
+    CheckPreviousDefinition(file_name, full_name);
+  }
 
   ProtoDescriptor proto_descriptor(file_name, package_name, full_name,
                                    ProtoDescriptor::Type::kEnum, base::nullopt);
@@ -163,7 +171,8 @@ void DescriptorPool::AddEnumProtoDescriptors(
 
 util::Status DescriptorPool::AddFromFileDescriptorSet(
     const uint8_t* file_descriptor_set_proto,
-    size_t size) {
+    size_t size,
+    bool check_duplicate_messages) {
   // First pass: extract all the message descriptors from the file and add them
   // to the pool.
   protos::pbzero::FileDescriptorSet::Decoder proto(file_descriptor_set_proto,
@@ -180,10 +189,11 @@ util::Status DescriptorPool::AddFromFileDescriptorSet(
     std::string package = "." + base::StringView(file.package()).ToStdString();
     for (auto message_it = file.message_type(); message_it; ++message_it) {
       AddNestedProtoDescriptors(file_name, package, base::nullopt, *message_it,
-                                &extensions);
+                                &extensions, check_duplicate_messages);
     }
     for (auto enum_it = file.enum_type(); enum_it; ++enum_it) {
-      AddEnumProtoDescriptors(file_name, package, base::nullopt, *enum_it);
+      AddEnumProtoDescriptors(file_name, package, base::nullopt, *enum_it,
+                              check_duplicate_messages);
     }
     for (auto ext_it = file.extension(); ext_it; ++ext_it) {
       extensions.emplace_back(package, *ext_it);

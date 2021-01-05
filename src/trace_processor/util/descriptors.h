@@ -146,7 +146,8 @@ class DescriptorPool {
  public:
   util::Status AddFromFileDescriptorSet(
       const uint8_t* file_descriptor_set_proto,
-      size_t size);
+      size_t size,
+      bool check_duplicate_messages = true);
 
   base::Optional<uint32_t> FindDescriptorIdx(
       const std::string& full_name) const;
@@ -162,11 +163,13 @@ class DescriptorPool {
                                  const std::string& package_name,
                                  base::Optional<uint32_t> parent_idx,
                                  protozero::ConstBytes descriptor_proto,
-                                 std::vector<ExtensionInfo>* extensions);
+                                 std::vector<ExtensionInfo>* extensions,
+                                 bool check_duplicate_messages);
   void AddEnumProtoDescriptors(const std::string& file_name,
                                const std::string& package_name,
                                base::Optional<uint32_t> parent_idx,
-                               protozero::ConstBytes descriptor_proto);
+                               protozero::ConstBytes descriptor_proto,
+                               bool check_duplicate_messages);
 
   void CheckPreviousDefinition(const std::string& file_name,
                                const std::string& descriptor_name);
