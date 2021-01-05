@@ -117,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0627f7b7_9466cb36",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-05T15:07:57Z",
+      "side": 1,
+      "message": "Fair point; if you\u0027re subclassing something that wasn\u0027t designed for it, you\u0027re gonna have a bad time.",
+      "parentUuid": "857215cd_ef690740",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c657493_bac3531b",
