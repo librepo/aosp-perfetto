@@ -45,3 +45,9 @@ heap_graph.textproto java_heap_histogram java_heap_histogram.out
 
 # perf_sample table (traced_perf trace as an input).
 ../../data/perf_sample.pb perf_sample.sql perf_sample_perf_sample.out
+
+$PERFETTO_BINARY_PATH={root}/test/data
+$PATH={root}/buildtools/ndk/toolchains/llvm/prebuilt/linux-x86_64/bin:{root}/buildtools/ndk/toolchains/llvm/prebuilt/darwin-x86_64/bin
+../../data/heapprofd_standalone_client_example-trace stack_profile_symbols.sql stack_profile_symbols.out
+$PERFETTO_BINARY_PATH=
+$PATH=
