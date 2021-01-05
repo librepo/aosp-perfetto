@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "950ef345_236a3c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T12:53:11Z",
+      "side": 1,
+      "message": "The change seems fine mechanically. Up to you whether the new possible location of enabled-callback firing is acceptable/expected for callers. Afaiu, it was only the session init that could fire the heap-enabled callback before.\n\nThis also complicates the Client lifetime a bit, as there\u0027s one more owning copy location. Looks fine to me, but I didn\u0027t think through it super-thoroughly.",
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42de72c_81ba7d24",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T12:53:11Z",
+      "side": 1,
+      "message": "btw, why is this (and the disabled callback counterpart) relaxed? Even if there\u0027s some outer synchronisation, wouldn\u0027t it be simpler to keep this as an acquire?",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 48
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72eff32_7e7c0094",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T12:53:11Z",
+      "side": 1,
+      "message": "nit: it\u0027d really help comprehension if there was a one-liner comment above the added lines, something like\n\"Enable the heap immediately if there\u0027s a matching ongoing session already\"",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c689b0ce_6122c63d",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T12:53:11Z",
+      "side": 1,
+      "message": "nit: consider pulling this inside the previous if (the |interval| also doesn\u0027t have to leave that scope).",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 3
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
