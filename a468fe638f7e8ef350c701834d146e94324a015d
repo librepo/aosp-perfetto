@@ -22,6 +22,30 @@
       },
       "revId": "a468fe638f7e8ef350c701834d146e94324a015d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5721232_a47bfae9",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T11:15:42Z",
+      "side": 1,
+      "message": "Fair point. reworded, does it look better?",
+      "parentUuid": "3d1a0b6f_1dbe5106",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "a468fe638f7e8ef350c701834d146e94324a015d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
