@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "241d42ac_423dc137",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-05T14:20:40Z",
+      "side": 1,
+      "message": "Yeah my feeling is that since E \u0026 F is what catapult means when it says \"proceeding\" or \"following\" that its fine if Perfetto does this as well. People can always filter to the directly connected from E \u0026 F and it shouldn\u0027t be to hard.",
+      "parentUuid": "c8424064_bdae5a1c",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f0e0503_1d42e3c8",
         "filename": "docs/analysis/trace-processor.md",
         "patchSetId": 8
@@ -194,6 +218,40 @@
         "endLine": 388,
         "endChar": 78
       },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdd4223_fdf20515",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-05T14:20:40Z",
+      "side": 1,
+      "message": "Add a comment describing this and why we need it.\n\nSomething like\n\n\"Build a RowMap that is the C++ equivalent to ```SELECT ancestor.id FROM ancestor_slice(slice_id) AS ancestor```. This is used by ConnectedFlowGenerator to traverse flow indirectly connected flow events.\"",
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27191b2_99b1c6a9",
+        "filename": "src/trace_processor/dynamic/descendant_slice_generator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-05T14:20:40Z",
+      "side": 1,
+      "message": "Ditto I would add a comment.",
       "revId": "5d74094054927c3834ef36683ea785946d76204b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
