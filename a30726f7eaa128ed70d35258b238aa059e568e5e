@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d6757d_571d3be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "\u003e  ifdefs sprinkled across the codebase\n\nI am not sure I agree with the \"sprinkled across the codebase\".\nIf this was a bunch of ifdefs in src/tracing, I would agree (maybe we have a share of them as well?)\nBut this is in base and at some point this is what a //base is about, abstracting platforms. At some point, #ifdefs in //Base are unavoidable, it\u0027s just a matter of their granularity (whole-files vs subsections)\n\nI did these #ifdefs because turned out that the delta between the two was quite minimal. The only other way around this I can think of is splitting this into:\n- subprocess.h with just a pure virtual interface\n- subprocess_windows.h\n- subprocess_posix.h\n(on top of the .cc files here)\n\nSeemed a bit overkill for a bunch of field. BUt happy to reconsider.\nOr maybe you have some even better proposal I am not thinking about.",
+      "parentUuid": "5129959a_77c227c4",
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff3251d_5add44ec",
@@ -65,6 +83,30 @@
       "writtenOn": "2020-12-22T11:34:34Z",
       "side": 1,
       "message": "Should we mark this final given the interesting things the move assignments etc. are doing? :)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857215cd_ef690740",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "TBH I could make the same argument for a lot of other base classes, but then wouldn\u0027t start the game of making everything final as it becomes another source of inconsistency but can hurt testing. Maybe I am too optimistic but my position is in general \"subclassing anything that is not a pure abstract interface is generally a bad idea and you should think twice, especially if it\u0027s something in base/\".\nWould probably be a better argument if this was a codebase like boost or absl, where we want to prevent users to weird things as much as we can. But this is not intended to be a general c++ framework.",
+      "parentUuid": "4ff3251d_5add44ec",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -100,6 +142,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "32f0219a_4159bd88",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c657493_bac3531b",
+      "range": {
+        "startLine": 103,
+        "startChar": 59,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85d0027_72fd789d",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c657493_bac3531b",
+      "range": {
+        "startLine": 103,
+        "startChar": 59,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4530eeeb_4fdc037c",
         "filename": "src/base/subprocess.cc",
         "patchSetId": 6
@@ -111,6 +201,30 @@
       "writtenOn": "2020-12-22T11:34:34Z",
       "side": 1,
       "message": "Note to self: need to figure out to support stuff like this in the amalgamator. Maybe we could run it multiple times for each supported gn arg permutation and guard the non-unique files with appropriate ifdefs...",
+      "range": {
+        "startLine": 22,
+        "startChar": 21,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec2b385_fa8e561c",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "I think it should JustWork today. I am moving everything away from \"if (is_win)\" in GN files and instead:\n1. Always unconditionally add _win.cc and _posix.cc versions to GN files.\n2. Guard whole .cc files with #if OS_WIN\nSo when they get amalgamated we get the right behavior.",
+      "parentUuid": "4530eeeb_4fdc037c",
       "range": {
         "startLine": 22,
         "startChar": 21,
@@ -144,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f4dddf_b57e0d97",
+        "filename": "src/base/subprocess.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "uh why? The arguments might have some \\ (e.g. if one of the arg is a path)",
+      "parentUuid": "b0a86531_1fb8744a",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992a55bb_be96a129",
@@ -157,6 +295,30 @@
       "writtenOn": "2020-12-22T11:34:34Z",
       "side": 1,
       "message": "Stale comment?",
+      "range": {
+        "startLine": 120,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 64
+      },
+      "revId": "a30726f7eaa128ed70d35258b238aa059e568e5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f9b9f5_3d7a8b22",
+        "filename": "src/base/subprocess_windows.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992a55bb_be96a129",
       "range": {
         "startLine": 120,
         "startChar": 37,
