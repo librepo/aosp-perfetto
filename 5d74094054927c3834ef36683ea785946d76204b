@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8424064_bdae5a1c",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-05T13:24:33Z",
+      "side": 1,
+      "message": "Is there a case where we\u0027d want to follow *only* directly connected flows? Seems like for Chrome\u0027s usecase, you almost always want E or F not B or C.",
+      "parentUuid": "a58694f9_87b608bb",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f0e0503_1d42e3c8",
         "filename": "docs/analysis/trace-processor.md",
         "patchSetId": 8
