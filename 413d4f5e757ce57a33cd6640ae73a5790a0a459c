@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d82858_394ebeef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T17:06:46Z",
+      "side": 1,
+      "message": "Context: florian asked about diff test on windows.\nI only got half way here. There is something going on due to the fact that the python protobuf library has two \"modes\" of working: a pure python one and a c++ one\nthe linux one uses c++, the pwindows one, python and something that code is doing there depends on the c++ one.\nI can\u0027t fully follow that code (it creates a factory from a descriptor...)\nmaybe there is an easier way to rewrite all that which doesn\u0027t depend on this python vs c++ thing??\n\nI can tell for sure that everything works up to the point qhere f_desc_pb2 is parsed and f_desc looks a valid FileDescriptor",
+      "revId": "413d4f5e757ce57a33cd6640ae73a5790a0a459c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
