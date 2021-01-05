@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da3794b_0ac2a514",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T13:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "775d7dfd_eef33189",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 42
+      },
+      "revId": "4cda729ed7a9d6380f8f1c79d98951e84e21a9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b71107d_43566916",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-05T13:18:05Z",
       "side": 1,
       "message": "optional nit: posix_entrypoint_for_testing? too long?",
+      "range": {
+        "startLine": 136,
+        "startChar": 26,
+        "endLine": 136,
+        "endChar": 48
+      },
+      "revId": "4cda729ed7a9d6380f8f1c79d98951e84e21a9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b597907_a367d323",
+        "filename": "include/perfetto/ext/base/subprocess.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T13:23:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b71107d_43566916",
       "range": {
         "startLine": 136,
         "startChar": 26,
