@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f2c4ac_561fb236",
+        "filename": "src/profiling/memory/client_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T11:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959ef3ea_6c72ab02",
+      "revId": "96eba0433d4b9e04444de89867b1404786d00289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9d0cad_e30d5a1e",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-01-05T10:43:54Z",
       "side": 1,
       "message": "missing a pragma pop?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "96eba0433d4b9e04444de89867b1404786d00289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b27940_e9c36fa3",
+        "filename": "src/profiling/memory/client_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T11:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9d0cad_e30d5a1e",
       "range": {
         "startLine": 43,
         "startChar": 0,
