@@ -16,6 +16,24 @@
       "message": "We have something like this in index.html already: https://source.corp.google.com/master-arc-dev/external/perfetto/ui/index.html;l\u003d13?q\u003dperfetto%20f:index\n\nNot sure quite what\u0027s going on but it seems like we shouldn\u0027t need both.\nIt\u0027s neater to have it here in any case so maybe we can just delete the code in index.html?",
       "revId": "31de7d358ec36cd60f77e3b91434c8aa930666c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da535fc_e0df344e",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T12:48:25Z",
+      "side": 1,
+      "message": "I know what\u0027s going on:\n\n1. Firefox doesn\u0027t support some features of CSP3 (https://bugzil.la/1529337)\n2. The inline script in the \u003chtml\u003e is not executed\n3. We miss the gtag definition\n\nI agree it\u0027s clearner to have it here, so removed from \u003chtml\u003e",
+      "parentUuid": "cbac99c1_dfb8c241",
+      "revId": "31de7d358ec36cd60f77e3b91434c8aa930666c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
