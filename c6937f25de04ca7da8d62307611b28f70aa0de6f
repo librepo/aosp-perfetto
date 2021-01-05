@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51019b7d_b43aafe1",
+        "filename": "include/perfetto/ext/base/getopt_compat.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T21:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f73001c_00dc27df",
+      "range": {
+        "startLine": 30,
+        "startChar": 68,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f22e6f_ab5dd67f",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "817e70ef_c0186f2c",
+        "filename": "src/base/getopt_compat.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T21:34:06Z",
+      "side": 1,
+      "message": "no big reason, just this file happened too be deps-free and I thought it was nice if we ever need to copy/paste it somewhere else. But then youo are right some of these are nicer as CHECKs",
+      "parentUuid": "41f22e6f_ab5dd67f",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82eae150_598fb392",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-05T17:00:05Z",
       "side": 1,
       "message": "Similarly ELOG? Or just make these DCHECKS too?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b7b046_bc57a38e",
+        "filename": "src/base/getopt_compat.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T21:34:06Z",
+      "side": 1,
+      "message": "CHECK. done.",
+      "parentUuid": "82eae150_598fb392",
       "range": {
         "startLine": 62,
         "startChar": 6,
