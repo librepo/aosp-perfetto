@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2dec12_0018e99d",
+        "filename": "src/profiling/memory/heapprofd_standalone_client_example.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T17:31:59Z",
+      "side": 1,
+      "message": "+ PERFETTO_NO_INLINE ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "7c7f75d0918626e1a1347d9bb876a1b576f619b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dd4871_11b1a1e2",
+        "filename": "test/trace_processor/profiling/index",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T17:31:59Z",
+      "side": 1,
+      "message": "expoosing this syntax here seems a bit overkill. can we just set these in the diff_test python harness (for all tests, not just this onoe).\nI doubt we\u0027ll need to change these. You can also make the PATH conditional on the current OS there.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 134
+      },
+      "revId": "7c7f75d0918626e1a1347d9bb876a1b576f619b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ae9d23_40ef0fcc",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T17:31:59Z",
+      "side": 1,
+      "message": "instead of all this I\u0027ll just set those env vars where we subprocess.Open trace processor",
+      "revId": "7c7f75d0918626e1a1347d9bb876a1b576f619b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
