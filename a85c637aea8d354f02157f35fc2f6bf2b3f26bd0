@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "463d5122_2f359de7",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T13:20:36Z",
+      "side": 1,
+      "message": "because we do not read anything about info below.",
+      "parentUuid": "f42de72c_81ba7d24",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 48
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a72eff32_7e7c0094",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f293471_7b182fea",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T13:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72eff32_7e7c0094",
+      "range": {
+        "startLine": 311,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 2
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c689b0ce_6122c63d",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-05T12:53:11Z",
       "side": 1,
       "message": "nit: consider pulling this inside the previous if (the |interval| also doesn\u0027t have to leave that scope).",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 3
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98adf2d9_2cf3b97f",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T13:20:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c689b0ce_6122c63d",
       "range": {
         "startLine": 323,
         "startChar": 0,
