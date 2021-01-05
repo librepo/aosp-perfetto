@@ -39,6 +39,30 @@
       },
       "revId": "413d4f5e757ce57a33cd6640ae73a5790a0a459c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1b9e7d_1997e02d",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T17:27:02Z",
+      "side": 1,
+      "message": "so IIUC with delete\u003dTrue, the file seems to be opened with exculsive access mode, so when TP tries to open the perf file for writing it fails with an access violation.\nWith delete\u003dfalse instead the file seems to be opened in shared mode and TP can write on it.\nHaving dealt with CreateFile, I think this is not python\u0027s fault, it\u0027s a subtle behavior change of winapi when you CreateFile(FILE_ATTRIBUTE_TEMPORARY) (which i suspect is what delete\u003dTrue does)",
+      "parentUuid": "2fa9cc41_5652a902",
+      "range": {
+        "startLine": 180,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "413d4f5e757ce57a33cd6640ae73a5790a0a459c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
