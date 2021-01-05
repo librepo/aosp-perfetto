@@ -33,6 +33,24 @@
       "message": "add a comment saying that this relies on symbolization via lllvm-symbolizer, so if something goes wrong (e.g. llvm-sym spitting out a slightly different output on different OSes/versions) people get some extra hints",
       "revId": "3262ebf825d3b47391728cc195d557e6e140d45d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d2d0e3_5f3e64d0",
+        "filename": "test/trace_processor/profiling/index",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T19:05:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7040384f_b14a1ff1",
+      "revId": "3262ebf825d3b47391728cc195d557e6e140d45d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

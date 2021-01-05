@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d74245_bc653dde",
+        "filename": "src/profiling/memory/heapprofd_standalone_client_example.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-05T19:05:57Z",
+      "side": 1,
+      "message": "Yes, the one we are asserting is the inlined one. This is also why the binary is checked into the test/data, and we don\u0027t recompile that. That would not be stable enough with compiler versions.",
+      "parentUuid": "98f54d5e_efcd7d25",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 5
+      },
+      "revId": "7c7f75d0918626e1a1347d9bb876a1b576f619b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49dd4871_11b1a1e2",
