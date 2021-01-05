@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b253179_e215a86f",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-05T14:27:10Z",
+      "side": 1,
+      "message": "This might change with new flow events I agree, but for V1 you can exploit the fact category and name must be the same (parents and relatives likely won\u0027t be).\n\nV2 we carry forward this not as a requirement but as a general rule you can filter by the slice name to get just directly related ones.",
+      "parentUuid": "f61ced38_74774227",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "5d74094054927c3834ef36683ea785946d76204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f0e0503_1d42e3c8",
         "filename": "docs/analysis/trace-processor.md",
         "patchSetId": 8
