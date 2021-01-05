@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc68fbb7_b18ed76a",
+        "filename": "src/trace_processor/metrics/android/android_jank.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-05T13:30:41Z",
+      "side": 1,
+      "message": "Am I mistaken or is this code largely a copy of the sysui cuj code? If so, can we factor our using the RUN_METRIC function like we\u0027ve done elsewhere in the codebase?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "50264e1eee2c7d5c50d3a89318383e92f30de6a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
