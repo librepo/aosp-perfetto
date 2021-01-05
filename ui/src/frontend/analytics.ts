@@ -34,6 +34,19 @@ export class NullAnalytics {
 
 export class Analytics {
   constructor() {
+    // The Google Analytics script is loaded asynchronously. The gtag() function
+    // might not be there depending on loading order (it seems to always fail
+    // in Firefox, see b/143973344). The code below is taken from the official
+    // Analytics docs [1] and adapted to TypeScript:
+    // [1] https://developers.google.com/analytics/devguides/collection/gtagjs .
+    const gtagGlobals = window as {} as {
+      dataLayer: IArguments[],
+      gtag: () => void,
+    };
+    gtagGlobals.dataLayer = gtagGlobals.dataLayer || [];
+    if (gtagGlobals.gtag === undefined) {
+      gtagGlobals.gtag = () => gtagGlobals.dataLayer.push(arguments);
+    }
     gtag('js', new Date());
   }
 
