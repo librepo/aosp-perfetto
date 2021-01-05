@@ -159,6 +159,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e424903a_dbe09f21",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-05T13:16:53Z",
+      "side": 1,
+      "message": "Replacing with a map seems fine to me.",
+      "parentUuid": "2a9f6ab9_117aa38a",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
