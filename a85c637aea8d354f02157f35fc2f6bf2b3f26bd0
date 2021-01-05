@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5559d81_3558aebc",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T13:31:18Z",
+      "side": 1,
+      "message": "But there\u0027s control flow dependent on this relaxed read - the immediately following \"return nullptr\". Is it not technically important to get a fresh view of the atomic, before deciding whether it\u0027s safe to be writing to the callback-related fields?",
+      "parentUuid": "463d5122_2f359de7",
+      "range": {
+        "startLine": 285,
+        "startChar": 23,
+        "endLine": 285,
+        "endChar": 48
+      },
+      "revId": "a85c637aea8d354f02157f35fc2f6bf2b3f26bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a72eff32_7e7c0094",
         "filename": "src/profiling/memory/client_api.cc",
         "patchSetId": 2
