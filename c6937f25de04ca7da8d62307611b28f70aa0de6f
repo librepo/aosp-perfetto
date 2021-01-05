@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23052680_9ebcc350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-05T17:00:05Z",
+      "side": 1,
+      "message": "submit_review --looks\u003dgood --observer\u003dme --comment\u003d\"Great stuff!\"",
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f73001c_00dc27df",
+        "filename": "include/perfetto/ext/base/getopt_compat.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-05T17:00:05Z",
+      "side": 1,
+      "message": "Copy paste error here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 68,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f22e6f_ab5dd67f",
+        "filename": "src/base/getopt_compat.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-05T17:00:05Z",
+      "side": 1,
+      "message": "Any reason not to use PERFETTO_DCHECK() here?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 10
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82eae150_598fb392",
+        "filename": "src/base/getopt_compat.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-05T17:00:05Z",
+      "side": 1,
+      "message": "Similarly ELOG? Or just make these DCHECKS too?",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "c6937f25de04ca7da8d62307611b28f70aa0de6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
