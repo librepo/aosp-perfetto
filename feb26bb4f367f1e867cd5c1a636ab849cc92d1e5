@@ -22,6 +22,30 @@
       },
       "revId": "feb26bb4f367f1e867cd5c1a636ab849cc92d1e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6d54b3_a6b07932",
+        "filename": "src/android_stats/statsd_logging_helper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-05T13:34:30Z",
+      "side": 1,
+      "message": "oh very true.\n\nbtw, regardless of this CL, we still need some runtime check similar to this, let\u0027s chatt offline about this (let\u0027s do separately in another CL anyways)",
+      "parentUuid": "de6d55a2_a0f0eb23",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "feb26bb4f367f1e867cd5c1a636ab849cc92d1e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
