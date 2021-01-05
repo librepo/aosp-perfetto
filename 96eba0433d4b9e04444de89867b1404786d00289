@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959ef3ea_6c72ab02",
+        "filename": "src/profiling/memory/client_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T10:43:54Z",
+      "side": 1,
+      "message": "Can we find a better name for the file? It\u0027s not really related to the contents of client_api.cc, and gets really lost between all of the other client_api_* files.\n\nPossible ideas:\n* \"heap_profile_internal.h\"\n* \"client_api_internal.h\"\n\nor something else entirely",
+      "revId": "96eba0433d4b9e04444de89867b1404786d00289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9d0cad_e30d5a1e",
+        "filename": "src/profiling/memory/client_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-05T10:43:54Z",
+      "side": 1,
+      "message": "missing a pragma pop?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "96eba0433d4b9e04444de89867b1404786d00289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
