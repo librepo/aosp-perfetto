@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4f4f93_53b4f8c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-06T14:19:18Z",
+      "side": 1,
+      "message": "Updated with a rebase on ToT - PTAL thanks :)",
+      "revId": "3d989904bb8b7459d120c05d41fa2658c691b1fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
