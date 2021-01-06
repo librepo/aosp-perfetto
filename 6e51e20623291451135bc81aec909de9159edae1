@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edeb3d2d_d07ec682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-06T12:21:48Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f89be0ae_fed421a1",
@@ -172,6 +189,69 @@
         "startChar": 57,
         "endLine": 108,
         "endChar": 79
+      },
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c673f9c_0376e781",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-06T12:21:48Z",
+      "side": 1,
+      "message": "similar to comment below - in case of a valid prev_idx, should we check that the existing proto_descriptor is of ProtoDescriptor::Type::kMessage type?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fa095d_68bb5139",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-06T12:21:48Z",
+      "side": 1,
+      "message": "in the case where prev_idx has a value, should we check that the existing proto_descriptor is an enum descriptor (and that any common values between the two match)?",
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0f23bc_a01925b6",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-06T12:21:48Z",
+      "side": 1,
+      "message": "nit: \"pair\" or \"entry\" or something like that (since you\u0027re using \"auto\" here, it\u0027s not obvious)\n\nsame in loop below",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 16
       },
       "revId": "6e51e20623291451135bc81aec909de9159edae1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
