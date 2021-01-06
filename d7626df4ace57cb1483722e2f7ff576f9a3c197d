@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fb78a8_70ec6679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-06T14:22:34Z",
+      "side": 1,
+      "message": "Couple more nits but LGTM otherwise.",
+      "revId": "d7626df4ace57cb1483722e2f7ff576f9a3c197d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2287ff6_c9c685b7",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-06T14:22:34Z",
+      "side": 1,
+      "message": "nit: I\u0027d name the type here to avoid subtle breakages with the ! checks below.",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 6
+      },
+      "revId": "d7626df4ace57cb1483722e2f7ff576f9a3c197d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98c7035_16b217f1",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-06T14:22:34Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 56
+      },
+      "revId": "d7626df4ace57cb1483722e2f7ff576f9a3c197d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
