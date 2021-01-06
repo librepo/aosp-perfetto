@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4fef31_6d3e29d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "Thanks, a first batch of replies. Will follow up with a PS for the other comments.",
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "213d2929_6f5f80b8",
@@ -37,6 +54,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "Calling this fd is a bit confusing now",
+      "range": {
+        "startLine": 120,
+        "startChar": 15,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c910d555_56bcd0f8",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "yeah but renaming is too invasive all over the codebase for no reason.\nAt the end that\u0027s the closest thing Windows has to a socket fd.",
+      "parentUuid": "21e42ca9_009fe367",
       "range": {
         "startLine": 120,
         "startChar": 15,
@@ -139,6 +180,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9c6e86_6f346c42",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "yeah thought to that but it means that all the other code (tbh not that mush, IPC and some other stuff) needs to be aware of windows.",
+      "parentUuid": "aafb5366_ff308916",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "565de3bf_d8682113",
@@ -152,6 +217,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "Sadness.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d214d9a0_9459c39c",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "uh why? that\u0027s the only nice thing about windows, doesn\u0027t have all the restart syscall nonsense.",
+      "parentUuid": "565de3bf_d8682113",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -198,6 +287,30 @@
       "writtenOn": "2021-01-06T16:14:07Z",
       "side": 1,
       "message": "While testing the amalgamated build I noticed this doesn\u0027t quite work since windows.h includes winsock 1 automatically, and we get a ton of symbol clashes with winsock 2 because of that. I was able to make it work by including WinSock2.h before Windows.h in in base/build_config.h. I wonder if there\u0027s a better way to do that?",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8f1f81_62972f58",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "Oooh interesting. Out of curiosity, did you pass -DWIN32_LEAN_AND_MEAN ?\nMy understanding is that most projects out there that depend on Windows.h pass that, because without that windows.h exposes ton of \"legacy\" stuff that clashes everywhere (to the point that even #defines min/max and makes it impossible to use std::min/max from \u003calgorithm\u003e).\nWhat you describe sounds like that.\nWe could re-order the includes (e.g., by forcing that all our code includes \"perfetto_windows.h\" and that includes things in the right order), but I fear that without -DWIN32_LEAN_AND_MEAN, many other things (like min/max) will clash.",
+      "parentUuid": "a4e1cf62_6f7b6519",
       "range": {
         "startLine": 28,
         "startChar": 10,
@@ -279,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc01d82b_e4c0b066",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "Not super strong on this, there was an (inconclusive) thread on cxx@chromium.org recently [1]. I think lot of comments were \"why not just a static local rather than depending on a new library function that doesn\u0027t do much more?\". I guess I am just of the camp \"don\u0027t use the advanced thing if the basic one does what you need\".\nBut it\u0027s really borderline here.\n\n\n[1]https://groups.google.com/a/chromium.org/g/cxx/c/g5hZ26RMaGg/m/diHDSGJ7CQAJ",
+      "parentUuid": "a46cafae_c11194c0",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 6
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37bac6a3_421a5835",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 2
@@ -302,6 +439,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "decc8a14_6d1ad0da",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "it\u0027s to avoid expose windows.h in our headers.\nTrusted sources tells me that if your codebase includes windows.h in headers, that\u0027s a recipe lot of problems ( I cleaned up most places, we have very few left that will deal with soon)",
+      "parentUuid": "37bac6a3_421a5835",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffadb09e_2c4a6bb7",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 2
@@ -313,6 +474,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "Can\u0027t we answer this by keeping track of SetTracking ourselves? We should know the default.",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 40
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85a941d_68ad23c4",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "I thought to that but can be a bit dangerous if you adopt a socket.\nTHe reality is that would be nice if we never need to know this.\nTBH we only use for dchecks, so I am very tempted to turn this into\nvoid DcheckIsBlocking(bool expected_blocking_value) and make it a no-op on windows, rather than this.",
+      "parentUuid": "ffadb09e_2c4a6bb7",
       "range": {
         "startLine": 343,
         "startChar": 0,
@@ -359,6 +544,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "Can we group all the non-Windows tests to be next to each other?",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 18
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46beacd_d88c5e6c",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:03:54Z",
+      "side": 1,
+      "message": "Fun fact: i did this originally and then (manually) re-ordered them to minimize the diff in the test for review. I can do in the latest patchset",
+      "parentUuid": "c3fa4103_d86ef96f",
       "range": {
         "startLine": 283,
         "startChar": 0,
