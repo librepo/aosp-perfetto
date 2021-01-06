@@ -231,6 +231,30 @@
       },
       "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bff583a_27a6b090",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-06T09:48:06Z",
+      "side": 1,
+      "message": "Thinking about it I\u0027m a bit worried about just displaying a warning - I\u0027m not sure what exactly is going to happen with parsing code if the data is not going to conform to the descriptor provided. I\u0027ve used util::Status to return from the function if the new field type is not compatible.\n\nI\u0027ve also changed the boolean flag name, so this thread should be resolved I think, PTAL",
+      "parentUuid": "bc4b08bf_a926cdab",
+      "range": {
+        "startLine": 114,
+        "startChar": 43,
+        "endLine": 114,
+        "endChar": 67
+      },
+      "revId": "94d90ccd40049e912b7e6a08b4e5a87fcd632ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
