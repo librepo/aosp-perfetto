@@ -393,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "478972bd_dd055ad9",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-06T17:35:53Z",
+      "side": 1,
+      "message": "Ah, I forgot about LEAN_AND_MEAN. That fixes it, thanks! We do also need -DNOMINMAX since turns out that\u0027s a separate setting.",
+      "parentUuid": "4d8f1f81_62972f58",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c7df38c_1e5a050c",
