@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9b0ecc_3f13a7eb",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-06T17:42:29Z",
+      "side": 1,
+      "message": "A minor amalgamation issue here: backend_type_ isn\u0027t used at all when !PERFETTO_OS_WIN, so the build fails with an unused private member warning. Mind adding a (void)backend_type_ somewhere for that?",
+      "range": {
+        "startLine": 454,
+        "startChar": 8,
+        "endLine": 454,
+        "endChar": 21
+      },
+      "revId": "2735515c4af849ede71183dc26815ef9cfa1b2c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
