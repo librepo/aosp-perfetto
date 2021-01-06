@@ -50,6 +50,24 @@
       "message": "turns out the UI uses connected_flow() function to show flows.\nI think we should keep the existing behavior of connected flow instead of showing all flows which could slow down the UI. Any thoughts?",
       "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc45293_3451a71a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-06T21:29:36Z",
+      "side": 1,
+      "message": "see b/176922343\n\nalso keeping the name connected_flow doesn\u0027t sound right if we keep the old behavior. I am thinking directly_connected_flow or connected_on_same_flow.",
+      "parentUuid": "6cf192e2_366eb7be",
+      "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
