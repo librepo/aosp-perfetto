@@ -22,6 +22,30 @@
       },
       "revId": "63230122752379218f9ab2963b8ae010ef0d2f5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37d19eb_52753396",
+        "filename": "examples/sdk/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-06T17:57:34Z",
+      "side": 1,
+      "message": "LOL, seems appropriate 😄",
+      "parentUuid": "170606b8_2a9ef732",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "63230122752379218f9ab2963b8ae010ef0d2f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
