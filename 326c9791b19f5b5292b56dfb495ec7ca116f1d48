@@ -34,6 +34,24 @@
       "parentUuid": "a9b28252_26543c34",
       "revId": "326c9791b19f5b5292b56dfb495ec7ca116f1d48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e3d9bcf_3928f678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T20:20:13Z",
+      "side": 1,
+      "message": "\u003e \u003e Ah thanks a lot.\n\u003e \u003e The fix makes sense to me.\n\u003e \u003e 2 things on my side, but none of them should block this CL.\n\u003e \u003e \n\u003e \u003e 1. If you tell me this is a divergent behavior from different googletest versions, maybe meanwhile I should add it to our (perfetto)/test/gtest_and_gmock.h. All our tests include that (instead of directly including gtest.h) to give a chance to deal with API skews like this.\n\u003e \n\u003e This is not an (intended) API change. Tests with the \"using\" statement compile against older googletest.\n\u003e \n\u003e The compile errors are introduced by CL 328573022 / commit df6b75949b1efab7606ba60c0f0a0125ac95c5af. My theory is that it\u0027s a side-effect of ADL. The CL moved some action implementations from testing:: to testing::internal:: (definitions moved from googlemock/include/gmock/gmock-more-actions.h to googlemock/include/gmock/gmock-actions.h). These actions were used as DoAll() arguments, so ADL used to find DoAll in testing:: before the CL.\n\n\nAhhhh got it. Now I get how it happened. Yep, ADL, cause and solution of most C++ template issues 😄\n\n\u003e \n\u003e \u003e \n\u003e \u003e 2. Once gtest rolls in chrome (which I suspect is what you are trying to do) I\u0027ll catch up here. We try to stay close to chrome third_party revision pinning (although we are a bit in the middle between chrome and android, so sometimes have to up-rev both sides before uprev-ing our CI).\n\u003e \u003e \n\u003e \n\u003e Rolling googletest will help you catch new tests that use DoAll without a \"using testing::DoAll\" statement before merging CLs. Until then, I think you\u0027ll catch these errors when trying to roll perfetto into chromium.\n\u003e \n\u003e \u003e Meanwhile this definitely LGTM \n\u003e \n\u003e Thank you very much for the quick review!",
+      "parentUuid": "51424145_9c0847c3",
+      "revId": "326c9791b19f5b5292b56dfb495ec7ca116f1d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
