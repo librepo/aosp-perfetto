@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0ee258_c9e913d6",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-06T17:34:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c910d555_56bcd0f8",
+      "range": {
+        "startLine": 120,
+        "startChar": 15,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01623e79_479dca18",
@@ -204,6 +228,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc3c89e_8a699969",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-06T17:34:08Z",
+      "side": 1,
+      "message": "But that would make it explicit for the caller, while like this we kind of cross our fingers they deal with it correctly.",
+      "parentUuid": "cc9c6e86_6f346c42",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "565de3bf_d8682113",
@@ -241,6 +289,30 @@
       "side": 1,
       "message": "uh why? that\u0027s the only nice thing about windows, doesn\u0027t have all the restart syscall nonsense.",
       "parentUuid": "565de3bf_d8682113",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f6b9ba_4504fe24",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-06T17:34:08Z",
+      "side": 1,
+      "message": "Ah, I misread the comment\n\n\u003e  Trying to handle EINTR can cause more harm than good if errno is left stale.\n\nThis makes it sound like it could do good on Windows.",
+      "parentUuid": "d214d9a0_9459c39c",
       "range": {
         "startLine": 36,
         "startChar": 0,
