@@ -22,6 +22,30 @@
       },
       "revId": "6218bc4e7fdbe4822a796e9f9e05ef905e2da453",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4e2d81_1f548069",
+        "filename": "src/profiling/memory/heapprofd_client_api.map.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-06T18:01:15Z",
+      "side": 1,
+      "message": "Added `#apex`.\n\nThis API is covered by the heapprofd_end_to_end_test.cc: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/profiling/memory/heapprofd_end_to_end_test.cc",
+      "parentUuid": "9b28054d_cb99d4d7",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 32
+      },
+      "revId": "6218bc4e7fdbe4822a796e9f9e05ef905e2da453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
