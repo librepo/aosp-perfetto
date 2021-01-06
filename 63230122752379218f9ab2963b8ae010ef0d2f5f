@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170606b8_2a9ef732",
+        "filename": "examples/sdk/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T17:55:39Z",
+      "side": 1,
+      "message": "Somewhat this reminds me of a very old TV commercial in italy [1] which went  \"I need to paint a big wall, I need a big brush\"\n\n[1] https://www.youtube.com/watch?v\u003dz69J3MfrGjI",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "63230122752379218f9ab2963b8ae010ef0d2f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
