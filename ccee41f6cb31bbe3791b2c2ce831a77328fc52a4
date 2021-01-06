@@ -187,6 +187,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4e1cf62_6f7b6519",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-06T16:14:07Z",
+      "side": 1,
+      "message": "While testing the amalgamated build I noticed this doesn\u0027t quite work since windows.h includes winsock 1 automatically, and we get a ton of symbol clashes with winsock 2 because of that. I was able to make it work by including WinSock2.h before Windows.h in in base/build_config.h. I wonder if there\u0027s a better way to do that?",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c7df38c_1e5a050c",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 2
