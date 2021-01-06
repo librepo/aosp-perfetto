@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b28252_26543c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T08:07:25Z",
+      "side": 1,
+      "message": "Ah thanks a lot.\nThe fix makes sense to me.\n2 things on my side, but none of them should block this CL.\n\n1. If you tell me this is a divergent behavior from different googletest versions, maybe meanwhile I should add it to our (perfetto)/test/gtest_and_gmock.h. All our tests include that (instead of directly including gtest.h) to give a chance to deal with API skews like this.\n\n2. Once gtest rolls in chrome (which I suspect is what you are trying to do) I\u0027ll catch up here. We try to stay close to chrome third_party revision pinning (although we are a bit in the middle between chrome and android, so sometimes have to up-rev both sides before uprev-ing our CI).\n\nMeanwhile this definitely LGTM ",
+      "revId": "326c9791b19f5b5292b56dfb495ec7ca116f1d48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
