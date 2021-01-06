@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "f43e650a081bfab4cd11bbd7e5b91e006f8fbe78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcde52c8_c4929619",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T19:06:10Z",
+      "side": 1,
+      "message": "qq: how is this going to work in chromium? Or is this really for MSVC, and it\u0027s all fine with clang-cl (Which is the only one we support in chromium these days?)?\nOr is this really to spot problems early on? I am not sure I can fully decode the msdn page (looks more some sort of /pedantic right?)",
+      "range": {
+        "startLine": 114,
+        "startChar": 18,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "f43e650a081bfab4cd11bbd7e5b91e006f8fbe78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5c994d_e9b136b2",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-06T19:06:10Z",
+      "side": 1,
+      "message": "oh boy, I don\u0027t even want to know how did you arrive to this ^__^",
+      "range": {
+        "startLine": 511,
+        "startChar": 7,
+        "endLine": 511,
+        "endChar": 17
+      },
+      "revId": "f43e650a081bfab4cd11bbd7e5b91e006f8fbe78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
