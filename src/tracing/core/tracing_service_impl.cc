@@ -34,6 +34,8 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #include <sys/system_properties.h>
+#include "src/android_internal/lazy_library_loader.h"    // nogncheck
+#include "src/android_internal/tracing_service_proxy.h"  // nogncheck
 #endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
@@ -2140,9 +2142,13 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
                tracing_sessions_.size());
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  static const char kTraceurProp[] = "sys.trace.trace_end_signal";
-  if (notify_traceur && __system_property_set(kTraceurProp, "1"))
-    PERFETTO_ELOG("Failed to setprop %s=1", kTraceurProp);
+  bool is_long_trace = tracing_session->config.max_file_size_bytes() > 0 ||
+      tracing_session->config.duration_ms() > 0;
+  if (notify_traceur && (tracing_session->seized_for_bugreport || is_long_trace)) {
+    PERFETTO_LAZY_LOAD(android_internal::NotifyTraceSessionEnded, notify_fn);
+    if (!notify_fn(tracing_session->seized_for_bugreport))
+      PERFETTO_ELOG("Failed to notify Traceur long tracing has ended");
+  }
 #else
   base::ignore_result(notify_traceur);
 #endif
