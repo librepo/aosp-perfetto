@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "812a4229d488b96563203374d9974553e9ba36a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bcac2d_7cb0ec6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T22:42:02Z",
+      "side": 1,
+      "message": "I think something here broke some CI bots (fuzzer and bazel)\n\nFrom https://ci.perfetto.dev/#!/logs/20210107085256--cls-1540890-1--linux-clang-x86_64-bazel\n\n[00:03:02] bazel-out/k8-fastbuild/bin/_objs/trace_processor_shell/track_event_parser.pic.o:track_event_parser.cc:function perfetto::trace_processor::TrackEventParser::TrackEventParser(perfetto::trace_processor::TraceProcessorContext*, perfetto::trace_processor::TrackEventTracker*): error: undefined reference to \u0027perfetto::protos::pbzero::ChromeThreadDescriptor::THREAD_MAIN\u0027\n[00:03:02] bazel-out/k8-fastbuild/bin/_objs/trace_processor_shell/track_event_parser.pic.o:track_event_parser.cc:function perfetto::trace_processor::TrackEventParser::TrackEventParser(perfetto::trace_processor::TraceProcessorContext*, perfetto::trace_processor::TrackEventTracker*): error: undefined reference to \u0027perfetto::protos::pbzero::ChromeThreadDescriptor::THREAD_IO\u0027\n[00:03:02] bazel-out/k8-fastbuild/bin/_objs/trace_processor_shell/track_event_parser.pic.o:track_event_parser.cc:function perfetto::trace_processor::TrackEventParser::TrackEventParser(perfetto::trace_processor::TraceProcessorContext*, perfetto::trace_processor::TrackEventTracker*): error: undefined reference to \u0027perfetto::protos::pbzero::ChromeThreadDescriptor::THREAD_NETWORK_SERVICE\u0027\n[00:03:02] bazel-out/k8-READ_SAMPLING_PROFILER\u0027\n[00:03:02] collect2: error: ld returned 1 exit status",
+      "revId": "812a4229d488b96563203374d9974553e9ba36a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
