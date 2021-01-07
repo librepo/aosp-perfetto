@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "891025a8_5b29f21a",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T14:37:34Z",
+      "side": 1,
+      "message": "true. but tbh, again, seems very weird to do a Recv only every N calls.\nUnless you have strong opinion i\u0027ll keep it as it is.",
+      "parentUuid": "c7160ba5_bf1226f9",
+      "range": {
+        "startLine": 816,
+        "startChar": 9,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "3e161d5b2e63e4051da90710f11d7de2c527bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c1ad311_a8cc505b",
         "filename": "src/base/unix_socket.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-07T11:25:41Z",
       "side": 1,
       "message": "I don\u0027t understand this. Isn\u0027t this already in the #else of PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)? Why do we need this change?",
+      "range": {
+        "startLine": 870,
+        "startChar": 0,
+        "endLine": 870,
+        "endChar": 40
+      },
+      "revId": "3e161d5b2e63e4051da90710f11d7de2c527bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e0e7dd_2991ecbd",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T14:37:34Z",
+      "side": 1,
+      "message": "oh well spotted. yes removed this one.",
+      "parentUuid": "6c1ad311_a8cc505b",
       "range": {
         "startLine": 870,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7734746_9b29b1b5",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T14:37:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbc80b3_01f14051",
+      "range": {
+        "startLine": 918,
+        "startChar": 20,
+        "endLine": 918,
+        "endChar": 59
+      },
+      "revId": "3e161d5b2e63e4051da90710f11d7de2c527bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b5ff55c_080b60fc",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-07T11:25:41Z",
       "side": 1,
       "message": "base::IsAgain(errno) while you are here",
+      "range": {
+        "startLine": 964,
+        "startChar": 27,
+        "endLine": 964,
+        "endChar": 66
+      },
+      "revId": "3e161d5b2e63e4051da90710f11d7de2c527bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d17fc42_2637a135",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T14:37:34Z",
+      "side": 1,
+      "message": "TBH I am not a huge fan of base::IsAgain: \n1. provides little benefit\n2. makes the code harder to read, as you need to follow one extra hop\n3. Doesn\u0027t solve the original problem that if you don\u0027t know about this subtletly you won\u0027t think about looking into base::IsAgain\n\nAnyhow, give we have it now, better to stay consistent.",
+      "parentUuid": "9b5ff55c_080b60fc",
       "range": {
         "startLine": 964,
         "startChar": 27,
