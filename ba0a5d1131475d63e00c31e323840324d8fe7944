@@ -16,6 +16,23 @@
       "message": "lgtm if Lalit is also happy 😊",
       "revId": "ba0a5d1131475d63e00c31e323840324d8fe7944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44c00e3_37fab474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-07T15:51:47Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "ba0a5d1131475d63e00c31e323840324d8fe7944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
