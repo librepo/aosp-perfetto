@@ -34,6 +34,7 @@ source_set("headers") {
     "incident_service.h",
     "power_stats_hal.h",
     "statsd_logging.h",
+    "tracing_service_proxy.h",
   ]
 }
 
@@ -65,6 +66,7 @@ source_set("android_internal") {
       "incident_service.cc",
       "power_stats_hal.cc",
       "statsd_logging.cc",
+      "tracing_service_proxy.cc",
     ]
     libs = [
       "android.hardware.health@2.0",
@@ -79,6 +81,7 @@ source_set("android_internal") {
       "hidlbase",
       "incident",
       "services",
+      "tracingproxy",
       "utils",
     ]
   }
