@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bb3f98d9_dade5091",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-07T13:09:15Z",
+      "side": 1,
+      "message": "Right, this is only just for MSVC. Clang-cl works correctly without any extra flags. Since Chromium doesn\u0027t support MSVC anymore, we don\u0027t need to worry about this flag there.\n\nWe only really need this flag to activate the bugfix for this: https://developercommunity.visualstudio.com/content/problem/319447/explicit-specialization-of-static-data-member-inco.html\n\nI\u0027m not sure why they made the fix conditional like that -- maybe it breaks some old code. I don\u0027t have a good feel for how many other things this will affect, but it\u0027s probably good for Perfetto to make sure we compile in the more pedantic mode anyway.",
+      "parentUuid": "bcde52c8_c4929619",
+      "range": {
+        "startLine": 114,
+        "startChar": 18,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "f43e650a081bfab4cd11bbd7e5b91e006f8fbe78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1b5c994d_e9b136b2",
         "filename": "include/perfetto/tracing/data_source.h",
         "patchSetId": 5
