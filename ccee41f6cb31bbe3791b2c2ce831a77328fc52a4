@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf30d1f_a7ea8b24",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "213d2929_6f5f80b8",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 59
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21e42ca9_009fe367",
@@ -135,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9fb6bd_0c8f967c",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Went for DcheckIsBlocking so we don\u0027t make it creep for non-testing cases.",
+      "parentUuid": "01623e79_479dca18",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccd46a71_c1c3ff4b",
@@ -158,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a7b556_ea93c051",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd46a71_c1c3ff4b",
+      "range": {
+        "startLine": 157,
+        "startChar": 10,
+        "endLine": 157,
+        "endChar": 20
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9c7fbea_2179e623",
@@ -171,6 +243,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "PosixShiftMsgHdr",
+      "range": {
+        "startLine": 162,
+        "startChar": 14,
+        "endLine": 162,
+        "endChar": 25
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc682e6c_d5ffd6c2",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c7fbea_2179e623",
       "range": {
         "startLine": 162,
         "startChar": 14,
@@ -254,6 +350,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3dad12a6_f910689e",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc3c89e_8a699969",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "565de3bf_d8682113",
         "filename": "include/perfetto/ext/base/utils.h",
         "patchSetId": 2
@@ -323,6 +443,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46452ea0_d4dd6c7e",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Well the issue is that while that syscall behavior is there, errno.h is there for compatibility reasons (but nobody sets it, winapi sets GetLastError() which is !\u003d errno).\nSo you can end up in a state where a syscall returns -1, but errno is just left to whatever the last non-winapi code set it, and looking at it would be misleading.\nIMHO errno on Windows should either:\n1. Not exist\n2. Be an alias for GetLasterror(), with some error code translation.\n\nThe mistake is making it valid thing in a separate namespace (likely to deal with portability of BSD code which sets errno in userspace)",
+      "parentUuid": "a4f6b9ba_4504fe24",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22c9ad67_95de9d97",
@@ -336,6 +480,54 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "Merge these #if?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6f8a04_a3be6194",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c9ad67_95de9d97",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3634b76_1f636a6e",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c9ad67_95de9d97",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -440,6 +632,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfed341_3d67def9",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7df38c_1e5a050c",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 63
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4159e629_20943ea2",
@@ -453,6 +669,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "This needs to talk about Windows.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0913c40_9587246f",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4159e629_20943ea2",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -627,6 +867,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec53c4d9_69986dfc",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ddd7be3_4326c278",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 70
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3fa4103_d86ef96f",
@@ -687,6 +951,30 @@
       "writtenOn": "2021-01-06T15:20:37Z",
       "side": 1,
       "message": "constexpr while you are at it",
+      "range": {
+        "startLine": 543,
+        "startChar": 9,
+        "endLine": 543,
+        "endChar": 14
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b9433d_86d56f6d",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-07T08:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca41c2ba_3276ee71",
       "range": {
         "startLine": 543,
         "startChar": 9,
