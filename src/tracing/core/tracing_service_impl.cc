@@ -92,8 +92,9 @@
 namespace perfetto {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+const char* kBugreportTraceBasePath = "/data/misc/perfetto-traces/bugreport/";
 const char* kBugreportTracePath =
-    "/data/misc/perfetto-traces/bugreport.pftrace";
+    "/data/misc/perfetto-traces/bugreport/systrace.pftrace";
 #else
 const char* kBugreportTracePath = "/tmp/bugreport.pftrace";
 #endif
@@ -239,10 +240,10 @@ bool NameMatchesFilter(const std::string& name,
 // 2. Calling SaveTraceForBugreport(), from perfetto --save-for-bugreport.
 base::ScopedFile CreateTraceFile(const std::string& path, bool overwrite) {
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  static const char kBase[] = "/data/misc/perfetto-traces/";
-  if (!base::StartsWith(path, kBase) || path.rfind('/') != strlen(kBase) - 1) {
+  if (!base::StartsWith(path, kBugreportTraceBasePath) ||
+      path.rfind('/') != strlen(kBugreportTraceBasePath) - 1) {
     PERFETTO_ELOG("Invalid output_path %s. On Android it must be within %s.",
-                  path.c_str(), kBase);
+                  path.c_str(), kBugreportTraceBasePath);
     return base::ScopedFile();
   }
 #endif
