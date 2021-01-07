@@ -217,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ded90c_66a44b70",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-07T08:45:13Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a great point. I\u0027ve added a check",
+      "parentUuid": "6c673f9c_0376e781",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6fa095d_68bb5139",
@@ -234,6 +258,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcea24b_197db2cf",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-07T08:45:13Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "a6fa095d_68bb5139",
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0f23bc_a01925b6",
@@ -247,6 +289,30 @@
       "writtenOn": "2021-01-06T12:21:48Z",
       "side": 1,
       "message": "nit: \"pair\" or \"entry\" or something like that (since you\u0027re using \"auto\" here, it\u0027s not obvious)\n\nsame in loop below",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 16
+      },
+      "revId": "6e51e20623291451135bc81aec909de9159edae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dbfda8_7f242565",
+        "filename": "src/trace_processor/util/descriptors.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-07T08:45:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0f23bc_a01925b6",
       "range": {
         "startLine": 235,
         "startChar": 15,
