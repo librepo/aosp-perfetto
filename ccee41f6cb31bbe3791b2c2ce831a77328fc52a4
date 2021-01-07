@@ -916,6 +916,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bc06ba_7a43df6f",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-07T14:46:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d85a941d_68ad23c4",
+      "range": {
+        "startLine": 343,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 40
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ddd7be3_4326c278",
@@ -1000,6 +1024,30 @@
       "side": 1,
       "message": "Fun fact: i did this originally and then (manually) re-ordered them to minimize the diff in the test for review. I can do in the latest patchset",
       "parentUuid": "c3fa4103_d86ef96f",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 18
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a98c924_c0d5c5c3",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-07T14:46:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d46beacd_d88c5e6c",
       "range": {
         "startLine": 283,
         "startChar": 0,

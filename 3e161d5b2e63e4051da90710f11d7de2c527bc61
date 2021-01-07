@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78b1ecc_113dac54",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-07T14:46:50Z",
+      "side": 1,
+      "message": "I just meant that the comment as worded now is technically incorrect. Not a big deal, but might be worth clarifying.",
+      "parentUuid": "891025a8_5b29f21a",
+      "range": {
+        "startLine": 816,
+        "startChar": 9,
+        "endLine": 816,
+        "endChar": 40
+      },
+      "revId": "3e161d5b2e63e4051da90710f11d7de2c527bc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c1ad311_a8cc505b",
