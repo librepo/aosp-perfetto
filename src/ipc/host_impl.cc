@@ -199,7 +199,13 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
     });
   }
 
-  service->client_info_ = ClientInfo(client->id, client->sock->peer_uid());
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  // Unsupported. Must be != kInvalidUid or the PacketValidator will fail.
+  uid_t peer_uid_posix = 0;
+#else
+  uid_t peer_uid_posix = client->sock->peer_uid_posix();
+#endif
+  service->client_info_ = ClientInfo(client->id, peer_uid_posix);
   service->received_fd_ = &client->received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
@@ -251,7 +257,7 @@ void HostImpl::OnDisconnect(base::UnixSocket* sock) {
   if (it == clients_by_socket_.end())
     return;
   ClientID client_id = it->second->id;
-  ClientInfo client_info(client_id, sock->peer_uid());
+  ClientInfo client_info(client_id, sock->peer_uid_posix());
   clients_by_socket_.erase(it);
   PERFETTO_DCHECK(clients_.count(client_id));
   clients_.erase(client_id);
