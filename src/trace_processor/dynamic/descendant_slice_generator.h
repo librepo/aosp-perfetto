@@ -19,6 +19,7 @@
 
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 
+#include "include/perfetto/ext/base/optional.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -40,6 +41,14 @@ class DescendantSliceGenerator : public DbSqliteTable::DynamicTableGenerator {
   util::Status ValidateConstraints(const QueryConstraints&) override;
   std::unique_ptr<Table> ComputeTable(const std::vector<Constraint>& cs,
                                       const std::vector<Order>& ob) override;
+
+  // Build a RowMap that is the C++ equivalent to
+  // ```SELECT descendant.id FROM descendant_slice(slice_id) AS descendant```.
+  // This is used by ConnectedFlowGenerator to traverse flow indirectly
+  // connected flow events.
+  static base::Optional<RowMap> BuildDescendantRowMap(
+      const tables::SliceTable& slices,
+      SliceId slice_id);
 
  private:
   TraceProcessorContext* context_ = nullptr;
