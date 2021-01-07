@@ -845,6 +845,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d36c9c_ea0994a3",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-07T12:22:35Z",
+      "side": 1,
+      "message": "Agreed that we should avoid leaking windows.h. On that note, I happened to notice base/{proc,thread}_utils.h already do that :\\",
+      "parentUuid": "7e842041_a1f07763",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "ccee41f6cb31bbe3791b2c2ce831a77328fc52a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffadb09e_2c4a6bb7",
