@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec33d71e_b0d46f24",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T12:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d910853d_0bc42ac1",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b414f09_774fc937",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f4e766_05827fb9",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T12:11:59Z",
+      "side": 1,
+      "message": "so the thing is this class is the place that needs to be aware of the different way shmem works. Assuming we stick with the current \"named-based shmem\" approach on windows the problem is that the way shmem handshake works cannot be abstracted with some virtual function (or at least, noot without adding extra layers which imho would just hurt readability)\nIf you look at the upper CL [1], this is the place that will do \"Ah, on Windows instead we need to send the string with the shmem name, rather than the fd\"\n\n\n[1] https://android-review.googlesource.com/c/platform/external/perfetto/+/1539396/4/src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+      "parentUuid": "8b414f09_774fc937",
+      "range": {
+        "startLine": 161,
+        "startChar": 45,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853b7e90_eadcaa11",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 5
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-08T11:52:07Z",
       "side": 1,
       "message": "Is this because of a type mismatch in DebugAnnotation (set_int_value etc.)? I ran into something similar and was going to add some static_casts there to make this work. In any case I think we should make the trace points accept unsized enums correctly since those are used all over Chrome.",
+      "range": {
+        "startLine": 1862,
+        "startChar": 16,
+        "endLine": 1862,
+        "endChar": 24
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb914534_24ef0812",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T12:11:59Z",
+      "side": 1,
+      "message": "ah right wanted to chat you about this, then forgot.\nI think there\u0027s something going wrong in some overload picking.\nEssentially, if you try with godbold, the type of this enum is always unsigned, both on windows and linux: https://godbolt.org/z/MdjWG6\nHowever, something goes differently with some function overload resoultion. Without this, on Windows, the test below fails because instad of \"enum_arg\u003d(uint)\" we get \"enum_arg\u003d(int)\".\n\nMust be something subtle somewhere about picking overloads in presence of enums on different compilers.\nThis is also interesting: https://godbolt.org/z/1fnoff :  the type is unsigned but the \"int\" overload is picked anyways",
+      "parentUuid": "853b7e90_eadcaa11",
       "range": {
         "startLine": 1862,
         "startChar": 16,
