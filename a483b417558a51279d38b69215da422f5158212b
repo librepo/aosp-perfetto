@@ -133,6 +133,30 @@
       },
       "revId": "a483b417558a51279d38b69215da422f5158212b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027a1ba7_a059582b",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T18:55:26Z",
+      "side": 1,
+      "message": "The AsyncTracker-\u003eEnd() requires the correct tracksetid to be sent. To get the tracksetid without this map, we\u0027d need both cookie and the pid right? The FrameEnd just sends the cookie. This is the reason I\u0027m caching the tracksetid this way? Is there an alternate approach?",
+      "parentUuid": "1b9c258e_b63231f1",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 36
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
