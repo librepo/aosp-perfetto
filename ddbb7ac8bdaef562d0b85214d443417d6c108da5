@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9a9f59_34e783fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T17:14:56Z",
+      "side": 1,
+      "message": "Alright, last patch in the current series, I promise :)",
+      "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
