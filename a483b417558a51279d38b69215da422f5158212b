@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d509b34_4d711581",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T13:36:46Z",
+      "side": 1,
+      "message": "+1 in general, but no not even a dlog, otherwise CI tests get spammy as well.",
+      "parentUuid": "8f81780c_122a0b58",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66557848_c28dbc32",
         "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
         "patchSetId": 7
