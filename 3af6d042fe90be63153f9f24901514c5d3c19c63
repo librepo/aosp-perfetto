@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36127c73_6c21885f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Let\u0027s update this as it seems that directly_connected_flow is back on the menu?",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "573d6442_d87a6b83",
@@ -36,6 +59,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d5cf71_aee85886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Thanks! LGTM with a bunch of naming nits ",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e463fb30_0fd31fc0",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "I think that we should call out the nature of the chain explicitly (e.g. keep explicit `flow[i].slice_out \u003d flow[i+1].slice_in` statement).",
+      "range": {
+        "startLine": 359,
+        "startChar": 53,
+        "endLine": 360,
+        "endChar": 53
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097bd20c_ef388f24",
@@ -55,6 +118,138 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "752c2f0c_4ec63879",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "It feels that it should be formalised as well: and flow[0].slice_out \u003d start_slice_id or start_slice_id \u003d flow[n].slice_in.",
+      "range": {
+        "startLine": 361,
+        "startChar": 17,
+        "endLine": 361,
+        "endChar": 48
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5933309f_c8703f22",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Overall it seems that it might be a good idea to explicitly have two different definitions: one, short and informal and the second, longer and more formal.\n\nFor example:\n\nFOLLOWING_FLOW(start_slice_id) — returns all flow events which can be reached from a given slice via recursively going from a parent to its child and from a flow\u0027s outgoing slice to its incoming one.\n\nThe return table contains all entries of [flow table] ...",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 15
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3b54a1_f7978dd8",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "nit: DESCENDANT_SLICE(id) (and ANCESTOR_SLICE(id)) does not include id AFAIK, but we do want to support going over multiple flows.",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74f17f8_4a0b0c9f",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "It feels that we are ending up with a recursive definition here as ancestor_slice returns the value returned by BuildAncestorSlices. \n\nMaybe it\u0027s better to describe what \"ancestor slice\" means?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fd683d_2a475cc2",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Could we just return an empty RowMap here instead of a base::nullopt?",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bfa99c_8d9b3508",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Not sure about the conventions here, but wdyt about using \"Get\" or \"Compute\" instead of \"Build\"?",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1261b971_4242a4a3",
         "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
         "patchSetId": 11
@@ -66,6 +261,52 @@
       "writtenOn": "2021-01-08T21:00:54Z",
       "side": 1,
       "message": "should this be no_relatives?\n\nI had to go look up the enum looking at the passing of NONE. since it isn\u0027t a class enum",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9abca89_80916f2b",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "TakeResultingFlows?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0aea39_ef1ba86d",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-08T21:24:05Z",
+      "side": 1,
+      "message": "Let\u0027s add a brief comment here about this function, especially that |visit_flow| is a bitmask?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 73
+      },
       "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
