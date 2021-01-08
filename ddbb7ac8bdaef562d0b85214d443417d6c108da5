@@ -51,6 +51,24 @@
       "parentUuid": "8306045b_50229f4e",
       "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfad4ed9_4ed15fc3",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T18:44:43Z",
+      "side": 1,
+      "message": "Oh, also wanted to mention that this doesn\u0027t affect dynamic thread safety analysis (TSAN). Only the static part is disabled.",
+      "parentUuid": "ffcbadc5_31624557",
+      "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
