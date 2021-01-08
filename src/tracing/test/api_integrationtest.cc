@@ -28,6 +28,11 @@
 // We also want to test legacy trace events.
 #define PERFETTO_ENABLE_LEGACY_TRACE_EVENTS 1
 
+class MyTimestamp;
+namespace perfetto {
+uint64_t ConvertTimestampToTraceTimeNs(const MyTimestamp& timestamp);
+}  // namespace perfetto
+
 #include "perfetto/tracing.h"
 #include "test/gtest_and_gmock.h"
 
@@ -157,12 +162,12 @@ bool ConvertThreadId(const MyThreadId& thread,
   return true;
 }
 
-template <>
+}  // namespace legacy
+
 uint64_t ConvertTimestampToTraceTimeNs(const MyTimestamp& timestamp) {
   return timestamp.ts;
 }
 
-}  // namespace legacy
 }  // namespace perfetto
 
 namespace {
@@ -1390,7 +1395,7 @@ TEST_P(PerfettoApiTest, TrackEventCustomTrackAndTimestamp) {
 
   auto empty_lambda = [](perfetto::EventContext) {};
   constexpr uint64_t kBeginEventTime = 10;
-  constexpr uint64_t kEndEventTime = 15;
+  const MyTimestamp kEndEventTime{15};
   TRACE_EVENT_BEGIN("bar", "Event", track, kBeginEventTime, empty_lambda);
   TRACE_EVENT_END("bar", track, kEndEventTime, empty_lambda);
 
@@ -1415,7 +1420,7 @@ TEST_P(PerfettoApiTest, TrackEventCustomTrackAndTimestamp) {
         EXPECT_EQ(packet.timestamp(), kBeginEventTime);
         break;
       case perfetto::protos::gen::TrackEvent::TYPE_SLICE_END:
-        EXPECT_EQ(packet.timestamp(), kEndEventTime);
+        EXPECT_EQ(packet.timestamp(), kEndEventTime.ts);
         break;
       case perfetto::protos::gen::TrackEvent::TYPE_INSTANT:
         EXPECT_EQ(packet.timestamp(), kInstantEventTime);

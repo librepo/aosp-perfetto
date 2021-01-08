@@ -32,6 +32,14 @@
 #include <type_traits>
 
 namespace perfetto {
+
+// A function for converting an abstract timestamp into the trace clock timebase
+// in nanoseconds. The user can provide additional overrides for custom
+// timestamp types.
+uint64_t inline ConvertTimestampToTraceTimeNs(uint64_t timestamp) {
+  return timestamp;
+}
+
 namespace internal {
 namespace {
 
@@ -209,6 +217,10 @@ class TrackEventDataSource
   // timestamp. |timestamp| must be in nanoseconds in the trace clock timebase.
   template <size_t CategoryIndex,
             typename CategoryType,
+            typename TimestampType = uint64_t,
+            typename TimestampTypeCheck =
+                decltype(::perfetto::ConvertTimestampToTraceTimeNs(
+                    std::declval<TimestampType>())),
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type>
@@ -216,7 +228,7 @@ class TrackEventDataSource
                                const CategoryType& dynamic_category,
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
-                               uint64_t timestamp,
+                               TimestampType timestamp,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
@@ -265,6 +277,10 @@ class TrackEventDataSource
   template <size_t CategoryIndex,
             typename CategoryType,
             typename TrackType,
+            typename TimestampType = uint64_t,
+            typename TimestampTypeCheck =
+                decltype(::perfetto::ConvertTimestampToTraceTimeNs(
+                    std::declval<TimestampType>())),
             typename TrackTypeCheck = typename std::enable_if<
                 std::is_convertible<TrackType, Track>::value>::type>
   static void TraceForCategory(uint32_t instances,
@@ -272,7 +288,7 @@ class TrackEventDataSource
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
-                               uint64_t timestamp) PERFETTO_NO_INLINE {
+                               TimestampType timestamp) PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
                                         type, track, timestamp);
   }
@@ -282,6 +298,10 @@ class TrackEventDataSource
   template <size_t CategoryIndex,
             typename TrackType,
             typename CategoryType,
+            typename TimestampType = uint64_t,
+            typename TimestampTypeCheck =
+                decltype(::perfetto::ConvertTimestampToTraceTimeNs(
+                    std::declval<TimestampType>())),
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type>
@@ -290,7 +310,7 @@ class TrackEventDataSource
                                const char* event_name,
                                perfetto::protos::pbzero::TrackEvent::Type type,
                                const TrackType& track,
-                               uint64_t timestamp,
+                               TimestampType timestamp,
                                ArgumentFunction arg_function)
       PERFETTO_NO_INLINE {
     TraceForCategoryImpl<CategoryIndex>(instances, dynamic_category, event_name,
@@ -508,6 +528,10 @@ class TrackEventDataSource
   template <size_t CategoryIndex,
             typename CategoryType,
             typename TrackType = Track,
+            typename TimestampType = uint64_t,
+            typename TimestampTypeCheck =
+                decltype(::perfetto::ConvertTimestampToTraceTimeNs(
+                    std::declval<TimestampType>())),
             typename ArgumentFunction = void (*)(EventContext),
             typename ArgumentFunctionCheck = typename std::enable_if<
                 IsValidTraceLambda<ArgumentFunction>()>::type,
@@ -519,7 +543,7 @@ class TrackEventDataSource
       const char* event_name,
       perfetto::protos::pbzero::TrackEvent::Type type,
       const TrackType& track = Track(),
-      uint64_t timestamp = TrackEventInternal::GetTimeNs(),
+      TimestampType timestamp = TrackEventInternal::GetTimeNs(),
       ArgumentFunction arg_function = [](EventContext) {
       }) PERFETTO_ALWAYS_INLINE {
     TraceWithInstances<CategoryIndex>(
@@ -539,7 +563,8 @@ class TrackEventDataSource
                 kIsDynamic ? nullptr : Registry->GetCategory(CategoryIndex);
             auto event_ctx = TrackEventInternal::WriteEvent(
                 ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
-                static_category, event_name, type, timestamp);
+                static_category, event_name, type,
+                ::perfetto::ConvertTimestampToTraceTimeNs(timestamp));
             if (kIsDynamic) {
               Category category{
                   Category::FromDynamicCategory(dynamic_category)};
