@@ -34,6 +34,23 @@
       "parentUuid": "7bb0b338_bfb7cd87",
       "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c57e46d_f993ca76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T13:41:21Z",
+      "side": 1,
+      "message": "LG, will have Lalit have a 2nd look.\nThe CI failure should go away once you rebase (it was some unrelated failure that now got fixed)",
+      "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
