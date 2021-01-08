@@ -68,6 +68,24 @@
       "message": "LGTM in that case",
       "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b4b318_b51b31cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T20:44:03Z",
+      "side": 1,
+      "message": "Yup. This is all experimental (as yet), targeted for S release. No real trace exists.",
+      "parentUuid": "f76b7a77_354776b2",
+      "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
