@@ -140,6 +140,24 @@
       "parentUuid": "f2cb88a6_350b8336",
       "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca2a07b_d6ab1192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-08T18:45:12Z",
+      "side": 1,
+      "message": "Oh wow! If they are all connected, then I kinda do see a use case for the \"directly_{preceding,following,connected}\" versions of these operators.. :P",
+      "parentUuid": "3b242896_48f19947",
+      "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
