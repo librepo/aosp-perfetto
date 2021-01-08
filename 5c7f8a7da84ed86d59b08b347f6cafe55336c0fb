@@ -104,6 +104,24 @@
       "parentUuid": "95401c75_801b207c",
       "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cb88a6_350b8336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427934
+      },
+      "writtenOn": "2021-01-08T14:46:44Z",
+      "side": 1,
+      "message": "I would concur, since it\u0027s only the selected slice we\u0027re computing for hopefully that won\u0027t slow anything down to much.\n\nif it does I think the solution will be to only display it if you click on a slice that itself has a flow event and/or make it so that flow events are off by default until you enable it\u0027s category like we do for area selection.",
+      "parentUuid": "48fe8c71_cdab86f2",
+      "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
