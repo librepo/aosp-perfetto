@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "0dfe9ac2798c10540ccd5cf754294b2db415ff8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806586ac_e55abfa6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427934
+      },
+      "writtenOn": "2021-01-08T14:35:48Z",
+      "side": 1,
+      "message": "so I suppose we have to because it\u0027s already there, but should we consider removing categories with spaces and not supporting it if it\u0027s only one or two?\n\nseems like category names shouldn\u0027t be whitespace dependent.",
+      "revId": "0dfe9ac2798c10540ccd5cf754294b2db415ff8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
