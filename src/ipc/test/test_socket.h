@@ -19,7 +19,9 @@
 
 #include "perfetto/base/build_config.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#define TEST_SOCK_NAME(x) "tcp://127.0.0.1:32277"
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #define TEST_SOCK_NAME(x) "unix://@" x
 #else
 #define TEST_SOCK_NAME(x) "unix:///tmp/" x ".sock"
