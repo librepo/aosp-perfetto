@@ -16,6 +16,24 @@
       "message": "I am unsure, who would be a good reviewer, stephen is unable to review. So, Eric/Alexander ptal?\n\nthanks",
       "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d34d92_6bbfd127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-08T20:36:19Z",
+      "side": 1,
+      "message": "I can review as well. taking a look now. don\u0027t need a laptop to read chrome code reviews 😊",
+      "parentUuid": "573d6442_d87a6b83",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
