@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "507e541ebe7c6d5dcc3fc8a6b3b0d50febed3f51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f15393ab_ad0cb285",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-08T15:27:09Z",
+      "side": 1,
+      "message": "why do we need the placeholder now? and not later?",
+      "revId": "507e541ebe7c6d5dcc3fc8a6b3b0d50febed3f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
