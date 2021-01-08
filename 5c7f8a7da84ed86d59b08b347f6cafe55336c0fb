@@ -68,6 +68,24 @@
       "parentUuid": "6cf192e2_366eb7be",
       "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95401c75_801b207c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-08T12:33:38Z",
+      "side": 1,
+      "message": "I\u0027d try using the \"new\" extended flow sets in the UI (union of preceding \u0026 following as per the new definition). It might slow it down a little, but I think using that as the default probably makes more sense in general.\n\nIf we find it to be too slow, we could add back directly_preceding/following flows and use those where necessary in the UI.\n\nBut not sure what the others think -- Stephen, Lalit, Hector?",
+      "parentUuid": "3cc45293_3451a71a",
+      "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
