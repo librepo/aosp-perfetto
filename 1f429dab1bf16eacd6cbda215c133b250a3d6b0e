@@ -16,6 +16,24 @@
       "message": "To confirm: these protos were never shipped and you will never want to use them right? Generally, we don\u0027t allow changing proto fields like this but if the code was only experimental, may be fine.",
       "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76b7a77_354776b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-08T13:38:23Z",
+      "side": 1,
+      "message": "Yeah this is all new stuff introduced in S (in Nov, aosp/1488477).\nUnless there are meaningful traces around with the old proto (Which I don\u0027t think it\u0027s the case) should be fine.",
+      "parentUuid": "7bb0b338_bfb7cd87",
+      "revId": "1f429dab1bf16eacd6cbda215c133b250a3d6b0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
