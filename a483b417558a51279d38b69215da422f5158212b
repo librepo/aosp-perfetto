@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c9dbf0_d5da6b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-08T13:23:32Z",
+      "side": 1,
+      "message": "Overall makes sense. Some comments below.",
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f81780c_122a0b58",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-08T13:23:32Z",
+      "side": 1,
+      "message": "Generally, we don\u0027t ELOG these messages because:\na) in the UI, they\u0027re going to be lost in the javascript console\nb) in shell, they will end up being spammy and occupy a lot of real estate.\n\nUnless you imagine this would be common problem, I\u0027d not have any message here or in the worst case have a DLOG",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66557848_c28dbc32",
@@ -19,6 +59,53 @@
         "startChar": 2,
         "endLine": 177,
         "endChar": 58
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c03194c_3347b95f",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-08T13:23:32Z",
+      "side": 1,
+      "message": "Yes depth 0 is still expected. We haven\u0027t written the last piece of UI code which converts the set of tracks to real depths in the UI so for now, the slice_layout_generator is still needed.",
+      "parentUuid": "66557848_c28dbc32",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 58
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9c258e_b63231f1",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-08T13:23:32Z",
+      "side": 1,
+      "message": "I don\u0027t think this map is necessary. This should be tracked correctly by async track set tracker and slice tracker without this being necessary.",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 36
       },
       "revId": "a483b417558a51279d38b69215da422f5158212b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
