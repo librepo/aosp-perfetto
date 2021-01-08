@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09cf54f_4b3f1964",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T20:41:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d509b34_4d711581",
+      "range": {
+        "startLine": 86,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 67
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66557848_c28dbc32",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes depth 0 is still expected. We haven\u0027t written the last piece of UI code which converts the set of tracks to real depths in the UI so for now, the slice_layout_generator is still needed.",
       "parentUuid": "66557848_c28dbc32",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 58
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d331ae_14046b23",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T20:41:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c03194c_3347b95f",
       "range": {
         "startLine": 177,
         "startChar": 2,
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "Well if the cookie is a globally unique identifier, why are we interning by both cookie and upid in the async track set tracker? Surely we should just intern by cookie there?",
       "parentUuid": "027a1ba7_a059582b",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 36
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738a74d3_a5b99fa8",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T20:41:56Z",
+      "side": 1,
+      "message": "Discussed offline. Added a comment next to the map declaration to clarify why its needed.",
+      "parentUuid": "81ae321a_b825a673",
       "range": {
         "startLine": 322,
         "startChar": 12,
