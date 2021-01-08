@@ -34,6 +34,40 @@
       "parentUuid": "573d6442_d87a6b83",
       "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097bd20c_ef388f24",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-08T21:00:54Z",
+      "side": 1,
+      "message": "I think we should call out the difference here. something like:\n\nnote that unlike the functions below this doesn\u0027t contain flows connected to ancestors or descendants, just ones directly in the connected chain.",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1261b971_4242a4a3",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-08T21:00:54Z",
+      "side": 1,
+      "message": "should this be no_relatives?\n\nI had to go look up the enum looking at the passing of NONE. since it isn\u0027t a class enum",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
