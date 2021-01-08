@@ -33,6 +33,24 @@
       "message": "does this mean TraceForCategory has no thread analysis? or only this call site?\n\nwhat was the change (that I just reviewed I assume) that triggers the thread issues? can we work around without disabling?",
       "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcbadc5_31624557",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T18:43:53Z",
+      "side": 1,
+      "message": "Just this callsite is exempt from thread safety analysis.\n\nThe issue is that clang\u0027s thread safety analysis doesn\u0027t seem to understand lambda captures, i.e., if a mutex protected member is captured into a lambda, you get an error even if the mutex is held for the entire lifetime of the lambda. I don\u0027t think there\u0027s any other option here than disabling the analysis for this part of the code. Chrome\u0027s legacy trace points do the same thing already.",
+      "parentUuid": "8306045b_50229f4e",
+      "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
