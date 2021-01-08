@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66557848_c28dbc32",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-08T04:59:13Z",
+      "side": 1,
+      "message": "@lalitm: When I took a real trace on the device and ran the tp, I see the depth of all the slices in both expected and actual timeline tables as 0 even though I can see a lot of different process tracks. Is this the expected behavior? Is the layout generator still required in the UI to compact these tracks into one or should it happen already and I\u0027m missing something?",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 58
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
