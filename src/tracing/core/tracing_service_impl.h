@@ -304,6 +304,8 @@ class TracingServiceImpl : public TracingService {
   friend class TracingServiceImplTest;
   friend class TracingIntegrationTest;
 
+  static constexpr int64_t kOneDayInNs = 24l * 60 * 60 * 1000 * 1000 * 1000;
+
   struct RegisteredDataSource {
     ProducerID producer_id;
     DataSourceDescriptor descriptor;
@@ -613,6 +615,8 @@ class TracingServiceImpl : public TracingService {
   void PeriodicClearIncrementalStateTask(TracingSessionID, bool post_next_only);
   TraceBuffer* GetBufferByID(BufferID);
   void OnStartTriggersTimeout(TracingSessionID tsid);
+  void UpdateTriggersInWindow(const std::string& trigger_name,
+                              int64_t current_ts_s);
 
   base::TaskRunner* const task_runner_;
   std::unique_ptr<SharedMemory::Factory> shm_factory_;
@@ -632,10 +636,12 @@ class TracingServiceImpl : public TracingService {
   std::map<TracingSessionID, TracingSession> tracing_sessions_;
   std::map<BufferID, std::unique_ptr<TraceBuffer>> buffers_;
   std::map<std::string, int64_t> session_to_last_trace_s_;
+  std::map<std::string, std::vector<int64_t>> triggers_in_window_;
 
   bool smb_scraping_enabled_ = false;
   bool lockdown_mode_ = false;
   uint32_t min_write_period_ms_ = 100;  // Overridable for testing.
+  int64_t trigger_window_ns_ = kOneDayInNs;  // Overridable for testing.
 
   uint8_t sync_marker_packet_[32];  // Lazily initialized.
   size_t sync_marker_packet_size_ = 0;

@@ -1240,7 +1240,12 @@ void TracingServiceImpl::ActivateTriggers(
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto* producer = GetProducer(producer_id);
   PERFETTO_DCHECK(producer);
+
+  int64_t current_ts_ns = base::GetBootTimeNs().count();
   for (const auto& trigger_name : triggers) {
+    UpdateTriggersInWindow(trigger_name, current_ts_ns);
+
+    bool trigger_applied = false;
     for (auto& id_and_tracing_session : tracing_sessions_) {
       auto& tracing_session = id_and_tracing_session.second;
       TracingSessionID tsid = id_and_tracing_session.first;
@@ -1264,11 +1269,19 @@ void TracingServiceImpl::ActivateTriggers(
         continue;
       }
 
+      // If we already triggered more times than the limit, silently ignore
+      // this trigger.
+      if (iter->max_per_24_h() > 0 &&
+          triggers_in_window_[trigger_name].size() >= iter->max_per_24_h()) {
+        continue;
+      }
+      trigger_applied = true;
+
       const bool triggers_already_received =
           !tracing_session.received_triggers.empty();
       tracing_session.received_triggers.push_back(
-          {static_cast<uint64_t>(base::GetBootTimeNs().count()), iter->name(),
-           producer->name_, producer->uid_});
+          {static_cast<uint64_t>(current_ts_ns), iter->name(), producer->name_,
+           producer->uid_});
       auto weak_this = weak_ptr_factory_.GetWeakPtr();
       switch (tracing_session.config.trigger_config().trigger_mode()) {
         case TraceConfig::TriggerConfig::START_TRACING:
@@ -1317,6 +1330,10 @@ void TracingServiceImpl::ActivateTriggers(
           PERFETTO_ELOG("Trigger activated but trigger mode unspecified.");
           break;
       }
+    }  // for (.. : tracing_sessions_)
+
+    if (trigger_applied) {
+      triggers_in_window_[trigger_name].push_back(current_ts_ns);
     }
   }
 }
@@ -2935,6 +2952,19 @@ bool TracingServiceImpl::MaybeSaveTraceForBugreport(
       weak_this->FlushAndDisableTracing(max_tsid);
   });
   return true;
+}
+
+void TracingServiceImpl::UpdateTriggersInWindow(const std::string& trigger_name,
+                                                int64_t current_ts_ns) {
+  // Clear all timestamps for this trigger which happened outside the window
+  // time.
+  std::vector<int64_t>& trigger_in_window = triggers_in_window_[trigger_name];
+  auto erase_it =
+      std::remove_if(trigger_in_window.begin(), trigger_in_window.end(),
+                     [this, current_ts_ns](int64_t prev_ns) {
+                       return prev_ns < (current_ts_ns - trigger_window_ns_);
+                     });
+  trigger_in_window.erase(erase_it, trigger_in_window.end());
 }
 
 ////////////////////////////////////////////////////////////////////////////////
