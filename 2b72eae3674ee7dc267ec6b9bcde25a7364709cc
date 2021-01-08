@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed775bb_04ec1f93",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T13:03:38Z",
+      "side": 1,
+      "message": "Ah, the follow-up patch makes this really clear. I think we can live with the static_cast here meanwhile.",
+      "parentUuid": "a3f4e766_05827fb9",
+      "range": {
+        "startLine": 161,
+        "startChar": 45,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "853b7e90_eadcaa11",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "ah right wanted to chat you about this, then forgot.\nI think there\u0027s something going wrong in some overload picking.\nEssentially, if you try with godbold, the type of this enum is always unsigned, both on windows and linux: https://godbolt.org/z/MdjWG6\nHowever, something goes differently with some function overload resoultion. Without this, on Windows, the test below fails because instad of \"enum_arg\u003d(uint)\" we get \"enum_arg\u003d(int)\".\n\nMust be something subtle somewhere about picking overloads in presence of enums on different compilers.\nThis is also interesting: https://godbolt.org/z/1fnoff :  the type is unsigned but the \"int\" overload is picked anyways",
       "parentUuid": "853b7e90_eadcaa11",
+      "range": {
+        "startLine": 1862,
+        "startChar": 16,
+        "endLine": 1862,
+        "endChar": 24
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29857714_f5c155ba",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T13:03:38Z",
+      "side": 1,
+      "message": "Interesting...I think one issue here is that std::is_signed needs std::underlying_type with enums (see safe_underlying_type in debug_annotation.h). \n\nHowever even with that the overload resolution seems kind of screwy. In your second example the underlying type is \"unsigned\" but the \"int\" overload is still picked:\n\n    static_assert(std::is_same\u003cunsigned, std::underlying_type\u003cE\u003e::type\u003e::value, \"\");\n\nThe other thing here is that the compiler is allowed to pick any valid underlying type for the enum, so we can\u0027t really expect it to be signed or unsigned here anyway. I think we should probably relax the test to allow both cases.",
+      "parentUuid": "fb914534_24ef0812",
       "range": {
         "startLine": 1862,
         "startChar": 16,
