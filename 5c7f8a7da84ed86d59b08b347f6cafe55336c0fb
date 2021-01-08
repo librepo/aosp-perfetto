@@ -122,6 +122,24 @@
       "parentUuid": "48fe8c71_cdab86f2",
       "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b242896_48f19947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-08T18:30:38Z",
+      "side": 1,
+      "message": "I strongly disagree using the current definition for the UI. The old UI is VERY VERY slow showing connected flows. We would end up with order of 10k-30k events in the flow in a normal trace if I selected all connected flow for a random event with the current definition. this is almost always useless. we might need to enable preceding/following flow options in the UI before we can try this, like the old UI, and maybe it will end up useful. the current version is useful because if there are flows connected directly it is easy to follow.\njust clicked on any event in trace shows this:\nhttps://screenshot.googleplex.com/ARGUJ5AWyQSXmeS",
+      "parentUuid": "f2cb88a6_350b8336",
+      "revId": "5c7f8a7da84ed86d59b08b347f6cafe55336c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
