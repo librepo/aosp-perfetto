@@ -16,6 +16,23 @@
       "message": "Alright, last patch in the current series, I promise :)",
       "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8306045b_50229f4e",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-08T18:24:35Z",
+      "side": 1,
+      "message": "does this mean TraceForCategory has no thread analysis? or only this call site?\n\nwhat was the change (that I just reviewed I assume) that triggers the thread issues? can we work around without disabling?",
+      "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
