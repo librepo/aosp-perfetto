@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "176bcf91dc1cbb9095c78d2a4ea36d5fee341de0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c540f6c_76b5c26a",
+        "filename": "include/perfetto/tracing/debug_annotation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427934
+      },
+      "writtenOn": "2021-01-08T14:40:04Z",
+      "side": 1,
+      "message": "would value !\u003d 0 be more readable?\n\nI\u0027m fine with either a static cast or explicit check. just wondering.\n\nalso is this tested? I only see enum added not something related to a book. was this just added for consistency?",
+      "revId": "176bcf91dc1cbb9095c78d2a4ea36d5fee341de0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
