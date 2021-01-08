@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd45c94c_ff02d25d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T11:52:07Z",
+      "side": 1,
+      "message": "lg with a few questions.",
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d910853d_0bc42ac1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T11:52:07Z",
+      "side": 1,
+      "message": "typo: supported with",
+      "range": {
+        "startLine": 458,
+        "startChar": 11,
+        "endLine": 458,
+        "endChar": 24
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b414f09_774fc937",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T11:52:07Z",
+      "side": 1,
+      "message": "Could we instead change the type of shared_memory_ to be PosixSharedMemory, or is that too disruptive?",
+      "range": {
+        "startLine": 161,
+        "startChar": 45,
+        "endLine": 161,
+        "endChar": 59
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853b7e90_eadcaa11",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-08T11:52:07Z",
+      "side": 1,
+      "message": "Is this because of a type mismatch in DebugAnnotation (set_int_value etc.)? I ran into something similar and was going to add some static_casts there to make this work. In any case I think we should make the trace points accept unsized enums correctly since those are used all over Chrome.",
+      "range": {
+        "startLine": 1862,
+        "startChar": 16,
+        "endLine": 1862,
+        "endChar": 24
+      },
+      "revId": "2b72eae3674ee7dc267ec6b9bcde25a7364709cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
