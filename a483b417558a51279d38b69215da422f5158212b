@@ -157,6 +157,30 @@
       },
       "revId": "a483b417558a51279d38b69215da422f5158212b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ae321a_b825a673",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-08T18:59:24Z",
+      "side": 1,
+      "message": "Well if the cookie is a globally unique identifier, why are we interning by both cookie and upid in the async track set tracker? Surely we should just intern by cookie there?",
+      "parentUuid": "027a1ba7_a059582b",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 36
+      },
+      "revId": "a483b417558a51279d38b69215da422f5158212b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
