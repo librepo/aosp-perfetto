@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d62970d_88ecad2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-09T10:44:34Z",
+      "side": 1,
+      "message": "Looks like you need to do this in a topic where you change the code in SF that emits the proto as well:\nFrom https://android-build.googleplex.com/builds/pending/P18816502/crosshatch_hwasan-userdebug/latest/view/logs/build_error.log\n\nframeworks/native/services/surfaceflinger/FrameTimeline/FrameTimeline.cpp:738:42: error: no member named \u0027set_display_frame\u0027 in \u0027perfetto::protos::pbzero::FrameTimelineEvent\u0027\n",
+      "revId": "c53fa2b93962e6b6a3490bb80e320147b3e12f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
