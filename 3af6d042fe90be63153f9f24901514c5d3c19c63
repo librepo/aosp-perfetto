@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "da641233_80b7ae3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36127c73_6c21885f",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "573d6442_d87a6b83",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -99,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d26e3e_6aa075d1",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e463fb30_0fd31fc0",
+      "range": {
+        "startLine": 359,
+        "startChar": 53,
+        "endLine": 360,
+        "endChar": 53
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097bd20c_ef388f24",
@@ -139,6 +187,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd12256e_a62c13c0",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752c2f0c_4ec63879",
+      "range": {
+        "startLine": 361,
+        "startChar": 17,
+        "endLine": 361,
+        "endChar": 48
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c25a7c_7f10c87a",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097bd20c_ef388f24",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5933309f_c8703f22",
@@ -152,6 +242,30 @@
       "writtenOn": "2021-01-08T21:24:05Z",
       "side": 1,
       "message": "Overall it seems that it might be a good idea to explicitly have two different definitions: one, short and informal and the second, longer and more formal.\n\nFor example:\n\nFOLLOWING_FLOW(start_slice_id) — returns all flow events which can be reached from a given slice via recursively going from a parent to its child and from a flow\u0027s outgoing slice to its incoming one.\n\nThe return table contains all entries of [flow table] ...",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 15
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026c19e3_55c18639",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5933309f_c8703f22",
       "range": {
         "startLine": 363,
         "startChar": 1,
@@ -185,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87922575_2aa3d943",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea3b54a1_f7978dd8",
+      "range": {
+        "startLine": 366,
+        "startChar": 3,
+        "endLine": 366,
+        "endChar": 19
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74f17f8_4a0b0c9f",
@@ -198,6 +336,30 @@
       "writtenOn": "2021-01-08T21:24:05Z",
       "side": 1,
       "message": "It feels that we are ending up with a recursive definition here as ancestor_slice returns the value returned by BuildAncestorSlices. \n\nMaybe it\u0027s better to describe what \"ancestor slice\" means?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94408176_6f74cc9a",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74f17f8_4a0b0c9f",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -248,6 +410,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "820366f6_43a825b0",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "I think it is still nice to differentiate between bad slice_id and empty ancestors. moreover the descendant_slice_generator cannot do the same because it needs to differentiate these 2 cases and might hide errors.",
+      "parentUuid": "46fd683d_2a475cc2",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceccee0e_b1995efa",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3bfa99c_8d9b3508",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1261b971_4242a4a3",
@@ -261,6 +465,24 @@
       "writtenOn": "2021-01-08T21:00:54Z",
       "side": 1,
       "message": "should this be no_relatives?\n\nI had to go look up the enum looking at the passing of NONE. since it isn\u0027t a class enum",
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df662b36_4f7304e8",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1261b971_4242a4a3",
       "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -288,6 +510,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90b68b4_7e586aa4",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9abca89_80916f2b",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0aea39_ef1ba86d",
@@ -301,6 +547,30 @@
       "writtenOn": "2021-01-08T21:24:05Z",
       "side": 1,
       "message": "Let\u0027s add a brief comment here about this function, especially that |visit_flow| is a bitmask?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 73
+      },
+      "revId": "3af6d042fe90be63153f9f24901514c5d3c19c63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2423e798_f26e3d55",
+        "filename": "src/trace_processor/dynamic/connected_flow_generator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-09T00:05:05Z",
+      "side": 1,
+      "message": "removed bitmask and made it all enum.",
+      "parentUuid": "1f0aea39_ef1ba86d",
       "range": {
         "startLine": 85,
         "startChar": 2,
