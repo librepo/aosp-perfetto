@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc8b132_57ac8c89",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6e38fda_b367e414",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "726f7d36_8e9a95b0",
@@ -129,6 +153,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81d159b_cfd3c46c",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Yep, joins on the thread and process should actually be left joins.",
+      "parentUuid": "726f7d36_8e9a95b0",
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e63c34c_2eac9b4a",
@@ -142,6 +184,30 @@
       "writtenOn": "2020-11-03T22:01:00Z",
       "side": 1,
       "message": "You can use code like:\n  \n  import {iter, NUM, STRING} from \u0027../../common/query_iterator\u0027;\n\n  const res \u003d await engine.query(query);\n  const it \u003d iter(\n        {\n          \u0027category\u0027: STRING,\n          \u0027timestamp\u0027: NUM,\n          // ...\n        },\n        result);\n    for (let i \u003d 0; it.valid(); ++i, it.next()) {\n      console.log(it.row.category);\n      console.log(it.row.timestamp);\n    }\n\nto make this slightly nicer.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d206bc3_f1c831e5",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e63c34c_2eac9b4a",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -177,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d062840_44d5958a",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "I\u0027m storing interestingSlices in a set here (as they are being queried rather often), so I don\u0027t think that it would work, unless I also store a reference to an array?",
+      "parentUuid": "551fe3b0_fc121806",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 55
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e26455c1_fab68b11",
         "filename": "ui/src/controller/interesting_slices_controller.ts",
         "patchSetId": 2
@@ -188,6 +278,30 @@
       "writtenOn": "2020-11-03T22:01:00Z",
       "side": 1,
       "message": "nit: Here I think you can use `unknown` rather than `any` which is more typesafe.",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 28
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e1641a_c472aae7",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26455c1_fab68b11",
       "range": {
         "startLine": 86,
         "startChar": 25,
@@ -211,6 +325,30 @@
       "writtenOn": "2020-11-03T22:01:00Z",
       "side": 1,
       "message": "nit: If you extract this function and make it async you could use await which might be a bit nicer",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3fc130_b0d3b68d",
+        "filename": "ui/src/controller/interesting_slices_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13268772_9e60a423",
       "range": {
         "startLine": 100,
         "startChar": 3,
@@ -269,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79164b4d_f3a648d9",
+        "filename": "ui/src/frontend/interesting_slices_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "This logic was more or less copied from query table — there we don\u0027t do it.\n\n(in any case, could you let me know how to it — I\u0027m not very good with UI stuff)",
+      "parentUuid": "222a50d7_ff1a79e6",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 16
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99c30bf9_ce4085c9",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 2
@@ -280,6 +442,30 @@
       "writtenOn": "2020-11-03T22:01:00Z",
       "side": 1,
       "message": "Please also add a entry to the keyboard help:\nhttps://source.corp.google.com/android/external/perfetto/ui/src/frontend/help_modal.ts;l\u003d72?q\u003dhelp%20f:ts$\u0026sq\u003dpackage:android%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 61,
+        "startChar": 6,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab3f166_413edc5e",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c30bf9_ce4085c9",
       "range": {
         "startLine": 61,
         "startChar": 6,
@@ -303,6 +489,30 @@
       "writtenOn": "2020-11-03T22:01:00Z",
       "side": 1,
       "message": "Here rather than `globals.interestingSlices` (which might take some time to populate if the query is slow or blocked by another query) it might be better to look the at the state instead. Then I think this could be:\n\n  const isCurrentlyInteresting \u003d globals.state.interestingSlices.includes(sliceId);\n\nif I understand correctly.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 28
+      },
+      "revId": "443db13c5d88511035ed7708c63261b2ef46195e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32db9ec2_43222273",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-10T23:47:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b74da8_21e34497",
       "range": {
         "startLine": 64,
         "startChar": 0,
