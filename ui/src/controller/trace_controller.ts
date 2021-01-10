@@ -68,6 +68,10 @@ import {
   SelectionControllerArgs
 } from './selection_controller';
 import {
+  StarredSlicesController,
+  StarredSlicesControllerArgs
+} from './starred_slices_controller';
+import {
   TraceErrorController,
 } from './trace_error_controller';
 import {
@@ -156,6 +160,10 @@ export class TraceController extends Controller<States> {
         const flowEventsArgs: FlowEventsControllerArgs = {engine};
         childControllers.push(
             Child('flowEvents', FlowEventsController, flowEventsArgs));
+
+        const starredSlicesArgs: StarredSlicesControllerArgs = {engine};
+        childControllers.push(
+            Child('starredSlices', StarredSlicesController, starredSlicesArgs));
 
         const cpuProfileArgs: CpuProfileControllerArgs = {engine};
         childControllers.push(

@@ -18,6 +18,7 @@ import {Actions} from '../common/actions';
 import {timeToCode, toNs} from '../common/time';
 
 import {Args, globals} from './globals';
+import {STAR, STAR_BORDER} from './icons';
 import {Panel, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
 
@@ -26,9 +27,29 @@ export class ChromeSliceDetailsPanel extends Panel {
     const sliceInfo = globals.sliceDetails;
     if (sliceInfo.ts !== undefined && sliceInfo.dur !== undefined &&
         sliceInfo.name !== undefined) {
+      const isStarred = sliceInfo.id !== undefined &&
+          globals.state.starredSlices.includes(sliceInfo.id);
       return m(
           '.details-panel',
-          m('.details-panel-heading', m('h2', `Slice Details`)),
+          m('.details-panel-heading',
+            m(
+                'h2',
+                `Slice Details`,
+                m('i.material-icons.track-button',
+                  {
+                    onclick: () => {
+                      const id = sliceInfo.id;
+                      if (id === undefined) return;
+                      globals.dispatch(Actions.setSliceIsStarred({
+                        sliceId: id,
+                        isStarred: !isStarred,
+                      }));
+                    },
+                    tooltip: isStarred ? 'Remove slice from starred' :
+                                         'Add slice to starred',
+                  },
+                  isStarred ? STAR : STAR_BORDER),
+                )),
           m(
               '.details-table',
               m('table.half-width',

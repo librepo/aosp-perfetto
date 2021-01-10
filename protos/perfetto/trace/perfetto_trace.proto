@@ -5796,7 +5796,6 @@ message SourceLocation {
 
 // Begin of protos/perfetto/trace/track_event/chrome_application_state_info.proto
 
-
 // Trace event arguments for application state changes.
 message ChromeApplicationStateInfo {
   // Enum definition taken from:

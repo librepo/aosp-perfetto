@@ -42,6 +42,7 @@ import {
   HeapProfileDetails,
   QuantizedLoad,
   SliceDetails,
+  TableViewSliceDetails,
   ThreadDesc,
   ThreadStateDetails
 } from './globals';
@@ -163,6 +164,11 @@ class FrontendApi {
 
   publishSelectedFlows(selectedFlows: Flow[]) {
     globals.selectedFlows = selectedFlows;
+    this.redraw();
+  }
+
+  publishStarredSlices(starredSlices: TableViewSliceDetails[]) {
+    globals.starredSlices = starredSlices;
     this.redraw();
   }
 

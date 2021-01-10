@@ -97,7 +97,6 @@ bool ConfigTargetsProcess(const HeapprofdConfig& cfg,
   return false;
 }
 
-
 bool IsFile(int fd, const char* fn) {
   struct stat fdstat;
   struct stat fnstat;

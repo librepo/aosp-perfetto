@@ -672,6 +672,22 @@ export const StateActions = {
         };
       },
 
+  setSliceIsStarred(
+      state: StateDraft, args: {sliceId: number, isStarred: boolean}): void {
+    if (args.isStarred) {
+      if (!state.starredSlices.includes(args.sliceId)) {
+        state.starredSlices.push(args.sliceId);
+      }
+    } else {
+      state.starredSlices =
+          state.starredSlices.filter(id => id !== args.sliceId);
+    }
+  },
+
+  clearStarredSlices(state: StateDraft, _: {}): void {
+    state.starredSlices = [];
+  },
+
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {

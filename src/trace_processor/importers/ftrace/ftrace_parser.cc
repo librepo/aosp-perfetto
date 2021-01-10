@@ -152,11 +152,15 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
   }
 
   // Array initialization causes a spurious warning due to llvm bug.
-  // See https://bugs.llvm.org/show_bug.cgi?id=21629 
-  fast_rpc_counter_names_[0] = context->storage->InternString("mem.fastrpc[ASDP]");
-  fast_rpc_counter_names_[1] = context->storage->InternString("mem.fastrpc[MDSP]");
-  fast_rpc_counter_names_[2] = context->storage->InternString("mem.fastrpc[SDSP]");
-  fast_rpc_counter_names_[3] = context->storage->InternString("mem.fastrpc[CDSP]");
+  // See https://bugs.llvm.org/show_bug.cgi?id=21629
+  fast_rpc_counter_names_[0] =
+      context->storage->InternString("mem.fastrpc[ASDP]");
+  fast_rpc_counter_names_[1] =
+      context->storage->InternString("mem.fastrpc[MDSP]");
+  fast_rpc_counter_names_[2] =
+      context->storage->InternString("mem.fastrpc[SDSP]");
+  fast_rpc_counter_names_[3] =
+      context->storage->InternString("mem.fastrpc[CDSP]");
 
   mm_event_counter_names_ = {
       {MmEventCounterNames(

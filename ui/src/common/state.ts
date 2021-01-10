@@ -51,7 +51,7 @@ export interface Area {
 
 export const MAX_TIME = 180;
 
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -295,6 +295,7 @@ export interface State {
   currentSelection: Selection|null;
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
+  starredSlices: number[];
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -755,6 +756,7 @@ export function createEmptyState(): State {
       offset: 0,
       count: 0,
     },
+    starredSlices: [],
 
     status: {msg: '', timestamp: 0},
     currentSelection: null,

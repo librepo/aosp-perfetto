@@ -33,6 +33,7 @@ import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {QueryTable} from './query_table';
 import {SliceDetailsPanel} from './slice_panel';
+import {StarredSlicesTable} from './starred_slices_panel';
 import {ThreadStatePanel} from './thread_state_panel';
 
 const UP_ICON = 'keyboard_arrow_up';
@@ -281,6 +282,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'query_result',
         name: `Query Result (${count})`,
         vnode: m(QueryTable, {key: 'query', queryId: 'command'})
+      });
+    }
+
+    if (globals.starredSlices.length > 0) {
+      detailsPanels.push({
+        key: 'starred_slices',
+        name: `Favourite slices (${globals.starredSlices.length})`,
+        vnode: m(StarredSlicesTable, {key: 'starred_slices'})
       });
     }
 

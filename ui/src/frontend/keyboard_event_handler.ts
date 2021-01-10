@@ -62,6 +62,16 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
   if (down && '?' === key) {
     toggleHelp();
   }
+  if (down && 'r' === key) {
+    const selection = globals.state.currentSelection;
+    if (selection && selection.kind === 'CHROME_SLICE') {
+      const isCurrentlyStarred =
+          globals.state.starredSlices.includes(selection.id);
+
+      globals.dispatch(Actions.setSliceIsStarred(
+          {sliceId: selection.id, isStarred: !isCurrentlyStarred}));
+    }
+  }
   if (down && 'enter' === key) {
     e.preventDefault();
     executeSearch(e.shiftKey);
