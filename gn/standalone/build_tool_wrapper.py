@@ -30,7 +30,7 @@ def main():
   parser = argparse.ArgumentParser()
   parser.add_argument('--chdir', default=None)
   parser.add_argument('--stamp', default=None)
-  parser.add_argument('--path', default=None)
+  parser.add_argument('--path', default=[], action='append')
   parser.add_argument('--noop', default=False, action='store_true')
   parser.add_argument('--suppress_stdout', default=False, action='store_true')
   parser.add_argument('--suppress_stderr', default=False, action='store_true')
@@ -47,13 +47,12 @@ def main():
 
   exe = os.path.abspath(args.cmd[0]) if os.sep in args.cmd[0] else args.cmd[0]
   env = os.environ.copy()
-  if args.path:
-    env['PATH'] = os.path.abspath(args.path) + os.pathsep + env['PATH']
+  for path_arg in args.path:
+    env['PATH'] = os.path.abspath(path_arg) + os.pathsep + env['PATH']
 
   devnull = open(os.devnull, 'wb')
   stdout = devnull if args.suppress_stdout else None
   stderr = devnull if args.suppress_stderr else None
-
   try:
     proc = subprocess.Popen(
         [exe] + args.cmd[1:],
