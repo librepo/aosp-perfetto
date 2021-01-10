@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+
+import argparse
+import atexit
+import os
+import sys
+import shutil
+import logging
+import subprocess
+
+UI_DIR = os.path.abspath(os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(UI_DIR)
+NODE_BIN = os.path.join(UI_DIR, 'node')
+ROOT_OUT_DIR = None
+UI_OUT_DIR = None
+
+watch = []
+subprocs = []
+devnull = open(os.devnull, 'rb')
+
+
+def out_file(*args):
+  file_path = os.path.join(UI_OUT_DIR, *args)
+  dir_path = os.path.dirname(file_path)
+  if not os.path.exists(dir_path):
+    os.makedirs(dir_path)
+  return file_path
+
+
+def node(module, *args):
+  mod_path = os.path.join(UI_DIR, 'node_modules', '.bin', module)
+  cmd = [NODE_BIN, mod_path, *args]
+  logging.info(' '.join(cmd))
+  proc = subprocess.Popen(cmd, stdin=devnull, cwd=UI_OUT_DIR)
+  if (watch):
+    subprocs.append(proc)
+  else:
+    wait_and_check_res(proc)
+
+
+def ninja(*targets):
+  cmd = [ROOT_DIR + '/tools/ninja', '-C', ROOT_OUT_DIR, *targets]
+  logging.info(' '.join(cmd))
+  wait_and_check_res(subprocess.Popen(cmd, stdin=devnull, cwd=ROOT_OUT_DIR))
+
+
+def copyfiles(src, dst, exts=[]):
+  src_dir = os.path.join(UI_DIR, src)
+  dst_dir = os.path.join(UI_OUT_DIR, dst)
+  for fname in os.listdir(src_dir):
+    src_file = os.path.join(src_dir, fname)
+    dst_file = out_file(os.path.join(dst_dir, fname))
+    ext = os.path.splitext(fname)[1]
+    if len(exts) == 0 or ext in exts:
+      cp(src_file, dst_file)
+
+
+def cp(src, dst):
+  logging.info('cp %s <- %s', os.path.relpath(dst, UI_OUT_DIR), src)
+  shutil.copy2(src, dst)
+
+
+def do_assets():
+  copyfiles('src/assets/', 'assets/', ['.png'])
+  copyfiles('../buildtools/typefaces/', 'assets/', ['.woff2'])
+  copyfiles('../buildtools/catapult_trace_viewer/', 'assets/')
+
+def do_scss():
+  out_css = out_file('assets/perfetto.css')
+  node('node-sass', *watch, '--quiet', UI_DIR + '/src/assets/perfetto.scss',
+       out_css)
+
+
+def do_wasm():
+  targets = [ 'trace_processor', 'trace_to_text']
+  src_wasm = ['wasm/trace_processor.wasm', 'wasm/trace_to_text.wasm']
+  # ninja(*['wasm/%s.wasm' % t for t in targets])
+  for t in targets:
+    # .wasm and .map go into the final dist dir
+    src = 'wasm/%s.wasm' % t
+    cp(os.path.join(ROOT_OUT_DIR, src), out_file(os.path.basename(src)))
+    src = 'wasm/%s.map' % t
+    if os.path.exists(os.path.join(ROOT_OUT_DIR, src)):
+      cp(os.path.join(ROOT_OUT_DIR, src), out_file(os.path.basename(src)))
+    # .js files go in .tsc/gen as they are inputs for the bundler.
+    src = 'wasm/%s.js' % t
+    cp(os.path.join(ROOT_OUT_DIR, src), out_file('.tsc/gen/' + os.path.basename(src)))
+    src = 'wasm/%s.d.ts' % t
+    cp(os.path.join(ROOT_OUT_DIR, src), out_file('.tsc/gen/' + os.path.basename(src)))
+
+
+def do_ts():
+  node('tsc', *watch, '--project', UI_DIR, '--outDir', UI_OUT_DIR + '/.tsc',
+       '--preserveWatchOutput')
+
+
+def do_bundle(ifile, ofile):
+  node('rollup', *watch, '-c', UI_DIR + '/rollup.config.js', ifile, '-o', ofile,
+       '-f', 'iife', '-m', '--silent')
+
+
+def do_protos():
+  inputs = [
+      ROOT_DIR + '/protos/perfetto/trace_processor/trace_processor.proto',
+      ROOT_DIR + '/protos/perfetto/common/trace_stats.proto',
+      ROOT_DIR + '/protos/perfetto/common/tracing_service_capabilities.proto',
+      ROOT_DIR + '/protos/perfetto/config/perfetto_config.proto',
+      ROOT_DIR + '/protos/perfetto/ipc/consumer_port.proto',
+      ROOT_DIR + '/protos/perfetto/ipc/wire_protocol.proto',
+      ROOT_DIR + '/protos/perfetto/metrics/metrics.proto',
+  ]
+  js_path = out_file('.tsc/gen/protos.js')
+  node('pbjs', '--force-number', '-t', 'static-module', '-w', 'commonjs', '-p',
+       ROOT_DIR, '-o', js_path, *inputs)
+  node('pbts', '-p', ROOT_DIR, '-o', out_file('.tsc/gen/protos.d.ts'), js_path)
+
+
+def main():
+  atexit.register(kill_all_processes)
+  logging.basicConfig(level=logging.INFO)
+
+  parser = argparse.ArgumentParser()
+  parser.add_argument('--watch', action='store_true')
+  parser.add_argument('--out-dir', default=ROOT_DIR + '/out/ui')
+  args = parser.parse_args()
+  global ROOT_OUT_DIR
+  global UI_OUT_DIR
+  ROOT_OUT_DIR = os.path.abspath(args.out_dir)
+  UI_OUT_DIR = os.path.join(ROOT_OUT_DIR, 'ui2')
+
+  if not os.path.exists(ROOT_OUT_DIR):
+    logging.fatal('Directory not found: %s', ROOT_OUT_DIR)
+    sys.exit(1)
+
+  if args.watch:
+    watch.append('--watch')
+
+  cmd = [ROOT_DIR + '/tools/install-build-deps', '--check-only', out_file(UI_OUT_DIR, '.checkdeps')]
+  wait_and_check_res(subprocess.Popen(cmd))
+
+  logging.info('Building into %s', UI_OUT_DIR)
+
+  # Creates a symlink from //ui/dist -> ../../out/xxx/ui. Used only for
+  # autocompletion in IDEs. The problem this is solving is that in tsconfig.json
+  # we can't possibly know the path to ../../out/xxx for outDir. Instead, we set
+  # outDir to "./dist" and create a symlink on the first build.
+  cmd = ['ln', '-fns', os.path.relpath(UI_OUT_DIR, UI_DIR), UI_DIR + '/dist']
+  wait_and_check_res(subprocess.Popen(cmd))
+
+  ui_src_dir = UI_DIR + '/src'
+  cmd = ['ln', '-fns', os.path.relpath(UI_OUT_DIR + '/.tsc/gen', ui_src_dir), UI_DIR + '/src/gen']
+  wait_and_check_res(subprocess.Popen(cmd))
+
+
+  do_assets()
+  do_protos()
+  do_wasm()
+
+  # Gen perfetto_version.ts
+  cmd = [ROOT_DIR + '/tools/write_version_header.py', '--changelog', ROOT_DIR + '/CHANGELOG', '--ts_out',  out_file('.tsc/gen/perfetto_version.ts')]
+  wait_and_check_res(subprocess.Popen(cmd))
+
+  # Watchable things
+  do_scss()
+  do_ts()
+
+  bundles = ['frontend', 'controller', 'engine']
+  for b in bundles:
+    dst = UI_OUT_DIR + '/%s_bundle.js' % b
+    do_bundle(UI_OUT_DIR + '/.tsc/%s/index.js' % b, dst)
+    if not watch:
+      node('sorcery', '-i', dst)
+
+  # Wait for all pending subprocesses (for --watch)
+  for proc in subprocs:
+    try:
+      wait_and_check_res(proc)
+    except KeyboardInterrupt:
+      kill_all_processes()
+      sys.exit(0)
+
+
+def wait_and_check_res(proc):
+  res = proc.wait()
+  if res != 0:
+    sys.stderr.write('%s exited with code %d\n' % (' '.join(proc.args), res))
+    sys.exit(1)
+
+
+def kill_all_processes():
+  for proc in subprocs:
+    proc.kill()
+
+
+if __name__ == '__main__':
+  sys.exit(main())
