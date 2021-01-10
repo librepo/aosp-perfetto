@@ -31,6 +31,11 @@
     "util": "^0.12.3",
     "uuid": "^3.4.0"
   },
+  "@comment devDependencies": [
+    "chalk,glob,jsdoc,tmp,uglify-js,espree,estraverse,semver are really ",
+    "dependencies of protobufjs' cli. If we don't list them here, pbjs will ",
+    "try to install them upon the first invocation from the build system."
+  ],
   "devDependencies": {
     "@rollup/plugin-commonjs": "^14.0.0",
     "@rollup/plugin-node-resolve": "^8.4.0",
@@ -45,6 +50,15 @@
     "tslib": "^1.13.0",
     "tslint": "^5.20.1",
     "typescript": "^3.9.3",
-    "canvas": "^2.6.1"
+    "canvas": "^2.6.1",
+
+    "chalk": "^4.0.0",
+    "glob": "^7.1.6",
+    "jsdoc": "^3.6.3",
+    "tmp": "^0.1.0",
+    "uglify-js": "^3.7.7",
+    "espree": "^6.1.2",
+    "estraverse": "^5.1.0",
+    "semver": "^7.1.2"
   }
 }
