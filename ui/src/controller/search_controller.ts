@@ -18,7 +18,8 @@ import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {TimeSpan} from '../common/time';
 
 import {Controller} from './controller';
-import {App} from './globals';
+import {App, globals} from './globals';
+import {getSliceDetails} from './slice_details_controller';
 
 export function escapeQuery(s: string): string {
   // See https://www.sqlite.org/lang_expr.html#:~:text=A%20string%20constant
@@ -39,6 +40,7 @@ export class SearchController extends Controller<'main'> {
   private previousSpan: TimeSpan;
   private previousResolution: number;
   private previousSearch: string;
+  private previousDetaledSearchResultsLimit: number;
   private updateInProgress: boolean;
   private setupInProgress: boolean;
 
@@ -51,6 +53,8 @@ export class SearchController extends Controller<'main'> {
     this.updateInProgress = false;
     this.setupInProgress = true;
     this.previousResolution = 1;
+    this.previousDetaledSearchResultsLimit =
+        globals.state.detailedSearchResultsLimit;
     this.setup().finally(() => {
       this.setupInProgress = false;
       this.run();
@@ -82,7 +86,9 @@ export class SearchController extends Controller<'main'> {
     const newResolution = visibleState.resolution;
     if (this.previousSpan.contains(newSpan) &&
         this.previousResolution === newResolution &&
-        newSearch === this.previousSearch) {
+        newSearch === this.previousSearch &&
+        globals.state.detailedSearchResultsLimit ===
+            this.previousDetaledSearchResultsLimit) {
       return;
     }
     this.previousSpan = new TimeSpan(
@@ -90,6 +96,8 @@ export class SearchController extends Controller<'main'> {
         newSpan.end + newSpan.duration);
     this.previousResolution = newResolution;
     this.previousSearch = newSearch;
+    this.previousDetaledSearchResultsLimit =
+        globals.state.detailedSearchResultsLimit;
     if (newSearch === '' || newSearch.length < 4) {
       this.app.publish('Search', {
         tsStarts: new Float64Array(0),
@@ -103,6 +111,7 @@ export class SearchController extends Controller<'main'> {
         sources: [],
         trackIds: [],
         totalResults: 0,
+        detailedSlices: [],
       });
       return;
     }
@@ -219,6 +228,24 @@ export class SearchController extends Controller<'main'> {
       process.name like ${searchLiteral}`);
     const utids = [...rawUtidResult.columns[0].longValues!];
 
+    await this.query(`drop view if exists __search_result_slice`);
+    await this.query(`
+    create view __search_result_slice
+    as
+      select 
+        * from slice
+        where slice.name like ${searchLiteral}
+      union
+      select
+        slice.* from slice
+        join args using(arg_set_id)
+        where string_value like ${searchLiteral}`);
+
+    const detailedSlices = await getSliceDetails(
+        this.engine,
+        '__search_result_slice',
+        globals.state.detailedSearchResultsLimit);
+
     const rawResult = await this.query(`
     select
       id as slice_id,
@@ -234,18 +261,7 @@ export class SearchController extends Controller<'main'> {
       'track' as source,
       track_id as source_id,
       0 as utid
-      from slice
-      where slice.name like ${searchLiteral}
-    union
-    select
-      slice_id,
-      ts,
-      'track' as source,
-      track_id as source_id,
-      0 as utid
-      from slice
-      join args using(arg_set_id)
-      where string_value like ${searchLiteral}
+      from __search_result_slice
     order by ts`);
 
     const numRows = slowlyCountRows(rawResult);
@@ -257,6 +273,7 @@ export class SearchController extends Controller<'main'> {
       trackIds: [],
       sources: [],
       totalResults: +numRows,
+      detailedSlices
     };
 
     const columns = rawResult.columns;

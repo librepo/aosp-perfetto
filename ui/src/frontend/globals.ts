@@ -178,6 +178,7 @@ class Globals {
     trackIds: [],
     sources: [],
     totalResults: 0,
+    detailedSlices: [],
   };
   searchSummary: SearchSummary = {
     tsStarts: new Float64Array(0),
@@ -449,6 +450,7 @@ class Globals {
       trackIds: [],
       sources: [],
       totalResults: 0,
+      detailedSlices: [],
     };
   }
 

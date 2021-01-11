@@ -688,6 +688,10 @@ export const StateActions = {
     state.starredSlices = [];
   },
 
+  setDetailedSearchResultsLimit(state: StateDraft, limit: number): void {
+    state.detailedSearchResultsLimit = limit;
+  },
+
   selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {

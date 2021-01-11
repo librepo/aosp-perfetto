@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TableViewSliceDetails} from '../frontend/globals';
+
 export interface SearchSummary {
   tsStarts: Float64Array;
   tsEnds: Float64Array;
@@ -25,4 +27,5 @@ export interface CurrentSearchResults {
   trackIds: string[];
   sources: string[];
   totalResults: number;
+  detailedSlices: TableViewSliceDetails[];
 }

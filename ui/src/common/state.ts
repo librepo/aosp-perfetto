@@ -51,9 +51,11 @@ export interface Area {
 
 export const MAX_TIME = 180;
 
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 4;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
+
+export const DEFAULT_SEARCH_RESULT_SLICES_LIMIT = 10;
 
 export type EngineMode = 'WASM'|'HTTP_RPC';
 
@@ -296,6 +298,7 @@ export interface State {
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
   starredSlices: number[];
+  detailedSearchResultsLimit: number;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -737,6 +740,9 @@ export function createEmptyState(): State {
 
     recordConfig: createEmptyRecordConfig(),
     displayConfigAsPbtxt: false,
+    // Do not try to load details for more than 50 search details without an
+    // explicit instruction from the user.
+    detailedSearchResultsLimit: DEFAULT_SEARCH_RESULT_SLICES_LIMIT,
 
     frontendLocalState: {
       omniboxState: {

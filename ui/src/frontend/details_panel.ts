@@ -32,6 +32,7 @@ import {LogPanel} from './logs_panel';
 import {NotesEditorPanel} from './notes_panel';
 import {AnyAttrsVnode, PanelContainer} from './panel_container';
 import {QueryTable} from './query_table';
+import {SearchResultTable} from './search_result_panel';
 import {SliceDetailsPanel} from './slice_panel';
 import {StarredSlicesTable} from './starred_slices_panel';
 import {ThreadStatePanel} from './thread_state_panel';
@@ -272,6 +273,14 @@ export class DetailsPanel implements m.ClassComponent {
         key: 'android_logs',
         name: 'Android Logs',
         vnode: m(LogPanel, {key: 'logs_panel'})
+      });
+    }
+
+    if (globals.currentSearchResults.detailedSlices.length > 0) {
+      detailsPanels.push({
+        key: 'search_result',
+        name: `Search Result (${globals.currentSearchResults.sliceIds.length})`,
+        vnode: m(SearchResultTable, {key: 'search_result'}),
       });
     }
 
