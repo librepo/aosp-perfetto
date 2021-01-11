@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab577ea_37757242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-11T19:04:50Z",
+      "side": 1,
+      "message": "I couldn\u0027t be bothered to review this manually so I wrote a script for it 😊\nScript: https://paste.googleplex.com/5814345406611456\nResults: \n./trace_metadata.sql:\n  \"CREATE VIEW IF NOT EXISTS trace_metadata_output AS\" vs None None\n./android/android_ion.sql:\n  \"CREATE VIEW IF NOT EXISTS android_ion_output AS\" vs VIEW android_ion_output\n./android/cpu_info.sql:\n  \"CREATE VIEW  cpu_cluster_power AS\" vs VIEW cpu_cluster_power\n./chrome/scroll_jank_cause_queuing_delay.sql:\n  \"CREATE VIEW scroll_jank_cause_queuing_delay_average_no_jank_time AS\" vs VIEW scroll_jank_cause_queuing_delay_average_time\n\nLGTM with these addressed.\nAlso +ilkos / oysteine FYI just becauswe we are touching metrics. I don\u0027t think this can break pipelines, but worth a cc in case they do in unexpected ways.\n",
+      "revId": "dda02f62847fab577f9eb6846b3a5fe49bdd107b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
