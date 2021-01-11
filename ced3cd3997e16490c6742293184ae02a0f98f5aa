@@ -39,6 +39,30 @@
       },
       "revId": "ced3cd3997e16490c6742293184ae02a0f98f5aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d7e9a3_7f9f51f3",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-11T19:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6dfc61_66a34a19",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "ced3cd3997e16490c6742293184ae02a0f98f5aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
