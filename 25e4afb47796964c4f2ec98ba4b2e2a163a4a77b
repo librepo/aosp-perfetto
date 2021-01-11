@@ -39,6 +39,24 @@
       "message": "isn\u0027t this relying on unspecified compiler behavior?\n\nmy recollection is that the compiler can pick whichever inline function. and it\u0027s just likely to pick the first one to keep.\n\nwhy make them have to do black magic override? couldn\u0027t they just provide a valid timestamp? i.e. call their function before passing a timestamp? we could make it a perfetto type so they can\u0027t pass a raw integer?",
       "revId": "25e4afb47796964c4f2ec98ba4b2e2a163a4a77b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674711de_99e91fe0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-11T15:00:25Z",
+      "side": 1,
+      "message": "It\u0027s not undefined behavior since the compiler will pick the most appropriate overload it knows at the time it requires one. The main downside was that you had to define the overload before including the perfetto header, which seems strange and brittle.\n\nInstead, I\u0027m now letting your overload the way STL does it (e.g., for std::hash): through a template specialization. That can happen any time between including the perfetto headers and using a trace event with your custom timestamp type, so it\u0027s a lot more flexible and less surprising.\n\nThe reason we need this ability to override is so that Chrome can use base::TimeTicks and related types as trace point timestamps. Since Perfetto can\u0027t know about base::TimeTicks, we don\u0027t want to derive base::TimeTicks from any Perfetto type and we don\u0027t want to change hundreds of trace points to explicitly call a conversion function, I think this is the next best thing 😊\n\nBtw, I also changed this to return the clock type in addition to the timestamp. I won\u0027t implement support for different clock types yet since lri@ is working on a related patch, but this way the user provided conversion function doesn\u0027t need to be changed again.",
+      "parentUuid": "92d0ddf1_e7cdea36",
+      "revId": "25e4afb47796964c4f2ec98ba4b2e2a163a4a77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
