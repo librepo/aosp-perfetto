@@ -33,6 +33,24 @@
       "message": "so I suppose we have to because it\u0027s already there, but should we consider removing categories with spaces and not supporting it if it\u0027s only one or two?\n\nseems like category names shouldn\u0027t be whitespace dependent.",
       "revId": "0dfe9ac2798c10540ccd5cf754294b2db415ff8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67702e51_8a3e3043",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-11T12:44:10Z",
+      "side": 1,
+      "message": "Yeah, Chrome already has a bunch of categories with spaces, and I\u0027m a bit hesitant about changing them since hypothetically they could also be in use by various Finch/benchmark configs and it\u0027s not really trivial to track everything down :\\ I think the path of of least resistance is to just allow categories to have spaces.\n\nI\u0027m not sure what you meant by whitespace-dependent? We don\u0027t do any whitespace-stripping here or elsewhere, so you always have to spell out the category name exactly as it\u0027s written in the code.",
+      "parentUuid": "806586ac_e55abfa6",
+      "revId": "0dfe9ac2798c10540ccd5cf754294b2db415ff8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
