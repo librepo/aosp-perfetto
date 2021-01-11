@@ -87,6 +87,24 @@
       "parentUuid": "dfad4ed9_4ed15fc3",
       "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7748f8_6becf79f",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-11T12:48:11Z",
+      "side": 1,
+      "message": "There\u0027s a TSAN bot running all the tests, but in practice it\u0027s not really possible to write unit tests to detect race conditions, especially in the case of tracing macros because the race will most likely be in the code using the macros and not the macros themselves. We\u0027ll need to rely on Chrome\u0027s TSAN coverage for that (which is fairly decent.)",
+      "parentUuid": "1c2a64fd_04a4b14d",
+      "revId": "ddbb7ac8bdaef562d0b85214d443417d6c108da5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
