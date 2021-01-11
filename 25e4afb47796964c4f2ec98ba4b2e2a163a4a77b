@@ -57,6 +57,24 @@
       "parentUuid": "92d0ddf1_e7cdea36",
       "revId": "25e4afb47796964c4f2ec98ba4b2e2a163a4a77b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07527541_62a33622",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-11T19:02:48Z",
+      "side": 1,
+      "message": "Ack I like this better and this is more what I meant with a type to figure it out. something that the type system figures out rather than the function overload which can get confused if they are the same type (for example if both time types are uint64_t I believe which inline function is selected is undefined).",
+      "parentUuid": "674711de_99e91fe0",
+      "revId": "25e4afb47796964c4f2ec98ba4b2e2a163a4a77b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
