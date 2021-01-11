@@ -16,7 +16,7 @@
 import argparse
 
 from collections import namedtuple
-from google.protobuf import descriptor, descriptor_pb2, message_factory
+from google.protobuf import descriptor, descriptor_pb2, message_factory, descriptor_pool
 
 CLONE_THREAD = 0x00010000
 CLONE_VFORK = 0x00004000
@@ -619,11 +619,39 @@ class Trace(object):
     return metadata
 
 
+parsed_args = None
+
+
+def get_args():
+  global parsed_args
+  if parsed_args is None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        'trace_descriptor', type=str, help='location of trace descriptor')
+    parser.add_argument(
+        'extension_descriptor',
+        type=str,
+        help='location of TrackEvent extension descriptor')
+    parsed_args = parser.parse_args()
+
+  return parsed_args
+
+
+def create_extensions_pool():
+  args = get_args()
+
+  with open(args.extension_descriptor, 'rb') as f:
+    contents = f.read()
+    extension_descriptor = descriptor_pb2.FileDescriptorSet()
+    extension_descriptor.MergeFromString(contents)
+
+  pool = descriptor_pool.DescriptorPool()
+  pool.Add(extension_descriptor)
+  return pool
+
+
 def create_trace():
-  parser = argparse.ArgumentParser()
-  parser.add_argument(
-      'trace_descriptor', type=str, help='location of trace descriptor')
-  args = parser.parse_args()
+  args = get_args()
 
   with open(args.trace_descriptor, 'rb') as t:
     fileContent = t.read()
