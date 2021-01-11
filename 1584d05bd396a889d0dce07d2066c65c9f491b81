@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec0ec88_5c6764ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-11T19:37:52Z",
+      "side": 1,
+      "message": "this looks pretty good, since I only have my phone I haven\u0027t tested the ui yet so I\u0027ll give it a +1 but someone else should definitely play with it.",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df7290_fa8881f4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-11T19:37:52Z",
+      "side": 1,
+      "message": "you use a set in the controller and in action.ts the code would be a lot more readable with a set (just add or delete call). Is there a reason this is a list instead? perhaps due to it being a global? or the number of stared slices are small enough a linear search is just always better?",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab8e6b1_a14c9c3b",
+        "filename": "ui/src/frontend/aggregation_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-11T19:37:52Z",
+      "side": 1,
+      "message": "nit: unneeded change remove new line",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e929c99c_b37f707c",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-11T19:37:52Z",
+      "side": 1,
+      "message": "why favourite slices? and not stared slices?\n\nif we want to keep favourite should it be \"favourited slices\"?",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
