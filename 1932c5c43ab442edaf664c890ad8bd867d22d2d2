@@ -16,6 +16,23 @@
       "message": "This is something of an RFC to see if you have better ideas :) I was hoping we could figure out something like this to make it more obvious when you\u0027ve messed up linking Perfetto. It seems to happen a lot with tests where the harness and the production code both pull in Perfetto.",
       "revId": "1932c5c43ab442edaf664c890ad8bd867d22d2d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca65064_aab8c3a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-11T18:34:30Z",
+      "side": 1,
+      "message": "Uh I am a little bit confused, what\u0027s the scenario here?\nHow would you end up in a state where instance_ is not set but the sentinel is (or viceversa)?\nI mean seems that the thing you are trying to detect iis not detectable (at lest this way?)?\nIn my mind:\n1. If you link two copies of the same static lib (or amalgamated .cc) in the same linker unit (exe or .so) the linker will fail with bazilion \"duplicate definition\" errors\n2. If you load two .so()s in the same executable, and each of them has a static copy of the cilent ilb, it should be fine because the client lib symbols should not be exported.\n\n",
+      "revId": "1932c5c43ab442edaf664c890ad8bd867d22d2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
