@@ -33,6 +33,24 @@
       "message": "why do we need the placeholder now? and not later?",
       "revId": "507e541ebe7c6d5dcc3fc8a6b3b0d50febed3f51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ba33d55_58eaf12a",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-11T12:45:30Z",
+      "side": 1,
+      "message": "Because Chrome already uses these in a bunch of places (mainly the GPU code). My plan is to do an overall pass to optimize binary size for the client library and implement these properly then.",
+      "parentUuid": "f15393ab_ad0cb285",
+      "revId": "507e541ebe7c6d5dcc3fc8a6b3b0d50febed3f51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
