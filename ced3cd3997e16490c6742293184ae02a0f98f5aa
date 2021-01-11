@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2332d9_a922e7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-11T19:32:50Z",
+      "side": 1,
+      "message": "Super nice, thanks so much.\nLGTM % python -\u003e 3 in the shebang",
+      "revId": "ced3cd3997e16490c6742293184ae02a0f98f5aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6dfc61_66a34a19",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-11T19:32:50Z",
+      "side": 1,
+      "message": "python3",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "ced3cd3997e16490c6742293184ae02a0f98f5aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
