@@ -17,6 +17,8 @@
 #ifndef TRACE_CATEGORIES_H
 #define TRACE_CATEGORIES_H
 
+#define PERFETTO_COMPONENT_EXPORT __attribute__((visibility("default")))
+
 #include <perfetto.h>
 
 // The set of track event categories that the example is using.

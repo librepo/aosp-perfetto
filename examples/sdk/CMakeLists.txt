@@ -17,6 +17,7 @@ project(perfetto-sdk-example)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 find_package(Threads)
 
@@ -24,6 +25,12 @@ find_package(Threads)
 # (perfetto.cc and perfetto.h) to live in the top level sdk/ directory.
 include_directories(../../sdk)
 add_library(perfetto STATIC ../../sdk/perfetto.cc)
+set_target_properties(perfetto PROPERTIES CXX_VISIBILITY_PRESET hidden)
+
+include_directories(../../sdk)
+add_library(library SHARED library.cc trace_categories.cc)
+target_link_libraries(library PRIVATE perfetto)
+set_target_properties(library PROPERTIES CXX_VISIBILITY_PRESET hidden)
 
 # Link the library to the main executables.
 add_executable(example example.cc trace_categories.cc)
@@ -32,7 +39,7 @@ add_executable(example_system_wide example_system_wide.cc
 add_executable(example_custom_data_source example_custom_data_source.cc)
 add_executable(example_console example_console.cc trace_categories.cc)
 
-target_link_libraries(example perfetto
+target_link_libraries(example perfetto library
                       ${CMAKE_THREAD_LIBS_INIT})
 target_link_libraries(example_system_wide perfetto
                       ${CMAKE_THREAD_LIBS_INIT})
