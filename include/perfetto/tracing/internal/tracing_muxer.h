@@ -26,6 +26,22 @@
 #include "perfetto/tracing/internal/basic_types.h"
 #include "perfetto/tracing/internal/tracing_tls.h"
 #include "perfetto/tracing/platform.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#define PERFETTO_ALWAYS_EXPORT __declspec(dllexport)
+#else
+#define PERFETTO_ALWAYS_EXPORT __attribute__((visibility("default")))
+#endif
+
+// The tracing muxer relies on process-global state to track the state of data
+// sources, trace writers, etc. It's important that there's only one instance of
+// this state per process. This macro enables a global sentinel symbol that is
+// used to check that only a single instance of Perfetto has been linked into
+// the current process.
+#define PERFETTO_USE_INSTANCE_SENTINEL()         \
+  !PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) && \
+      !PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD)
+
 namespace perfetto {
 
 class DataSourceBase;
@@ -49,7 +65,7 @@ struct DataSourceStaticState;
 // perfetto headers outside of public, this one cannot.
 class PERFETTO_EXPORT TracingMuxer {
  public:
-  static TracingMuxer* Get() { return instance_; }
+  static TracingMuxer* Get();
 
   virtual ~TracingMuxer();
 
@@ -88,6 +104,11 @@ class PERFETTO_EXPORT TracingMuxer {
   explicit TracingMuxer(Platform* platform) : platform_(platform) {}
 
   static TracingMuxer* instance_;
+#if PERFETTO_USE_INSTANCE_SENTINEL()
+  // This symbol is always exported globally to make sure there is ever only one
+  // instance of it in the current process.
+  static PERFETTO_ALWAYS_EXPORT TracingMuxer* instance_sentinel_;
+#endif
   Platform* const platform_ = nullptr;
 
   // Incremented every time a data source is destroyed. See tracing_tls.h.

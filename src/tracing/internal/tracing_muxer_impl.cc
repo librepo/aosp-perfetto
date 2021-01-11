@@ -623,6 +623,11 @@ void TracingMuxerImpl::TracingSessionImpl::QueryServiceState(
 // static
 TracingMuxer* TracingMuxer::instance_ = nullptr;
 
+#if PERFETTO_USE_INSTANCE_SENTINEL()
+// static
+TracingMuxer* TracingMuxer::instance_sentinel_ = nullptr;
+#endif
+
 // This is called by perfetto::Tracing::Initialize().
 // Can be called on any thread. Typically, but not necessarily, that will be
 // the embedder's main thread.
@@ -1467,9 +1472,28 @@ void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
   if (instance_)
     PERFETTO_FATAL("Tracing already initialized");
   instance_ = new TracingMuxerImpl(args);
+#if PERFETTO_USE_INSTANCE_SENTINEL()
+  instance_sentinel_ = instance_;
+#endif
 }
 
 TracingMuxer::~TracingMuxer() = default;
+
+// static
+TracingMuxer* TracingMuxer::Get() {
+  if (PERFETTO_LIKELY(instance_))
+    return instance_;
+#if PERFETTO_USE_INSTANCE_SENTINEL()
+  // If |instance_| wasn't initialized but the global sentinel was, there must
+  // be more than one instance of Perfetto in play.
+  if (instance_sentinel_) {
+    PERFETTO_FATAL(
+        "Multiple copies of Perfetto detected in one process! Make sure you "
+        "are only linking to Perfetto once");
+  }
+#endif
+  PERFETTO_FATAL("Tracing not initialized");
+}
 
 static_assert(std::is_same<internal::BufferId, BufferID>::value,
               "public's BufferId and tracing/core's BufferID diverged");
