@@ -51,6 +51,24 @@
       "message": "The way to handle this is as follows:\n1. Cherry pick this change onto internal master and put it in the same topic as the SF change\n2. Land that change\n3. Add a Merged-In clause on this change which will conflicts when this is merged back into internal master.",
       "revId": "c53fa2b93962e6b6a3490bb80e320147b3e12f34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d63c305_1fb57f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-11T19:46:11Z",
+      "side": 1,
+      "message": "+1, what Lalit said. Be careful with the Merged-In (don\u0027t typo the commit id) otherwise you will doom yourself to days of cherry-picks and chasic automerger paths.\n\n\u003e  The file doesn\u0027t even exist in aosp.\n\nYeah but TH on aosp checks that the CL merges cleanly internally\n\nYou cannot just force-push this, it will break the aosp-\u003einternal automerger.\n\nAnd this is why everything should be done in aosp. Cases like this are a dance of CLs.",
+      "parentUuid": "d7e8f7ea_e9aecc95",
+      "revId": "c53fa2b93962e6b6a3490bb80e320147b3e12f34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
