@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9674008e_9cf8f274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-11T18:24:06Z",
+      "side": 1,
+      "message": "This is something of an RFC to see if you have better ideas :) I was hoping we could figure out something like this to make it more obvious when you\u0027ve messed up linking Perfetto. It seems to happen a lot with tests where the harness and the production code both pull in Perfetto.",
+      "revId": "1932c5c43ab442edaf664c890ad8bd867d22d2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
