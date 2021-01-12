@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007205425",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1535493?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d5266653_85e31d5c",
+        "filename": "src/profiling/common/unwind_support.cc.orig",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-12T01:53:45Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "9bdf038b13bac8aee239d087b0134d2ffe02a4df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
