@@ -33,6 +33,24 @@
       "message": "Uh I am a little bit confused, what\u0027s the scenario here?\nHow would you end up in a state where instance_ is not set but the sentinel is (or viceversa)?\nI mean seems that the thing you are trying to detect iis not detectable (at lest this way?)?\nIn my mind:\n1. If you link two copies of the same static lib (or amalgamated .cc) in the same linker unit (exe or .so) the linker will fail with bazilion \"duplicate definition\" errors\n2. If you load two .so()s in the same executable, and each of them has a static copy of the cilent ilb, it should be fine because the client lib symbols should not be exported.\n\n",
       "revId": "1932c5c43ab442edaf664c890ad8bd867d22d2d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7213fbd_4803644d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-12T11:03:19Z",
+      "side": 1,
+      "message": "Whoops, forgot to link to the test CL which shows the scenario (and checks that the mechanism works): https://android-review.googlesource.com/c/platform/external/perfetto/+/1546514\n\nAnd yes, your scenario #2 is what I\u0027m thinking about here: you have two libraries (e.g., libproduction.so and libtest.so), both of which end up pulling in a static copy of Perfetto with -fvisibility\u003dhidden. Because the symbols are hidden, the linker doesn\u0027t complain about anything. What happens instead is you enable tracing in libtest.so and either get no trace events or a very hard-to-debug crash in libproduction.so, because the copies are different.\n\nI ran into this a couple times when adding Perfetto into V8, and a couple of other teams have stumbled on it (check the \"No instances from Traits::GetActiveInstances()\" thread for the latest instance), so I was thinking it\u0027d be good to detect this somehow. Ideally there\u0027d be a way to make the linker fail outright, but I couldn\u0027t come up with a way to do that yet.\n\nWDYT, can you think of a better way?",
+      "parentUuid": "6ca65064_aab8c3a7",
+      "revId": "1932c5c43ab442edaf664c890ad8bd867d22d2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
