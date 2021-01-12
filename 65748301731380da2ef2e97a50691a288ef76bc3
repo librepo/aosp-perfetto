@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47afbe9_5788ca90",
+        "filename": "src/trace_processor/dynamic/thread_state_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-12T12:42:54Z",
+      "side": 1,
+      "message": "I\u0027m confused, if you have to do this for id don\u0027t you have to do it for the other columns?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "65748301731380da2ef2e97a50691a288ef76bc3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
