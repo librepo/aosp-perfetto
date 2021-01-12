@@ -88,6 +88,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aabe9ab_633cf220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-12T12:59:44Z",
+      "side": 1,
+      "message": "Looks good % Eric\u0027s comments! I had one overall question about the interaction of WriteIntoTrace() with strongly typed arguments, but maybe that\u0027s more appropriate in the follow-up patch(es).",
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec327f8d_b7f0d9b9",
@@ -330,6 +347,52 @@
         "startChar": 3,
         "endLine": 101,
         "endChar": 43
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a12d5e_36020804",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-12T12:59:44Z",
+      "side": 1,
+      "message": "This is really cool! Have you thought about how |foo| could write a strongly typed TrackEvent field using this same pattern? Should we expose the underlying TrackEvent through TracedValueWriter somehow, or should we have another overload of WriteIntoTrace that is given another type of parameter (maybe just a track event context)? WDYT?",
+      "range": {
+        "startLine": 101,
+        "startChar": 38,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43db5fd0_1e06a0e9",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-12T12:59:44Z",
+      "side": 1,
+      "message": "It might be good to have a nested example here or above.",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 39
       },
       "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
