@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350f70bc_3805a1e2",
+        "filename": "src/profiling/memory/sampler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-01-12T18:37:22Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 29
+      },
+      "revId": "808e81877595cd55cfb8985d7a1b656f15bf28c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
