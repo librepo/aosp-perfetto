@@ -122,6 +122,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce8c740_1c3b7ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T16:38:14Z",
+      "side": 1,
+      "message": "had some offline chat (+ added notes).\nI think in summary this is great %:\n1. Pulling Dict and Array up, so Value, Dict and Array are on the same level\n2. Call them in some consistent way (ValueWriter, DictWriter, ArrayWriter or something along these lines) as this is not that dissimilar from base::Value and similar.",
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b0e55d8_0f4f248a",
