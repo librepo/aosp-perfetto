@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "117511de_1e498225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-12T09:16:42Z",
+      "side": 1,
+      "message": "Nice, looking forward to this! 😊",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58df7290_fa8881f4",
@@ -54,6 +71,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53d09472_96a826a8",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-12T09:16:42Z",
+      "side": 1,
+      "message": "Does this work for you? I\u0027m not seeing the tooltips on hover 😞",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e929c99c_b37f707c",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 4
@@ -65,6 +105,75 @@
       "writtenOn": "2021-01-11T19:37:52Z",
       "side": 1,
       "message": "why favourite slices? and not stared slices?\n\nif we want to keep favourite should it be \"favourited slices\"?",
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c455c1_7ea250b2",
+        "filename": "ui/src/frontend/starred_slices_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-12T09:16:42Z",
+      "side": 1,
+      "message": "dunno about other people\u0027s preferences -- I\u0027d probably move this to the front as the first column",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de977acb_04a49d8b",
+        "filename": "ui/src/frontend/starred_slices_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-12T09:16:42Z",
+      "side": 1,
+      "message": "Wondering if we should give some of these fixed/max widths -- particularly:\n - the unstar button column, so the buttons don\u0027t move around after unstarring a slice\n - the args column, so it doesn\u0027t shrink all the other columns when there are a ton of args (maybe the args length should also be bounded with ellipsis?)",
+      "range": {
+        "startLine": 26,
+        "startChar": 21,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932c90e8_badc04e2",
+        "filename": "ui/src/frontend/starred_slices_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-12T09:16:42Z",
+      "side": 1,
+      "message": "maybe also a tooltip for this one, if that works?",
+      "range": {
+        "startLine": 72,
+        "startChar": 21,
+        "endLine": 72,
+        "endChar": 22
+      },
       "revId": "1584d05bd396a889d0dce07d2066c65c9f491b81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
