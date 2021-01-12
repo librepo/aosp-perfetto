@@ -22,6 +22,30 @@
       },
       "revId": "b7dc1401b2ee6d6d53be7f55e30eccfd3526117f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5454fb2_5e157294",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1562839
+      },
+      "writtenOn": "2021-01-12T21:41:19Z",
+      "side": 1,
+      "message": "I don\u0027t think it would change the behavior since the mapinfo gets destroyed at the end of the scope, although i agree the code you shared makes it more obvious that we don\u0027t intend to modify the incoming MapInfo, so i refactored as you suggested.",
+      "parentUuid": "4c3797dd_f2ccca6a",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "b7dc1401b2ee6d6d53be7f55e30eccfd3526117f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
