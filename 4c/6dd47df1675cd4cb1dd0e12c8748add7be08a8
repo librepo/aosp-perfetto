@@ -1,0 +1,8 @@
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Ryan Savitski <rsavitski@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Tue, 12 Jan 2021 11:40:18 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1536299
+Project: platform/external/perfetto
+Branch: refs/heads/master
