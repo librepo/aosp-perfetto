@@ -102,6 +102,13 @@ class Client {
   ~Client();
 
   const ClientConfiguration& client_config() { return client_config_; }
+  size_t adaptive_sampling_shmem_threshold() {
+    return client_config_.adaptive_sampling_shmem_threshold;
+  }
+  size_t adaptive_sampling_max_sampling_interval_bytes() {
+    return client_config_.adaptive_sampling_max_sampling_interval_bytes;
+  }
+  size_t write_avail() { return shmem_.write_avail(); }
 
   bool IsConnected();
 
