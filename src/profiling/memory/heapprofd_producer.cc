@@ -125,6 +125,10 @@ bool HeapprofdConfigToClientConfiguration(
   cli_config->block_client_timeout_us =
       heapprofd_config.block_client_timeout_us();
   cli_config->all_heaps = heapprofd_config.all_heaps();
+  cli_config->adaptive_sampling_shmem_threshold =
+      heapprofd_config.adaptive_sampling_shmem_threshold();
+  cli_config->adaptive_sampling_max_sampling_interval_bytes =
+      heapprofd_config.adaptive_sampling_max_sampling_interval_bytes();
   size_t n = 0;
   std::vector<std::string> heaps = heapprofd_config.heaps();
   std::vector<uint64_t> heap_intervals =
