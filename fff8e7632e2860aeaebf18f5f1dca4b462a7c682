@@ -46,6 +46,30 @@
       },
       "revId": "fff8e7632e2860aeaebf18f5f1dca4b462a7c682",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e985adb0_9b92e66b",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:26:50Z",
+      "side": 0,
+      "message": "as per our chat offline, IIUC we should rather ELOG in the cases where today we are likely crash (which I think it\u0027s RegisterDataSource and Tracing.Start) instead of adding an extra cost everywhere.\nMaybe we can:\n1. Have an inline GetMaybeNull() that we use in the fastpaths where we dont\u0027 crash, because we are guarded by the instance check.\n2. Have a non-inline Get() which does the FATAL in the other places where we would instead crash with a null pointer exception.\n\nWDYT?",
+      "parentUuid": "1cb96be7_74fbc647",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 50
+      },
+      "revId": "fff8e7632e2860aeaebf18f5f1dca4b462a7c682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
