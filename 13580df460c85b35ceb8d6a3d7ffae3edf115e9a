@@ -105,6 +105,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbb78ad_4241c818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "Nice. I really like how it composes, %1 thing: the nested_context_ / NestedValue, which seems a bit awakard.\nI understand that is not your \"invention\" but comes from some arguable design decision we did in the DebugAnnotation proto. Can we fix that (somewhat staying binary compatible) instead of propagating the awkwardness forward?",
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0e55d8_0f4f248a",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "doesn\u0027t seem used. Plz can we avoid streams (fine in tests)? They are soo binary size unfriendly",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec327f8d_b7f0d9b9",
@@ -377,6 +417,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3af90407_e7e3ff8a",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "WriteI64 / U64?\nMost times have seen something like that I have later seen people needing to add explicit U32 / I32 afterward for various reasons.\nMight be better to start explicit now, rather than later ending up with something like \"now we need a WriterShorterInteger\" 😊",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6c0cb1_601a22f2",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "similarly WriteU64",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43db5fd0_1e06a0e9",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
@@ -417,6 +503,46 @@
         "endLine": 196,
         "endChar": 79
       },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7f26bb_bfe6b574",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "this will fail on the autoroller for the same reasons I had to introduce aosp/1545527 (cl description says it all)\n\nFor now exclude from build_from_chromium ad add a link to the same TODO.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 21
+      },
+      "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba06dbb_048d3647",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-12T14:52:45Z",
+      "side": 1,
+      "message": "wrong copyright header 😊",
       "revId": "13580df460c85b35ceb8d6a3d7ffae3edf115e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
