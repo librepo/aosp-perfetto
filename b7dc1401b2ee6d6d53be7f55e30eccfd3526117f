@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3797dd_f2ccca6a",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2021-01-12T20:49:09Z",
+      "side": 1,
+      "message": "Previous version did not change mapinfo.flags. If the goal not to change the previous behavior you need to do this:\n\nuint16_t flags \u003d  mapinfo.flags;\nif (strncmp(mapinfo.name.c_str(), \"/dev/\", 5) \u003d\u003d 0 \u0026\u0026\n    strncmp(mapinfo.name.c_str() + 5, \"ashmem/\", 7) !\u003d 0) {\n  flags |\u003d unwindstack::MAPS_FLAGS_DEVICE_MAP;\n}\nmaps_.emplace_back(new unwindstack::MapInfo(\n            ...,\n            flags, mapinfo.name));",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 62
+      },
+      "revId": "b7dc1401b2ee6d6d53be7f55e30eccfd3526117f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
