@@ -319,7 +319,7 @@ export class TraceController extends Controller<States> {
         upid from heap_profile_allocation
         union
         select distinct(graph_sample_ts) as ts, 'graph' as type, upid from
-        heap_graph_object) order by ts limit 1`;
+        heap_graph_object) order by ts asc limit 1`;
     const profile = await assertExists(this.engine).query(query);
     if (profile.numRecords !== 1) return;
     const ts = profile.columns[0].longValues![0];
