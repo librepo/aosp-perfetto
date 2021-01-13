@@ -6269,7 +6269,154 @@ message ChromeMojoEventInfo {
   optional string watcher_notify_interface_tag = 1;
 }
 
+// Identifies a mojo message in Chrome. Mojo is the inter process communication
+// interface used in Chrome.
+message ChromeMojoMessageId {
+  // A compile time constant defined in the generated mojo file that refers to
+  // the mojo interface name. This remains constant across versions and depends
+  // only on the interface name in code.
+  optional string mojo_interface_name = 1;
+  // A compile time constant identifier unique to each mojo message within the
+  // interface. This ID can change between version for the same message, and
+  // there is currently no mapping between the ID to the message function in
+  // code. It is possible to find the function by looking at the buildbot
+  // artifacts.
+  optional uint32 mojo_message_name = 2;
+}
+
+message ChromeMojoUnguessableToken {
+  optional uint64 high = 1;
+  optional uint64 low = 2;
+}
+
 // End of protos/perfetto/trace/track_event/chrome_mojo_event_info.proto
+
+// Begin of protos/perfetto/trace/track_event/chrome_render_frame_host_info.proto
+
+message ChromeRenderFrameHostInfo {
+  // Defines different states the RenderFrameHost can be in during its lifetime
+  // i.e., from point of creation to deletion.
+  // See chromium:src/content/browser/renderer_host/render_frame_host_impl.h.
+  enum LifecycleState {
+    LIFECYCLE_UNKNOWN = 0;
+    LIFECYCLE_SPECULATIVE = 1;
+    LIFECYCLE_ACTIVE = 2;
+    LIFECYCLE_IN_BACK_FORWARD_CACHE = 3;
+    LIFECYCLE_RUNNING_UNLOAD_HANDLERS = 4;
+    LIFECYCLE_READY_TO_BE_DELETED = 5;
+  }
+
+  message FrameTreeNode {
+    // The render frame node ID that the current execution context is related
+    // to.
+    optional int64 node_id = 1;
+
+    // The URL spec of the current frame, best effort canonicalization of the
+    // URL.
+    optional string origin = 2;
+    optional string url = 3;
+
+    optional int32 render_frame_id = 4;
+    // Pid of the renderer process.
+    optional int64 process_id = 5;
+
+    optional LifecycleState current_lifecycle_state = 6;
+
+    // Unique ID that represents the SiteInstance, within the current session.
+    // SiteInstance is group of documents/workers that belong to same renderer
+    // process.
+    optional int32 site_instance_id = 8;
+    // Unique ID for the BrowsingInstance within the current session (i.e.,
+    // group of related browsing contexts as in HTML5 spec).
+    optional int32 browsing_instance_id = 9;
+  }
+  optional FrameTreeNode frame_tree_node = 1;
+
+  // Network error code, set when the page load fails.
+  optional uint32 failed_load_net_error_code = 2;
+
+  // A bitmask of typed of JS bindings, with values defined in
+  // chromium:src/content/public/common/bindings_policy.h.
+  optional uint32 bindings_flags = 3;
+
+  // Length of the name of the frame, recorded when window.name is changed.
+  optional uint32 name_length = 4;
+
+  // Whether back forward cache can store the document result.
+  optional bool bf_cache_can_store_document = 5;
+  optional string bf_cache_can_store_reason = 6;
+
+  // List of parent frame tree nodes, starting from the immediate parent first.
+  repeated FrameTreeNode parents = 7;
+
+  // New lifecycle state, recorded when the state is changed.
+  optional LifecycleState new_lifecycle_state = 8;
+
+  message DidCommitProvisionalLoadParams {
+    optional string debug_process_lock = 1;
+    optional int32 item_sequence_number = 2;
+    optional int32 document_sequence_number = 3;
+    optional string url = 4;
+    optional string base_url = 5;
+    optional int32 transition = 6;
+    optional string referrer_url = 7;
+    optional int32 referrer_policy = 9;
+    optional bool should_update_history = 10;
+    optional string contents_mime_type = 11;
+    optional bool intended_as_new_entry = 12;
+    optional bool did_create_new_entry = 13;
+    optional bool should_replace_current_entry = 14;
+    optional string method = 15;
+    optional int32 post_id = 16;
+    optional int32 http_status_code = 17;
+    optional bool url_is_unreachable = 18;
+    optional string original_request_url = 19;
+    optional bool is_overriding_user_agent = 20;
+    optional bool history_list_was_cleared = 21;
+    optional string origin = 22;
+    optional bool has_potentially_trustworthy_unique_origin = 23;
+    optional int32 request_id = 24;
+    optional ChromeMojoUnguessableToken navigation_token = 25;
+    optional ChromeMojoUnguessableToken embedding_token = 26;
+  }
+  optional DidCommitProvisionalLoadParams did_commit_provisional_load_params =
+      9;
+
+  optional int32 content_subresource_filter_activation_state = 10;
+
+  // Manifest URL recoded when it is changed for web contents.
+  optional string manifest_url = 11;
+
+  optional int32 main_frame_widget_route_id = 12;
+}
+
+message ChromeNavigationRequest {
+  optional int32 navigation_id = 1;
+  optional int32 frame_tree_node = 2;
+  optional string url = 3;
+  optional bool browser_initiated = 4;
+  optional bool browsing_instance_id = 5;
+  optional bool from_begin_navigation = 6;
+  optional bool is_for_commit = 7;
+  optional int32 reload_type = 8;
+  optional int32 navigation_type = 9;
+  optional int32 state = 10;
+
+  optional ChromeRenderFrameHostInfo rfh_restored_from_back_forward_cache = 11;
+  optional ChromeRenderFrameHostInfo rfh_info = 12;
+  optional bool bf_cached = 13;
+}
+
+message ChromeRenderFrameInfo {
+  optional int32 routing_id = 1;
+  optional int32 parent_routing_id = 2;
+  optional int32 child_routing_id = 3;
+  optional string url = 4;
+  optional int32 navigation_type = 5;
+  optional int32 frame_save_status = 6;
+}
+
+// End of protos/perfetto/trace/track_event/chrome_render_frame_host_info.proto
 
 // Begin of protos/perfetto/trace/track_event/chrome_renderer_scheduler_state.proto
 
@@ -6396,7 +6543,7 @@ message TaskExecution {
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 13 (up to 15). Next id: 43.
+// Next reserved id: 13 (up to 15). Next id: 47.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -6530,6 +6677,10 @@ message TrackEvent {
   optional ChromeApplicationStateInfo chrome_application_state_info = 39;
   optional ChromeRendererSchedulerState chrome_renderer_scheduler_state = 40;
   optional ChromeWindowHandleEventInfo chrome_window_handle_event_info = 41;
+  optional ChromeMojoMessageId chrome_mojo_message_id = 43;
+  optional ChromeRenderFrameHostInfo chrome_render_frame_host_info = 44;
+  optional ChromeRenderFrameInfo chrome_render_frame_info = 45;
+  optional ChromeNavigationRequest chrome_navigation_request = 46;
 
   // This field is used only if the source location represents the function that
   // executes during this event.
