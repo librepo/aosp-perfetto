@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f757561a_ccd15f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:02:16Z",
+      "side": 1,
+      "message": "Nice, thanks for updating this.\nLGTM from my side assuming there are no pending comments from Eric/Sami (didn\u0027t check)",
+      "revId": "f49c4fefe6073b9c1c8701975d0ce3fa2ef2d180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
