@@ -102,6 +102,30 @@
       },
       "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4315f9_27221a0a",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-13T13:26:50Z",
+      "side": 1,
+      "message": "I don\u0027t think that ASAN would help in this situation:\n\nauto outer \u003d std::move(context).WriteDictionary();\nauto inner \u003d outer-\u003eAddDictionary(\"inner\");\nouter-\u003eAdd(\"key\", value);\n\nI agree that it\u0027s a bit unwieldy, but I don\u0027t think that it matters as the number of folks using this code is going to be orders of magnitude higher than number of folks using the API.",
+      "parentUuid": "954d79b2_586e2318",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
