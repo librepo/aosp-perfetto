@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b026c2e_3c847718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-13T13:06:51Z",
+      "side": 1,
+      "message": "PTAL — this is the easy part of the template resolution stuff, so it should be fairly straightforward as well.",
+      "revId": "5ca3c79a0230982db0be1ef6e22f96542dbef7ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
