@@ -85,13 +85,21 @@ class PERFETTO_EXPORT TracingMuxer {
                                    InterceptorBase::TracePacketCallback) = 0;
 
  protected:
-  explicit TracingMuxer(Platform* platform) : platform_(platform) {}
+  explicit TracingMuxer(Platform* platform)
+      : platform_(platform), generation_{} {}
+
+  enum class FakeMuxer { kTrue };
+  TracingMuxer(FakeMuxer, Platform* platform) : platform_(platform) {}
 
   static TracingMuxer* instance_;
   Platform* const platform_ = nullptr;
 
-  // Incremented every time a data source is destroyed. See tracing_tls.h.
-  std::atomic<uint32_t> generation_{};
+  // This union enables trivial construction of the muxer for TracingMuxerFake.
+  union {
+    // Incremented every time a data source is destroyed. See tracing_tls.h.
+    std::atomic<uint32_t> generation_;
+    uint32_t unused_{};
+  };
 };
 
 }  // namespace internal
