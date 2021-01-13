@@ -16,6 +16,92 @@
       "message": "This is a more technical patch, adding a bunch of DCHECKs, should be rather straightforward, PTAL.\n\nQuick question for you folks – do we enable dchecks in perfetto when building perfetto with chromium and Chromium\u0027s dchecks are enabled? If the answer is no, WDYT about doing it?",
       "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "756bb4df_deac6518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:11:22Z",
+      "side": 1,
+      "message": "Really not a fan of code diverging so much between debug and release.\n",
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a480d03a_dab36aa3",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:11:22Z",
+      "side": 1,
+      "message": "not a fan of this, too hard to maintain and too easy to diverge.\nCan you have:\n1. an always inlined ctor\n2. such ctor calls a DcheckStuff()\n3. DcheckStuff() is declared as:\n#if DCHECK_IS_ON\n  DcheckStuff();  // Impl in the .cc file\n#else\n  DcheckStuff() {}\n#endif",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a61426_b9cd572a",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:11:22Z",
+      "side": 1,
+      "message": "why this is done only on debug builds?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954d79b2_586e2318",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:11:22Z",
+      "side": 1,
+      "message": "this seems really overkill for the sake of some checks.\nEither you figure out something more minimal, or remove it and let Asan do this job in asan bots.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
