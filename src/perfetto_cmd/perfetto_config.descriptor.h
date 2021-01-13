@@ -27,7 +27,7 @@
 // SHA1(tools/gen_binary_descriptors)
 // 70978e4b6e0d773dd222715b1c7e74c25d344da0
 // SHA1(protos/perfetto/config/perfetto_config.proto)
-// e1a3a62626d7913d8cd34472458da738004a8592
+// 9f461d3ca95f6834d2243029f4cf53721a1804e2
 
 // This is the proto PerfettoConfig encoded as a ProtoFileDescriptor to allow
 // for reflection without libprotobuf full/non-lite protos.
