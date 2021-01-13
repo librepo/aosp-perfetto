@@ -19,9 +19,11 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
+#include "perfetto/base/template_util.h"
 #include "perfetto/tracing/traced_value_forward.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
+#include <sstream>
 #include <type_traits>
 #include <utility>
 
@@ -273,7 +275,74 @@ class TracedDictionary {
 #endif  // PERFETTO_DCHECK_IS_ON()
 };
 
+// Forward-declare write support checker to allow it to be used when matching.
+template <class T, class ResultType = void, class = void>
+struct check_write_support;
+
 namespace internal {
+
+// SFINAE helpers for finding a right overload to convert a given class to
+// trace-friendly form.
+
+constexpr int kMaxWriteImplPriority = 5;
+
+// If T has WriteIntoTrace member function, call it.
+template <typename T>
+decltype(std::declval<T>().WriteIntoTrace(std::declval<TracedValue>()), void())
+WriteImpl(base::priority_tag<5>, TracedValue context, T&& value) {
+  value.WriteIntoTrace(std::move(context));
+}
+
+// If perfetto::TraceFormatTraits<T>::WriteIntoTrace(T&, TracedValue) is
+// available, use it.
+template <typename T>
+decltype(
+    TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::WriteIntoTrace(
+        std::declval<TracedValue>(),
+        std::declval<T>()),
+    void())
+WriteImpl(base::priority_tag<4>, TracedValue context, T&& value) {
+  TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::WriteIntoTrace(
+      std::move(context), std::forward<T>(value));
+}
+
+// If T has operator(), which takes TracedValue, use it.
+// Very useful for lambda resolutions.
+template <typename T>
+decltype(std::declval<T>()(std::declval<TracedValue>()), void())
+WriteImpl(base::priority_tag<3>, TracedValue context, T&& value) {
+  std::forward<T>(value)(std::move(context));
+}
+
+// If T is a container with tracing support, use it.
+template <typename T>
+typename std::enable_if<check_write_support<base::remove_cvref_t<
+    base::decay_t<decltype(*std::begin(std::declval<T>()))>>>::value>::type
+WriteImpl(base::priority_tag<2>, TracedValue context, const T& value) {
+  auto array = std::move(context).WriteArray();
+  for (const auto& item : value) {
+    array.Append(item);
+  }
+}
+
+// Use |T::operator<<| if applicable.
+//
+// However, do not use it for std::unique_ptr, which uses it to output raw value
+// of a pointer, which is most often is not the right thing to do. In rare cases
+// when a raw value of the pointer is needed, users should
+// explicitly convert the pointer to void* before passing to TRACE_EVENT or
+// DictionaryScope::Add or ArrayScope::Append to prevent accidental loss of data
+// for classes which do not support being written into a trace.
+template <typename T>
+decltype(operator<<(std::declval<std::ostream&>(), std::declval<T>()),
+         std::declval<typename std::enable_if<
+             !base::is_specialization<T, std::unique_ptr>::value>::type>(),
+         void())
+WriteImpl(base::priority_tag<1>, TracedValue context, T&& value) {
+  std::stringstream ss;
+  ss << value;
+  std::move(context).WriteString(ss.str());
+}
 
 // std::underlying_type can't be used with non-enum types, so we need this
 // indirection.
@@ -287,19 +356,97 @@ struct safe_underlying_type<T, false> {
   using type = T;
 };
 
-template <typename T>
-struct inner_type {
-  using type = typename std::remove_cv<
-      typename std::remove_reference<typename std::decay<T>::type>::type>::type;
-};
-
 }  // namespace internal
 
 template <class T>
+struct has_write_support;
+
+template <class T>
 void Write(TracedValue writer, T&& value) {
-  TraceFormatTraits<typename internal::inner_type<T>::type>::WriteIntoTrace(
-      std::move(writer), std::forward<T>(value));
+  static_assert(has_write_support<T>::value, R"(
+The provided type (passed to TRACE_EVENT argument / TracedArray::Append /
+ArrayScope::Append) does not support being written in a trace format.
+
+Please use one of these two ways to specify how a given object should be written
+into a trace:
+- Define `T::WriteIntoTrace(perfetto::TracedValue) const` method.
+  Note: const is optional, but strongly recommended: otherwise Write() will
+  fail when called on a const T&. If you have defined this method and this
+assert fails for you, that's probably the reason.
+- Override `::perfetto::TraceFormatTraits<T>` struct and define
+  `static void WriteIntoTrace(perfetto::TracedValue, const T& value)` in it.
+Similar to above, const reference is optional, but recommended. Another common
+mistake is to forget to mark `WriteIntoTrace` method as static.
+
+Write() also supports a few composite types (for example, iterables), however
+they are supported only when the underlying type(s) can be written into a trace.
+
+Before adding your own converter, ensure that one doesn't exist already and just
+wasn't included by the given translation unit. Perfetto contains
+perfetto/tracing/standard_trace_converters.h with support for a few STL types
+like maps and std::bitmap, it's possible that your project also has one.
+  )");
+  // Should be kept in sync with check_write_support_t!
+  internal::WriteImpl(base::priority_tag<internal::kMaxWriteImplPriority>(),
+                      std::move(writer), std::forward<T>(value));
 }
+
+template <class T>
+typename std::enable_if<has_write_support<T>::value>::type
+WriteWithFallback(TracedValue writer, T&& value, std::string) {
+  Write(std::move(writer), std::forward<T>(value));
+}
+
+template <class T>
+typename std::enable_if<!has_write_support<T>::value>::type
+WriteWithFallback(TracedValue writer, T&&, std::string fallback) {
+  std::move(writer).WriteString(fallback);
+}
+
+// Helper macros to determine if a given type has perfetto::Write support.
+// These macros will fail to resolve if the class does not have it support,
+// so they are useful in SFINAE and in producing helpful compiler results.
+template <class T, class Result = void>
+using check_write_support_t = decltype(
+    internal::WriteImpl(
+        std::declval<base::priority_tag<internal::kMaxWriteImplPriority>>(),
+        std::declval<TracedValue>(),
+        std::declval<T>()),
+    std::declval<Result>());
+
+template <class T, class Result>
+struct check_write_support<T, Result, check_write_support_t<T, Result>> {
+  static constexpr bool value = true;
+  using type = Result;
+};
+
+#if defined(__cpp_variable_templates)
+template <class T>
+constexpr bool check_write_support_v =
+    std::is_same<check_write_support_t<T, void>, void>::value;
+#endif
+
+// Helper class to check if a given type has perfetto::Write support.
+// This template will always resolve (with |value| being set to either true or
+// false depending on presence of the support, so this macro is useful in the
+// situation when you want to e.g. OR the result with some other conditions.
+//
+// In this case, compiler will not give you the full deduction chain, so, for
+// example, use check_write_support_v for writing positive static_asserts and
+// has_write_support for writing negative.
+template <class T>
+struct has_write_support {
+  struct Yes {};
+  struct No {};
+
+  template <typename V>
+  static Yes check(check_write_support_t<V, int>);
+  template <typename V>
+  static No check(char);
+
+ public:
+  static constexpr bool value = std::is_same<Yes, decltype(check<T>(0))>::value;
+};
 
 // WriteIntoTrace implementations for primitive types.
 
@@ -388,7 +535,7 @@ struct TraceFormatTraits<void*> {
 };
 
 template <class T>
-struct TraceFormatTraits<std::unique_ptr<T>> {
+struct TraceFormatTraits<std::unique_ptr<T>, check_write_support_t<T*>> {
   inline static void WriteIntoTrace(TracedValue writer,
                                     const std::unique_ptr<T>& value) {
     Write(std::move(writer), value.get());
@@ -396,7 +543,7 @@ struct TraceFormatTraits<std::unique_ptr<T>> {
 };
 
 template <class T>
-struct TraceFormatTraits<T*> {
+struct TraceFormatTraits<T*, check_write_support_t<base::remove_cvref_t<T>>> {
   inline static void WriteIntoTrace(TracedValue writer, T* value) {
     if (!value) {
       std::move(writer).WritePointer(nullptr);
