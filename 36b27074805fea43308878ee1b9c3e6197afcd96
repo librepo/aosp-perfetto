@@ -126,6 +126,30 @@
       },
       "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9984016_423ed6c3",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T22:58:23Z",
+      "side": 1,
+      "message": "Oooh I see what you are trying to prevent.\n\nLine of thinking 1:\n-------------------\nMaybe given you are so good with RAII and this stuff we should have a way so this is not possible by design? Somehing like a push/pop construct?\ne.g.:\n\nauto outer \u003d std::move(context).WriteDictionary();\nauto inner \u003d std::move(outer)-\u003eAddDictionary(\"inner\");\ninner-\u003eAddKey(...)\n...\nouter \u003d std::move(inner).PopDictionary()\n\n?\n\nLine of thinking 2:\n-------------------\nWe have the same problem today with the existing TracedValue\nhttps://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/traced_value.h?q\u003df:trace.*value\u0026ss\u003dchromium\n\nBUt then I don\u0027t recall problems with them. Maybe people always got it right?\nGiven that this is mostly be used by automatic templates, maybe we don\u0027t need more than one class at all? Maybe that existing TracedValue got it right?\nMaybe the right pattern is just:\n\nauto writer \u003d TracedValue...\nwriter-\u003eBeginDictionary()\nwriter-\u003eSetKey(...)\nwriter-\u003eBeginDictionary()\nwriter-\u003eSetKey(...)\nwriter-\u003eEndDictionary()\nwriter-\u003eEndDictionary()\n...\n\nso maybe we are overdesigning all this and we need only one class in total?\n\narguments in favour?\narguments against?",
+      "parentUuid": "5c4315f9_27221a0a",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
