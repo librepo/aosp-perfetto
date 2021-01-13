@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c047bb62_d02a7adc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T14:17:28Z",
+      "side": 1,
+      "message": "Alright, new approach like we discussed: have a fake muxer/platform that fails with a helpful error when used. PTAL.\n\n(Man, C++ does not make it easy to have a static global object with virtual methods without adding any global constructors or exit-time destructors :P)",
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
