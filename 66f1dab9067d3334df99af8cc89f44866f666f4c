@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a01ff6_9b8cba1e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T10:36:11Z",
+      "side": 1,
+      "message": "can we avoid this overload and just pass -\u003econfig to the callsite. Imho hurts readability (one extra hop, extra lines) for little reasons.",
+      "range": {
+        "startLine": 2983,
+        "startChar": 0,
+        "endLine": 2987,
+        "endChar": 0
+      },
+      "revId": "66f1dab9067d3334df99af8cc89f44866f666f4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
