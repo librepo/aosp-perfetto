@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef92a1f_c8acffd3",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-13T15:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c9496cf_5b8d3cd1",
+      "range": {
+        "startLine": 1244,
+        "startChar": 10,
+        "endLine": 1244,
+        "endChar": 23
+      },
+      "revId": "4bc14363a0e63d059e9ad05fa08e9a7192d47223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4406b46_3ee19a04",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-13T10:58:16Z",
       "side": 1,
       "message": "I\u0027d just do one CountAndPurgeExpired call that counts and purges the older in one loop",
+      "range": {
+        "startLine": 1246,
+        "startChar": 4,
+        "endLine": 1246,
+        "endChar": 26
+      },
+      "revId": "4bc14363a0e63d059e9ad05fa08e9a7192d47223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21148531_912f3d59",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-13T15:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4406b46_3ee19a04",
       "range": {
         "startLine": 1246,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b0a8c8_26c86908",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2957,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-13T15:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b006fd49_7fa3a956",
+      "range": {
+        "startLine": 2957,
+        "startChar": 25,
+        "endLine": 2957,
+        "endChar": 47
+      },
+      "revId": "4bc14363a0e63d059e9ad05fa08e9a7192d47223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b14df7e_9946d40d",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61c28aa_17d2df95",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-13T15:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b14df7e_9946d40d",
+      "range": {
+        "startLine": 307,
+        "startChar": 43,
+        "endLine": 307,
+        "endChar": 44
+      },
+      "revId": "4bc14363a0e63d059e9ad05fa08e9a7192d47223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef2c98e_af30c7f6",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-01-13T10:58:16Z",
       "side": 1,
       "message": "I think we can do something more efficient here. This needs to scale a lot in the longer term. \nThe way I\u0027d do this is:\nOne vector\u003cTriggerHistory\u003e (no map, no nested vector) where\nstruct TriggerHistory {\n  int64_t timestamp;  // Timestamp when it happened\n  int64_t name_hash;  // Just keep the hash of the name, assume no collisions.\n}\n\nYou don\u0027t really need any fancy sorting. Iterating linearly over a vector of 10k int64 takes ~50 us @ 3GB/s, and trigger-window operations are not super-frequent.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 66
+      },
+      "revId": "4bc14363a0e63d059e9ad05fa08e9a7192d47223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f719da_eb9f1823",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-13T15:45:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef2c98e_af30c7f6",
       "range": {
         "startLine": 639,
         "startChar": 0,
