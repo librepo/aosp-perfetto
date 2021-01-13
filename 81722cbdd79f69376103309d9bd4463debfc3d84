@@ -16,6 +16,138 @@
       "message": "Alright, new approach like we discussed: have a fake muxer/platform that fails with a helpful error when used. PTAL.\n\n(Man, C++ does not make it easy to have a static global object with virtual methods without adding any global constructors or exit-time destructors :P)",
       "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de5227b_90ded33b",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "if this just a maker, make this just an empty class and take a const ref like\nstruct FakeMuxerCtor{};\nTracingMuxer(const FakeMuxerCtor\u0026, Platform*).\nI mean if you do this, you don\u0027t need even to take a Platform pointer, you can directly initialze to FakePlatform, like\n\nFakeMuxerCtor(const FakeMuxerCtor\u0026) : platform_(TracingMuxerFake::PlatformFake::instance) ??",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b9b4f6_f27ed1bb",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "should this be constexpr?",
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1762296_03eb41bf",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "uh? isn\u0027t std::atomic\u003cint\u003e trivially ctorable?\nworst case can you leave uninitialized in the field definition and {} in the non-empty ctor?",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a57b3b_baecade2",
+        "filename": "src/tracing/internal/tracing_muxer_fake.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "really a minor nit, but this could be just in the anon namespace in the .cc file (ignore if this is the only comment)",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 52
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d38c9c0_adfc7d3f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "maybe do this in tracing_muxer_fake.cc and expose as a public static field?\nSo both fake_platform and fake_muxer live in the same .cc file",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d072df67_254eba18",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T14:31:27Z",
+      "side": 1,
+      "message": "there\u0027s a similar check in interceptor.cc which right now looks for nullptr",
+      "range": {
+        "startLine": 1471,
+        "startChar": 3,
+        "endLine": 1471,
+        "endChar": 36
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
