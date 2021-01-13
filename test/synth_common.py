@@ -16,7 +16,7 @@
 import argparse
 
 from collections import namedtuple
-from google.protobuf import descriptor, descriptor_pb2, message_factory
+from google.protobuf import descriptor, descriptor_pb2, message_factory, descriptor_pool
 
 CLONE_THREAD = 0x00010000
 CLONE_VFORK = 0x00004000
@@ -33,11 +33,12 @@ def s_to_ns(time_in_s):
 
 class Trace(object):
 
-  def __init__(self, trace, prototypes):
+  def __init__(self, trace, prototypes, pool):
     self.trace = trace
     self.prototypes = prototypes
     self.proc_map = {}
     self.proc_map[0] = 'idle_thread'
+    self.pool = pool
 
   def add_system_info(self, arch="", fingerprint=""):
     self.packet = self.trace.packet.add()
@@ -619,17 +620,48 @@ class Trace(object):
     return metadata
 
 
-def create_trace():
-  parser = argparse.ArgumentParser()
-  parser.add_argument(
-      'trace_descriptor', type=str, help='location of trace descriptor')
-  args = parser.parse_args()
+parsed_args = None
 
-  with open(args.trace_descriptor, 'rb') as t:
-    fileContent = t.read()
 
-  file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
-  file_desc_set_pb2.MergeFromString(fileContent)
+def get_args():
+  global parsed_args
+  if parsed_args is None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        'trace_descriptor', type=str, help='location of trace descriptor')
+    parser.add_argument(
+        'extension_descriptor',
+        type=str,
+        help='location of TrackEvent extension descriptor')
+    parsed_args = parser.parse_args()
+
+  return parsed_args
+
+
+def read_descriptor(file_name):
+  with open(file_name, 'rb') as f:
+    contents = f.read()
+
+  descriptor = descriptor_pb2.FileDescriptorSet()
+  descriptor.MergeFromString(contents)
+
+  return descriptor
+
+
+def create_extensions_pool():
+  args = get_args()
+  extension_descriptor = read_descriptor(args.extension_descriptor)
+
+  pool = descriptor_pool.DescriptorPool()
+  for file in extension_descriptor.file:
+    pool.Add(file)
+  return pool
+
+
+def create_trace(use_extensions=False):
+  args = get_args()
+
+  file_desc_set_pb2 = read_descriptor(args.trace_descriptor)
 
   desc_by_path = {}
   for f_desc_pb2 in file_desc_set_pb2.file:
@@ -645,7 +677,8 @@ def create_trace():
     for desc in f_desc.enum_types_by_name.values():
       desc_by_path[desc.full_name] = desc
 
-  factory = message_factory.MessageFactory()
+  pool = create_extensions_pool() if use_extensions else None
+  factory = message_factory.MessageFactory(pool)
   ProtoTrace = factory.GetPrototype(desc_by_path['perfetto.protos.Trace'])
 
   class EnumPrototype(object):
@@ -676,4 +709,4 @@ def create_trace():
       CounterDescriptor=factory.GetPrototype(
           desc_by_path['perfetto.protos.CounterDescriptor']),
   )
-  return Trace(ProtoTrace(), prototypes)
+  return Trace(ProtoTrace(), prototypes, pool)
