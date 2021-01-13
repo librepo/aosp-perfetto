@@ -150,6 +150,30 @@
       },
       "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b51dd8_ad90b050",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-13T23:11:53Z",
+      "side": 1,
+      "message": "Re 1: Yeah, I was thinking about this and the problem is that explicit tracking needs an explicit step and in 90% of cases the automatic bit works really well:\n\nclass Foo {\n  void WriteIntoTrace(TracedValue context) const {\n    auto dict \u003d std::move(context).WriteDictionary();\n    \n    dict-\u003eAdd(\"bar\", bar_);\n    \n    // Automatically closing the scope correctly.\n  }\n}\n\nclass Bar {\n  void WriteIntoTrace(TracedValue context) const {\n    auto dict \u003d std::move(context).WriteDictionary();\n    \n    dict-\u003eAdd(\"value\", 42);\n    \n    // Automatically closing the scope correctly.\n  }\n}\n\nForcing explicit scope closure doesn\u0027t add anything in this situation and just makes ergonomics worse.\n\nThe nested scopes in a single function is a bit of a specific case and I don\u0027t think that it\u0027s worth to optimise for it at the expense of the majority of the cases (so a DCHECK seems like the best solution here).\n\n\nRe 2: I do recall being bitten by this myself when adding traces for the scheduler and getting silent failures and missing data there (it\u0027s so easy to miss EndDictionary call), so my work on the TracedValueV2 was born out of desire to fix these problems with TracedValue (and overall I believe that an unwieldy interface of the base::trace_event::TracedValue is the one of the main reason why we don\u0027t have it in a lot more places).\n\nAn early attempt to improve the situation was actually to add scopes to trace_event::TracedValue [1]: https://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/traced_value.h;l\u003d152;drc\u003d9221e36e957417b1728e37290b6461718e5ffded\n\nThe current proposal is the result of the subsequent iterations on the same idea (sixth, I believe) :)",
+      "parentUuid": "d9984016_423ed6c3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
