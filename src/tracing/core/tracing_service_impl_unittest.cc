@@ -195,6 +195,10 @@ class TracingServiceImplTest : public testing::Test {
                    name.c_str());
   }
 
+  void SetTriggerWindowNs(int64_t window_ns) {
+    svc->trigger_window_ns_ = window_ns;
+  }
+
   base::TestTaskRunner task_runner;
   std::unique_ptr<TracingServiceImpl> svc;
 };
@@ -1160,6 +1164,170 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerMultipleTriggers) {
   EXPECT_THAT(
       consumer->ReadBuffers(),
       HasTriggerMode(protos::gen::TraceConfig::TriggerConfig::STOP_TRACING));
+}
+
+TEST_F(TracingServiceImplTest, SecondTriggerHitsLimit) {
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.add_data_sources()->mutable_config()->set_name("data_source");
+
+  auto* trigger_config = trace_config.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
+  trigger_config->set_trigger_timeout_ms(8.64e+7);
+
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(1);
+  trigger->set_max_per_24_h(1);
+
+  // First session.
+  {
+    std::unique_ptr<MockProducer> producer = CreateMockProducer();
+    producer->Connect(svc.get(), "mock_producer");
+    producer->RegisterDataSource("data_source");
+
+    std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+    consumer->Connect(svc.get());
+
+    consumer->EnableTracing(trace_config);
+    producer->WaitForTracingSetup();
+
+    producer->WaitForDataSourceSetup("data_source");
+    producer->WaitForDataSourceStart("data_source");
+
+    std::vector<std::string> req;
+    req.push_back("trigger_name");
+    producer->endpoint()->ActivateTriggers(req);
+
+    ASSERT_EQ(1u, tracing_session()->received_triggers.size());
+    EXPECT_EQ("trigger_name",
+              tracing_session()->received_triggers[0].trigger_name);
+
+    auto writer = producer->CreateTraceWriter("data_source");
+    producer->WaitForFlush(writer.get());
+
+    producer->WaitForDataSourceStop("data_source");
+    consumer->WaitForTracingDisabled();
+    EXPECT_THAT(
+        consumer->ReadBuffers(),
+        HasTriggerMode(protos::gen::TraceConfig::TriggerConfig::STOP_TRACING));
+  }
+
+  // Second session.
+  {
+    std::unique_ptr<MockProducer> producer = CreateMockProducer();
+    producer->Connect(svc.get(), "mock_producer");
+    producer->RegisterDataSource("data_source");
+
+    std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+    consumer->Connect(svc.get());
+
+    consumer->EnableTracing(trace_config);
+    producer->WaitForTracingSetup();
+
+    producer->WaitForDataSourceSetup("data_source");
+    producer->WaitForDataSourceStart("data_source");
+
+    std::vector<std::string> req;
+    req.push_back("trigger_name");
+    producer->endpoint()->ActivateTriggers(req);
+
+    ASSERT_EQ(0u, tracing_session()->received_triggers.size());
+
+    consumer->DisableTracing();
+    consumer->FreeBuffers();
+
+    producer->WaitForDataSourceStop("data_source");
+    consumer->WaitForTracingDisabled();
+  }
+}
+
+TEST_F(TracingServiceImplTest, SecondTriggerDoesntHitLimit) {
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.add_data_sources()->mutable_config()->set_name("data_source");
+
+  auto* trigger_config = trace_config.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
+  trigger_config->set_trigger_timeout_ms(8.64e+7);
+
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(1);
+  trigger->set_max_per_24_h(1);
+
+  // Set the trigger window size to something really small so the second
+  // session is still allowed through.
+  SetTriggerWindowNs(1);
+
+  // First session.
+  {
+    std::unique_ptr<MockProducer> producer = CreateMockProducer();
+    producer->Connect(svc.get(), "mock_producer");
+    producer->RegisterDataSource("data_source");
+
+    std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+    consumer->Connect(svc.get());
+
+    consumer->EnableTracing(trace_config);
+    producer->WaitForTracingSetup();
+
+    producer->WaitForDataSourceSetup("data_source");
+    producer->WaitForDataSourceStart("data_source");
+
+    std::vector<std::string> req;
+    req.push_back("trigger_name");
+    producer->endpoint()->ActivateTriggers(req);
+
+    ASSERT_EQ(1u, tracing_session()->received_triggers.size());
+    EXPECT_EQ("trigger_name",
+              tracing_session()->received_triggers[0].trigger_name);
+
+    auto writer = producer->CreateTraceWriter("data_source");
+    producer->WaitForFlush(writer.get());
+
+    producer->WaitForDataSourceStop("data_source");
+    consumer->WaitForTracingDisabled();
+    EXPECT_THAT(
+        consumer->ReadBuffers(),
+        HasTriggerMode(protos::gen::TraceConfig::TriggerConfig::STOP_TRACING));
+  }
+
+  // Sleep 1 micro so that we're sure that the window time would have elapsed.
+  base::SleepMicroseconds(1);
+
+  // Second session.
+  {
+    std::unique_ptr<MockProducer> producer = CreateMockProducer();
+    producer->Connect(svc.get(), "mock_producer");
+    producer->RegisterDataSource("data_source");
+
+    std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+    consumer->Connect(svc.get());
+
+    consumer->EnableTracing(trace_config);
+    producer->WaitForTracingSetup();
+
+    producer->WaitForDataSourceSetup("data_source");
+    producer->WaitForDataSourceStart("data_source");
+
+    std::vector<std::string> req;
+    req.push_back("trigger_name");
+    producer->endpoint()->ActivateTriggers(req);
+
+    ASSERT_EQ(1u, tracing_session()->received_triggers.size());
+    EXPECT_EQ("trigger_name",
+              tracing_session()->received_triggers[0].trigger_name);
+
+    auto writer = producer->CreateTraceWriter("data_source");
+    producer->WaitForFlush(writer.get());
+
+    producer->WaitForDataSourceStop("data_source");
+    consumer->WaitForTracingDisabled();
+    EXPECT_THAT(
+        consumer->ReadBuffers(),
+        HasTriggerMode(protos::gen::TraceConfig::TriggerConfig::STOP_TRACING));
+  }
 }
 
 TEST_F(TracingServiceImplTest, LockdownMode) {
