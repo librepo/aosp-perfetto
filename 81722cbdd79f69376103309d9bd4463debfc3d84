@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20652e9_da36d558",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Using a struct instead sg, done.\n\nI don\u0027t think we can reach out to get TracingMuxerFake::PlatformFake::instance from here since that would add a circular dep between this header and tracing_muxer_fake.h.",
+      "parentUuid": "3de5227b_90ded33b",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 33
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b9b4f6_f27ed1bb",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a968d28_2f7e6ddd",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Sure, can make it constexpr, but the instance itself still needs to be non-const, because all the virtual methods here are non-const too.",
+      "parentUuid": "19b9b4f6_f27ed1bb",
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1762296_03eb41bf",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-01-13T14:31:27Z",
       "side": 1,
       "message": "uh? isn\u0027t std::atomic\u003cint\u003e trivially ctorable?\nworst case can you leave uninitialized in the field definition and {} in the non-empty ctor?",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44f950d_4f332a21",
+        "filename": "include/perfetto/tracing/internal/tracing_muxer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Nope :( std::atomic\u003c\u003e is allowed to be implemented with locks, so it doesn\u0027t have a trivial constructor. There\u0027s an std::atomic::is_always_lock_free we could use to detect this, but even with that there\u0027s no way I can think of to initialize std::atomic trivially.\n\nEven without initializing generation_ in the field definition, the compiler will automatically call the default constructor on it.\n\nI thought about making generation_ static, but that\u0027d add a global initializer :\\",
+      "parentUuid": "d1762296_03eb41bf",
       "range": {
         "startLine": 97,
         "startChar": 24,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b4de73_a2aba4f4",
+        "filename": "src/tracing/internal/tracing_muxer_fake.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Ah, true, done.",
+      "parentUuid": "42a57b3b_baecade2",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 52
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d38c9c0_adfc7d3f",
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "295b79ee_eaaeda76",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d38c9c0_adfc7d3f",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d072df67_254eba18",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-01-13T14:31:27Z",
       "side": 1,
       "message": "there\u0027s a similar check in interceptor.cc which right now looks for nullptr",
+      "range": {
+        "startLine": 1471,
+        "startChar": 3,
+        "endLine": 1471,
+        "endChar": 36
+      },
+      "revId": "81722cbdd79f69376103309d9bd4463debfc3d84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5788cdab_ab8e4341",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-13T15:06:01Z",
+      "side": 1,
+      "message": "Well spotted! I think we can remove that one now. Also got rid of the equivalent one in DataSource.",
+      "parentUuid": "d072df67_254eba18",
       "range": {
         "startLine": 1471,
         "startChar": 3,
