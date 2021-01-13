@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3921b86f_b95d43c1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T11:24:05Z",
+      "side": 1,
+      "message": "imho yes, the trace can go wrong for a number of reasons, but the key thing here is stop avalanching effects.\nI\u0027d keep this.",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 21
+      },
+      "revId": "2f0fd92f8d4b9ff9dafe0a713732ca41aa488720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
