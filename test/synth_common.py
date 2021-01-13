@@ -650,9 +650,12 @@ def read_descriptor(file_name):
 
 def create_extensions_pool():
   args = get_args()
+  trace_descriptor = read_descriptor(args.trace_descriptor)
   extension_descriptor = read_descriptor(args.extension_descriptor)
 
   pool = descriptor_pool.DescriptorPool()
+  for file in trace_descriptor.file:
+    pool.Add(file)
   for file in extension_descriptor.file:
     pool.Add(file)
   return pool
@@ -679,7 +682,8 @@ def create_trace(use_extensions=False):
 
   pool = create_extensions_pool() if use_extensions else None
   factory = message_factory.MessageFactory(pool)
-  ProtoTrace = factory.GetPrototype(desc_by_path['perfetto.protos.Trace'])
+  ProtoTrace = factory.GetPrototype(
+      factory.pool.FindMessageTypeByName('perfetto.protos.Trace'))
 
   class EnumPrototype(object):
 
