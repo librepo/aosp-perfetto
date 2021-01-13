@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b44011_ceffcba3",
+        "filename": "src/android_internal/statsd_logging.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-13T13:23:33Z",
+      "side": 1,
+      "message": "can this be nullptr? should this be trigger ? trigger : \"\" ?",
+      "range": {
+        "startLine": 31,
+        "startChar": 14,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "8b8f042ee69498c72a2aa4a8f70ed5349699e9ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
