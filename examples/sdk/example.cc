@@ -22,6 +22,8 @@
 #include <fstream>
 #include <thread>
 
+extern void LibraryFunc();
+
 void InitializePerfetto() {
   perfetto::TracingInitArgs args;
   // The backends determine where trace events are recorded. For this example we
@@ -74,6 +76,7 @@ void DrawPlayer(int player_number) {
 void DrawGame() {
   // This is an example of an unscoped slice, which begins and ends at specific
   // points (instead of at the end of the current block scope).
+  LibraryFunc();
   TRACE_EVENT_BEGIN("rendering", "DrawGame");
   DrawPlayer(1);
   DrawPlayer(2);
