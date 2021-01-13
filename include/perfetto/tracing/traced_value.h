@@ -114,8 +114,13 @@ class PERFETTO_EXPORT TracedValue {
   TracedValue(const TracedValue&) = delete;
   TracedValue& operator=(const TracedValue&) = delete;
   TracedValue& operator=(TracedValue&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
   TracedValue(TracedValue&&) = default;
   ~TracedValue() = default;
+#else
+  TracedValue(TracedValue&&);
+  ~TracedValue();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   void WriteInt64(int64_t value) &&;
   void WriteUInt64(uint64_t value) &&;
@@ -150,11 +155,18 @@ class PERFETTO_EXPORT TracedValue {
   friend class TracedArray;
   friend class TracedDictionary;
 
+#if !PERFETTO_DCHECK_IS_ON()
   inline explicit TracedValue(protos::pbzero::DebugAnnotation* root_context)
       : root_context_(root_context) {}
   inline explicit TracedValue(
       protos::pbzero::DebugAnnotation::NestedValue* nested_context)
       : nested_context_(nested_context) {}
+#else
+  TracedValue(protos::pbzero::DebugAnnotation*, bool* parent_is_active);
+  TracedValue(protos::pbzero::DebugAnnotation::NestedValue*,
+              bool* parent_is_active);
+  void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   // Temporary support for perfetto::DebugAnnotation C++ class before it's going
   // to be replaced by TracedValue.
@@ -166,6 +178,11 @@ class PERFETTO_EXPORT TracedValue {
   // this duplication.
   protos::pbzero::DebugAnnotation* root_context_ = nullptr;
   protos::pbzero::DebugAnnotation::NestedValue* nested_context_ = nullptr;
+
+#if PERFETTO_DCHECK_IS_ON()
+  bool is_active_ = true;
+  bool* const parent_is_active_ = nullptr;
+#endif  // PERFETTO_DCHECK_IS_ON()
 };
 
 class TracedArray {
@@ -173,8 +190,13 @@ class TracedArray {
   TracedArray(const TracedArray&) = delete;
   TracedArray& operator=(const TracedArray&) = delete;
   TracedArray& operator=(TracedArray&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
   TracedArray(TracedArray&&) = default;
   ~TracedArray() { value_->Finalize(); }
+#else
+  TracedArray(TracedArray&&);
+  ~TracedArray();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   TracedValue AppendItem();
 
@@ -184,11 +206,22 @@ class TracedArray {
  private:
   friend class TracedValue;
 
+#if !PERFETTO_DCHECK_IS_ON()
   inline explicit TracedArray(
       protos::pbzero::DebugAnnotation::NestedValue* value)
       : value_(value) {}
+#else
+  TracedArray(protos::pbzero::DebugAnnotation::NestedValue* value,
+              bool* parent_is_active);
+  void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+  bool is_active_ = true;
+  bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
 };
 
 class TracedDictionary {
@@ -196,8 +229,13 @@ class TracedDictionary {
   TracedDictionary(const TracedDictionary&) = delete;
   TracedDictionary& operator=(const TracedDictionary&) = delete;
   TracedDictionary& operator=(TracedDictionary&&) = delete;
+#if !PERFETTO_DCHECK_IS_ON()
   TracedDictionary(TracedDictionary&&) = default;
-  ~TracedDictionary() {}
+  ~TracedDictionary() { value_->Finalize(); }
+#else
+  TracedDictionary(TracedDictionary&&);
+  ~TracedDictionary();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   TracedValue AddItem(const char* key);
 
@@ -207,11 +245,22 @@ class TracedDictionary {
  private:
   friend class TracedValue;
 
+#if !PERFETTO_DCHECK_IS_ON()
   inline explicit TracedDictionary(
       protos::pbzero::DebugAnnotation::NestedValue* value)
       : value_(value) {}
+#else
+  TracedDictionary(protos::pbzero::DebugAnnotation::NestedValue* value,
+                   bool* parent_is_active);
+  void Reset();
+#endif  // PERFETTO_DCHECK_IS_ON()
 
   protos::pbzero::DebugAnnotation::NestedValue* value_;
+
+#if PERFETTO_DCHECK_IS_ON()
+  bool is_active_ = true;
+  bool* const parent_is_active_;
+#endif  // PERFETTO_DCHECK_IS_ON()
 };
 
 }  // namespace perfetto
