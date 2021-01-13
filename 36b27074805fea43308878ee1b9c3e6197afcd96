@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d955e193_cc598490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-13T12:52:12Z",
+      "side": 1,
+      "message": "This is a more technical patch, adding a bunch of DCHECKs, should be rather straightforward, PTAL.\n\nQuick question for you folks – do we enable dchecks in perfetto when building perfetto with chromium and Chromium\u0027s dchecks are enabled? If the answer is no, WDYT about doing it?",
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
