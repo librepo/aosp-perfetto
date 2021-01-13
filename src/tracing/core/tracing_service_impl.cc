@@ -1285,7 +1285,13 @@ void TracingServiceImpl::ActivateTriggers(
   PERFETTO_DCHECK_THREAD(thread_checker_);
   auto* producer = GetProducer(producer_id);
   PERFETTO_DCHECK(producer);
+
+  int64_t now_ns = base::GetBootTimeNs().count();
   for (const auto& trigger_name : triggers) {
+    size_t count_in_window =
+        PurgeExpiredAndCountTriggerInWindow(trigger_name, now_ns);
+
+    bool trigger_applied = false;
     for (auto& id_and_tracing_session : tracing_sessions_) {
       auto& tracing_session = id_and_tracing_session.second;
       TracingSessionID tsid = id_and_tracing_session.first;
@@ -1309,11 +1315,18 @@ void TracingServiceImpl::ActivateTriggers(
         continue;
       }
 
+      // If we already triggered more times than the limit, silently ignore
+      // this trigger.
+      if (iter->max_per_24_h() > 0 && count_in_window >= iter->max_per_24_h()) {
+        continue;
+      }
+      trigger_applied = true;
+
       const bool triggers_already_received =
           !tracing_session.received_triggers.empty();
       tracing_session.received_triggers.push_back(
-          {static_cast<uint64_t>(base::GetBootTimeNs().count()), iter->name(),
-           producer->name_, producer->uid_});
+          {static_cast<uint64_t>(now_ns), iter->name(), producer->name_,
+           producer->uid_});
       auto weak_this = weak_ptr_factory_.GetWeakPtr();
       switch (tracing_session.config.trigger_config().trigger_mode()) {
         case TraceConfig::TriggerConfig::START_TRACING:
@@ -1370,6 +1383,12 @@ void TracingServiceImpl::ActivateTriggers(
           PERFETTO_ELOG("Trigger activated but trigger mode unspecified.");
           break;
       }
+    }  // for (.. : tracing_sessions_)
+
+    if (trigger_applied) {
+      base::Hash hash;
+      hash.Update(trigger_name);
+      trigger_history_.emplace_back(TriggerHistory{now_ns, hash.digest()});
     }
   }
 }
@@ -3002,6 +3021,31 @@ void TracingServiceImpl::MaybeLogUploadEvent(const TraceConfig& cfg,
 
   android_stats::MaybeLogUploadEvent(atom, cfg.trace_uuid_lsb(),
                                      cfg.trace_uuid_msb(), trigger_name);
+}
+
+size_t TracingServiceImpl::PurgeExpiredAndCountTriggerInWindow(
+    const std::string& trigger_name,
+    int64_t now_ns) {
+  base::Hash hash;
+  hash.Update(trigger_name);
+  uint64_t name_hash = hash.digest();
+
+  // We're basically doing an remove + erase loop here except
+  size_t count_in_window = 0;
+  auto fn = [this, now_ns, name_hash,
+             &count_in_window](const TriggerHistory& prev) {
+    if (prev.name_hash != name_hash) {
+      return false;
+    } else if (prev.timestamp_ns < (now_ns - trigger_window_ns_)) {
+      return true;
+    }
+    ++count_in_window;
+    return false;
+  };
+  auto erase_it =
+      std::remove_if(trigger_history_.begin(), trigger_history_.end(), fn);
+  trigger_history_.erase(erase_it, trigger_history_.end());
+  return count_in_window;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
