@@ -27,3 +27,23 @@ message ChromeMojoEventInfo {
   // that runs within the track event belongs to the interface.
   optional string watcher_notify_interface_tag = 1;
 }
+
+// Identifies a mojo message in Chrome. Mojo is the inter process communication
+// interface used in Chrome.
+message ChromeMojoMessageId {
+  // A compile time constant defined in the generated mojo file that refers to
+  // the mojo interface name. This remains constant across versions and depends
+  // only on the interface name in code.
+  optional string mojo_interface_name = 1;
+  // A compile time constant identifier unique to each mojo message within the
+  // interface. This ID can change between version for the same message, and
+  // there is currently no mapping between the ID to the message function in
+  // code. It is possible to find the function by looking at the buildbot
+  // artifacts.
+  optional uint32 mojo_message_name = 2;
+}
+
+message ChromeMojoUnguessableToken {
+  optional uint64 high = 1;
+  optional uint64 low = 2;
+}
