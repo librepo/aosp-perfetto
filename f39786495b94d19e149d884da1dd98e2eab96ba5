@@ -70,6 +70,30 @@
       },
       "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f209cbdf_ca521ac5",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-14T12:46:45Z",
+      "side": 1,
+      "message": "The idea was that sideloaded heapprofds should be allowed to profile everything. But as you cannot really sideload heapprofd on user builds anyway, I think in practical terms it does not make any difference.",
+      "parentUuid": "5b485332_b0ed3459",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
