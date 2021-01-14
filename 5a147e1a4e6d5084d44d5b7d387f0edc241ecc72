@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acede5a9_5337b1f3",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:53:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c98b30d4_1aebbe2b",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 64
+      },
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8070665_7fd01e09",
@@ -191,6 +215,30 @@
       "side": 1,
       "message": "This should be non-weighted average. \nThe composition type is changed per frame.\nWe could know how many layers need to be composited and its composited type.\nWe want to get these information to know the composition strategy work as expectation or not.\nFor example if we expect no GPU composition on specific CUJ, the composition_gpu_layers should be 0.\nWe also want to rely on it to monitor any new layers is created. (monitor total layer)\nMore layer may impact performance and power.\nIf we could detect this early, we could discuss UI owner early.\n(Plan to run some CUJs automatically and monitor it on CB dashboard)",
       "parentUuid": "f618ed51_488e0cd0",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6586081_2fb563a6",
+        "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:53:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d29a102_e337aabf",
       "range": {
         "startLine": 42,
         "startChar": 0,
