@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8070665_7fd01e09",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1246679
+      },
+      "writtenOn": "2021-01-14T17:42:21Z",
+      "side": 1,
+      "message": "Although I haven\u0027t kept close watch on the caching implementation, shouldn\u0027t layer caching be a concept that\u0027s above the hwcomposer level, and maybe be in a SF-focussed metric as opposed to a hwcomposer metric? I would think that hwcomposer implementations would be unaware of how many layers ended up in a subcomposition buffer (i.e, a cached layer) in the surfaceflinger level.",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f618ed51_488e0cd0",
         "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
         "patchSetId": 1
