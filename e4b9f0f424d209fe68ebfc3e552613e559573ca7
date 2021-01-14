@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9199e2_5d992a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-14T13:57:21Z",
+      "side": 1,
+      "message": "do we really need a init.rc entry for this?\nGiven you have to do a bunch of adb commands, can\u0027t you start heapprofd manually via adb root?\nSeems a very niche case for warranting another initrc definition (which might go out of sync, confuse people when editing it by changing the wrong one, etc)",
+      "revId": "e4b9f0f424d209fe68ebfc3e552613e559573ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
