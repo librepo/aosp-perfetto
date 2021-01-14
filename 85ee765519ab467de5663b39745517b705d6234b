@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7054f98e_a3d424cc",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-14T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272ab3f4_f2e5ee54",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 78
+      },
+      "revId": "85ee765519ab467de5663b39745517b705d6234b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81cef6ca_6b03a87d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-11T14:31:36Z",
       "side": 1,
       "message": "nit:\nif (it \u003d\u003d cookie_track_set_id_map_.end())\n  return;\n... rest of code",
+      "range": {
+        "startLine": 307,
+        "startChar": 50,
+        "endLine": 314,
+        "endChar": 3
+      },
+      "revId": "85ee765519ab467de5663b39745517b705d6234b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee63d28_2dcc5323",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-14T18:37:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cef6ca_6b03a87d",
       "range": {
         "startLine": 307,
         "startChar": 50,
