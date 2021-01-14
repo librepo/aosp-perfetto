@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c17179c6_3438efb4",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-01-14T18:27:42Z",
+      "side": 1,
+      "message": "change to composition_dpu_skip_layers, thanks.",
+      "parentUuid": "bc9afd8f_da7badeb",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f618ed51_488e0cd0",
         "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
         "patchSetId": 1
