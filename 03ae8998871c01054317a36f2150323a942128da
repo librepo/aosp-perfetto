@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3a9710_f0bfa4ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-14T02:46:09Z",
+      "side": 1,
+      "message": "Master CL has landed. Added Merged-In clause in this CL. PTAL",
+      "revId": "03ae8998871c01054317a36f2150323a942128da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
