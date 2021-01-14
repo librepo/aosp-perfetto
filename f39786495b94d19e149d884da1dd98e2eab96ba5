@@ -94,6 +94,30 @@
       },
       "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58ad9a0_fa900973",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-14T12:56:16Z",
+      "side": 1,
+      "message": "Sounds like it\u0027d be good to have a comment explaining exactly this reasoning :--)",
+      "parentUuid": "f209cbdf_ca521ac5",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
