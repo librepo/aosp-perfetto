@@ -46,6 +46,30 @@
       },
       "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b485332_b0ed3459",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-14T12:40:48Z",
+      "side": 1,
+      "message": "I was thinking of just checking PERFETTO_OS_ANDROID alone. Is there a reason to keep the PERFETTO_ANDROID_BUILD?",
+      "parentUuid": "bef47491_937550e5",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
