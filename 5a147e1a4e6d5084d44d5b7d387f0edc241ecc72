@@ -196,6 +196,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6658e768_2f097569",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1246679
+      },
+      "writtenOn": "2021-01-14T23:48:57Z",
+      "side": 1,
+      "message": "thanks, lgtm",
+      "parentUuid": "c17179c6_3438efb4",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f618ed51_488e0cd0",
