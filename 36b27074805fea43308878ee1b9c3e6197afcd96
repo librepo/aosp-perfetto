@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3cc028_7431a7e9",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-14T13:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a480d03a_dab36aa3",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 34
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68a61426_b9cd572a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-13T13:11:22Z",
       "side": 1,
       "message": "why this is done only on debug builds?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b655dc_2a0ba154",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-14T13:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a61426_b9cd572a",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -190,6 +238,30 @@
       "side": 1,
       "message": "Thanks for the context.\nMy feedback in summary is: either find a way to make those DCHECKS way less boilerplaty and more maintainable, or remove them. right now that code makes traced_value.cc unreadable and too hard to reason about.",
       "parentUuid": "a3b51dd8_ad90b050",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a82faf_24cd2b4e",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-14T13:44:40Z",
+      "side": 1,
+      "message": "Okay, this version should be better, PTAL :)",
+      "parentUuid": "bea5e106_44bb7899",
       "range": {
         "startLine": 22,
         "startChar": 0,
