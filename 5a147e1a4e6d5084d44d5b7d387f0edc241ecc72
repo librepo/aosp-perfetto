@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185b3518_31294121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:21:40Z",
+      "side": 1,
+      "message": "Couple of comments but looks good otherwise!",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1757da_95157796",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:21:40Z",
+      "side": 1,
+      "message": "nit: here and below: would add a comment saying these are the non-weighted average of these values across the trace.\n\nWithout this, it is confusing why these are doubles and not uint64 or similar.",
+      "range": {
+        "startLine": 21,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 64
+      },
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f618ed51_488e0cd0",
+        "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:21:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you\u0027re trying to achieve exactly with this metric but should this be a time-weighted average of the value instead of just the average?\n\nWith just AVG(value), you\u0027re not taking into account the length of time spent at each value which can lead to misleading averages.\n\nI\u0027m not sure what exactly these values represent though so feel free to ignore if time-weighted averages don\u0027t make sense.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
