@@ -16,7 +16,7 @@
 import argparse
 
 from collections import namedtuple
-from google.protobuf import descriptor, descriptor_pb2, message_factory
+from google.protobuf import descriptor, descriptor_pb2, message_factory, descriptor_pool
 
 CLONE_THREAD = 0x00010000
 CLONE_VFORK = 0x00004000
@@ -33,11 +33,12 @@ def s_to_ns(time_in_s):
 
 class Trace(object):
 
-  def __init__(self, trace, prototypes):
+  def __init__(self, trace, prototypes, pool):
     self.trace = trace
     self.prototypes = prototypes
     self.proc_map = {}
     self.proc_map[0] = 'idle_thread'
+    self.pool = pool
 
   def add_system_info(self, arch="", fingerprint=""):
     self.packet = self.trace.packet.add()
@@ -619,34 +620,57 @@ class Trace(object):
     return metadata
 
 
-def create_trace():
-  parser = argparse.ArgumentParser()
-  parser.add_argument(
-      'trace_descriptor', type=str, help='location of trace descriptor')
-  args = parser.parse_args()
+parsed_args = None
 
-  with open(args.trace_descriptor, 'rb') as t:
-    fileContent = t.read()
 
-  file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
-  file_desc_set_pb2.MergeFromString(fileContent)
+def get_args():
+  global parsed_args
+  if parsed_args is None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        'trace_descriptor', type=str, help='location of trace descriptor')
+    parser.add_argument(
+        'extension_descriptor',
+        type=str,
+        help='location of TrackEvent extension descriptor')
+    parsed_args = parser.parse_args()
 
-  desc_by_path = {}
-  for f_desc_pb2 in file_desc_set_pb2.file:
-    f_desc_pb2_encode = f_desc_pb2.SerializeToString()
-    f_desc = descriptor.FileDescriptor(
-        name=f_desc_pb2.name,
-        package=f_desc_pb2.package,
-        serialized_pb=f_desc_pb2_encode)
+  return parsed_args
 
-    for desc in f_desc.message_types_by_name.values():
-      desc_by_path[desc.full_name] = desc
 
-    for desc in f_desc.enum_types_by_name.values():
-      desc_by_path[desc.full_name] = desc
+def read_descriptor(file_name):
+  with open(file_name, 'rb') as f:
+    contents = f.read()
 
-  factory = message_factory.MessageFactory()
-  ProtoTrace = factory.GetPrototype(desc_by_path['perfetto.protos.Trace'])
+  descriptor = descriptor_pb2.FileDescriptorSet()
+  descriptor.MergeFromString(contents)
+
+  return descriptor
+
+
+def create_pool(use_extensions):
+  args = get_args()
+  trace_descriptor = read_descriptor(args.trace_descriptor)
+
+  pool = descriptor_pool.DescriptorPool()
+  for file in trace_descriptor.file:
+    pool.Add(file)
+
+  if use_extensions:
+    extension_descriptor = read_descriptor(args.extension_descriptor)
+    for file in extension_descriptor.file:
+      pool.Add(file)
+
+  return pool
+
+
+def create_trace(use_extensions=False):
+  args = get_args()
+
+  pool = create_pool(use_extensions)
+  factory = message_factory.MessageFactory(pool)
+  ProtoTrace = factory.GetPrototype(
+      pool.FindMessageTypeByName('perfetto.protos.Trace'))
 
   class EnumPrototype(object):
 
@@ -666,14 +690,15 @@ def create_trace():
   ])
   prototypes = Prototypes(
       TrackEvent=factory.GetPrototype(
-          desc_by_path['perfetto.protos.TrackEvent']),
+          pool.FindMessageTypeByName('perfetto.protos.TrackEvent')),
       ChromeRAILMode=EnumPrototype.from_descriptor(
-          desc_by_path['perfetto.protos.ChromeRAILMode']),
+          pool.FindEnumTypeByName('perfetto.protos.ChromeRAILMode')),
       ThreadDescriptor=factory.GetPrototype(
-          desc_by_path['perfetto.protos.ThreadDescriptor']),
+          pool.FindMessageTypeByName('perfetto.protos.ThreadDescriptor')),
       ChromeProcessDescriptor=factory.GetPrototype(
-          desc_by_path['perfetto.protos.ChromeProcessDescriptor']),
+          pool.FindMessageTypeByName(
+              'perfetto.protos.ChromeProcessDescriptor')),
       CounterDescriptor=factory.GetPrototype(
-          desc_by_path['perfetto.protos.CounterDescriptor']),
+          pool.FindMessageTypeByName('perfetto.protos.CounterDescriptor')),
   )
-  return Trace(ProtoTrace(), prototypes)
+  return Trace(ProtoTrace(), prototypes, pool)
