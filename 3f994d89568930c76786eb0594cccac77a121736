@@ -127,6 +127,30 @@
       },
       "revId": "3f994d89568930c76786eb0594cccac77a121736",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9437f2_13ee5155",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T23:39:33Z",
+      "side": 1,
+      "message": "Changed as discussed offline.",
+      "parentUuid": "beaab89e_580d68db",
+      "range": {
+        "startLine": 3034,
+        "startChar": 1,
+        "endLine": 3047,
+        "endChar": 59
+      },
+      "revId": "3f994d89568930c76786eb0594cccac77a121736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

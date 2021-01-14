@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc3d508_49e2ef84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T23:39:33Z",
+      "side": 1,
+      "message": "Changed to use circular queue as discussed offline - PTAL",
+      "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
