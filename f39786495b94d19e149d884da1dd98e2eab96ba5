@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3f01ab_0e200dca",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-14T10:23:03Z",
+      "side": 1,
+      "message": "Should this also be PERFETTO_OS_ANDROID? If I recall correctly, there\u0027s would be a difference were this to be included in a host-binary-built-from-within-android-tree, as that is an android build, but not for an android target.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "f39786495b94d19e149d884da1dd98e2eab96ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
