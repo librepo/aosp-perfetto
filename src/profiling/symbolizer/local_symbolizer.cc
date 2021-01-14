@@ -26,6 +26,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/string_utils.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
@@ -548,7 +549,7 @@ base::Optional<FoundBinary> LocalBinaryFinder::FindBinaryInRoot(
     return result;
   }
 
-  if (filename.find(kApkPrefix) == 0) {
+  if (base::StartsWith(filename, kApkPrefix)) {
     symbol_file =
         root_str + "/" + dirname + "/" + filename.substr(sizeof(kApkPrefix));
     result = IsCorrectFile(symbol_file, build_id);
@@ -563,7 +564,7 @@ base::Optional<FoundBinary> LocalBinaryFinder::FindBinaryInRoot(
     return result;
   }
 
-  if (filename.find(kApkPrefix) == 0) {
+  if (base::StartsWith(filename, kApkPrefix)) {
     symbol_file = root_str + "/" + filename.substr(sizeof(kApkPrefix));
     result = IsCorrectFile(symbol_file, build_id);
     if (result) {
