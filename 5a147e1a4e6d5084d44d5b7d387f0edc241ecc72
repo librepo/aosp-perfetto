@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc9afd8f_da7badeb",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1246679
+      },
+      "writtenOn": "2021-01-14T17:50:08Z",
+      "side": 1,
+      "message": "ah, indeed, that is something interesting to track! I would think something like composition_dpu_skip or composition_forced_gpu would avoid confusion in the space.",
+      "parentUuid": "9749955d_bda630a4",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f618ed51_488e0cd0",
         "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
         "patchSetId": 1
