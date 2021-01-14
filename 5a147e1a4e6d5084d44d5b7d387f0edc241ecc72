@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9749955d_bda630a4",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-01-14T17:47:19Z",
+      "side": 1,
+      "message": "It is DPU skip layer, not sf cached layer. (ag/13200916)\nDo you suggest to change the naming to avoid confuse?",
+      "parentUuid": "b8070665_7fd01e09",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f618ed51_488e0cd0",
         "filename": "src/trace_processor/metrics/android/android_hwcomposer.sql",
         "patchSetId": 1
