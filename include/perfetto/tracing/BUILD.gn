@@ -46,6 +46,8 @@ source_set("tracing") {
     "locked_handle.h",
     "platform.h",
     "trace_writer_base.h",
+    "traced_value.h",
+    "traced_value_forward.h",
     "tracing.h",
     "tracing_backend.h",
     "track.h",
