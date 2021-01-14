@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d95a60_29d4ff18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-01-14T20:23:05Z",
+      "side": 1,
+      "message": "Is the CI Failure a noise here? Is it okay to submit with -1 from CI? I tried looking at the logs but I couldn\u0027t find anything that stands out.",
+      "revId": "526a34efb8f26141cb8446bfeb5677eb1c2f82f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
