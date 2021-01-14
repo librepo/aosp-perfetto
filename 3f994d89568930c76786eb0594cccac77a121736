@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1bddf9_15a420bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:31:06Z",
+      "side": 1,
+      "message": "Thanks! PTAL at my reply to your comment",
+      "revId": "3f994d89568930c76786eb0594cccac77a121736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93449ccd_a9d318d6",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "926a05b6_37bb9bd8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93449ccd_a9d318d6",
+      "range": {
+        "startLine": 1292,
+        "startChar": 44,
+        "endLine": 1292,
+        "endChar": 56
+      },
+      "revId": "3f994d89568930c76786eb0594cccac77a121736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db2ea0d2_21ee26b2",
@@ -54,6 +95,30 @@
       "writtenOn": "2021-01-14T17:21:06Z",
       "side": 1,
       "message": "I know you folks love these C++ idiomatic constuct so much, but, if I may, boring c++ is also readable:\n\n```\nsize_t count_in_window \u003d 0;\nfor (auto it \u003d trigger_history_.begin(); it !\u003d trigger_history_.end()) {\n  if (it-\u003etimestamp_ns \u003c (now_ns - trigger_window_ns_)) {\n    it \u003d trigger_history_.erase(it);\n    continue;\n  }\n  count_in_window +\u003d it-\u003ename_hash \u003d\u003d trigger_name ? 1 : 0;\n}\nreturn count_in_window;\n```\n\nimho reads easier",
+      "range": {
+        "startLine": 3034,
+        "startChar": 1,
+        "endLine": 3047,
+        "endChar": 59
+      },
+      "revId": "3f994d89568930c76786eb0594cccac77a121736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beaab89e_580d68db",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3047,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-14T17:31:06Z",
+      "side": 1,
+      "message": "I agree that in this case a for loop would be preferable. I actually did write pretty much exactly the function you gave except the problem is:\n```\n    it \u003d trigger_history_.erase(it);\n```\nis an O(n) operation and if we\u0027re expecting this vector to grow O(10000s) elements, we should probably avoid that.\n\nI also looked at writing with using `std::swap_it` but to me that was a lot more unreadable than this so thought it was lesser of two evils :)",
+      "parentUuid": "db2ea0d2_21ee26b2",
       "range": {
         "startLine": 3034,
         "startChar": 1,
