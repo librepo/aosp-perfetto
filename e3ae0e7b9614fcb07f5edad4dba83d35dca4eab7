@@ -16,6 +16,24 @@
       "message": "would some indication of how many frames in the trace be interesting too? (didn\u0027t see # of frames posted in other protos in a quick look). non-blocking/ can be followed up, the average number of layers per set() seems interesting to know as well.",
       "revId": "e3ae0e7b9614fcb07f5edad4dba83d35dca4eab7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d288dd_82a73c6b",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-01-15T02:40:18Z",
+      "side": 1,
+      "message": "For CUJ, currently we collect total frame from SF stats (filter:SFSTATS_GLOBAL_TOTALFRAMES).\nWe could consider that for perfetto metrics later.\nThanks.",
+      "parentUuid": "9d1c2a25_cb144ef4",
+      "revId": "e3ae0e7b9614fcb07f5edad4dba83d35dca4eab7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
