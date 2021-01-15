@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3ae20a_c8c36866",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T16:04:47Z",
+      "side": 1,
+      "message": "Seems to be working, marking as resolved. Failed runner is an adb flake",
+      "parentUuid": "8b2500af_5fbfed8f",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 56
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f49d5c9_39fb20c4",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "At this point, we could probably get rid of the standalone guard. This is a leftover from the days before we had support for compiling descriptors on Bazel.",
       "parentUuid": "9b33ff84_aac64d83",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da99f5c_6728244d",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T16:04:47Z",
+      "side": 1,
+      "message": "For the record: discussed in the chat that this is not necessary because descriptor target only uses \"descriptor\" proto_generator, that is not supported by Bazel translation and thus does not need dependencies",
+      "parentUuid": "adc10827_3e5b7578",
       "range": {
         "startLine": 113,
         "startChar": 44,
