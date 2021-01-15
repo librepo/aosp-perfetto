@@ -232,6 +232,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e24135_9836d897",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1246679
+      },
+      "writtenOn": "2021-01-15T16:22:00Z",
+      "side": 1,
+      "message": "I can live with dpu_cached_layers, although it still seems confusing to me at first glance because \u0027cache\u0027 seems used in different ways in the area. Maybe \u0027client_designated_gpu_layers\u0027? either way, consider suggestion as non-blocking",
+      "parentUuid": "bfbdc37d_1f450fef",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f618ed51_488e0cd0",
