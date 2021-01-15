@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66bb58c_16b88e6e",
+        "filename": "src/trace_processor/metrics/android/android_hwui_threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-01-15T14:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6887249e_6c3657ad",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 13
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215f6cb6_b51934a4",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e318f41a_032bdc05",
+        "filename": "src/trace_processor/metrics/android/android_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-01-15T14:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215f6cb6_b51934a4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51db49c9_405c301d",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-15T14:39:01Z",
       "side": 1,
       "message": "nit: as above.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 153
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035a2556_46430c79",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-01-15T14:48:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51db49c9_405c301d",
       "range": {
         "startLine": 36,
         "startChar": 0,
