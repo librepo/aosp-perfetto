@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8933350b_a2790b72",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-15T16:23:08Z",
+      "side": 1,
+      "message": "can we have just two explicit overloads for int64 and uint64?\nThis is one of the reasons why I don\u0027t like c++ templates :/",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "8ba344239553a44b799922d29e0816cb4cb81f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
