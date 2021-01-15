@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c80bea_3faf9db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T11:43:15Z",
+      "side": 1,
+      "message": "The context of recent changes - after Lalit\u0027s changes to how proto_utils use descriptors I\u0027ve figured out how to make textproto parser use binary descriptors as well, and there is no longer need to have extensions support tested by Python-based binary proto generation. I\u0027ve just added a test case for Chrome extensions in track_event_typed_args.textproto, next to where the test extensions parsing is checked by providing a descriptor in-trace.\n\nI\u0027ve left Python-based binary generation because I believe it simplifies the code significantly, and it might be difficult to disentangle it from the changes I need in order for textproto to be able to use Chrome\u0027s extensions.",
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
