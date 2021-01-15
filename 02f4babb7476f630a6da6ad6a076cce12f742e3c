@@ -16,6 +16,109 @@
       "message": "The context of recent changes - after Lalit\u0027s changes to how proto_utils use descriptors I\u0027ve figured out how to make textproto parser use binary descriptors as well, and there is no longer need to have extensions support tested by Python-based binary proto generation. I\u0027ve just added a test case for Chrome extensions in track_event_typed_args.textproto, next to where the test extensions parsing is checked by providing a descriptor in-trace.\n\nI\u0027ve left Python-based binary generation because I believe it simplifies the code significantly, and it might be difficult to disentangle it from the changes I need in order for textproto to be able to use Chrome\u0027s extensions.",
       "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942f1598_e844def5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-15T11:53:30Z",
+      "side": 1,
+      "message": "Nice 😊",
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2040cbe5_6b7d8ecd",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-15T11:53:30Z",
+      "side": 1,
+      "message": "Do we need the \"($host_toolchain)\" part here too?",
+      "range": {
+        "startLine": 140,
+        "startChar": 53,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946cecb0_0dc8b10c",
+        "filename": "protos/perfetto/trace/ftrace/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-15T11:53:30Z",
+      "side": 1,
+      "message": "are we using this?",
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e933f3d9_cc852ec9",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-15T11:53:30Z",
+      "side": 1,
+      "message": "nit:chrome_extension_descriptor_path (to match naming below), or make both names shorter 😊",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34b6203_54b5333c",
+        "filename": "tools/proto_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-15T11:53:30Z",
+      "side": 1,
+      "message": "using this from elsewhere is fine still then, I assume?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
