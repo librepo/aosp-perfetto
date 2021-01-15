@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c532118a_ee615985",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:36:15Z",
+      "side": 1,
+      "message": "Can we try and get rid of host_toolchain here and see if something breaks? WOuld be good to be consistent.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 56
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f49d5c9_39fb20c4",
         "filename": "protos/perfetto/trace/BUILD.gn",
         "patchSetId": 10
