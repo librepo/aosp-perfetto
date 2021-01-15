@@ -137,6 +137,7 @@ if (perfetto_build_standalone) {
     # The diff testing framework depends on these descriptors.
     "protos/perfetto/metrics:descriptor($host_toolchain)",
     "protos/perfetto/trace:descriptor($host_toolchain)",
+    "protos/perfetto/trace:test_extensions_descriptor",
 
     # Used in the when updating the ftrace protos
     "protos/perfetto/trace/ftrace:descriptor",
