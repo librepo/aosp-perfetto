@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd585b9b_014f9c66",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-15T15:39:52Z",
+      "side": 1,
+      "message": "Why are we using a pointer here rather than\n\n  std::enable_if\u003cstd::is_arithmetic\u003cT\u003e::value, bool\u003e::type\n\nas explained in https://en.cppreference.com/w/cpp/types/enable_if?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "a74933477420e2f07a6b0af87f0a9a8e1eeea88e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
