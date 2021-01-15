@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93310db1_4f37a35e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fecae0f_28ea59a2",
+      "range": {
+        "startLine": 1296,
+        "startChar": 44,
+        "endLine": 1296,
+        "endChar": 69
+      },
+      "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9196108c_abb6b916",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-01-15T10:15:51Z",
       "side": 1,
       "message": "add a comment, e.g. \"find the iterator for the first non-expired trigger?\"\nAlso I\u0027d add a\nPERFETTO_DCHECK(std::is_sorted(trigger_history_.begin(), trigger_history_.end()))\nmainly for readability",
+      "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdc4cad9_11359f17",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9196108c_abb6b916",
       "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "268d125a_d05e56b6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3037,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94501c77_1af7dd11",
+      "range": {
+        "startLine": 3037,
+        "startChar": 29,
+        "endLine": 3037,
+        "endChar": 55
+      },
+      "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03e48f29_255ff050",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-01-15T10:15:51Z",
       "side": 1,
       "message": "TBH this entire functin could be just:\nsize_t remove_count \u003d 0;\nsize_t trigger_count \u003d 0;\nfor (const auto\u0026 e: trigger_history_)\n  if (h.timestamp_ns \u003c now_ns - trigger_window_ns_) {\n    remove_count++;\n  } else if {\n     t.hash \u003d\u003d name_hasn;\n     trigger_count++;\n  }\n}\nhistory.erasefront(remove_count)\n\nit\u0027s way easier to read and reason about imho, rather than having to think things like \"what happens if in_window_it is end()?\", \"do we need a +1 after std::distance?\" and so on.",
+      "range": {
+        "startLine": 3034,
+        "startChar": 0,
+        "endLine": 3042,
+        "endChar": 0
+      },
+      "revId": "ec4e5c71c5674a0cada8b1b1e6ad08b60f33ef81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ee686c_e56fb12a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03e48f29_255ff050",
       "range": {
         "startLine": 3034,
         "startChar": 0,
