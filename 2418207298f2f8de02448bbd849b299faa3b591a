@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b2500af_5fbfed8f",
+        "filename": "BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T15:41:54Z",
+      "side": 1,
+      "message": "Running on CI currently",
+      "parentUuid": "c532118a_ee615985",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 56
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f49d5c9_39fb20c4",
         "filename": "protos/perfetto/trace/BUILD.gn",
         "patchSetId": 10
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b33ff84_aac64d83",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T15:41:54Z",
+      "side": 1,
+      "message": "Is there a way to run Bazel with perfetto_build_standalone_guard currently?",
+      "parentUuid": "9f49d5c9_39fb20c4",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd5457e2_4766fa66",
         "filename": "tools/diff_test_trace_processor.py",
         "patchSetId": 10
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-15T14:33:53Z",
       "side": 1,
       "message": "Are we not adding Python support here yet? Is there a plan to do that down the line?",
+      "range": {
+        "startLine": 183,
+        "startChar": 64,
+        "endLine": 184,
+        "endChar": 79
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d05a770_77a2af01",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T15:41:54Z",
+      "side": 1,
+      "message": "I don\u0027t really need it currently, but open to working on it if the need arises.",
+      "parentUuid": "bd5457e2_4766fa66",
       "range": {
         "startLine": 183,
         "startChar": 64,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f897f450_cc070a23",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T15:41:54Z",
+      "side": 1,
+      "message": "Do you have any particular plans to use them or just want to have them for the sake of consistency? I\u0027m strongly against if consistency is the only reason because it\u0027s going to add unnecessary complexity to already tangled code.\n\nThe other issue is that to implement it properly, the same thing would have to be implemented in serialize_test_trace.py, as well as additional code in order to print the args to run it to actually work.",
+      "parentUuid": "4ce1ce6b_f635e573",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98743b43_16a6524a",
         "filename": "tools/proto_utils.py",
         "patchSetId": 10
@@ -123,6 +219,30 @@
       "writtenOn": "2021-01-15T14:33:53Z",
       "side": 1,
       "message": "I think this is no longer used right?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ffa366_45455578",
+        "filename": "tools/proto_utils.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T15:41:54Z",
+      "side": 1,
+      "message": "Used here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/tools/diff_test_trace_processor.py;l\u003d87",
+      "parentUuid": "98743b43_16a6524a",
       "range": {
         "startLine": 27,
         "startChar": 0,
