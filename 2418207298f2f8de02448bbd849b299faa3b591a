@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adc10827_3e5b7578",
+        "filename": "protos/perfetto/trace/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T15:48:43Z",
+      "side": 1,
+      "message": "At this point, we could probably get rid of the standalone guard. This is a leftover from the days before we had support for compiling descriptors on Bazel.",
+      "parentUuid": "9b33ff84_aac64d83",
+      "range": {
+        "startLine": 113,
+        "startChar": 44,
+        "endLine": 114,
+        "endChar": 31
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd5457e2_4766fa66",
         "filename": "tools/diff_test_trace_processor.py",
         "patchSetId": 10
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Do you have any particular plans to use them or just want to have them for the sake of consistency? I\u0027m strongly against if consistency is the only reason because it\u0027s going to add unnecessary complexity to already tangled code.\n\nThe other issue is that to implement it properly, the same thing would have to be implemented in serialize_test_trace.py, as well as additional code in order to print the args to run it to actually work.",
       "parentUuid": "4ce1ce6b_f635e573",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 0
+      },
+      "revId": "2418207298f2f8de02448bbd849b299faa3b591a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bafe47_04e1d74e",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T15:48:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f897f450_cc070a23",
       "range": {
         "startLine": 401,
         "startChar": 0,
