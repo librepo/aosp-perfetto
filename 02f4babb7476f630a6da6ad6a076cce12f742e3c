@@ -101,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17e9c3f_d9a8c268",
+        "filename": "protos/perfetto/trace/ftrace/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T12:34:56Z",
+      "side": 1,
+      "message": "Looks like something that can be cleaned up, let me try on CI",
+      "parentUuid": "946cecb0_0dc8b10c",
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e933f3d9_cc852ec9",
         "filename": "tools/diff_test_trace_processor.py",
         "patchSetId": 8
