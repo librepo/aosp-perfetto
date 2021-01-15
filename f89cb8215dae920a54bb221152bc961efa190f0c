@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cda8ec17_cdf107a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-15T16:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a514cb36_9abc20ba",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "f89cb8215dae920a54bb221152bc961efa190f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "81adc40f_f1eacb38",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4910d873_ffb3147b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-15T16:31:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4024e21_68845d2e",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f89cb8215dae920a54bb221152bc961efa190f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa10db88_ae91bdc6",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 7
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-15T09:28:47Z",
       "side": 1,
       "message": "Should we name this method slightly more concretely? Seems like a rather generic name for a method in the perfetto:: namespace...\n\nWriteAsTracedValue? WriteIntoTracedValue?\n\n(We could also add this in a later patch and discuss it then I guess?)",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 10
+      },
+      "revId": "f89cb8215dae920a54bb221152bc961efa190f0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1e4a21_45a13d16",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-15T16:31:20Z",
+      "side": 1,
+      "message": "Actually, let me drop this from this patch for now.",
+      "parentUuid": "dbcb44fe_320573f1",
       "range": {
         "startLine": 25,
         "startChar": 5,
