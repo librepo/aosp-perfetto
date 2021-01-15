@@ -148,6 +148,8 @@ source_set("ftrace") {
     "ftrace_procfs.h",
     "ftrace_stats.cc",
     "ftrace_stats.h",
+    "kmem_activity_trigger.h",
+    "kmem_activity_trigger.cc",
     "printk_formats_parser.cc",
     "printk_formats_parser.h",
     "proto_translation_table.cc",

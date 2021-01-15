@@ -27,6 +27,7 @@
 #include "perfetto/ext/tracing/ipc/default_socket.h"
 
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
+#include "src/traced/probes/ftrace/kmem_activity_trigger.h"
 #include "src/traced/probes/probes_producer.h"
 
 namespace perfetto {
@@ -86,6 +87,10 @@ int __attribute__((visibility("default"))) ProbesMain(int argc, char** argv) {
   base::UnixTaskRunner task_runner;
   ProbesProducer producer;
   producer.ConnectWithRetries(GetProducerSocket(), &task_runner);
+
+  // Start kmem activity trigger thread
+  std::thread(kmem_activity::InitKmemActivityTrigger, &task_runner).detach();
+
   task_runner.Run();
   return 0;
 }

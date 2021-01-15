@@ -84,6 +84,14 @@ uint32_t ClampDrainPeriodMs(uint32_t drain_period_ms) {
   return drain_period_ms;
 }
 
+}  // namespace
+
+const char* const FtraceController::kTracingPaths[] = {
+    "/sys/kernel/tracing/",
+    "/sys/kernel/debug/tracing/",
+    nullptr,
+};
+
 void WriteToFile(const char* path, const char* str) {
   auto fd = base::OpenFile(path, O_WRONLY);
   if (!fd)
@@ -94,14 +102,6 @@ void WriteToFile(const char* path, const char* str) {
 void ClearFile(const char* path) {
   auto fd = base::OpenFile(path, O_WRONLY | O_TRUNC);
 }
-
-}  // namespace
-
-const char* const FtraceController::kTracingPaths[] = {
-    "/sys/kernel/tracing/",
-    "/sys/kernel/debug/tracing/",
-    nullptr,
-};
 
 // Method of last resort to reset ftrace state.
 // We don't know what state the rest of the system and process is so as far
