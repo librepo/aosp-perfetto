@@ -1,0 +1,11 @@
+Code-Review+2: Sami Kyostila <skyostil@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Alexander Timin <altimin@google.com>
+Code-Review+2: Eric Seckler <eseckler@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Alexander Timin <altimin@google.com>
+Submitted-at: Fri, 15 Jan 2021 19:32:20 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1472347
+Project: platform/external/perfetto
+Branch: refs/heads/master
