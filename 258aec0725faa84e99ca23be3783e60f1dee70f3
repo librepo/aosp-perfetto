@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2026f308_52b41eb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-01-15T09:21:52Z",
+      "side": 1,
+      "message": "yichichen@ told me SF request any feature and will naming to skip layer.\nHe suggested change to composition_dpu_cached_layers.\n",
+      "revId": "258aec0725faa84e99ca23be3783e60f1dee70f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
