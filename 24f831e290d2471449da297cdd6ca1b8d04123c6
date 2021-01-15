@@ -16,6 +16,24 @@
       "message": "instead of doing default 10s, can the tool wait until the user presses enter? that\u0027s the default for systrace.py, and really handy since you can exactly capture what you want so it becomes easy to isolate the interesting section.",
       "revId": "24f831e290d2471449da297cdd6ca1b8d04123c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0681fb_7469b0da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-15T10:48:17Z",
+      "side": 1,
+      "message": "I see, /system/bin/atrace (the on-device thing that systrace calls under the hoods) defaults to 5s (which is the reason we matched that behavior with the on-device /system/bin/perfetto).\n\nBut then I forgot that that systrace.py instead does a \"wait forever\".\n\nChanging his is easy, it\u0027s just a bit odd that the \"host\" script (this thing) and the on-device cmdline have similar cmdline but different defaults.\n\nBut I buy that this is the behavior everybody wants given it\u0027s an interactive tool.",
+      "parentUuid": "2fbb3b7f_deb86674",
+      "revId": "24f831e290d2471449da297cdd6ca1b8d04123c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
