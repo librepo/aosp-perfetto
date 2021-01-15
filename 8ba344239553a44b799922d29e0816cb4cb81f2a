@@ -22,6 +22,30 @@
       },
       "revId": "8ba344239553a44b799922d29e0816cb4cb81f2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76c37f1_f2244482",
+        "filename": "include/perfetto/ext/base/hash.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T17:14:07Z",
+      "side": 1,
+      "message": "That doesn\u0027t work because you get:\n```\ncall to member function \u0027Update\u0027 is ambiguous\n```\nerrors everywhere. You need to add overloads to *every* numeric type to address that problem and I don\u0027t think that\u0027s worthwhile.",
+      "parentUuid": "8933350b_a2790b72",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "8ba344239553a44b799922d29e0816cb4cb81f2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
