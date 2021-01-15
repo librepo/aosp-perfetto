@@ -214,6 +214,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbdc37d_1f450fef",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1423402
+      },
+      "writtenOn": "2021-01-15T09:40:59Z",
+      "side": 1,
+      "message": "We will have dpu_skipped_layers from b/176560197 with other meaning.\nI believe we should name it as dpu_cached_layers to be more precise (compared to gpu or sf cached layers.)",
+      "parentUuid": "6658e768_2f097569",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f618ed51_488e0cd0",
