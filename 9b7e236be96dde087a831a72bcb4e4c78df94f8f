@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893241c2_9934c087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:39:01Z",
+      "side": 1,
+      "message": "LGTM % some small nits.",
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6887249e_6c3657ad",
+        "filename": "src/trace_processor/metrics/android/android_hwui_threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:39:01Z",
+      "side": 1,
+      "message": "nit: here and below: whitespace",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 13
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215f6cb6_b51934a4",
+        "filename": "src/trace_processor/metrics/android/android_jank.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:39:01Z",
+      "side": 1,
+      "message": "nit: would be good to put each k/v pair on a new line for readability.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51db49c9_405c301d",
+        "filename": "src/trace_processor/metrics/android/android_sysui_cuj.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-15T14:39:01Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 153
+      },
+      "revId": "9b7e236be96dde087a831a72bcb4e4c78df94f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
