@@ -44,6 +44,8 @@ class LazyKernelSymbolizer;
 class ProtoTranslationTable;
 struct FtraceStats;
 
+void WriteToFile(const char* path, const char* str);
+void ClearFile(const char* path);
 // Method of last resort to reset ftrace state.
 void HardResetFtraceState();
 
