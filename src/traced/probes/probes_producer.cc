@@ -86,7 +86,16 @@ ProbesDataSource::Descriptor const* const kAllDataSources[]{
 //                    +--------------+
 //
 
-ProbesProducer::ProbesProducer() : weak_factory_(this) {}
+ProbesProducer* ProbesProducer::instance_ = nullptr;
+
+ProbesProducer* ProbesProducer::GetInstance() {
+  return instance_;
+}
+
+ProbesProducer::ProbesProducer() : weak_factory_(this) {
+  instance_ = this;
+}
+
 ProbesProducer::~ProbesProducer() {
   // The ftrace data sources must be deleted before the ftrace controller.
   data_sources_.clear();
@@ -493,7 +502,7 @@ void ProbesProducer::OnFtraceDataWrittenIntoDataSourceBuffers() {
       if (ps->on_demand_dumps_enabled())
         ps_data_source = ps;
     }
-  }    // for (session_data_sources_)
+  }  // for (session_data_sources_)
 }
 
 void ProbesProducer::ConnectWithRetries(const char* socket_name,
@@ -524,6 +533,17 @@ void ProbesProducer::IncreaseConnectionBackoff() {
 
 void ProbesProducer::ResetConnectionBackoff() {
   connection_backoff_ms_ = kInitialConnectionBackoffMs;
+}
+
+void ProbesProducer::ActivateTrigger(std::string trigger) {
+  // Can only happen in the middle of a reconnect.
+  if (!instance_)
+    return;
+  instance_->task_runner_->PostTask([trigger]() {
+    if (instance_)
+      if (instance_->endpoint_)
+        instance_->endpoint_->ActivateTriggers({trigger});
+  });
 }
 
 }  // namespace perfetto
