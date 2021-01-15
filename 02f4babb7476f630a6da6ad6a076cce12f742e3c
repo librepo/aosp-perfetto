@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f25f6e_39e22b05",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T12:15:08Z",
+      "side": 1,
+      "message": "So adding ($host_toolchain) makes it break on x86 builder on CI because the path is going to have additional \"gcc_like_host/\" path prefix. I haven\u0027t noticed any special handling for that case in diff test runner for other descriptors, I assume that\u0027s it works because other ones are going to be built anyway because they are used in the trace processor itself.\n\nSo in my understanding none of these have to have ($host_toolchain), but maybe Lalit will shed more light on the situation.",
+      "parentUuid": "2040cbe5_6b7d8ecd",
+      "range": {
+        "startLine": 140,
+        "startChar": 53,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946cecb0_0dc8b10c",
@@ -98,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ffabd2c_309c57c9",
+        "filename": "tools/diff_test_trace_processor.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T12:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e933f3d9_cc852ec9",
+      "range": {
+        "startLine": 402,
+        "startChar": 2,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34b6203_54b5333c",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-01-15T11:53:30Z",
       "side": 1,
       "message": "using this from elsewhere is fine still then, I assume?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "02f4babb7476f630a6da6ad6a076cce12f742e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2267e1c_536d3532",
+        "filename": "tools/proto_utils.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-15T12:15:08Z",
+      "side": 1,
+      "message": "It\u0027s used here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/tools/diff_test_trace_processor.py;l\u003d87\n\nHaven\u0027t really looked into it, but I assume it can be made to use DescriptorPool as well. Since metrics tests do not use any extensions, it should just work for now.",
+      "parentUuid": "b34b6203_54b5333c",
       "range": {
         "startLine": 28,
         "startChar": 4,
