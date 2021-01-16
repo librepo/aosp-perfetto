@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {defer} from '../base/deferred';
-import {assertExists, assertTrue} from '../base/logging';
+import {assertTrue} from '../base/logging';
 import * as init_trace_processor from '../gen/trace_processor';
 
 // The Initialize() call will allocate a buffer of REQ_BUF_SIZE bytes which
@@ -23,31 +23,35 @@ import * as init_trace_processor from '../gen/trace_processor';
 // HEAPU8[reqBufferAddr, +REQ_BUFFER_SIZE].
 const REQ_BUF_SIZE = 32 * 1024 * 1024;
 
-export interface WasmBridgeRequest {
-  id: number;
-  methodName: string;
-  data: Uint8Array;
+// Anything that allows sending messages for RPC replies, whether the Worker
+// scope or a dedicated MessagePort.
+export interface PostMessageChannel {
+  postMessage(message: any, transfer: Transferable[]): void;
 }
 
-export interface WasmBridgeResponse {
-  id: number;
-  data: Uint8Array;
-}
 
+// The call stack looks as follows:
+// - [JS] Inbound data received by the worker (onmessage in engine/index.ts).
+//   - [JS] onRpcDataReceived() (this file)
+//     - [C++] trace_processor_rpc_send (wasm_bridge.cc)
+//       - [C++] some TraceProcessor::method()
+//         for (batch in result_rows)
+//           - [C++] g_reply(result bytes) (wasm_bridge.cc)
+//             - [JS] onReply()
+//               - [JS] postMessage()
 export class WasmBridge {
   // When this promise has resolved it is safe to call callWasm.
   whenInitialized: Promise<void>;
 
   private aborted: boolean;
-  private currentRequestResult: WasmBridgeResponse|null;
   private connection: init_trace_processor.Module;
   private reqBufferAddr = 0;
   private lastStderr: string[] = [];
+  private postMessageChannel: PostMessageChannel;
 
-  constructor(init: init_trace_processor.InitWasm) {
+  constructor(init: init_trace_processor.InitWasm, chan: PostMessageChannel) {
     this.aborted = false;
-    this.currentRequestResult = null;
-
+    this.postMessageChannel = chan;
     const deferredRuntimeInitialized = defer<void>();
     this.connection = init({
       locateFile: (s: string) => s,
@@ -58,31 +62,27 @@ export class WasmBridge {
     this.whenInitialized = deferredRuntimeInitialized.then(() => {
       const fn = this.connection.addFunction(this.onReply.bind(this), 'vii');
       this.reqBufferAddr = this.connection.ccall(
-          'Initialize',
+          'trace_processor_rpc_init',
           /*return=*/ 'number',
           /*args=*/['number', 'number'],
           [fn, REQ_BUF_SIZE]);
     });
   }
 
-  callWasm(req: WasmBridgeRequest): WasmBridgeResponse {
+  onRpcDataReceived(data: Uint8Array) {
     if (this.aborted) {
       throw new Error('Wasm module crashed');
     }
-    assertTrue(req.data.length <= REQ_BUF_SIZE);
-    const endAddr = this.reqBufferAddr + req.data.length;
-    this.connection.HEAPU8.subarray(this.reqBufferAddr, endAddr).set(req.data);
+    assertTrue(data.length <= REQ_BUF_SIZE);
+    const endAddr = this.reqBufferAddr + data.length;
+    this.connection.HEAPU8.subarray(this.reqBufferAddr, endAddr).set(data);
     try {
       this.connection.ccall(
-          req.methodName,    // C method name.
-          'void',            // Return type.
-          ['number'],        // Arg types.
-          [req.data.length]  // Args.
+          'trace_processor_rpc_send',  // C function name.
+          'void',                      // Return type.
+          ['number'],                  // Arg types.
+          [data.length]                // Args.
       );
-      const result = assertExists(this.currentRequestResult);
-      this.currentRequestResult = null;
-      result.id = req.id;
-      return result;
     } catch (err) {
       this.aborted = true;
       let abortReason = `${err}`;
@@ -94,13 +94,11 @@ export class WasmBridge {
     }
   }
 
-  // This is invoked from ccall in the same call stack as callWasm.
+  // This function is bound and passed to Initialize and is called by the C++
+  // code while in the ccall(trace_processor_rpc_send).
   private onReply(heapPtr: number, size: number) {
     const data = this.connection.HEAPU8.slice(heapPtr, heapPtr + size);
-    this.currentRequestResult = {
-      id: 0,  // Will be set by callWasm()'s epilogue.
-      data,
-    };
+    this.postMessageChannel.postMessage(data, [data.buffer])
   }
 
   private appendAndLogErr(line: string) {

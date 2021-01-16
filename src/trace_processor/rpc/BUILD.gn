@@ -27,6 +27,8 @@ source_set("rpc") {
     "query_result_serializer.h",
     "rpc.cc",
     "rpc.h",
+    "rpc_channel.cc",
+    "rpc_channel.h",
   ]
   deps = [
     "..:lib",

@@ -35,6 +35,70 @@ import "protos/perfetto/common/descriptor.proto";
 //    In this case these messages are used to {,un}marshall HTTP requests and
 //    response made through src/trace_processor/rpc/httpd.cc .
 
+message TraceProcessorRpc {
+  // A monotonic counter used only for debugging purposes (to detect if the
+  // underlying stream is missing or duping data). The counter starts at 0 on
+  // each side and is incremented on each message.
+  // Do NOT expect that a reply has the same |seq| of its corresponding
+  // requests: some requests (e.g., a query returning many rows) can yield more
+  // than one response message.
+  optional int64 seq = 1;
+
+  enum TraceProcessorMethod {
+    TPM_UNSPECIFIED = 0;
+    TPM_APPEND_TRACE_DATA = 1;
+    TPM_FINALIZE_TRACE_DATA = 2;
+    TPM_QUERY_STREAMING = 3;
+    TPM_QUERY_RAW_DEPRECATED = 4;
+    TPM_COMPUTE_METRIC = 5;
+    TPM_ENABLE_METATRACE = 6;
+    TPM_DISABLE_AND_READ_METATRACE = 7;
+    TPM_RESTORE_INITIAL_TABLES = 8;
+  }
+
+  oneof type {
+    // Client -> TraceProcessor requests.
+    TraceProcessorMethod request = 2;
+
+    // TraceProcessor -> Client responses.
+    TraceProcessorMethod response = 3;
+  }
+
+  // TODO: re-check float64 alignment logic.
+  // Padding field. This is to keep QueryResult aligned at 64-bit.
+  reserved 7;
+
+  // Request/Response arguments.
+  // Not all requests / responses require an argument.
+
+  oneof args {
+    // TraceProcessorMethod request args.
+    bytes append_trace_data = 101;                // TPM_APPEND_TRACE_DATA
+    QueryArgs query_args = 103;                   // TPM_QUERY_STREAMING
+    RawQueryArgs raw_query_args = 104;            // TPM_QUERY_RAW_DEPRECATED
+    ComputeMetricArgs compute_metric_args = 105;  // TPM_COMPUTE_METRIC
+
+    // TraceProcessorMethod response args.
+    AppendTraceDataResult append_result = 201;      // TPM_APPEND_TRACE_DATA
+    QueryResult query_result = 203;                 // TPM_QUERY_STREAMING
+    RawQueryResult raw_query_result = 204;          // TPM_QUERY_RAW_DEPRECATED
+    ComputeMetricResult metric_result = 205;        // TPM_COMPUTE_METRIC
+    DisableAndReadMetatraceResult metatrace = 207;  // TPM_DISABLE_...METATRACE
+  }
+}
+
+message AppendTraceDataResult {
+  optional int64 total_bytes_parsed = 1;
+  optional string error = 2;
+}
+
+message QueryArgs {
+  optional string sql_query = 1;
+
+  // Wall time when the query was queued. Used only for query stats.
+  optional uint64 time_queued_ns = 2;
+}
+
 // Input for the /raw_query endpoint.
 message RawQueryArgs {
   optional string sql_query = 1;
@@ -117,7 +181,6 @@ message QueryResult {
     // NUL-terminated. This is because JS incurs into a non-negligible overhead
     // when decoding strings and one decode + split('\0') is measurably faster
     // than decoding N strings. See goto.google.com/postmessage-benchmark .
-    // \0-concatenated.
     optional string string_cells = 5;
 
     // If true this is the last batch for the query result.
