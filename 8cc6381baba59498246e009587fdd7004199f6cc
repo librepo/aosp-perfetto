@@ -16,6 +16,24 @@
       "message": "Can this be some tiny class in this file which does just a stack-based checking?\nMaybe I\u0027m missing something, in my mind this was really:\n\ntraced_value.h\nclass ScopeChecker {\n#if debug_is_on()\n  ScopeChecker();\n  ~ScopeChecker();\n  bool is_valid();\n\n  // The root element will allocate the stack. Maybe a shared_ptr if ownership is weird?\n  std::vector\u003cvoid*\u003e* stack_;\n#else\n  bool is_valid() { return true; }\n#endif\n};\n\nclass TracedValue {\n ...\n private:\n  ScopeChecker scope_checker_;\n};\n\nclass TracedAray {\n ...\n private:\n  ScopeChecker scope_checker_;\n};\n\n....\nthen\n\ntraced_value.cc\n\nScopeChecker::ScopeChecker() { stack_.push(this); }\nScopeChecker::~ScopeChecker() { DCHECK(stack_.end() \u003d\u003d this); stack_.pop_back() }\nScopeChecker::is_valid() { stack_.end() \u003d\u003d this }\n...\n\nTracedValue::SetBool() {\n  DCHECK(scope_checker.is_valid());\n}",
       "revId": "8cc6381baba59498246e009587fdd7004199f6cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d73d97_d23a49e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-16T16:59:09Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t think so:\n\n- I don\u0027t think that we should have ScopeChecker as a member of TracedValue / TraceArray / TraceDictionary, as the member always has to have non-null size, even if it\u0027s an empty class. Unlike that, empty base class can be optimised away completely \n\n- I want to separate it into a separate header to avoid cluttering traced_value.h — the most important part of it is the comment on top of it, and I don\u0027t want to have to stuck a bunch of debug-only code either on top of it or between the comment and the TracedValue definition.\n\n- For having a stack of scopes vs tracking \"is_active\" bit explicitly the problem with the stack of scopes is that stack of scopes needs a bunch of additional work to track moved scopes (so you can\u0027t use pointers and need to start storing some other tokens instead).",
+      "parentUuid": "89570dba_98fc5528",
+      "revId": "8cc6381baba59498246e009587fdd7004199f6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
