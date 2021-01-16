@@ -19,6 +19,7 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
+#include "perfetto/tracing/internal/checked_scope.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
 #include <type_traits>
@@ -108,7 +109,7 @@ class DebugAnnotation;
 class TracedArray;
 class TracedDictionary;
 
-class PERFETTO_EXPORT TracedValue {
+class PERFETTO_EXPORT TracedValue : private internal::CheckedScope {
  public:
   TracedValue(const TracedValue&) = delete;
   TracedValue& operator=(const TracedValue&) = delete;
@@ -149,11 +150,13 @@ class PERFETTO_EXPORT TracedValue {
   friend class TracedArray;
   friend class TracedDictionary;
 
-  inline explicit TracedValue(protos::pbzero::DebugAnnotation* root_context)
-      : root_context_(root_context) {}
+  inline explicit TracedValue(protos::pbzero::DebugAnnotation* root_context,
+                              internal::CheckedScope* parent_scope)
+      : CheckedScope(parent_scope), root_context_(root_context) {}
   inline explicit TracedValue(
-      protos::pbzero::DebugAnnotation::NestedValue* nested_context)
-      : nested_context_(nested_context) {}
+      protos::pbzero::DebugAnnotation::NestedValue* nested_context,
+      internal::CheckedScope* parent_scope)
+      : CheckedScope(parent_scope), nested_context_(nested_context) {}
 
   // Temporary support for perfetto::DebugAnnotation C++ class before it's going
   // to be replaced by TracedValue.
@@ -167,13 +170,13 @@ class PERFETTO_EXPORT TracedValue {
   protos::pbzero::DebugAnnotation::NestedValue* nested_context_ = nullptr;
 };
 
-class TracedArray {
+class TracedArray : private internal::CheckedScope {
  public:
   TracedArray(const TracedArray&) = delete;
   TracedArray& operator=(const TracedArray&) = delete;
   TracedArray& operator=(TracedArray&&) = delete;
   TracedArray(TracedArray&&) = default;
-  ~TracedArray() { value_->Finalize(); }
+  ~TracedArray() = default;
 
   TracedValue AppendItem();
 
@@ -184,19 +187,20 @@ class TracedArray {
   friend class TracedValue;
 
   inline explicit TracedArray(
-      protos::pbzero::DebugAnnotation::NestedValue* value)
-      : value_(value) {}
+      protos::pbzero::DebugAnnotation::NestedValue* value,
+      internal::CheckedScope* parent_scope)
+      : CheckedScope(parent_scope), value_(value) {}
 
   protos::pbzero::DebugAnnotation::NestedValue* value_;
 };
 
-class TracedDictionary {
+class TracedDictionary : private internal::CheckedScope {
  public:
   TracedDictionary(const TracedDictionary&) = delete;
   TracedDictionary& operator=(const TracedDictionary&) = delete;
   TracedDictionary& operator=(TracedDictionary&&) = delete;
   TracedDictionary(TracedDictionary&&) = default;
-  ~TracedDictionary() {}
+  ~TracedDictionary() = default;
 
   TracedValue AddItem(const char* key);
 
@@ -207,8 +211,9 @@ class TracedDictionary {
   friend class TracedValue;
 
   inline explicit TracedDictionary(
-      protos::pbzero::DebugAnnotation::NestedValue* value)
-      : value_(value) {}
+      protos::pbzero::DebugAnnotation::NestedValue* value,
+      internal::CheckedScope* parent_scope)
+      : CheckedScope(parent_scope), value_(value) {}
 
   protos::pbzero::DebugAnnotation::NestedValue* value_;
 };
