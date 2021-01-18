@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad399abf_fc990988",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-18T11:50:17Z",
+      "side": 1,
+      "message": "random driveby: getattr(httpd, \u0027last_request\u0027, None)? https://docs.python.org/3/library/functions.html#getattr",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 44
+      },
+      "revId": "c2d4c6d1cf1dff6a76ff647b84af9478266ed176",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
