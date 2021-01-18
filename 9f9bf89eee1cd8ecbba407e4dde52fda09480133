@@ -16,6 +16,86 @@
       "message": "This is something that I occasionally need to do and would prefer to have a tool in the repository",
       "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a6808e_bca072ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T12:31:16Z",
+      "side": 1,
+      "message": "lgtm, just a couple nits. (wondering if this is also possible with gqui, but I think this helper is useful either way)",
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6da8de_bc8823bc",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T12:31:16Z",
+      "side": 1,
+      "message": "Maybe add an example how it should be used",
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14da5ac_c3e605cd",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T12:31:16Z",
+      "side": 1,
+      "message": "Could this be the default arg, so that you can just:\n\ntools/print_descriptor.py path/to/descriptor",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4dd736_511769bc",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T12:31:16Z",
+      "side": 1,
+      "message": "This prints a true textproto? Neat 😊",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
