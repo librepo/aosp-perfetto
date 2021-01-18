@@ -37,6 +37,7 @@
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/profiling/common/callstack_trie.h"
 #include "src/profiling/common/proc_utils.h"
+#include "src/profiling/common/producer_support.h"
 #include "src/profiling/common/profiler_guardrails.h"
 #include "src/profiling/common/unwind_support.h"
 #include "src/profiling/perf/common_types.h"
@@ -252,7 +253,7 @@ void PerfProducer::StartDataSource(DataSourceInstanceID ds_id,
   std::tie(ds_it, inserted) = data_sources_.emplace(
       std::piecewise_construct, std::forward_as_tuple(ds_id),
       std::forward_as_tuple(event_config.value(), std::move(writer),
-                            std::move(per_cpu_readers)));
+                            std::move(per_cpu_readers), config));
   PERFETTO_CHECK(inserted);
   DataSourceState& ds = ds_it->second;
 
@@ -529,6 +530,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
 // Note: first-fit makes descriptor request fulfillment not true FIFO. But the
 // edge-cases where it matters are very unlikely.
 void PerfProducer::OnProcDescriptors(pid_t pid,
+                                     uid_t uid,
                                      base::ScopedFile maps_fd,
                                      base::ScopedFile mem_fd) {
   // Find first-fit data source that requested descriptors for the process.
@@ -537,6 +539,11 @@ void PerfProducer::OnProcDescriptors(pid_t pid,
     auto proc_status_it = ds.process_states.find(pid);
     if (proc_status_it == ds.process_states.end())
       continue;
+
+    if (!CanProfile(ds.ds_config, uid)) {
+      PERFETTO_LOG("Not allowed to profile %d", uid);
+      continue;
+    }
 
     // Match against either resolving, or expired state. In the latter
     // case, it means that the async response was slow enough that we've marked
