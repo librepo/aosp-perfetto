@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d7beef_39ef4a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-18T09:32:23Z",
+      "side": 1,
+      "message": "This is something that I occasionally need to do and would prefer to have a tool in the repository",
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
