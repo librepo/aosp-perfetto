@@ -1,0 +1,11 @@
+Code-Review+2: Yichi Chen <yichichen@google.com>
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+1: Kevin DuBois <kevindubois@google.com>
+Code-Review+2: Lalit Maganti <lalitm@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Midas Chien <midaschieh@google.com>
+Submitted-at: Mon, 18 Jan 2021 12:18:28 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1550662
+Project: platform/external/perfetto
+Branch: refs/heads/master
