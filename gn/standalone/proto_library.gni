@@ -174,8 +174,12 @@ template("proto_library") {
     }
     if (generate_descriptor != "") {
       depfile = "$root_gen_dir/$generate_descriptor.d"
+
+      # Include imports to descriptor by default, but leave a flag to omit them
+      if (!defined(invoker.include_imports) || invoker.include_imports) {
+        args += [ "--include_imports" ]
+      }
       args += [
-        "--include_imports",
         "--descriptor_set_out",
         rebase_path("$root_gen_dir/$generate_descriptor", root_build_dir),
         "--dependency_out",
