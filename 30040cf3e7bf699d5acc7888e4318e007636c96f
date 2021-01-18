@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d517498a_b5808b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-18T12:03:54Z",
+      "side": 1,
+      "message": "Note: https://crrev.com/c/2632759 have to be submitted first since roll is going to break otherwise, but the CL is ready to review. Keeping this thread unresolved to use as a reminder.",
+      "revId": "30040cf3e7bf699d5acc7888e4318e007636c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
