@@ -84,6 +84,7 @@ class PerfProducer : public Producer,
 
   // ProcDescriptorDelegate impl:
   void OnProcDescriptors(pid_t pid,
+                         uid_t uid,
                          base::ScopedFile maps_fd,
                          base::ScopedFile mem_fd) override;
 
@@ -121,10 +122,12 @@ class PerfProducer : public Producer,
 
     DataSourceState(EventConfig _event_config,
                     std::unique_ptr<TraceWriter> _trace_writer,
-                    std::vector<EventReader> _per_cpu_readers)
+                    std::vector<EventReader> _per_cpu_readers,
+                    DataSourceConfig _ds_config)
         : event_config(std::move(_event_config)),
           trace_writer(std::move(_trace_writer)),
-          per_cpu_readers(std::move(_per_cpu_readers)) {}
+          per_cpu_readers(std::move(_per_cpu_readers)),
+          ds_config(std::move(_ds_config)) {}
 
     Status status = Status::kActive;
     const EventConfig event_config;
@@ -142,6 +145,8 @@ class PerfProducer : public Producer,
     // Command lines we have decided to unwind, up to a total of
     // additional_cmdline_count values.
     base::FlatSet<std::string> additional_cmdlines;
+
+    DataSourceConfig ds_config;
   };
 
   // For |EmitSkippedSample|.
