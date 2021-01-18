@@ -63,6 +63,30 @@
       },
       "revId": "30040cf3e7bf699d5acc7888e4318e007636c96f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc55eee_3c25d55d",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T13:06:25Z",
+      "side": 1,
+      "message": "To revert the binary size regression I\u0027m fine with this, but the need will arise as soon as we start adding events in chromium, so this is really a blocker, I think.\n\nLet\u0027s chat offline about how we could work around this 😊",
+      "parentUuid": "de2e6bb0_8d64b4fb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "30040cf3e7bf699d5acc7888e4318e007636c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
