@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6063d4eb_371f594d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "Thanks a lot for putting together the code.\nGood start.\nI have a bunch of comments mainly to reduce the amount of extra code we need to maintain. We might be able to shrink this CL size by a lot ;)",
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b3575d_6c40867c",
+        "filename": "src/traced/probes/ftrace/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "I wouldn\u0027t depend on this:\n1. traced_probes is already a producer. This would cause it to register as a 2nd producer just for the sake of the triggering, which is very confusing. (I have a suggestion on how to do this no the next comment)\n\n2. Layering-wise, it\u0027s odd that ftrace, part of traced_probes, includes some code part of perfetto_cmd",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ed2620_8476d293",
@@ -43,6 +83,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15428858_9d05f7fc",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "FileExists in file_utils.h ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7bbfed_d8b35c94",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "doing these things twice is a bit of a hack.\nWhat I\u0027d do, below in InitKmemActivityTrigger, is:\n\n1. Figure out the right path once, in the same way we do in FtraceController, possibly reusing the same kTracingPaths\n2. Create an instance of FtraceProcfs, by doing FtraceProcfs::Create(/path/to/instances/mm_event)\n3. use FtraceProcefs which has the right abstractions for all this, rather than duplicating all this code\n\nThat class has already the right ClearTrace(), NumberOfCpus(), EnableEvent() and so on .",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b247de7c_09c7ca59",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "The way I\u0027d do this is the following:\n\n1. ProbesProducer is already a producer instance. You can access all this by adding a call to ProbesProducer::endpoint_-\u003eActivateTriggers({name});\n\n2. Expose a method to ProbesProducer like this:\n\n// Can be called on any thread:\n// static\nvoid ProbesProducer::ActivateTriggers(std::string trigger) {\n if (!instance_) return;  // It can happen only in the middle of a reconnect.\n instance_-\u003etask_runner_-\u003ePostTask([trigger] {\n      if (instance_) instance_-\u003eendpoint_ActivateTriggers({trigger});\n }\n}\n\n3. Expose a static ProbesProducer* instance field too ProbesProducer, which is de-facto a singleton, so from this code you can call: ProbesProoducer::GetInstance()-\u003eActivateTriggers(\"...\")\n\n4. you don\u0027t need any lock, mutex or anhthing else",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eff4ae6_7dd777f9",
         "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
         "patchSetId": 3
@@ -59,6 +168,98 @@
         "startChar": 25,
         "endLine": 109,
         "endChar": 0
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563215ba_5e1bb9d8",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "epoll has lot of subtleties. Given that we already have an implementation in unix_task_runner, i\u0027d use that.\nWhat i\u0027d do here is:\n\n1. Crete the thread using ThreadTaskRunner (in base). That gives you a new thread with a UnixTaskRunnerAttached.\n2. Just do N calls to task_runner-\u003eAddFileDescriptorWatch. It will fire off a task you bind there.\n3. in the task I think you can just ftruncate(pipe_fd). I didn\u0027t try it but should work, and avid iterating on all the pipes all the time.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08dfb99_70a520eb",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "just forward declare it.\nwe follow the practice of \"forward declare in headers when possible\" in client software (I inherited this from chrome) to:\n1. reduce the #include tree -\u003e reduce compilation time\n2. avoid leaking to many headers around",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78385ba8_a51b301c",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "imho not worth an extra namespace for a single function.\nThe rest of ftrace code seems to live in  in the perfetto namespace",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc29c21_08c85ec8",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:54:01Z",
+      "side": 1,
+      "message": "see other comment. Just use a THreadTaskRunner in kmem_act_trigger.\nHere just do a call to something explicitly named like:\n\n// Start the thread that polls the mm_event instance and triggers.\n// See go/mm-events-design.\nStartKmemTriggerThread();",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 77
       },
       "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
