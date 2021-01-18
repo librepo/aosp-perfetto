@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed96cd2_cf2b3107",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-18T12:57:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb6da8de_bc8823bc",
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14da5ac_c3e605cd",
@@ -75,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9a8a21_3bd9594f",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-18T12:57:29Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s how you run it right now\nargparse\u0027s .add_argument is confusing - it defines a positional argument when the name does not start with a dash",
+      "parentUuid": "d14da5ac_c3e605cd",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d4dd736_511769bc",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-01-18T12:31:16Z",
       "side": 1,
       "message": "This prints a true textproto? Neat 😊",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "9f9bf89eee1cd8ecbba407e4dde52fda09480133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdbf899_cba2bb0d",
+        "filename": "tools/print_descriptor.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-18T12:57:29Z",
+      "side": 1,
+      "message": "Tbh I haven\u0027t tested parsing it, but it sure looks like textproto:\n\n```\n% tools/print_descriptor.py out/linux/gen/protos/third_party/chromium/chrome_track_event.descriptor\nfile {\n  name: \"protos/third_party/chromium/chrome_track_event.proto\"\n  package: \"perfetto.protos\"\n  dependency: \"protos/perfetto/trace/track_event/track_event.proto\"\n  message_type {\n    name: \"ChromeTrackEvent\"\n    extension {\n      name: \"chrome_app_state\"\n      extendee: \".perfetto.protos.TrackEvent\"\n      number: 1000\n      label: LABEL_OPTIONAL\n      type: TYPE_ENUM\n      type_name: \".perfetto.protos.ChromeAppState\"\n      json_name: \"chromeAppState\"\n    }\n  }\n  enum_type {\n    name: \"ChromeAppState\"\n    value {\n      name: \"APP_STATE_FOREGROUND\"\n      number: 1\n    }\n    value {\n      name: \"APP_STATE_BACKGROUND\"\n      number: 2\n    }\n  }\n  public_dependency: 0\n}\n```",
+      "parentUuid": "9d4dd736_511769bc",
       "range": {
         "startLine": 35,
         "startChar": 2,
