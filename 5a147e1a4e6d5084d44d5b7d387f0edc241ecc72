@@ -250,6 +250,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07112ab8_578e9238",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-01-18T07:30:20Z",
+      "side": 1,
+      "message": "I think what may have are\ndpu_cached_layers\n--\u003e This is used for composer reused useless GLES composition in case\nthe client composition layers aren\u0027t update.\ndpu_skipped_layers \n--\u003e This is used for skip layers that has plane alpha 0\nsf_cachec_layers\n--\u003e This is used for SurfaceFlinger cache (go/pixel-sf-cache). But composer doesn\u0027t know that so this is depend on SurfaceFlinger. If SF will have corresponding ATRACE then we can parse it.",
+      "parentUuid": "e9e24135_9836d897",
+      "revId": "5a147e1a4e6d5084d44d5b7d387f0edc241ecc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f618ed51_488e0cd0",
