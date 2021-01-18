@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafc09f5_6d07bbe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:59:04Z",
+      "side": 1,
+      "message": "Overall LG with some comments",
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0df1f0_5ae358ea",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:59:04Z",
+      "side": 1,
+      "message": "don\u0027t set these, leave them to the default.\nThey will be shared with the main instance and we don\u0027t want to shrink them for everybody.\nEffectively only the very first config that sets these has effect. The others get whatever timings the other configs did set.\nThe default should work (regardless of this, we do a bunch of other tracing already).",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47318883_ff0ed25a",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:59:04Z",
+      "side": 1,
+      "message": "thins instead should be smoething very long, e.g. 24h.\nThis really says \"if the trigger doesn\u0027t show up for X, give up\".\nIn reality we want to always arm this.\nThe way to deal with this is:\n\n1. Put this to 24h\n2. From the field, re-arm this config every hour or so (in most cases will be a no-op as the trace is already armed for 24h)",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbeef52_ada012c2",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-18T20:59:04Z",
+      "side": 1,
+      "message": "do you want this to be this short?\nThis means that once you stop the trigger, you have 10s to file the bugreport.\nIMHO this should be the 6 mins.",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
