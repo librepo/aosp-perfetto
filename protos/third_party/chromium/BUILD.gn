@@ -1,9 +1,24 @@
 import("../../../gn/perfetto.gni")
 import("../../../gn/proto_library.gni")
 
-perfetto_proto_library("chrome_track_event_@TYPE@") {
+perfetto_proto_library("raw_chrome_track_event_descriptor") {
   proto_generators = [ "descriptor" ]
   sources = [ "chrome_track_event.proto" ]
-  generate_descriptor = "chrome_track_event.descriptor"
+  generate_descriptor = "raw_chrome_track_event.descriptor"
   deps = [ "../../perfetto/trace/track_event:source_set" ]
+}
+
+action("chrome_track_event_descriptor") {
+  gen_dir =
+      get_label_info(":raw_chrome_track_event_descriptor", "target_gen_dir")
+  raw_path = gen_dir + "/raw_chrome_track_event.descriptor"
+  out_path = gen_dir + "/chrome_track_event.descriptor"
+  script = "descriptor_postprocess.py"
+  args = [
+    rebase_path(raw_path, root_build_dir),
+    rebase_path(out_path, root_build_dir),
+  ]
+  inputs = [ raw_path ]
+  outputs = [ out_path ]
+  deps = [ ":raw_chrome_track_event_descriptor" ]
 }
