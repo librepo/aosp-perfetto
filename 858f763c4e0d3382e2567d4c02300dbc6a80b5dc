@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f080f6_b8fa7545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T10:51:34Z",
+      "side": 1,
+      "message": "Nice, looks much cleaner already.",
+      "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "103d0d5a_26d4c4ce",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-18T10:51:34Z",
+      "side": 1,
+      "message": "would this make more sense as a private member of TracedValue (and similarly for the other classes)? .. It\u0027s a bit weird that calling \"Reset()\" inside TracedValue doesn\u0027t actually reset anything of the TracedValue, but only of the scope. If instead this is an instance member, you\u0027d be calling \"checked_scope_.Reset()\", making this much clearer. WDYT?",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
