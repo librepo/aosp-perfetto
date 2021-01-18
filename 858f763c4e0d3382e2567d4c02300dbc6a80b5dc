@@ -39,6 +39,30 @@
       },
       "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8759a4ff_4644317d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-18T11:27:18Z",
+      "side": 1,
+      "message": "Unfortunately, until C++20 saves the day with [[no_unique_address]], empty members can\u0027t be optimised away from the object layout (unlike parent base classes), so unless we want to increase TracedValue memory footprint, we would have to go with an empty base class (let me add a comment).\n\nRe: Reset: this is quite true. Probably being more explicit in the name is our best chance here — do you have a preference? I\u0027m thinking about something like ResetCheckedScope() ATM.",
+      "parentUuid": "103d0d5a_26d4c4ce",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
