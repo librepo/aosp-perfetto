@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3e31f1_e17c6959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-19T17:24:01Z",
+      "side": 1,
+      "message": "Ah, you are quite right — I completely forgot that we never allocate this on heap (and stack allocations are basically free)!\n\nChanged to be a member.",
+      "parentUuid": "45b63a57_43957391",
+      "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "103d0d5a_26d4c4ce",
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "Hm I see, I guess an alternative would be SEQUENCE_CHECKER-like macros? Not sure what I\u0027d prefer, could be convinced either way. +1 to better naming of the method(s?) if you keep the base classes.",
       "parentUuid": "8759a4ff_4644317d",
+      "range": {
+        "startLine": 112,
+        "startChar": 36,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "858f763c4e0d3382e2567d4c02300dbc6a80b5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a3fc2d_2cf19292",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-19T17:24:01Z",
+      "side": 1,
+      "message": "Done per Primiano\u0027s comment.",
+      "parentUuid": "c20f17a7_c92e8224",
       "range": {
         "startLine": 112,
         "startChar": 36,
