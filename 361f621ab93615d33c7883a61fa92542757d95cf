@@ -22,6 +22,30 @@
       },
       "revId": "361f621ab93615d33c7883a61fa92542757d95cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bde804_7c776548",
+        "filename": "protos/perfetto/trace/track_event/chrome_content_settings_event_info.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-01-19T21:12:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8cc09f_ffa29f38",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "361f621ab93615d33c7883a61fa92542757d95cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
