@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea806fe2_b81c0c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-19T20:50:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d955e193_cc598490",
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a480d03a_dab36aa3",
@@ -262,6 +280,30 @@
       "side": 1,
       "message": "Okay, this version should be better, PTAL :)",
       "parentUuid": "bea5e106_44bb7899",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
+      },
+      "revId": "36b27074805fea43308878ee1b9c3e6197afcd96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abea19e3_33566425",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-19T20:50:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1a82faf_24cd2b4e",
       "range": {
         "startLine": 22,
         "startChar": 0,
