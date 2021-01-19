@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ee260e_9917e621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-19T22:22:45Z",
+      "side": 1,
+      "message": "+hjd FYI, because then I will write precisely the same in TS :)",
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
