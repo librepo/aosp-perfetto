@@ -414,6 +414,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf28ae6a_f529c53a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T13:49:53Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something but I don\u0027t understand the need for the singleton pattern at all. Why not just pass in a pointer to ProbesProducer when you create the Kmem thread?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d51256d_760bf616",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 7
