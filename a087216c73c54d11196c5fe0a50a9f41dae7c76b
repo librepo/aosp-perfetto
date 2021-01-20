@@ -461,6 +461,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04ee7502_229fee92",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T14:16:42Z",
+      "side": 1,
+      "message": "Ah just read Restart(). Makes more sense now.",
+      "parentUuid": "106b569c_4af57333",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3e5c3d_c9d74ca1",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T14:16:42Z",
+      "side": 1,
+      "message": "Should we check that instance_ \u003d\u003d nullptr here to make sure we don\u0027t accidentally create two probes producers in the future.",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d51256d_760bf616",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 7
