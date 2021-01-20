@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfa56ee_0af723f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "A bunch of other comments.\nNice to see that most code was unnecessary. The main thing left is wrapping the thread in an object that does the right cleanup. Right now this leaks resources on reset.\n\nWrap it in something like:\n\nKmemTriggerThread {\n  KmemTriggerThread();  // Creates the thread\n  ~KmemTriggerThread();  // Stops and cleans up resources\n private:\n  ThreadTaskRunner thread_;\n}\n\nso that KmemTriggerThread posts a cleanup task, unregisters the poll watchers and waits for the TaskRunner destruction.\n\nAlso we might want some throttling in the code that calls trigger. right now if for any reason the pipe wakes up too frequently we just keep hammering with ActivateTrigger IPCs. Seems a fragile design that relies too much on the ftrace instance having little traffic.\njust add some refactory period (e.g. last_trigger\u003d base::GetBootTimeS() .... only call if \u003e X seconds elapsed) ",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6b87cc_f88155f3",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "which task runner is this? is this the main thread task runner, or the kmem  thread task runner? make explicit",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f5b6c6_b1edf03d",
@@ -43,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4aa3606_56357ae3",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "Why don\u0027t we create it directly here rather than passing from the outside?\nIf we pass it from the outside, why is not this fatal, e.g. why not PERFETTO_CHECK(ftrace_procfs)?\nIs there a legitimate case when this will be null?",
+      "parentUuid": "e1f5b6c6_b1edf03d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f19c7e7_0592a2b4",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -54,6 +118,30 @@
       "writtenOn": "2021-01-20T12:34:21Z",
       "side": 1,
       "message": "nit: Seems like this should never happen if I understand the code correctly? If so might be better for this to be \n\n  PERFETTO_FATAL(\"kmem_activity task_runner is null\");\n\n(which crashes the whole program rather than just logging). That way we\u0027ll notice immediately if someone messes this up at some point.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a1d37b_0fdbb496",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "same here.\nAlso let\u0027s not bloat the binary size for strings that will never be seen. Just PERFETTO_CHECK(task_runner)",
+      "parentUuid": "0f19c7e7_0592a2b4",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -129,6 +217,168 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5628d165_d9ac49ca",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "the dup creates very weird lifetime (also release() doesn\u0027t really fix it).THe right way of doing this is using that std::vector\u003cbase::ScopedFile\u003e, move all of them in there, and then use .get()",
+      "parentUuid": "5ba9c3be_3cdf1858",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d424576_8773ed31",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "should we have some refactory period to prevent you keep ActivateTrigger in a loop?\nALso can you add a PERFETTO_LOG here? If this gets stuck in a loop we should make it evident.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeb476b_c91d2cb6",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "imho ClearTrace is a bit too heavyweight, as it will go through all the CPUs.\nhere you know precisely which FD was signalled, can you just PERFETTO_CHECK(!ftrucate(watch_fd)) ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efc1bc1_75d76bf0",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "why this is not just done in the beginning of InitKmemActivityTrigger ?",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211ae0ba_db4f0e17",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "if you pass the taskrunner from the outside, this is not a \"Start\" anymore.\n\nMaybe would have been clearer if this was:\n\nThreadTaskRunner StartKmemTriggerThread(), so you return the ThreadTaskRunner object to the caller?",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36edd8f_59361fb2",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "Call it kmem_thread / kmem_task_runner to make it clear it\u0027s not the main thread?",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fe4c0b_b31c889a",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "why the KmemFtraceProcfs is created here (on the main thread) and passed by pointer to the other thread, rather than directly created internally  by StartKmemTriggerThread?\n(i.e. why  KmemFtraceProcfs is exposed at all?)\n\nImho this should be just\n\nauto kmem_thread \u003d StartKmemTriggerThread(); (see other comment)",
+      "range": {
+        "startLine": 95,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80c10785_10c9bad3",
         "filename": "src/traced/probes/probes.cc",
         "patchSetId": 7
@@ -140,6 +390,87 @@
       "writtenOn": "2021-01-20T12:34:21Z",
       "side": 1,
       "message": "Maybe we should reset the kmem tracing instance here?",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e108ac9_80c3993f",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "there needs to be a proper Quit posted on the thread that:\n\n1. Unregisters the FD watches \n2. Resets tracing\n3. Quits the task runner\n\nThat should probably be wrapped in a KmemTriggerThread object, which wraps a ThreadTaskRunner, and that posts the closure and joins on dtor.",
+      "parentUuid": "80c10785_10c9bad3",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d51256d_760bf616",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "reset instance_ here",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1304f24_69a84897",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "this is a little bit inconsistent:\n1. Either this method is static, in which case you should use intance_ as you do below\n2. This is not static, but then the instance_ check below is not useful (Because then how sis the caller get the |this| instance to call ActivateTrigger())?",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 59
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59969c3_bf64ca45",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:33:44Z",
+      "side": 1,
+      "message": "why a nested if and not it (instance_ \u0026\u0026 instance_-\u003eendpoint_) ?",
+      "range": {
+        "startLine": 544,
+        "startChar": 9,
+        "endLine": 544,
+        "endChar": 10
+      },
       "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
