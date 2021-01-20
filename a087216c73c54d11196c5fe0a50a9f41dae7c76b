@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ac5966_86c99032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Thanks for the feedback everyone. I will post a new version addressing the comments soon.",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc6b87cc_f88155f3",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-01-20T13:33:44Z",
       "side": 1,
       "message": "which task runner is this? is this the main thread task runner, or the kmem  thread task runner? make explicit",
+      "range": {
+        "startLine": 35,
+        "startChar": 47,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bbed0d_6e71f35b",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc6b87cc_f88155f3",
       "range": {
         "startLine": 35,
         "startChar": 47,
@@ -107,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2e3b3ff_a2a59e6f",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b4aa3606_56357ae3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f19c7e7_0592a2b4",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -154,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f50cbff8_552f0410",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71a1d37b_0fdbb496",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfb91c74_003c2dc6",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -171,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed3c0d1_8c4e5068",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "I will refactor this into a class. So we can do the clean in that destructor.",
+      "parentUuid": "bfb91c74_003c2dc6",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09ab3cf6_83b2f3e7",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -182,6 +289,30 @@
       "writtenOn": "2021-01-20T12:34:21Z",
       "side": 1,
       "message": "This seems unused?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf04ffe_545753f3",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "09ab3cf6_83b2f3e7",
       "range": {
         "startLine": 57,
         "startChar": 0,
@@ -241,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbf1c9eb_0f93458f",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "I wanted to dup here so that they would still be open for the watch fd tasks. I will move into std::vector\u003cbase::ScopedFile\u003e",
+      "parentUuid": "5628d165_d9ac49ca",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d424576_8773ed31",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -264,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13f57339_4e3517ae",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Currently trigger will get hit more than once but only the first will trigger a session, due to unique session name. If we change the ClearTrace() below to only clear the pipe corresponding to the fd, then we still want this task to get posted, even if a session is active, so that we can clear all the pipes that have data and not immediately trigger a new session after the current one finishes.\n\nIs there a check we do to know the session is active? That way only clear and not call ActivateTrigger()?",
+      "parentUuid": "6d424576_8773ed31",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eeb476b_c91d2cb6",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -275,6 +454,30 @@
       "writtenOn": "2021-01-20T13:33:44Z",
       "side": 1,
       "message": "imho ClearTrace is a bit too heavyweight, as it will go through all the CPUs.\nhere you know precisely which FD was signalled, can you just PERFETTO_CHECK(!ftrucate(watch_fd)) ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1b3a1a_bf1fba71",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "ftrucate didn\u0027t work here when I tried. I think maybe we just openfd(... O_WRONLY | O_TRUNC) should work.",
+      "parentUuid": "0eeb476b_c91d2cb6",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -356,6 +559,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63f44b61_0d780441",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d36edd8f_59361fb2",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 57
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8377d671_d4dabc2a",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "I think refactoring into a class will clean this up",
+      "parentUuid": "211ae0ba_db4f0e17",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43fe4c0b_b31c889a",
         "filename": "src/traced/probes/probes.cc",
         "patchSetId": 7
@@ -367,6 +618,30 @@
       "writtenOn": "2021-01-20T13:33:44Z",
       "side": 1,
       "message": "why the KmemFtraceProcfs is created here (on the main thread) and passed by pointer to the other thread, rather than directly created internally  by StartKmemTriggerThread?\n(i.e. why  KmemFtraceProcfs is exposed at all?)\n\nImho this should be just\n\nauto kmem_thread \u003d StartKmemTriggerThread(); (see other comment)",
+      "range": {
+        "startLine": 95,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773d07a0_f0d6819f",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "I made the instance here because when the fd watch task gets posted we call ftrace_procfs-\u003eClearTrace(). My intention was keep the object alive for traced_probe lifetime. I can encapsulate this in a class as you suggested in the other comments.",
+      "parentUuid": "43fe4c0b_b31c889a",
       "range": {
         "startLine": 95,
         "startChar": 50,
@@ -408,6 +683,24 @@
       "side": 1,
       "message": "there needs to be a proper Quit posted on the thread that:\n\n1. Unregisters the FD watches \n2. Resets tracing\n3. Quits the task runner\n\nThat should probably be wrapped in a KmemTriggerThread object, which wraps a ThreadTaskRunner, and that posts the closure and joins on dtor.",
       "parentUuid": "80c10785_10c9bad3",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790a3f49_b9c27b75",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T16:35:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e108ac9_80c3993f",
       "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
