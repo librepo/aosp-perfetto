@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2207ea_beda6c2a",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T20:54:23Z",
+      "side": 1,
+      "message": "since you figured out, make it more explicit?\nsmtg like: \"Socket message truncated. This might be due to a SELinux denial on fd:use\"\n\nso people knoow they have to search for \"avc: denied... fd:use\"",
+      "range": {
+        "startLine": 524,
+        "startChar": 19,
+        "endLine": 524,
+        "endChar": 44
+      },
+      "revId": "146652797d312a931f430f7cf4cfdac841f047d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
