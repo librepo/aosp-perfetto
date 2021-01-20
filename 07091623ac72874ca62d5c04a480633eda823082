@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4f7118_286b33fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:18:40Z",
+      "side": 1,
+      "message": "Just a couple of small nits.",
+      "revId": "07091623ac72874ca62d5c04a480633eda823082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0aaa864_44eb8eb1",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:18:40Z",
+      "side": 1,
+      "message": "feels wrong to be using this method given this is not tests",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "07091623ac72874ca62d5c04a480633eda823082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28efb747_6f34982b",
+        "filename": "src/trace_processor/rpc/query_result_serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:18:40Z",
+      "side": 1,
+      "message": "this comment seems out of date as this is no longer a vector.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "07091623ac72874ca62d5c04a480633eda823082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
