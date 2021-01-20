@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b35cd3_ff24187c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T19:10:58Z",
+      "side": 1,
+      "message": "Primiano has asked Albert to take a look, so I\u0027ll hold off submitting both of these patches before he has a chance to do so.",
+      "parentUuid": "616183ab_09015c13",
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b83a9c8_9172c8d9",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-20T15:32:49Z",
       "side": 1,
       "message": "Mind deduping this with the version in debug_annotation.h? Maybe it\u0027s time to add a type_traits.h or something for these things.",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 27
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ad90ef_c20ca8cb",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T19:10:58Z",
+      "side": 1,
+      "message": "The code in debug_annotation will be gone when we TracedValue goes live, so I\u0027d leave it as-is for now.",
+      "parentUuid": "4b83a9c8_9172c8d9",
       "range": {
         "startLine": 244,
         "startChar": 7,
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9ec5832_d1146f10",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T19:10:58Z",
+      "side": 1,
+      "message": "Are you taking about the override for void* or TracedValue::WritePointer? (there shouldn\u0027t be any confusion with the latter as it\u0027s the explicit version of the same API).\n\nRe: void* — the next patch modifies this to work only if |T| supports being written into TracedValue, and void* one is the escape hatch for the rare case when you actually want to write raw pointer value instead of converting an object.\n\nRe: having the caller to deference the object: I actually don\u0027t like this idea as it makes quite hard to pass a potentially-null pointer to TRACE_EVENT (fairly common example), requiring to jump through a bunch of hoops — something that I would very much like to avoid.",
+      "parentUuid": "d259fde2_7ee6d105",
+      "range": {
+        "startLine": 366,
+        "startChar": 59,
+        "endLine": 366,
+        "endChar": 60
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db8e13c_1c573f84",
         "filename": "tools/test_gen_amalgamated.py",
         "patchSetId": 10
@@ -117,6 +183,30 @@
       "writtenOn": "2021-01-20T15:32:49Z",
       "side": 1,
       "message": "Hmm, why this? I hope we can finally let go of Python 2 :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b421e215_43aefdb9",
+        "filename": "tools/test_gen_amalgamated.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T19:10:58Z",
+      "side": 1,
+      "message": "Because `format` doesn\u0027t work with %s (and when I hit this, it just printed \u0027Command: %s failed: %s\u0027, which wasn\u0027t particularly helpful :) )\n\nAlso % still works in python3, but if you want, I can convert it to \"Command: {0} failed: {1}\".format.",
+      "parentUuid": "9db8e13c_1c573f84",
       "range": {
         "startLine": 46,
         "startChar": 43,
