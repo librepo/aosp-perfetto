@@ -16,6 +16,23 @@
       "message": "I am not sure this is all.\nThe codebase right now is full of is_linux conditionals that really are required also for CrOS (for any form of lacros).\nMaybe for now  we should just make is_linux also include CrOS until we find a better way (will require some auditing).\nI am still a bit confused. What\u0027s the semantic *right now* for is_linux in the chromium codebase?\n\n+chinglin as he maintains the standalone GN builds in CrOS ",
       "revId": "91a21f5e50faca825a64d44552d344d990abc44e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7214665b_c59943d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T15:03:42Z",
+      "side": 1,
+      "message": "anyhow, if this unblocks your work, I am fine.\n we\u0027ll figure out a way to clear it proper later.",
+      "revId": "91a21f5e50faca825a64d44552d344d990abc44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
