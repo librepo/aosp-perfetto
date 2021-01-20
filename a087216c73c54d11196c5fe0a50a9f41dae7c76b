@@ -437,6 +437,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "106b569c_4af57333",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:59:46Z",
+      "side": 1,
+      "message": "because in case of a connection loss from traced, ProbesProducer is destroyed and re-created.\nTBH the poitner stays the same because we do that in place with that self-dtor trick, so it would \"happen to work\". but if we change that in future (i.e. remove that trick), it will break and we won\u0027t ralize until we hit a disconnection.\nThe \"get last instance\" is more reliable IMHO",
+      "parentUuid": "bf28ae6a_f529c53a",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d51256d_760bf616",
         "filename": "src/traced/probes/probes_producer.cc",
         "patchSetId": 7
