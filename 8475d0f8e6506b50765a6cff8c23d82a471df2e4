@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9671a81a_df11c792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T15:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94e00b3_cc4e9a6d",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "8475d0f8e6506b50765a6cff8c23d82a471df2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c3999f2d_c82c10b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2209e1e_889e9c0d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T15:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d61f85_3cdce473",
+      "revId": "8475d0f8e6506b50765a6cff8c23d82a471df2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc0fc9b_c58c9763",
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "827448b1_0d0f75c9",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T15:02:58Z",
+      "side": 1,
+      "message": "Thanks, added tests.",
+      "parentUuid": "bfc0fc9b_c58c9763",
+      "range": {
+        "startLine": 311,
+        "startChar": 13,
+        "endLine": 311,
+        "endChar": 20
+      },
+      "revId": "8475d0f8e6506b50765a6cff8c23d82a471df2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7250b8e_37418269",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-01-20T07:55:35Z",
       "side": 1,
       "message": "should we be serializing this as \"nullptr\" or \"0x0\" rather than \"0\"? .. In this case, the \"0\" could be confused with `std::unique_ptr\u003cint\u003e value(new int(0));`, right?",
+      "range": {
+        "startLine": 302,
+        "startChar": 13,
+        "endLine": 302,
+        "endChar": 14
+      },
+      "revId": "8475d0f8e6506b50765a6cff8c23d82a471df2e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc729ec8_26389680",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-20T15:02:58Z",
+      "side": 1,
+      "message": "Ah, thanks, it was a bug in TracedValue::WritePointer - fixed now!",
+      "parentUuid": "e7250b8e_37418269",
       "range": {
         "startLine": 302,
         "startChar": 13,
