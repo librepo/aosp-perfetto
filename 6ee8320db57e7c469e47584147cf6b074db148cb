@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6ee5a3_80ab174b",
+        "filename": "src/traced/probes/ftrace/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Moved to probes_producer",
+      "parentUuid": "65b3575d_6c40867c",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ed2620_8476d293",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-01-18T15:33:32Z",
       "side": 1,
       "message": "This doesn\u0027t seem like the right place for these functions. Maybe base/file_utils?",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc749d44_d070c35f",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "09ed2620_8476d293",
       "range": {
         "startLine": 45,
         "startChar": 19,
@@ -121,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aaf3b3_2480e0f1",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15428858_9d05f7fc",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d7bbfed_d8b35c94",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-01-18T20:54:01Z",
       "side": 1,
       "message": "doing these things twice is a bit of a hack.\nWhat I\u0027d do, below in InitKmemActivityTrigger, is:\n\n1. Figure out the right path once, in the same way we do in FtraceController, possibly reusing the same kTracingPaths\n2. Create an instance of FtraceProcfs, by doing FtraceProcfs::Create(/path/to/instances/mm_event)\n3. use FtraceProcefs which has the right abstractions for all this, rather than duplicating all this code\n\nThat class has already the right ClearTrace(), NumberOfCpus(), EnableEvent() and so on .",
+      "range": {
+        "startLine": 54,
+        "startChar": 27,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9b96ee_3565bd7b",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7bbfed_d8b35c94",
       "range": {
         "startLine": 54,
         "startChar": 27,
@@ -167,6 +263,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c343fd6c_a0b12009",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b247de7c_09c7ca59",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 27
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eff4ae6_7dd777f9",
@@ -180,6 +300,30 @@
       "writtenOn": "2021-01-18T15:33:32Z",
       "side": 1,
       "message": "nit: all of these functions should be wrapped in an anonymous namespace.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622ddd49_7501264b",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eff4ae6_7dd777f9",
       "range": {
         "startLine": 33,
         "startChar": 25,
@@ -213,6 +357,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7e079b_358ba9db",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "ftruncate() doesn\u0027t seem to work for clearing the pipes. The file descriptor watch gets continuously triggered. Same is the case with just clearing a single trace_pipe_raw. Clearing all the pipes gives us the expected behavior -- once memory pressure is gone, no more trigger",
+      "parentUuid": "563215ba_5e1bb9d8",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f08dfb99_70a520eb",
@@ -226,6 +394,30 @@
       "writtenOn": "2021-01-18T20:54:01Z",
       "side": 1,
       "message": "just forward declare it.\nwe follow the practice of \"forward declare in headers when possible\" in client software (I inherited this from chrome) to:\n1. reduce the #include tree -\u003e reduce compilation time\n2. avoid leaking to many headers around",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e22b2a_93962028",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08dfb99_70a520eb",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -259,6 +451,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd0c80e_9865d86a",
+        "filename": "src/traced/probes/ftrace/kmem_activity_trigger.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78385ba8_a51b301c",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc29c21_08c85ec8",
@@ -272,6 +488,30 @@
       "writtenOn": "2021-01-18T20:54:01Z",
       "side": 1,
       "message": "see other comment. Just use a THreadTaskRunner in kmem_act_trigger.\nHere just do a call to something explicitly named like:\n\n// Start the thread that polls the mm_event instance and triggers.\n// See go/mm-events-design.\nStartKmemTriggerThread();",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 77
+      },
+      "revId": "6ee8320db57e7c469e47584147cf6b074db148cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf444e8b_4bd4f903",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:03:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc29c21_08c85ec8",
       "range": {
         "startLine": 92,
         "startChar": 0,
