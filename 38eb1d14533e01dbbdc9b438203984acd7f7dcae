@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420d2741_15318d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-20T14:02:29Z",
+      "side": 1,
+      "message": "Uploaded a version which stashes the raw ds config inside EventConfig instead. The class represents a parsed data source config, so imo it makes sense for the full unparsed representation to be retained there.\n\nWDYT?",
+      "revId": "38eb1d14533e01dbbdc9b438203984acd7f7dcae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
