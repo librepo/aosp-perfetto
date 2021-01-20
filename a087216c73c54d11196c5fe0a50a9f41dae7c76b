@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47970ac_f70bd127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "couple of small nits, otherwise lgtm! thanks 😊",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f5b6c6_b1edf03d",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "nit: PERFETTO_ELOG if this is an error worth logging in non-debug builds",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f19c7e7_0592a2b4",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "nit: Seems like this should never happen if I understand the code correctly? If so might be better for this to be \n\n  PERFETTO_FATAL(\"kmem_activity task_runner is null\");\n\n(which crashes the whole program rather than just logging). That way we\u0027ll notice immediately if someone messes this up at some point.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb91c74_003c2dc6",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "Should we disable the mm_events trace instance during shutdown? Otherwise we\u0027ll pay the cost of this even if traced_probes is stopped. I left a note in src/traced/probes/probes.cc where I think it might go if I\u0027m understanding the lifetime of this correctly.",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ab3cf6_83b2f3e7",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "This seems unused?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba9c3be_3cdf1858",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "It seems like this leaks the fd on purpose? If so a better way is:\n\n  int watch_fd \u003d scoped_fd.release(); \n\navoiding the dup.\n\nRegarding leaking the fd on purpose it seems fine in this case. I can see it\u0027s a little awkward to avoid it and since InitKmemActivityTrigger is executed once has has the same lifetime as the program there is not much downside. However could you add the comment here explaining that, that way it will be more obvious when someone is touching this in future. Thanks!",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c10785_10c9bad3",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-20T12:34:21Z",
+      "side": 1,
+      "message": "Maybe we should reset the kmem tracing instance here?",
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
