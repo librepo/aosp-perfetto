@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d68ef630_4dc4ca8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T13:45:34Z",
+      "side": 1,
+      "message": "Nice. This LG assuming you tested it and does what you want :)",
+      "revId": "8105f97932e39ecd653c490fb1e53f1f2ada2569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
