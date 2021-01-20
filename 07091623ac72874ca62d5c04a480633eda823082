@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "037a23a6_852dc4c1",
+        "filename": "src/trace_processor/rpc/query_result_serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T22:02:56Z",
+      "side": 1,
+      "message": "\u003e feels wrong to be using this method given this is not tests\n\nooh well spotted, you are defo right. I need too make this into some \"stream_writer_internal()\"",
+      "parentUuid": "f0aaa864_44eb8eb1",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "07091623ac72874ca62d5c04a480633eda823082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28efb747_6f34982b",
         "filename": "src/trace_processor/rpc/query_result_serializer.h",
         "patchSetId": 2
