@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a5979c_57ad2d02",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T12:54:27Z",
+      "side": 1,
+      "message": "Good point -- added a comment.",
+      "parentUuid": "9f08324b_2225f984",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "069ab2fe56d7c8081c57ef43fecd6811c76f0dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "552f35a8_0b6be8c5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-20T12:37:57Z",
       "side": 1,
       "message": "Really? It\u0027s in an \"else\" of an \"if (track_uuid_)\" I think:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d339;drc\u003d753ccbc44ac217736f1713011908fd4ee15b643a?q\u003dTrackEventParser",
+      "range": {
+        "startLine": 372,
+        "startChar": 31,
+        "endLine": 373,
+        "endChar": 16
+      },
+      "revId": "069ab2fe56d7c8081c57ef43fecd6811c76f0dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750a4db1_808c7716",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T12:54:27Z",
+      "side": 1,
+      "message": "D\u0027oh, I think I misread the code :( Looks like the existing behavior is what we want here, so I\u0027ve updated the test expectations.",
+      "parentUuid": "552f35a8_0b6be8c5",
       "range": {
         "startLine": 372,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ee2c1e_04afa749",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T12:54:27Z",
+      "side": 1,
+      "message": "Agreed, although I\u0027ll leave this as is since the middle branch is no longer empty.",
+      "parentUuid": "c82f8eab_b3f68e16",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 377,
+        "endChar": 5
+      },
+      "revId": "069ab2fe56d7c8081c57ef43fecd6811c76f0dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f1be111_a874da09",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-01-20T12:37:57Z",
       "side": 1,
       "message": "nit: move above \"auto scope \u003d \"",
+      "revId": "069ab2fe56d7c8081c57ef43fecd6811c76f0dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d383e13_e8502a1b",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T12:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1be111_a874da09",
       "revId": "069ab2fe56d7c8081c57ef43fecd6811c76f0dee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
