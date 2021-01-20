@@ -16,6 +16,115 @@
       "message": "Nice, I\u0027m happy with this. Did we decide to have some template experts look at this one too, or just the follow-up?",
       "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44a20f0_90fa29fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T15:32:49Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b83a9c8_9172c8d9",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T15:32:49Z",
+      "side": 1,
+      "message": "Mind deduping this with the version in debug_annotation.h? Maybe it\u0027s time to add a type_traits.h or something for these things.",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 27
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b569a4_b0a342e6",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T15:32:49Z",
+      "side": 1,
+      "message": "You might need a static_cast here and below since std::is_signed\u003cT\u003e and actual enum signedness don\u0027t seem to agree on all compilers and platforms (or maybe the std::is_enum check already covers this?). That also means enums will get written into different fields on different platforms :\\ See here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/debug_annotation.h;drc\u003d3bf3659d351a4ca6c07900f6de1a4c8dbbc4c9d0;l\u003d99\n\nFor extra credit please check that this builds on MSVC if you can :) (Details here: go/perfetto-win)",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 38
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d259fde2_7ee6d105",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T15:32:49Z",
+      "side": 1,
+      "message": "const T*?\n\nI wonder if this overload is a bit of a footgun in that it\u0027s not clear when you get this vs. the generic WritePointer() above. Perhaps we should just rely on the caller to dereference the object? WDYT?",
+      "range": {
+        "startLine": 366,
+        "startChar": 59,
+        "endLine": 366,
+        "endChar": 60
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db8e13c_1c573f84",
+        "filename": "tools/test_gen_amalgamated.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-20T15:32:49Z",
+      "side": 1,
+      "message": "Hmm, why this? I hope we can finally let go of Python 2 :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
