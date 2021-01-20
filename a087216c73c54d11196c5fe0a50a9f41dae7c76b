@@ -396,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf5e446f_febb8498",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T21:14:46Z",
+      "side": 1,
+      "message": "I mean, yes they have to stay open (ootherwise the fd watch won\u0027t work), but not twice.\ndup was weird because what happens is: you open, you dup, yoou close the original one (and then lose track of the duped one)",
+      "parentUuid": "cbf1c9eb_0f93458f",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d424576_8773ed31",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -443,6 +467,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c63bf2c_3a9015ea",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T21:14:46Z",
+      "side": 1,
+      "message": "So, to clarify: there is no harm \"functionally\" if you call ActivateTrigger more than once back to back. As you say, the unique session name, will do the right thing.\nThe only thing that I\u0027d avoid instead is simply avoiding calling it back to back if something goes wrong. That\u0027s not a functional problem but a \"system health / waste of CPU problem\".\nYou don\u0027t need to know if the session is active. I am just suggesting you make sure you don\u0027t call ActivateTrigger (which sends an IPC and causes 2 context switches) less than X seconds apart (because it\u0027s unlikely to do anything useful).\n\nThe periodic trace and the unique sessioon name will give the \"correctness\", this is really to prevent that this becomes an equivalent of a while(true) {} loop if some OEM ships a kernel where for whatever reasoon these events fire all the time",
+      "parentUuid": "13f57339_4e3517ae",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eeb476b_c91d2cb6",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -478,6 +526,30 @@
       "side": 1,
       "message": "ftrucate didn\u0027t work here when I tried. I think maybe we just openfd(... O_WRONLY | O_TRUNC) should work.",
       "parentUuid": "0eeb476b_c91d2cb6",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ec6823_36a2e9c6",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T21:14:46Z",
+      "side": 1,
+      "message": "if that didn\u0027t work does splice() onto open(\"/dev/null\") work?\nweird that O_TRUNC works if ftruncate doesn\u0027t (but not too surprised)",
+      "parentUuid": "ab1b3a1a_bf1fba71",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -595,6 +667,30 @@
       "side": 1,
       "message": "I think refactoring into a class will clean this up",
       "parentUuid": "211ae0ba_db4f0e17",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 27
+      },
+      "revId": "a087216c73c54d11196c5fe0a50a9f41dae7c76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8c8ced_b2ccbbec",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-20T21:14:46Z",
+      "side": 1,
+      "message": "yep thanks!",
+      "parentUuid": "8377d671_d4dabc2a",
       "range": {
         "startLine": 88,
         "startChar": 5,
