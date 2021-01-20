@@ -331,7 +331,7 @@ class PERFETTO_EXPORT TrackEventLegacy {
                                uint32_t flags,
                                Args&&... args) PERFETTO_NO_INLINE {
     AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
-    SetTrackIfNeeded(&ctx, flags);
+    SetTrackIfNeeded(&ctx, phase, flags);
     if (NeedLegacyFlags(phase, flags)) {
       auto legacy_event = ctx.event()->set_legacy_event();
       SetLegacyFlags(legacy_event, phase, flags);
@@ -368,11 +368,12 @@ class PERFETTO_EXPORT TrackEventLegacy {
       if (track_uuid != ThreadTrack::Current().uuid)
         ctx.event()->set_track_uuid(track_uuid);
     } else if (pid_override || tid_override) {
-      // Explicitly clear the track so the overrides below take effect.
-      ctx.event()->set_track_uuid(0);
+      // If there is a pid/tid override, it will get set below and
+      // TrackEventParser will prioritize them over any track_uuid that was set
+      // before.
     } else {
       // No pid/tid/track overrides => obey the flags instead.
-      SetTrackIfNeeded(&ctx, flags);
+      SetTrackIfNeeded(&ctx, phase, flags);
     }
     if (NeedLegacyFlags(phase, flags) || pid_override || tid_override) {
       auto legacy_event = ctx.event()->set_legacy_event();
@@ -409,9 +410,12 @@ class PERFETTO_EXPORT TrackEventLegacy {
   }
 
  private:
-  static void SetTrackIfNeeded(EventContext* ctx, uint32_t flags) {
+  static void SetTrackIfNeeded(EventContext* ctx, char phase, uint32_t flags) {
     // Note: This avoids the need to set LegacyEvent::instant_event_scope.
     auto scope = flags & TRACE_EVENT_FLAG_SCOPE_MASK;
+    // Scopes are only relevant for instant events.
+    if (phase != TRACE_EVENT_PHASE_INSTANT)
+      return;
     switch (scope) {
       case TRACE_EVENT_SCOPE_GLOBAL:
         ctx->event()->set_track_uuid(0);
