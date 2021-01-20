@@ -130,6 +130,20 @@ TEST(TracedValueTest, FlatDictionary_Explicit) {
             MessageToJSON(message.SerializeAsString()));
 }
 
+TEST(TracedValueTest, FlatDictionary_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto dict = TracedValue::CreateForTest(message.get()).WriteDictionary();
+    dict.Add("bool", true);
+    dict.Add("double", 0.0);
+    dict.Add("int", 2014);
+    dict.Add("string", "string");
+    dict.Add("ptr", reinterpret_cast<void*>(0x1234));
+  }
+  EXPECT_EQ("{bool:1,double:0,int:2014,string:string,ptr:4660}",
+            MessageToJSON(message.SerializeAsString()));
+}
+
 TEST(TracedValueTest, Hierarchy_Explicit) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
@@ -170,6 +184,74 @@ TEST(TracedValueTest, Hierarchy_Explicit) {
       MessageToJSON(message.SerializeAsString()));
 }
 
+TEST(TracedValueTest, Hierarchy_Short) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  {
+    auto root_dict =
+        TracedValue::CreateForTest(message.get()).WriteDictionary();
+    {
+      auto array = root_dict.AddArray("a1");
+      array.Append(1);
+      array.Append(true);
+      {
+        auto dict = array.AppendDictionary();
+        dict.Add("i2", 3);
+      }
+    }
+    root_dict.Add("b0", true);
+    root_dict.Add("d0", 0.0);
+    {
+      auto dict1 = root_dict.AddDictionary("dict1");
+      {
+        auto dict2 = dict1.AddDictionary("dict2");
+        dict2.Add("b2", false);
+      }
+      dict1.Add("i1", 2014);
+      dict1.Add("s1", "foo");
+    }
+    root_dict.Add("i0", 2014);
+    root_dict.Add("s0", "foo");
+  }
+
+  EXPECT_EQ(
+      "{"
+      "a1:[1,1,{i2:3}],"
+      "b0:1,"
+      "d0:0,"
+      "dict1:{dict2:{b2:0},i1:2014,s1:foo},"
+      "i0:2014,"
+      "s0:foo}",
+      MessageToJSON(message.SerializeAsString()));
+}
+
+namespace {
+
+class HasExternalConvertor {};
+
+}  // namespace
+
+template <>
+struct TraceFormatTraits<HasExternalConvertor> {
+  inline static void AsTracedValueInto(TracedValue context,
+                                       const HasExternalConvertor&) {
+    std::move(context).WriteString("foo");
+  }
+};
+
+template <class T>
+std::string ToString(T&& value) {
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  WriteIntoTracedValue(TracedValue::CreateForTest(message.get()),
+                       std::forward<T>(value));
+  return MessageToJSON(message.SerializeAsString());
+}
+
+TEST(TracedValueTest, UserDefinedConvertors) {
+  HasExternalConvertor value;
+  EXPECT_EQ(ToString(value), "foo");
+  EXPECT_EQ(ToString(&value), "foo");
+}
+
 #if PERFETTO_DCHECK_IS_ON()
 // This death test makes sense only when dchecks are enabled.
 TEST(TracedValueTest, FailOnIncorrectUsage) {
@@ -208,11 +290,50 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
             TracedValue::CreateForTest(message.get()).WriteDictionary();
         {
           auto inner_dict = outer_dict.AddDictionary("inner");
-          outer_dict.AddItem("key").WriteString("value");
+          outer_dict.Add("key", "value");
         }
       },
       "");
 }
 #endif  // PERFETTO_DCHECK_IS_ON()
+
+TEST(TracedValueTest, UniquePtrSupport) {
+  std::unique_ptr<int> value1;
+  EXPECT_EQ("0x0", ToString(value1));
+
+  std::unique_ptr<int> value2(new int(4));
+  EXPECT_EQ("4", ToString(value2));
+}
+
+namespace {
+
+enum OldStyleEnum { kFoo, kBar };
+
+enum class NewStyleEnum { kValue1, kValue2 };
+
+enum class EnumWithPrettyPrint { kValue1, kValue2 };
+
+}  // namespace
+
+template <>
+struct TraceFormatTraits<EnumWithPrettyPrint> {
+  static void AsTracedValueInto(TracedValue context,
+                                EnumWithPrettyPrint value) {
+    switch (value) {
+      case EnumWithPrettyPrint::kValue1:
+        std::move(context).WriteString("value1");
+        return;
+      case EnumWithPrettyPrint::kValue2:
+        std::move(context).WriteString("value2");
+        return;
+    }
+  }
+};
+
+TEST(TracedValueTest, EnumSupport) {
+  EXPECT_EQ(ToString(kFoo), "0");
+  EXPECT_EQ(ToString(NewStyleEnum::kValue2), "1");
+  EXPECT_EQ(ToString(EnumWithPrettyPrint::kValue2), "value2");
+}
 
 }  // namespace perfetto
