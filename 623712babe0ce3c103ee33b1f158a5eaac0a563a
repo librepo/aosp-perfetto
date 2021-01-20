@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d2cecc_4db909e8",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b0df1f0_5ae358ea",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47318883_ff0ed25a",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "462abd6f_6b1032db",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:04:06Z",
+      "side": 1,
+      "message": "I only made these short for the test/config. I plan on having these longer in the westworld subscription.",
+      "parentUuid": "47318883_ff0ed25a",
+      "range": {
+        "startLine": 65,
+        "startChar": 22,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbbeef52_ada012c2",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-18T20:59:04Z",
       "side": 1,
       "message": "do you want this to be this short?\nThis means that once you stop the trigger, you have 10s to file the bugreport.\nIMHO this should be the 6 mins.",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "623712babe0ce3c103ee33b1f158a5eaac0a563a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d81cf7_f34dbca9",
+        "filename": "test/configs/mm_events.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-20T00:04:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbbeef52_ada012c2",
       "range": {
         "startLine": 68,
         "startChar": 19,
