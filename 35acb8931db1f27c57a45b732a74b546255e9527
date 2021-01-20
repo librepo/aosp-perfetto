@@ -16,6 +16,184 @@
       "message": "+hjd FYI, because then I will write precisely the same in TS :)",
       "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0701f394_5a5bc084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "Few small nits. Overall, this code seems super similar to what we do in the proto trace tokenizer [1] but *just* different enough that I don\u0027t think we can have a common code between the two.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/proto_trace_tokenizer.h;drc\u003dmaster;l\u003d36",
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a9b82d_f1a87cc6",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7978e887_ac233308",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "Feel like this comment is in the wrong place. Should this not be attached to the code above?",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502b4fd3_0c543a7a",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "nit: remove.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e76540_7d7fc1d0",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "We can know upfront if we don\u0027t have enough space which means we can avoid this memmove entirely and just do the memcpy.\n\ni.e. in my head there are two cases:\n1. We will have enough space after we compact - we just do a memmove and no memcpy\n2. We know we won\u0027t have enough space - we create a new buffer, memcpy and throw away the old buffer.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 43
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347d2f58_f0142085",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "I\u0027d add a bit more expanded comment here similar to above saying this code is hit when the compaction failed and we still don\u0027t have enough space.",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e5f4ed_2cc3a523",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aeb3d68_aa00f5a4",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-20T15:15:13Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 56
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
