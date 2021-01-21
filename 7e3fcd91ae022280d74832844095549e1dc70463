@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "922631e1_af3c56fb",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-21T16:57:34Z",
+      "side": 1,
+      "message": "Yeah ~ThreadTaskRunner() will do the join",
+      "parentUuid": "29556e82_62d6e88e",
+      "range": {
+        "startLine": 71,
+        "startChar": 57,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "7e3fcd91ae022280d74832844095549e1dc70463",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325e2041_6c6c1201",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-21T15:51:43Z",
       "side": 1,
       "message": "nit: when I said check, I literally meant PERFETTO_CHECK(instance_ \u003d\u003d nullptr). We should hard crash if we ever have duplicate probes producers.",
+      "range": {
+        "startLine": 95,
+        "startChar": 56,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "7e3fcd91ae022280d74832844095549e1dc70463",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a187493_0a271530",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-21T16:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325e2041_6c6c1201",
       "range": {
         "startLine": 95,
         "startChar": 56,
