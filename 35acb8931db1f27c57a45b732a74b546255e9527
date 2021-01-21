@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b17ccf_99fd6aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "yeah, the main issue is there we don\u0027t need/want a ring buffer. At least with the way TimestampedTracePiede works, The tokenizer needs to emit individual uint8_T[] buffers because then the rest of TP takes ownership of them.\nHere instead the tokenized messages are for immediate consumptions and don\u0027t outlive the next Append() call.",
+      "parentUuid": "0701f394_5a5bc084",
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56a9b82d_f1a87cc6",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-20T15:15:13Z",
       "side": 1,
       "message": "nit: remove?",
+      "range": {
+        "startLine": 82,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36725056_75aeb94e",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "oops. done.",
+      "parentUuid": "56a9b82d_f1a87cc6",
       "range": {
         "startLine": 82,
         "startChar": 11,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47c07c3_b5847b97",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "oh yep, well spotted.",
+      "parentUuid": "7978e887_ac233308",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502b4fd3_0c543a7a",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-01-20T15:15:13Z",
       "side": 1,
       "message": "nit: remove.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd02fb1_ecfa8f95",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "502b4fd3_0c543a7a",
       "range": {
         "startLine": 112,
         "startChar": 0,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17a16ac_63f9be4e",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "\u003e 1. We will have enough space after we compact - we just do a memmove and no memcpy\n\u003e 2. We know we won\u0027t have enough space - we create a new buffer, memcpy and throw away the old buffer.\n\nYou are right, we could skpi the compaction if we can prove upfront it\u0027s not enough. The rationale here is more code-mainteinability:\n\nI originally did something similar (Try to handle both cases), but then got really worried about the fact that it will lead to a bunch of code branches that will be executed too rarely, and bugs can creep up in future. This instead forces both code paths to be hit. it has some extra cost, but OTOH, we really don\u0027t hit this frequently.",
+      "parentUuid": "52e76540_7d7fc1d0",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 43
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "347d2f58_f0142085",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-01-20T15:15:13Z",
       "side": 1,
       "message": "I\u0027d add a bit more expanded comment here similar to above saying this code is hit when the compaction failed and we still don\u0027t have enough space.",
+      "range": {
+        "startLine": 129,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 16
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3c81be_ff861756",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347d2f58_f0142085",
       "range": {
         "startLine": 129,
         "startChar": 12,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3daf5bb4_9c1723e0",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e5f4ed_2cc3a523",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5aeb3d68_aa00f5a4",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-01-20T15:15:13Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 56
+      },
+      "revId": "35acb8931db1f27c57a45b732a74b546255e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d57d152_0f8bd9ca",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T07:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aeb3d68_aa00f5a4",
       "range": {
         "startLine": 172,
         "startChar": 0,
