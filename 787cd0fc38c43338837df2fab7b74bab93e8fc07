@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41975439_e42394c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T15:40:52Z",
+      "side": 1,
+      "message": "SG from my viewpoint. Maybe get tandrii or somebody who knows how luci works to confirm?",
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "443ee800_882970e3",
@@ -171,6 +188,30 @@
       "side": 1,
       "message": "We did discuss in our meeting. There were two restrictions:\n1. We have a clearly defined \"dependency fetch\" phase and \"build\" phase. The build phase should not download anything after the \"fetch\" phase - this comment is calling out that precise requirement\n2. All our deps were hosted on GoB or in GCS buckets Google personally controls. I think with your change aosp/1478157, we meet this requirement.",
       "parentUuid": "3a96f411_ea13ac76",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78500ba_4f95b5a2",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T15:40:52Z",
+      "side": 1,
+      "message": "ahhh okay. sweet then",
+      "parentUuid": "48d7491d_fcecc888",
       "range": {
         "startLine": 57,
         "startChar": 29,
