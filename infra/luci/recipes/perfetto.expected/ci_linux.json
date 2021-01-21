@@ -1,0 +1,78 @@
+[
+  {
+    "cmd": [],
+    "name": "git"
+  },
+  {
+    "cmd": [
+      "git",
+      "init",
+      "[START_DIR]/perfetto"
+    ],
+    "infra_step": true,
+    "name": "git.init",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "fetch",
+      "--tags",
+      "https://android.googlesource.com/platform/external/perfetto",
+      "2d72510e447ab60a9728aeea2362d8be2cbd7789"
+    ],
+    "cwd": "[START_DIR]/perfetto",
+    "infra_step": true,
+    "name": "git.fetch",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "git",
+      "checkout",
+      "FETCH_HEAD"
+    ],
+    "cwd": "[START_DIR]/perfetto",
+    "infra_step": true,
+    "name": "git.checkout",
+    "~followup_annotations": [
+      "@@@STEP_NEST_LEVEL@1@@@"
+    ]
+  },
+  {
+    "cmd": [
+      "tools/install-build-deps",
+      "--ui",
+      "--android"
+    ],
+    "cwd": "[START_DIR]/perfetto",
+    "infra_step": true,
+    "name": "build-deps"
+  },
+  {
+    "cmd": [
+      "tools/gn",
+      "gen",
+      "out/dist",
+      "--args=is_debug=false"
+    ],
+    "cwd": "[START_DIR]/perfetto",
+    "name": "gn gen"
+  },
+  {
+    "cmd": [
+      "tools/ninja",
+      "-C",
+      "out/dist"
+    ],
+    "cwd": "[START_DIR]/perfetto",
+    "name": "ninja"
+  },
+  {
+    "name": "$result"
+  }
+]
