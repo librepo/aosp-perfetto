@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a512b3_9d498e60",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T18:59:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36ad90ef_c20ca8cb",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 27
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5b569a4_b0a342e6",
@@ -113,6 +137,30 @@
       "writtenOn": "2021-01-20T15:32:49Z",
       "side": 1,
       "message": "You might need a static_cast here and below since std::is_signed\u003cT\u003e and actual enum signedness don\u0027t seem to agree on all compilers and platforms (or maybe the std::is_enum check already covers this?). That also means enums will get written into different fields on different platforms :\\ See here: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/debug_annotation.h;drc\u003d3bf3659d351a4ca6c07900f6de1a4c8dbbc4c9d0;l\u003d99\n\nFor extra credit please check that this builds on MSVC if you can :) (Details here: go/perfetto-win)",
+      "range": {
+        "startLine": 279,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 38
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466caaa6_764ce37d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T18:59:25Z",
+      "side": 1,
+      "message": "Yep, std::is_integral excludes enums, so they are covered by the specialisation below.",
+      "parentUuid": "a5b569a4_b0a342e6",
       "range": {
         "startLine": 279,
         "startChar": 33,
