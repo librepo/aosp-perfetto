@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d13218_2c89ff3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-21T16:30:08Z",
+      "side": 1,
+      "message": "lalitm@: for tp changes\nprimiano@: for the ui side\n\nptal, thanks!",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
