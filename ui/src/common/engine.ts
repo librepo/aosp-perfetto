@@ -12,6 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import * as protobuf from 'protobufjs/minimal';
+
+import {defer, Deferred} from '../base/deferred';
+import {assertExists, assertTrue} from '../base/logging';
+import {perfetto} from '../gen/protos';
+
+import {ProtoRingBuffer} from './proto_ring_buffer';
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
@@ -20,6 +27,10 @@ import {
 } from './protos';
 import {slowlyCountRows} from './query_iterator';
 import {TimeSpan} from './time';
+
+import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
+import TraceProcessorRpcStream = perfetto.protos.TraceProcessorRpcStream;
+import TPM = perfetto.protos.TraceProcessorRpc.TraceProcessorMethod;
 
 export interface LoadingTracker {
   beginLoading(): void;
@@ -36,47 +47,164 @@ export class QueryError extends Error {}
 /**
  * Abstract interface of a trace proccessor.
  * This is the TypeScript equivalent of src/trace_processor/rpc.h.
- *
- * Engine also defines helpers for the most common service methods
- * (e.g. query).
+ * There are two concrete implementations:
+ *   1. WasmEngineProxy: creates a Wasm module and interacts over postMessage().
+ *   2. HttpRpcEngine: connects to an external `trace_processor_shell --httpd`.
+ * In both cases the only thing needed to deal with a TraceProcessor instance
+ * is a byte-oriented pipe.
+ * The derived class is only expected to deal with these two functions:
+ * 1. Implement the abstract rpcSendRequestBytes() function, sending the
+ *    proto-encoded TraceProcessorRpc requests to the TraceProcessor instance.
+ * 2. Call onRpcResponseBytes() when response data is received.
  */
 export abstract class Engine {
   abstract readonly id: string;
   private _cpus?: number[];
   private _numGpus?: number;
   private loadingTracker: LoadingTracker;
+  private txSeqId = 0;
+  private rxSeqId = 0;
+  private rxBuf = new ProtoRingBuffer();
+  private pendinigParses = new Array<Deferred<void>>();
+  private pendinigEOFs = new Array<Deferred<void>>();
+  private pendingRawQueries = new Array<Deferred<RawQueryResult>>();
+  private pendingRestoreTables = new Array<Deferred<void>>();
+  private pendingComputeMetrics = new Array<Deferred<ComputeMetricResult>>();
 
   constructor(tracker?: LoadingTracker) {
     this.loadingTracker = tracker ? tracker : new NullLoadingTracker();
   }
 
   /**
+   * Called to send data to the TraceProcessor instance. This turns into a
+   * postMessage() or a HTTP request, depending on the Engine implementation.
+   */
+  abstract rpcSendRequestBytes(data: Uint8Array): void;
+
+  /**
+   * Called when an inbound message is received by the Engine implementation
+   * (e.g. onmessage for the Wasm case, on when HTTP replies are received for
+   * the HTTP+RPC case).
+   */
+  onRpcResponseBytes(data: Uint8Array) {
+    this.rxBuf.Append(data);
+    for (;;) {
+      const msg = this.rxBuf.ReadMessge();
+      if (msg === undefined) break;
+      this.onRpcResponseMessage(msg);
+    }
+  }
+
+  /*
+   * Parses a response message.
+   * |rpcMsgEncoded| is a sub-array to to the start of a TraeProcessorRpc
+   * proto-encoded message (without the proto preamble and varint size).
+   */
+  private onRpcResponseMessage(rpcMsgEncoded: Uint8Array) {
+    // TODO(primiano): in next CL, wire up our faster query result deserializer
+    // here.
+    let queryResultStart = 0;
+    let queryResultLen = 0;
+    perfetto.protos.QueryResult.decode =
+        (reader: protobuf.Reader, length: number) => {
+          queryResultStart = reader.pos;
+          queryResultLen = length;
+          return perfetto.protos.QueryResult.create();
+        };
+    if (queryResultLen !== 0) {
+      console.log(queryResultStart);
+      // TODO do somethinig here.
+    }
+
+
+    const rpc = TraceProcessorRpc.decode(rpcMsgEncoded);
+    this.loadingTracker.endLoading();
+
+    // Allow restarting sequences from zero (when reloading the browser).
+    assertTrue(
+        rpc.seq === this.rxSeqId + 1 || this.rxSeqId === 0 || rpc.seq === 0);
+    this.rxSeqId = rpc.seq;
+
+    switch (rpc.response) {
+      case TPM.TPM_APPEND_TRACE_DATA:
+        assertExists(this.pendinigParses.shift()).resolve();
+        break;
+      case TPM.TPM_FINALIZE_TRACE_DATA:
+        assertExists(this.pendinigEOFs.shift()).resolve();
+        break;
+      case TPM.TPM_RESTORE_INITIAL_TABLES:
+        assertExists(this.pendingRestoreTables.shift()).resolve();
+        break;
+      case TPM.TPM_QUERY_RAW_DEPRECATED:
+        const queryRes = assertExists(rpc.rawQueryResult) as RawQueryResult;
+        assertExists(this.pendingRawQueries.shift()).resolve(queryRes);
+        break;
+      case TPM.TPM_COMPUTE_METRIC:
+        const metricRes = assertExists(rpc.metricResult) as ComputeMetricResult;
+        if (metricRes.error && metricRes.error.length > 0) {
+          throw new QueryError(`ComputeMetric() error: ${metricRes.error}`);
+        }
+        assertExists(this.pendingComputeMetrics.shift()).resolve(metricRes);
+        break;
+      default:
+        console.log(
+            'Unexpected TraceProcessor response received: ', rpc.response);
+        break;
+    }  // switch(rpc.response);
+  }
+
+  /**
+   * TraceProcessor methods below this point.
+   * The methods below are called by the various controllers in the UI and
+   * deal with marshalling / unmarshaling requests to/from TraceProcessor.
+   */
+
+
+  /**
    * Push trace data into the engine. The engine is supposed to automatically
    * figure out the type of the trace (JSON vs Protobuf).
    */
-  abstract parse(data: Uint8Array): Promise<void>;
+  parse(data: Uint8Array): Promise<void> {
+    const asyncRes = defer<void>();
+    this.pendinigParses.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_APPEND_TRACE_DATA;
+    rpc.appendTraceData = data;
+    this.rpcSendRequest(rpc);
+    return asyncRes;  // Linearize with the worker.
+  }
 
-  /**
-   * Notify the engine no more data is coming.
-   */
-  abstract notifyEof(): void;
+  notifyEof(): Promise<void> {
+    const asyncRes = defer<void>();
+    this.pendinigEOFs.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_FINALIZE_TRACE_DATA;
+    this.rpcSendRequest(rpc);
+    return asyncRes;  // Linearize with the worker.
+  }
 
-  /**
-   * Resets the trace processor state by destroying any table/views created by
-   * the UI after loading.
-   */
-  abstract restoreInitialTables(): void;
+  restoreInitialTables(): Promise<void> {
+    const asyncRes = defer<void>();
+    this.pendingRestoreTables.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_RESTORE_INITIAL_TABLES;
+    this.rpcSendRequest(rpc);
+    return asyncRes;  // Linearize with the worker.
+  }
 
-  /*
-   * Performs a SQL query and retruns a proto-encoded RawQueryResult object.
-   */
-  abstract rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array>;
-
-  /*
-   * Performs computation of metrics and returns metric result and any errors.
-   * Metric result is a proto binary or text encoded TraceMetrics object.
-   */
-  abstract rawComputeMetric(computeMetricArgs: Uint8Array): Promise<Uint8Array>;
+  // This method is for noncritical queries that shouldn't throw an error
+  // on failure. The caller must handle the failure.
+  uncheckedQuery(sqlQuery: string): Promise<RawQueryResult> {
+    const asyncRes = defer<RawQueryResult>();
+    this.pendingRawQueries.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_QUERY_RAW_DEPRECATED;
+    rpc.rawQueryArgs = new RawQueryArgs();
+    rpc.rawQueryArgs.sqlQuery = sqlQuery;
+    rpc.rawQueryArgs.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    this.rpcSendRequest(rpc);
+    return asyncRes;
+  }
 
   /**
    * Shorthand for sending a SQL query to the engine.
@@ -86,40 +214,6 @@ export abstract class Engine {
     const result = await this.uncheckedQuery(sqlQuery);
     if (result.error) {
       throw new QueryError(`Query error "${sqlQuery}": ${result.error}`);
-    }
-    return result;
-  }
-
-  // This method is for noncritical queries that shouldn't throw an error
-  // on failure. The caller must handle the failure.
-  async uncheckedQuery(sqlQuery: string): Promise<RawQueryResult> {
-    this.loadingTracker.beginLoading();
-    try {
-      const args = new RawQueryArgs();
-      args.sqlQuery = sqlQuery;
-      args.timeQueuedNs = Math.floor(performance.now() * 1e6);
-      const argsEncoded = RawQueryArgs.encode(args).finish();
-      const respEncoded = await this.rawQuery(argsEncoded);
-      const result = RawQueryResult.decode(respEncoded);
-      return result;
-    } finally {
-      this.loadingTracker.endLoading();
-    }
-  }
-
-  /**
-   * Shorthand for sending a compute metrics request to the engine.
-   * Deals with {,un}marshalling of request/response args.
-   */
-  async computeMetric(metrics: string[]): Promise<ComputeMetricResult> {
-    const args = new ComputeMetricArgs();
-    args.metricNames = metrics;
-    args.format = ComputeMetricArgs.ResultFormat.TEXTPROTO;
-    const argsEncoded = ComputeMetricArgs.encode(args).finish();
-    const respEncoded = await this.rawComputeMetric(argsEncoded);
-    const result = ComputeMetricResult.decode(respEncoded);
-    if (result.error.length > 0) {
-      throw new QueryError(result.error);
     }
     return result;
   }
@@ -140,6 +234,33 @@ export abstract class Engine {
       res.push(+col.longValues![0]);
     }
     return res;
+  }
+
+  /**
+   * Shorthand for sending a compute metrics request to the engine.
+   * Deals with {,un}marshalling of request/response args.
+   */
+  async computeMetric(metrics: string[]): Promise<ComputeMetricResult> {
+    const asyncRes = defer<ComputeMetricResult>();
+    this.pendingComputeMetrics.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_COMPUTE_METRIC;
+    const args = rpc.computeMetricArgs = new ComputeMetricArgs();
+    args.metricNames = metrics;
+    args.format = ComputeMetricArgs.ResultFormat.TEXTPROTO;
+    this.rpcSendRequest(rpc);
+    return asyncRes;
+  }
+
+  private rpcSendRequest(rpc: TraceProcessorRpc) {
+    rpc.seq = this.txSeqId++;
+    // Each message is wrapped in a TraceProcessorRpcStream to add the varint
+    // preamble with the size, which allows tokenization on the other end.
+    const outerProto = TraceProcessorRpcStream.create();
+    outerProto.msg.push(rpc);
+    const buf = TraceProcessorRpcStream.encode(outerProto).finish();
+    this.loadingTracker.beginLoading();
+    this.rpcSendRequestBytes(buf);
   }
 
   // TODO(hjd): When streaming must invalidate this somehow.
