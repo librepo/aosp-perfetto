@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2f362f_fdc1756d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T22:18:44Z",
+      "side": 1,
+      "message": "PTAL. see next cl in the stack for usage",
+      "revId": "2e5dd445a2e598e8d2871946a2f9cf6d06f528ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
