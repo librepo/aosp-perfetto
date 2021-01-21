@@ -19,10 +19,12 @@
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/export.h"
+#include "perfetto/base/template_util.h"
 #include "perfetto/tracing/internal/checked_scope.h"
 #include "perfetto/tracing/traced_value_forward.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
+#include <sstream>
 #include <type_traits>
 #include <utility>
 
@@ -66,9 +68,9 @@ class DebugAnnotation;
 //
 // Examples:
 //
-// TRACE_EVENT("cat", "event", "params", [&](perfetto::TracedValue writer)
+// TRACE_EVENT("cat", "event", "params", [&](perfetto::TracedValue context)
 // {
-//   auto dict = std::move(writer).WriteDictionary();
+//   auto dict = std::move(context).WriteDictionary();
 //   dict->Add("param1", param1);
 //   dict->Add("param2", param2);
 //   ...
@@ -83,26 +85,26 @@ class DebugAnnotation;
 //
 // template <class T>
 // TraceFormatTraits<std::optional<T>>::AsTracedValueInto(
-//    TracedValue writer, const std::optional<T>& value) {
+//    TracedValue context, const std::optional<T>& value) {
 //  if (!value) {
-//    std::move(writer).WritePointer(nullptr);
+//    std::move(context).WritePointer(nullptr);
 //    return;
 //  }
-//  perfetto::WriteIntoTracedValue(std::move(writer), *value);
+//  perfetto::WriteIntoTracedValue(std::move(context), *value);
 // }
 //
 // template <class T>
 // TraceFormatTraits<std::vector<T>>::AsTracedValueInto(
-//    TracedValue writer, const std::array<T>& value) {
-//  auto array = std::move(writer).WriteArray();
+//    TracedValue context, const std::array<T>& value) {
+//  auto array = std::move(context).WriteArray();
 //  for (const auto& item: value) {
 //    array_scope.Append(item);
 //  }
 // }
 //
 // class Foo {
-//   void AsTracedValueInto(TracedValue writer) const {
-//     auto dict = std::move(writer).WriteDictionary();
+//   void AsTracedValueInto(TracedValue context) const {
+//     auto dict = std::move(context).WriteDictionary();
 //     dict->Set("key", 42);
 //     dict->Set("foo", "bar");
 //     dict->Set("member", member_);
@@ -238,6 +240,75 @@ class TracedDictionary {
 
 namespace internal {
 
+// SFINAE helpers for finding a right overload to convert a given class to
+// trace-friendly form, ordered from most to least preferred.
+
+constexpr int kMaxWriteImplPriority = 5;
+
+// If T has AsTracedValueInto member function, call it.
+template <typename T>
+decltype(std::declval<T>().AsTracedValueInto(std::declval<TracedValue>()),
+         void())
+WriteImpl(base::priority_tag<5>, TracedValue context, T&& value) {
+  value.AsTracedValueInto(std::move(context));
+}
+
+// If perfetto::TraceFormatTraits<T>::AsTracedValueInto(const T&, TracedValue)
+// is available, use it.
+template <typename T>
+decltype(TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::
+             AsTracedValueInto(std::declval<TracedValue>(), std::declval<T>()),
+         void())
+WriteImpl(base::priority_tag<4>, TracedValue context, T&& value) {
+  TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::AsTracedValueInto(
+      std::move(context), std::forward<T>(value));
+}
+
+// If T has operator(), which takes TracedValue, use it.
+// Very useful for lambda resolutions.
+template <typename T>
+decltype(std::declval<T>()(std::declval<TracedValue>()), void())
+WriteImpl(base::priority_tag<3>, TracedValue context, T&& value) {
+  std::forward<T>(value)(std::move(context));
+}
+
+// If T is a container and its elements have tracing support, use it.
+template <typename T>
+typename std::enable_if<check_write_support<base::remove_cvref_t<
+    base::decay_t<decltype(*std::begin(std::declval<T>()))>>>::value>::type
+WriteImpl(base::priority_tag<2>, TracedValue context, const T& value) {
+  auto array = std::move(context).WriteArray();
+  for (const auto& item : value) {
+    array.Append(item);
+  }
+}
+
+// Use |T::operator<<| if applicable.
+//
+// However, do not use it for std::unique_ptr, as it already has a
+// higher-priority TraceFormatTraits support, so operator<< will be checked only
+// the underlying class doesn't have tracing support.
+//
+// In this case, we should avoid using operator<<, as it will write the raw
+// value of the pointer, which is most often is not the right thing to do -
+// instead, we want the compilation to fail and the user to add
+// AsTracedValueInto method to the class.
+//
+// In rare cases when a raw value of the pointer is needed, users should
+// explicitly convert the pointer to void* before passing to TRACE_EVENT or
+// TracedDictionary::Add or TracedArray::Append.
+template <typename T>
+decltype(operator<<(std::declval<std::ostream&>(), std::declval<T>()),
+         std::declval<typename std::enable_if<
+             !base::is_specialization<T, std::unique_ptr>::value>::type>(),
+         void())
+WriteImpl(base::priority_tag<1>, TracedValue context, T&& value) {
+  // TODO(altimin): Use a custom std::streambuf to avoid extra allocations.
+  std::stringstream ss;
+  ss << value;
+  std::move(context).WriteString(ss.str());
+}
+
 // std::underlying_type can't be used with non-enum types, so we need this
 // indirection.
 template <typename T, bool = std::is_enum<T>::value>
@@ -250,24 +321,86 @@ struct safe_underlying_type<T, false> {
   using type = T;
 };
 
-// Convert the given type to one which should be passed to TraceFormatTraits,
-// removing const-qualifiers, references and converting C-style array references
-// to pointers.
-template <typename T>
-struct inner_type {
-  using type = typename std::remove_cv<
-      typename std::remove_reference<typename std::decay<T>::type>::type>::type;
-};
-
 }  // namespace internal
 
 template <class T>
-void WriteIntoTracedValue(TracedValue writer, T&& value) {
-  TraceFormatTraits<typename internal::inner_type<T>::type>::AsTracedValueInto(
-      std::move(writer), std::forward<T>(value));
+class has_write_support;
+
+template <class T>
+void WriteIntoTracedValue(TracedValue context, T&& value) {
+  static_assert(
+      has_write_support<T>::value,
+      "The provided type (passed to TRACE_EVENT argument / TracedArray::Append "
+      "/ TracedDictionary::Add) does not support being written in a trace "
+      "format. Please see [TODO-ADD-URL] for more details.");
+
+  // Should be kept in sync with check_write_support_t!
+  internal::WriteImpl(base::priority_tag<internal::kMaxWriteImplPriority>(),
+                      std::move(context), std::forward<T>(value));
 }
 
-// AsTracedValueInto implementations for primitive types.
+// Helpers to write a given value into TracedValue even if the given type
+// doesn't support conversion (in which case the provided fallback should be
+// used). Useful for automatically generating conversions for autogenerated
+// classes.
+template <class T>
+typename std::enable_if<has_write_support<T>::value>::type
+WriteIntoTracedValueWithFallback(TracedValue context,
+                                 T&& value,
+                                 const std::string&) {
+  WriteIntoTracedValue(std::move(context), std::forward<T>(value));
+}
+
+template <class T>
+typename std::enable_if<!has_write_support<T>::value>::type
+WriteIntoTracedValueWithFallback(TracedValue context,
+                                 T&&,
+                                 const std::string& fallback) {
+  std::move(context).WriteString(fallback);
+}
+
+// Helper template to determine if a given type can be passed to
+// perfetto::WriteIntoTracedValue. These templates will fail to resolve if the
+// class does not have it support, so they are useful in SFINAE and in producing
+// helpful compiler results.
+template <class T, class Result = void>
+using check_write_support_t = decltype(
+    internal::WriteImpl(
+        std::declval<base::priority_tag<internal::kMaxWriteImplPriority>>(),
+        std::declval<TracedValue>(),
+        std::declval<T>()),
+    std::declval<Result>());
+
+template <class T, class Result>
+struct check_write_support<T, Result, check_write_support_t<T, Result>> {
+  static constexpr bool value = true;
+  using type = Result;
+};
+
+// Helper class to check if a given type can be passed to
+// perfetto::WriteIntoTracedValue. This template will always resolve (with
+// |value| being set to either true or false depending on presence of the
+// support, so this macro is useful in the situation when you want to e.g. OR
+// the result with some other conditions.
+//
+// In this case, compiler will not give you the full deduction chain, so, for
+// example, use check_write_support for writing positive static_asserts and
+// has_write_support for writing negative.
+template <class T>
+class has_write_support {
+  struct Yes {};
+  struct No {};
+
+  template <typename V>
+  static Yes check(check_write_support_t<V, int>);
+  template <typename V>
+  static No check(char);
+
+ public:
+  static constexpr bool value = std::is_same<Yes, decltype(check<T>(0))>::value;
+};
+
+// TraceFormatTraits implementations for primitive types.
 
 template <class T>
 struct TraceFormatTraits<
@@ -275,8 +408,8 @@ struct TraceFormatTraits<
     typename std::enable_if<std::is_integral<T>::value &&
                             !std::is_same<T, bool>::value &&
                             std::is_signed<T>::value>::type> {
-  inline static void AsTracedValueInto(TracedValue writer, T value) {
-    std::move(writer).WriteInt64(value);
+  inline static void AsTracedValueInto(TracedValue context, T value) {
+    std::move(context).WriteInt64(value);
   }
 };
 
@@ -286,15 +419,15 @@ struct TraceFormatTraits<
     typename std::enable_if<std::is_integral<T>::value &&
                             !std::is_same<T, bool>::value &&
                             std::is_unsigned<T>::value>::type> {
-  inline static void AsTracedValueInto(TracedValue writer, T value) {
-    std::move(writer).WriteUInt64(value);
+  inline static void AsTracedValueInto(TracedValue context, T value) {
+    std::move(context).WriteUInt64(value);
   }
 };
 
 template <>
 struct TraceFormatTraits<bool> {
-  inline static void AsTracedValueInto(TracedValue writer, bool value) {
-    std::move(writer).WriteBoolean(value);
+  inline static void AsTracedValueInto(TracedValue context, bool value) {
+    std::move(context).WriteBoolean(value);
   }
 };
 
@@ -302,8 +435,8 @@ template <class T>
 struct TraceFormatTraits<
     T,
     typename std::enable_if<std::is_floating_point<T>::value>::type> {
-  inline static void AsTracedValueInto(TracedValue writer, T value) {
-    std::move(writer).WriteDouble(static_cast<double>(value));
+  inline static void AsTracedValueInto(TracedValue context, T value) {
+    std::move(context).WriteDouble(static_cast<double>(value));
   }
 };
 
@@ -314,8 +447,8 @@ struct TraceFormatTraits<
         std::is_enum<T>::value &&
         std::is_signed<
             typename internal::safe_underlying_type<T>::type>::value>::type> {
-  inline static void AsTracedValueInto(TracedValue writer, T value) {
-    std::move(writer).WriteInt64(static_cast<int64_t>(value));
+  inline static void AsTracedValueInto(TracedValue context, T value) {
+    std::move(context).WriteInt64(static_cast<int64_t>(value));
   }
 };
 
@@ -326,56 +459,56 @@ struct TraceFormatTraits<
         std::is_enum<T>::value &&
         std::is_unsigned<
             typename internal::safe_underlying_type<T>::type>::value>::type> {
-  inline static void AsTracedValueInto(TracedValue writer, T value) {
-    std::move(writer).WriteUInt64(static_cast<uint64_t>(value));
+  inline static void AsTracedValueInto(TracedValue context, T value) {
+    std::move(context).WriteUInt64(static_cast<uint64_t>(value));
   }
 };
 
 template <>
 struct TraceFormatTraits<const char*> {
-  inline static void AsTracedValueInto(TracedValue writer, const char* value) {
-    std::move(writer).WriteString(value);
+  inline static void AsTracedValueInto(TracedValue context, const char* value) {
+    std::move(context).WriteString(value);
   }
 };
 
 template <>
 struct TraceFormatTraits<std::string> {
-  inline static void AsTracedValueInto(TracedValue writer,
+  inline static void AsTracedValueInto(TracedValue context,
                                        const std::string& value) {
-    std::move(writer).WriteString(value);
+    std::move(context).WriteString(value);
   }
 };
 
 template <>
 struct TraceFormatTraits<void*> {
-  inline static void AsTracedValueInto(TracedValue writer, const void* value) {
-    std::move(writer).WritePointer(value);
+  inline static void AsTracedValueInto(TracedValue context, const void* value) {
+    std::move(context).WritePointer(value);
   }
 };
 
 template <class T>
-struct TraceFormatTraits<std::unique_ptr<T>> {
-  inline static void AsTracedValueInto(TracedValue writer,
+struct TraceFormatTraits<std::unique_ptr<T>, check_write_support_t<T*>> {
+  inline static void AsTracedValueInto(TracedValue context,
                                        const std::unique_ptr<T>& value) {
-    WriteIntoTracedValue(std::move(writer), value.get());
+    WriteIntoTracedValue(std::move(context), value.get());
   }
 };
 
 template <class T>
-struct TraceFormatTraits<T*> {
-  inline static void AsTracedValueInto(TracedValue writer, T* value) {
+struct TraceFormatTraits<T*, check_write_support_t<base::remove_cvref_t<T>>> {
+  inline static void AsTracedValueInto(TracedValue context, T* value) {
     if (!value) {
-      std::move(writer).WritePointer(nullptr);
+      std::move(context).WritePointer(nullptr);
       return;
     }
-    WriteIntoTracedValue(std::move(writer), *value);
+    WriteIntoTracedValue(std::move(context), *value);
   }
 };
 
 template <>
 struct TraceFormatTraits<std::nullptr_t> {
-  inline static void AsTracedValueInto(TracedValue writer, std::nullptr_t) {
-    std::move(writer).WritePointer(nullptr);
+  inline static void AsTracedValueInto(TracedValue context, std::nullptr_t) {
+    std::move(context).WritePointer(nullptr);
   }
 };
 
