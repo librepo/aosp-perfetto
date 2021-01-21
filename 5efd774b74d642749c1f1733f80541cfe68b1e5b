@@ -33,6 +33,24 @@
       "message": "Is there any way to leave defining the stream operator support to the embedder?\n\nMy feeling is that there\u0027ll be more cases similar to the std::unique_ptr exemption you mention below. Some of those may be embedder-specific (e.g. custom to Chrome).\n\nIIRC the problem with this is that the embedder would have to provide this as a sort of \"last resort fallback conversion\" rather than via WriteIntoTrace(), because it shouldn\u0027t take precedence right? Is there any way we could achieve that with a special mechanism, or would this make things even more complicated?",
       "revId": "5efd774b74d642749c1f1733f80541cfe68b1e5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5be4c4f_91ebe577",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:58:14Z",
+      "side": 1,
+      "message": "The unique_ptr situation is a really special and I don\u0027t think that we would have many situations like this.\n\nIt\u0027s true that TraceFormatTraits / AsTracedValueInto should generally take precedence and that is what happens at the moment (we have unique_ptr specialisation for TraceFormatTraits). The weird bit of the logic in operator\u003c\u003c case is needed to actually ensure that the std::unique_ptr\u003cClassWithNoTracedValueSupport\u003e doesn\u0027t compile and forces the user to define AsTracedValueInto (instead of overly eager operator\u003c\u003c just printing the raw pointer value). \n\n(so the problem is specific to things which have TraceFormatTraits overrides defined in traced_value.h itself, which is a fairly limited surface and should not apply to embedder-defined conversions)\n\n((updated the comment to make the situation clearer here))",
+      "parentUuid": "7ebb3484_6a73f656",
+      "revId": "5efd774b74d642749c1f1733f80541cfe68b1e5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
