@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3bfa1f_99f6eacd",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d76be19_d7afe9c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "7789889370eac351f8687b0ec643280ec155ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacb0776_7351490b",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b981ca_701a2117",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:23:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacb0776_7351490b",
+      "revId": "7789889370eac351f8687b0ec643280ec155ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e3c4306_ce9a1b2f",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-01-21T17:01:40Z",
       "side": 1,
       "message": "LUCI provides `git` binary today for every build, but we don\u0027t provide `gn` or `ninja`. you\u0027ll need to download these somehow (e.g. from CIPD https://chrome-infra-packages.appspot.com/ https://source.chromium.org/chromium/infra/infra/+/master:recipes-py/recipe_modules/cipd/api.py?q\u003drecipes-py%20cipd\u0026ss\u003dchromium)",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "7789889370eac351f8687b0ec643280ec155ab87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24053384_61890fec",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:23:56Z",
+      "side": 1,
+      "message": "These are actually our hermetic copies downloaded as part of tools/install-build-deps above so this should work correctly :)",
+      "parentUuid": "4e3c4306_ce9a1b2f",
       "range": {
         "startLine": 61,
         "startChar": 0,
