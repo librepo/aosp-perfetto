@@ -16,6 +16,299 @@
       "message": "ptal, thanks!",
       "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9acd25b7_0fc3b780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "Awesome really glad to see this refactoring. Bunch of small nits so we can improve this code as we go.",
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03af2580_15edfe44",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "Instead of this, I think we can just query the thread_state table directly. Should be a lot simpler than all this.",
+      "range": {
+        "startLine": 342,
+        "startChar": 36,
+        "endLine": 355,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e537d7_362422c4",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: tid cannot be null afaik",
+      "range": {
+        "startLine": 360,
+        "startChar": 23,
+        "endLine": 361,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1848b0e5_e31f8e17",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 410,
+        "startChar": 13,
+        "endLine": 410,
+        "endChar": 21
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fa6cc2_cf3ce813",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 444,
+        "startChar": 28,
+        "endLine": 448,
+        "endChar": 62
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a6dca2_7cfc06cd",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 455,
+        "startChar": 23,
+        "endLine": 456,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe7bd00_8344f04d",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 514,
+        "startChar": 30,
+        "endLine": 515,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a343fc18_7b0ae025",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 566,
+        "startChar": 8,
+        "endLine": 566,
+        "endChar": 13
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37184a5d_94ad9b27",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 576,
+        "startChar": 28,
+        "endLine": 577,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b1b7d0_abe689fd",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 626,
+        "startChar": 29,
+        "endLine": 628,
+        "endChar": 31
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c03a689_07329922",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: as asbove",
+      "range": {
+        "startLine": 634,
+        "startChar": 18,
+        "endLine": 635,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33384e21_44ee3b65",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: here and below: indentation",
+      "range": {
+        "startLine": 744,
+        "startChar": 31,
+        "endLine": 745,
+        "endChar": 12
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fdb987_99ddbf30",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:12:11Z",
+      "side": 1,
+      "message": "nit: should just be a distinct",
+      "range": {
+        "startLine": 756,
+        "startChar": 32,
+        "endLine": 757,
+        "endChar": 65
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
