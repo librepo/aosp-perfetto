@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39344301_1f6e3cb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:07:11Z",
+      "side": 1,
+      "message": "LGTM % one small thing",
+      "revId": "5740fb32cb7dc5b71ef82a65e8765ec8468f8d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12239b42_9084a999",
+        "filename": "src/trace_processor/rpc/query_result_serializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:07:11Z",
+      "side": 1,
+      "message": "this comment seems out of date as this is no longer a vector.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "5740fb32cb7dc5b71ef82a65e8765ec8468f8d05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

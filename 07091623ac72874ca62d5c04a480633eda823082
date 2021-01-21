@@ -110,6 +110,30 @@
       },
       "revId": "07091623ac72874ca62d5c04a480633eda823082",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2aeba91_f4ae3240",
+        "filename": "src/trace_processor/rpc/query_result_serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:07:11Z",
+      "side": 1,
+      "message": "forwarding to new patch.",
+      "parentUuid": "28efb747_6f34982b",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "07091623ac72874ca62d5c04a480633eda823082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
