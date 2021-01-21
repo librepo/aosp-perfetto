@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e12d7ff_fd9ef478",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "nit: copyright header missing",
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48731d64_8f459e29",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "why this is in base/ and not in the template where you use it?\nSeems to be used only by traced_valule.h\nAlso the notion of priority itself is strictly scoped to the traced value resolution no?\ni.e. if at some point you have 2 different things needing the same priority, maybe it\u0027s a bit confusing (from a code-search / readability viewpooint) to see base::priority_tag\u003c1\u003e in both, if they are on two different \"priority lists\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b971924_d0c870d1",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "FWIW I am lukewarm on all this and wonder if we shouln\u0027t just have an explicit wrapper when we need it. Are there cases in that chromium CL where this is actually needed?",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 1
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bead8a85_efd367d6",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "who is supposed to use this and how? this bit is not fully clear to me this bit, a comment would help",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 23
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4825a1d_58000770",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "can you expand a bit more on when the fallback kicks in and how? It\u0027s not fully clear to me from the code. Something like\n// See testXXX in traced_value_unittest.cc for a concrete example\nwould help",
+      "range": {
+        "startLine": 343,
+        "startChar": 58,
+        "endLine": 343,
+        "endChar": 66
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce56a225_fbfe9cc0",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "/me just goes \"eeeh?\" 😊\n(example / expand?)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

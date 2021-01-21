@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a9ae73_6dc9c741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:58:05Z",
+      "side": 1,
+      "message": "From the height of my ignorance LG with some minor comments.\nWould be super grateful if knowledgeable folks here could help us assess if this the right way of doing what we are trying to do 😊\n",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
