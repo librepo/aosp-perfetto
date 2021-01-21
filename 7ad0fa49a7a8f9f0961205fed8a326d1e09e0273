@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c7b3fc_c8dfaf16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:14:50Z",
+      "side": 1,
+      "message": "Overall seems good. A few comments.",
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea661c3d_2a3d38b4",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:14:50Z",
+      "side": 1,
+      "message": "not clear to me from just this comment why this is",
+      "range": {
+        "startLine": 102,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038e1f91_3a94eea3",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:14:50Z",
+      "side": 1,
+      "message": "Isn\u0027t this function missing in the new rpc interface?",
+      "range": {
+        "startLine": 490,
+        "startChar": 26,
+        "endLine": 490,
+        "endChar": 46
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f009dea_fb669504",
+        "filename": "src/trace_processor/rpc/rpc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:14:50Z",
+      "side": 1,
+      "message": "Will a function pointer be enough or will we need an std::function here? I can\u0027t see how a client would manage with just a function ptr given there\u0027s no context passed from the caller to this function",
+      "range": {
+        "startLine": 85,
+        "startChar": 59,
+        "endLine": 86,
+        "endChar": 79
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
