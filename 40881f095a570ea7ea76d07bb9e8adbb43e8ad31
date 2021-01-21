@@ -16,6 +16,46 @@
       "message": "lalitm@: for tp changes\nprimiano@: for the ui side\n\nptal, thanks!",
       "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc41ca09_531fe4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T16:48:57Z",
+      "side": 1,
+      "message": "TP LGTM % nit.",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759e505d_658804a7",
+        "filename": "src/trace_processor/dynamic/experimental_counter_dur_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T16:48:57Z",
+      "side": 1,
+      "message": "nit: comment doesn\u0027t make sense.",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
