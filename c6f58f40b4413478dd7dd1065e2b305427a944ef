@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43782625_f02c7b4e",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T20:10:17Z",
+      "side": 1,
+      "message": "Just kicked this part off to a dedicated patch: https://android-review.googlesource.com/c/platform/external/perfetto/+/1556119 :)\n\n(as base::is_specialization stuff actually doesn\u0027t work as expected for forward-declared classes)\n\nOverall I\u0027m more and more sceptical about this myself, to be honest.\n\nThe question here is not \"whether it\u0027s used in Chromium\" (the answer is yes) but rather \"is it used widely enough after we add AsTracedValueInto support to a few key classes like GURL. I\u0027m tempted to say that the answer is no and the remaining places can call an explicit helper of some sort if they really want it.\n\nAlbert / Daniel, would you be comfortable with adding\n\ntemplate \u003cclass T\u003e\nstd::string ToStringUsingOstream(T value) {\n  std::stringstream ss;\n  ss \u003c\u003c value;\n  return ss.str();\n}\n\nto Chromium\u0027s //base/strings?\n\nIf the answer is yes, I\u0027d be happy to drop this completely.",
+      "parentUuid": "4b971924_d0c870d1",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 1
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bead8a85_efd367d6",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 6
