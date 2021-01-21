@@ -16,6 +16,189 @@
       "message": "Thanks for all the patience here!\n\nNow that we support custom clock domains, it may also be a good idea to add an integration test that exercises that use case - it will be similar to PerfettoApiTest.TrackEventWithIncrementalTimestamp, but the user will also sends ClockSnapshot packets with the custom clock domain. What do you think?",
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b439c6_fc5c02f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "Thanks Lubo! Couple comments, would be interested in Sami\u0027s opinion on some of them too 😊",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a8aae2_74b845b1",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "nit: add \"custom\"",
+      "range": {
+        "startLine": 51,
+        "startChar": 26,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34b49bf_760f9a0b",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "nit: add blank line before",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f344722d_bbb76990",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "nit: kClockIdIncremental",
+      "range": {
+        "startLine": 120,
+        "startChar": 36,
+        "endLine": 120,
+        "endChar": 53
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f93954_fc234da9",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "What is this for? 😊",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 49
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda99f32_09d5a976",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "should we still pass a `uint64_t timestamp_ns` here, given that the code below assumes timestamp.value is in ns?",
+      "range": {
+        "startLine": 355,
+        "startChar": 10,
+        "endLine": 355,
+        "endChar": 24
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd52a0a_37f73868",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "Somewhat wondering if we need to allow this in this patch already, so that we don\u0027t suddenly change the clock resolution for all embedders.\n\nOr start with ns granularity and add the us support later.",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccf558f_8b4fa5fd",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "nit: {} if this remains multi-line",
+      "range": {
+        "startLine": 395,
+        "startChar": 52,
+        "endLine": 395,
+        "endChar": 53
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4012527a_9c17aaad",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-21T10:53:58Z",
+      "side": 1,
+      "message": "Hm it\u0027s a little confusing that we pass a TraceTimestamp{kClockIdIncremental, ns} even though the kClockIdIncremental is in us. Should the unit conversion happen elsewhere?\n\nI think the confusion is that:\n(a) for kClockIdIncremental, the timestamp conversion is done by the client lib, so ns values are expected.\n(b) for other custom clock ids, you expect the embedder to perform the conversion.\n\nI wonder if we should align these, such that the conversion is always done by the client lib? Not entirely sure. Also given that we want to make the unit of the kClockIdIncremental configurable at some point. Might be worth thinking through how that\u0027d work.",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
