@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "b34ee806_d8f4062c",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Nice! Added a comment about binary size (which I don\u0027t think should be an issue after all) as well as the new overload for passing in a timestamp together with a clock id.",
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "54bb9eae_0e0eaf1e",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -37,10 +38,10 @@
         "endChar": 22
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "bd3abed8_688b2d61",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -61,10 +62,10 @@
         "endChar": 22
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7caa8fde_2763ecea",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -84,10 +85,10 @@
         "endChar": 36
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "94b309bf_1fa8d59b",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -107,10 +108,10 @@
         "endChar": 40
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e39b29dd_75d366cf",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -131,10 +132,10 @@
         "endChar": 40
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c4f552f8_81a63b03",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
@@ -155,10 +156,34 @@
         "endChar": 40
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43000ce_0971398f",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2021-01-21T03:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f552f8_81a63b03",
+      "range": {
+        "startLine": 433,
+        "startChar": 14,
+        "endLine": 433,
+        "endChar": 40
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "013fddd6_429098da",
         "filename": "src/tracing/internal/track_event_internal.cc",
@@ -178,10 +203,10 @@
         "endChar": 50
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "483a5e6c_71d9ea88",
         "filename": "src/tracing/internal/track_event_internal.cc",
@@ -202,10 +227,10 @@
         "endChar": 50
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d76a1d92_801cadb8",
         "filename": "src/tracing/internal/track_event_internal.cc",
@@ -226,8 +251,31 @@
         "endChar": 50
       },
       "revId": "4316bddff938258458dc47e76ce46333a79803b2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21c1675_90e23335",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2021-01-21T03:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76a1d92_801cadb8",
+      "range": {
+        "startLine": 315,
+        "startChar": 44,
+        "endLine": 315,
+        "endChar": 50
+      },
+      "revId": "4316bddff938258458dc47e76ce46333a79803b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

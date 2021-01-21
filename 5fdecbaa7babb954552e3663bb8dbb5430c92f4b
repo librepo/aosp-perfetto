@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d22a4bc_c933aa41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1659142
+      },
+      "writtenOn": "2021-01-21T03:15:43Z",
+      "side": 1,
+      "message": "Thanks for all the patience here!\n\nNow that we support custom clock domains, it may also be a good idea to add an integration test that exercises that use case - it will be similar to PerfettoApiTest.TrackEventWithIncrementalTimestamp, but the user will also sends ClockSnapshot packets with the custom clock domain. What do you think?",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
