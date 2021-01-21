@@ -32,10 +32,6 @@ namespace perfetto {
 
 class DebugAnnotation;
 
-// *** NOTE ***
-// This is work-in-progress and the examples below do not work yet.
-//
-//
 // These classes provide a JSON-inspired way to write structed data into traces.
 //
 // Each TracedValue can be consumed exactly once to write a value into a trace
