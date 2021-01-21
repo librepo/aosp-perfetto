@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be13b11_773c7048",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "with (this patch and aosp/1556077):\n912688  out/release/obj/src/tracing/test/client_api_integrationtests.tracing_module.o\n\nwithout:\n915912  out/release/obj/src/tracing/test/client_api_integrationtests.tracing_module.o",
+      "parentUuid": "0819bad1_3e43ad93",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f75eded_509e4f32",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b243bc72_3100e1a6",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f75eded_509e4f32",
+      "range": {
+        "startLine": 280,
+        "startChar": 7,
+        "endLine": 280,
+        "endChar": 26
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54cd109_da9ac1b5",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "Let\u0027s mention these are ordered from most to least preferred.",
+      "range": {
+        "startLine": 285,
+        "startChar": 18,
+        "endLine": 285,
+        "endChar": 22
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a678c2b_a2a62585",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e54cd109_da9ac1b5",
       "range": {
         "startLine": 285,
         "startChar": 18,
@@ -150,6 +222,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3235aa_af820b48",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb76de1a_117143a0",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 43
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a7b7b6_774132de",
@@ -163,6 +259,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "Should this be \"which do support being written\"?",
+      "range": {
+        "startLine": 335,
+        "startChar": 20,
+        "endLine": 335,
+        "endChar": 35
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d01827e_50e8ef00",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Nope, it actually should be \"do not support\", rephrased the comment.",
+      "parentUuid": "69a7b7b6_774132de",
       "range": {
         "startLine": 335,
         "startChar": 20,
@@ -198,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ceacb70_a016d535",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "The tricky part here is that we already have a higher priority for WriteImpl: the one using perfetto::TraceFormatTraits::AsTracedValueInto, which uses the TraceFormatTraits specialisation for unique_ptr\u003c\u003e below.\n\nHowever, it has the check that the underlying type T can be written into the trace (as in the general case the value of the pointer is not particularly interesting, I believe).\n\nSo this check is to ensure that the cases where we have passed std::unique_ptr\u003cClassWithoutTracedValueSupport\u003e to TRACE_EVENT will fail to compile (instead of using low-priority operator\u003c\u003c and writing the raw pointer value).",
+      "parentUuid": "dfa1cfd4_40b2d1e8",
+      "range": {
+        "startLine": 339,
+        "startChar": 20,
+        "endLine": 339,
+        "endChar": 37
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6933468_12a3cb88",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 3
@@ -209,6 +353,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "Let\u0027s maybe drop a TODO here to use a custom std::streambuf to avoid the extra allocs.",
+      "range": {
+        "startLine": 342,
+        "startChar": 7,
+        "endLine": 342,
+        "endChar": 19
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7256c2c8_dfc258d8",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6933468_12a3cb88",
       "range": {
         "startLine": 342,
         "startChar": 7,
@@ -242,6 +410,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "659d6d0e_9795a1b2",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Not particularly, great idea about the doc — will do it as a follow-up.",
+      "parentUuid": "91aed990_b54734b8",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 3
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eb6abaf_af7cd9b1",
@@ -255,6 +447,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "nit: indent",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 6
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9e232e_da92d3f0",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7eb6abaf_af7cd9b1",
       "range": {
         "startLine": 375,
         "startChar": 0,
@@ -288,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "421025ed_1738dac4",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b124417a_78d7c2e3",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 5
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "291c2545_3a8ed647",
@@ -311,6 +551,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d42652_9fc5ecc4",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "The name is up to date, but I haven\u0027t uploaded the patch yet :)",
+      "parentUuid": "291c2545_3a8ed647",
+      "range": {
+        "startLine": 386,
+        "startChar": 17,
+        "endLine": 386,
+        "endChar": 42
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5ef53fc_7aa13610",
@@ -324,6 +588,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "Are we adding these later? As far as I can tell we only support writing arrays here.",
+      "range": {
+        "startLine": 387,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 9
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a43b80_a94af72d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "a5ef53fc_7aa13610",
       "range": {
         "startLine": 387,
         "startChar": 5,
@@ -359,6 +647,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "404570c9_926658b4",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "The entirety of it, really (we need to ensure that check_write_support_t tries to decltype the same expression here) — max priority specifically, but I\u0027ve already added a constant for that.",
+      "parentUuid": "bbe74773_76e48e3e",
+      "range": {
+        "startLine": 389,
+        "startChar": 5,
+        "endLine": 389,
+        "endChar": 11
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f93bd660_6ea1e2d9",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 3
@@ -370,6 +682,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "Can you add a comment on what |fallback| means here? Can it be const std::string\u0026?",
+      "range": {
+        "startLine": 402,
+        "startChar": 55,
+        "endLine": 402,
+        "endChar": 63
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ba14c2_612f9809",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93bd660_6ea1e2d9",
       "range": {
         "startLine": 402,
         "startChar": 55,
@@ -403,6 +739,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e232f7ae_2dbdfc6c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30fb14ca_477fd940",
+      "range": {
+        "startLine": 406,
+        "startChar": 10,
+        "endLine": 406,
+        "endChar": 16
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68eb0e99_af1362f5",
@@ -416,6 +776,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "\"does not support perfetto::Write\"?\n\nAlso, s/class/type/",
+      "range": {
+        "startLine": 407,
+        "startChar": 55,
+        "endLine": 407,
+        "endChar": 75
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483273a8_a3ff7896",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eb0e99_af1362f5",
       "range": {
         "startLine": 407,
         "startChar": 55,
@@ -449,6 +833,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b0b28c_67fc2918",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3872edef_6d1d82aa",
+      "range": {
+        "startLine": 425,
+        "startChar": 15,
+        "endLine": 425,
+        "endChar": 36
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "965933e2_035d6cfc",
@@ -472,6 +880,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea5a313_5aa8ce1a",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "965933e2_035d6cfc",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 438,
+        "endChar": 6
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cfe3dc1_d0b259fe",
@@ -485,6 +917,30 @@
       "writtenOn": "2021-01-20T17:48:12Z",
       "side": 1,
       "message": "typo: complaining",
+      "range": {
+        "startLine": 378,
+        "startChar": 42,
+        "endLine": 378,
+        "endChar": 52
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217ef581_e8b61bef",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-21T12:51:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cfe3dc1_d0b259fe",
       "range": {
         "startLine": 378,
         "startChar": 42,
