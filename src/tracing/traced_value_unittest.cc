@@ -330,6 +330,13 @@ class HasConvertorMember {
   }
 };
 
+class HasOstreamOperator {};
+
+std::ostream& operator<<(std::ostream& os, const HasOstreamOperator&) {
+  os << "magic!";
+  return os;
+}
+
 class HasExternalConvertor {};
 
 class HasAllConversionMethods {
@@ -338,6 +345,11 @@ class HasAllConversionMethods {
     std::move(context).WriteString("method1");
   }
 };
+
+std::ostream& operator<<(std::ostream& os, const HasAllConversionMethods&) {
+  os << "method4";
+  return os;
+}
 
 class NoConversions {};
 
@@ -368,6 +380,7 @@ std::string ToString(T&& value) {
 }
 
 ASSERT_TYPE_SUPPORTED(HasConvertorMember);
+ASSERT_TYPE_SUPPORTED(HasOstreamOperator);
 ASSERT_TYPE_SUPPORTED(HasExternalConvertor);
 ASSERT_TYPE_SUPPORTED(HasAllConversionMethods);
 
@@ -376,13 +389,20 @@ TEST(TracedValueTest, UserDefinedConvertors) {
   EXPECT_EQ(ToString(value1), "{int:42,bool:0}");
   EXPECT_EQ(ToString(&value1), "{int:42,bool:0}");
 
-  HasExternalConvertor value2;
-  EXPECT_EQ(ToString(value2), "foo");
-  EXPECT_EQ(ToString(&value2), "foo");
+  HasOstreamOperator value2;
+  EXPECT_EQ(ToString(value2), "magic!");
 
-  HasAllConversionMethods value3;
-  EXPECT_EQ(ToString(value3), "method1");
-  EXPECT_EQ(ToString(&value3), "method1");
+  HasExternalConvertor value3;
+  EXPECT_EQ(ToString(value3), "foo");
+  EXPECT_EQ(ToString(&value3), "foo");
+
+  HasAllConversionMethods value4;
+  EXPECT_EQ(ToString(value4), "method1");
+  EXPECT_EQ(ToString(&value4), "method1");
+
+  // Force usage to prevent compiler from complaining about unused operator<<.
+  std::stringstream ss;
+  ss << value4;
 }
 
 TEST(TracedValueTest, WriteAsLambda) {

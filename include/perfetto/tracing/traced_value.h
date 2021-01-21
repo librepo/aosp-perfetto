@@ -243,13 +243,13 @@ namespace internal {
 // SFINAE helpers for finding a right overload to convert a given class to
 // trace-friendly form, ordered from most to least preferred.
 
-constexpr int kMaxWriteImplPriority = 4;
+constexpr int kMaxWriteImplPriority = 5;
 
 // If T has AsTracedValueInto member function, call it.
 template <typename T>
 decltype(std::declval<T>().AsTracedValueInto(std::declval<TracedValue>()),
          void())
-WriteImpl(base::priority_tag<4>, TracedValue context, T&& value) {
+WriteImpl(base::priority_tag<5>, TracedValue context, T&& value) {
   value.AsTracedValueInto(std::move(context));
 }
 
@@ -259,7 +259,7 @@ template <typename T>
 decltype(TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::
              AsTracedValueInto(std::declval<TracedValue>(), std::declval<T>()),
          void())
-WriteImpl(base::priority_tag<3>, TracedValue context, T&& value) {
+WriteImpl(base::priority_tag<4>, TracedValue context, T&& value) {
   TraceFormatTraits<base::remove_cvref_t<base::decay_t<T>>>::AsTracedValueInto(
       std::move(context), std::forward<T>(value));
 }
@@ -268,7 +268,7 @@ WriteImpl(base::priority_tag<3>, TracedValue context, T&& value) {
 // Very useful for lambda resolutions.
 template <typename T>
 decltype(std::declval<T>()(std::declval<TracedValue>()), void())
-WriteImpl(base::priority_tag<2>, TracedValue context, T&& value) {
+WriteImpl(base::priority_tag<3>, TracedValue context, T&& value) {
   std::forward<T>(value)(std::move(context));
 }
 
@@ -276,11 +276,37 @@ WriteImpl(base::priority_tag<2>, TracedValue context, T&& value) {
 template <typename T>
 typename std::enable_if<check_write_support<base::remove_cvref_t<
     base::decay_t<decltype(*std::begin(std::declval<T>()))>>>::value>::type
-WriteImpl(base::priority_tag<1>, TracedValue context, const T& value) {
+WriteImpl(base::priority_tag<2>, TracedValue context, const T& value) {
   auto array = std::move(context).WriteArray();
   for (const auto& item : value) {
     array.Append(item);
   }
+}
+
+// Use |T::operator<<| if applicable.
+//
+// However, do not use it for std::unique_ptr, as it already has a
+// higher-priority TraceFormatTraits support, so operator<< will be checked only
+// the underlying class doesn't have tracing support.
+//
+// In this case, we should avoid using operator<<, as it will write the raw
+// value of the pointer, which is most often is not the right thing to do -
+// instead, we want the compilation to fail and the user to add
+// AsTracedValueInto method to the class.
+//
+// In rare cases when a raw value of the pointer is needed, users should
+// explicitly convert the pointer to void* before passing to TRACE_EVENT or
+// TracedDictionary::Add or TracedArray::Append.
+template <typename T>
+decltype(operator<<(std::declval<std::ostream&>(), std::declval<T>()),
+         std::declval<typename std::enable_if<
+             !base::is_specialization<T, std::unique_ptr>::value>::type>(),
+         void())
+WriteImpl(base::priority_tag<1>, TracedValue context, T&& value) {
+  // TODO(altimin): Use a custom std::streambuf to avoid extra allocations.
+  std::stringstream ss;
+  ss << value;
+  std::move(context).WriteString(ss.str());
 }
 
 // std::underlying_type can't be used with non-enum types, so we need this
