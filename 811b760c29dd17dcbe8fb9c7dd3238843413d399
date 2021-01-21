@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03bac66_557fef78",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T17:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70b6df8_fceaea7e",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 51
+      },
+      "revId": "811b760c29dd17dcbe8fb9c7dd3238843413d399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235ea43f_7a208e0d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-21T14:03:50Z",
       "side": 1,
       "message": "nit: unused?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "811b760c29dd17dcbe8fb9c7dd3238843413d399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d15090_6fc9394c",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T17:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235ea43f_7a208e0d",
       "range": {
         "startLine": 166,
         "startChar": 0,
