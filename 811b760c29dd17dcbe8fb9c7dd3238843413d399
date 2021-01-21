@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009b3fa7_8f2bdffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:03:50Z",
+      "side": 1,
+      "message": "LGTM % couple of small nits",
+      "revId": "811b760c29dd17dcbe8fb9c7dd3238843413d399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70b6df8_fceaea7e",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:03:50Z",
+      "side": 1,
+      "message": "nit: do you mean rd_ and wr_?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 51
+      },
+      "revId": "811b760c29dd17dcbe8fb9c7dd3238843413d399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235ea43f_7a208e0d",
+        "filename": "src/trace_processor/rpc/proto_ring_buffer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:03:50Z",
+      "side": 1,
+      "message": "nit: unused?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "811b760c29dd17dcbe8fb9c7dd3238843413d399",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
