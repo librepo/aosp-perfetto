@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "223d993a_db3ebdd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:20:00Z",
+      "side": 1,
+      "message": "PTAL at my replies :)",
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "443ee800_882970e3",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-01-20T22:12:13Z",
       "side": 1,
       "message": "see the good part, we happened to pick the right top-level dir at least (//infra)",
+      "range": {
+        "startLine": 4,
+        "startChar": 8,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e67b81_aa147ca4",
+        "filename": "infra/config/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:20:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "443ee800_882970e3",
       "range": {
         "startLine": 4,
         "startChar": 8,
@@ -75,6 +116,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7839bd69_249801fc",
+        "filename": "infra/luci/recipes/perfetto.expected/ci_linux.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:20:00Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "f9e660d0_8e9e8259",
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a96f411_ea13ac76",
@@ -88,6 +147,30 @@
       "writtenOn": "2021-01-20T22:12:13Z",
       "side": 1,
       "message": "I guess we need to check with tandrii or somebody from the LUCI team if this is acceptable (or maybe we discussed and I forgot?)",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 53
+      },
+      "revId": "787cd0fc38c43338837df2fab7b74bab93e8fc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d7491d_fcecc888",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T14:20:00Z",
+      "side": 1,
+      "message": "We did discuss in our meeting. There were two restrictions:\n1. We have a clearly defined \"dependency fetch\" phase and \"build\" phase. The build phase should not download anything after the \"fetch\" phase - this comment is calling out that precise requirement\n2. All our deps were hosted on GoB or in GCS buckets Google personally controls. I think with your change aosp/1478157, we meet this requirement.",
+      "parentUuid": "3a96f411_ea13ac76",
       "range": {
         "startLine": 57,
         "startChar": 29,
