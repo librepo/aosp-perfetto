@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2291d86_39c16821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-21T17:24:57Z",
+      "side": 1,
+      "message": "Thanks a lot for the quick turnaround Andrii - I\u0027ll try and send the LUCI side of these changes tomorrow :)",
+      "revId": "b9cdbaaf9dcc0a44ca532430e97f1842629c6367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
