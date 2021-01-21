@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b62b9d6_51eda3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "Some final comments, thanks a lot for the iteration.\nAs a general comment, remember that we need too assume that the instance might not be there. This binary gets executed on Linux (desktop) by some proojects, and on older versions of Android by Studio. We can\u0027t crash if soomething goes wrong here, need to handle gracefully.",
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a8a0119_42a186e5",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "I think we just want to ELOG here.\nIf we run on a device that doesn\u0027t have the instance (e.g. an emulator) this will cause a crash loop of traced_probes (traced_probes will crash on start, init will respawn it, ...).\n\nRemember that Android Studio and other tools sideload this binary on older version of android, which doesn\u0027t have the mm_events instance. We can\u0027t crash :)\n\nAlso this is run on Linux by a bunch of other Google products. We really need to make sure this never causes a crash.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd05e138_eca4358a",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "trace_pipe_fds_.pop_back(), so you don\u0027t keep an invalild fd in the vector (can cause problems later on)",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa4c6a5_7a0ceabb",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "all this needs to happen in a task posted onto the new thread. Otherwise what happens here is:\n\n1. You create this ctor from the main thread\n2. This ctor starts the new thread (line 27)\n3. You do the initiailzation in the main thread (but then call AddFDWatch on another thread)\n4. race\n\nI think that if you run this in debug it might. crash hitting some thread checker.\n\nHere do the following:\n\n1. Move all this in a separate function (e.g. InitializeOnThread)\n2. In the ctor do only: thread_-\u003ePostTask([this] { InitializeOnThread(); })\n\nsoo everything happens on the same thread",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7050305e_a765a403",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "since you are here, trace_pipe_fds_.clear()",
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "488cf5a6_4a275e8e",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "i\u0027d make this 1 min. this needs too be onlly a safeguard. We can decide the actual value (6m) from the google3 config (which we can change at any time, while instead this becomes part of the release)",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564ce757_d3ebe077",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-21T19:42:29Z",
+      "side": 1,
+      "message": "not a big deal but we typically put these in the anonymous namespace in the .cc file in the top.\nHaving said this, no need to move them, we already had enough round ;) (maybe do only if you happen to need to touch something else)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
