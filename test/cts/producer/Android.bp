@@ -12,6 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package {
+    default_applicable_licenses: ["external_perfetto_license"],
+}
+
 android_test_helper_app {
     name: "CtsPerfettoProducerApp",
     // tag this module as a cts test artifact

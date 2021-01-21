@@ -1,3 +1,7 @@
+package {
+    default_applicable_licenses: ["external_perfetto_license"],
+}
+
 cc_library_shared {
   name: "libperfettocts_jni",
   srcs: [
