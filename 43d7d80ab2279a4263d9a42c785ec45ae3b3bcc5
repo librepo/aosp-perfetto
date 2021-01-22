@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b465a1_ed40846e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-22T11:58:28Z",
+      "side": 1,
+      "message": "Hector, Lalit, WDYT about this (see imgur link) ?\nMy thinking is that, unlike the trace that has a non-linear history (cherry-picks, 6w vs 1y release cyles, ...) TP has and doing feature detection on a per-breakage level of TP would be too much churn.\nAs a matter of facts feels we keep introducing new operators or new tables that we depend on, so maybe we should just have this \"bump the number when something break\" thing?\n\nThoughts?",
+      "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
