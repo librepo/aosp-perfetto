@@ -19,6 +19,7 @@
 
 #include <inttypes.h>
 #include <string>
+#include <vector>
 
 namespace perfetto {
 
@@ -28,6 +29,7 @@ struct Package {
   bool debuggable = false;
   bool profileable_from_shell = false;
   int64_t version_code = 0;
+  std::vector<std::string> profiling_recipients;
 };
 
 bool ReadPackagesListLine(char* line, Package* package);
