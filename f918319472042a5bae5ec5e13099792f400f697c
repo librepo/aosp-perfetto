@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe78486_b59450c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-01-22T23:27:57Z",
+      "side": 1,
+      "message": "cc +sadrul who was interested in getting this metric in Chrometto (tbmv3).",
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25d96a93_ef39ad53",
