@@ -33,6 +33,24 @@
       "message": "i think you didn\u0027t regenerate this file. It\u0027s not critical right now, but it\u0027s be required to have it correctly if you want to automate recipe autorolling (bumping pin in recipes.cfg)",
       "revId": "b9cdbaaf9dcc0a44ca532430e97f1842629c6367",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3549f46c_72f0c6e3",
+        "filename": "infra/luci/recipes/perfetto.expected/ci_linux.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-22T15:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b026a2fa_99bd6667",
+      "revId": "b9cdbaaf9dcc0a44ca532430e97f1842629c6367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
