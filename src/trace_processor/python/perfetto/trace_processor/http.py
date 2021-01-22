@@ -57,7 +57,7 @@ class TraceProcessorHttp:
   def status(self):
     self.conn.request('GET', '/status')
     with self.conn.getresponse() as f:
-      result = self.protos.StatusResult()
+      result = self.protos.TraceProcessorStatus()
       result.ParseFromString(f.read())
       return result
 

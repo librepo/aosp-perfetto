@@ -21,7 +21,8 @@ import {
   ComputeMetricArgs,
   ComputeMetricResult,
   RawQueryArgs,
-  RawQueryResult
+  RawQueryResult,
+  TraceProcessorStatus,
 } from './protos';
 import {slowlyCountRows} from './query_iterator';
 import {TimeSpan} from './time';
@@ -68,6 +69,7 @@ export abstract class Engine {
   private pendingRawQueries = new Array<Deferred<RawQueryResult>>();
   private pendingRestoreTables = new Array<Deferred<void>>();
   private pendingComputeMetrics = new Array<Deferred<ComputeMetricResult>>();
+  private pendingGetStatus = new Array<Deferred<TraceProcessorStatus>>();
 
   constructor(tracker?: LoadingTracker) {
     this.loadingTracker = tracker ? tracker : new NullLoadingTracker();
@@ -130,6 +132,10 @@ export abstract class Engine {
           throw new QueryError(`ComputeMetric() error: ${metricRes.error}`);
         }
         assertExists(this.pendingComputeMetrics.shift()).resolve(metricRes);
+        break;
+      case TPM.TPM_GET_STATUS:
+        const version = assertExists(rpc.status) as TraceProcessorStatus;
+        assertExists(this.pendingGetStatus.shift()).resolve(version);
         break;
       default:
         console.log(
@@ -245,6 +251,15 @@ export abstract class Engine {
       res.push(+col.longValues![0]);
     }
     return res;
+  }
+
+  async getStatus(): Promise<TraceProcessorStatus> {
+    const asyncRes = defer<TraceProcessorStatus>();
+    this.pendingGetStatus.push(asyncRes);
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_GET_STATUS;
+    this.rpcSendRequest(rpc);
+    return asyncRes;
   }
 
   /**

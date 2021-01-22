@@ -14,7 +14,7 @@
 
 import {fetchWithTimeout} from '../base/http_utils';
 import {assertTrue} from '../base/logging';
-import {StatusResult} from '../common/protos';
+import {TraceProcessorStatus} from '../common/protos';
 
 import {Engine, LoadingTracker} from './engine';
 
@@ -23,7 +23,7 @@ const RPC_CONNECT_TIMEOUT_MS = 2000;
 
 export interface HttpRpcState {
   connected: boolean;
-  loadedTraceName?: string;
+  status?: TraceProcessorStatus;
   failure?: string;
 }
 
@@ -98,11 +98,8 @@ export class HttpRpcEngine extends Engine {
         httpRpcState.failure = `${resp.status} - ${resp.statusText}`;
       } else {
         const buf = new Uint8Array(await resp.arrayBuffer());
-        const status = StatusResult.decode(buf);
         httpRpcState.connected = true;
-        if (status.loadedTraceName) {
-          httpRpcState.loadedTraceName = status.loadedTraceName;
-        }
+        httpRpcState.status = TraceProcessorStatus.decode(buf);
       }
     } catch (err) {
       httpRpcState.failure = `${err}`;
