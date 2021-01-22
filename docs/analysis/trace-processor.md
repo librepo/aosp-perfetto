@@ -640,7 +640,7 @@ Some functions include:
   message
 * `compute_metric()` - Takes in a list of trace metrics and returns a
   `ComputeMetricResult` Protobuf message
-* `status()` - Returns a `StatusResult` Protobuf message
+* `status()` - Returns a `TraceProcessorStatus` Protobuf message
 
 
 ## Testing

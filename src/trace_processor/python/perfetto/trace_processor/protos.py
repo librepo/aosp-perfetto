@@ -47,7 +47,8 @@ class ProtoFactory:
 
     # Create proto messages to correctly communicate with the RPC API by sending
     # and receiving data as protos
-    self.StatusResult = create_message_factory('perfetto.protos.StatusResult')
+    self.TraceProcessorStatus = create_message_factory(
+        'perfetto.protos.TraceProcessorStatus')
     self.ComputeMetricArgs = create_message_factory(
         'perfetto.protos.ComputeMetricArgs')
     self.ComputeMetricResult = create_message_factory(
