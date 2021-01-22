@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cabe73_6385aec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-01-22T14:30:58Z",
+      "side": 1,
+      "message": "Awesome, thanks! ",
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d96a93_ef39ad53",
+        "filename": "src/trace_processor/metrics/experimental/frame_times.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-01-22T14:30:58Z",
+      "side": 1,
+      "message": "Copyright header?",
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a76e973_2735f2a6",
+        "filename": "src/trace_processor/metrics/experimental/frame_times.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-01-22T14:30:58Z",
+      "side": 1,
+      "message": "Should we write a comment here that surface flinger events are currently missing?",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07058ae4_a07e2f7a",
+        "filename": "test/trace_processor/chrome/frame_times_metric.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-01-22T14:30:58Z",
+      "side": 1,
+      "message": "Instead of SQL output, you could have a textproto output like test/trace_processor/common/oom_kill.textproto, right?",
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
