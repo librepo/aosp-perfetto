@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
 
 namespace perfetto {
 
@@ -67,6 +68,15 @@ bool ReadPackagesListLine(char* line, Package* package) {
           return false;
         }
         package->version_code = version_code;
+        break;
+      }
+      case 8: {
+        std::string raw_profiling_recipients =
+            std::string(ss.cur_token(), ss.cur_token_size());
+        if (raw_profiling_recipients != "none") {
+          package->profiling_recipients = base::SplitString(
+              std::string(ss.cur_token(), ss.cur_token_size()), ",");
+        }
         break;
       }
     }
