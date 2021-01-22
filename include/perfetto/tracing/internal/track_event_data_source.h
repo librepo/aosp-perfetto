@@ -96,7 +96,7 @@ static constexpr bool IsValidTimestamp() {
 }  // namespace
 
 // Represents the default track for the calling thread.
-static constexpr Track kDefaultTrack{};
+static const Track kDefaultTrack{};
 
 struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
   using IncrementalStateType = TrackEventIncrementalState;
