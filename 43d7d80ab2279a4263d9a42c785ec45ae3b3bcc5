@@ -16,6 +16,46 @@
       "message": "Hector, Lalit, WDYT about this (see imgur link) ?\nMy thinking is that, unlike the trace that has a non-linear history (cherry-picks, 6w vs 1y release cyles, ...) TP has and doing feature detection on a per-breakage level of TP would be too much churn.\nAs a matter of facts feels we keep introducing new operators or new tables that we depend on, so maybe we should just have this \"bump the number when something break\" thing?\n\nThoughts?",
       "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785d5e57_f5da770d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-22T14:39:22Z",
+      "side": 1,
+      "message": "Makes sense to me from the TP side. Just one nit below.",
+      "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b0fb46_d3d37cef",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-22T14:39:22Z",
+      "side": 1,
+      "message": "This breaks consistency with every other message.",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
