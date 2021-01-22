@@ -31,6 +31,9 @@
 namespace perfetto {
 namespace {
 
+using ::testing::IsEmpty;
+using ::testing::UnorderedElementsAre;
+
 TEST(PackagesListDataSourceTest, ParseLineNonProfileNonDebug) {
   char kLine[] =
       "com.test.app 1234 0 /data/user/0/com.test.app "
@@ -41,6 +44,7 @@ TEST(PackagesListDataSourceTest, ParseLineNonProfileNonDebug) {
   EXPECT_EQ(pkg.debuggable, false);
   EXPECT_EQ(pkg.profileable_from_shell, false);
   EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients, IsEmpty());
 }
 
 TEST(PackagesListDataSourceTest, ParseLineProfileNonDebug) {
@@ -53,6 +57,7 @@ TEST(PackagesListDataSourceTest, ParseLineProfileNonDebug) {
   EXPECT_EQ(pkg.debuggable, false);
   EXPECT_EQ(pkg.profileable_from_shell, true);
   EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients, IsEmpty());
 }
 
 TEST(PackagesListDataSourceTest, ParseLineNonProfileDebug) {
@@ -65,6 +70,7 @@ TEST(PackagesListDataSourceTest, ParseLineNonProfileDebug) {
   EXPECT_EQ(pkg.debuggable, true);
   EXPECT_EQ(pkg.profileable_from_shell, false);
   EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients, IsEmpty());
 }
 
 TEST(PackagesListDataSourceTest, ParseLineProfileDebug) {
@@ -77,6 +83,36 @@ TEST(PackagesListDataSourceTest, ParseLineProfileDebug) {
   EXPECT_EQ(pkg.debuggable, true);
   EXPECT_EQ(pkg.profileable_from_shell, true);
   EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients, IsEmpty());
+}
+
+TEST(PackagesListDataSourceTest, ParseLineProfileNonDebugWithRecipients) {
+  char kLine[] =
+      "com.test.app 1234 0 /data/user/0/com.test.app "
+      "default:targetSdkVersion=12452 1234,5678 1 1111 "
+      "com.invalid.foo,com.invalid.bar\n";
+  Package pkg;
+  ASSERT_TRUE(ReadPackagesListLine(kLine, &pkg));
+  EXPECT_EQ(pkg.name, "com.test.app");
+  EXPECT_EQ(pkg.debuggable, false);
+  EXPECT_EQ(pkg.profileable_from_shell, true);
+  EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients,
+              UnorderedElementsAre("com.invalid.foo", "com.invalid.bar"));
+}
+
+TEST(PackagesListDataSourceTest, ParseLineProfileNonDebugWithNoRecipients) {
+  char kLine[] =
+      "com.test.app 1234 0 /data/user/0/com.test.app "
+      "default:targetSdkVersion=12452 1234,5678 1 1111 "
+      "none\n";
+  Package pkg;
+  ASSERT_TRUE(ReadPackagesListLine(kLine, &pkg));
+  EXPECT_EQ(pkg.name, "com.test.app");
+  EXPECT_EQ(pkg.debuggable, false);
+  EXPECT_EQ(pkg.profileable_from_shell, true);
+  EXPECT_EQ(pkg.version_code, 1111);
+  EXPECT_THAT(pkg.profiling_recipients, IsEmpty());
 }
 
 TEST(PackagesListDataSourceTest, EmptyNameFilterIncludesAll) {
