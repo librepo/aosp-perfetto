@@ -56,6 +56,30 @@
       },
       "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93e0312_1efaf68b",
+        "filename": "protos/perfetto/trace_processor/trace_processor.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-22T14:54:59Z",
+      "side": 1,
+      "message": "hmm actually you are right. Maybe StatusResult wasn\u0027t too bad.\nLet me put it back. \nIt\u0027s just too weird (too generic) to see in the UI code. BUt maybe the best thing is to alias it in the UI code instead.",
+      "parentUuid": "c7b0fb46_d3d37cef",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 28
+      },
+      "revId": "43d7d80ab2279a4263d9a42c785ec45ae3b3bcc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
