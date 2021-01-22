@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "290efbc2_9a9da0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-22T08:23:29Z",
+      "side": 1,
+      "message": "Thanks so much. LGTM with one comment\n\nAlso a more general question, more for my understanding: how come this is done at the TP level?\nDon\u0027t have too strong opinions but if I had to do that, I guess I would have made UI-rendering thing only.\n",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759e505d_658804a7",
@@ -53,6 +70,29 @@
         "startChar": 5,
         "endLine": 134,
         "endChar": 54
+      },
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4bef03_286feacf",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-22T08:23:29Z",
+      "side": 1,
+      "message": "imho two different icons would have been more discoverable and nicer to use. But I am not too strong on changing this given you have done the work alredy.\nup to you.",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 73
       },
       "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
