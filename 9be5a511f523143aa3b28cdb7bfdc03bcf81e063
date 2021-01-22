@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c2a54b_973ae0fb",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8a0119_42a186e5",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd05e138_eca4358a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-01-21T19:42:29Z",
       "side": 1,
       "message": "trace_pipe_fds_.pop_back(), so you don\u0027t keep an invalild fd in the vector (can cause problems later on)",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e147c8fa_4b2f5b77",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd05e138_eca4358a",
       "range": {
         "startLine": 52,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0795ce33_97d1d642",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa4c6a5_7a0ceabb",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7050305e_a765a403",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-01-21T19:42:29Z",
       "side": 1,
       "message": "since you are here, trace_pipe_fds_.clear()",
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1611dcd_adee022b",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7050305e_a765a403",
       "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -129,6 +219,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd46da75_8e85889e",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "488cf5a6_4a275e8e",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "564ce757_d3ebe077",
         "filename": "src/traced/probes/kmem_activity_trigger.h",
         "patchSetId": 10
@@ -140,6 +254,30 @@
       "writtenOn": "2021-01-21T19:42:29Z",
       "side": 1,
       "message": "not a big deal but we typically put these in the anonymous namespace in the .cc file in the top.\nHaving said this, no need to move them, we already had enough round ;) (maybe do only if you happen to need to touch something else)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "9be5a511f523143aa3b28cdb7bfdc03bcf81e063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33d390eb_f8e4ba4a",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-01-22T03:11:52Z",
+      "side": 1,
+      "message": "Moved to anon namespace",
+      "parentUuid": "564ce757_d3ebe077",
       "range": {
         "startLine": 42,
         "startChar": 0,
