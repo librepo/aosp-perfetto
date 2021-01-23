@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import {assertTrue} from '../../base/logging';
-import {RawQueryResult} from '../../common/protos';
-import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
+import {NUM} from '../../common/query_iterator';
+import {QueryResult} from '../../common/query_result';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -41,19 +41,20 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     this.maximumValueSeen = await this.queryMaxFrequency();
     this.maxDurNs = await this.queryMaxSourceDur();
 
-    const result = await this.query(`
-      select max(ts), dur, count(1)
+    const iter = (await this.engine.queryV2(`
+      select max(ts) as max_ts, dur, count(1) as row_count
       from ${this.tableName('freq_idle')}
-    `);
-    this.maxTsEndNs =
-        result.columns[0].longValues![0] + result.columns[1].longValues![0];
+    `)).iter({max_ts: NUM, dur: NUM, row_count: NUM});
 
-    const rowCount = result.columns[2].longValues![0];
+    this.maxTsEndNs = iter.max_ts + iter.dur;
+
+    const rowCount = iter.row_count;
     const bucketNs = this.cachedBucketSizeNs(rowCount);
     if (bucketNs === undefined) {
       return;
     }
-    await this.query(`
+
+    await this.engine.queryV2(`
       create table ${this.tableName('freq_idle_cached')} as
       select
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as cached_tsq,
@@ -65,6 +66,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       group by cached_tsq
       order by cached_tsq
     `);
+
     this.cachedBucketNs = bucketNs;
   }
 
@@ -82,10 +84,10 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     // be an even number, so we can snap in the middle.
     const bucketNs =
         Math.max(Math.round(resolutionNs * this.pxSize() / 2) * 2, 1);
-
     const freqResult = await this.queryData(startNs, endNs, bucketNs);
+    assertTrue(freqResult.isComplete());
 
-    const numRows = slowlyCountRows(freqResult);
+    const numRows = freqResult.numRows();
     const data: Data = {
       start,
       end,
@@ -100,31 +102,30 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       lastIdleValues: new Int8Array(numRows),
     };
 
-    const it = iter(
-        {
-          'tsq': NUM,
-          'minFreq': NUM,
-          'maxFreq': NUM,
-          'lastFreq': NUM,
-          'lastIdleValue': NUM,
-        },
-        freqResult);
+    const it = freqResult.iter({
+      'tsq': NUM,
+      'minFreq': NUM,
+      'maxFreq': NUM,
+      'lastFreq': NUM,
+      'lastIdleValue': NUM,
+    });
     for (let i = 0; it.valid(); ++i, it.next()) {
-      data.timestamps[i] = fromNs(it.row.tsq);
-      data.minFreqKHz[i] = it.row.minFreq;
-      data.maxFreqKHz[i] = it.row.maxFreq;
-      data.lastFreqKHz[i] = it.row.lastFreq;
-      data.lastIdleValues[i] = it.row.lastIdleValue;
+      data.timestamps[i] = fromNs(it.tsq);
+      data.minFreqKHz[i] = it.minFreq;
+      data.maxFreqKHz[i] = it.maxFreq;
+      data.lastFreqKHz[i] = it.lastFreq;
+      data.lastIdleValues[i] = it.lastIdleValue;
     }
+
     return data;
   }
 
   private async queryData(startNs: number, endNs: number, bucketNs: number):
-      Promise<RawQueryResult> {
+      Promise<QueryResult> {
     const isCached = this.cachedBucketNs <= bucketNs;
 
     if (isCached) {
-      return this.query(`
+      return this.engine.queryV2(`
         select
           cached_tsq / ${bucketNs} * ${bucketNs} as tsq,
           min(min_freq) as minFreq,
@@ -139,23 +140,24 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
         order by tsq
       `);
     }
-
-    const minTsFreq = await this.query(`
-      select ifnull(max(ts), 0) from ${this.tableName('freq')}
+    const minTsFreq = await this.engine.queryV2(`
+      select ifnull(max(ts), 0) as min_ts from ${this.tableName('freq')}
       where ts < ${startNs}
     `);
-    let minTs = minTsFreq.columns[0].longValues![0];
+
+    let minTs = minTsFreq.iter({min_ts: NUM}).min_ts;
     if (this.config.idleTrackId !== undefined) {
-      const minTsIdle = await this.query(`
-        select ifnull(max(ts), 0) from ${this.tableName('idle')}
+      const minTsIdle = await this.engine.queryV2(`
+        select ifnull(max(ts), 0) as min_ts from ${this.tableName('idle')}
         where ts < ${startNs}
       `);
-      minTs = Math.min(minTsIdle.columns[0].longValues![0], minTs);
+      minTs = Math.min(minTsIdle.iter({min_ts: NUM}).min_ts, minTs);
     }
+
     const geqConstraint = this.config.idleTrackId === undefined ?
         `ts >= ${minTs}` :
         `source_geq(ts, ${minTs})`;
-    return this.query(`
+    return this.engine.queryV2(`
       select
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
         min(freq_value) as minFreq,
@@ -172,28 +174,29 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
   }
 
   private async queryMaxFrequency(): Promise<number> {
-    const result = await this.query(`
-      select max(freq_value)
+    const result = await this.engine.queryV2(`
+      select max(freq_value) as max_freq
       from ${this.tableName('freq')}
     `);
-    return result.columns[0].doubleValues![0];
+    return result.iter({'max_freq': NUM}).max_freq;
   }
 
   private async queryMaxSourceDur(): Promise<number> {
-    const maxDurFreqResult =
-        await this.query(`select max(dur) from ${this.tableName('freq')}`);
-    const maxFreqDurNs = maxDurFreqResult.columns[0].longValues![0];
+    const maxDurFreqResult = await this.engine.queryV2(
+        `select max(dur) as max_dur from ${this.tableName('freq')}`);
+    const maxFreqDurNs = maxDurFreqResult.iter({'max_dur': NUM}).max_dur;
     if (this.config.idleTrackId === undefined) {
       return maxFreqDurNs;
     }
 
-    const maxDurIdleResult =
-        await this.query(`select max(dur) from ${this.tableName('idle')}`);
-    return Math.max(maxFreqDurNs, maxDurIdleResult.columns[0].longValues![0]);
+    const maxDurIdleResult = await this.engine.queryV2(
+        `select max(dur) as max_dur from ${this.tableName('idle')}`);
+    return Math.max(
+        maxFreqDurNs, maxDurIdleResult.iter({max_dur: NUM}).max_dur);
   }
 
   private async createFreqIdleViews() {
-    await this.query(`create view ${this.tableName('freq')} as
+    await this.engine.queryV2(`create view ${this.tableName('freq')} as
       select
         ts,
         dur,
@@ -203,7 +206,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     `);
 
     if (this.config.idleTrackId === undefined) {
-      await this.query(`create view ${this.tableName('freq_idle')} as
+      await this.engine.queryV2(`create view ${this.tableName('freq_idle')} as
         select
           ts,
           dur,
@@ -214,7 +217,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       return;
     }
 
-    await this.query(`
+    await this.engine.queryV2(`
       create view ${this.tableName('idle')} as
       select
         ts,
@@ -224,7 +227,7 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
       where track_id = ${this.config.idleTrackId};
     `);
 
-    await this.query(`
+    await this.engine.queryV2(`
       create virtual table ${this.tableName('freq_idle')}
       using span_join(${this.tableName('freq')}, ${this.tableName('idle')});
     `);
