@@ -58,6 +58,9 @@ import {ViewerPage} from './viewer_page';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
+let idleWasmWorker: Worker;
+let activeWasmWorker: Worker;
+
 /**
  * The API the main thread exposes to the controller.
  */
@@ -247,6 +250,19 @@ class FrontendApi {
     this.redraw();
   }
 
+  resetWasmWorker(port: MessagePort) {
+    // We keep always an idle worker around, the first one is created by the
+    // main() below, so we can hide the latency of the Wasm initialization.
+    if (activeWasmWorker !== undefined) {
+      activeWasmWorker.terminate();
+    }
+    // Swap the active worker with the idle one and create a new idle worker
+    // for the next trace.
+    activeWasmWorker = assertExists(idleWasmWorker);
+    idleWasmWorker = new Worker('engine_bundle.js');
+    activeWasmWorker.postMessage({controllerPort: port}, [port]);
+  }
+
   private redraw(): void {
     if (globals.state.route &&
         globals.state.route !== this.router.getRouteFromHash()) {
@@ -270,6 +286,7 @@ function main() {
   window.addEventListener('unhandledrejection', e => reportError(e));
 
   const controller = new Worker('controller_bundle.js');
+  idleWasmWorker = new Worker('engine_bundle.js');
   const frontendChannel = new MessageChannel();
   const controllerChannel = new MessageChannel();
   const extensionLocalChannel = new MessageChannel();
@@ -291,7 +308,6 @@ function main() {
         extensionLocalChannel.port1,
         errorReportingChannel.port1,
       ]);
-
   const dispatch =
       controllerChannel.port2.postMessage.bind(controllerChannel.port2);
   globals.initialize(dispatch, controller);

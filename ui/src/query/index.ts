@@ -20,14 +20,9 @@ import {
   rawQueryResultColumns,
   rawQueryResultIter
 } from '../common/protos';
-import {
-  createWasmEngine,
-  destroyWasmEngine,
-  warmupWasmEngine,
-  WasmEngineProxy
-} from '../common/wasm_engine_proxy';
+import {WasmEngineProxy} from '../common/wasm_engine_proxy';
 
-const kEngineId = 'engine';
+// const kEngineId = 'engine';
 const kSliceSize = 1024 * 1024;
 
 
@@ -167,9 +162,8 @@ class QueryController {
   initialOnNewFile(input: NewFile) {
     this.state = 'loading';
     if (this.engine) {
-      destroyWasmEngine(kEngineId);
     }
-    this.engine = new WasmEngineProxy('engine', createWasmEngine(kEngineId));
+    this.engine = new WasmEngineProxy('engine', {} as MessagePort);  // DNS
 
     this.file = input.file;
     this.readNextSlice(0);
@@ -308,7 +302,6 @@ function renderTable(result: RawQueryResult) {
 }
 
 function main() {
-  warmupWasmEngine();
   const root = document.querySelector('#root');
   if (!root) throw new Error('Could not find root element');
   new QueryController(ctrl => render(root, ctrl));
