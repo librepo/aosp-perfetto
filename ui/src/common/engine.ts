@@ -20,10 +20,16 @@ import {ProtoRingBuffer} from './proto_ring_buffer';
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
+  QueryArgs,
   RawQueryArgs,
   RawQueryResult
 } from './protos';
 import {slowlyCountRows} from './query_iterator';
+import {
+  createQueryResult,
+  QueryResult,
+  WritableQueryResult
+} from './query_result';
 import {TimeSpan} from './time';
 
 import TraceProcessorRpc = perfetto.protos.TraceProcessorRpc;
@@ -41,6 +47,10 @@ export class NullLoadingTracker implements LoadingTracker {
 }
 
 export class QueryError extends Error {}
+
+interface QueryResultTrick {
+  rawContent: Uint8Array;
+}
 
 /**
  * Abstract interface of a trace proccessor.
@@ -65,6 +75,7 @@ export abstract class Engine {
   private rxBuf = new ProtoRingBuffer();
   private pendingParses = new Array<Deferred<void>>();
   private pendingEOFs = new Array<Deferred<void>>();
+  private pendingQueries = new Array<WritableQueryResult>();
   private pendingRawQueries = new Array<Deferred<RawQueryResult>>();
   private pendingRestoreTables = new Array<Deferred<void>>();
   private pendingComputeMetrics = new Array<Deferred<ComputeMetricResult>>();
@@ -87,6 +98,10 @@ export abstract class Engine {
   onRpcResponseBytes(data: Uint8Array) {
     this.rxBuf.append(data);
     for (;;) {
+      // Note: readMessage returns a subarray() (which is a view, not a copy) of
+      // the |rxbuf|'s internal ring buffer. The subarray is valid only for
+      // the duration of the onRpcResponseMessage() call and will be mutated
+      // afterwards.
       const msg = this.rxBuf.readMessage();
       if (msg === undefined) break;
       this.onRpcResponseMessage(msg);
@@ -95,10 +110,22 @@ export abstract class Engine {
 
   /*
    * Parses a response message.
-   * |rpcMsgEncoded| is a sub-array to to the start of a TraeProcessorRpc
+   * |rpcMsgEncoded| is a sub-array to to the start of a TraeProcessorRpc.
+   * IMPORTANT: |rpcMsgEncoded| must not be retained beyond the scope of the
+   * onRpcResponseMessage() call, as it points to the internal ring buffer and
+   * will be overwritten upon the receival of another response.
    * proto-encoded message (without the proto preamble and varint size).
    */
   private onRpcResponseMessage(rpcMsgEncoded: Uint8Array) {
+    perfetto.protos.QueryResult.decode =
+        (reader: protobuf.Reader, length: number) => {
+          const res =
+              perfetto.protos.QueryResult.create() as {} as QueryResultTrick;
+          res.rawContent = reader.buf.subarray(reader.pos, reader.pos + length);
+          reader.pos += length;
+          return res as {} as perfetto.protos.QueryResult;
+        };
+
     const rpc = TraceProcessorRpc.decode(rpcMsgEncoded);
     this.loadingTracker.endLoading();
 
@@ -124,7 +151,12 @@ export abstract class Engine {
         assertExists(this.pendingRestoreTables.shift()).resolve();
         break;
       case TPM.TPM_QUERY_STREAMING:
-        // TODO(primiano): In the next CLs wire up the streaming query decoder.
+        const qRes = assertExists(rpc.queryResult) as {} as QueryResultTrick;
+        const pendingQuery = assertExists(this.pendingQueries[0]);
+        pendingQuery.appendResultBatch(qRes.rawContent);
+        if (pendingQuery.isComplete()) {
+          this.pendingQueries.shift();
+        }
         break;
       case TPM.TPM_QUERY_RAW_DEPRECATED:
         const queryRes = assertExists(rpc.rawQueryResult) as RawQueryResult;
@@ -251,6 +283,36 @@ export abstract class Engine {
       res.push(+col.longValues![0]);
     }
     return res;
+  }
+
+  /*
+   * Issues a streaming query and retrieve results in batches.
+   * The returned QueryResult object will be populated over time with batches
+   * of rows (each batch conveys ~128KB of data and a variable number of rows).
+   * The caller can decide whether to wait that all batches have been received
+   * (by awaiting the returned object or calling result.waitAllRows()) or handle
+   * the rows incrementally.
+   *
+   * Example usage:
+   * const res = engine.queryV2('SELECT foo, bar FROM table');
+   * console.log(res.numRows());  // Will print 0 because we didn't await.
+   * await(res.waitAllRows());
+   * console.log(res.numRows());  // Will print the total number of rows.
+   *
+   * for (const it = res.iter({foo: NUM, bar:STR}); it.valid(); it.next()) {
+   *   console.log(it.foo, it.bar);
+   * }
+   */
+  queryV2(sqlQuery: string): Promise<QueryResult>&QueryResult {
+    const rpc = TraceProcessorRpc.create();
+    rpc.request = TPM.TPM_QUERY_STREAMING;
+    rpc.queryArgs = new QueryArgs();
+    rpc.queryArgs.sqlQuery = sqlQuery;
+    rpc.queryArgs.timeQueuedNs = Math.floor(performance.now() * 1e6);
+    const result = createQueryResult();
+    this.pendingQueries.push(result);
+    this.rpcSendRequest(rpc);
+    return result;
   }
 
   /**
