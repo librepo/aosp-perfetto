@@ -17,6 +17,7 @@ source_set("core") {
     ":forward_decls",
     "../../../../protos/perfetto/common:cpp",
     "../../../../protos/perfetto/config:cpp",
+    "../../../../protos/perfetto/config/incident_report:cpp",
   ]
   sources = [
     "chrome_config.h",

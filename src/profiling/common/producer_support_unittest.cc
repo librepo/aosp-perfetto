@@ -20,6 +20,7 @@
 #include "perfetto/ext/base/temp_file.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/tracing/core/data_source_config.h"
+#include "protos/perfetto/config/incident_report/incident_report_config.gen.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -114,6 +115,34 @@ TEST(CanProfileAndroidTest, UserDebuggableApp) {
       "none 0 1\n";
   base::WriteAll(tmp.fd(), content, sizeof(content));
   EXPECT_TRUE(CanProfileAndroid(ds_config, 10001, "user", tmp.path()));
+}
+
+TEST(CanProfileAndroidTest, UserProfileableAppExtraGuardrailsAllowed) {
+  DataSourceConfig ds_config;
+  ds_config.set_enable_extra_guardrails(true);
+  ds_config.mutable_incident_report_config()->set_destination_package(
+      "com.invalid.foo");
+  auto tmp = base::TempFile::Create();
+  constexpr char content[] =
+      "invalid.example.profileable 10001 0 "
+      "/data/user/0/invalid.example.profileable default:targetSdkVersion=10000 "
+      "none 1 1 com.invalid.foo,com.invalid.bar\n";
+  base::WriteAll(tmp.fd(), content, sizeof(content));
+  EXPECT_TRUE(CanProfileAndroid(ds_config, 10001, "user", tmp.path()));
+}
+
+TEST(CanProfileAndroidTest, UserProfileableAppExtraGuardrailsNotAllowed) {
+  DataSourceConfig ds_config;
+  ds_config.set_enable_extra_guardrails(true);
+  ds_config.mutable_incident_report_config()->set_destination_package(
+      "com.invalid.baz");
+  auto tmp = base::TempFile::Create();
+  constexpr char content[] =
+      "invalid.example.profileable 10001 0 "
+      "/data/user/0/invalid.example.profileable default:targetSdkVersion=10000 "
+      "none 1 1 com.invalid.foo,com.invalid.bar\n";
+  base::WriteAll(tmp.fd(), content, sizeof(content));
+  EXPECT_FALSE(CanProfileAndroid(ds_config, 10001, "user", tmp.path()));
 }
 
 }  // namespace

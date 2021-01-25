@@ -79,6 +79,7 @@ source_set("proc_utils") {
 source_set("producer_support") {
   deps = [
     "../../../gn:default_deps",
+    "../../../protos/perfetto/config/incident_report:cpp",
     "../../base",
     "../../traced/probes/packages_list:packages_list_parser",
     "../../tracing/core",
