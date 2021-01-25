@@ -19,6 +19,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/tracing/core/data_source_config.h"
+#include "protos/perfetto/config/incident_report/incident_report_config.gen.h"
 
 #include "src/traced/probes/packages_list/packages_list_parser.h"
 
@@ -61,10 +62,6 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
     return true;
   }
 
-  if (ds_config.enable_extra_guardrails()) {
-    return false;  // no extra guardrails on user builds.
-  }
-
   uint64_t uid_without_profile = uid % kAidUserOffset;
   if (uid_without_profile < kAidAppStart || kAidAppEnd < uid_without_profile) {
     // TODO(fmayer): relax this.
@@ -76,6 +73,30 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
     PERFETTO_ELOG("Failed to read %s.", packages_list_path.c_str());
     return false;
   }
+
+  if (ds_config.enable_extra_guardrails()) {
+    if (!ds_config.incident_report_config().has_destination_package())
+      return false;
+    const std::string& dest_pkg =
+        ds_config.incident_report_config().destination_package();
+    for (base::StringSplitter ss(std::move(content), '\n'); ss.Next();) {
+      Package pkg;
+      if (!ReadPackagesListLine(ss.cur_token(), &pkg)) {
+        PERFETTO_ELOG("Failed to parse packages.list.");
+        return false;
+      }
+      if (pkg.uid == uid_without_profile) {
+        if (ds_config.incident_report_config().has_destination_package() &&
+            std::find(pkg.profiling_recipients.cbegin(),
+                      pkg.profiling_recipients.cend(),
+                      dest_pkg) != pkg.profiling_recipients.cend()) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   for (base::StringSplitter ss(std::move(content), '\n'); ss.Next();) {
     Package pkg;
     if (!ReadPackagesListLine(ss.cur_token(), &pkg)) {
