@@ -65,6 +65,8 @@
 #include "src/perfetto_cmd/pbtxt_to_pb.h"
 #include "src/perfetto_cmd/trigger_producer.h"
 
+#include "protos/perfetto/config/incident_report/incident_report_config.gen.h"
+
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 
 namespace perfetto {

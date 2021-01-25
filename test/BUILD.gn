@@ -28,6 +28,7 @@ if (!build_with_chromium && enable_perfetto_integration_tests) {
       "../include/perfetto/protozero",
       "../protos/perfetto/config:cpp",
       "../protos/perfetto/config:zero",
+      "../protos/perfetto/config/incident_report:cpp",
       "../protos/perfetto/config/power:zero",
       "../protos/perfetto/trace:cpp",
       "../protos/perfetto/trace:zero",

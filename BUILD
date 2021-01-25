@@ -141,6 +141,7 @@ perfetto_cc_binary(
         ":protos_perfetto_config_android_zero",
         ":protos_perfetto_config_ftrace_zero",
         ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_incident_report_zero",
         ":protos_perfetto_config_inode_file_zero",
         ":protos_perfetto_config_interceptors_zero",
         ":protos_perfetto_config_power_zero",
@@ -229,6 +230,8 @@ perfetto_cc_library(
         ":protos_perfetto_config_ftrace_zero",
         ":protos_perfetto_config_gpu_cpp",
         ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_incident_report_cpp",
+        ":protos_perfetto_config_incident_report_zero",
         ":protos_perfetto_config_inode_file_cpp",
         ":protos_perfetto_config_inode_file_zero",
         ":protos_perfetto_config_interceptors_cpp",
@@ -1771,6 +1774,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_config_cpp",
     deps = [
         ":protos_perfetto_config_protos",
+        ":protos_perfetto_config_incident_report_cpp",
         ":protos_perfetto_config_process_stats_cpp",
         ":protos_perfetto_config_android_cpp",
         ":protos_perfetto_config_inode_file_cpp",
@@ -1864,6 +1868,41 @@ perfetto_cc_protozero_library(
     name = "protos_perfetto_config_gpu_zero",
     deps = [
         ":protos_perfetto_config_gpu_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/config/incident_report:cpp
+perfetto_cc_protocpp_library(
+    name = "protos_perfetto_config_incident_report_cpp",
+    deps = [
+        ":protos_perfetto_config_incident_report_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/config/incident_report:lite
+perfetto_cc_proto_library(
+    name = "protos_perfetto_config_incident_report_lite",
+    deps = [
+        ":protos_perfetto_config_incident_report_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/config/incident_report:zero
+perfetto_proto_library(
+    name = "protos_perfetto_config_incident_report_protos",
+    srcs = [
+        "protos/perfetto/config/incident_report/incident_report_config.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+)
+
+# GN target: //protos/perfetto/config/incident_report:zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_config_incident_report_zero",
+    deps = [
+        ":protos_perfetto_config_incident_report_protos",
     ],
 )
 
@@ -2090,6 +2129,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_config_ftrace_protos",
         ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_incident_report_protos",
         ":protos_perfetto_config_inode_file_protos",
         ":protos_perfetto_config_interceptors_protos",
         ":protos_perfetto_config_power_protos",
@@ -2187,6 +2227,7 @@ perfetto_cc_protocpp_library(
     name = "protos_perfetto_ipc_cpp",
     deps = [
         ":protos_perfetto_ipc_protos",
+        ":protos_perfetto_config_incident_report_cpp",
         ":protos_perfetto_config_process_stats_cpp",
         ":protos_perfetto_config_android_cpp",
         ":protos_perfetto_config_inode_file_cpp",
@@ -2207,6 +2248,7 @@ perfetto_cc_ipc_library(
     name = "protos_perfetto_ipc_ipc",
     deps = [
         ":protos_perfetto_ipc_protos",
+        ":protos_perfetto_config_incident_report_cpp",
         ":protos_perfetto_config_android_cpp",
         ":protos_perfetto_config_track_event_cpp",
         ":protos_perfetto_config_interceptors_cpp",
@@ -2238,6 +2280,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_config_ftrace_protos",
         ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_incident_report_protos",
         ":protos_perfetto_config_inode_file_protos",
         ":protos_perfetto_config_interceptors_protos",
         ":protos_perfetto_config_power_protos",
@@ -2646,6 +2689,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_config_ftrace_protos",
         ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_incident_report_protos",
         ":protos_perfetto_config_inode_file_protos",
         ":protos_perfetto_config_interceptors_protos",
         ":protos_perfetto_config_power_protos",
@@ -2690,6 +2734,7 @@ perfetto_proto_library(
         ":protos_perfetto_config_android_protos",
         ":protos_perfetto_config_ftrace_protos",
         ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_incident_report_protos",
         ":protos_perfetto_config_inode_file_protos",
         ":protos_perfetto_config_interceptors_protos",
         ":protos_perfetto_config_power_protos",
@@ -3130,6 +3175,8 @@ perfetto_cc_library(
         ":protos_perfetto_config_ftrace_zero",
         ":protos_perfetto_config_gpu_cpp",
         ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_incident_report_cpp",
+        ":protos_perfetto_config_incident_report_zero",
         ":protos_perfetto_config_inode_file_cpp",
         ":protos_perfetto_config_inode_file_zero",
         ":protos_perfetto_config_interceptors_cpp",
@@ -3208,6 +3255,8 @@ perfetto_cc_binary(
         ":protos_perfetto_config_ftrace_zero",
         ":protos_perfetto_config_gpu_cpp",
         ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_incident_report_cpp",
+        ":protos_perfetto_config_incident_report_zero",
         ":protos_perfetto_config_inode_file_cpp",
         ":protos_perfetto_config_inode_file_zero",
         ":protos_perfetto_config_interceptors_cpp",
@@ -3290,6 +3339,7 @@ perfetto_cc_library(
                ":protos_perfetto_config_android_zero",
                ":protos_perfetto_config_ftrace_zero",
                ":protos_perfetto_config_gpu_zero",
+               ":protos_perfetto_config_incident_report_zero",
                ":protos_perfetto_config_inode_file_zero",
                ":protos_perfetto_config_interceptors_zero",
                ":protos_perfetto_config_power_zero",
@@ -3380,6 +3430,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_android_zero",
                ":protos_perfetto_config_ftrace_zero",
                ":protos_perfetto_config_gpu_zero",
+               ":protos_perfetto_config_incident_report_zero",
                ":protos_perfetto_config_inode_file_zero",
                ":protos_perfetto_config_interceptors_zero",
                ":protos_perfetto_config_power_zero",
@@ -3480,6 +3531,7 @@ perfetto_cc_library(
         ":protos_perfetto_config_android_zero",
         ":protos_perfetto_config_ftrace_zero",
         ":protos_perfetto_config_gpu_zero",
+        ":protos_perfetto_config_incident_report_zero",
         ":protos_perfetto_config_inode_file_zero",
         ":protos_perfetto_config_interceptors_zero",
         ":protos_perfetto_config_power_zero",
@@ -3558,6 +3610,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_android_zero",
                ":protos_perfetto_config_ftrace_zero",
                ":protos_perfetto_config_gpu_zero",
+               ":protos_perfetto_config_incident_report_zero",
                ":protos_perfetto_config_inode_file_zero",
                ":protos_perfetto_config_interceptors_zero",
                ":protos_perfetto_config_power_zero",
