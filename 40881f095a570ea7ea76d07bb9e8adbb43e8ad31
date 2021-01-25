@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f787f86_3055ba82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-25T15:11:00Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t mean as window function. I was literally thinking at the frontend level: as we draw charts, just use the same data from TP and decide whether you should draw the diff from the previous point or just the value.\n\nFor duration I get the reason, because we use we use it to \"chop\" slices even for metrics with SPAN JOIN.\n\nAnyhow, mostly a curiosity.",
+      "parentUuid": "5dbd7dd6_868e43d2",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759e505d_658804a7",
