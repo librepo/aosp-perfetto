@@ -24,6 +24,7 @@ perfetto_proto_library("@TYPE@") {
     "android:@TYPE@",
     "ftrace:@TYPE@",
     "gpu:@TYPE@",
+    "incident_report:@TYPE@",
     "inode_file:@TYPE@",
     "interceptors:@TYPE@",
     "power:@TYPE@",
