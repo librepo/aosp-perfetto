@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b664982a_7c421a88",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03af2580_15edfe44",
+      "range": {
+        "startLine": 342,
+        "startChar": 36,
+        "endLine": 355,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1e537d7_362422c4",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-21T17:12:11Z",
       "side": 1,
       "message": "nit: tid cannot be null afaik",
+      "range": {
+        "startLine": 360,
+        "startChar": 23,
+        "endLine": 361,
+        "endChar": 22
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd7b192_2dee190b",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "So it was null for some of these queries on the trace I tried and I thought it was better to go with a blanket policy of \"assume tid/pid can be null\" than try to workout which tracks it\u0027s possible for and which it isn\u0027t",
+      "parentUuid": "e1e537d7_362422c4",
       "range": {
         "startLine": 360,
         "startChar": 23,
@@ -117,6 +165,30 @@
       "writtenOn": "2021-01-21T17:12:11Z",
       "side": 1,
       "message": "nit: indentation",
+      "range": {
+        "startLine": 444,
+        "startChar": 28,
+        "endLine": 448,
+        "endChar": 62
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd0fe09_1932c50b",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44fa6cc2_cf3ce813",
       "range": {
         "startLine": 444,
         "startChar": 28,
@@ -196,6 +268,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2c239e_563808ca",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a343fc18_7b0ae025",
+      "range": {
+        "startLine": 566,
+        "startChar": 8,
+        "endLine": 566,
+        "endChar": 13
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37184a5d_94ad9b27",
@@ -232,6 +328,30 @@
       "writtenOn": "2021-01-21T17:12:11Z",
       "side": 1,
       "message": "nit: indentation",
+      "range": {
+        "startLine": 626,
+        "startChar": 29,
+        "endLine": 628,
+        "endChar": 31
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d837233_4c80c984",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b1b7d0_abe689fd",
       "range": {
         "startLine": 626,
         "startChar": 29,
@@ -288,6 +408,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59d867f_2295ce02",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33384e21_44ee3b65",
+      "range": {
+        "startLine": 744,
+        "startChar": 31,
+        "endLine": 745,
+        "endChar": 12
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15fdb987_99ddbf30",
@@ -301,6 +445,30 @@
       "writtenOn": "2021-01-21T17:12:11Z",
       "side": 1,
       "message": "nit: should just be a distinct",
+      "range": {
+        "startLine": 756,
+        "startChar": 32,
+        "endLine": 757,
+        "endChar": 65
+      },
+      "revId": "6469311cd6bfe4429444dfb409874b0402e09575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1fb784_d62137df",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T13:16:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fdb987_99ddbf30",
       "range": {
         "startLine": 756,
         "startChar": 32,
