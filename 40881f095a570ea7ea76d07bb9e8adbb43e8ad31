@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbd7dd6_868e43d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-25T13:50:02Z",
+      "side": 1,
+      "message": "We initially did have this in the UI level using window functions. It turned out that was causing huge performance problems.\n\nOne thing I have been thinking about is implementing some sort of materialization virtual table in trace processor. This would be similar to materialization using SQLite tables but backed by trace processor tables which should be more efficient in both memory and speed.",
+      "parentUuid": "290efbc2_9a9da0a1",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759e505d_658804a7",
