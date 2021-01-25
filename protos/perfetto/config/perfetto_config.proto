@@ -415,6 +415,20 @@ message VulkanMemoryConfig {
 
 // End of protos/perfetto/config/gpu/vulkan_memory_config.proto
 
+// Begin of protos/perfetto/config/incident_report/incident_report_config.proto
+
+message IncidentReportConfig {
+  optional string destination_package = 1;
+  optional string destination_class = 2;
+  // Level of filtering in the requested incident. See |Destination| in
+  // frameworks/base/core/proto/android/privacy.proto.
+  optional int32 privacy_level = 3;
+  // If true, do not write the trace into dropbox (i.e. incident only).
+  // Otherwise, write to both dropbox and incident.
+  optional bool skip_dropbox = 4;
+}
+// End of protos/perfetto/config/incident_report/incident_report_config.proto
+
 // Begin of protos/perfetto/config/inode_file/inode_file_config.proto
 
 message InodeFileConfig {
@@ -1207,6 +1221,9 @@ message DataSourceConfig {
   // DO NOT SET in consumer as this will be overridden by the service.
   optional bool enable_extra_guardrails = 6;
 
+  // DO NOT SET in consumer as this will be overridden by the service.
+  optional IncidentReportConfig incident_report_config = 8;
+
   // Set by the service to indicate which tracing session the data source
   // belongs to. The intended use case for this is checking if two data sources,
   // one of which produces metadata for the other one, belong to the same trace
@@ -1612,16 +1629,6 @@ message TraceConfig {
   // Android-only. Not for general use. If set, saves a Dropbox trace into an
   // incident. This field is read by perfetto_cmd, rather than the tracing
   // service. All fields are mandatory.
-  message IncidentReportConfig {
-    optional string destination_package = 1;
-    optional string destination_class = 2;
-    // Level of filtering in the requested incident. See |Destination| in
-    // frameworks/base/core/proto/android/privacy.proto.
-    optional int32 privacy_level = 3;
-    // If true, do not write the trace into dropbox (i.e. incident only).
-    // Otherwise, write to both dropbox and incident.
-    optional bool skip_dropbox = 4;
-  }
   optional IncidentReportConfig incident_report_config = 25;
 
   // DEPRECATED. Was trace_uuid, use trace_uuid_msb and trace_uuid_lsb instead.

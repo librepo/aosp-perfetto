@@ -27,6 +27,8 @@
 #include "src/android_internal/incident_service.h"
 #include "src/android_internal/lazy_library_loader.h"
 
+#include "protos/perfetto/config/incident_report/incident_report_config.gen.h"
+
 namespace perfetto {
 namespace {
 

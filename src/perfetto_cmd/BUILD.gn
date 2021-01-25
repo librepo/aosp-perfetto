@@ -53,6 +53,7 @@ source_set("perfetto_cmd") {
     "../../protos/perfetto/common:cpp",
     "../../protos/perfetto/config:cpp",
     "../../protos/perfetto/config/ftrace:cpp",
+    "../../protos/perfetto/config/incident_report:cpp",
     "../android_stats",
     "../base",
     "../protozero",
