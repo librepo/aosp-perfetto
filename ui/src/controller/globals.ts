@@ -99,6 +99,13 @@ class Globals implements App {
         .send<void>(`publish${what}`, [data], transferList);
   }
 
+  resetWasmWorker() {
+    const chan = new MessageChannel();
+    const port = chan.port1;
+    assertExists(this._frontend).send<void>('resetWasmWorker', [port], [port]);
+    return chan.port2;
+  }
+
   get state(): State {
     return assertExists(this._state);
   }
