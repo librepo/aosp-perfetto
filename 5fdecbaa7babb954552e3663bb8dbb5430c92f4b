@@ -35,6 +35,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd36a19_d7c2a349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Nice! Overall looks good -- a few suggestions below.",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576b31a5_7fb7a445",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "We should probably add a (public) named constant for this number.",
+      "range": {
+        "startLine": 47,
+        "startChar": 54,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a8aae2_74b845b1",
@@ -71,6 +111,52 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "nit: add blank line before",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa990df_0df2d33f",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Would you mind adding a private static helper method (e.g., GetTraceTimeStamp()) to reduce the repetition in this file a bit?",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 22
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3b2732_f614059c",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Can we pass the existing timestamp here to avoid sampling the clock again?",
+      "range": {
+        "startLine": 651,
+        "startChar": 16,
+        "endLine": 651,
+        "endChar": 30
+      },
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -197,6 +283,70 @@
       "writtenOn": "2021-01-21T10:53:58Z",
       "side": 1,
       "message": "Hm it\u0027s a little confusing that we pass a TraceTimestamp{kClockIdIncremental, ns} even though the kClockIdIncremental is in us. Should the unit conversion happen elsewhere?\n\nI think the confusion is that:\n(a) for kClockIdIncremental, the timestamp conversion is done by the client lib, so ns values are expected.\n(b) for other custom clock ids, you expect the embedder to perform the conversion.\n\nI wonder if we should align these, such that the conversion is always done by the client lib? Not entirely sure. Also given that we want to make the unit of the kClockIdIncremental configurable at some point. Might be worth thinking through how that\u0027d work.",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0cf5fd_90e3a430",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Eric and I had chat and agreed we can treat the internal clock a bit specially here. To summarize: all timestamps should use the unit of the associated clock id, *except* for kClockIdIncremental which takes timestamps in nanoseconds and emits microsecond-deltas here internally. I think the logic already follows that here, although the comment above TraceTimestamp could be clarified to make that a bit more obvious.",
+      "parentUuid": "4012527a_9c17aaad",
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e85436_da8f5519",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Let\u0027s do the subtraction using nanoseconds first and then divide to get the best precision here.",
+      "range": {
+        "startLine": 412,
+        "startChar": 53,
+        "endLine": 412,
+        "endChar": 68
+      },
+      "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b331b8_fba2698f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3354,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-01-25T17:49:10Z",
+      "side": 1,
+      "message": "Did the output change here somehow? I think we might need to make the console exporter convert incremental timestamps back to absolute ones (or alternatively turn off incremental timestamps when there\u0027s an interceptor active).",
+      "range": {
+        "startLine": 3354,
+        "startChar": 32,
+        "endLine": 3354,
+        "endChar": 34
+      },
       "revId": "5fdecbaa7babb954552e3663bb8dbb5430c92f4b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
