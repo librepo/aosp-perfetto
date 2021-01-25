@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5740d7_fabe6e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T15:29:13Z",
+      "side": 1,
+      "message": "Yeah I didn\u0027t think it would work well with summarization. Like if you do:\n\n  select bucketing_magic(timestamp), max(value) from counter where blah;\n\nThen later in the UI you do:\n\n const delta \u003d values[i] - values[i-1];\n\nI thought maybe you would end up missing the spikes or be off-by-one compared to where they actually occurred. Thinking about it more now in maybe it wouldn\u0027t have made a difference since we do sum(delta) anyway in the SQL (e.g. if we did sum(abs(delta)) to graph churn or something that\u0027s not something you can post processing the max of each bucket)",
+      "parentUuid": "8f787f86_3055ba82",
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759e505d_658804a7",
@@ -111,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2af34c4_215d9219",
+        "filename": "src/trace_processor/dynamic/experimental_counter_dur_generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T15:29:13Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "759e505d_658804a7",
+      "range": {
+        "startLine": 132,
+        "startChar": 5,
+        "endLine": 134,
+        "endChar": 54
+      },
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd4bef03_286feacf",
@@ -124,6 +166,30 @@
       "writtenOn": "2021-01-22T08:23:29Z",
       "side": 1,
       "message": "imho two different icons would have been more discoverable and nicer to use. But I am not too strong on changing this given you have done the work alredy.\nup to you.",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 104,
+        "endChar": 73
+      },
+      "revId": "40881f095a570ea7ea76d07bb9e8adbb43e8ad31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23a2bb1_1199e2c5",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-01-25T15:29:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd4bef03_286feacf",
       "range": {
         "startLine": 102,
         "startChar": 9,
