@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f765f4_1918786f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-26T23:07:35Z",
+      "side": 1,
+      "message": "P.P.S. Given that functional supremacy of TRACE_EVENT() over LOG() statements is one of my main motivations, my reply in bubblesort-chat about my interest in redoing //base LOG() from macros to templates is a bit more than a joke — I want to ensure if something happens to LOG()\u0027s, that TRACE_EVENT() remains a more convenient choice :)",
+      "parentUuid": "e6d6b8ca_7c909e85",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a23ec766_67851391",
