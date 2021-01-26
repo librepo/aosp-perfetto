@@ -22,6 +22,30 @@
       },
       "revId": "c65f984fb95d8f40e570efa3c3b6fedec8c9f688",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6075efe4_e7518a69",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-01-26T17:06:56Z",
+      "side": 1,
+      "message": "This is emitted once per profile.\nYes, we could. But that is a bit harder to achieve.",
+      "parentUuid": "3f6abdf3_c0be9996",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 50
+      },
+      "revId": "c65f984fb95d8f40e570efa3c3b6fedec8c9f688",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
