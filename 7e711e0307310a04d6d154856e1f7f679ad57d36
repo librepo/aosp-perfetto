@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d6b8ca_7c909e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-26T23:03:44Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a really good question :) \n\nI believe that it pretty much boils down to \"do we need a universal function which can take any reasonable parameter\"? (Please let me know if I misunderstood the question and if you see any additional alternatives).\n\nTheoretically, it\u0027s possible to have TracedValue API without (almost) any template resolution:\n\nvoid Foo::AsTracedValueInto(perfetto::TracedValue context) const {\n  auto dict \u003d std::move(context).WriteDictionary();\n\n  dict.AddItem(\"key1\").WriteInteger(1);\n  dict.AddItem(\"key2\").WriteString(2);\n\n  WriteIterableIntoTracedValue(dict.AddItem(\"key3\"), array_);\n  member_-\u003eAsTracedValueInto(dict.AddItem(\"key4\"));\n\n  // and so on.\n} \n\nBut here we run into the question of ergonomics and tradeoffs. One of the main cases that I\u0027m targeting here is the debugging workflow, were a developer quickly adds more and more logging and the baseline here are the LOG() statements — my overall aspiration here is for TRACE_EVENT() to become strictly superiour to LOG() statements in all situations.\n\nWith the LOG()-based debugging workflow, the usual steps are to add LOG(INFO) \u003c\u003c \"key: \" \u003c\u003c value; statements without thinking too much about what the |value| type is and expect things to work reasonably well in the majority of the situations (and if they do not, you get a reasonably understandable compile message telling you to define operator\u003c\u003c somewhere).\n\nThat\u0027s the baseline that I\u0027m aiming for, both in terms of overall number of symbols you have to type, cognitive load, intuitiveness and the helpfulness of the error messages. \n\nTRACE_EVENT(\"test\", \"Test\", \"key\", value) for the simpler cases \n\nor \n\nTRACE_EVENT(\"test\", \"Test\", \"args\", [\u0026](perfetto::TracedValue context) {\n  auto dict \u003d std::move(context).WriteDictionary();\n  dict.Add(\"key1\", value1);\n  dict.Add(\"key2\", value2);\n  dict.Add(\"key3\", value3);\n});\n\nfor more complex cases.\n\nSo the templated WriteImpl here is the direct analogue of the operator\u003c\u003c support for LOG() statements. I agree that compared to a more explicit version, intuitiveness is a bit lower, but overall I think it\u0027s not particularly surprising (e.g. the number of cases where it does not do what you expect is low) and the static_assert helps to mitigate the infamous C++ template failure messages, so it\u0027s a win from the overall perspective (especially without operator\u003c\u003c support, which helps things considerably).\n\nPlease let me know if I\u0027m not making sense or if you see any other options :)",
+      "parentUuid": "c5ba3ae0_d1496733",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a23ec766_67851391",
@@ -173,6 +191,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "Why does this need to be public?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a202b99d_6d963698",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-26T23:03:44Z",
+      "side": 1,
+      "message": "Similar to the specialisation of std::unique_ptr, I expect that a few user-defined classes will have support for AsValueInto only if their inner class, in particular base::Optional\u003cT\u003e and mojo::StructPtr\u003cT\u003e (but overall I expect their number to be extremely low, with single-digit usage across Chromium\u0027s codebase).\n\n(this is mostly needed for making static_assert messages more helpful).",
+      "parentUuid": "574d249b_11fe2b99",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "887ff484_73b13951",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-26T23:03:44Z",
+      "side": 1,
+      "message": "Apparently, there are different opinions here as Chromium uses the same base::priority_tag for multiple independent lists [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:base/template_util.h;l\u003d96;drc\u003d9f8955ff5896e3ab03c54c0ab422b2003117480d",
+      "parentUuid": "48731d64_8f459e29",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b971924_d0c870d1",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 6
