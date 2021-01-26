@@ -320,6 +320,10 @@ void ProtoTraceParser::ParseProfilePacket(
     if (entry.hit_guardrail())
       context_->storage->IncrementIndexedStats(stats::heapprofd_hit_guardrail,
                                                pid);
+    if (entry.sampling_interval_adjusted()) {
+      context_->storage->IncrementIndexedStats(
+          stats::heapprofd_sampling_interval_adjusted, pid);
+    }
 
     for (auto sample_it = entry.samples(); sample_it; ++sample_it) {
       protos::pbzero::ProfilePacket::HeapSample::Decoder sample(*sample_it);
