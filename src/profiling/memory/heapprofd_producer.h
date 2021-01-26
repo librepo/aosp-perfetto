@@ -186,6 +186,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
       HeapTracker heap_tracker;
       std::string heap_name;
       uint64_t sampling_interval;
+      bool sampling_interval_adjusted = false;
     };
     ProcessState(GlobalCallstackTrie* c, bool d)
         : callsites(c), dump_at_max_mode(d) {}
