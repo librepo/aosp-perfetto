@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5465303b_e02248e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-26T14:00:28Z",
+      "side": 1,
+      "message": "As discussed elsewhere, this is still relevant as a part of complete solution",
+      "parentUuid": "a83791ab_b95148af",
+      "revId": "30040cf3e7bf699d5acc7888e4318e007636c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b2ac7f_61675fa0",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-18T13:34:48Z",
       "side": 1,
       "message": "isn\u0027t this going to break in the chromium autoroller because chrome\u0027s proto_library doesn\u0027t know about this?",
+      "range": {
+        "startLine": 226,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "30040cf3e7bf699d5acc7888e4318e007636c96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "523d01ac_8aeb4d41",
+        "filename": "gn/proto_library.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-26T14:00:28Z",
+      "side": 1,
+      "message": "Currently have a CL for Chrome which I plan to submit first, so that\u0027s not a problem. Have a comment to keep note of it to not submit this CL accidentally.",
+      "parentUuid": "81b2ac7f_61675fa0",
       "range": {
         "startLine": 226,
         "startChar": 5,

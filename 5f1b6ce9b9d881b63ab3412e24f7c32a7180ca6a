@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd0e518_82ac9a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-26T14:00:28Z",
+      "side": 1,
+      "message": "Flipped the flag to exclude_imports because I think it makes a bit more sense due to include_imports behaviour being default in proto_library both here and in Chromium",
+      "revId": "5f1b6ce9b9d881b63ab3412e24f7c32a7180ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
