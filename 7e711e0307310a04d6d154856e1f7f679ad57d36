@@ -16,6 +16,250 @@
       "message": "From the height of my ignorance LG with some minor comments.\nWould be super grateful if knowledgeable folks here could help us assess if this the right way of doing what we are trying to do 😊\n",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ba3ae0_d1496733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Overall, very nice...and also very template. 😊\n\nI have some style comments and a few SFINAE convention questions. You seem to be more on top of current trends than I so please push back.\n\nMy largest concern though is having too much flexibility.\n\nDo you really to allow all expressions WriteIntoTracedValue(X) where X can be a callable, an iterable, an object with a Trait, an object with a specially named method, a pointer to any of those or an array to any of those?\n\nThat\u0027s starting to make the code behave closer to a weakly typed language.\n\nWould it be possible to segregate the API perhaps by Kind (Object, Pointer, Array)?\n\nWritePointerIntoTracedValue\nWriteValueIntoTracedValue\nWriteArrayIntoTracedValue\nWriteIterableIntoTracedValue\n\nor some subset of that?  Not sure if that destroys the utility of the API though...",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23ec766_67851391",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Your comment seems backwards from the decltype expression in 260. And technically, you\u0027re only checking that it has a AsTracedValueInto function that can somehow take the parameters\n\n  AsTracedValueInto(t_val, std::move(traced_value))\n\nFor example, if you define TraceFormatTraits\u003cFoo\u003e, but then incorrectly write AsTracedValueInto(TraceContext, Bar), if there is an implicit conversion path from Foo to Bar, the code will happily compile.  See this for an exmaple:\n\nhttps://godbolt.org/z/fsEG7Y\n\nI don\u0027t know how much you care about stopping this. It might honestly be a feature all things considered.",
+      "range": {
+        "startLine": 256,
+        "startChar": 41,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403695df_7e34c825",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Why do we want to decay_t here?  I would have expected you to want to preserve the array type in the trait, no?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a9a4f2_b85cdd77",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Why does this take T by const\u0026 when the others are using a universal reference?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd89a1f4_cdf2662e",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Should this be internal?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0265239f_27b46b4e",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "This set of method is going to get lost in the header. There should be a note in the file-level comment explaining when to use Fallback.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31a8527_32300b5c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Ideally these should be all closer to the template declaration of has_write_support and before usage where possible.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da971516_b1c5f73b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Interesting.  The SFINAE pattern I\u0027m more familiar with uses the variadic ... for the \"No\" check() function to ensure the lower binding rank. Here, we seem to be relying on the literal 0 selecting the int overload above the char which checks out via the compiler...but is hard to verify via spec...\n\nConsider using No check(...) instead?\n\nAlso, I recall the standard formulation used\n\n sizeof(Yes) \u003d\u003d sizeof(check\u003cT\u003e(0))\n\nas opposed to decltype and is_same. Wondering why we use this method?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574d249b_11fe2b99",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Why does this need to be public?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ca00e5_91ddd0cc",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Can we add some assertions for opaque types?  Or maybe even better...should we disallow opaque types? To disallow, add a sizeof(T) in your SFIANE code. That\u0027ll force a concrete type to be available.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4460e7d1_de6cacc2",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also overload operator() to have all methods?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b948179_96fa5561",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "What about saying \"T::AsTracedValueInto\" or something indicating it\u0027s the member method varaint rather than just \"method1\"?\n\nSame with the other \"methodX\" strings? I think it\u0027d make the test easier to read.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a8ea99_565d8574",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "Out of curiosity, what happens if you declare TraceFormatTrace in an anonymous namespace accidentally?\n\nCan we insert a test showing what that does?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fba8cb_55c55d28",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-01-26T07:25:28Z",
+      "side": 1,
+      "message": "What happens if you do\n\n  HasAllConversionMethods value4[5];\n  EXPECT_EQ(ToString(value4), \"method1\");\n  EXPECT_EQ(ToString(value4[0]), \"method1\");\n  EXPECT_EQ(ToString(\u0026value4), \"method1\");\n\nor even\n\n  HasAllConversionMethods value5[5][2];\n  EXPECT_EQ(ToString(value5), \"method1\");\n  EXPECT_EQ(ToString(value5[0]), \"method1\");\n  EXPECT_EQ(ToString(\u0026value5), \"method1\");\n\n?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
