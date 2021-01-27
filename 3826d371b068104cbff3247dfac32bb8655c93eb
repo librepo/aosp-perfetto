@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea27378_8dd54e56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "Ah very very well done.\nFew minor comments, but you got nearly everything right (this part of the codebase is a bit tricky as it gets into the \"in tree builds\" vs \"standalone\")",
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0773157b_e9ba0612",
+        "filename": "src/android_internal/tracing_service_proxy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "nit 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f603b7_48d340a5",
+        "filename": "src/android_internal/tracing_service_proxy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "nit 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6a547b_a5c8bece",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "this needs to be under a further \n#if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)\n\nto match the build system  config (which you did right).\n\nIn essence:\nPERFETTO_OS_ANDROID -\u003e the target is android (but this is true also for NDK-clean builds we do with the standlone builds, or when perfetto rolls in chrome-for-android)\n\nPERFETTO_ANDROID_BUILD -\u003e this is an in-tree build of android (i.e. via Android.bp).\nNote that PERFETTO_ANDROID_BUILD does NOT imply OS_ANDROID, because you can do an in-tree HOST build of perfetto. So you need both.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb00805e_aa3a27da",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "same here, at this pin you need \u0026\u0026 PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)",
+      "range": {
+        "startLine": 2144,
+        "startChar": 42,
+        "endLine": 2144,
+        "endChar": 43
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ae7e77_2108cc42",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "shouln\u0027t this be:\n\n// Traceur always uses write_into_file \u003d true but sets duration_ms \u003d 1day for ring buffer traces.\nis_long_Trace \u003d (tracing_session-\u003econfig.write_into_file() \u0026\u0026 tracing_session-\u003econfig.file_write_period_ms() \u003c 1day)",
+      "range": {
+        "startLine": 2145,
+        "startChar": 23,
+        "endLine": 2146,
+        "endChar": 48
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790e59dd_bd7e7c3f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-27T22:06:52Z",
+      "side": 1,
+      "message": "you need to check for notify_fn !\u003d nullptr (should never happn in in-tree builds though).\nMake this:\n\nif (!notify_fn || !notify_fn(...))\n  ELOG",
+      "range": {
+        "startLine": 2149,
+        "startChar": 7,
+        "endLine": 2149,
+        "endChar": 8
+      },
+      "revId": "3826d371b068104cbff3247dfac32bb8655c93eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
