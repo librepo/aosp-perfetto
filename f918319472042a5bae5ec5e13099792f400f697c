@@ -150,6 +150,24 @@
       "parentUuid": "07058ae4_a07e2f7a",
       "revId": "f918319472042a5bae5ec5e13099792f400f697c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b69205a_72029d6e",
+        "filename": "test/trace_processor/chrome/frame_times_metric.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-01-27T15:58:27Z",
+      "side": 1,
+      "message": "SG. I\u0027ll send a CL to make textproto work with chrome metrics and update your test. I have it working locally for a prototype.",
+      "parentUuid": "ae38e22d_982bb981",
+      "revId": "f918319472042a5bae5ec5e13099792f400f697c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
