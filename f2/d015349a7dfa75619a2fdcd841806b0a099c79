@@ -1,0 +1,7 @@
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Bypass-Presubmit+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Florian Mayer <fmayer@google.com>
+Submitted-at: Wed, 27 Jan 2021 15:41:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1561876
+Project: platform/external/perfetto
+Branch: refs/heads/master
