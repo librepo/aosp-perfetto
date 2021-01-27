@@ -352,7 +352,7 @@ config("release") {
     ]
   } else if (is_mac) {
     ldflags = [ "-dead_strip" ]
-  } else if (!is_win && !is_wasm) {
+  } else if (!is_win && !is_wasm && !is_fuzzer) {
     ldflags = [
       "-Wl,--gc-sections",
       "-Wl,--icf=all",
