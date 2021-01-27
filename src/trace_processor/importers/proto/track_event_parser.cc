@@ -162,6 +162,7 @@ class TrackEventParser::EventImporter {
     // legacy_event_.phase() once it is no longer used by producers.
     char phase = static_cast<char>(ParsePhaseOrType());
 
+    PERFETTO_ELOG("pharsing phase %c", phase);
     switch (phase) {
       case 'B':  // TRACE_EVENT_PHASE_BEGIN.
         return ParseThreadBeginEvent();
@@ -730,6 +731,7 @@ class TrackEventParser::EventImporter {
       thread_slices->AddThreadSlice(
           opt_slice_id.value(), event_data_->thread_timestamp, duration_ns,
           event_data_->thread_instruction_count, tidelta);
+      MaybeParseFlowEvents();
     }
     return util::OkStatus();
   }
@@ -738,9 +740,13 @@ class TrackEventParser::EventImporter {
     auto opt_slice_id = context_->slice_tracker->Begin(
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
+    if (!opt_slice_id.has_value()) {
+      return util::OkStatus();
+    }
+    MaybeParseFlowEvents();
     // For the time beeing, we only create vtrack slice rows if we need to
     // store thread timestamps/counters.
-    if (legacy_event_.use_async_tts() && opt_slice_id.has_value()) {
+    if (legacy_event_.use_async_tts()) {
       auto* vtrack_slices = storage_->mutable_virtual_track_slices();
       PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
                       vtrack_slices->slice_ids().back() < opt_slice_id.value());
@@ -773,7 +779,11 @@ class TrackEventParser::EventImporter {
     auto opt_slice_id = context_->slice_tracker->Scoped(
         ts_, track_id_, category_id_, name_id_, duration_ns,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
-    if (legacy_event_.use_async_tts() && opt_slice_id.has_value()) {
+    if (!opt_slice_id.has_value()) {
+      return util::OkStatus();
+    }
+    MaybeParseFlowEvents();
+    if (legacy_event_.use_async_tts()) {
       auto* vtrack_slices = storage_->mutable_virtual_track_slices();
       PERFETTO_DCHECK(!vtrack_slices->slice_count() ||
                       vtrack_slices->slice_ids().back() < opt_slice_id.value());
