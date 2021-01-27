@@ -71,7 +71,7 @@ declare_args() {
     } else {
       cc = "clang"
       cxx = "clang++"
-      linker = ""
+      linker = linker
     }
   } else if (is_win) {  # MSVC
     cc = "${win_msvc_bin_dir}\\cl.exe"
