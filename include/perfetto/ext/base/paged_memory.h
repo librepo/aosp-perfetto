@@ -23,7 +23,7 @@
 #include "perfetto/ext/base/container_annotations.h"
 
 // We need to track the committed size on windows and when ASAN is enabled.
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || defined(ADDRESS_SANITIZER)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || defined(__SANITIZE_ADDRESS__)
 #define TRACK_COMMITTED_SIZE() 1
 #else
 #define TRACK_COMMITTED_SIZE() 0

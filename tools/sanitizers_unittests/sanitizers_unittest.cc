@@ -26,7 +26,7 @@
 namespace perfetto {
 namespace {
 
-#if defined(ADDRESS_SANITIZER)
+#if defined(__SANITIZE_ADDRESS__)
 TEST(SanitizerTests, ASAN_UserAfterFree) {
   EXPECT_DEATH(
       {
@@ -40,7 +40,7 @@ TEST(SanitizerTests, ASAN_UserAfterFree) {
       },
       "AddressSanitizer:.*heap-use-after-free");
 }
-#endif  // ADDRESS_SANITIZER
+#endif  // __SANITIZE_ADDRESS__
 
 #if defined(MEMORY_SANITIZER)
 TEST(SanitizerTests, MSAN_UninitializedMemory) {
@@ -110,8 +110,8 @@ TEST(SanitizerTests, UBSAN_ShiftExponent) {
 }
 #endif  // UNDEFINED_SANITIZER
 
-#if !defined(ADDRESS_SANITIZER) && !defined(THREAD_SANITIZER) && \
-    !defined(MEMORY_SANITIZER) && !defined(LEAK_SANITIZER) &&    \
+#if !defined(__SANITIZE_ADDRESS__) && !defined(THREAD_SANITIZER) && \
+    !defined(MEMORY_SANITIZER) && !defined(LEAK_SANITIZER) &&       \
     !defined(UNDEFINED_SANITIZER)
 TEST(SanitizerTests, NoSanitizersConfigured) {
   printf("No sanitizers configured!\n");

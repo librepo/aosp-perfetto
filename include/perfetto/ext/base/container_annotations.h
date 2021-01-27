@@ -20,7 +20,7 @@
 #include "perfetto/base/build_config.h"
 
 // Windows ASAN doesn't currently support these annotations.
-#if defined(ADDRESS_SANITIZER) && !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
+#if defined(__SANITIZE_ADDRESS__) && !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
     !defined(ADDRESS_SANITIZER_WITHOUT_INSTRUMENTATION)
 
 #define ANNOTATE_NEW_BUFFER(buffer, capacity, new_size)                      \
@@ -46,12 +46,12 @@
   ANNOTATE_DELETE_BUFFER(buffer, old_capacity, buffer_size);        \
   ANNOTATE_NEW_BUFFER(buffer, new_capacity, buffer_size);
 // Annotations require buffers to begin on an 8-byte boundary.
-#else  // defined(ADDRESS_SANITIZER)
+#else  // defined(__SANITIZE_ADDRESS__)
 #define ANNOTATE_NEW_BUFFER(buffer, capacity, new_size)
 #define ANNOTATE_DELETE_BUFFER(buffer, capacity, old_size)
 #define ANNOTATE_CHANGE_SIZE(buffer, capacity, old_size, new_size)
 #define ANNOTATE_CHANGE_CAPACITY(buffer, old_capacity, buffer_size, \
                                  new_capacity)
-#endif  // defined(ADDRESS_SANITIZER)
+#endif  // defined(__SANITIZE_ADDRESS__)
 
 #endif  // INCLUDE_PERFETTO_EXT_BASE_CONTAINER_ANNOTATIONS_H_

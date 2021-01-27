@@ -33,8 +33,8 @@ void AnnotateBenignRaceSized(const char* file,
   AnnotateBenignRaceSized(__FILE__, __LINE__,                             \
                           reinterpret_cast<unsigned long>(pointer), size, \
                           description);
-#else  // defined(ADDRESS_SANITIZER)
+#else  // defined(__SANITIZE_ADDRESS__)
 #define PERFETTO_ANNOTATE_BENIGN_RACE_SIZED(pointer, size, description)
-#endif  // defined(ADDRESS_SANITIZER)
+#endif  // defined(__SANITIZE_ADDRESS__)
 
 #endif  // INCLUDE_PERFETTO_EXT_BASE_THREAD_ANNOTATIONS_H_

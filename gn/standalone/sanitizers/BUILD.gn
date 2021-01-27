@@ -41,7 +41,7 @@ config("sanitizers_cflags") {
 
   if (is_asan) {
     cflags += [ "-fsanitize=address" ]
-    defines += [ "ADDRESS_SANITIZER" ]
+    # Use __SANITIZE_ADDRESS__ which is defined automatically by the compiler.
   }
   if (is_lsan) {
     cflags += [ "-fsanitize=leak" ]

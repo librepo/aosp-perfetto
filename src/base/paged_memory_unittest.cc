@@ -144,7 +144,7 @@ TEST(PagedMemoryTest, Uncommitted) {
 #endif
 }
 
-#if defined(ADDRESS_SANITIZER)
+#if defined(__SANITIZE_ADDRESS__)
 TEST(PagedMemoryTest, AccessUncommittedMemoryTriggersASAN) {
   EXPECT_DEATH_IF_SUPPORTED(
       {
@@ -161,7 +161,7 @@ TEST(PagedMemoryTest, AccessUncommittedMemoryTriggersASAN) {
       },
       "AddressSanitizer: .*");
 }
-#endif  // ADDRESS_SANITIZER
+#endif  // __SANITIZE_ADDRESS__
 
 TEST(PagedMemoryTest, GuardRegions) {
   const size_t kSize = GetSysPageSize();
@@ -176,11 +176,11 @@ TEST(PagedMemoryTest, GuardRegions) {
 // MacOS: because it doesn't seem to have an equivalent rlimit to bound mmap().
 // Fuchsia: doesn't support rlimit.
 // Sanitizers: they seem to try to shadow mmaped memory and fail due to OOMs.
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) &&                                  \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) &&                                    \
-    !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA) && !defined(ADDRESS_SANITIZER) && \
-    !defined(LEAK_SANITIZER) && !defined(THREAD_SANITIZER) &&                  \
-    !defined(MEMORY_SANITIZER)
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) &&                     \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) &&                       \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_FUCHSIA) &&                   \
+    !defined(__SANITIZE_ADDRESS__) && !defined(LEAK_SANITIZER) && \
+    !defined(THREAD_SANITIZER) && !defined(MEMORY_SANITIZER)
 // Glibc headers hit this on RLIMIT_ macros.
 #pragma GCC diagnostic push
 #if defined(__clang__)

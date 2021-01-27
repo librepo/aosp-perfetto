@@ -944,7 +944,7 @@ TEST_F(PerfettoTest, SaveForBugreport_WriteIntoFile) {
 // Disable cmdline tests on sanitizets because they use fork() and that messes
 // up leak / races detections, which has been fixed only recently (see
 // https://github.com/google/sanitizers/issues/836 ).
-#if defined(ADDRESS_SANITIZER) || defined(THREAD_SANITIZER) || \
+#if defined(__SANITIZE_ADDRESS__) || defined(THREAD_SANITIZER) || \
     defined(MEMORY_SANITIZER) || defined(LEAK_SANITIZER)
 #define NoSanitizers(X) DISABLED_##X
 #else
