@@ -27,6 +27,23 @@ void WriteIntoTracedValue(TracedValue context, T&& value);
 template <typename T, class = void>
 struct TraceFormatTraits;
 
+// Write support checker to allow it to be used when matching.
+//
+// Intended to be used for types like smart pointers, whose support for
+// AsTracedValueInto is conditional on the support in nested struct.
+//
+// template <class T>
+// class SmartPtr {
+//   ...
+//
+//   typename check_write_support<T, void>::value
+//   AsTracedValueInto(perfetto::TracedValue context) const {
+//      WriteIntoTracedValue(std::move(context), *ptr_);
+//   }
+// };
+template <class T, class ResultType = void, class = void>
+struct check_write_support;
+
 }  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_TRACING_TRACED_VALUE_FORWARD_H_
