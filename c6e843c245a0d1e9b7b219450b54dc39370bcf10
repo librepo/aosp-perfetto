@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd7369e_00a718a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-28T10:58:46Z",
+      "side": 1,
+      "message": "So the weird thing here is that:\n1. the __SANITIZE__ADDRESS__ seems to be only for asan (or is it only a gcc thing?) but nothign similar for the other sanitizer.\n2. The suggested way seems to be: __has_feature(address_sanitizer). I think this works for most sanitizers (but not lsan, but maybe it\u0027s fine).\n3. If you touch this, would be nice if you did uniform and abstract all this (e.g. in build_config.h) so we don\u0027t have to touch again N places.",
+      "revId": "c6e843c245a0d1e9b7b219450b54dc39370bcf10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
