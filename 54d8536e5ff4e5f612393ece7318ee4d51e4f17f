@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe83faf9_d1c10d81",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1558410
+      },
+      "writtenOn": "2021-01-28T15:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1901ad4_23a8b0f5",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "54d8536e5ff4e5f612393ece7318ee4d51e4f17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd426f91_75cc4af9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-28T08:00:48Z",
       "side": 1,
       "message": "move this to the ifdeffed code, or, better, just use kMillisPerHour * 24 in the code under the ifdef.\nTHe problem here is that, because you are only using it in some ifdef-ed code, this is failing in the other builds that don\u0027t hit the ifdef with this:\n\nFrom https://ci.perfetto.dev/#!/cls/1541250\n\n[00:00:44] ../../src/tracing/core/tracing_service_impl.cc:122:20: error: unused variable \u0027kMillisPerDay\u0027 [-Werror,-Wunused-const-variable]\n[00:00:44] constexpr uint32_t kMillisPerDay \u003d 86400000;\n[00:00:44]                    ^",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 44
+      },
+      "revId": "54d8536e5ff4e5f612393ece7318ee4d51e4f17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ad72ea_9283ac97",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1558410
+      },
+      "writtenOn": "2021-01-28T15:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd426f91_75cc4af9",
       "range": {
         "startLine": 122,
         "startChar": 0,
