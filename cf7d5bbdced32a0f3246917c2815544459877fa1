@@ -52,6 +52,24 @@
       "parentUuid": "667f2aa7_4547c052",
       "revId": "cf7d5bbdced32a0f3246917c2815544459877fa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba108064_b2900fc4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-01-28T18:24:27Z",
+      "side": 1,
+      "message": "Done and indeed was able to generate a test case to cover this.",
+      "parentUuid": "3b26f903_31cb863d",
+      "revId": "cf7d5bbdced32a0f3246917c2815544459877fa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
