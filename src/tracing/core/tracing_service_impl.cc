@@ -294,6 +294,8 @@ TracingServiceImpl::TracingServiceImpl(
       shm_factory_(std::move(shm_factory)),
       uid_(base::GetCurrentUserId()),
       buffer_ids_(kMaxTraceBufferID),
+      trigger_probability_rand_(
+          static_cast<uint64_t>(base::GetBootTimeNs().count())),
       weak_ptr_factory_(this) {
   PERFETTO_DCHECK(task_runner_);
 }
@@ -1328,6 +1330,24 @@ void TracingServiceImpl::ActivateTriggers(
               producer->name_,
               std::regex(iter->producer_name_regex(), std::regex::extended))) {
         continue;
+      }
+
+      // If the skip probability is geq 1, that's the same as requesting
+      // that the trigger always be skipped. This is defined by the proto
+      // definition so we should be careful at changing this.
+      if (iter->skip_probability() >= 1)
+        continue;
+
+      // If the skip probability is leq 0, that's the same as requesting
+      // the trigger never be skipped so don't bother with the rng in
+      // that case.
+      if (iter->skip_probability() > 0) {
+        // We generate a number between 0 and 1 and skip if the number
+        // is less than the skip probability.
+        double random_number =
+            trigger_probility_dist_(trigger_probability_rand_);
+        if (random_number < iter->skip_probability())
+          continue;
       }
 
       // If we already triggered more times than the limit, silently ignore
