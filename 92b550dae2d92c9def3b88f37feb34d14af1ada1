@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835af57a_5a0a0d12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "Code LGTM. But I don\u0027t like what\u0027s happening with the proto deps. I do think we might be able to avoid the issues by marking the fields as lazy though - see the relevant comment below.",
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1fd7e2_1be4eeb1",
+        "filename": "include/perfetto/tracing/core/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "while I understand how we ended up here (factored out common proto to share with DS -\u003e must include it -\u003e hence new dep), it looks very ugly for an android-specific dep to bleed into \"core\".\n\nCan we avoid these by marking the IncidentReport fields as \"[lazy \u003d true]\"? I think it\u0027ll also help with not introducing unlikely-to-be-used code into the generated cpp classes for the protos? As it stands, only a couple of places in the database will ever case about interpreting the incident-related fields.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d61010_e11deaf3",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "optional: I\u0027d consider giving this a higher id (16+). I don\u0027t think this is common/important enough to warrant a 1-byte tag.",
+      "range": {
+        "startLine": 70,
+        "startChar": 57,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556a8d9a_0fe4390c",
+        "filename": "protos/perfetto/config/incident_report/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "nit: 2021 (might as well)",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc897894_bfad54a7",
+        "filename": "protos/perfetto/config/incident_report/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "nit: looks like leftover copypaste",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de714709_384d39f2",
+        "filename": "protos/perfetto/config/incident_report/incident_report_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "non-actionable: talking to myself: would it be better for the directory to be something like /android_specific/? OTOH it implies as if all android-specific protos are there, which they obviously won\u0027t be... OK, this looks fine.",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2909e450_72f44135",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "optional: could merge the two ifs (probably better due to less indendation overall), e.g.\n      if ((pkg.uid \u003d\u003d uid_without_profile) \u0026\u0026\n          ds_config.incident_report_config().has_destination_package() \u0026\u0026\n          (std::find(pkg.profiling_recipients.cbegin(),\n                     pkg.profiling_recipients.cend(),\n                     dest_pkg) !\u003d pkg.profiling_recipients.cend())) {\n        return true;\n      }",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 7
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a13b87_0d5f0f5f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2331,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-01-28T17:03:24Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 2331,
+        "startChar": 0,
+        "endLine": 2331,
+        "endChar": 47
+      },
+      "revId": "92b550dae2d92c9def3b88f37feb34d14af1ada1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
