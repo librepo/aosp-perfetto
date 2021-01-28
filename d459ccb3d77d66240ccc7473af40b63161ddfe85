@@ -16,6 +16,24 @@
       "message": "Tests seem failing though :/",
       "revId": "d459ccb3d77d66240ccc7473af40b63161ddfe85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260a4b89_79f30833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-28T17:20:48Z",
+      "side": 1,
+      "message": "Got the logical expression wrong, oops\nFixed by writing in a more straightforward way",
+      "parentUuid": "0c31d4c5_12d043f5",
+      "revId": "d459ccb3d77d66240ccc7473af40b63161ddfe85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
