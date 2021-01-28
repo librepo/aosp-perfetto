@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "193ab95e_d5b16296",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-01-28T23:13:54Z",
+      "side": 1,
+      "message": "I did run gen_binary_descriptors (in /tools/gen_all) and the only generated file was perfetto_trace.proto. I assumed nothing else changed because I only added a field to an existing message.",
+      "parentUuid": "26bcdabf_e04c6129",
+      "revId": "29fb1c8c7f13b02e68727e9b565758bff42d3dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2d2570_99565d9f",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-28T18:22:28Z",
       "side": 1,
       "message": "all the iid fields should refer to the message that it refers to. Eg: \"Interned SourceLocation\"",
+      "range": {
+        "startLine": 6338,
+        "startChar": 5,
+        "endLine": 6338,
+        "endChar": 33
+      },
+      "revId": "29fb1c8c7f13b02e68727e9b565758bff42d3dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7514ce19_1a943ec7",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 6338,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-01-28T23:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2d2570_99565d9f",
       "range": {
         "startLine": 6338,
         "startChar": 5,
