@@ -199,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b64c1e_1d388e1c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t think so (at least in the way that makes things more readable.\n\nThe problem is that decltype takes a type, while std::enable_if takes a bool — here we really need decltype and converting between them makes the whole thing much less readable.",
+      "parentUuid": "b2fa1717_a7d2cc5f",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 8
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb76de1a_117143a0",
@@ -330,6 +354,30 @@
       "side": 1,
       "message": "The tricky part here is that we already have a higher priority for WriteImpl: the one using perfetto::TraceFormatTraits::AsTracedValueInto, which uses the TraceFormatTraits specialisation for unique_ptr\u003c\u003e below.\n\nHowever, it has the check that the underlying type T can be written into the trace (as in the general case the value of the pointer is not particularly interesting, I believe).\n\nSo this check is to ensure that the cases where we have passed std::unique_ptr\u003cClassWithoutTracedValueSupport\u003e to TRACE_EVENT will fail to compile (instead of using low-priority operator\u003c\u003c and writing the raw pointer value).",
       "parentUuid": "dfa1cfd4_40b2d1e8",
+      "range": {
+        "startLine": 339,
+        "startChar": 20,
+        "endLine": 339,
+        "endChar": 37
+      },
+      "revId": "acdb7b2d64c6712254bc50710ed6dec55e0362db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0831763_6aa7a1fb",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ceacb70_a016d535",
       "range": {
         "startLine": 339,
         "startChar": 20,

@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a746f218_3c402e3d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "This is a left-over from an early version which had the arguments in a different order — thanks for spotting!\n\nRe: TraceFormatTraits\u003cFoo\u003e + AsTracedValueInto(..., Bar) — exciting! I think that this behaviour is fine, but given that Foo has to be explicitly specified, I do hope that nobody is going to use in practice (and I\u0027m leaning to not mentioning it in the comments to avoid confusion).",
+      "parentUuid": "a23ec766_67851391",
+      "range": {
+        "startLine": 256,
+        "startChar": 41,
+        "endLine": 256,
+        "endChar": 42
+      },
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "403695df_7e34c825",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 8
@@ -107,6 +131,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "Why do we want to decay_t here?  I would have expected you to want to preserve the array type in the trait, no?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1e4264_4a362101",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Yep, removed.",
+      "parentUuid": "403695df_7e34c825",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -130,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "100966e2_d8c56f18",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "The main reason is that all other methods std::forward the reference, while this one iterates the container.",
+      "parentUuid": "79a9a4f2_b85cdd77",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd89a1f4_cdf2662e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 8
@@ -141,6 +201,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "Should this be internal?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55efb67a_8f101fc3",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd89a1f4_cdf2662e",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -162,6 +240,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9570b2fc_b74542e2",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0265239f_27b46b4e",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31a8527_32300b5c",
@@ -179,6 +275,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d508f1_22187011",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done.\n\n(note that check_write_support still has to be forward-declared because WriteImpl depends on check_write_support for nested types and check_write_support implementation depends on WriteImpl :) )",
+      "parentUuid": "f31a8527_32300b5c",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da971516_b1c5f73b",
@@ -192,6 +306,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "Interesting.  The SFINAE pattern I\u0027m more familiar with uses the variadic ... for the \"No\" check() function to ensure the lower binding rank. Here, we seem to be relying on the literal 0 selecting the int overload above the char which checks out via the compiler...but is hard to verify via spec...\n\nConsider using No check(...) instead?\n\nAlso, I recall the standard formulation used\n\n sizeof(Yes) \u003d\u003d sizeof(check\u003cT\u003e(0))\n\nas opposed to decltype and is_same. Wondering why we use this method?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4a2c00_bef942da",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da971516_b1c5f73b",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -231,6 +363,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379db0ff_c0fea725",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "a202b99d_6d963698",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ca00e5_91ddd0cc",
@@ -244,6 +394,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "Can we add some assertions for opaque types?  Or maybe even better...should we disallow opaque types? To disallow, add a sizeof(T) in your SFIANE code. That\u0027ll force a concrete type to be available.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54c72e1c_e4c12bce",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Thanks, done.\n\n(const char[] is fuuuuun).",
+      "parentUuid": "16ca00e5_91ddd0cc",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -265,6 +433,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08d90724_b72d46c5",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4460e7d1_de6cacc2",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b948179_96fa5561",
@@ -278,6 +464,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "What about saying \"T::AsTracedValueInto\" or something indicating it\u0027s the member method varaint rather than just \"method1\"?\n\nSame with the other \"methodX\" strings? I think it\u0027d make the test easier to read.",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108153b3_b9089b48",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b948179_96fa5561",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -301,6 +505,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a78ea3a5_06ae2b54",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "It will fail to compile:\n\nclass template partial specialization of \u0027TraceFormatTraits\u0027 not in a namespace enclosing \u0027perfetto\u0027 :)",
+      "parentUuid": "15a8ea99_565d8574",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4fba8cb_55c55d28",
         "filename": "src/tracing/traced_value_unittest.cc",
         "patchSetId": 8
@@ -312,6 +534,24 @@
       "writtenOn": "2021-01-26T07:25:28Z",
       "side": 1,
       "message": "What happens if you do\n\n  HasAllConversionMethods value4[5];\n  EXPECT_EQ(ToString(value4), \"method1\");\n  EXPECT_EQ(ToString(value4[0]), \"method1\");\n  EXPECT_EQ(ToString(\u0026value4), \"method1\");\n\nor even\n\n  HasAllConversionMethods value5[5][2];\n  EXPECT_EQ(ToString(value5), \"method1\");\n  EXPECT_EQ(ToString(value5[0]), \"method1\");\n  EXPECT_EQ(ToString(\u0026value5), \"method1\");\n\n?",
+      "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd55a68_bf0bf851",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Nothing now as I removed std::decay and support for C-style arrays (except strings).",
+      "parentUuid": "f4fba8cb_55c55d28",
       "revId": "7e711e0307310a04d6d154856e1f7f679ad57d36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b495ee_7e4d4881",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43782625_f02c7b4e",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 1
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bead8a85_efd367d6",
@@ -125,6 +149,30 @@
       "writtenOn": "2021-01-21T19:58:05Z",
       "side": 1,
       "message": "who is supposed to use this and how? this bit is not fully clear to me this bit, a comment would help",
+      "range": {
+        "startLine": 327,
+        "startChar": 6,
+        "endLine": 327,
+        "endChar": 23
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893403b4_6133397c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-28T01:33:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bead8a85_efd367d6",
       "range": {
         "startLine": 327,
         "startChar": 6,
