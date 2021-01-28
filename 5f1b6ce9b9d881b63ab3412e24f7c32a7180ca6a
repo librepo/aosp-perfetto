@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ec54d5_7131098d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-28T14:03:12Z",
+      "side": 1,
+      "message": "Yup, that was the plan - these changes have been made after the CL in Chromium was almost approved.",
+      "parentUuid": "34774d6f_1931f04b",
+      "revId": "5f1b6ce9b9d881b63ab3412e24f7c32a7180ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc82d26d_68a81ad4",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-01-26T14:12:33Z",
       "side": 1,
       "message": "add a comment epxlaining why (and/or linking to some conversation / notes)",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "5f1b6ce9b9d881b63ab3412e24f7c32a7180ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19454b9_d8c3a9a8",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-28T14:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc82d26d_68a81ad4",
       "range": {
         "startLine": 9,
         "startChar": 2,
