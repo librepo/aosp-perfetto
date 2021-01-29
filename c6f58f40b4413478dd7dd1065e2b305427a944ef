@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3cb6dc_e6b59667",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-29T02:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e12d7ff_fd9ef478",
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48731d64_8f459e29",
@@ -206,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1154114_a85bc184",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-29T02:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4825a1d_58000770",
+      "range": {
+        "startLine": 343,
+        "startChar": 58,
+        "endLine": 343,
+        "endChar": 66
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce56a225_fbfe9cc0",
@@ -219,6 +261,30 @@
       "writtenOn": "2021-01-21T19:58:05Z",
       "side": 1,
       "message": "/me just goes \"eeeh?\" 😊\n(example / expand?)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "c6f58f40b4413478dd7dd1065e2b305427a944ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0b554e_7aea7f62",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-01-29T02:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce56a225_fbfe9cc0",
       "range": {
         "startLine": 30,
         "startChar": 0,
