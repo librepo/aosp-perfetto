@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563ec421_901f5465",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-01-29T12:42:07Z",
+      "side": 1,
+      "message": "This can actually return many slices, we want the one closest to the launch end?",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4817c042_61b6964d",
+        "filename": "src/trace_processor/metrics/android/composition_layers.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-01-29T12:42:07Z",
+      "side": 1,
+      "message": "why do we need to change this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
