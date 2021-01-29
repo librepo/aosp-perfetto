@@ -196,10 +196,6 @@ void HeapprofdProducer::SetTargetProcess(pid_t target_pid,
   target_process_.cmdline = target_cmdline;
 }
 
-void HeapprofdProducer::SetInheritedSocket(base::ScopedFile inherited_socket) {
-  inherited_fd_ = std::move(inherited_socket);
-}
-
 void HeapprofdProducer::SetDataSourceCallback(std::function<void()> fn) {
   data_source_callback_ = fn;
 }
@@ -458,8 +454,6 @@ void HeapprofdProducer::SetupDataSource(DataSourceInstanceID id,
   data_sources_.emplace(id, std::move(data_source));
   PERFETTO_DLOG("Set up data source.");
 
-  if (mode_ == HeapprofdMode::kChild && inherited_fd_)
-    AdoptSocket(std::move(inherited_fd_));
   if (mode_ == HeapprofdMode::kChild && data_source_callback_)
     (*data_source_callback_)();
 }
