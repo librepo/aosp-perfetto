@@ -294,6 +294,9 @@ TracingServiceImpl::TracingServiceImpl(
       shm_factory_(std::move(shm_factory)),
       uid_(base::GetCurrentUserId()),
       buffer_ids_(kMaxTraceBufferID),
+      trigger_probability_rand_(
+          static_cast<uint64_t>(base::GetWallTimeNs().count())),
+      trigger_next_rn_(trigger_probability_dist_(trigger_probability_rand_)),
       weak_ptr_factory_(this) {
   PERFETTO_DCHECK(task_runner_);
 }
@@ -1329,6 +1332,16 @@ void TracingServiceImpl::ActivateTriggers(
               std::regex(iter->producer_name_regex(), std::regex::extended))) {
         continue;
       }
+
+      // Use a random number between 0 and 1 to check if we should allow this
+      // trigger through or not.
+      PERFETTO_DCHECK(trigger_next_rn_ >= 0);
+      PERFETTO_DCHECK(trigger_next_rn_ < 1);
+      if (trigger_next_rn_ < iter->skip_probability())
+        continue;
+
+      // Make sure to reset the random number of the next trigger invocation.
+      trigger_next_rn_ = trigger_probability_dist_(trigger_probability_rand_);
 
       // If we already triggered more times than the limit, silently ignore
       // this trigger.
