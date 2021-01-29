@@ -22,6 +22,30 @@
       },
       "revId": "b30773ea2179c4dfe8b3df2b1b95ee5f633e57e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8355bfde_5b6fada4",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-01-29T11:08:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ea2381_9da707a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 73
+      },
+      "revId": "b30773ea2179c4dfe8b3df2b1b95ee5f633e57e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
