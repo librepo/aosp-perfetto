@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3ea2381_9da707a4",
+        "filename": "protos/third_party/chromium/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-01-29T09:06:26Z",
+      "side": 1,
+      "message": "typo: increasing",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 73
+      },
+      "revId": "b30773ea2179c4dfe8b3df2b1b95ee5f633e57e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
