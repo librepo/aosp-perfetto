@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd75d327_4d1ff615",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T16:55:59Z",
+      "side": 1,
+      "message": ", \u0027data\u0027 ?",
+      "range": {
+        "startLine": 382,
+        "startChar": 58,
+        "endLine": 382,
+        "endChar": 59
+      },
+      "revId": "f974bfc4f86e534968704f6c2e9178bd7a4b089f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
