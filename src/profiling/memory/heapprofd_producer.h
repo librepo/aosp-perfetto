@@ -146,7 +146,6 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
                                 SharedRingBuffer::Stats);
 
   // Valid only if mode_ == kChild.
-  void SetTargetProcess(pid_t target_pid, std::string target_cmdline);
   void SetDataSourceCallback(std::function<void()> fn);
 
   // Exposed for testing.
@@ -160,7 +159,7 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   // Adopts the (connected) sockets inherited from the target process, invoking
   // the on-connection callback.
   // Specific to mode_ == kChild
-  void AdoptSocket(base::ScopedFile fd);
+  void AdoptSocket(base::ScopedFile fd, pid_t pid, std::string cmdline);
 
   void TerminateWhenDone();
 
@@ -319,7 +318,6 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
   std::vector<UnwindingWorker> unwinding_workers_;
 
   // Specific to mode_ == kChild
-  Process target_process_{base::kInvalidPid, ""};
   base::Optional<std::function<void()>> data_source_callback_;
 
   SocketDelegate socket_delegate_;
