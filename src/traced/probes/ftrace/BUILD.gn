@@ -106,6 +106,7 @@ source_set("ftrace") {
     "../../../tracing/core",
   ]
   deps = [
+    ":ftrace_procfs",
     "..:data_source",
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/traced",
@@ -144,14 +145,23 @@ source_set("ftrace") {
     "ftrace_data_source.cc",
     "ftrace_data_source.h",
     "ftrace_metadata.h",
-    "ftrace_procfs.cc",
-    "ftrace_procfs.h",
     "ftrace_stats.cc",
     "ftrace_stats.h",
     "printk_formats_parser.cc",
     "printk_formats_parser.h",
     "proto_translation_table.cc",
     "proto_translation_table.h",
+  ]
+}
+
+source_set("ftrace_procfs") {
+  deps = [
+    "../../../../gn:default_deps",
+    "../../../base",
+  ]
+  sources = [
+    "ftrace_procfs.cc",
+    "ftrace_procfs.h",
   ]
 }
 
