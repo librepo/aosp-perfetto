@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ae2ba2_2aa344bf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T17:06:33Z",
+      "side": 1,
+      "message": "put them together in a single \u0026\u0026 ? not sure it\u0027s worth 2 lines (unless they wrap)",
+      "range": {
+        "startLine": 1338,
+        "startChar": 43,
+        "endLine": 1339,
+        "endChar": 44
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30b5560_597300b6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T17:06:33Z",
+      "side": 1,
+      "message": "don\u0027t you have to do this regardless?\nIf you have 3 triggers here (or 3 configs that would hit) and you have a random value \u003c the threshold, you\u0027ll implicitly skip all the other triggers.\nBUt then I get it gets tricky in the test.\nMaybe trigger_next_rn_ should really be trigger_rnd_override_for_testing_. so here you do\n\ndouble rnd_value \u003d trigger_probability_dist_(trigger_probability_rand_);\nif (trigger_rnd_override_for_testing_ !\u003d 0)\n  rnd_value \u003d trigger_rnd_override_for_testing_",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 78
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab5248f_1063b7ff",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T17:06:33Z",
+      "side": 1,
+      "message": "missing d?",
+      "range": {
+        "startLine": 666,
+        "startChar": 24,
+        "endLine": 666,
+        "endChar": 25
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
