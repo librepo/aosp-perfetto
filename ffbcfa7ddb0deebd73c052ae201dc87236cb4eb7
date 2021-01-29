@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd3d21a_99b944e7",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-29T12:45:08Z",
+      "side": 1,
+      "message": "It\u0027s actually the group by + min(slice.ts) which is stopping this from being a problem. Tho also the upid filtering helps mitigate the possibility as well.",
+      "parentUuid": "a301cb59_acf3c65b",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4817c042_61b6964d",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-01-29T12:42:07Z",
       "side": 1,
       "message": "why do we need to change this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da708da_f28778ce",
+        "filename": "src/trace_processor/metrics/android/composition_layers.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-01-29T12:45:08Z",
+      "side": 1,
+      "message": "It\u0027s failing our presubmit check. I think the original author of this code did not run presubmits correctly.",
+      "parentUuid": "4817c042_61b6964d",
       "range": {
         "startLine": 16,
         "startChar": 0,
