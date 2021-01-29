@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a301cb59_acf3c65b",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-01-29T12:42:43Z",
+      "side": 1,
+      "message": "Ah no ignore, it\u0027s filtered on the upid already.",
+      "parentUuid": "563ec421_901f5465",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 32
+      },
+      "revId": "ffbcfa7ddb0deebd73c052ae201dc87236cb4eb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4817c042_61b6964d",
