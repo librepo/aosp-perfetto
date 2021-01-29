@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f221db02_bcdc2f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "Thanks!\nSome comments below .",
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ff5d32_99ed6d18",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "if you want to pick a less predictable seed, maybe GetWallTimeNs is more \"random\" get getBootTime, which gets reset on each boot (I\u0027d expect the start time of traced to be in the same +-100ms range)",
+      "range": {
+        "startLine": 298,
+        "startChar": 38,
+        "endLine": 298,
+        "endChar": 51
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc69be5_645097c4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "do we need this? trigger_prob_dist will never generate reals \u003e\u003d 1 (unless cppreference.com lies), so this will naturaly happen with the if below.",
+      "range": {
+        "startLine": 1334,
+        "startChar": 0,
+        "endLine": 1339,
+        "endChar": 17
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de47e0e_8bf2d891",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "rnd? rnd01? so it fits in one line and is nice to read. ;)",
+      "range": {
+        "startLine": 1347,
+        "startChar": 15,
+        "endLine": 1347,
+        "endChar": 28
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06eee27_c5e52b7c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "q: we able to tell  at the stats level that we skipped triggers because hitting one of these? (I don\u0027t care about telling the difference between 24h or the rnd, but do we have a way to count skipped triggers?)",
+      "range": {
+        "startLine": 1350,
+        "startChar": 10,
+        "endLine": 1350,
+        "endChar": 18
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d0b4ae_1f387808",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "i\u0027m curious how this builds, shouldn\u0027t this be a uint32?",
+      "range": {
+        "startLine": 1362,
+        "startChar": 41,
+        "endLine": 1362,
+        "endChar": 48
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b490643_d882c140",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-01-29T08:28:23Z",
+      "side": 1,
+      "message": "good luck with this. I found at my own expense in the past that some chains of std::rnd_engine and std::dist are not really deterministic across OS.\nIt\u0027s because of disagreement on 32-bit vs 64-bit casts internally within \u003crandom\u003e.\n\nIf you want to do something here what I\u0027d do is:\n1. Add a `double next_rnd_for_triggers_;` field to tracing_service_impl.\n2. Every time you need a rnd value, use that, and populate it with the next dist().\n3. In the test override the next_rnd_for_triggers_, so every time the production code will use the number you want, not the one was generated.",
+      "range": {
+        "startLine": 1373,
+        "startChar": 2,
+        "endLine": 1373,
+        "endChar": 59
+      },
+      "revId": "e59252591436ae2d3f41fb93a04629c39f7cb6e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
