@@ -190,23 +190,19 @@ HeapprofdProducer::HeapprofdProducer(HeapprofdMode mode,
 
 HeapprofdProducer::~HeapprofdProducer() = default;
 
-void HeapprofdProducer::SetTargetProcess(pid_t target_pid,
-                                         std::string target_cmdline) {
-  target_process_.pid = target_pid;
-  target_process_.cmdline = target_cmdline;
-}
-
 void HeapprofdProducer::SetDataSourceCallback(std::function<void()> fn) {
   data_source_callback_ = fn;
 }
 
-void HeapprofdProducer::AdoptSocket(base::ScopedFile fd) {
+void HeapprofdProducer::AdoptSocket(base::ScopedFile fd,
+                                    pid_t pid,
+                                    std::string cmdline) {
   PERFETTO_DCHECK(mode_ == HeapprofdMode::kChild);
   auto socket = base::UnixSocket::AdoptConnected(
       std::move(fd), &socket_delegate_, task_runner_, base::SockFamily::kUnix,
       base::SockType::kStream);
 
-  HandleClientConnection(std::move(socket), target_process_);
+  HandleClientConnection(std::move(socket), {pid, cmdline});
 }
 
 void HeapprofdProducer::OnConnect() {

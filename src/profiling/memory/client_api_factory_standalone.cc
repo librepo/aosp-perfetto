@@ -127,12 +127,11 @@ void StartHeapprofdIfStatic() {
   base::Watchdog::GetInstance()->Start();  // crash on exceedingly long tasks
   HeapprofdProducer producer(HeapprofdMode::kChild, &task_runner,
                              /* exit_when_done= */ false);
-  producer.SetTargetProcess(pid, cmdline);
   producer.ConnectWithRetries(GetProducerSocket());
   // Signal MonitorFd in the parent process to start a session.
   producer.SetDataSourceCallback([&srv_sock] { srv_sock.Send("x", 1); });
   task_runner.AddFileDescriptorWatch(
-      srv_sock.fd(), [&task_runner, &producer, &srv_sock] {
+      srv_sock.fd(), [&task_runner, &producer, &srv_sock, pid, &cmdline] {
         base::ScopedFile fd;
         char buf[1];
         ssize_t r = srv_sock.Receive(buf, sizeof(buf), &fd, 1);
@@ -145,7 +144,7 @@ void StartHeapprofdIfStatic() {
           PERFETTO_PLOG("Receive");
         }
         if (fd) {
-          producer.AdoptSocket(std::move(fd));
+          producer.AdoptSocket(std::move(fd), pid, cmdline);
         }
       });
   task_runner.Run();
