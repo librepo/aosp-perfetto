@@ -140,3 +140,11 @@ if (enable_perfetto_integration_tests) {
     ]
   }
 }
+
+executable("ctrace_test") {
+  deps = [
+    "..:c_api",
+    "../../../gn:default_deps",
+  ]
+  sources = [ "ctrace_test.c" ]
+}

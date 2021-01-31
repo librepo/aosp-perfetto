@@ -32,8 +32,8 @@ class DynamicCategory;
 struct PERFETTO_EXPORT Category {
   using Tags = std::array<const char*, 4>;
 
-  const char* const name = nullptr;
-  const char* const description = nullptr;
+  const char* name = nullptr;
+  const char* description = nullptr;
   const Tags tags = {};
 
   constexpr Category(const Category&) = default;
@@ -205,6 +205,7 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
   }
 
   size_t category_count() const { return category_count_; }
+  void set_category_count_internal(size_t c) { category_count_ = c; }
 
   // Returns a category based on its index.
   const Category* GetCategory(size_t index) const;
@@ -293,7 +294,7 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
   }
 
   const Category* const categories_;
-  const size_t category_count_;
+  size_t category_count_;
   std::atomic<uint8_t>* const state_storage_;
 };
 
