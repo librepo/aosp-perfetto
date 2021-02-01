@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60ba444_dabd6162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-01T12:50:10Z",
+      "side": 1,
+      "message": "Thanks, answers inline.",
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec4148c7_87fbaab5",
@@ -35,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79765db3_7cf2910e",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-01T12:50:10Z",
+      "side": 1,
+      "message": "The implicit assumption for this data source is that unless the full config applies, we reject it entirely.\n\nSo if the event isn\u0027t there, or tracefs cannot be found, the DS doesn\u0027t get activated. See next patch in the chain. I might add some marker into the trace to more clearly indicate config rejection in the future.",
+      "parentUuid": "ec4148c7_87fbaab5",
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f84cd0b7_6eace3ee",
@@ -48,6 +83,30 @@
       "writtenOn": "2021-02-01T12:40:07Z",
       "side": 1,
       "message": "Might be better just to enforce one or the other but up to you.",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 27
+      },
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6271bcff_8fdc2210",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-01T12:50:10Z",
+      "side": 1,
+      "message": "\"sched:sched_switch\" is the format that the usual perf/simpleperf accept, while \"sched/sched_switch\" is what perfetto config writers might be used to from ftrace. I decided that it\u0027s not a big deal to support both. Not going to support groupless event names (until someone convinces me otherwise) however.",
+      "parentUuid": "f84cd0b7_6eace3ee",
       "range": {
         "startLine": 865,
         "startChar": 0,
