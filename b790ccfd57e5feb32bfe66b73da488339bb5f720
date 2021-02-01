@@ -16,6 +16,98 @@
       "message": "Overall this seemed pretty straightforward. The only thing I wasn\u0027t sure about was eagerly converting counters to doubles in TrackEventData (as opposed to maintaining separate int64/double samples there too -- with the associated memory cost). PTAL.",
       "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810a7c73_cde6e36b",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T19:14:43Z",
+      "side": 1,
+      "message": "Instead of implicitly sharing this iterator, can we pass the track_uuid instead. I think that would make this code a lot cleaner (i.e. rewriting this lambdas without captures).",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 48
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a12bbf_64ba98e8",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T19:14:43Z",
+      "side": 1,
+      "message": "nit: code style wise, we generally avoid \u0026 in captures for lambas.",
+      "range": {
+        "startLine": 329,
+        "startChar": 28,
+        "endLine": 329,
+        "endChar": 29
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebcdfe3_e6624be3",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T19:14:43Z",
+      "side": 1,
+      "message": "here and below: this code is getting really complex at this point with shared state between non-float and float counters. Is there any way we could simplify this?",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 41
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df15f77e_dff874e9",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T19:14:43Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 392,
+        "startChar": 25,
+        "endLine": 396,
+        "endChar": 77
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

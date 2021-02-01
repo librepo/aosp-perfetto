@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f203999_608e5eaf",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T19:14:43Z",
+      "side": 0,
+      "message": "Removing this return changes the behaviour of this code right? Now we pass throught this event to sorter when we didn\u0027t before.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 13
+      },
+      "revId": "77f491d9939951dd6f1804c451244d97c1954444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
