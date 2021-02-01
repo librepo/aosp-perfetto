@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ee8d5a_db710548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-01T17:09:29Z",
+      "side": 1,
+      "message": "The specifics of the change are tbh lost on me at the moment, but LGTM.",
+      "revId": "c0c6268d571edbc582bcc2a4724b4b3a20fc2beb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
