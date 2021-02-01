@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aac0935_3a417f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T12:40:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ae2ba2_2aa344bf",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-01-29T17:06:33Z",
       "side": 1,
       "message": "put them together in a single \u0026\u0026 ? not sure it\u0027s worth 2 lines (unless they wrap)",
+      "range": {
+        "startLine": 1338,
+        "startChar": 43,
+        "endLine": 1339,
+        "endChar": 44
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4cc5ba_9672a64d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T12:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ae2ba2_2aa344bf",
       "range": {
         "startLine": 1338,
         "startChar": 43,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda0ebb9_ac7ae23e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T12:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30b5560_597300b6",
+      "range": {
+        "startLine": 1344,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 78
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab5248f_1063b7ff",
@@ -60,6 +125,30 @@
       "writtenOn": "2021-01-29T17:06:33Z",
       "side": 1,
       "message": "missing d?",
+      "range": {
+        "startLine": 666,
+        "startChar": 24,
+        "endLine": 666,
+        "endChar": 25
+      },
+      "revId": "5b0a0f29d9ad7c5275530b400974493a9394e483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e367ae2_72dd8665",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T12:40:40Z",
+      "side": 1,
+      "message": "rnd means to me random number distribution. Just rn seems more clear to me (rn \u003d random numer)",
+      "parentUuid": "9ab5248f_1063b7ff",
       "range": {
         "startLine": 666,
         "startChar": 24,
