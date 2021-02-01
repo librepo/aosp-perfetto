@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5d5035_b8cf8d29",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T16:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69db5fe3_69c8d567",
+      "range": {
+        "startLine": 666,
+        "startChar": 17,
+        "endLine": 666,
+        "endChar": 20
+      },
+      "revId": "992d9b8df4cc9322fff5128894b305a02105c1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db103526_25eb1367",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-01T13:50:10Z",
       "side": 1,
       "message": "Imho OverrideNextTriggerRandomNumber() is a little bit more readable in the test below",
+      "range": {
+        "startLine": 202,
+        "startChar": 17,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "992d9b8df4cc9322fff5128894b305a02105c1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed9582f_1967189b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-01T16:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db103526_25eb1367",
       "range": {
         "startLine": 202,
         "startChar": 17,
