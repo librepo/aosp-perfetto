@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b754c2_e725c2ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-01T12:00:35Z",
+      "side": 1,
+      "message": "+2 for the short-term test unbreak. But I do think that per our discussion, I\u0027d strongly consider changing the impl to checking ro.debuggable as the real fix, since that\u0027s what the platform checks.\n\nIn case we\u0027re not going to make this follow-up change today, I\u0027d ask for at least a TODO here.",
+      "revId": "e19a8f773137b6890da5fa6413122b608fdf0fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
