@@ -295,19 +295,26 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       return;
     }
 
-    if (!event.has_counter_value()) {
+    if (!event.has_counter_value() && !event.has_double_counter_value()) {
       PERFETTO_DLOG(
-          "Ignoring TrackEvent with TYPE_COUNTER but without counter_value for "
+          "Ignoring TrackEvent with TYPE_COUNTER but without counter_value or "
+          "double_counter_value for "
           "track_uuid %" PRIu64,
           track_uuid);
       context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
       return;
     }
 
-    base::Optional<int64_t> value =
-        track_event_tracker_->ConvertToAbsoluteCounterValue(
-            track_uuid, packet.trusted_packet_sequence_id(),
-            event.counter_value());
+    base::Optional<double> value;
+    if (event.has_counter_value()) {
+      value = track_event_tracker_->ConvertToAbsoluteCounterValue(
+          track_uuid, packet.trusted_packet_sequence_id(),
+          static_cast<double>(event.counter_value()));
+    } else {
+      value = track_event_tracker_->ConvertToAbsoluteCounterValue(
+          track_uuid, packet.trusted_packet_sequence_id(),
+          event.double_counter_value());
+    }
 
     if (!value) {
       PERFETTO_DLOG("Ignoring TrackEvent with invalid track_uuid %" PRIu64,
@@ -319,6 +326,36 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     data->counter_value = *value;
   }
 
+  auto add_counter_value = [&](size_t index,
+                               protozero::RepeatedFieldIterator<uint64_t>
+                                   track_uuid_it,
+                               double value) {
+    if (!track_uuid_it) {
+      PERFETTO_DLOG(
+          "Ignoring TrackEvent with more extra_{double_,}counter_values than "
+          "extra_{double_,}counter_track_uuids");
+      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+      return;
+    }
+    if (index >= TrackEventData::kMaxNumExtraCounters) {
+      PERFETTO_ELOG(
+          "Ignoring TrackEvent with more extra_{double_,}counter_values than "
+          "TrackEventData::kMaxNumExtraCounters");
+      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+      return;
+    }
+    base::Optional<double> abs_value =
+        track_event_tracker_->ConvertToAbsoluteCounterValue(
+            *track_uuid_it, packet.trusted_packet_sequence_id(), value);
+    if (!abs_value) {
+      PERFETTO_DLOG("Ignoring TrackEvent with invalid extra counter track");
+      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+      return;
+    }
+    data->extra_counter_values[index] = *abs_value;
+  };
+
+  size_t index = 0;
   if (event.has_extra_counter_values()) {
     // Consider extra_counter_track_uuids from the packet and
     // TrackEventDefaults.
@@ -327,40 +364,41 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
       track_uuid_it = event.extra_counter_track_uuids();
     } else if (defaults && defaults->has_extra_counter_track_uuids()) {
       track_uuid_it = defaults->extra_counter_track_uuids();
-    } else {
+    }
+
+    if (!track_uuid_it) {
       PERFETTO_DLOG(
           "Ignoring TrackEvent with extra_counter_values but without "
           "extra_counter_track_uuids");
       context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
-      return;
+    } else {
+      for (auto value_it = event.extra_counter_values(); value_it;
+           ++value_it, ++track_uuid_it, ++index) {
+        add_counter_value(index, track_uuid_it, static_cast<double>(*value_it));
+      }
+    }
+  }
+
+  if (event.has_extra_double_counter_values()) {
+    // Consider extra_counter_track_uuids from the packet and
+    // TrackEventDefaults.
+    protozero::RepeatedFieldIterator<uint64_t> track_uuid_it;
+    if (event.has_extra_double_counter_track_uuids()) {
+      track_uuid_it = event.extra_double_counter_track_uuids();
+    } else if (defaults && defaults->has_extra_double_counter_track_uuids()) {
+      track_uuid_it = defaults->extra_double_counter_track_uuids();
     }
 
-    size_t index = 0;
-    for (auto value_it = event.extra_counter_values(); value_it;
-         ++value_it, ++track_uuid_it, ++index) {
-      if (!track_uuid_it) {
-        PERFETTO_DLOG(
-            "Ignoring TrackEvent with more extra_counter_values than "
-            "extra_counter_track_uuids");
-        context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
-        return;
+    if (!track_uuid_it) {
+      PERFETTO_DLOG(
+          "Ignoring TrackEvent with extra_double_counter_values but without "
+          "extra_double_counter_track_uuids");
+      context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
+    } else {
+      for (auto value_it = event.extra_double_counter_values(); value_it;
+           ++value_it, ++track_uuid_it, ++index) {
+        add_counter_value(index, track_uuid_it, *value_it);
       }
-      if (index >= TrackEventData::kMaxNumExtraCounters) {
-        PERFETTO_ELOG(
-            "Ignoring TrackEvent with more extra_counter_values than "
-            "TrackEventData::kMaxNumExtraCounters");
-        context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
-        return;
-      }
-      base::Optional<int64_t> value =
-          track_event_tracker_->ConvertToAbsoluteCounterValue(
-              *track_uuid_it, packet.trusted_packet_sequence_id(), *value_it);
-      if (!value) {
-        PERFETTO_DLOG("Ignoring TrackEvent with invalid extra counter track");
-        context_->storage->IncrementStats(stats::track_event_tokenizer_errors);
-        return;
-      }
-      data->extra_counter_values[index] = *value;
     }
   }
 
