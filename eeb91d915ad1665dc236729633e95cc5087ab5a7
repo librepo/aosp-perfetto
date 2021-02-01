@@ -151,6 +151,30 @@
       },
       "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4638da74_693bfcd6",
+        "filename": "test/trace_processor/chrome/modified_rail_modes_extra_long.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-01T18:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2034246_6b121734",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
