@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88b82ca_0f712bdb",
+        "filename": "test/trace_processor/chrome/modified_rail_modes_extra_long.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-01T11:12:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464a63fc_e6e87169",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8210dd_62b72819",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-01-29T11:27:05Z",
       "side": 1,
       "message": "nit: Should we simplify this test to just cover the extra event far in the future? The other bits seem like they\u0027re already covered by existing tests, right?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebe3afc_85956f71",
+        "filename": "test/trace_processor/chrome/modified_rail_modes_extra_long.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-01T11:12:28Z",
+      "side": 1,
+      "message": "This is a direct copy of test/trace_processor/chrome/modified_rail_modes.py with line 89 added. \nI\u0027ve reused the modified_rail_modes.sql and modified_rail_modes.out file for this test (see chrome/index). So the test verifies that adding an event on a different process long after the rest of the processes finished has no effect on the result.\n\nI can add a comment to explain that or just shrink it down. WDYT?",
+      "parentUuid": "7e8210dd_62b72819",
       "range": {
         "startLine": 35,
         "startChar": 0,
