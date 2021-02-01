@@ -1725,6 +1725,7 @@ perfetto_proto_library(
         "protos/perfetto/common/gpu_counter_descriptor.proto",
         "protos/perfetto/common/interceptor_descriptor.proto",
         "protos/perfetto/common/observable_events.proto",
+        "protos/perfetto/common/power_entity_descriptor.proto",
         "protos/perfetto/common/sys_stats_counters.proto",
         "protos/perfetto/common/trace_stats.proto",
         "protos/perfetto/common/tracing_service_capabilities.proto",
@@ -2786,6 +2787,7 @@ perfetto_proto_library(
     name = "protos_perfetto_trace_power_protos",
     srcs = [
         "protos/perfetto/trace/power/battery_counters.proto",
+        "protos/perfetto/trace/power/energy_consumer_result.proto",
         "protos/perfetto/trace/power/power_rails.proto",
     ],
     visibility = [
