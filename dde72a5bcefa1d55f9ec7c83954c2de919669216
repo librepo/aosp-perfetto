@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0eb929_7b1f5164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-01T12:40:07Z",
+      "side": 1,
+      "message": "lgtm % 2 small questions",
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4148c7_87fbaab5",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-01T12:40:07Z",
+      "side": 1,
+      "message": "Might be nice to describe what happens here if the event doesn\u0027t exist on the device. Like does it fall back to PERF_COUNT_SW_CPU_CLOCK or reject the whole config?",
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84cd0b7_6eace3ee",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-01T12:40:07Z",
+      "side": 1,
+      "message": "Might be better just to enforce one or the other but up to you.",
+      "range": {
+        "startLine": 865,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 27
+      },
+      "revId": "dde72a5bcefa1d55f9ec7c83954c2de919669216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
