@@ -16,6 +16,23 @@
       "message": "Heya folks,\nThis is not really a codereview :)\n\nI dropped some thoughts in the form of code+comments to have some discussion later.\nSee commit messagge and narrative in the comments.",
       "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef7d7d7_dae087c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-02-01T16:13:21Z",
+      "side": 1,
+      "message": "Re 1: right, that\u0027s how we split things up with percetto.\nRe 2: was asking for something like that here: https://b.corp.google.com/issues/178314761#comment7\n\nI went in a slightly different direction with the percetto category API giving each a separate line:\nhttps://github.com/olvaffe/percetto/blob/main/examples/multi-category.c\nhttps://github.com/olvaffe/percetto/blob/main/examples/timestamps.c\n\nAs you can see from the sample, one big difference in user API is that identifiers are passed to the tracing macros instead of strings for categories. I\u0027ve also implemented group categories and changed tags to better match the perfetto API. It seems to be working well enough so far, but it would be great if you could comment on it if you see problematic choices so we can converge on a common design. I plan to land percetto in Chrome OS this week and then it will start to become more work to change the API.",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
