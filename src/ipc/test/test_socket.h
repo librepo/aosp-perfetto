@@ -19,7 +19,10 @@
 
 #include "perfetto/base/build_config.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#define TEST_SOCK_NAME(x) "./perfetto_test_" x ".sock"
+#define DESTROY_TEST_SOCK(x) remove(x)
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 #define TEST_SOCK_NAME(x) "@" x
 #define DESTROY_TEST_SOCK(x) \
   do {                       \
