@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884155ef_c8f71920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-01T18:42:34Z",
+      "side": 1,
+      "message": "Overall this seemed pretty straightforward. The only thing I wasn\u0027t sure about was eagerly converting counters to doubles in TrackEventData (as opposed to maintaining separate int64/double samples there too -- with the associated memory cost). PTAL.",
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
