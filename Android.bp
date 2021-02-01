@@ -5310,6 +5310,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_cpp_gen",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5319,6 +5320,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.gen.cc",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.gen.cc",
     "external/perfetto/protos/perfetto/trace/power/power_rails.gen.cc",
   ],
 }
@@ -5328,6 +5330,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_cpp_gen_headers",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5337,6 +5340,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.gen.h",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.gen.h",
     "external/perfetto/protos/perfetto/trace/power/power_rails.gen.h",
   ],
   export_include_dirs: [
@@ -5350,6 +5354,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_lite_gen",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5358,6 +5363,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.pb.cc",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.pb.cc",
     "external/perfetto/protos/perfetto/trace/power/power_rails.pb.cc",
   ],
 }
@@ -5367,6 +5373,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_lite_gen_headers",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5375,6 +5382,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.pb.h",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.pb.h",
     "external/perfetto/protos/perfetto/trace/power/power_rails.pb.h",
   ],
   export_include_dirs: [
@@ -5388,6 +5396,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_zero_gen",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5397,6 +5406,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.pbzero.cc",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.pbzero.cc",
     "external/perfetto/protos/perfetto/trace/power/power_rails.pbzero.cc",
   ],
 }
@@ -5406,6 +5416,7 @@ genrule {
   name: "perfetto_protos_perfetto_trace_power_zero_gen_headers",
   srcs: [
     "protos/perfetto/trace/power/battery_counters.proto",
+    "protos/perfetto/trace/power/energy_consumer_result.proto",
     "protos/perfetto/trace/power/power_rails.proto",
   ],
   tools: [
@@ -5415,6 +5426,7 @@ genrule {
   cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
   out: [
     "external/perfetto/protos/perfetto/trace/power/battery_counters.pbzero.h",
+    "external/perfetto/protos/perfetto/trace/power/energy_consumer_result.pbzero.h",
     "external/perfetto/protos/perfetto/trace/power/power_rails.pbzero.h",
   ],
   export_include_dirs: [
