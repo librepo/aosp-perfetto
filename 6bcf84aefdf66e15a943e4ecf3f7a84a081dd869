@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e6054c_3fe60e6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-01T08:28:32Z",
+      "side": 1,
+      "message": "Heya folks,\nThis is not really a codereview :)\n\nI dropped some thoughts in the form of code+comments to have some discussion later.\nSee commit messagge and narrative in the comments.",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
