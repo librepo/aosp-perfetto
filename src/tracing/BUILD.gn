@@ -210,3 +210,14 @@ if (enable_perfetto_benchmarks) {
     sources = [ "api_benchmark.cc" ]
   }
 }
+
+source_set("c_api") {
+  public_deps = [ "../../include/perfetto/tracing:c_api" ]
+  deps = [
+    ":client_api",
+    ":platform_impl",
+    "../../gn:default_deps",
+  ]
+  cflags = [ "-Wno-weak-vtables" ]  # TODO investigate trackevent.
+  sources = [ "ctrace.cc" ]
+}
