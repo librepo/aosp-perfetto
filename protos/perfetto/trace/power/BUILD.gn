@@ -17,6 +17,7 @@ import("../../../../gn/proto_library.gni")
 perfetto_proto_library("@TYPE@") {
   sources = [
     "battery_counters.proto",
+    "energy_estimation_breakdown.proto",
     "power_rails.proto",
   ]
 }

@@ -1,0 +1,45 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+package perfetto.protos;
+
+import "protos/perfetto/common/power_entity_descriptor.proto";
+
+// Energy data retrieve using the ODPM(On Device Power Monitor) API.
+// This proto represents the aidl class:
+// android.hardware.power.stats.EnergyConsumerResult.
+message EnergyEstimationBreakdown {
+  // The first trace packet of each session should include a power entity
+  // descriptor.
+  optional PowerEntityDescriptor power_entity_descriptor = 1;
+
+  // Power Entity ID.
+  optional int32 power_entity_id = 2;
+
+  // Energy usage in microwatts-second(µWs).
+  optional int64 energy_uws = 3;
+
+  repeated EnergyUidBreakdown per_uid_breakdown = 4;
+
+  message EnergyUidBreakdown {
+    // Process uid.
+    optional int32 uid = 1;
+
+    // Energy usage in microwatts-second(µWs).
+    optional int64 energy_uws = 2;
+  }
+}
