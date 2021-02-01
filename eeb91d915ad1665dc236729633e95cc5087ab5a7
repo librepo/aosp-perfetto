@@ -127,6 +127,30 @@
       },
       "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2034246_6b121734",
+        "filename": "test/trace_processor/chrome/modified_rail_modes_extra_long.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-01T12:47:09Z",
+      "side": 1,
+      "message": "My vote would be to simplify this to just check the extra bit of logic you added, or alternatively refactor so that both tests import a shared python function to generate the identical part of the trace.",
+      "parentUuid": "3ebe3afc_85956f71",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 5
+      },
+      "revId": "eeb91d915ad1665dc236729633e95cc5087ab5a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
