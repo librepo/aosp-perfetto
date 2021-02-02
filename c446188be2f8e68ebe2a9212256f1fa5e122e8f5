@@ -16,6 +16,24 @@
       "message": "Are you sure the PERFETTO_LIKELY is unnecessary? This will be almost always inlined, so the likelihood of the branches would give the compiler more context on the likelihood of the code behind the IsEnabled, no?",
       "revId": "c446188be2f8e68ebe2a9212256f1fa5e122e8f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf09546b_02884e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-02T13:38:18Z",
+      "side": 1,
+      "message": "Fine, added back the PERFETTO_LIKELY.",
+      "parentUuid": "8bf492e5_1e42ddff",
+      "revId": "c446188be2f8e68ebe2a9212256f1fa5e122e8f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
