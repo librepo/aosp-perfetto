@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759adbf7_ac3749a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-02T12:38:15Z",
+      "side": 1,
+      "message": "ptal, thanks! (Turned out they wanted per-thread after all)",
+      "revId": "f38428ee106b61829b8e82cb3bc72d298fcbf82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
