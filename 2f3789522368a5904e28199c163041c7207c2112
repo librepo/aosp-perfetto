@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b048e488_f5521f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2021-02-02T21:52:37Z",
+      "side": 1,
+      "message": "There are some NN tests failing.\nThis is to simplify Forrest runs.",
+      "revId": "2f3789522368a5904e28199c163041c7207c2112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
