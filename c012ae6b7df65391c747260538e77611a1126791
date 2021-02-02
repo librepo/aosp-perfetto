@@ -16,6 +16,161 @@
       "message": "Initial proto design based on https://source.corp.google.com/android/hardware/interfaces/power/stats/aidl/aidl_api/android.hardware.power.stats/current/android/hardware/power/stats/EnergyConsumerResult.aidl\n\n@Thierry or @Dmitri, could you take a look at the comments to see if my understanding of the aidl is correct?",
       "revId": "c012ae6b7df65391c747260538e77611a1126791",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710e36d3_f8783d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "Overall shape of the proto is fine, but I have some comments on naming and comments.",
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f18809_8c556b38",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "Can we have:\n\n1. A more specific nam\n1. A comment that explains clearly what this is and where it comes from\n\n\nAll these power protos start looking very similar to each other if you look at them with the eyes of who sees them for the first time.\nIf I was seeing this for the first time,without knowing all the bagckground, I\u0027d go: \n \n\"consumer of what? result for which request? which energy? how is this different from power rails?\"\n\nSome suggestions:\n\nTop level comment: something like:\n\"\"\"\nThis data is emitted by the XXX HAL in android and reports estimated power for various subsystems (e.g. GPU)  broken down by App/process UID (which can be matched to a package name using the PackageList proto)\n\"\"\"\n\nNaming-wise: IMHO the key concepts the name needs to convey is:\n\n1. THis is an estimate, not the real value.\n2. Unlike the power rails, this is a breakdown by component (e.g. GPU)\nSo: how about\nEnergyEstimationBreakdown",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104cdb88_87c22591",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "what\u0027s a power entity id? what are the possible values? Can you link to some HAL / definition? Can/should this be an enum?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21b1881_0079d8dd",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "entity_id / component_id / subsystem_id ?\nID is too generic",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151e5460_96033157",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "per_uid_breakdown",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb04aa17_f8be3e99",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "EnergyUidBreakdown\n\nAlso define as a nested message, so reduces pollution on the global namespace",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98091048_65c8cbdd",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T12:09:36Z",
+      "side": 1,
+      "message": "I find this confusing. Is this the energ consumer id or the os UID? they are two different concepts IIUC.\nIf the former, same questions of above apply.\nIf the latter, make it clear this is the app/package uid.\nThe name \"uid\" is fine as long as we are talking about the UNIX uid here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
