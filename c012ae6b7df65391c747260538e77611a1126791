@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6a5c6c_73257f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-02-02T00:27:25Z",
+      "side": 1,
+      "message": "Initial proto design based on https://source.corp.google.com/android/hardware/interfaces/power/stats/aidl/aidl_api/android.hardware.power.stats/current/android/hardware/power/stats/EnergyConsumerResult.aidl\n\n@Thierry or @Dmitri, could you take a look at the comments to see if my understanding of the aidl is correct?",
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
