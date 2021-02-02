@@ -33,6 +33,24 @@
       "message": "Re 1: right, that\u0027s how we split things up with percetto.\nRe 2: was asking for something like that here: https://b.corp.google.com/issues/178314761#comment7\n\nI went in a slightly different direction with the percetto category API giving each a separate line:\nhttps://github.com/olvaffe/percetto/blob/main/examples/multi-category.c\nhttps://github.com/olvaffe/percetto/blob/main/examples/timestamps.c\n\nAs you can see from the sample, one big difference in user API is that identifiers are passed to the tracing macros instead of strings for categories. I\u0027ve also implemented group categories and changed tags to better match the perfetto API. It seems to be working well enough so far, but it would be great if you could comment on it if you see problematic choices so we can converge on a common design. I plan to land percetto in Chrome OS this week and then it will start to become more work to change the API.",
       "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ee5fec_02b97836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-02-02T18:00:10Z",
+      "side": 1,
+      "message": "Re 3: the percetto event API takes a pointer to a category struct that contains all the data needed with some padding for some future expansion. When the array of categories is registered at initialization time, the indices could be stored in those structs so that if perfetto needed the index it would be available for each event call.\n\nRe 4: right, one current limitation of percetto is that it does not support custom event types. It does have a Vulkan-like extended event API (see percetto_event_extended) though where this could be added in two ways: (1) if the custom event type is common enough we may just support it internally and expand the event macro API or (2) the C API event struct can take a function pointer and callback args so that the implementation of custom events remains separate from the core perfetto C API.",
+      "parentUuid": "aef7d7d7_dae087c6",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
