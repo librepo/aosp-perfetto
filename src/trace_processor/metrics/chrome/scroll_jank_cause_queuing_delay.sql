@@ -77,8 +77,13 @@ CREATE VIEW all_descendant_blocking_tasks_queuing_delay AS
     descendant.id AS descendant_id,
     descendant.ts AS descendant_ts,
     descendant.dur AS descendant_dur,
-    descendant.name AS descendant_name,
-    descendant.parent_id As descendant_parent_id,
+    descendant.name || 
+      COALESCE("(" ||
+       IIF(descendant.arg_set_id IS NOT NULL,
+           EXTRACT_ARG(descendant.arg_set_id,
+               "chrome_mojo_event_info.watcher_notify_interface_tag"),
+           NULL) || ")",
+       "") AS descendant_name,    descendant.parent_id As descendant_parent_id,
     descendant.depth AS descendant_depth,
     base.*
   FROM
