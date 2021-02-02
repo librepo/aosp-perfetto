@@ -16,6 +16,46 @@
       "message": "ptal, thanks! (Turned out they wanted per-thread after all)",
       "revId": "f38428ee106b61829b8e82cb3bc72d298fcbf82f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94636cb_153592f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-02T12:53:42Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "f38428ee106b61829b8e82cb3bc72d298fcbf82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1e0b20_b80b4a9b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-02T12:53:42Z",
+      "side": 1,
+      "message": "nit: use snprintf just in case",
+      "range": {
+        "startLine": 1359,
+        "startChar": 17,
+        "endLine": 1360,
+        "endChar": 56
+      },
+      "revId": "f38428ee106b61829b8e82cb3bc72d298fcbf82f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
