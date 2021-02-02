@@ -36,6 +36,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "src/profiling/common/callstack_trie.h"
+#include "src/profiling/common/interning_output.h"
 #include "src/profiling/common/proc_utils.h"
 #include "src/profiling/common/producer_support.h"
 #include "src/profiling/common/profiler_guardrails.h"
@@ -657,6 +658,23 @@ void PerfProducer::EmitSample(DataSourceInstanceID ds_id,
   }
   DataSourceState& ds = ds_it->second;
 
+  std::vector<Interned<Frame>> frames;
+  std::map<InternID, MappingInstance> mapping_instances;
+  frames.reserve(sample.frames.size());
+  for (size_t i = 0; i < sample.frames.size(); ++i) {
+    const unwindstack::FrameData& loc = sample.frames[i];
+    const std::string& build_id = sample.build_ids[i];
+    frames.emplace_back(callstack_trie_.InternCodeLocation(loc, build_id));
+    Interned<Frame>& back = frames.back();
+    MappingInstance mapping_instance;
+    mapping_instance.exact_offset = loc.map_exact_offset;
+    mapping_instance.start_offset = loc.map_elf_start_offset;
+    mapping_instance.start = loc.map_start;
+    mapping_instance.end = loc.map_end;
+    mapping_instance.load_bias = loc.map_load_bias;
+    mapping_instances.emplace(back->mapping.id(), std::move(mapping_instance));
+  }
+
   // intern callsite
   GlobalCallstackTrie::Node* callstack_root =
       callstack_trie_.CreateCallsite(sample.frames, sample.build_ids);
@@ -669,7 +687,8 @@ void PerfProducer::EmitSample(DataSourceInstanceID ds_id,
 
   // write new interning data (if any)
   protos::pbzero::InternedData* interned_out = packet->set_interned_data();
-  ds.interning_output.WriteCallstack(callstack_root, &callstack_trie_,
+  ds.interning_output.WriteCallstack(sample.pid, mapping_instances,
+                                     callstack_root, &callstack_trie_,
                                      interned_out);
 
   // write the sample itself
