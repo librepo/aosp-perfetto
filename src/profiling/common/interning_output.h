@@ -31,14 +31,29 @@
 namespace perfetto {
 namespace profiling {
 
+struct MappingInstance {
+  uint64_t exact_offset = 0;
+  uint64_t start_offset = 0;
+  uint64_t start = 0;
+  uint64_t end = 0;
+  uint64_t load_bias = 0;
+};
+
 class InterningOutputTracker {
  public:
   // Writes out a full packet containing the "empty" (zero) internings.
   // NB: resulting packet has |incremental_state_cleared| set.
   static void WriteFixedInterningsPacket(TraceWriter* trace_writer);
 
-  void WriteMap(const Interned<Mapping> map, protos::pbzero::InternedData* out);
-  void WriteFrame(Interned<Frame> frame, protos::pbzero::InternedData* out);
+  uint64_t WriteMap(
+      pid_t pid,
+      const std::map<InternID, MappingInstance>& mapping_instances,
+      const Interned<Mapping> map,
+      protos::pbzero::InternedData* out);
+  void WriteFrame(pid_t pid,
+                  const std::map<InternID, MappingInstance>& mapping_instances,
+                  Interned<Frame> frame,
+                  protos::pbzero::InternedData* out);
   void WriteBuildIDString(const Interned<std::string>& str,
                           protos::pbzero::InternedData* out);
   void WriteMappingPathString(const Interned<std::string>& str,
@@ -47,9 +62,12 @@ class InterningOutputTracker {
                                protos::pbzero::InternedData* out);
 
   // Writes out the callstack represented by the given node.
-  void WriteCallstack(GlobalCallstackTrie::Node* node,
-                      GlobalCallstackTrie* trie,
-                      protos::pbzero::InternedData* out);
+  void WriteCallstack(
+      pid_t pid,
+      const std::map<InternID, MappingInstance>& mapping_instances,
+      GlobalCallstackTrie::Node* node,
+      GlobalCallstackTrie* trie,
+      protos::pbzero::InternedData* out);
 
   bool IsCallstackNew(uint64_t callstack_id) {
     return dumped_callstacks_.find(callstack_id) == dumped_callstacks_.end();
@@ -67,10 +85,11 @@ class InterningOutputTracker {
   // the string can be emitted as, e.g. kDumpedBuildID.
   std::map<InternID, int> dumped_strings_;
   std::set<InternID> dumped_frames_;
-  std::set<InternID> dumped_mappings_;
+  std::map<std::pair<pid_t, InternID>, uint64_t> dumped_mappings_;
   std::set<uint64_t> dumped_callstacks_;  // uses callstack trie's node ids
 
   uint64_t next_index_ = 0;
+  uint64_t next_mapping_id_ = 1;
 };
 
 }  // namespace profiling
