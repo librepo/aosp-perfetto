@@ -6877,6 +6877,7 @@ filegroup {
 filegroup {
   name: "perfetto_src_profiling_common_unittests",
   srcs: [
+    "src/profiling/common/callstack_trie_unittest.cc",
     "src/profiling/common/interner_unittest.cc",
     "src/profiling/common/proc_utils_unittest.cc",
     "src/profiling/common/producer_support_unittest.cc",

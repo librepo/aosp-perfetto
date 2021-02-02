@@ -36,6 +36,7 @@
 #include "perfetto/tracing/core/data_source_config.h"
 
 #include "perfetto/tracing/core/forward_decls.h"
+#include "src/profiling/common/callstack_trie.h"
 #include "src/profiling/common/interning_output.h"
 #include "src/profiling/common/proc_utils.h"
 #include "src/profiling/common/profiler_guardrails.h"
@@ -182,8 +183,8 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
       uint64_t sampling_interval = 0u;
       uint64_t orig_sampling_interval = 0u;
     };
-    ProcessState(GlobalCallstackTrie* c, bool d)
-        : callsites(c), dump_at_max_mode(d) {}
+    ProcessState(GlobalCallstackTrie* c, bool d, pid_t pi)
+        : callsites(c), dump_at_max_mode(d), process_id(pi) {}
     bool disconnected = false;
     bool buffer_overran = false;
     bool buffer_corrupted = false;
@@ -196,6 +197,9 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     uint64_t client_spinlock_blocked_us = 0;
     GlobalCallstackTrie* callsites;
     bool dump_at_max_mode;
+    // ID that is guaranteed to be unique in the scope of this data source.
+    // This can be used to identify a process in the face of PID reuse.
+    pid_t process_id;
     LogHistogram unwinding_time_us;
     std::map<uint32_t, HeapInfo> heap_infos;
 
@@ -237,7 +241,14 @@ class HeapprofdProducer : public Producer, public UnwindingWorker::Delegate {
     bool hit_guardrail = false;
     bool was_stopped = false;
     uint32_t stop_timeout_ms;
+    pid_t next_process_id = 1;
     GuardrailConfig guardrail_config;
+
+    void CreateNewProcessState(GlobalCallstackTrie* trie, pid_t pid) {
+      process_states.emplace(
+          std::piecewise_construct, std::forward_as_tuple(pid),
+          std::forward_as_tuple(trie, config.dump_at_max(), next_process_id++));
+    }
   };
 
   struct PendingProcess {
