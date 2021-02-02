@@ -23,6 +23,7 @@
 #include "perfetto/base/time.h"
 #include "src/profiling/common/callstack_trie.h"
 #include "src/profiling/common/interner.h"
+#include "src/profiling/common/interning_output.h"
 #include "src/profiling/memory/unwound_messages.h"
 
 // Below is an illustration of the bookkeeping system state where
@@ -195,6 +196,9 @@ class HeapTracker {
 
   uint64_t committed_timestamp() { return committed_timestamp_; }
   uint64_t max_timestamp() { return max_timestamp_; }
+  const std::map<InternID, MappingInstance> mapping_instances() {
+    return mapping_instances_;
+  }
 
   uint64_t GetSizeForTesting(const std::vector<unwindstack::FrameData>& stack,
                              std::vector<std::string> build_ids);
@@ -362,6 +366,7 @@ class HeapTracker {
   // We index by abspc, which is unique as long as the maps do not change.
   // This is why we ClearFrameCache after we reparsed maps.
   std::unordered_map<uint64_t /* abs pc */, Interned<Frame>> frame_cache_;
+  std::map<InternID, MappingInstance> mapping_instances_;
 };
 
 }  // namespace profiling
