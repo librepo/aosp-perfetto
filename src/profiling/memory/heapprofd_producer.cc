@@ -699,7 +699,11 @@ void HeapprofdProducer::DumpProcessState(DataSource* data_source,
          &data_source](const HeapTracker::CallstackAllocations& alloc) {
           dump_state.WriteAllocation(alloc, data_source->config.dump_at_max());
         });
-    dump_state.DumpCallstacks(&callsites_);
+    // We use an artifical process id here to avoid problems in the event of PID
+    // reuse.
+    dump_state.DumpCallstacks(process_state->process_id,
+                              heap_info.heap_tracker.mapping_instances(),
+                              &callsites_);
   }
 }
 
@@ -832,11 +836,8 @@ void HeapprofdProducer::SocketDelegate::OnDataAvailable(
       PERFETTO_ELOG("Received invalid mem FD.");
       return;
     }
-
-    data_source.process_states.emplace(
-        std::piecewise_construct, std::forward_as_tuple(self->peer_pid_linux()),
-        std::forward_as_tuple(&producer_->callsites_,
-                              data_source.config.dump_at_max()));
+    data_source.CreateNewProcessState(&producer_->callsites_,
+                                      self->peer_pid_linux());
 
     PERFETTO_DLOG("%d: Received FDs.", self->peer_pid_linux());
     int raw_fd = pending_process.shmem.fd();
