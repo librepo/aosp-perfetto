@@ -15,6 +15,7 @@
  */
 
 #include "src/profiling/common/interning_output.h"
+#include <utility>
 
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
@@ -54,33 +55,49 @@ void InterningOutputTracker::WriteFixedInterningsPacket(
   packet->set_incremental_state_cleared(true);
 }
 
-void InterningOutputTracker::WriteMap(const Interned<Mapping> map,
-                                      protos::pbzero::InternedData* out) {
-  auto map_it_and_inserted = dumped_mappings_.emplace(map.id());
-  if (map_it_and_inserted.second) {
+uint64_t InterningOutputTracker::WriteMap(
+    pid_t pid,
+    const std::map<InternID, MappingInstance>& mapping_instances,
+    const Interned<Mapping> map,
+    protos::pbzero::InternedData* out) {
+  auto key = std::make_pair(pid, map.id());
+  auto it = dumped_mappings_.find(key);
+  if (it == dumped_mappings_.end()) {
+    auto mapping_instance_it = mapping_instances.find(map.id());
+    if (mapping_instance_it == mapping_instances.end())
+      return 0;
+    const MappingInstance& mapping_instance = mapping_instance_it->second;
+    uint64_t mapping_instance_id = next_mapping_id_++;
     for (const Interned<std::string>& str : map->path_components)
       WriteMappingPathString(str, out);
 
     WriteBuildIDString(map->build_id, out);
 
     protos::pbzero::Mapping* mapping = out->add_mappings();
-    mapping->set_iid(map.id());
-    mapping->set_exact_offset(map->exact_offset);
-    mapping->set_start_offset(map->start_offset);
-    mapping->set_start(map->start);
-    mapping->set_end(map->end);
-    mapping->set_load_bias(map->load_bias);
+    mapping->set_iid(mapping_instance_id);
+    mapping->set_exact_offset(mapping_instance.exact_offset);
+    mapping->set_start_offset(mapping_instance.start_offset);
+    mapping->set_start(mapping_instance.start);
+    mapping->set_end(mapping_instance.end);
+    mapping->set_load_bias(mapping_instance.load_bias);
     mapping->set_build_id(map->build_id.id());
     for (const Interned<std::string>& str : map->path_components)
       mapping->add_path_string_ids(str.id());
+    std::tie(it, std::ignore) =
+        dumped_mappings_.emplace(key, mapping_instance_id);
   }
+
+  return it->second;
 }
 
-void InterningOutputTracker::WriteFrame(Interned<Frame> frame,
-                                        protos::pbzero::InternedData* out) {
+void InterningOutputTracker::WriteFrame(
+    pid_t pid,
+    const std::map<InternID, MappingInstance>& mapping_instances,
+    Interned<Frame> frame,
+    protos::pbzero::InternedData* out) {
   // Trace processor depends on the map being written before the
   // frame. See StackProfileTracker::AddFrame.
-  WriteMap(frame->mapping, out);
+  uint64_t mapping_id = WriteMap(pid, mapping_instances, frame->mapping, out);
   WriteFunctionNameString(frame->function_name, out);
   bool inserted;
   std::tie(std::ignore, inserted) = dumped_frames_.emplace(frame.id());
@@ -88,7 +105,7 @@ void InterningOutputTracker::WriteFrame(Interned<Frame> frame,
     protos::pbzero::Frame* frame_proto = out->add_frames();
     frame_proto->set_iid(frame.id());
     frame_proto->set_function_name_id(frame->function_name.id());
-    frame_proto->set_mapping_id(frame->mapping.id());
+    frame_proto->set_mapping_id(mapping_id);
     frame_proto->set_rel_pc(frame->rel_pc);
   }
 }
@@ -141,9 +158,12 @@ void InterningOutputTracker::WriteFunctionNameString(
   }
 }
 
-void InterningOutputTracker::WriteCallstack(GlobalCallstackTrie::Node* node,
-                                            GlobalCallstackTrie* trie,
-                                            protos::pbzero::InternedData* out) {
+void InterningOutputTracker::WriteCallstack(
+    pid_t pid,
+    const std::map<InternID, MappingInstance>& mapping_instances,
+    GlobalCallstackTrie::Node* node,
+    GlobalCallstackTrie* trie,
+    protos::pbzero::InternedData* out) {
   bool inserted;
   std::tie(std::ignore, inserted) = dumped_callstacks_.emplace(node->id());
   if (inserted) {
@@ -151,7 +171,7 @@ void InterningOutputTracker::WriteCallstack(GlobalCallstackTrie::Node* node,
     // protozero cannot interleave different messages.
     auto built_callstack = trie->BuildInverseCallstack(node);
     for (const Interned<Frame>& frame : built_callstack)
-      WriteFrame(frame, out);
+      WriteFrame(pid, mapping_instances, frame, out);
 
     protos::pbzero::Callstack* callstack = out->add_callstacks();
     callstack->set_iid(node->id());

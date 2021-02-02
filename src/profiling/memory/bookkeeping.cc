@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "src/profiling/common/callstack_trie.h"
+#include "src/profiling/common/interning_output.h"
 
 namespace perfetto {
 namespace profiling {
@@ -48,7 +49,16 @@ void HeapTracker::RecordMalloc(
       frames.emplace_back(frame_it->second);
     } else {
       frames.emplace_back(callsites_->InternCodeLocation(loc, build_id));
-      frame_cache_.emplace(loc.pc, frames.back());
+      Interned<Frame>& back = frames.back();
+      MappingInstance mapping_instance;
+      mapping_instance.exact_offset = loc.map_exact_offset;
+      mapping_instance.start_offset = loc.map_elf_start_offset;
+      mapping_instance.start = loc.map_start;
+      mapping_instance.end = loc.map_end;
+      mapping_instance.load_bias = loc.map_load_bias;
+      mapping_instances_.emplace(back->mapping.id(),
+                                 std::move(mapping_instance));
+      frame_cache_.emplace(loc.pc, back);
     }
   }
 
