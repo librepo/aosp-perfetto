@@ -51,6 +51,24 @@
       "parentUuid": "aef7d7d7_dae087c6",
       "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56857e6f_46a404d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-02T18:32:51Z",
+      "side": 1,
+      "message": "\u003e  in user API is that identifiers are passed to the tracing macros instead of strings for categories. \n\nisn\u0027t the same thing that is happening here in ctrace_test.c ?\n\n\u003e the indices could be stored in those structs so that if perfetto needed the index it would be available for each event call.\n\nyeah that was my mental model here as well (but will required some internal SDK changes, see my commentary)\n\n\u003e extended event API \n\nYeah we\u0027ll think to this a bit more after we sort out the basic version with extended events.\nI am slightly leaning towards:\n1. Exposing the underlying TLS buffer (the pointer to the SMB where the current TracePacket is being writte)\n2. After all, if you think about that, the ABI of that is super stable: it\u0027s a proto. The C side can have some generic proto writers to deal with that ... or we can figure out some C- codegen.\n\n the tricky part is, however, dealing with \"what happens when you try to write a proto across the current chunk boundary\". that requires re-entering into the ABI surface, and requires some more careful consideration.\nANyhow, will try to get the categories logic first and then move on to the extended events only later.",
+      "parentUuid": "e6ee5fec_02b97836",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
