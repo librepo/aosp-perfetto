@@ -22,6 +22,30 @@
       },
       "revId": "77f491d9939951dd6f1804c451244d97c1954444",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49005cb_16954edd",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-02T12:18:10Z",
+      "side": 0,
+      "message": "+1 .. The parser relies on this I think:\n\n      // Tokenizer ensures that there aren\u0027t more values than uuids, that we\n      // don\u0027t have more values than kMaxNumExtraCounters and that the\n      // track_uuids are for valid counter tracks.\n\nMaybe we can return a util::Status from add_counter_value (and maybe make the lambda a real method of the tokenizer?)",
+      "parentUuid": "5f203999_608e5eaf",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 13
+      },
+      "revId": "77f491d9939951dd6f1804c451244d97c1954444",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

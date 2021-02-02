@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccd4d6a_188de42d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-02T12:18:10Z",
+      "side": 1,
+      "message": "nit: rewrap",
+      "range": {
+        "startLine": 14,
+        "startChar": 71,
+        "endLine": 14,
+        "endChar": 74
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "884155ef_c8f71920",
@@ -14,6 +37,29 @@
       "writtenOn": "2021-02-01T18:42:34Z",
       "side": 1,
       "message": "Overall this seemed pretty straightforward. The only thing I wasn\u0027t sure about was eagerly converting counters to doubles in TrackEventData (as opposed to maintaining separate int64/double samples there too -- with the associated memory cost). PTAL.",
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce15df28_fc8f368e",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-02T12:18:10Z",
+      "side": 1,
+      "message": "45",
+      "range": {
+        "startLine": 400,
+        "startChar": 53,
+        "endLine": 400,
+        "endChar": 55
+      },
       "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -36,6 +82,29 @@
         "startChar": 0,
         "endLine": 520,
         "endChar": 48
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73646960_dd1a9493",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-02T12:18:10Z",
+      "side": 1,
+      "message": "hope we don\u0027t lose too much precision with the to-double-and-back casts for these 😊",
+      "range": {
+        "startLine": 540,
+        "startChar": 40,
+        "endLine": 540,
+        "endChar": 51
       },
       "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -82,6 +151,29 @@
         "startChar": 0,
         "endLine": 359,
         "endChar": 41
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bad8a3e_72ec92ca",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-02T12:18:10Z",
+      "side": 1,
+      "message": "double_",
+      "range": {
+        "startLine": 383,
+        "startChar": 22,
+        "endLine": 383,
+        "endChar": 23
       },
       "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
