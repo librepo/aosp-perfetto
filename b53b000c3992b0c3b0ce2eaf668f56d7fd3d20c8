@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d3947f_01b82162",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-03T19:43:25Z",
+      "side": 1,
+      "message": "nit: Can you add a comment above saying that SurfaceFrames will always be parsed first (since the app starts before SF for every frame) and hence its safe to do this check here? That will be helpful for someone who doesn\u0027t know this is implicit.",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "b53b000c3992b0c3b0ce2eaf668f56d7fd3d20c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
