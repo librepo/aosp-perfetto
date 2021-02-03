@@ -52,6 +52,24 @@
       "parentUuid": "c20203b8_63565ac0",
       "revId": "354f7f01178bc1b0074bc9dd7a28c834a3d3d796",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba42a8a4_a93d5e7a",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T23:20:26Z",
+      "side": 1,
+      "message": "It\u0027s settled then!\n\n(Albert — as you go over this patch, please let me know if there is a comment I missed which should be updated)",
+      "parentUuid": "140a620f_5fc3c625",
+      "revId": "354f7f01178bc1b0074bc9dd7a28c834a3d3d796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
