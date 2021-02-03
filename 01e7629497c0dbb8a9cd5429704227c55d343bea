@@ -39,6 +39,30 @@
       },
       "revId": "01e7629497c0dbb8a9cd5429704227c55d343bea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9208819a_1510f884",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:58:08Z",
+      "side": 1,
+      "message": "Ah, somehow I was thinking these need to be ELOGs so we can surface them in the UI, but looks like we don\u0027t do that elsewhere either. Fixed.",
+      "parentUuid": "7f9c905a_e1ed5501",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 334,
+        "endChar": 44
+      },
+      "revId": "01e7629497c0dbb8a9cd5429704227c55d343bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
