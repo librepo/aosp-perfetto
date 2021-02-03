@@ -1,6 +1,98 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f03e564_9af40b33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "I\u0027m confused -- isn\u0027t this what the registry already does? The |state_storage| is just that: the external storage for the category enabled words. I think we could support what you\u0027re doing here by passing in a stride for the storage array to account for other fields in the struct, but instead couldn\u0027t we do what we do in C++: have a separate object for the categories (names. etc) and another one for the category enabled state? That\u0027d be more cache friendly too.",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1591794_90a219d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "In C++ we do this by having a separate data source for each set of categories. Is there a reason we can\u0027t do that here? It seems like we need to do something like that anyway, because otherwise it\u0027ll be hard to avoid mixing category indices from different category sets. In other words, if both users of the sdk define \"cat1\", how do we tell them apart? In C++ the solution was namespacing, which we could achieve with macros for C too.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697985de_c080ad82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "This is something I\u0027m planning to fix, actually, because the current system is causing too much code bloat. I think we should do that instead of trying to work around that here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b75fa2_e342bef4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "This is key, and we should think through the options here very carefully. I mainly want to find a way to do this without duplicating all the memory barrier logic and other complications from data_source.h on the C path.\n\nWith something like ctrace_track_event_add, would this work as the implementation (after we fix the constexpr-ness of category indices)?\n\n  void ctrace_track_event_add(const CategoryRegistry* registry,\n                              uint32_t cat_index,\n                              int32_t type,\n                              const char* name) {\n    PERFETTO_INTERNAL_TRACK_EVENT(\n        registry-\u003eGetCategory(cat_index),\n        perfetto::StaticString{name}, type);\n  }\n\nThe caller just needs to tell us somehow which set of categories they are working with and what\u0027s the index. The calling macro can also check the enabled pointer through the registry since they have the category index ready to go. WDYT?\n\nI\u0027m also thinking the _fmt version can be used to pass in debug annotations, but arbitrary proto fields I think we need something fancier. Maybe we could pass in pointers to custom serialization functions like with TracedValueV2 somehow? Those would need to be defined out-of-line to the actual trace point however.",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "27e6054c_3fe60e6b",
@@ -85,6 +177,46 @@
       "side": 1,
       "message": "\u003e isn\u0027t the same thing that is happening here in ctrace_test.c ?\n\nyes! my mistake, didn\u0027t notice that.\n\n\u003e Exposing the underlying TLS buffer\n\nthat probably makes sense to be future proof.",
       "parentUuid": "56857e6f_46a404d5",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc53618_966f052c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "Fascinating stuff! Added some thoughts below, but overall I\u0027m hoping we can do this in a lighter way without exposing or reimplementing too many things on the C side. Maybe we can use the legacy tracing \"API\" as an inspiration. Here\u0027s for example the V8 version -- it\u0027s basically just two functions 1) get category state pointer, 2) add trace event: https://source.chromium.org/chromium/chromium/src/+/master:v8/include/v8-platform.h;drc\u003d72249208e745e01999669522f0e75bfe192e671e;l\u003d317",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4b0f89_da9b26f7",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T16:49:53Z",
+      "side": 1,
+      "message": "Another pattern I\u0027ve seen is having the first field be sizeof(struct_type), for example here in Flutter: https://github.com/flutter/engine/blob/master/shell/platform/embedder/embedder.h \n\nThat\u0027s nice since it also catches (some) issues with aligment and padding. (Interestingly they use size_t despite the 32/64 bit issues you mentioned.)",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
       "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
