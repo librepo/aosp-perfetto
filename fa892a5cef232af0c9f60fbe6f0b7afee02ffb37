@@ -33,6 +33,24 @@
       "message": "nit: typename :)",
       "revId": "fa892a5cef232af0c9f60fbe6f0b7afee02ffb37",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34e00ba_c762bd0b",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T23:23:58Z",
+      "side": 1,
+      "message": "I can\u0027t believe that s/\u003cclass/\u003ctypename/ failed me!",
+      "parentUuid": "98ecde55_d9501bce",
+      "revId": "fa892a5cef232af0c9f60fbe6f0b7afee02ffb37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
