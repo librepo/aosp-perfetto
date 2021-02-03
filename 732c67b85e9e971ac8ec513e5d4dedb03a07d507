@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adb8fd9_6a5bb8b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-03T01:55:23Z",
+      "side": 1,
+      "message": "Hey Hector. I tested this CL on a local instance and it looks good so far. A couple of things that\u0027s missing so far\n1) Selection information args - When we select a slice, can we get the rest of the columns show up on the selection pane as well?\n2) Flow events. Are you tracking them in a separate CL?\n\nA screenshot of what its looking like in a trace: https://screenshot.googleplex.com/4hzkqZhUaAaz6LB",
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
