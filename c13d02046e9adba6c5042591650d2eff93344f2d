@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4229878_1f58bcf4",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "Went ahead with \"is_incomplete_type\" to be consistent with below.",
+      "parentUuid": "e86b5f02_d6f35e57",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309cdad5_34238d17",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-03T07:19:38Z",
       "side": 1,
       "message": "s/opaque/incomplete/ is probably more accurate. sorry about that.",
+      "range": {
+        "startLine": 332,
+        "startChar": 45,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51092a68_0cfae6c8",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309cdad5_34238d17",
       "range": {
         "startLine": 332,
         "startChar": 45,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c62b22a_db0f650b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "But then we can\u0027t just return it from a function:\n\n\"Functions shall not have a return type of type array or function, although they may have a return type of type pointer or reference to such things. There shall be no arrays of functions, although there can be arrays of pointers to functions.\"",
+      "parentUuid": "2294b06b_53041f67",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65d68496_5eb425ec",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 10
@@ -88,6 +148,24 @@
       "writtenOn": "2021-02-03T07:19:38Z",
       "side": 1,
       "message": "Oh hah...I mean just doing\n\nstatic No check(...);\n\nAnd I think you just do `sizeof(check(0))` and type inference takes over, first creating the overload set for check(), and then attempting to instantiate the template...and only on failure defaulting the vararg No check(...).",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bcd9f3_a8f5262c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d68496_5eb425ec",
       "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -109,6 +187,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6ccb3c_cac2420c",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "Updated the comment.",
+      "parentUuid": "b3021815_0aeb7fc1",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04ec32b3_e7697049",
@@ -122,6 +218,30 @@
       "writtenOn": "2021-02-03T07:19:38Z",
       "side": 1,
       "message": "most of the place uses typename... can we keep consistent in the new code at least?  (the OCD me would want to fix all the files in a different CL)",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d83643_7972bc53",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:23:12Z",
+      "side": 1,
+      "message": "It\u0027s actually just this patch and its prerequisite — now both of them use typename everywhere.",
+      "parentUuid": "04ec32b3_e7697049",
       "range": {
         "startLine": 35,
         "startChar": 12,
