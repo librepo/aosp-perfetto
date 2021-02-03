@@ -16,6 +16,24 @@
       "message": "Why not \"WriteIntoTraceValue\"?  AsTracedValueInto read super awkward. ToTracedValue() is another more common name I feel but both those sorta imply a return...",
       "revId": "354f7f01178bc1b0074bc9dd7a28c834a3d3d796",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20203b8_63565ac0",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T22:25:05Z",
+      "side": 1,
+      "message": "This is mostly based on existing pattern of having AsValueInto(base::trace_event::TracedValue*): https://source.chromium.org/search?q\u003dAsValueInto%20-f:out\u0026ss\u003dchromium\n\nI\u0027m quite open to the WriteIntoTracedValue (it was one of the earlier options), but I wonder if  Sami/Eric/Primiano have an opinion here?",
+      "parentUuid": "72f9a18b_a7459b5c",
+      "revId": "354f7f01178bc1b0074bc9dd7a28c834a3d3d796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
