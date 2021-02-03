@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t there be a test for this to make sure this doesn\u0027t regress?",
       "revId": "b7eea7474b28ce085be6f9989ae032032b24ea43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249dcdbf_352ae8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-02-03T18:11:28Z",
+      "side": 1,
+      "message": "sure, I just wanted to fix this quickly and will add one in a separate change\nCurrent tests assert against the _output table only, I\u0027ll add a separate test for _event",
+      "parentUuid": "eb857e3c_e76a2256",
+      "revId": "b7eea7474b28ce085be6f9989ae032032b24ea43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
