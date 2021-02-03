@@ -271,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40689395_51a9eef7",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:30:24Z",
+      "side": 1,
+      "message": "Yeah, before it was actually relying on std::decay — it converted it to a pointer and printed the first value, which probably wasn\u0027t that good of an idea.\n\nYeah, I was considering adding support for fixed-size C-style arrays (apart from strings), but TBH I don\u0027t see much of a need there and I can always add it later if the need arises.",
+      "parentUuid": "87d6a807_faefeb0a",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d48dfa59_21ef06b3",
         "filename": "src/tracing/traced_value_unittest.cc",
         "patchSetId": 10
@@ -282,6 +300,24 @@
       "writtenOn": "2021-02-03T07:19:38Z",
       "side": 1,
       "message": "I\u0027d move this to the top of the file with the other anonymous namespace even if it disassociates the utility function from the test. My experience is folks tend to expect only one anonymous block.",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3bbb54_cf2f1050",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-03T20:30:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48dfa59_21ef06b3",
       "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
