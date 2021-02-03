@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e1fe1f_dffc2417",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T21:55:17Z",
+      "side": 1,
+      "message": "So, if I am reading the code correctly, today the registry has \"a contiguous array of 1 byte per category\". Also it\u0027s just one / harder to resize if you want to apppend other categories \nYou can quickly get to that on the c++ side because youu can know where the registry is, and can assume that all categories for that class can index a global + offset.\n\nBut if you put an API boundary on the middle, where you can dynamically add new categories:\n1. One state storage is not enough\n2. even if we made it larger and say \"We won\u0027t ever have \u003e 1000 categories\" (whcih is reasonable) the index cannot be static if sets-of-categories can be appended dynamically later.\n\n\u003e but instead couldn\u0027t we do what we do in C++:\n\nthe main problem is that the way we deal with the V8 case (i.e. two modules both wanting to use the tracing library independentyl) is:\n1. You need to define a new c++ namespace\n2. hence you get a different class instantiation, with its own registry and its own state_storage_\n3. This really works at compile time (because each client statically links its copy of the registry instance) but can\u0027t work across a .so bounday because becomes a runtime notion.\n\nThe only thing that can know about the category/set at compile time is the client code.\nIn essence I doon\u0027t know how to reconcile the notion of:\n1. A direct base+offset memory load for the category check, which requires both knowing the base address + the offset in it at compile time\n2. The fact that the whole set of categories can be known only at runtime (imagine dlopening later a .so which also depends on lib_perfetto_c.so and wants to use tracing)\n\nYou can\u0027t possibly pick upfront (at compile time) an offset within a global array (I think)\n\n\nMaybe instead, what we can do to preserve cache hotness is:\n\n1. The uint8_t[] array-of-enabled-flags is instantiated by the client (not by the library). Each module has its own instance.\n2. When registering the category list, each module passes the pointer to their array.\n3. We keep that in the category register. We\u0027ll do a double pointer chasing while enabling/disabling tracing, but that doesn\u0027t matter as it\u0027s not a fastpath.",
+      "parentUuid": "6f03e564_9af40b33",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1591794_90a219d6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-03T16:49:53Z",
       "side": 1,
       "message": "In C++ we do this by having a separate data source for each set of categories. Is there a reason we can\u0027t do that here? It seems like we need to do something like that anyway, because otherwise it\u0027ll be hard to avoid mixing category indices from different category sets. In other words, if both users of the sdk define \"cat1\", how do we tell them apart? In C++ the solution was namespacing, which we could achieve with macros for C too.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fbf500d_392b65a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T21:55:17Z",
+      "side": 1,
+      "message": "\u003e In C++ we do this by having a separate data source for each set of categories. Is there a reason we can\u0027t do that here?\n\nBecause that only works when everybody statically links their own sdk (hence their own data source instantiation)\n\n\u003e n other words, if both users of the sdk define \"cat1\", how do we tell them apart? \n\nIn my mind, we will have two registries, both will have cat1, and when enabling cat1, we will enable both (which is sort of what we doo today, just today we are limited to 1 data source \u003d 1 registry)\n\nMaybe the thing to change is too alow the per-data-source registry to be a \"list of registries\" instead? It shouldn\u0027t affect any fastpath (need to check) only the \"turn on, turn off\" slowpath logic I think.\n\n\u003e In C++ the solution was namespacing\n\nIt\u0027s not just namespacing, it\u0027s the fact that every module statically links its own instance of the data source machinery (which we can\u0027t do if that machinery is internal in the .so implementation, by definition there will be only one copy)",
+      "parentUuid": "f1591794_90a219d6",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b95de4c4_49e29c48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T21:55:17Z",
+      "side": 1,
+      "message": "yeah maybe let\u0027s try to play a bit with the \n\"the uint8_t state storage is not a property of the Registry (or any machinery that would stay inside the .so impl) but it\u0027s something that the client provides and passes to the register call\n\nIt would be, in the C API, as if we only statically link that array (that ABI surface is easier to maintain)",
+      "parentUuid": "697985de_c080ad82",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0b75fa2_e342bef4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-03T16:49:53Z",
       "side": 1,
       "message": "This is key, and we should think through the options here very carefully. I mainly want to find a way to do this without duplicating all the memory barrier logic and other complications from data_source.h on the C path.\n\nWith something like ctrace_track_event_add, would this work as the implementation (after we fix the constexpr-ness of category indices)?\n\n  void ctrace_track_event_add(const CategoryRegistry* registry,\n                              uint32_t cat_index,\n                              int32_t type,\n                              const char* name) {\n    PERFETTO_INTERNAL_TRACK_EVENT(\n        registry-\u003eGetCategory(cat_index),\n        perfetto::StaticString{name}, type);\n  }\n\nThe caller just needs to tell us somehow which set of categories they are working with and what\u0027s the index. The calling macro can also check the enabled pointer through the registry since they have the category index ready to go. WDYT?\n\nI\u0027m also thinking the _fmt version can be used to pass in debug annotations, but arbitrary proto fields I think we need something fancier. Maybe we could pass in pointers to custom serialization functions like with TracedValueV2 somehow? Those would need to be defined out-of-line to the actual trace point however.",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff803de_27773bd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T21:55:17Z",
+      "side": 1,
+      "message": "\u003e This is key, and we should think through the options here very carefully. I mainly want to find a way to do this without duplicating all the memory barrier logic and other complications from data_source.h on the C path.\n\nwe still need some if on the call side, otherwise we would do a call-through-plt all the time even when tracing is disabled (which is way more expensive than an if on the call side).\nI guess the option here are:\n1) The caller does a \"necessary but not sufficient\" non-barriererd check for the common case, but the called function does it again with the proper barriers. \n  Pro: not exposing the barrier complexity to the C side\n  Con: two branches (but imho it\u0027s fine, thinking twice)\n\n2) The calles does the barrier checks entirely on its side.\n Pro/Con: reversed\n\n\u003e \n\u003e With something like ctrace_track_event_add, would this work as the implementation (after we fix the constexpr-ness of category indices)?\n\u003e \n\u003e   void ctrace_track_event_add(const CategoryRegistry* registry,\n\u003e                               uint32_t cat_index,\n\u003e                               int32_t type,\n\u003e                               const char* name) {\n\u003e     PERFETTO_INTERNAL_TRACK_EVENT(\n\u003e         registry-\u003eGetCategory(cat_index),\n\u003e         perfetto::StaticString{name}, type);\n\u003e   }\n\u003e \n\u003e The caller just needs to tell us somehow which set of categories they are working with and what\u0027s the index. The calling macro can also check the enabled pointer through the registry since they have the category index ready to go. WDYT?\n\nSo, this works (and I agree it\u0027s nicer / exposes less problems) for the simple case.\nBut then I am not sure how the \"I want to fill my own object\" will work. We need too be able to write it into two different chunks of the SMB (assuming concurrent two sessions).\nIn c++ that\u0027s elegantly solved with a lambda, but here i don\u0027t see a good alternative\n\n\u003e I\u0027m also thinking the _fmt version can be used to pass in debug annotations, but arbitrary proto fields I think we need something fancier. Maybe we could pass in pointers to custom serialization functions like with TracedValueV2 somehow? Those would need to be defined out-of-line to the actual trace point however.\n\nYeah but we need N chunks one for each tracing session.\n\n\nMmaybe what we can do, proposal 2:\n\n1. The caller does only a non-barrier check without caring about how many instances are active (i.e. just \"is this category on at least once?\"?)\n2. If the non-barriered branch passes, the called code does the 2nd barrier check. This code also works out how many instances.\n3. If there are N sessions, the called API code returns a value that signals \"you need to call this again, don\u0027t ask me why, trust me, i know what I am doing\"\n\nso the call-site, behind the macro expansion, would look like:\n\nif (g_categories[index] !\u003d 0) {\n  for (int opaque_token \u003d 0; opaque_token !\u003d -1;) {\n    ctrace_track_event_add(..., \u0026opaque_token)\n  }\n}\n\nwhere opaque_token will be set by the called api to keep track on how many other calls need to be made (a bit like the seedp arg you pass to rand_r) and set to -1 when finished (internalyl the impl will shift-rotate the bits of active instances, doing the right barriers without exposing to the caller).\n\nwdyt?",
+      "parentUuid": "d0b75fa2_e342bef4",
       "range": {
         "startLine": 51,
         "startChar": 50,
@@ -211,6 +307,30 @@
       "writtenOn": "2021-02-03T16:49:53Z",
       "side": 1,
       "message": "Another pattern I\u0027ve seen is having the first field be sizeof(struct_type), for example here in Flutter: https://github.com/flutter/engine/blob/master/shell/platform/embedder/embedder.h \n\nThat\u0027s nice since it also catches (some) issues with aligment and padding. (Interestingly they use size_t despite the 32/64 bit issues you mentioned.)",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa2c82d_bf8e0940",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T21:55:17Z",
+      "side": 1,
+      "message": "yeah thought that. the only thing is that you need to pass the sizof every struct (this, the category and anything else we use). (fine by me)",
+      "parentUuid": "9c4b0f89_da9b26f7",
       "range": {
         "startLine": 64,
         "startChar": 11,
