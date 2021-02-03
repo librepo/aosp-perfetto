@@ -58,15 +58,12 @@ class DumpState {
 
   void WriteAllocation(const HeapTracker::CallstackAllocations& alloc,
                        bool dump_at_max_mode);
-  void DumpCallstacks(GlobalCallstackTrie* callsites);
+  void DumpCallstacks(
+      pid_t process_id,
+      const std::map<InternID, MappingInstance> mapping_instances,
+      GlobalCallstackTrie* callsites);
 
  private:
-  void WriteMap(const Interned<Mapping> map);
-  void WriteFrame(const Interned<Frame> frame);
-  void WriteBuildIDString(const Interned<std::string>& str);
-  void WriteMappingPathString(const Interned<std::string>& str);
-  void WriteFunctionNameString(const Interned<std::string>& str);
-
   void MakeTracePacket() {
     last_written_ = trace_writer_->written();
 
