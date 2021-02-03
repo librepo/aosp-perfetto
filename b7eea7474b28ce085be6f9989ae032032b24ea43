@@ -69,6 +69,24 @@
       "message": "Ack SGTM.",
       "revId": "b7eea7474b28ce085be6f9989ae032032b24ea43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a824ffe_b81d921a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-02-03T18:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc331058_33bc26e1",
+      "revId": "b7eea7474b28ce085be6f9989ae032032b24ea43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
