@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba404071_96a1a5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "Nice!  Mostly got a few nits this time.\n\nThe main overall OCD nit is we seem to randomly do template \u003ctypename T\u003e and template \u003cclass T\u003e... if possible, can we pick one any normalize?",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86b5f02_d6f35e57",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "hmm... maybe rename is size_knowable?  Or is_safe_for_sfinae?\n\nI used the term opaque, but I really meant incomplete. And I\u0027m actually not quite sure what the rules are for unsized arrays in sfinae....",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309cdad5_34238d17",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "s/opaque/incomplete/ is probably more accurate. sorry about that.",
+      "range": {
+        "startLine": 332,
+        "startChar": 45,
+        "endLine": 332,
+        "endChar": 46
+      },
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2294b06b_53041f67",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "Why the (\u0026)?  I would have expected Using Yes \u003d char[1];",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d68496_5eb425ec",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "Oh hah...I mean just doing\n\nstatic No check(...);\n\nAnd I think you just do `sizeof(check(0))` and type inference takes over, first creating the overload set for check(), and then attempting to instantiate the template...and only on failure defaulting the vararg No check(...).",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3021815_0aeb7fc1",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "\"the support in nested struct\" \u003c-- I can\u0027t quite parse what you mean by this. Can you try rewording?",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ec32b3_e7697049",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "most of the place uses typename... can we keep consistent in the new code at least?  (the OCD me would want to fix all the files in a different CL)",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d6a807_faefeb0a",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "my brain is fried on this... I didn\u0027t expect your change to have inverted the support for int[].  Why is this flipped to NOT_SUPPORTED now?\n\nOr I guess, what was was the behavior previously on int[]?  Without a size... what happened?\n\nNote, you could actually do a\n\ntemplate \u003ctypename T, size_t N\u003e\nstruct TraceFormatTraits\u003cT[N]\u003e {\n  inline static void AsTracedValueInto(TracedValue context,\n                                       const char value[N]) {\n    auto array \u003d std::move(context).WriteArray();\n    for (size_t i\u003d0; i \u003c N, i++) {\n      array_scope.Append(value[i]);\n    }\n  }\n};\n\n...I think...\n\n*update*: oh, I see the later comment saying you explicitly removed support. Leaving this here anyways cause I already wrote it. The behavior change makes sense now.",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48dfa59_21ef06b3",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T07:19:38Z",
+      "side": 1,
+      "message": "I\u0027d move this to the top of the file with the other anonymous namespace even if it disassociates the utility function from the test. My experience is folks tend to expect only one anonymous block.",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
