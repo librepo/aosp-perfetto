@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5ae0fb_76d94d5c",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-03T18:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc896e6c_538bbc45",
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e30be5e9_6df767f6",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819e907c_23b35f71",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-03T18:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30be5e9_6df767f6",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79a61a92_fa9c2565",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-02-03T18:03:37Z",
       "side": 1,
       "message": "nit: you don\u0027t need div here",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5129ca_8566ee26",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-03T18:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a61a92_fa9c2565",
       "range": {
         "startLine": 117,
         "startChar": 11,
