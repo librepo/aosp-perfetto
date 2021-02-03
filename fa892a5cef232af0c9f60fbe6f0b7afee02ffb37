@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a538e4_a3f0bcb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T21:20:18Z",
+      "side": 1,
+      "message": "2 nits but this looks good!",
+      "revId": "fa892a5cef232af0c9f60fbe6f0b7afee02ffb37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ecde55_d9501bce",
+        "filename": "include/perfetto/tracing/traced_value_forward.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T21:20:18Z",
+      "side": 1,
+      "message": "nit: typename :)",
+      "revId": "fa892a5cef232af0c9f60fbe6f0b7afee02ffb37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

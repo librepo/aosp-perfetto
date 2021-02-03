@@ -137,6 +137,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cfbc76a_e847168b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T21:20:18Z",
+      "side": 1,
+      "message": "oh right.  The pattern I\u0027m used to is\n\ntemplate \u003ctypename T\u003e\nstruct sfinae_me {\n private:\n  using Yes \u003d char[1];\n  using No \u003d char[2];\n  template \u003ctypename U\u003e\n  static Yes\u0026 check(check_write_support_t\u003cU, int\u003e);\n  template \u003ctypename U\u003e\n  static No\u0026 check(...);\n\n public:\n  static constexpr bool value \u003d sizeof(Yes) \u003d\u003d sizeof(check\u003cT\u003e(0));\n};\n\nso that\u0027s what going through my head but yours works too.",
+      "parentUuid": "2c62b22a_db0f650b",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf830eb1_3a9c5713",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T21:20:18Z",
+      "side": 1,
+      "message": "The template arity can be back to just 1 now",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65d68496_5eb425ec",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 10
@@ -283,6 +318,24 @@
       "side": 1,
       "message": "Yeah, before it was actually relying on std::decay — it converted it to a pointer and printed the first value, which probably wasn\u0027t that good of an idea.\n\nYeah, I was considering adding support for fixed-size C-style arrays (apart from strings), but TBH I don\u0027t see much of a need there and I can always add it later if the need arises.",
       "parentUuid": "87d6a807_faefeb0a",
+      "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b90aff8_395ab45f",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-03T21:20:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40689395_51a9eef7",
       "revId": "c13d02046e9adba6c5042591650d2eff93344f2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
