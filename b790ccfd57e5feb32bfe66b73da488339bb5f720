@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf13677_a87fc3b4",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T15:42:00Z",
+      "side": 1,
+      "message": "I was thinking about this too. Unfortunately the alternative of keeping around both int and double counters through the entire pipeline got pretty messy, and since in the end all the counters end up being doubles anyway it didn\u0027t seem worth the complexity.",
+      "parentUuid": "73646960_dd1a9493",
+      "range": {
+        "startLine": 540,
+        "startChar": 40,
+        "endLine": 540,
+        "endChar": 51
+      },
+      "revId": "b790ccfd57e5feb32bfe66b73da488339bb5f720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a12bbf_64ba98e8",
