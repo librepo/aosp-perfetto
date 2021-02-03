@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acbdcdf_3dd0ce89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-03T15:50:02Z",
+      "side": 1,
+      "message": "LGTM % nit - this is a lot nicer than before now thanks!",
+      "revId": "01e7629497c0dbb8a9cd5429704227c55d343bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9c905a_e1ed5501",
+        "filename": "src/trace_processor/importers/proto/track_event_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-03T15:50:02Z",
+      "side": 1,
+      "message": "nit: here and below: these should be DLOGs to keep consitency with previous code. ELOG is too spammy.",
+      "range": {
+        "startLine": 333,
+        "startChar": 21,
+        "endLine": 334,
+        "endChar": 44
+      },
+      "revId": "01e7629497c0dbb8a9cd5429704227c55d343bea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
