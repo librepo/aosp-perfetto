@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8043bc_2b03f15a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-03T18:52:19Z",
+      "side": 1,
+      "message": "Can you think of any downsides to mapping mark events to instants like this? Turns out some TBMv2 metrics rely on these.",
+      "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
