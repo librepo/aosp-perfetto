@@ -16,6 +16,80 @@
       "message": "PTAL thanks!",
       "revId": "04eaf0b28fc7c454ab532cc9b0718301c50712d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a73aca1_ce2d58cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T16:38:51Z",
+      "side": 1,
+      "message": "LGTM with some comments assuming there is no alternative.\nMy main quesition is: can\u0027t you just rename the executable as trace_processor_shell.so and put in your jni library? that will have the main entyr point implicitly exported (i.e. an exe is also a valid .so).\nIf it doesn\u0027t work this LGTM.\n\nLalit: can you check that the size of trace_processor_shell before and after is roughly equal? Just wondering if the static wrapping interferes with the strip: logic ccross added not too long ago.",
+      "revId": "04eaf0b28fc7c454ab532cc9b0718301c50712d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e4d03b_2572bb40",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T16:38:51Z",
+      "side": 1,
+      "message": "this is unnecessary now (you can also remove from the allowlist)",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 31
+      },
+      "revId": "04eaf0b28fc7c454ab532cc9b0718301c50712d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fbe5fe_b4e415b1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T16:38:51Z",
+      "side": 1,
+      "message": "add a comment saying: the main() is in trace_processor_shell_main.cc (See comments on the GN file for the rationale)",
+      "revId": "04eaf0b28fc7c454ab532cc9b0718301c50712d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d731f23d_e97b640c",
+        "filename": "src/trace_processor/trace_processor_shell_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-03T16:38:51Z",
+      "side": 1,
+      "message": "// This is to decouple the executable trace_processor_shell target from the trace_processor_shell_lib which is used by some Android testing apk, which wrap it in a JNI library.",
+      "revId": "04eaf0b28fc7c454ab532cc9b0718301c50712d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
