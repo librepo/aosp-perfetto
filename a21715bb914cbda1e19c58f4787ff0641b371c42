@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce51c78_677693e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-03T18:03:37Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc896e6c_538bbc45",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-03T18:03:37Z",
+      "side": 1,
+      "message": "nit: Could you put the\n\n// +-------------------------------------------------------------+\n// | Toggle: blah blah         \n// +-------------------------------------------------------------+\n\ncomment since someone has done it for the others.",
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30be5e9_6df767f6",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-03T18:03:37Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need div here",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 12
+      },
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a61a92_fa9c2565",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-03T18:03:37Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need div here",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "a21715bb914cbda1e19c58f4787ff0641b371c42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
