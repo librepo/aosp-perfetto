@@ -27,25 +27,6 @@ using ::perfetto::protos::pbzero::ProfilePacket;
 uint32_t kPacketSizeThreshold = 400000;
 }  // namespace
 
-void DumpState::WriteMap(const Interned<Mapping> map) {
-  intern_state_->WriteMap(map, GetCurrentInternedData());
-}
-
-void DumpState::WriteFrame(Interned<Frame> frame) {
-  intern_state_->WriteFrame(frame, GetCurrentInternedData());
-}
-
-void DumpState::WriteBuildIDString(const Interned<std::string>& str) {
-  intern_state_->WriteBuildIDString(str, GetCurrentInternedData());
-}
-
-void DumpState::WriteMappingPathString(const Interned<std::string>& str) {
-  intern_state_->WriteMappingPathString(str, GetCurrentInternedData());
-}
-
-void DumpState::WriteFunctionNameString(const Interned<std::string>& str) {
-  intern_state_->WriteFunctionNameString(str, GetCurrentInternedData());
-}
 
 void DumpState::WriteAllocation(const HeapTracker::CallstackAllocations& alloc,
                                 bool dump_at_max_mode) {
@@ -68,7 +49,10 @@ void DumpState::WriteAllocation(const HeapTracker::CallstackAllocations& alloc,
   }
 }
 
-void DumpState::DumpCallstacks(GlobalCallstackTrie* callsites) {
+void DumpState::DumpCallstacks(
+    pid_t process_id,
+    const std::map<InternID, MappingInstance> mapping_instances,
+    GlobalCallstackTrie* callsites) {
   // We need a way to signal to consumers when they have fully consumed the
   // InternedData they need to understand the sequence of continued
   // ProfilePackets. The way we do that is to mark the last ProfilePacket as
@@ -80,7 +64,8 @@ void DumpState::DumpCallstacks(GlobalCallstackTrie* callsites) {
   if (current_trace_packet_)
     current_profile_packet_->set_continued(true);
   for (GlobalCallstackTrie::Node* node : callstacks_to_dump_) {
-    intern_state_->WriteCallstack(node, callsites, GetCurrentInternedData());
+    intern_state_->WriteCallstack(process_id, mapping_instances, node,
+                                  callsites, GetCurrentInternedData());
   }
   MakeProfilePacket();
 }
