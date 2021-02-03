@@ -13,6 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+#include "perfetto/trace_processor/trace_processor_shell.h"
+
 #include <errno.h>
 #include <fcntl.h>
 #include <inttypes.h>
@@ -1044,7 +1047,7 @@ util::Status StartInteractiveShell(uint32_t column_width) {
   return util::OkStatus();
 }
 
-util::Status TraceProcessorMain(int argc, char** argv) {
+util::Status TraceProcessorShellMainInternal(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
   Config config;
@@ -1128,14 +1131,14 @@ util::Status TraceProcessorMain(int argc, char** argv) {
 
 }  // namespace
 
-}  // namespace trace_processor
-}  // namespace perfetto
-
-int main(int argc, char** argv) {
-  auto status = perfetto::trace_processor::TraceProcessorMain(argc, argv);
+int TraceProcessorShellMain(int argc, char** argv) {
+  auto status = TraceProcessorShellMainInternal(argc, argv);
   if (!status.ok()) {
     PERFETTO_ELOG("%s", status.c_message());
     return 1;
   }
   return 0;
 }
+
+}  // namespace trace_processor
+}  // namespace perfetto

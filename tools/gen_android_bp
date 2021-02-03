@@ -66,6 +66,7 @@ default_targets = [
     '//src/traced/probes:traced_probes',
     '//src/traced/service:traced',
     '//src/trace_processor:trace_processor_shell',
+    '//src/trace_processor:trace_processor_shell_lib',
     '//test/cts:perfetto_cts_deps',
     '//test/cts:perfetto_cts_jni_deps',
     '//test:perfetto_gtest_logcat_printer',
@@ -96,6 +97,7 @@ target_host_supported = [
     '//:libperfetto',
     '//protos/perfetto/trace:perfetto_trace_protos',
     '//src/trace_processor:trace_processor_shell',
+    '//src/trace_processor:trace_processor_shell_lib',
 ]
 
 # All module names are prefixed with this string to avoid collisions.

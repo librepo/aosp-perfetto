@@ -192,6 +192,7 @@ group("gtest_main") {
 protobuf_full_deps_allowlist = [
   "../src/ipc/protoc_plugin:*",
   "../src/protozero/protoc_plugin:*",
+  "../src/trace_processor:trace_processor_shell_lib",
   "../src/trace_processor:trace_processor_shell",
   "../tools/*",
 ]

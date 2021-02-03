@@ -214,12 +214,12 @@ source_set("storage_full") {
     "importers/proto/android_probes_parser.h",
     "importers/proto/android_probes_tracker.cc",
     "importers/proto/android_probes_tracker.h",
+    "importers/proto/frame_timeline_event_parser.cc",
+    "importers/proto/frame_timeline_event_parser.h",
     "importers/proto/gpu_event_parser.cc",
     "importers/proto/gpu_event_parser.h",
     "importers/proto/graphics_event_module.cc",
     "importers/proto/graphics_event_module.h",
-    "importers/proto/frame_timeline_event_parser.cc",
-    "importers/proto/frame_timeline_event_parser.h",
     "importers/proto/graphics_frame_event_parser.cc",
     "importers/proto/graphics_frame_event_parser.h",
     "importers/proto/heap_graph_module.cc",
@@ -344,11 +344,14 @@ if (enable_perfetto_trace_processor_sqlite) {
     }
   }
 
-  executable("trace_processor_shell") {
+  # This is a static library for Android.bp purposes where Android
+  # embedders use shell-as-a-library.
+  static_library("trace_processor_shell_lib") {
     deps = [
       ":lib",
       "../../gn:default_deps",
       "../../gn:protobuf_full",
+      "../../include/perfetto/trace_processor:trace_processor_shell",
       "../../src/profiling:deobfuscator",
       "../../src/profiling/symbolizer",
       "../../src/profiling/symbolizer:symbolize_database",
@@ -367,6 +370,16 @@ if (enable_perfetto_trace_processor_sqlite) {
       "util/proto_to_json.cc",
       "util/proto_to_json.h",
     ]
+  }
+
+  executable("trace_processor_shell") {
+    deps = [
+      ":trace_processor_shell_lib",
+      "../../gn:default_deps",
+      "../../gn:protobuf_full",
+      "../../include/perfetto/trace_processor:trace_processor_shell",
+    ]
+    sources = [ "trace_processor_shell_main.cc" ]
   }
 }  # if (enable_perfetto_trace_processor_sqlite)
 
