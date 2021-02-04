@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0f7384_762873ad",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "what a cliffhanger 😊",
+      "parentUuid": "c8ece48b_77ead6b4",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9a9ff0_7a4fd676",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-04T15:36:00Z",
       "side": 1,
       "message": "nit: is this necessary? Can\u0027t we leave it to the per-field destruction?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04224294_35b682ec",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "true, not neccessary anymore.",
+      "parentUuid": "0d9a9ff0_7a4fd676",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d544d212_2b87ee40",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "tbh that\u0027s not a big deal imhob ecause in the worst case, leaves open a ftrace session with a predictable set of events, which is always 4KB. \non the main instance it\u0027s more unpredictable, this should be fine. also because the respawn would immediately re-start it anyways.",
+      "parentUuid": "6ead2771_d3260ad0",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e4aa196_0f55c9ce",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-02-04T15:10:30Z",
       "side": 1,
       "message": "I think this is fine since task_runner doesn\u0027t \u0027queue\u0027 fd watches, e.g. the following situation is impossible:\n\nInit()\n-\u003e ArmFtraceFDWatches()\n\n[events happen on two fds]\n\nOnFtracePipeWakeup() [first fd]\n-\u003e ActivateTrigger()\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nOnFtracePipeWakeup() [second fd]\n-\u003e // no activate trigger due to timeout\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nSince the once the first DisarmFtraceFDWatches we ignore the second wakeup, but it might be worth leaving a note to that effect since it\u0027s a bit subtle .",
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea2ad60_a3cedd4e",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "oh I didn\u0027t think to this well spotted.\n\nIt makes me quite nervous relying on this. I added a if (!fd_watches_armed_) return which should prevent this (can you plz check I am not holding something else wrong?)",
+      "parentUuid": "6e4aa196_0f55c9ce",
       "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -151,6 +241,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08b0f32_e25a6673",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "seems similar to hector\u0027s comment (see my replu).\nI think this can be avoided anyways, without relying on the fd watch behavior, by earlying out if fd_watches_armed_ \u003d\u003d false, which means that another task got there first.\nThis should avoid staggering.",
+      "parentUuid": "9e458771_92cbff35",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b79c5e24_24cad172",
@@ -187,6 +301,30 @@
       "writtenOn": "2021-02-04T15:36:00Z",
       "side": 1,
       "message": "readability: the name of both the type and field is confusing, this is not a thread object (the names, and even the comment above, imply that this is a std::thread or similar). Instead, this is the thread-bound state.\n\nArbitrary suggestion: RunnerThreadData/WorkThreadData thread_data_?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fec0fe2_2969dfbd",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T19:41:35Z",
+      "side": 1,
+      "message": "ack, I didn\u0027t like them either but coulnd\u0027t figure out a better name.\nhow about Worker ?",
+      "parentUuid": "aeef0446_2e10a8c9",
       "range": {
         "startLine": 62,
         "startChar": 2,
