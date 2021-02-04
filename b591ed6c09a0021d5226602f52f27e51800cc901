@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d649ced_0100f779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T19:04:24Z",
+      "side": 1,
+      "message": "lgtm, thanks for cleaning this up!",
+      "revId": "b591ed6c09a0021d5226602f52f27e51800cc901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5296583a_7ea41608",
+        "filename": "test/test_helper.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T19:04:24Z",
+      "side": 1,
+      "message": "nit: could we use another separator that doesn\u0027t look like it\u0027s part of a path?",
+      "range": {
+        "startLine": 83,
+        "startChar": 54,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "b591ed6c09a0021d5226602f52f27e51800cc901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
