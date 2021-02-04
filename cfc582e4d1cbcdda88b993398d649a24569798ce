@@ -16,6 +16,69 @@
       "message": "PTAL\nI am stll not sure what the root cause is, but this should mitigate it.",
       "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ece48b_77ead6b4",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T15:10:30Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4aa196_0f55c9ce",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T15:10:30Z",
+      "side": 1,
+      "message": "I think this is fine since task_runner doesn\u0027t \u0027queue\u0027 fd watches, e.g. the following situation is impossible:\n\nInit()\n-\u003e ArmFtraceFDWatches()\n\n[events happen on two fds]\n\nOnFtracePipeWakeup() [first fd]\n-\u003e ActivateTrigger()\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nOnFtracePipeWakeup() [second fd]\n-\u003e // no activate trigger due to timeout\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nSince the once the first DisarmFtraceFDWatches we ignore the second wakeup, but it might be worth leaving a note to that effect since it\u0027s a bit subtle .",
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79c5e24_24cad172",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T15:10:30Z",
+      "side": 1,
+      "message": "nite:",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
