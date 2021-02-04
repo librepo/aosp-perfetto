@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff6e22d_ab91165e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T20:21:33Z",
+      "side": 1,
+      "message": "lgtm w/ one comment",
+      "revId": "e81c8717000e6d4bebd46171c6903ff39c6d9b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027a0f8c_b4f8994c",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T20:21:33Z",
+      "side": 1,
+      "message": "I guess you could ftrace_procfs_-\u003eSetCpuBufferSizeInPages(0); here also to free up the 8 pages but since this will run ~all the time it won\u0027t make much difference in practice.",
+      "revId": "e81c8717000e6d4bebd46171c6903ff39c6d9b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
