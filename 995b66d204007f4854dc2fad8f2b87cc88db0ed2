@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f571f6e_4bee36ca",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T15:14:18Z",
+      "side": 1,
+      "message": "nit: reflow",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d244bcbe_ff691644",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T15:14:18Z",
+      "side": 1,
+      "message": "const T*",
+      "range": {
+        "startLine": 384,
+        "startChar": 63,
+        "endLine": 384,
+        "endChar": 64
+      },
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -220,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e32cd116_d0f9fbae",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T15:14:18Z",
+      "side": 1,
+      "message": "I see -- having this as a convenience for avoiding null checks seems like a useful thing. Still, I think the parameter should be a const pointer so you can log const values with this too.",
+      "parentUuid": "c9ec5832_d1146f10",
+      "range": {
+        "startLine": 366,
+        "startChar": 59,
+        "endLine": 366,
+        "endChar": 60
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9db8e13c_1c573f84",
         "filename": "tools/test_gen_amalgamated.py",
         "patchSetId": 10
@@ -255,6 +279,30 @@
       "side": 1,
       "message": "Because `format` doesn\u0027t work with %s (and when I hit this, it just printed \u0027Command: %s failed: %s\u0027, which wasn\u0027t particularly helpful :) )\n\nAlso % still works in python3, but if you want, I can convert it to \"Command: {0} failed: {1}\".format.",
       "parentUuid": "9db8e13c_1c573f84",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "56f11c912503b603c8ff039eae3ef729efbec808",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ea3c30_2bd3aab0",
+        "filename": "tools/test_gen_amalgamated.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T15:14:18Z",
+      "side": 1,
+      "message": "Ah, % lgtm then!",
+      "parentUuid": "b421e215_43aefdb9",
       "range": {
         "startLine": 46,
         "startChar": 43,
