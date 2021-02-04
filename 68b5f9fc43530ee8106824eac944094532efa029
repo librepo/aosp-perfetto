@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad15997_188342d7",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-04T17:54:47Z",
+      "side": 1,
+      "message": "I\u0027m on the fence if this is easier then a text proto :)\n\nBut I suspect people will find it easier to just add their own slice to test things with this so seems neat. I\u0027ve never know you could make traces like this. Cool.",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c474bf09_0db843d1",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-04T17:54:47Z",
+      "side": 1,
+      "message": "Maybe wrap these slices in a comment here and then a comment when the flow ends.\n\nSomething like.\n\n# The slices below will block this \"not janky\" scroll update 1.\n\ntrace.add_track_event_slice...\n\n# This ends the blocking slices of \"not janky\" scroll update 1.\ntrace.add_latency_info_flow(...);",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39c0730_43dd9e27",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-04T17:54:47Z",
+      "side": 1,
+      "message": "Maybe add a comment similar to above. These are events that will \"block\" janky update 2?",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51fe78a5_84d0cc77",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-04T17:54:47Z",
+      "side": 1,
+      "message": "Same here so its easy to find it in future.",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

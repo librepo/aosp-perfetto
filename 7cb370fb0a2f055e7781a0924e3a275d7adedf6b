@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef0625a_30e0bc98",
+        "filename": "test/synth_common.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-04T17:54:47Z",
+      "side": 0,
+      "message": "Intended deletion?",
+      "revId": "7cb370fb0a2f055e7781a0924e3a275d7adedf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
