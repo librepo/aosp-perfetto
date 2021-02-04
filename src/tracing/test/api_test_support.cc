@@ -35,7 +35,8 @@ namespace {
 
 class InProcessSystemService {
  public:
-  InProcessSystemService() : test_helper_(&task_runner_) {
+  InProcessSystemService()
+      : test_helper_(&task_runner_, TestHelper::Mode::kStartDaemons) {
     test_helper_.StartService();
   }
 
