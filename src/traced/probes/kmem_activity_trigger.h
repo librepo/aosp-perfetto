@@ -18,12 +18,12 @@
 #define SRC_TRACED_PROBES_KMEM_ACTIVITY_TRIGGER_H_
 
 #include <memory>
-#include <string>
 #include <vector>
 
-#include "perfetto/base/time.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_task_runner.h"
+#include "perfetto/ext/base/weak_ptr.h"
+#include "perfetto/ext/base/thread_checker.h"
 
 namespace perfetto {
 
@@ -36,11 +36,20 @@ class KmemActivityTriggerThread {
 
  private:
   void InitializeOnThread();
+  void ArmFtraceFDWatches();
+  void DisarmFtraceFDWatches();
+  void OnFtracePipeWakeup(size_t cpu);
 
   base::ThreadTaskRunner thread_;
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
   std::vector<base::ScopedFile> trace_pipe_fds_;
-  base::TimeSeconds last_trigger_time_{0};
+  int64_t last_trigger_time_ms_ = 0;
+  size_t num_cpus_ = 0;
+  bool fd_watches_armed_ = false;
+
+  // Keep last.
+  base::WeakPtrFactory<KmemActivityTriggerThread> weak_ptr_factory_;
+  PERFETTO_THREAD_CHECKER(thread_checker_)
 };
 
 }  // namespace perfetto

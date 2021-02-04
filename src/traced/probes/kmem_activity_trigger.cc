@@ -18,18 +18,44 @@
 
 #include <unistd.h>
 
+#include "perfetto/base/time.h"
 #include "src/traced/probes/ftrace/ftrace_procfs.h"
 #include "src/traced/probes/probes_producer.h"
 
 namespace perfetto {
 
 namespace {
-constexpr base::TimeSeconds kTriggerInterval{60};  // 1 min
+constexpr uint32_t kTriggerIntervalMs = 1 * 1000;  // 1 min   TODO DNS
 constexpr size_t kPerCpuTraceBufferSizeInPages = 1;
 constexpr char kTriggerName[] = "kmem_activity";
+
 }  // namespace
 
+// This is called by
+KmemActivityTriggerThread::KmemActivityTriggerThread()
+    : thread_(base::ThreadTaskRunner::CreateAndStart()),
+      weak_ptr_factory_(this) {
+  PERFETTO_DETACH_FROM_THREAD(thread_checker_);
+  thread_.PostTask([this]() { InitializeOnThread(); });
+}
+
+KmemActivityTriggerThread::~KmemActivityTriggerThread() {
+  thread_.PostTask([this]() {
+    PERFETTO_DCHECK_THREAD(thread_checker_);
+    ftrace_procfs_->DisableTracing();
+    ftrace_procfs_->ClearTrace();
+    DisarmFtraceFDWatches();
+    trace_pipe_fds_.clear();
+    thread_.get()->Quit();
+  });
+  PERFETTO_DETACH_FROM_THREAD(thread_checker_);
+  // The rest of the dtor will implicitly join |thread_|.
+}
+
 void KmemActivityTriggerThread::InitializeOnThread() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);  // Rebind the thread checker.
+  weak_ptr_factory_.Reset(this);
+
   ftrace_procfs_ =
       FtraceProcfs::CreateGuessingMountPoint("instances/mm_events/");
   if (!ftrace_procfs_) {
@@ -50,50 +76,80 @@ void KmemActivityTriggerThread::InitializeOnThread() {
 
   ftrace_procfs_->EnableTracing();
 
-  size_t num_cpus = ftrace_procfs_->NumberOfCpus();
-  for (size_t cpu = 0; cpu < num_cpus; cpu++) {
+  num_cpus_ = ftrace_procfs_->NumberOfCpus();
+  for (size_t cpu = 0; cpu < num_cpus_; cpu++) {
     trace_pipe_fds_.emplace_back(ftrace_procfs_->OpenPipeForCpu(cpu));
-
     if (!trace_pipe_fds_.back()) {
       PERFETTO_PLOG("Failed to open trace_pipe_raw for cpu %zu", cpu);
-      trace_pipe_fds_.pop_back();
-      continue;
+      // Deliberately keeping this into the |trace_pipe_fds_| array so there is
+      // a 1:1 mapping between CPU number and index in the array.
     }
+  }
 
-    int watch_fd = trace_pipe_fds_.back().get();
-    thread_.AddFileDescriptorWatch(watch_fd, [this, cpu]() {
-      base::TimeSeconds now = base::GetBootTimeS();
-      base::TimeSeconds elapsed = std::chrono::duration_cast<base::TimeSeconds>(
-          now - last_trigger_time_);
-      ProbesProducer* probes_producer = ProbesProducer::GetInstance();
-      if (probes_producer &&
-          (elapsed > kTriggerInterval || last_trigger_time_.count() == 0)) {
-        probes_producer->ActivateTrigger(kTriggerName);
-        last_trigger_time_ = now;
-      }
-      ftrace_procfs_->ClearPerCpuTrace(cpu);
+  ArmFtraceFDWatches();
+}
+
+void KmemActivityTriggerThread::ArmFtraceFDWatches() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  if (fd_watches_armed_)
+    return;
+  fd_watches_armed_ = true;
+  PERFETTO_DLOG("Arming kmem fd watches");  // DNS
+  for (size_t cpu = 0; cpu < trace_pipe_fds_.size(); cpu++) {
+    const auto& scoped_fd = trace_pipe_fds_[cpu];
+    if (!scoped_fd)
+      continue;  // Can happen if the initial open() failed (CPU hotplug).
+    ftrace_procfs_->ClearPerCpuTrace(cpu);
+    thread_.AddFileDescriptorWatch(scoped_fd.get(), [weak_this, cpu] {
+      if (weak_this)
+        weak_this->OnFtracePipeWakeup(cpu);
     });
   }
 }
 
-KmemActivityTriggerThread::KmemActivityTriggerThread()
-    : thread_(base::ThreadTaskRunner::CreateAndStart()) {
-  thread_.PostTask([this]() { InitializeOnThread(); });
+void KmemActivityTriggerThread::DisarmFtraceFDWatches() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (!fd_watches_armed_)
+    return;
+  PERFETTO_DLOG("Disarming kmem fd watches");  // DNS
+  fd_watches_armed_ = false;
+  for (const base::ScopedFile& fd : trace_pipe_fds_) {
+    if (fd)
+      thread_.RemoveFileDescriptorWatch(fd.get());
+  }
 }
 
-KmemActivityTriggerThread::~KmemActivityTriggerThread() {
-  thread_.PostTask([this]() {
-    ftrace_procfs_->DisableTracing();
-    ftrace_procfs_->ClearTrace();
+void KmemActivityTriggerThread::OnFtracePipeWakeup(size_t cpu) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  ftrace_procfs_->ClearPerCpuTrace(cpu);
+  int64_t now_ms = base::GetBootTimeNs().count() / 1000000;
 
-    for (const base::ScopedFile& fd : trace_pipe_fds_) {
-      thread_.RemoveFileDescriptorWatch(fd.get());
-    }
+  PERFETTO_DLOG("kmem wakeup on cpu %zu", cpu);  // DNS
 
-    trace_pipe_fds_.clear();
+  // This time check is needed to prevent that if N CPUs wake up we issue
+  // N triggers back-to-back.
+  if (now_ms - last_trigger_time_ms_ > kTriggerIntervalMs) {
+    last_trigger_time_ms_ = now_ms;
+    ProbesProducer* probes_producer = ProbesProducer::GetInstance();
+    PERFETTO_DLOG("kmem triggering");  // DNS
+    if (probes_producer)
+      probes_producer->ActivateTrigger(kTriggerName);
+  }
 
-    thread_.get()->Quit();
-  });
+  // Once a ftrace pipe wakes up, disarm the poll() and re-enable only after
+  // kTriggerIntervalMs. This is to avoid spinning on the pipes if there is too
+  // much ftrace activity (b/178929757).
+
+  DisarmFtraceFDWatches();
+
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  thread_.PostDelayedTask(
+      [weak_this] {
+        if (weak_this)
+          weak_this->ArmFtraceFDWatches();
+      },
+      kTriggerIntervalMs);
 }
 
 }  // namespace perfetto
