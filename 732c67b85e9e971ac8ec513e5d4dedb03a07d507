@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f8b5b6_1fc37e37",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-04T13:41:36Z",
+      "side": 1,
+      "message": "SQLite is pretty lax in this area so it\u0027s likely it wouold do the right thing but it\u0027s not guaranteed. I\u0027d ether do what Primiano suggested or just group by the two other fields as well.",
+      "parentUuid": "819d0983_b29dff53",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 28
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cde4021_4b56e83c",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 1
@@ -139,6 +163,52 @@
         "startChar": 6,
         "endLine": 120,
         "endChar": 7
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faef12f_bc3ecb8f",
+        "filename": "ui/src/tracks/expected_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-04T13:41:36Z",
+      "side": 1,
+      "message": "There seems to be a lot of overlap at the controller level between expected and actual frames (and I think a lot of overlap with the slice controller as well).\n\nIs there any way we could share more code here or do we plan to do that post refactor?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b89aab_69935b88",
+        "filename": "ui/src/tracks/expected_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-04T13:41:36Z",
+      "side": 1,
+      "message": "There seems to be a lot of overlap at the controller level between expected and actual frames (and I think a lot of overlap with the slice controller as well).\n\nIs there any way we could share more code here or do we plan to do that post refactor?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
       },
       "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
