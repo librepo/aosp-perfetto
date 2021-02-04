@@ -22,6 +22,30 @@
       },
       "revId": "b53b000c3992b0c3b0ce2eaf668f56d7fd3d20c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ae65c2_97fbc787",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-04T16:47:35Z",
+      "side": 1,
+      "message": "Thanks! Done in a follow up to avoid waiting for TreeHugger to rerun:  https://android-review.googlesource.com/c/platform/external/perfetto/+/1575344/",
+      "parentUuid": "b5d3947f_01b82162",
+      "range": {
+        "startLine": 191,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "b53b000c3992b0c3b0ce2eaf668f56d7fd3d20c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
