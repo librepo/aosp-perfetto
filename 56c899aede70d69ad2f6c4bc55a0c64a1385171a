@@ -50,6 +50,24 @@
       "message": "As a result of not importing them into the raw table anymore, they will now be exported as phase \"I\" events into JSON. Is that OK? Did we verify nothing depends on them being phase \"R\"?",
       "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d639a19c_e7f8fda9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-04T11:08:52Z",
+      "side": 1,
+      "message": "(I don\u0027t want to suggest importing them into both tables, because you\u0027d end up with duplicate events in JSON in that case. If we need to keep them phase \"R\", we\u0027d have to add an \"original_phase\" argument to the slices and look that up during JSON export.)",
+      "parentUuid": "fc66e5f5_3f9c60c6",
+      "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
