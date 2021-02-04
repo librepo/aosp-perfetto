@@ -68,6 +68,24 @@
       "parentUuid": "fc66e5f5_3f9c60c6",
       "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb5f4c9_9c3ec70e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:33:25Z",
+      "side": 1,
+      "message": "This is a great question. I did some sleuthing around and it seems like MARK events originally came from Blink[1] and I think they were intended as some kind of pseudo-typed events. They\u0027re mapped to normal instant events in telemetry[2] and ignored (?) in devtools[3]. As far as I can tell, no-one seems to be depending on them being phase \u0027R\u0027 in the exported JSON, and I checked that one TBMv2 metric which uses them (reported_by_page) produces the same results either way.\n\nSo, I *think* it\u0027s safe to collapse them to instant events, but as always, there\u0027s only one way to be sure :)\n\n[1] https://codereview.chromium.org/1256263006#msg6\n[2] https://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/tracing/tracing/extras/importer/trace_event_importer.html;drc\u003db7c1c3f1140ba42e6367f25c6f3950678be55c56;l\u003d1271\n[3] https://chromium.googlesource.com/devtools/devtools-frontend/+/refs/heads/master/front_end/sdk/TracingModel.js#537",
+      "parentUuid": "d639a19c_e7f8fda9",
+      "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
