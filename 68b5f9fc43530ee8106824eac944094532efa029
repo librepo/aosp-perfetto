@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6870fb2_c59c0f88",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-04T18:29:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure it\u0027s easier the first time, but I think it\u0027s much easier to adapt this later and generally it\u0027s easier to read.\n\nAlso if we wrote some generators we could wrap some of these so you didn\u0027t have to write the same stuff over again (e.g. track_id). And perhaps you create a concept of a common clock that you advanced and then the generators just picked that up. Maybe next time, I\u0027m writing one of these tests I\u0027ll give it a go.",
+      "parentUuid": "0ad15997_188342d7",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c474bf09_0db843d1",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-04T17:54:47Z",
       "side": 1,
       "message": "Maybe wrap these slices in a comment here and then a comment when the flow ends.\n\nSomething like.\n\n# The slices below will block this \"not janky\" scroll update 1.\n\ntrace.add_track_event_slice...\n\n# This ends the blocking slices of \"not janky\" scroll update 1.\ntrace.add_latency_info_flow(...);",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdd0c40_51bc32dd",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-04T18:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c474bf09_0db843d1",
       "revId": "68b5f9fc43530ee8106824eac944094532efa029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43d3b29_454ec0d8",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-04T18:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39c0730_43dd9e27",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51fe78a5_84d0cc77",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-02-04T17:54:47Z",
       "side": 1,
       "message": "Same here so its easy to find it in future.",
+      "revId": "68b5f9fc43530ee8106824eac944094532efa029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6288700c_f9ad3827",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-04T18:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51fe78a5_84d0cc77",
       "revId": "68b5f9fc43530ee8106824eac944094532efa029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

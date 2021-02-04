@@ -16,6 +16,24 @@
       "message": "Intended deletion?",
       "revId": "7cb370fb0a2f055e7781a0924e3a275d7adedf6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16e3a76_baa1422a",
+        "filename": "test/synth_common.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-02-04T18:29:15Z",
+      "side": 0,
+      "message": "Yeah I think it was a debug line left over from when Lalit added EnumPrototype. Without it every time you run serialize_test_trace.py, it prints all the RAIL modes to stdout.",
+      "parentUuid": "cef0625a_30e0bc98",
+      "revId": "7cb370fb0a2f055e7781a0924e3a275d7adedf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
