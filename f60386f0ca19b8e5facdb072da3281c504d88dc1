@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c131daf_21673f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T14:55:54Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but I don\u0027t like the look of the CL as posted.\n\nThe idea is sound, *though* I haven\u0027t had the time to test the before/after to see if we\u0027re winning a significant amount of memory for it to be worthwhile. I\u0027m thinking this might even pessimize the case of Zygote forks (which do have identical mappings for most things).\n\nThe overall data flow is sensible - we\u0027re extracting the (usually process-unique) mapping descriptions, so we now need to [sort of] intern and track them separately, and then reconstruct the proto format during output stage. The path through the interning trie is uniquely identified by the leaf node, but the additional per-frame mapping data will end up being a list at some point in the implementation.\n\nMy concerns are with the implementation\u0027s choice of abstractions/interfaces. It feels like there\u0027s too many loose objects floating around now, and I\u0027ve found this diff to be difficult to navigate (note: I mainly focused on the traced_perf callsite to start with). I think we could do better with some more descriptive/encapsulating types.\n\nI don\u0027t currently have a concrete proposal in code form, but I wonder whether we can just introduce a separate interner for the mapping instances, and deal with tuples of {CallstackLeafNode, AuxData{vec\u003cInterned\u003cMappingInstance\u003e\u003e}} (or would even one interning key per leaf node be sufficient? hmm...), where most of the details are hidden behind helpers (within the interner or output tracker, but not the kind of stuff that bled into perf_producer.cc in the current patchset). The interner could live either inside the output tracker, or it could even be a separate interning sub-tree within the CallstackTrie (with separate refcounting and getters), maybe that could even help share the mappings that are indeed identical across processes (think Zygote forks).\n\nI think there\u0027 also some (unrealistic?) edge cases where the behaviour now differs, e.g. if a library is mapped in multiple times.\n\n\nMy suggestion is that either we pause this work for now, or we do a more careful evaluation of how much impact it makes on cpu/mem, before spending more reimplementation/review cycles here. \n\nAgain, I do think your idea is sensible, and thank you for the patch (it\u0027ll be helpful to try this idea out a bit more, regardless of whether we land it). But at the end of the day, I find the diff to be very confusing from a code readability point of view.",
+      "revId": "f60386f0ca19b8e5facdb072da3281c504d88dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad366ac_428590ee",
+        "filename": "src/profiling/common/callstack_trie.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T14:55:54Z",
+      "side": 1,
+      "message": "As with many parts of this CL, it\u0027s worth having a comment stating such assumptions/opportunistic optimisations that aren\u0027t quite intuitive.\n\nI can see several reasons to have the build_id within/outside of the interning for the map (uniqueness per process, something mapped in multiple times, etc). But it\u0027s not clear which ones have been considered when making this choice.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "f60386f0ca19b8e5facdb072da3281c504d88dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
