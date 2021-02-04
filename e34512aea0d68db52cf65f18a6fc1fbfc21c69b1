@@ -16,6 +16,75 @@
       "message": "PTANL",
       "revId": "e34512aea0d68db52cf65f18a6fc1fbfc21c69b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f626e3_c72ced0d",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T20:03:44Z",
+      "side": 1,
+      "message": "not for this CL, but I wonder whether the ctor should early-exit on !\u003dandroid, instead of even trying to find a particular ftrace instance (for the very unlikely chance that someone actually has such an instance on their machine).",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "e34512aea0d68db52cf65f18a6fc1fbfc21c69b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464a9773_01a3c328",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T20:03:44Z",
+      "side": 1,
+      "message": "So if |DisarmFtraceFDWatches| stops the poll, then presumably we don\u0027t need this clear. Rearming will clear the per-cpu buffer before starting the new \"active\" interval, which is when it matters.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 40
+      },
+      "revId": "e34512aea0d68db52cf65f18a6fc1fbfc21c69b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3327ab5f_aeb63288",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T20:03:44Z",
+      "side": 1,
+      "message": "This comment is now somewhat misleading (and maybe the logic itself is redundant?) with the new if-check voiding all of the non-first callbacks for a given armed interval.\n\nAfaict the way it\u0027ll work now is:\n* Armed on construction\n* First callback fires, disarms, posts rearm at {now + kTriggerIntervalMs}\n* \u003cEven if there were more callbacks here, they\u0027d early-exit on the above if(!fd_watches_armed_)\u003e\n* Task runs, rearms, similar to the initial state.\n\nSo I\u0027m not sure this check does much beyond being extra paranoid? Or am I overlooking something?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "e34512aea0d68db52cf65f18a6fc1fbfc21c69b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
