@@ -43,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d9a9ff0_7a4fd676",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T15:36:00Z",
+      "side": 1,
+      "message": "nit: is this necessary? Can\u0027t we leave it to the per-field destruction?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ead2771_d3260ad0",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T15:36:00Z",
+      "side": 1,
+      "message": "optional (likely non-actionable): I wonder whether it also makes sense to disable the instance tracing altogether in --cleanup-after-crash. Probably moot if traced_probes restarts and re-enables things here though.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e4aa196_0f55c9ce",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 4
@@ -54,6 +100,29 @@
       "writtenOn": "2021-02-04T15:10:30Z",
       "side": 1,
       "message": "I think this is fine since task_runner doesn\u0027t \u0027queue\u0027 fd watches, e.g. the following situation is impossible:\n\nInit()\n-\u003e ArmFtraceFDWatches()\n\n[events happen on two fds]\n\nOnFtracePipeWakeup() [first fd]\n-\u003e ActivateTrigger()\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nOnFtracePipeWakeup() [second fd]\n-\u003e // no activate trigger due to timeout\n-\u003e DisarmFtraceFDWatches();\n-\u003e PostDelayedTask()\n\nSince the once the first DisarmFtraceFDWatches we ignore the second wakeup, but it might be worth leaving a note to that effect since it\u0027s a bit subtle .",
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11720ce_c799b78f",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T15:36:00Z",
+      "side": 1,
+      "message": "hmm, this will post on every callback, so I can definitely see a situation where there are very-staggered (since it\u0027s based on per-cpu events) rearm callbacks posted. It might be a bit weird once those start overlapping with disarms.\n\nCan we be stricted about the state machine, i.e. we\u0027re exactly ARMED vs DISARMED vs WAITING_FOR_REARM (with exactly one delayed task)?\nOr am I overthinking things?",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 31
+      },
       "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -76,6 +145,29 @@
         "startChar": 32,
         "endLine": 48,
         "endChar": 40
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeef0446_2e10a8c9",
+        "filename": "src/traced/probes/kmem_activity_trigger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T15:36:00Z",
+      "side": 1,
+      "message": "readability: the name of both the type and field is confusing, this is not a thread object (the names, and even the comment above, imply that this is a std::thread or similar). Instead, this is the thread-bound state.\n\nArbitrary suggestion: RunnerThreadData/WorkThreadData thread_data_?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 41
       },
       "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
