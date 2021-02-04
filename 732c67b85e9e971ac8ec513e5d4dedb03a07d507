@@ -33,6 +33,115 @@
       "message": "Hey Hector. I tested this CL on a local instance and it looks good so far. A couple of things that\u0027s missing so far\n1) Selection information args - When we select a slice, can we get the rest of the columns show up on the selection pane as well?\n2) Flow events. Are you tracking them in a separate CL?\n\nA screenshot of what its looking like in a trace: https://screenshot.googleplex.com/4hzkqZhUaAaz6LB",
       "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595a3bd9_98fea90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T08:48:21Z",
+      "side": 1,
+      "message": "The code LGTM, but I have a question on GROUP BY + JOIN where I\u0027d ask Lalit to chime in (Lalit see below)",
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819d0983_b29dff53",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T08:48:21Z",
+      "side": 1,
+      "message": "perhaps silly SQL question: will this do what we want? In other words when you have a GROUP + JOIN, is the join always guaranteed to happen after the group operation?\nWhat I fear here is that what might happen is:\n\n- First the join is performed,then the group by\n- As part of this process now, the upid and trackName columns are picked consistently beause they are in the group by operator, but processName and pid are not because they are outside and that might be like an UB.\n\nUnless this is guaranteed, maybe I\u0027d rewrite this in 2 parts, something like\n\nselect * from (select upid, trackname, concat from ... group by) left join ...\n\nDunno really, I\u0027d escalate this question to +lalitm :D",
+      "range": {
+        "startLine": 564,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 28
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cde4021_4b56e83c",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T08:48:21Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 628,
+        "startChar": 6,
+        "endLine": 628,
+        "endChar": 37
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1afd39_7eee9602",
+        "filename": "ui/src/tracks/actual_frames/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T08:48:21Z",
+      "side": 1,
+      "message": "(not a big deal feel free to ignore, mostly a curiosity). given that colors are 32-bit hex, why this is not just a uint32 array?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82a43e3_2c28c0f8",
+        "filename": "ui/src/tracks/actual_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-04T08:48:21Z",
+      "side": 1,
+      "message": "assertTrue(startNsQ \u003d\u003d\u003d endNsQ) ?",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 7
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
