@@ -129,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e458771_92cbff35",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-04T15:40:02Z",
+      "side": 1,
+      "message": "Ah, I think I\u0027ve overlooked that |RemoveFileDescriptorWatch| in |DisarmFtraceFDWatches| will drop the pending extra callbacks (right?), so maybe this is fine. Sorry, I\u0027ve never properly understood the fd watch interface in the TaskRunner.",
+      "parentUuid": "a11720ce_c799b78f",
+      "range": {
+        "startLine": 151,
+        "startChar": 16,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "cfc582e4d1cbcdda88b993398d649a24569798ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b79c5e24_24cad172",
         "filename": "src/traced/probes/kmem_activity_trigger.h",
         "patchSetId": 4
