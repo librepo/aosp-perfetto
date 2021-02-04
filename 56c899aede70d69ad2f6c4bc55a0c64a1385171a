@@ -16,6 +16,40 @@
       "message": "Can you think of any downsides to mapping mark events to instants like this? Turns out some TBMv2 metrics rely on these.",
       "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02eac138_eb75bd60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-04T11:07:02Z",
+      "side": 1,
+      "message": "lg % JSON question 😊",
+      "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc66e5f5_3f9c60c6",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-04T11:07:02Z",
+      "side": 1,
+      "message": "As a result of not importing them into the raw table anymore, they will now be exported as phase \"I\" events into JSON. Is that OK? Did we verify nothing depends on them being phase \"R\"?",
+      "revId": "56c899aede70d69ad2f6c4bc55a0c64a1385171a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
