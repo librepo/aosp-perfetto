@@ -77,6 +77,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85e32ce0_f41ceade",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-02-04T18:24:53Z",
+      "side": 1,
+      "message": "Is Perfetto looking to get energy consumer information? The commit message indicates that it is going to read the ODPM data which is retrieved via the readEnergyMeter API",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "104cdb88_87c22591",
         "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
         "patchSetId": 4
