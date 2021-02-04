@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13aa49d5_69891742",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "Agreed that the .so boundary makes all of this a lot harder. The current model is that one set of categories \u003d\u003d one data source, but because data sources can only be defined at _C++_ compile time, that precludes introducing a new one when you dlopen (unless we pull the data source definition from the .so, but that interface will be impossible to maintain).\n\nThinking about this more, with the limitation of not being able to add a new category registry for each C category set, we probably do need a parallel category system for C :\\ It\u0027s a bit ugly, but I think we can reuse most of the machinery from the C++ version.\n\nMy current half-baked idea is for ctrace_init to define the POD-arrays for category state (name + enabled bits) and behind the scenes dynamically allocate a TrackEventCategoryRegistry to manage them. Then it will also define an internal track event data source with no categories and use TrackEvent::AddSessionObserver() to update the category enabled bits on the dynamically allocated registry.\n\nI think I prefer something like that over trying to make TrackEventCategoryRegistry appendable, because doing that while maintaining its constexpr-ness seems very hard.",
+      "parentUuid": "c5e1fe1f_dffc2417",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1591794_90a219d6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "\u003e In C++ we do this by having a separate data source for each set of categories. Is there a reason we can\u0027t do that here?\n\nBecause that only works when everybody statically links their own sdk (hence their own data source instantiation)\n\n\u003e n other words, if both users of the sdk define \"cat1\", how do we tell them apart? \n\nIn my mind, we will have two registries, both will have cat1, and when enabling cat1, we will enable both (which is sort of what we doo today, just today we are limited to 1 data source \u003d 1 registry)\n\nMaybe the thing to change is too alow the per-data-source registry to be a \"list of registries\" instead? It shouldn\u0027t affect any fastpath (need to check) only the \"turn on, turn off\" slowpath logic I think.\n\n\u003e In C++ the solution was namespacing\n\nIt\u0027s not just namespacing, it\u0027s the fact that every module statically links its own instance of the data source machinery (which we can\u0027t do if that machinery is internal in the .so implementation, by definition there will be only one copy)",
       "parentUuid": "f1591794_90a219d6",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fa5eb0_e9ba1531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "\u003e Maybe the thing to change is too alow the per-data-source registry to be a \"list of registries\" \n\nRight, yeah, I think the session observer idea above could work for this.\n\n\u003e It\u0027s not just namespacing, it\u0027s the fact that every module statically links its own instance of the data source machinery\n\nYup, I realize that now -- makes everything a whole lot more complicated :\\",
+      "parentUuid": "3fbf500d_392b65a0",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -144,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48310a6e_fea4c5e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "Sg, the other change that\u0027s needed here is to add a way to plumb extra parameters through DataSource::TraceWithInstances (specifically the category index is needed here.)",
+      "parentUuid": "b95de4c4_49e29c48",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0b75fa2_e342bef4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "\u003e This is key, and we should think through the options here very carefully. I mainly want to find a way to do this without duplicating all the memory barrier logic and other complications from data_source.h on the C path.\n\nwe still need some if on the call side, otherwise we would do a call-through-plt all the time even when tracing is disabled (which is way more expensive than an if on the call side).\nI guess the option here are:\n1) The caller does a \"necessary but not sufficient\" non-barriererd check for the common case, but the called function does it again with the proper barriers. \n  Pro: not exposing the barrier complexity to the C side\n  Con: two branches (but imho it\u0027s fine, thinking twice)\n\n2) The calles does the barrier checks entirely on its side.\n Pro/Con: reversed\n\n\u003e \n\u003e With something like ctrace_track_event_add, would this work as the implementation (after we fix the constexpr-ness of category indices)?\n\u003e \n\u003e   void ctrace_track_event_add(const CategoryRegistry* registry,\n\u003e                               uint32_t cat_index,\n\u003e                               int32_t type,\n\u003e                               const char* name) {\n\u003e     PERFETTO_INTERNAL_TRACK_EVENT(\n\u003e         registry-\u003eGetCategory(cat_index),\n\u003e         perfetto::StaticString{name}, type);\n\u003e   }\n\u003e \n\u003e The caller just needs to tell us somehow which set of categories they are working with and what\u0027s the index. The calling macro can also check the enabled pointer through the registry since they have the category index ready to go. WDYT?\n\nSo, this works (and I agree it\u0027s nicer / exposes less problems) for the simple case.\nBut then I am not sure how the \"I want to fill my own object\" will work. We need too be able to write it into two different chunks of the SMB (assuming concurrent two sessions).\nIn c++ that\u0027s elegantly solved with a lambda, but here i don\u0027t see a good alternative\n\n\u003e I\u0027m also thinking the _fmt version can be used to pass in debug annotations, but arbitrary proto fields I think we need something fancier. Maybe we could pass in pointers to custom serialization functions like with TracedValueV2 somehow? Those would need to be defined out-of-line to the actual trace point however.\n\nYeah but we need N chunks one for each tracing session.\n\n\nMmaybe what we can do, proposal 2:\n\n1. The caller does only a non-barrier check without caring about how many instances are active (i.e. just \"is this category on at least once?\"?)\n2. If the non-barriered branch passes, the called code does the 2nd barrier check. This code also works out how many instances.\n3. If there are N sessions, the called API code returns a value that signals \"you need to call this again, don\u0027t ask me why, trust me, i know what I am doing\"\n\nso the call-site, behind the macro expansion, would look like:\n\nif (g_categories[index] !\u003d 0) {\n  for (int opaque_token \u003d 0; opaque_token !\u003d -1;) {\n    ctrace_track_event_add(..., \u0026opaque_token)\n  }\n}\n\nwhere opaque_token will be set by the called api to keep track on how many other calls need to be made (a bit like the seedp arg you pass to rand_r) and set to -1 when finished (internalyl the impl will shift-rotate the bits of active instances, doing the right barriers without exposing to the caller).\n\nwdyt?",
       "parentUuid": "d0b75fa2_e342bef4",
+      "range": {
+        "startLine": 51,
+        "startChar": 50,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd19685_15774695",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure that still answers the \"I want to fill in my object\" question. Let\u0027s try something like this:\n\n  struct Rect {\n    int x, y, w, h;\n  };\n  Rect rc;\n\nWith TV2 in C++ we\u0027d do (assuming the right serializers is defined somewhere):\n\n  TRACE_EVENT_INSTANT(\"cat\", \"name\", \"rect\", \u0026rc);\n\nWhat happens under the hood is DataSource::Trace() will call the serializer possibly multiple times depending on how many sessions there are. Now if we try the same in C:\n\n  // Probably need more explicit markers than this, but let\u0027s assume magic for now\n  CTRACE_EVENT_INSTANT(\"cat\", \"Name\", \"rect\", \u0026TraceRect, \u0026rc);\n\n  void TraceRect(const Rect* rc, PerfettoValueWriter* writer) {\n    PerfettoValueDict* dict \u003d PerfettoValueWriter_begin_dict(writer);\n    PerfettoValueDict_set_int(dict, \"x\", rc-\u003ex);\n    PerfettoValueDict_set_int(dict, \"y\", rc-\u003ey);\n    ...\n  }\n\nctrace_track_event_add will call TraceRect possibly multiple times, and the calls to PerfettoValueWriter (really the TraceWriter underneath) mean we can get new chunks and send commits at the approperiate times.\n\ntl;dr: I think the C++ model should work for C too so that we keep the per-session loop inside the .so and just pass function pointers across the boundary.",
+      "parentUuid": "5ff803de_27773bd1",
       "range": {
         "startLine": 51,
         "startChar": 50,
@@ -294,6 +390,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdc1255_92f41074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "Sounds like we need a whiteboarding session around this at some point :)",
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c4b0f89_da9b26f7",
@@ -331,6 +444,30 @@
       "side": 1,
       "message": "yeah thought that. the only thing is that you need to pass the sizof every struct (this, the category and anything else we use). (fine by me)",
       "parentUuid": "9c4b0f89_da9b26f7",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12990f09_856c6f02",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-04T13:21:45Z",
+      "side": 1,
+      "message": "That\u0027s true, but could also be an advantage in that when you add a new field somewhere you don\u0027t need to bump the global revision number. I guess you wouldn\u0027t need to adjust each internal struct usage in either case I guess, since you\u0027d just be checking \"if version \u003e X\" where X depends on whenever a particular field got added to a particular struct.",
+      "parentUuid": "8fa2c82d_bf8e0940",
       "range": {
         "startLine": 64,
         "startChar": 11,
