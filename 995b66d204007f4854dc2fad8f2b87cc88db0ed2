@@ -26,6 +26,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5afe1dd7_a87e28a5",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-05T06:49:29Z",
+      "side": 1,
+      "message": "Huh... this conversion confuses me a little.\n\nAssume I have\n\nstatic const int g_ar[10];\nstatic const char g_buf[10];\n\nvoid Foo(const char ar[]) {\n  WriteIntoTracedValue(some_writer, g_ar);   // 1\n  WriteIntoTracedValue(some_writer, g_buf);  // 2\n  WriteIntoTracedValue(some_writer, ar);     // 3\n}\n\nWhat Traits would get executed for each? I think it would be:\n   (1) int *\n   (2) char *\n   (3) char *\n\nand thus all 3 matching the\n   template \u003ctypename T\u003e struct TraceFormatTraits\u003cT*\u003e \nspecialization.\n\nI would have expected us to only remove the reference, and end up with:\n\n   (1) const int[]\n   (2) const char[10]\n   (3) const char[]\n\nand then manually handle the array -\u003e pointer conversion rather than relying on decay...\n\nyet your unit test works.  Am I missing something?",
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18394f94_91693c7c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-05T06:49:29Z",
+      "side": 1,
+      "message": "nit: excludes",
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4297f3_dc0b996b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-05T06:49:29Z",
+      "side": 1,
+      "message": "nit: excludes",
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d244bcbe_ff691644",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 19
@@ -37,6 +88,30 @@
       "writtenOn": "2021-02-04T15:14:18Z",
       "side": 1,
       "message": "const T*",
+      "range": {
+        "startLine": 384,
+        "startChar": 63,
+        "endLine": 384,
+        "endChar": 64
+      },
+      "revId": "995b66d204007f4854dc2fad8f2b87cc88db0ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b736fa7_358caccd",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-05T06:49:29Z",
+      "side": 1,
+      "message": "IIRC this catches both as T can be \"const SomeType\"...",
+      "parentUuid": "d244bcbe_ff691644",
       "range": {
         "startLine": 384,
         "startChar": 63,
