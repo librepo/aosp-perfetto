@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8282f554_7e3900ca",
+        "filename": "src/tracing/debug_annotation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-05T15:59:40Z",
+      "side": 1,
+      "message": "how about PERFETTO_DFATAL(\"..\") instead of DCHECK(false) + comment?",
+      "parentUuid": "4d01ae27_059c8dd9",
+      "revId": "0aab9588d669eab81ccfb6a3d1cd1e8bd8b71269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a368bc0b_32782430",
         "filename": "src/tracing/debug_annotation.cc",
         "patchSetId": 1
