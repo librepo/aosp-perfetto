@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb21615_e0181439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-05T15:32:07Z",
+      "side": 1,
+      "message": "nice, let\u0027s ship it and see what breaks? ;)",
+      "revId": "0aab9588d669eab81ccfb6a3d1cd1e8bd8b71269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988c64f0_8b4dad15",
+        "filename": "src/tracing/debug_annotation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-05T15:32:07Z",
+      "side": 1,
+      "message": "Should we (additionally?) DCHECK this, so people notice? Maybe even CHECK?",
+      "revId": "0aab9588d669eab81ccfb6a3d1cd1e8bd8b71269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a368bc0b_32782430",
+        "filename": "src/tracing/debug_annotation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-05T15:32:07Z",
+      "side": 1,
+      "message": "return; ?",
+      "revId": "0aab9588d669eab81ccfb6a3d1cd1e8bd8b71269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
