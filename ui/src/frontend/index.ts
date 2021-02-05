@@ -402,6 +402,16 @@ function main() {
   // connected. Has no effect on the controller (which will repeat this check
   // before creating a new engine).
   CheckHttpRpcConnection();
+
+  if (location.origin.startsWith('http://localhost:')) {
+    // When using the live-server, make it so that code changes ask for
+    // confirmation before reloading. It seems to ask only if the user interacts
+    // a bit with the page, which is even better.
+    window.addEventListener('beforeunload', evt => {
+      evt.preventDefault();
+      evt.returnValue = '';
+    });
+  }
 }
 
 main();

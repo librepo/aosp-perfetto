@@ -14,6 +14,7 @@
 
 import commonjs from '@rollup/plugin-commonjs';
 import nodeResolve from '@rollup/plugin-node-resolve';
+import replace from 'rollup-plugin-re';
 
 export default {
   output: {name: 'perfetto'},
@@ -23,6 +24,13 @@ export default {
           mainFields: ['browser'],
           browser: true,
           preferBuiltins: false,
+        }),
+
+        replace({
+          // Protobufjs's inquire() uses eval but that's not really needed in
+          // the browser.
+          // See https://github.com/protobufjs/protobuf.js/issues/593
+          patterns: [{test: /eval\(.*\(moduleName\);/g, replace: 'undefined;'}]
         }),
 
         // emscripten conditionally executes require('fs') (likewise for
