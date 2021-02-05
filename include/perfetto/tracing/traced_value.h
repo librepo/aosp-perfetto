@@ -31,10 +31,6 @@ namespace perfetto {
 
 class DebugAnnotation;
 
-// *** NOTE ***
-// This is work-in-progress and the examples below do not work yet.
-//
-//
 // These classes provide a JSON-inspired way to write structed data into traces.
 //
 // Each TracedValue can be consumed exactly once to write a value into a trace
@@ -148,7 +144,7 @@ class PERFETTO_EXPORT TracedValue {
   // Scope which allows multiple key-value pairs to be added.
   TracedDictionary WriteDictionary() && PERFETTO_WARN_UNUSED_RESULT;
 
-  static TracedValue CreateForTest(protos::pbzero::DebugAnnotation*);
+  static TracedValue CreateFromProto(protos::pbzero::DebugAnnotation*);
 
  private:
   friend class TracedArray;
