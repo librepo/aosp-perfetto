@@ -226,7 +226,7 @@ std::string MessageToJSON(const std::string& data) {
 TEST(TracedValueTest, FlatDictionary_Explicit) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
-    auto dict = TracedValue::CreateForTest(message.get()).WriteDictionary();
+    auto dict = TracedValue::CreateFromProto(message.get()).WriteDictionary();
     dict.AddItem("bool").WriteBoolean(true);
     dict.AddItem("double").WriteDouble(0.0);
     dict.AddItem("int").WriteInt64(2014);
@@ -242,7 +242,7 @@ TEST(TracedValueTest, FlatDictionary_Explicit) {
 TEST(TracedValueTest, FlatDictionary_Short) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
-    auto dict = TracedValue::CreateForTest(message.get()).WriteDictionary();
+    auto dict = TracedValue::CreateFromProto(message.get()).WriteDictionary();
     dict.Add("bool", true);
     dict.Add("double", 0.0);
     dict.Add("int", 2014);
@@ -259,7 +259,7 @@ TEST(TracedValueTest, Hierarchy_Explicit) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
     auto root_dict =
-        TracedValue::CreateForTest(message.get()).WriteDictionary();
+        TracedValue::CreateFromProto(message.get()).WriteDictionary();
     {
       auto array = root_dict.AddItem("a1").WriteArray();
       array.AppendItem().WriteInt64(1);
@@ -299,7 +299,7 @@ TEST(TracedValueTest, Hierarchy_Short) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
   {
     auto root_dict =
-        TracedValue::CreateForTest(message.get()).WriteDictionary();
+        TracedValue::CreateFromProto(message.get()).WriteDictionary();
     {
       auto array = root_dict.AddArray("a1");
       array.Append(1);
@@ -382,7 +382,7 @@ struct TraceFormatTraits<HasAllConversionMethods> {
 template <typename T>
 std::string ToString(T&& value) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
-  WriteIntoTracedValue(TracedValue::CreateForTest(message.get()),
+  WriteIntoTracedValue(TracedValue::CreateFromProto(message.get()),
                        std::forward<T>(value));
   return MessageToJSON(message.SerializeAsString());
 }
@@ -390,7 +390,7 @@ std::string ToString(T&& value) {
 template <typename T>
 std::string ToStringWithFallback(T&& value, const std::string& fallback) {
   protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
-  WriteIntoTracedValueWithFallback(TracedValue::CreateForTest(message.get()),
+  WriteIntoTracedValueWithFallback(TracedValue::CreateFromProto(message.get()),
                                    std::forward<T>(value), fallback);
   return MessageToJSON(message.SerializeAsString());
 }
@@ -428,7 +428,8 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
 
       {
         protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
-        auto dict = TracedValue::CreateForTest(message.get()).WriteDictionary();
+        auto dict =
+            TracedValue::CreateFromProto(message.get()).WriteDictionary();
         auto scope1 = dict.AddItem("key1");
         auto scope2 = dict.AddItem("key2");
         std::move(scope1).WriteInt64(1);
@@ -441,7 +442,7 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
   EXPECT_DEATH(
       {
         protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
-        auto array = TracedValue::CreateForTest(message.get()).WriteArray();
+        auto array = TracedValue::CreateFromProto(message.get()).WriteArray();
         auto scope1 = array.AppendItem();
         auto scope2 = array.AppendItem();
         std::move(scope1).WriteInt64(1);
@@ -454,7 +455,7 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
       {
         protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
         auto outer_dict =
-            TracedValue::CreateForTest(message.get()).WriteDictionary();
+            TracedValue::CreateFromProto(message.get()).WriteDictionary();
         {
           auto inner_dict = outer_dict.AddDictionary("inner");
           outer_dict.Add("key", "value");
@@ -467,7 +468,11 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
 TEST(TracedValueTest, PrimitiveTypesSupport) {
   EXPECT_EQ("0x0", ToString(nullptr));
   EXPECT_EQ("0x1", ToString(reinterpret_cast<void*>(1)));
-  EXPECT_EQ("1", ToString(1));
+
+  const int int_value = 1;
+  EXPECT_EQ("1", ToString(int_value));
+  EXPECT_EQ("1", ToString(&int_value));
+
   EXPECT_EQ("1.5", ToString(1.5));
   EXPECT_EQ("true", ToString(true));
   EXPECT_EQ("foo", ToString("foo"));
