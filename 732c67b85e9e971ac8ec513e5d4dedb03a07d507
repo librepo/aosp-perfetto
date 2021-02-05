@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7a0c56_5458abac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-05T18:24:56Z",
+      "side": 1,
+      "message": "Hey Adithya, the flow events are a couple of separate CLs (I think you saw them go by). Regrading the selection args I still need to send another CL.",
+      "parentUuid": "0adb8fd9_6a5bb8b6",
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "819d0983_b29dff53",
@@ -170,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8fcb14_a9d25992",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-05T18:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cde4021_4b56e83c",
+      "range": {
+        "startLine": 628,
+        "startChar": 6,
+        "endLine": 628,
+        "endChar": 37
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec1afd39_7eee9602",
@@ -183,6 +225,30 @@
       "writtenOn": "2021-02-04T08:48:21Z",
       "side": 1,
       "message": "(not a big deal feel free to ignore, mostly a curiosity). given that colors are 32-bit hex, why this is not just a uint32 array?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4db2c3_9008c338",
+        "filename": "ui/src/tracks/actual_frames/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-05T18:24:56Z",
+      "side": 1,
+      "message": "I was worried about the overhead of converting the number to a string for every row in javascript and since the look aside thing was there already I thought I would use it. I didn\u0027t actually try it though so it might have been fine.",
+      "parentUuid": "ec1afd39_7eee9602",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -276,6 +342,54 @@
       "writtenOn": "2021-02-04T13:41:36Z",
       "side": 1,
       "message": "There seems to be a lot of overlap at the controller level between expected and actual frames (and I think a lot of overlap with the slice controller as well).\n\nIs there any way we could share more code here or do we plan to do that post refactor?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126af14e_9b571507",
+        "filename": "ui/src/tracks/expected_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-05T18:24:56Z",
+      "side": 1,
+      "message": "Yeah there is a lot of overlap, we\u0027re planning to refactor all the tracks (and remove the whole controller side). So I thought it was better just to duplicate this and after the new query API lands we can try to combine them.",
+      "parentUuid": "0faef12f_bc3ecb8f",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "732c67b85e9e971ac8ec513e5d4dedb03a07d507",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd3a5db_27298472",
+        "filename": "ui/src/tracks/expected_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-05T18:24:56Z",
+      "side": 1,
+      "message": "Yeah there is a lot of overlap, we\u0027re planning to refactor all the tracks (and remove the whole controller side). So I thought it was better just to duplicate this and after the new query API lands we can try to combine them.",
+      "parentUuid": "39b89aab_69935b88",
       "range": {
         "startLine": 27,
         "startChar": 0,
