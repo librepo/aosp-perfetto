@@ -155,6 +155,8 @@ template("bundle") {
       invoker.output + ".map",
     ]
     node_cmd = "rollup"
+
+    # ../../tools/node ../../ui/node_modules/.bin/rollup -c ../../ui/rollup.config.js intermediates/frontend/index.js  -o frontend_bundle.js -f iife -m --silent
     args = [
       "-c",
       rebase_path("rollup.config.js", root_build_dir),
@@ -295,7 +297,6 @@ node_bin("transpile_all_ts") {
 
   node_cmd = "tsc"
   args = [
-    "--incremental",
     "--project",
     rebase_path(".", root_build_dir),
     "--outDir",
