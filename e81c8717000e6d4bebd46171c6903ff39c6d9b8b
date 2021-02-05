@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fb215e3_cf864a6b",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-05T00:27:58Z",
+      "side": 1,
+      "message": "Pretty sure 0 pages is invalid. But shouldn\u0027t the kernel release the buffers if tracing is disabled anyway? (I didn\u0027t check kernel sources, but I can\u0027t think of a more suitable place for cleanup).",
+      "parentUuid": "027a0f8c_b4f8994c",
+      "revId": "e81c8717000e6d4bebd46171c6903ff39c6d9b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f64b546_afb43844",
         "filename": "src/traced/probes/kmem_activity_trigger.cc",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-04T22:32:26Z",
       "side": 1,
       "message": "Should we clear all the trace pipes to prevent subsequent wake ups from events that occurred on other CPUs during this kTriggerIntervalMs?",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "e81c8717000e6d4bebd46171c6903ff39c6d9b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb26e6e7_ef82cbb4",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-05T00:27:58Z",
+      "side": 1,
+      "message": "The first callback should stop the others from firing via DisarmFtraceFDWatches\u0027s operations on the TaskRunner. This if-clause might not even be strictly necessary (see mine and hjd\u0027s comments before), but it should be less brittle during refactorings.\n\nAnd ArmFtraceFDWatches will reset the buffers before re-enabling the watches.",
+      "parentUuid": "8f64b546_afb43844",
       "range": {
         "startLine": 129,
         "startChar": 2,
