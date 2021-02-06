@@ -1,0 +1,485 @@
+#!/bin/sh
+':'  //; # The line below is both JS and sh valid syntax. It ensures that when
+':'  //; # running directly build.js, it gets run with our copy of node.
+':'  //; "exec" "`dirname $0`/../tools/node" "$0" "$@"
+
+// Copyright (C) 2021 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+'use strict';
+
+const argparse = require('argparse');
+const child_process = require('child_process');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const pjoin = path.join;
+
+const ROOT_DIR = path.dirname(__dirname);  // The repo root.
+
+const cfg = {
+  watch: false,
+  verbose: false,
+  debug: false,
+  startHttpServer: false,
+  wasmModules: ['trace_processor', 'trace_to_text'],
+  testConfigs: ['jest.unit.config.js'],
+  // These will be changed by the main after cmdline parsing.
+  outDir: pjoin(ROOT_DIR, 'out/ui'),
+  outDistDir: '',  // The final output directory.
+  outTscDir: '',   // The intermediate dir where typescript transpiled JS go.
+  outGenDir: '',   // The intermediate dir where generated js (e.g., protos) go.
+};
+
+const RULES = [
+  {r: /ui\/src\/assets\/(index.html)/, f: copyIntoDist},
+  {r: /ui\/src\/assets\/((.*)[.]png)/, f: copyAssets},
+  {r: /buildtools\/typefaces\/(.+[.]woff2)/, f: copyAssets},
+  {r: /buildtools\/catapult_trace_viewer\/(.+(js|html))/, f: copyAssets},
+  {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
+  {r: /protos\/.*[.]proto/, f: compileProtos},
+  {r: /.*\/dist\/.*/, f: notifyLiveServer},
+];
+
+let tasks = [];
+let tasksTot = 0, tasksRan = 0;
+let serverStarted = false;
+let httpWatches = [];
+
+function main() {
+  const parser = new argparse.ArgumentParser();
+  parser.addArgument('--out', {help: 'Output directory'});
+  parser.addArgument(['--watch', '-w'], {action: 'storeTrue'});
+  parser.addArgument(['--serve', '-s'], {action: 'storeTrue'});
+  parser.addArgument(['--verbose', '-v'], {action: 'storeTrue'});
+  parser.addArgument(['--no-build', '-n'], {action: 'storeTrue'});
+  parser.addArgument(['--no-wasm', '-W'], {action: 'storeTrue'});
+  parser.addArgument(['--run-tests', '-t'], {action: 'storeTrue'});
+
+  const args = parser.parseArgs();
+  const clean = !args.no_build;
+  cfg.outDir = ensureDir(args.out || cfg.outDir);
+  cfg.outUiDir = ensureDir(pjoin(cfg.outDir, 'ui'), clean);
+  cfg.outDistDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
+  cfg.outTscDir = ensureDir(pjoin(cfg.outUiDir, 'tsc'));
+  cfg.outGenDir = ensureDir(pjoin(cfg.outUiDir, 'tsc/gen'));
+  cfg.watch = !!args.watch;
+  cfg.verbose = !!args.verbose;
+  cfg.startHttpServer = args.serve;
+
+  // Check that deps are current before starting.
+  const installBuildDeps = pjoin(ROOT_DIR, 'tools/install-build-deps');
+  const depsArgs = ['--check-only', pjoin(cfg.outDir, '.check_deps'), '--ui'];
+  exec(installBuildDeps, depsArgs);
+
+  console.log('Entering', cfg.outDir);
+  process.chdir(cfg.outDir);
+  processDir(cfg.outDistDir);  // Watches the /dist dir for HTTP live reload.
+
+  if (args.no_build) {
+    addTask(() => {});  // Will kick the http server if --serve.
+    return;
+  }
+
+  if (!args.no_wasm) {
+    buildWasm();
+  }
+
+  updateSymilnks();
+  processDir('ui/src/assets');
+  processDir('buildtools/typefaces');
+  processDir('buildtools/catapult_trace_viewer');
+  compileProtos();
+  genVersion();
+  compileTs('ui');
+  bundleJs('rollup.config.js');
+
+  if (!cfg.watch) {
+    // Maintaining the service worker in watch mode is too convoluted as it
+    // needs to be constantly updated on every source change.
+    addTask(genServiceWorkerMap);
+    compileTs('ui/src/service_worker');
+    bundleJs('rollup-serviceworker.config.js');
+  }
+
+  if (args.run_tests) {
+    runTests();
+  }
+}
+
+// -----------
+// Build rules
+// -----------
+
+function runTests() {
+  const args = ['--rootDir', cfg.outTscDir];
+  for (const cfgFile of cfg.testConfigs) {
+    args.push('--projects', pjoin(ROOT_DIR, 'ui/config', cfgFile));
+  }
+  if (cfg.watch) {
+    args.push('--watchAll');
+    addTask(execNode, ['jest', args, {async: true}]);
+  } else {
+    addTask(execNode, ['jest', args]);
+  }
+}
+
+function copyIntoDist(src, dst) {
+  addTask(cp, [src, pjoin(cfg.outDistDir, dst)]);
+}
+
+function copyAssets(src, dst) {
+  addTask(cp, [src, pjoin(cfg.outDistDir, 'assets', dst)]);
+}
+
+function compileScss() {
+  const src = pjoin(ROOT_DIR, 'ui/src/assets/perfetto.scss');
+  const dst = pjoin(cfg.outDistDir, 'perfetto.css');
+  // In watch mode, don't exit(1) if scss fails. It can easily happen by
+  // having a typo in the css. It will still print an errror.
+  const noErrCheck = !!cfg.watch;
+  addTask(execNode, ['node-sass', ['--quiet', src, dst], {noErrCheck}]);
+}
+
+function compileProtos() {
+  const dstJs = pjoin(cfg.outGenDir, 'protos.js');
+  const dstTs = pjoin(cfg.outGenDir, 'protos.d.ts');
+  const inputs = [
+    'protos/perfetto/trace_processor/trace_processor.proto',
+    'protos/perfetto/common/trace_stats.proto',
+    'protos/perfetto/common/tracing_service_capabilities.proto',
+    'protos/perfetto/config/perfetto_config.proto',
+    'protos/perfetto/ipc/consumer_port.proto',
+    'protos/perfetto/ipc/wire_protocol.proto',
+    'protos/perfetto/metrics/metrics.proto',
+  ];
+  const pbjsArgs = [
+    '--force-number',
+    '-t',
+    'static-module',
+    '-w',
+    'commonjs',
+    '-p',
+    ROOT_DIR,
+    '-o',
+    dstJs
+  ].concat(inputs);
+  addTask(execNode, ['pbjs', pbjsArgs]);
+  const pbtsArgs = ['-p', ROOT_DIR, '-o', dstTs, dstJs];
+  addTask(execNode, ['pbts', pbtsArgs]);
+}
+
+function genVersion() {
+  const cmd = 'python3';
+  const args = [
+    pjoin(ROOT_DIR, 'tools/write_version_header.py'),
+    '--changelog',
+    pjoin(ROOT_DIR, 'CHANGELOG'),
+    '--ts_out',
+    pjoin(cfg.outGenDir, 'perfetto_version.ts')
+  ]
+  addTask(exec, [cmd, args]);
+}
+
+function updateSymilnks() {
+  mkSymlinkSync(cfg.outUiDir, pjoin(ROOT_DIR, 'ui/out'));
+  mkSymlinkSync(
+      pjoin(ROOT_DIR, 'ui/node_modules'), pjoin(cfg.outTscDir, 'node_modules'))
+}
+
+function buildWasm() {
+  const gnArgs = ['gen', `--args=is_debug=${cfg.debug}`, cfg.outDir];
+  addTask(exec, [pjoin(ROOT_DIR, 'tools/gn'), gnArgs]);
+
+  const ninjaArgs = ['-C', cfg.outDir]
+  ninjaArgs.push(...cfg.wasmModules.map(x => `${x}_wasm`));
+  addTask(exec, [pjoin(ROOT_DIR, 'tools/ninja'), ninjaArgs]);
+
+  const wasmOutDir = pjoin(cfg.outDir, 'wasm');
+  for (const wasmMod of cfg.wasmModules) {
+    // The .wasm file goes directly into the dist dir (also .map in debug)
+    for (const ext of ['.wasm'].concat(cfg.debug ? ['.map'] : [])) {
+      const src = `${wasmOutDir}/${wasmMod}${ext}`;
+      addTask(cp, [src, pjoin(cfg.outDistDir, wasmMod + ext)]);
+    }
+    // The .js / .ts go into intermediates, they will be bundled by rollup.
+    for (const ext of ['.js', '.d.ts']) {
+      const fname = `${wasmMod}${ext}`;
+      addTask(cp, [pjoin(wasmOutDir, fname), pjoin(cfg.outGenDir, fname)]);
+    }
+  }
+}
+
+function compileTs(project) {
+  const args = [
+    '--project',
+    pjoin(ROOT_DIR, project),
+    '--outDir',
+    cfg.outTscDir,
+  ];
+  if (cfg.watch) {
+    args.push('--watch', '--preserveWatchOutput');
+    addTask(execNode, ['tsc', args, {async: true}]);
+  } else {
+    addTask(execNode, ['tsc', args]);
+  }
+}
+
+function bundleJs(cfgName) {
+  const rcfg = pjoin(ROOT_DIR, 'ui/config', cfgName)
+  // TODO(primiano): add '--failAfterWarnings' if we fix circular deps.
+  const args = ['-c', rcfg, '--no-indent'];
+  args.push(...(cfg.verbose ? [] : ['--silent']));
+  if (cfg.watch) {
+    args.push('--watch', '--waitForBundleInput', '--no-watch.clearScreen');
+    addTask(execNode, ['rollup', args, {async: true}]);
+  } else {
+    addTask(execNode, ['rollup', args]);
+  }
+}
+
+function genServiceWorkerMap() {
+  const distFiles = [];
+  walk(cfg.outDistDir, f => distFiles.push(f));
+  const dst = pjoin(cfg.outGenDir, 'dist_file_map.ts');
+  const cmd = 'python3';
+  const args = [
+    pjoin(ROOT_DIR, 'gn/standalone/write_ui_dist_file_map.py'),
+    '--out',
+    dst,
+    '--strip',
+    cfg.outDistDir,
+  ].concat(distFiles);
+  exec(cmd, args);
+}
+
+function startServer() {
+  const port = 10000;
+  console.log(`Starting HTTP server on http://localhost:${port}`)
+  http.createServer(function(req, res) {
+        console.debug('GET', req.url);
+        const uri = req.url === '/' ? '/index.html' : req.url;
+
+        if (req.url === '/live_reload') {
+          const head = {
+            'Content-Type': 'text/plain',
+            'Transfer-Encoding': 'chunked',
+          };
+          res.writeHead(200, head);
+          res.write('');
+          const arrayIdx = httpWatches.length;
+          // We never remove from the array, the delete leaves an undefined item
+          // around. It makes keeping track of the index easier at the cost of a
+          // small leak.
+          httpWatches.push(res);
+          req.on('close', () => delete httpWatches[arrayIdx]);
+          return;
+        }
+
+        fs.readFile(path.join(cfg.outDistDir, uri), function(err, data) {
+          if (err) {
+            res.writeHead(404);
+            res.end(JSON.stringify(err));
+            return;
+          }
+          // TODO js header mime.
+          const mimeMap = {
+            'html': 'text/html',
+            'css': 'text/css',
+            'js': 'text/javascript',
+            'wasm': 'application/wasm',
+          };
+          const ext = uri.split('.').pop();
+          const cType = mimeMap[ext] || 'octect/stream';
+          const head = {'Cache-Control': 'no-cache', 'Content-Type': cType};
+          res.writeHead(200, head);
+          res.end(data);
+        });
+      })
+      .listen(port);
+}
+
+function notifyLiveServer(changedFile) {
+  for (const cli of httpWatches) {
+    if (cli === undefined) continue;
+    cli.write(path.relative(cfg.outDistDir, changedFile) + '\n');
+  }
+}
+
+// -----------------------
+// Task chaining functions
+// -----------------------
+
+function addTask(func, args) {
+  const task = new Task(func, args);
+  for (const t of tasks) {
+    if (t.identity === task.identity) {
+      return;
+    }
+  }
+  tasks.push(task);
+  setTimeout(runTasks, 0);
+}
+
+function runTasks() {
+  const snapTasks = tasks.splice(0);  // snap = std::move(tasks).
+  tasksTot += snapTasks.length;
+  for (const task of snapTasks) {
+    const ts = `[${(new Date()).toLocaleTimeString()}]`;
+    console.log(`${ts} [${++tasksRan}/${tasksTot}] ${task.description}`);
+    task.func.apply(/*this=*/ undefined, task.args);
+  }
+  // Start the web server once reaching quiescence.
+  if (tasks.length === 0 && !serverStarted && cfg.startHttpServer) {
+    serverStarted = true;
+    startServer();
+  }
+}
+
+function processFile(absPath) {
+  console.assert(fs.existsSync(absPath));
+  console.assert(path.isAbsolute(absPath));
+  const normPath = path.relative(ROOT_DIR, absPath);
+  for (const rule of RULES) {
+    const match = rule.r.exec(normPath);
+    if (!match || match[0] !== normPath) continue;
+    const captureGroup = match.length > 1 ? match[1] : undefined;
+    rule.f(absPath, captureGroup);
+    return;
+  }
+}
+
+function processDir(dir, regex) {
+  const filterFn = regex ? absPath => regex.test(absPath) : () => true;
+  const absDir = path.isAbsolute(dir) ? dir : pjoin(ROOT_DIR, dir);
+  // Add a fs watch if in watch mode.
+  if (cfg.watch) {
+    fs.watch(absDir, {recursive: true}, (_eventType, fileName) => {
+      const filePath = pjoin(absDir, fileName);
+      if (!filterFn(filePath)) return;
+      if (cfg.verbose) {
+        console.log('File change detected', _eventType, filePath);
+      }
+      if (fs.existsSync(filePath)) processFile(filePath, filterFn);
+    });
+  }
+  // Scan all files.
+  walk(absDir, f => {
+    if (filterFn(f)) processFile(f);
+  });
+}
+
+// ------------------------------------------
+// File system & subprocess utility functions
+// ------------------------------------------
+
+class Task {
+  constructor(func, args) {
+    this.func = func;
+    this.args = args || [];
+    // |identity| is used to dedupe identical tasks in the queue.
+    this.identity = JSON.stringify([this.func.name, this.args]);
+  }
+
+  get description() {
+    const ret = this.func.name.startsWith('exec') ? [] : [this.func.name];
+    const flattenedArgs = [].concat.apply([], this.args);
+    for (const arg of flattenedArgs) {
+      const argStr = `${arg}`;
+      if (argStr.startsWith('/')) {
+        ret.push(path.relative(cfg.outDir, arg));
+      } else {
+        ret.push(argStr);
+      }
+    }
+    return ret.join(' ');
+  }
+}
+
+function walk(dir, callback, skipRegex) {
+  for (const child of fs.readdirSync(dir)) {
+    const childPath = pjoin(dir, child);
+    if (fs.lstatSync(childPath).isDirectory()) {
+      if (skipRegex !== undefined && skipRegex.test(child)) continue;
+      walk(childPath, callback);
+    } else {
+      callback(childPath);
+    }
+  }
+}
+
+function ensureDir(dirPath, clean) {
+  const exists = fs.existsSync(dirPath);
+  if (exists && clean) {
+    console.log('rm', dirPath);
+    fs.rmSync(dirPath, {recursive: true});
+  }
+  if (!exists || clean) fs.mkdirSync(dirPath, {recursive: true});
+  return dirPath;
+}
+
+function cp(src, dst) {
+  ensureDir(path.dirname(dst));
+  if (cfg.verbose) {
+    console.log(
+        'cp', path.relative(ROOT_DIR, src), '->', path.relative(ROOT_DIR, dst));
+  }
+  fs.copyFileSync(src, dst);
+}
+
+function mkSymlinkSync(src, dst) {
+  // If the symlink already points to the right place don't touch it. This is
+  // to avoid changing the mtime of the ui/ dir when unnecessary.
+  if (fs.existsSync(dst)) {
+    if (fs.lstatSync(dst).isSymbolicLink() && fs.readlinkSync(dst) === src) {
+      return;
+    } else {
+      fs.unlinkSync(dst);
+    }
+  }
+  fs.symlinkSync(src, dst);
+}
+
+function exec(cmd, args, opts) {
+  opts = opts || {};
+  if (cfg.verbose) console.log(`${cmd} ${args.join(' ')}\n`);
+  const spawnOpts = {cwd: cfg.outDir, stdio: ['ignore', 'inherit', 'inherit']};
+  const checkExitCode = code => {
+    if (code !== 0 && !opts.noErrCheck) {
+      console.error(`${cmd} ${args.join(' ')} failed with code ${code}`);
+      process.exit(1);
+    }
+  };
+  if (opts.async) {
+    const proc = child_process.spawn(cmd, args, spawnOpts);
+    return new Promise((resolve, _reject) => {
+      proc.on('exit', () => {
+        checkExitCode(proc.exitCode);
+        resolve();
+      });
+    });
+  } else {
+    checkExitCode(child_process.spawnSync(cmd, args, spawnOpts).status);
+  }
+}
+
+function execNode(module, args, opts) {
+  const modPath = pjoin(ROOT_DIR, 'ui/node_modules/.bin', module);
+  const nodeBin = pjoin(ROOT_DIR, 'tools/node');
+  args = [modPath].concat(args || []);
+  const argsJson = JSON.stringify(args);
+  return exec(nodeBin, args, opts);
+}
+
+main();
