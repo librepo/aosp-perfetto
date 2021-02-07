@@ -1416,30 +1416,35 @@ class JsonExporter {
           region["sa"] = base::Uint64ToHexStringNoPrefix(
               static_cast<uint64_t>(smaps_table.start_address()[smaps_index]));
           region["sz"] = base::Uint64ToHexStringNoPrefix(
-              static_cast<uint64_t>(smaps_table.size_kb()[smaps_index]));
+              static_cast<uint64_t>(smaps_table.size_kb()[smaps_index]) * 1024);
           region["ts"] =
               Json::Int64(smaps_table.module_timestamp()[smaps_index]);
           region["id"] = GetNonNullString(
               storage_, smaps_table.module_debugid()[smaps_index]);
           region["df"] = GetNonNullString(
               storage_, smaps_table.module_debug_path()[smaps_index]);
-          region["bs"]["pc"] =
-              base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(
-                  smaps_table.private_clean_resident_kb()[smaps_index]));
-          region["bs"]["pd"] =
-              base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(
-                  smaps_table.private_dirty_kb()[smaps_index]));
-          region["bs"]["pss"] =
-              base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(
-                  smaps_table.proportional_resident_kb()[smaps_index]));
-          region["bs"]["sc"] =
-              base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(
-                  smaps_table.shared_clean_resident_kb()[smaps_index]));
-          region["bs"]["sd"] =
-              base::Uint64ToHexStringNoPrefix(static_cast<uint64_t>(
-                  smaps_table.shared_dirty_resident_kb()[smaps_index]));
+          region["bs"]["pc"] = base::Uint64ToHexStringNoPrefix(
+              static_cast<uint64_t>(
+                  smaps_table.private_clean_resident_kb()[smaps_index]) *
+              1024);
+          region["bs"]["pd"] = base::Uint64ToHexStringNoPrefix(
+              static_cast<uint64_t>(
+                  smaps_table.private_dirty_kb()[smaps_index]) *
+              1024);
+          region["bs"]["pss"] = base::Uint64ToHexStringNoPrefix(
+              static_cast<uint64_t>(
+                  smaps_table.proportional_resident_kb()[smaps_index]) *
+              1024);
+          region["bs"]["sc"] = base::Uint64ToHexStringNoPrefix(
+              static_cast<uint64_t>(
+                  smaps_table.shared_clean_resident_kb()[smaps_index]) *
+              1024);
+          region["bs"]["sd"] = base::Uint64ToHexStringNoPrefix(
+              static_cast<uint64_t>(
+                  smaps_table.shared_dirty_resident_kb()[smaps_index]) *
+              1024);
           region["bs"]["sw"] = base::Uint64ToHexStringNoPrefix(
-              static_cast<uint64_t>(smaps_table.swap_kb()[smaps_index]));
+              static_cast<uint64_t>(smaps_table.swap_kb()[smaps_index]) * 1024);
           smaps.append(region);
         }
 
