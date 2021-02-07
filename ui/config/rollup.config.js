@@ -61,8 +61,8 @@ function defBundle(bundle, distDir) {
 }
 
 export default [
-  defBundle('frontend', 'dist'),
-  defBundle('controller', 'dist'),
-  defBundle('engine', 'dist'),
+  defBundle('frontend', 'dist/latest'),
+  defBundle('controller', 'dist/latest'),
+  defBundle('engine', 'dist/latest'),
   defBundle('chrome_extension', 'chrome_extension'),
 ]

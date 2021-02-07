@@ -1,20 +1,53 @@
 <!doctype html>
 <html lang="en-us">
 <head>
+  <meta charset="utf-8">
   <title>Perfetto UI</title>
   <!-- See b/149573396 for CSP rationale. -->
   <!-- TODO(b/121211019): remove script-src-elem rule once fixed. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'sha256-LirUKeorCU4uRNtNzr8tlB11uy8rzrdmqHCX38JSwHY='; script-src 'self' https://*.google.com https://*.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; connect-src 'self' http://127.0.0.1:9001 https://www.google-analytics.com https://*.googleapis.com blob: data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; navigate-to https://*.perfetto.dev;">
-
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'sha256-LirUKeorCU4uRNtNzr8tlB11uy8rzrdmqHCX38JSwHY='; script-src 'self' 'sha256-jSoG9gwaQGbyjOyCnbNBj1qMha6BTbENbzx11Cjz7hY=' https://*.google.com https://*.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; connect-src 'self' http://127.0.0.1:9001 https://www.google-analytics.com https://*.googleapis.com blob: data:; img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com; navigate-to https://*.perfetto.dev;">
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
-  <link href="perfetto.css" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-</head>
-<body>
-  <main>
-    <div class="full-page-loading-screen"></div>
-  </main>
-  <div id="main-modal" aria-hidden="true" class="modal micromodal-slide"></div>
+  <link rel="shortcut icon" id="favicon" type="image/png" href="data:image/png;base64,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">
+  </head>
+<body data-perfetto_version='{"stable":"v12.1.79", "canary":"v2"}'>
+  <pre id="page_load_failure_msg">
+      Perfetto UI - Viewer for Chrome and Android performance traces.
+
+      If this message doesn't disappear after some seconds something went wrong while loading the UI.
+      TODO try SHIFT-R to disable service worker. TOOD check what happens if it fails.
+
+      Please file a bug attaching logs and screenshots from the browser developer tools:
+      Googlers:      <a href="http://go/perfetto-ui-bug" target="_blank">go/perfetto-ui-bug</a>
+      Non-googlers:  <a href="https://github.com/google/perfetto/issues/new" target="_blank">github.com/google/perfetto/issues/new</a>
+  </pre>
+  <script type="text/javascript">
+    'use strict';
+    // If the contents of this script changes, the CSP needs to be updated with
+    // the new sha256 of this block. Chrome devtools echoes the right hash in
+    // the error message, copy/paste it from there.
+    (function () {
+      // If the frontend doesn't come up within 3 seconds, make the error
+      // message above visible.
+      function setFallbackVisibility(viz) {
+        const div = document.getElementById('page_load_failure_msg');
+        if (div) div.style.display = viz ? 'block' : 'none';
+      }
+      setFallbackVisibility(false);
+      setTimeout(() => setFallbackVisibility(true), 3000);
+
+      const versionMap = JSON.parse(document.body.dataset['perfetto_version']);
+      const channel = localStorage.getItem('perfettoUiChannel') || 'stable';
+      const version = versionMap[channel] || versionMap['stable'];
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = version + '/perfetto.css';
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = version + '/frontend_bundle.js';
+
+      document.head.append(css, script);
+    })();
+  </script>
 </body>
 </html>
-<script src="frontend_bundle.js"></script>

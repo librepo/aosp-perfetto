@@ -21,12 +21,14 @@
 
 const argparse = require('argparse');
 const child_process = require('child_process');
+var crypto = require('crypto');
 const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const pjoin = path.join;
 
 const ROOT_DIR = path.dirname(__dirname);  // The repo root.
+const VERSION_SCRIPT = pjoin(ROOT_DIR, 'tools/write_version_header.py');
 
 const cfg = {
   watch: false,
@@ -38,22 +40,24 @@ const cfg = {
 
   // The fields below will be changed by main() after cmdline parsing.
   outDir: pjoin(ROOT_DIR, 'out/ui'),
-  outDistDir: '',  // The final output directory for the UI.
-  outExtDir: '',   // The final output directory for the Chrome extension.
-  outTscDir: '',   // The intermediate dir where typescript transpiled JS go.
-  outGenDir: '',   // The intermediate dir where generated js (e.g., protos) go.
+  version: '',         // v1.2.3, derived from the CHANGELOG + git.
+  outDistRootDir: '',  // The root output dir (dist/).
+  outDistDir: '',      // The output dir for the current version (dist/v1.2.3/).
+  outExtDir: '',       // The output dir for the Chrome extension.
+  outTscDir: '',  // The intermediate dir where typescript transpiled JS go.
+  outGenDir: '',  // The intermediate dir where generated js (e.g., protos) go.
 };
 
 const RULES = [
-  {r: /ui\/src\/assets\/(index.html)/, f: copyIntoDist},
+  {r: /ui\/src\/assets\/(index.html)/, f: copyIntoDistRoot},
   {r: /ui\/src\/assets\/((.*)[.]png)/, f: copyAssets},
   {r: /buildtools\/typefaces\/(.+[.]woff2)/, f: copyAssets},
   {r: /buildtools\/catapult_trace_viewer\/(.+(js|html))/, f: copyAssets},
   {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
   {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
   {r: /ui\/src\/chrome_extension\/.*/, f: copyExtensionAssets},
+  {r: /.*\/dist\/.+\/(?!manifest\.json).*/, f: genServiceWorkerManifest},
   {r: /.*\/dist\/.*/, f: notifyLiveServer},
-  {r: /.*\/dist\/(?!service_worker).*/, f: genServiceWorkerDistHashes},
 ];
 
 let tasks = [];
@@ -79,7 +83,10 @@ function main() {
   cfg.outDir = ensureDir(args.out || cfg.outDir);
   cfg.outUiDir = ensureDir(pjoin(cfg.outDir, 'ui'), clean);
   cfg.outExtDir = ensureDir(pjoin(cfg.outUiDir, 'chrome_extension'));
-  cfg.outDistDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
+  cfg.outDistRootDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
+  const proc = exec('python3', [VERSION_SCRIPT, '--stdout'], {stdout: 'pipe'});
+  cfg.version = proc.stdout.toString().trim();
+  cfg.outDistDir = ensureDir(pjoin(cfg.outDistRootDir, cfg.version));
   cfg.outTscDir = ensureDir(pjoin(cfg.outUiDir, 'tsc'));
   cfg.outGenDir = ensureDir(pjoin(cfg.outUiDir, 'tsc/gen'));
   cfg.watch = !!args.watch;
@@ -106,7 +113,7 @@ function main() {
   // Watches the /dist. When changed:
   // - Notifies the HTTP live reload clients.
   // - Regenerates the ServiceWorker file map.
-  scanDir(cfg.outDistDir);
+  scanDir(cfg.outDistRootDir);
 
   if (args.no_build) {
     addTask(() => {});  // Will kick the http server if --serve.
@@ -128,7 +135,7 @@ function main() {
   bundleJs('rollup.config.js');
 
   // ServiceWorker.
-  genServiceWorkerDistHashes();
+  genServiceWorkerManifest();
   transpileTsProject('ui/src/service_worker');
   bundleJs('rollup-serviceworker.config.js');
 
@@ -152,6 +159,10 @@ function runTests() {
   } else {
     addTask(execNode, ['jest', args]);
   }
+}
+
+function copyIntoDistRoot(src, dst) {
+  addTask(cp, [src, pjoin(cfg.outDistRootDir, dst)]);
 }
 
 function copyIntoDist(src, dst) {
@@ -202,9 +213,7 @@ function compileProtos() {
 function genVersion() {
   const cmd = 'python3';
   const args = [
-    pjoin(ROOT_DIR, 'tools/write_version_header.py'),
-    '--changelog',
-    pjoin(ROOT_DIR, 'CHANGELOG'),
+    VERSION_SCRIPT,
     '--ts_out',
     pjoin(cfg.outGenDir, 'perfetto_version.ts')
   ]
@@ -213,6 +222,13 @@ function genVersion() {
 
 function updateSymilnks() {
   mkSymlinkSync(cfg.outUiDir, pjoin(ROOT_DIR, 'ui/out'));
+
+  // Creates a out/dist/latest -> out/dist/v1.2.3 symlink, so rollup config
+  // can point to that without having to know the current version number.
+  mkSymlinkSync(
+      path.relative(cfg.outDistRootDir, cfg.outDistDir),
+      pjoin(cfg.outDistRootDir, 'latest'));
+
   mkSymlinkSync(
       pjoin(ROOT_DIR, 'ui/node_modules'), pjoin(cfg.outTscDir, 'node_modules'))
 }
@@ -268,23 +284,20 @@ function bundleJs(cfgName) {
   }
 }
 
-function genServiceWorkerDistHashes() {
-  function write_ui_dist_file_map() {
-    const distFiles = [];
-    const skipRegex = /(service_worker\.js)|(\.map$)/;
-    walk(cfg.outDistDir, f => distFiles.push(f), skipRegex);
-    const dst = pjoin(cfg.outGenDir, 'dist_file_map.ts');
-    const cmd = 'python3';
-    const args = [
-      pjoin(ROOT_DIR, 'gn/standalone/write_ui_dist_file_map.py'),
-      '--out',
-      dst,
-      '--strip',
-      cfg.outDistDir,
-    ].concat(distFiles);
-    exec(cmd, args);
+function genServiceWorkerManifest() {
+  function make_manifest() {
+    const manifest = {resources: {}};
+    const skipRegex = /(\.map|manifest\.json)$/;  // Skip source maps.
+    walk(cfg.outDistDir, absPath => {
+      const contents = fs.readFileSync(absPath);
+      const relPath = path.relative(cfg.outDistDir, absPath);
+      const b64 = crypto.createHash('sha256').update(contents).digest('base64');
+      manifest.resources[relPath] = 'sha256-' + b64;
+    }, skipRegex);
+    const manifestJson = JSON.stringify(manifest, null, 2);
+    fs.writeFileSync(pjoin(cfg.outDistDir, 'manifest.json'), manifestJson);
   }
-  addTask(write_ui_dist_file_map, []);
+  addTask(make_manifest, []);
 }
 
 function startServer() {
@@ -297,19 +310,14 @@ function startServer() {
           uri += 'index.html';
         }
 
-        if (uri.indexOf('..') >= 0) {
-          res.writeHead(403);
-          res.end(`Invalid uri ${uri}`);
-          return;
-        }
-
         if (uri === '/live_reload') {
+          // Implements the Server-Side-Events protocol.
           const head = {
-            'Content-Type': 'text/plain',
-            'Transfer-Encoding': 'chunked',
+            'Content-Type': 'text/event-stream',
+            'Connection': 'keep-alive',
+            'Cache-Control': 'no-cache'
           };
           res.writeHead(200, head);
-          res.write('');
           const arrayIdx = httpWatches.length;
           // We never remove from the array, the delete leaves an undefined item
           // around. It makes keeping track of the index easier at the cost of a
@@ -319,24 +327,31 @@ function startServer() {
           return;
         }
 
-        fs.readFile(path.join(cfg.outDistDir, uri), function(err, data) {
+        const absPath = path.normalize(path.join(cfg.outDistRootDir, uri));
+        fs.readFile(absPath, function(err, data) {
           if (err) {
             res.writeHead(404);
             res.end(JSON.stringify(err));
             return;
           }
-          // TODO js header mime.
+
           const mimeMap = {
             'html': 'text/html',
             'css': 'text/css',
-            'js': 'text/javascript',
+            'js': 'application/javascript',
             'wasm': 'application/wasm',
           };
           const ext = uri.split('.').pop();
           const cType = mimeMap[ext] || 'octect/stream';
-          const head = {'Cache-Control': 'no-cache', 'Content-Type': cType};
+          const head = {
+            'Content-Type': cType,
+            'Content-Length': data.length,
+            'Last-Modified': fs.statSync(absPath).mtime.toUTCString(),
+            'Cache-Control': 'no-cache',
+          };
           res.writeHead(200, head);
-          res.end(data);
+          res.write(data);
+          res.end();
         });
       })
       .listen(port);
@@ -345,7 +360,8 @@ function startServer() {
 function notifyLiveServer(changedFile) {
   for (const cli of httpWatches) {
     if (cli === undefined) continue;
-    cli.write(path.relative(cfg.outDistDir, changedFile) + '\n');
+    cli.write(
+        'data: ' + path.relative(cfg.outDistRootDir, changedFile) + '\n\n');
   }
 }
 
@@ -404,7 +420,6 @@ function scanFile(absPath) {
     if (!match || match[0] !== normPath) continue;
     const captureGroup = match.length > 1 ? match[1] : undefined;
     rule.f(absPath, captureGroup);
-    //
   }
 }
 
@@ -461,9 +476,9 @@ function walk(dir, callback, skipRegex) {
   for (const child of fs.readdirSync(dir)) {
     const childPath = pjoin(dir, child);
     const stat = fs.lstatSync(childPath);
+    if (skipRegex !== undefined && skipRegex.test(child)) continue;
     if (stat.isDirectory()) {
-      if (skipRegex !== undefined && skipRegex.test(child)) continue;
-      walk(childPath, callback);
+      walk(childPath, callback, skipRegex);
     } else if (!stat.isSymbolicLink()) {
       callback(childPath);
     }
@@ -504,8 +519,9 @@ function mkSymlinkSync(src, dst) {
 
 function exec(cmd, args, opts) {
   opts = opts || {};
+  opts.stdout = opts.stdout || 'inherit';
   if (cfg.verbose) console.log(`${cmd} ${args.join(' ')}\n`);
-  const spawnOpts = {cwd: cfg.outDir, stdio: ['ignore', 'inherit', 'inherit']};
+  const spwOpts = {cwd: cfg.outDir, stdio: ['ignore', opts.stdout, 'inherit']};
   const checkExitCode = (code, signal) => {
     if (signal === 'SIGINT' || signal === 'SIGTERM') return;
     if (code !== 0 && !opts.noErrCheck) {
@@ -514,7 +530,7 @@ function exec(cmd, args, opts) {
     }
   };
   if (opts.async) {
-    const proc = child_process.spawn(cmd, args, spawnOpts);
+    const proc = child_process.spawn(cmd, args, spwOpts);
     const procIndex = subprocesses.length;
     subprocesses.push(proc);
     return new Promise((resolve, _reject) => {
@@ -525,8 +541,9 @@ function exec(cmd, args, opts) {
       });
     });
   } else {
-    const spawnRes = child_process.spawnSync(cmd, args, spawnOpts);
+    const spawnRes = child_process.spawnSync(cmd, args, spwOpts);
     checkExitCode(spawnRes.status, spawnRes.signal);
+    return spawnRes;
   }
 }
 
@@ -537,5 +554,6 @@ function execNode(module, args, opts) {
   const argsJson = JSON.stringify(args);
   return exec(nodeBin, args, opts);
 }
+
 
 main();

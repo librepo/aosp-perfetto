@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {utf8Decode} from '../base/string_utils';
-
 let lastReloadDialogTime = 0;
 const kMinTimeBetweenDialogsMs = 10000;
 const changedPaths = new Set<string>();
@@ -21,32 +19,18 @@ const changedPaths = new Set<string>();
 export function initLiveReloadIfLocalhost() {
   if (!location.origin.startsWith('http://localhost:')) return;
 
-  // /live_reload serves a Transfer-Encoding: chunked response which pushes on
-  // line for each file changed.
-  fetch('/live_reload', {cache: 'no-store'})
-      .then(async resp => {
-        if (!resp.ok) return;
-        console.log('Started live reload watcher', resp.ok);
-        const reader = resp.body!.getReader();
-        for (;;) {
-          const chunk = await reader.read();
-          if (chunk.done) break;
-          const changedFiles = utf8Decode(chunk.value).trim().split('\n');
-          for (const change of changedFiles) {
-            console.log('Live reload:', change);
-            changedPaths.add(change);
-            if (change.endsWith('.css')) {
-              reloadCSS();
-            } else if (change.endsWith('.html') || change.endsWith('.js')) {
-              reloadDelayed();
-            }
-          }
-        }
-      })
-      .catch(() => {
-        // Restart if the chunked connection drops.
-        setTimeout(initLiveReloadIfLocalhost, 10000);
-      });
+  const monitor = new EventSource('/live_reload');
+  monitor.onerror = (err) => console.error('LiveReload SSE error', err);
+  monitor.onmessage = msg => {
+    const change = msg.data;
+    console.log('Live reload:', change);
+    changedPaths.add(change);
+    if (change.endsWith('.css')) {
+      reloadCSS();
+    } else if (change.endsWith('.html') || change.endsWith('.js')) {
+      reloadDelayed();
+    }
+  };
 }
 
 function reloadCSS() {

@@ -265,12 +265,16 @@ function setExtensionAvailability(available: boolean) {
 }
 
 function main() {
+  // Clear all the contents of the initial page (e.g. the <pre> error message)
+  // And replace it with the root <main> element which will be used by mithril.
+  document.body.innerHTML = '<main></main>';
+
   // Add Error handlers for JS error and for uncaught exceptions in promises.
   setErrorHandler((err: string) => maybeShowErrorDialog(err));
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
 
-  const controller = new Worker('controller_bundle.js');
+  const controller = new Worker(globals.root + 'controller_bundle.js');
   const frontendChannel = new MessageChannel();
   const controllerChannel = new MessageChannel();
   const extensionLocalChannel = new MessageChannel();
@@ -334,6 +338,7 @@ function main() {
   }
 
   updateAvailableAdbDevices();
+
   try {
     navigator.usb.addEventListener(
         'connect', () => updateAvailableAdbDevices());
