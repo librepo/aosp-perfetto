@@ -1,19 +1,51 @@
 <!doctype html>
 <html lang="en-us">
 <head>
+  <meta charset="utf-8">
   <title>Perfetto UI</title>
   <!-- See b/149573396 for CSP rationale. -->
   <!-- TODO(b/121211019): remove script-src-elem rule once fixed. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src-elem 'self' https://*.google.com https://*.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com 'sha256-eYlPNiizBKy/rhHAaz06RXrXVsKmBN6tTFYwmJTvcwc='; object-src 'none'; connect-src 'self' http://127.0.0.1:9001 https://www.google-analytics.com https://*.googleapis.com blob: data:; img-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; navigate-to https://*.perfetto.dev;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fd53NPtB0AHAmagpZGoD3cUMxItTc8VTC3nEllC47AA=' https://*.google.com https://*.googleusercontent.com https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; connect-src 'self' http://127.0.0.1:9001 https://www.google-analytics.com https://*.googleapis.com blob: data:; img-src 'self' https://www.google-analytics.com https://www.googletagmanager.com data:; navigate-to https://*.perfetto.dev;">
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport" />
-  <link href="perfetto.css" rel="stylesheet">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-</head>
-<body>
+  <link rel="shortcut icon" id="favicon" type="image/png" href="data:image/png;base64,....==">
+  </head>
+<body data-perfetto_version="v1">
   <main>
-    <div class="full-page-loading-screen"></div>
+    <pre id="page_load_failure_msg">
+        If you see this message something went wrong while loading the UI.
+
+        Please file a bug attaching logs and screenshots from the browser developer tools:
+        Googlers:      <a href="http://go/perfetto-ui-bug" target="_blank">go/perfetto-ui-bug</a>
+        Non-googlers:  <a href="https://github.com/google/perfetto/issues/new" target="_blank">github.com/google/perfetto/issues/new</a>
+    </pre>
   </main>
-  <div id="main-modal" aria-hidden="true" class="modal micromodal-slide"></div>
+  <script type="text/javascript">
+    'use strict';
+    // If the contents of this script changes, the CSP needs to be updated with
+    // new sha256 of this block. Chrome devtools echos the right hash in the
+    // error message, copy/paste it form there.
+    (function () {
+      // If the frontend doesn't come up within 2 seconds, make the error
+      // message above visible.
+      function setFallbackVisibility(viz) {
+        const div = document.getElementById('page_load_failure_msg');
+        if (div) div.style.display = viz ? 'block' : 'none';
+      }
+      setFallbackVisibility(false);
+      setTimeout(() => setFallbackVisibility(true), 2000);
+
+      const version = document.body.dataset['perfetto_version'];
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = version + '/perfetto.css';
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = version + '/frontend_bundle.js';
+
+      document.head.append(css, script);
+      document.getElementById('favicon').href = version + '/assets/favicon.png';
+    })();
+  </script>
 </body>
 </html>
-<script src="frontend_bundle.js"></script>

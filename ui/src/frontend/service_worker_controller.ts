@@ -79,7 +79,8 @@ export class ServiceWorkerController {
       console.log('Skipping service worker registration, disabled by the user');
       return;
     }
-    navigator.serviceWorker.register('service_worker.js').then(registration => {
+    const serviceWorkerUri = globals.root + 'service_worker.js';
+    navigator.serviceWorker.register(serviceWorkerUri).then(registration => {
       this._initialWorker = registration.active;
 
       // At this point there are two options:

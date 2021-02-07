@@ -38,14 +38,15 @@ const cfg = {
 
   // The fields below will be changed by main() after cmdline parsing.
   outDir: pjoin(ROOT_DIR, 'out/ui'),
-  outDistDir: '',  // The final output directory for the UI.
-  outExtDir: '',   // The final output directory for the Chrome extension.
-  outTscDir: '',   // The intermediate dir where typescript transpiled JS go.
-  outGenDir: '',   // The intermediate dir where generated js (e.g., protos) go.
+  outDistRootDir: '',  // The final output directory for the UI.
+  outDistDir: '',      // The final output directory for the UI.
+  outExtDir: '',       // The final output directory for the Chrome extension.
+  outTscDir: '',  // The intermediate dir where typescript transpiled JS go.
+  outGenDir: '',  // The intermediate dir where generated js (e.g., protos) go.
 };
 
 const RULES = [
-  {r: /ui\/src\/assets\/(index.html)/, f: copyIntoDist},
+  {r: /ui\/src\/assets\/(index.html)/, f: copyIntoDistRoot},
   {r: /ui\/src\/assets\/((.*)[.]png)/, f: copyAssets},
   {r: /buildtools\/typefaces\/(.+[.]woff2)/, f: copyAssets},
   {r: /buildtools\/catapult_trace_viewer\/(.+(js|html))/, f: copyAssets},
@@ -53,7 +54,7 @@ const RULES = [
   {r: /ui\/src\/assets\/.+[.]scss/, f: compileScss},
   {r: /ui\/src\/chrome_extension\/.*/, f: copyExtensionAssets},
   {r: /.*\/dist\/.*/, f: notifyLiveServer},
-  {r: /.*\/dist\/(?!service_worker).*/, f: genServiceWorkerDistHashes},
+  {r: /.*\/dist\/.*\/(?!service_worker).*/, f: genServiceWorkerDistHashes},
 ];
 
 let tasks = [];
@@ -78,7 +79,8 @@ function main() {
   cfg.outDir = ensureDir(args.out || cfg.outDir);
   cfg.outUiDir = ensureDir(pjoin(cfg.outDir, 'ui'), clean);
   cfg.outExtDir = ensureDir(pjoin(cfg.outUiDir, 'chrome_extension'));
-  cfg.outDistDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
+  cfg.outDistRootDir = ensureDir(pjoin(cfg.outUiDir, 'dist'));
+  cfg.outDistDir = ensureDir(pjoin(cfg.outDistRootDir, 'v1'));
   cfg.outTscDir = ensureDir(pjoin(cfg.outUiDir, 'tsc'));
   cfg.outGenDir = ensureDir(pjoin(cfg.outUiDir, 'tsc/gen'));
   cfg.watch = !!args.watch;
@@ -145,6 +147,10 @@ function runTests() {
   }
 }
 
+function copyIntoDistRoot(src, dst) {
+  addTask(cp, [src, pjoin(cfg.outDistRootDir, dst)]);
+}
+
 function copyIntoDist(src, dst) {
   addTask(cp, [src, pjoin(cfg.outDistDir, dst)]);
 }
@@ -204,6 +210,13 @@ function genVersion() {
 
 function updateSymilnks() {
   mkSymlinkSync(cfg.outUiDir, pjoin(ROOT_DIR, 'ui/out'));
+
+  // Creates a out/dist/latest -> out/dist/v1.2.3 symlink, so rollup config
+  // can point to that without having to know the current version number.
+  mkSymlinkSync(
+      path.relative(cfg.outDistRootDir, cfg.outDistDir),
+      pjoin(cfg.outDistRootDir, 'latest'));
+
   mkSymlinkSync(
       pjoin(ROOT_DIR, 'ui/node_modules'), pjoin(cfg.outTscDir, 'node_modules'))
 }
@@ -263,7 +276,7 @@ function genServiceWorkerDistHashes() {
   function write_ui_dist_file_map() {
     const distFiles = [];
     const skipRegex = /(service_worker\.js)|(\.map$)/;
-    walk(cfg.outDistDir, f => distFiles.push(f), skipRegex);
+    walk(cfg.outDistRootDir, f => distFiles.push(f), skipRegex);
     const dst = pjoin(cfg.outGenDir, 'dist_file_map.ts');
     const cmd = 'python3';
     const args = [
@@ -271,7 +284,7 @@ function genServiceWorkerDistHashes() {
       '--out',
       dst,
       '--strip',
-      cfg.outDistDir,
+      cfg.outDistRootDir,
     ].concat(distFiles);
     exec(cmd, args);
   }
@@ -310,7 +323,7 @@ function startServer() {
           return;
         }
 
-        fs.readFile(path.join(cfg.outDistDir, uri), function(err, data) {
+        fs.readFile(path.join(cfg.outDistRootDir, uri), function(err, data) {
           if (err) {
             res.writeHead(404);
             res.end(JSON.stringify(err));
@@ -336,7 +349,7 @@ function startServer() {
 function notifyLiveServer(changedFile) {
   for (const cli of httpWatches) {
     if (cli === undefined) continue;
-    cli.write(path.relative(cfg.outDistDir, changedFile) + '\n');
+    cli.write(path.relative(cfg.outDistRootDir, changedFile) + '\n');
   }
 }
 
@@ -395,7 +408,6 @@ function scanFile(absPath) {
     if (!match || match[0] !== normPath) continue;
     const captureGroup = match.length > 1 ? match[1] : undefined;
     rule.f(absPath, captureGroup);
-    //
   }
 }
 

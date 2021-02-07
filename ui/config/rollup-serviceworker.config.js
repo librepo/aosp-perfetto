@@ -26,7 +26,7 @@ export default [{
     name: 'service_worker',
     format: 'iife',
     esModule: false,
-    file: `${OUT_SYMLINK}/dist/service_worker.js`,
+    file: `${OUT_SYMLINK}/dist/latest/service_worker.js`,
     sourcemap: true,
   },
   plugins: [

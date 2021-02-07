@@ -270,7 +270,7 @@ function main() {
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
 
-  const controller = new Worker('controller_bundle.js');
+  const controller = new Worker(globals.root + 'controller_bundle.js');
   const frontendChannel = new MessageChannel();
   const controllerChannel = new MessageChannel();
   const extensionLocalChannel = new MessageChannel();
@@ -334,6 +334,7 @@ function main() {
   }
 
   updateAvailableAdbDevices();
+
   try {
     navigator.usb.addEventListener(
         'connect', () => updateAvailableAdbDevices());
