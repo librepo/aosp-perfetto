@@ -23,7 +23,7 @@
 namespace perfetto {
 
 // static
-TracedValue TracedValue::CreateForTest(
+TracedValue TracedValue::CreateFromProto(
     protos::pbzero::DebugAnnotation* context) {
   return TracedValue(context, nullptr);
 }
