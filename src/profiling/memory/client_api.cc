@@ -126,25 +126,18 @@ AHeapInfo& GetHeap(uint32_t id) {
 // We rely on this atomic's destuction being a nop, as it is possible for the
 // hooks to attempt to acquire the spinlock after its destructor should have run
 // (technically a use-after-destruct scenario).
-static_assert(std::is_trivially_destructible<std::atomic<bool>>::value,
-              "lock must be trivially destructible.");
-std::atomic<bool> g_client_lock{false};
+static_assert(
+    std::is_trivially_destructible<perfetto::profiling::Spinlock>::value,
+    "lock must be trivially destructible.");
+perfetto::profiling::Spinlock g_client_lock{};
 
 std::atomic<uint32_t> g_next_heap_id{kMinHeapId};
 
-// Called only if |g_client_lock| acquisition fails, which shouldn't happen
-// unless we're in a completely unexpected state (which we won't know how to
-// recover from). Tries to abort (SIGABRT) the whole process to serve as an
-// explicit indication of a bug.
-//
-// Doesn't use PERFETTO_FATAL as that is a single attempt to self-signal (in
-// practice - SIGTRAP), while abort() tries to make sure the process has
-// exited one way or another.
-__attribute__((noreturn, noinline)) void AbortOnSpinlockTimeout() {
+void OnSpinlockTimeout() {
   PERFETTO_ELOG(
       "Timed out on the spinlock - something is horribly wrong. "
-      "Aborting whole process.");
-  abort();
+      "Leaking heapprofd client.");
+  perfetto::profiling::PoisonSpinlock(&g_client_lock);
 }
 
 void DisableAllHeaps() {
@@ -167,7 +160,7 @@ void DisableAllHeaps() {
 void ShutdownLazy(const std::shared_ptr<perfetto::profiling::Client>& client) {
   ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
   if (PERFETTO_UNLIKELY(!s.locked()))
-    AbortOnSpinlockTimeout();
+    OnSpinlockTimeout();
 
   // other invocation already initiated shutdown
   if (*GetClientLocked() != client)
@@ -247,7 +240,8 @@ void AtForkChild() {
   // the spinlock. We're now the only thread post-fork, so we can reset the
   // spinlock, though the state it protects (the |g_client| shared_ptr) might
   // not be in a consistent state.
-  g_client_lock.store(false);
+  g_client_lock.locked.store(false);
+  g_client_lock.poisoned.store(false);
 
   DisableAllHeaps();
 
@@ -331,7 +325,7 @@ __attribute__((visibility("default"))) uint32_t AHeapProfile_registerHeap(
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     client = *GetClientLocked();
   }
@@ -342,7 +336,7 @@ __attribute__((visibility("default"))) uint32_t AHeapProfile_registerHeap(
     if (interval) {
       ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
       if (PERFETTO_UNLIKELY(!s.locked()))
-        AbortOnSpinlockTimeout();
+        OnSpinlockTimeout();
       info->sampler.SetSamplingInterval(interval);
     }
   }
@@ -360,7 +354,7 @@ AHeapProfile_reportAllocation(uint32_t heap_id, uint64_t id, uint64_t size) {
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     auto* g_client_ptr = GetClientLocked();
     if (!*g_client_ptr)  // no active client (most likely shutting down)
@@ -409,7 +403,7 @@ AHeapProfile_reportSample(uint32_t heap_id, uint64_t id, uint64_t size) {
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     auto* g_client_ptr = GetClientLocked();
     if (!*g_client_ptr)  // no active client (most likely shutting down)
@@ -440,7 +434,7 @@ __attribute__((visibility("default"))) void AHeapProfile_reportFree(
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     client = *GetClientLocked();  // owning copy (or empty)
     if (!client)
@@ -475,7 +469,7 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     auto* g_client_ptr = GetClientLocked();
     if (*g_client_ptr && (*g_client_ptr)->IsConnected()) {
@@ -515,7 +509,7 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
     if (PERFETTO_UNLIKELY(!s.locked()))
-      AbortOnSpinlockTimeout();
+      OnSpinlockTimeout();
 
     // This needs to happen under the lock for mutual exclusion regarding the
     // random engine.
