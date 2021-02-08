@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "197ebdf0_0d6d69af",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-08T11:36:13Z",
+      "side": 1,
+      "message": "The follow-up patch uses it ;)",
+      "parentUuid": "8901f2e3_aca244f5",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2cf045b_5f1a0eb2",
         "filename": "src/tracing/traced_value_unittest.cc",
         "patchSetId": 2
