@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0c1f4f1e_43bfe374",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-08T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a647ba85_d39baddf",
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d88ca657_a0cdd1b3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -123,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5673e2f2_6e1ae8b1",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-08T14:35:12Z",
+      "side": 1,
+      "message": "Moved this to internal::CreateTracedValueFromProto.\n\n(we\u0027ll also need this in chromium)",
+      "parentUuid": "54078ab7_befddd0a",
+      "range": {
+        "startLine": 147,
+        "startChar": 21,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2cf045b_5f1a0eb2",
@@ -136,6 +178,24 @@
       "writtenOn": "2021-02-08T07:02:46Z",
       "side": 1,
       "message": "Can we explain why this is commented out?",
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ca0b26_e90a7185",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-08T14:35:12Z",
+      "side": 1,
+      "message": "I completely forgot about it — was so happy that I got the actual logic in the unittest working \u003d/.\n\nTo get this to work, I had to pass T\u0026 to std::begin in the template specialisation for containers, PTAL.",
+      "parentUuid": "a2cf045b_5f1a0eb2",
       "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
