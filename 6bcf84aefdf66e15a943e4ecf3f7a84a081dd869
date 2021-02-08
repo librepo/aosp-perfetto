@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71e4e826_f41a6800",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-02-08T16:24:36Z",
+      "side": 1,
+      "message": "Some way to dynamically add categories to a DataSource type. For example, see my last comment here:\nhttps://buganizer.corp.google.com/issues/178314761#comment7",
+      "parentUuid": "95d1fe10_72eb1afa",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "6bcf84aefdf66e15a943e4ecf3f7a84a081dd869",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "697985de_c080ad82",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
