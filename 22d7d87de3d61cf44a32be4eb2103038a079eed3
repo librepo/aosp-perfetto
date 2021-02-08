@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b52f91d_3cc6f351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-08T19:48:17Z",
+      "side": 1,
+      "message": "I\u0027ll have a more thorough think about this tomorrow (spooky atomics, after all). But looks fine at a glance. I won\u0027t even speculate on the performance characteristics (a though of \"why not different bits in one word + cmpxchg\" passed my mind, but at the same time it might not matter if the writing core fights for exclusivity of the entire cache line anyway).",
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89fcc09_e0e468b7",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-08T19:48:17Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s easier at this point to use NoDestructor (no_destructor.h in ext/base)? I don\u0027t remember all the details off the top of my head, but I think it\u0027s safe for a global as well. Was a bit overkill for a single bool, but might make more sense now.\n\nSpeaking of, that might also be applicable for g_client_init and g_client_arr as well (with a static behind a getter func)?\n\nNot necessary for this CL however.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd751e1f_0c2f63b0",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-08T19:48:17Z",
+      "side": 1,
+      "message": "Did the debuggerd self-signal idea not go anywhere?\nMore generally: how will we detect that this is happening, extrapolating from a marker in the trace itself?",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250b36b8_3a05db81",
+        "filename": "src/profiling/memory/scoped_spinlock.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-08T19:48:17Z",
+      "side": 1,
+      "message": "nit: typedef shouldn\u0027t be necessarily in C++ iirc (it\u0027s a C thing).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
