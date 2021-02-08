@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1090e218941f4c30aea949a572283a8637bbe8da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e41fa03_9b78b428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-08T22:57:04Z",
+      "side": 1,
+      "message": "yep makes sense, inline stuff should never be exported as it gets built into each TU",
+      "revId": "1090e218941f4c30aea949a572283a8637bbe8da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
