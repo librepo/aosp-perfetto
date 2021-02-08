@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a647ba85_d39baddf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-08T07:02:46Z",
+      "side": 1,
+      "message": "nit: afaict, you\u0027re using universal references, not rvalue references. I don\u0027t see any rvalue references in the change...",
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88ca657_a0cdd1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-08T07:02:46Z",
+      "side": 1,
+      "message": "2 nits, but LGTM\n\nif this is all that\u0027s gone wrong when meeting reality, you should be patting yourself on the back :)",
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2cf045b_5f1a0eb2",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1019028
+      },
+      "writtenOn": "2021-02-08T07:02:46Z",
+      "side": 1,
+      "message": "Can we explain why this is commented out?",
+      "revId": "c3858581138b159fea0039f3e8c433eebf0b817d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
