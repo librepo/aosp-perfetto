@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37733f98_5387bcc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-02-08T13:13:30Z",
+      "side": 1,
+      "message": "This is a result of a manual run of Copybara workflow. My understanding is that the automatic workflow expects some previous state, so I would like to submit this. Removed file was intended to be used with Chromium autoroller, and is no longer needed.",
+      "revId": "33b12f20d0ba2e1b144170d2229997efb0b2f68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
