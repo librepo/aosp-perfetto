@@ -16,6 +16,24 @@
       "message": "Nice! Mind updating the overloads in Chrome while landing this? https://source.chromium.org/chromium/chromium/src/+/master:base/trace_event/common/trace_event_common.h;drc\u003de70aa042372a0045d51cd74a5e1f0e0bb61fb14a;l\u003d243\n\nCould you also add a test into PerfettoApiTest that exercises this with some TV2 objects?",
       "revId": "5090fc2d40f5ff73d75d66c9cddbd49bc334045c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425fde85_7c47156b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-08T14:48:34Z",
+      "side": 1,
+      "message": "Yep, thanks for pointing out — will clean Chrome side as well.\n\nAdded a test.",
+      "parentUuid": "08582257_d8184b15",
+      "revId": "5090fc2d40f5ff73d75d66c9cddbd49bc334045c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
