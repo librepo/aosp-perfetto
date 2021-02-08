@@ -162,7 +162,7 @@ class SharedRingBuffer {
 
   // Exposed for fuzzers.
   struct MetadataPage {
-    alignas(uint64_t) std::atomic<bool> spinlock;
+    alignas(uint64_t) Spinlock spinlock;
     std::atomic<uint64_t> read_pos;
     std::atomic<uint64_t> write_pos;
 
