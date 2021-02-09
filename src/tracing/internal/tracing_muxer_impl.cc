@@ -38,6 +38,7 @@
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/internal/data_source_internal.h"
 #include "perfetto/tracing/internal/interceptor_trace_writer.h"
+#include "perfetto/tracing/internal/unsupported_tracing_backend.h"
 #include "perfetto/tracing/trace_writer_base.h"
 #include "perfetto/tracing/tracing.h"
 #include "perfetto/tracing/tracing_backend.h"
@@ -686,6 +687,12 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   if (args.backends & ~(kSystemBackend | kInProcessBackend | kCustomBackend)) {
     PERFETTO_FATAL("Unsupported tracing backend type");
   }
+
+  // Fallback backend for consumer creation for an unsupported backend type.
+  // This backend simply fails any attempt to start a tracing session.
+  // NOTE: This backend instance has to be added last.
+  add_backend(internal::UnsupportedTracingBackend::GetInstance(),
+              BackendType::kUnspecifiedBackend);
 }
 
 // Can be called from any thread (but not concurrently).
@@ -1444,8 +1451,16 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
   // Capturing |this| is fine because the TracingMuxer is a leaky singleton.
   task_runner_->PostTask([this, backend_type, session_id] {
     for (RegisteredBackend& backend : backends_) {
-      if (backend_type && backend.type != backend_type)
+      if (backend_type && backend.type && backend.type != backend_type)
         continue;
+
+      // The last registered backend in |backends_| is the unsupported backend
+      // without a valid type.
+      if (!backend.type) {
+        PERFETTO_ELOG(
+            "No tracing backend ready for type=%d, consumer will disconnect",
+            backend_type);
+      }
 
       backend.consumers.emplace_back(
           new ConsumerImpl(this, backend.type, backend.id, session_id));
@@ -1456,9 +1471,7 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
       consumer->Initialize(backend.backend->ConnectConsumer(conn_args));
       return;
     }
-    PERFETTO_ELOG(
-        "Cannot create tracing session, no tracing backend ready for type=%d",
-        backend_type);
+    PERFETTO_DFATAL("Not reached");
   });
 
   return std::unique_ptr<TracingSession>(
