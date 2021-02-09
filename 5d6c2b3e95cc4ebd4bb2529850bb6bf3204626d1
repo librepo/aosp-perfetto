@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2133f7b4_b3a81e8c",
+        "filename": "test/ci/common.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-09T14:45:39Z",
+      "side": 1,
+      "message": "since you are here, maybe \"$(pwd)/buildtools\" is more error prone if any test does a chdir()",
+      "range": {
+        "startLine": 25,
+        "startChar": 31,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "5d6c2b3e95cc4ebd4bb2529850bb6bf3204626d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
