@@ -19,6 +19,7 @@
 // Design doc: http://go/perfetto-offline.
 
 import {reportError} from '../base/logging';
+import * as version from '../gen/perfetto_version';
 
 import {globals} from './globals';
 
@@ -79,7 +80,8 @@ export class ServiceWorkerController {
       console.log('Skipping service worker registration, disabled by the user');
       return;
     }
-    navigator.serviceWorker.register('service_worker.js').then(registration => {
+    const swUri = `${globals.root}../service_worker.js?v=${version.VERSION}`;
+    navigator.serviceWorker.register(swUri).then(registration => {
       this._initialWorker = registration.active;
 
       // At this point there are two options:

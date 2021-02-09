@@ -79,9 +79,7 @@ echo_and_do "$PROJECT_ROOT/ui/build" --out "$OUT_DIR" $DEBUG_ARG
 
 echo "Writing $UI_DIST_DIR/app.yaml"
 cat<<EOF > "$UI_DIST_DIR/app.yaml"
-runtime: python27
-api_version: 1
-threadsafe: yes
+runtime: nodejs12
 instance_class: B1
 default_expiration: "1m"
 manual_scaling:
@@ -104,7 +102,7 @@ handlers:
   upload: static/(.*)
 EOF
 
-echo_and_do ln -fs ../ui/dist $UI_DIST_DIR/static
+echo_and_do rm -f $UI_DIST_DIR/static; ln -fs ../ui/dist $UI_DIST_DIR/static
 
 (
   echo_and_do cd "$UI_DIST_DIR";

@@ -13,44 +13,54 @@
 // limitations under the License.
 
 // This script handles the caching of the UI resources, allowing it to work
-// offline (as long as the UI site has been visited at least once).
+// offline (as long  as the UI site has been visited at least once).
 // Design doc: http://go/perfetto-offline.
 
 // When a new version of the UI is released (e.g. v1 -> v2), the following
 // happens on the next visit:
 // 1. The v1 (old) service worker is activated (at this point we don't know yet
 //    that v2 is released).
-// 2. /index.html is requested. The SW intercepts the request and serves
-//    v1 from cache.
-// 3. The browser checks if a new version of service_worker.js is available. It
-//    does that by comparing the bytes of the current and new version.
-// 5. service_worker.js v2 will not be byte identical with v1, even if v2 was a
-//    css-only change. This is due to the hashes in UI_DIST_MAP below. For this
-//    reason v2 is installed in the background (it takes several seconds).
-// 6. The 'install' handler is triggered, the new resources are fetched and
-//    populated in the cache.
+// 2. /index.html is requested. The SW intercepts the request and serves it from
+//    the network.
+// 3a If the request fails (offline, server unreachable) or times out, the old
+//    v1 is served.
+// 3b If the request succeeds, the browser receives the index.html for v2. That
+//    will try to fetch resources from v2/frontend_bundle.ts.
+// 4. Until this point, the service worker wasn't aware of v2. When it sees the
+//    v2 request, it will let it go through and fetch the v2 site from the
+//    network.
+// 4. The v2 site will call serviceWorker.register('service_worker.js?v=v2').
+//    This will cause a re-installation of the service worker (even if the
+//    service_worker.js itself is unchanged).
+// 5. In the "install" step, the service_worker.js script will fetch the newer
+//    version (v2).
+//    Note: the v2 will be downloaded twice, once upon the first request that
+//    causes a cache-miss, the second time while re-installing the SW.
 // 7. The 'activate' handler is triggered. The old caches are deleted at this
 //    point.
-// 8. frontend/index.ts (in setupServiceWorker()) is notified about the activate
-//    and shows a notification prompting to reload the UI.
-//
-// If the user just closes the tab or hits refresh, v2 will be served anyways
-// on the next load.
 
-// UI_DIST_FILES is map of {file_name -> sha1}.
-// It is really important that this map is bundled directly in the
-// service_worker.js bundle file, as it's used to cause the browser to
-// re-install the service worker and re-fetch resources when anything changes.
-// This is why the map contains the SHA1s even if we don't directly use them in
-// the code (because it makes the final .js file content-dependent).
-
-import {UI_DIST_MAP} from '../gen/dist_file_map';
 
 declare var self: ServiceWorkerGlobalScope;
+export {};
 
-const CACHE_NAME = 'dist-' + UI_DIST_MAP.hex_digest.substr(0, 16);
-const LOG_TAG = `ServiceWorker[${UI_DIST_MAP.hex_digest.substr(0, 16)}]: `;
+const LOG_TAG = `ServiceWorker: `;
+const CACHE_NAME = 'sw-';
+const TIMEOUT_MS = 5000;
 
+function fetchWithTimeout(
+    req: Request|string, timeoutMs: number): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const timerId = setTimeout(reject, timeoutMs);
+    fetch(req).then(resp => {
+      clearTimeout(timerId);
+      if (resp.ok) {
+        resolve(resp);
+      } else {
+        reject(`${resp.status} ${resp.statusText}`);
+      }
+    }, reject);
+  });
+}
 
 function shouldHandleHttpRequest(req: Request): boolean {
   // Suppress warning: 'only-if-cached' can be set only with 'same-origin' mode.
@@ -64,6 +74,44 @@ function shouldHandleHttpRequest(req: Request): boolean {
   if (url.pathname === '/live_reload') return false;
   return req.method === 'GET' && url.origin === self.location.origin;
 }
+
+async function pullAppVersionIntoCache(version: string) {
+  const manifestUrl = `${version}/manifest.json`;
+  console.log(LOG_TAG + `Starting installation of ${manifestUrl}`);
+  const resp = await fetchWithTimeout(manifestUrl, TIMEOUT_MS);
+  // TODO what happens if this throws?
+
+  if (!resp.ok) {
+    throw new Error(
+        'Failed to fetch' +
+        `${manifestUrl}: ${resp.status} ${resp.statusText}`);
+  }
+  const manifest = await resp.json();
+  const resources = manifest['resources'];
+  if (!resources || !(resources instanceof Object)) {
+    throw new Error(`Invaild manifest ${manifestUrl} : ${manifest}`);
+  }
+
+  await caches.delete(CACHE_NAME);
+  const cache = await caches.open(CACHE_NAME);
+  const urlsToCache: RequestInfo[] = [];
+  const reqOptsBase: RequestInit = {cache: 'reload', mode: 'same-origin'};
+  urlsToCache.push(new Request('.', reqOptsBase));
+
+  for (const [resource, integrity] of Object.entries(resources)) {
+    const reqOpts: RequestInit = {integrity: `${integrity}`};
+    Object.assign(reqOpts, reqOptsBase);
+    urlsToCache.push(new Request(`${version}/${resource}`, reqOpts));
+  }
+  try {
+    await cache.addAll(urlsToCache);
+  } catch (err) {
+    console.error(LOG_TAG + `Installation failed for ${manifestUrl}`, err);
+    await caches.delete(CACHE_NAME);
+  }
+  console.log(LOG_TAG + 'installation completed for ' + version);
+}
+
 
 async function handleHttpRequest(req: Request): Promise<Response> {
   if (!shouldHandleHttpRequest(req)) {
@@ -80,23 +128,35 @@ async function handleHttpRequest(req: Request): Promise<Response> {
   // resources, which is undesirable.
   // * Only Ctrl+R. Ctrl+Shift+R will always bypass service-worker for all the
   // requests (index.html and the rest) made in that tab.
-  try {
-    const cacheOps = {cacheName: CACHE_NAME} as CacheQueryOptions;
-    const cachedRes = await caches.match(req, cacheOps);
-    if (cachedRes) {
-      console.debug(LOG_TAG + `serving ${req.url} from cache`);
-      return cachedRes;
+
+  const url = new URL(req.url);
+  if (url.pathname === '/') {
+    try {
+      const resp = await fetchWithTimeout(req, TIMEOUT_MS);
+      console.debug(LOG_TAG + `Fetching live ${req.url}`);
+      return resp;
+    } catch (err) {
+      console.warn(
+          LOG_TAG +
+              `Network failure on ${
+                  req.url}, falling back on latest cached version.`,
+          err);
+      // Fall through the code below.
     }
-    console.warn(LOG_TAG + `cache miss on ${req.url}`);
-  } catch (exc) {
-    console.error(LOG_TAG + `Cache request failed for ${req.url}`, exc);
+  }
+  const cacheOps = {cacheName: CACHE_NAME} as CacheQueryOptions;
+  const cachedRes = await caches.match(req, cacheOps);
+  if (cachedRes) {
+    console.debug(LOG_TAG + `serving ${req.url} from cache`);
+    return cachedRes;
   }
 
   // In any other case, just propagate the fetch on the network, which is the
   // safe behavior.
-  console.debug(LOG_TAG + `falling back on network fetch() for ${req.url}`);
+  console.warn(LOG_TAG + `cache miss on ${req.url}, using live network`);
   return fetch(req);
 }
+
 
 // The install() event is fired:
 // - The very first time the site is visited, after frontend/index.ts has
@@ -110,43 +170,29 @@ self.addEventListener('install', event => {
       // Throw will prevent the installation.
       throw new Error(LOG_TAG + 'skipping installation, bypass enabled');
     }
-    console.log(LOG_TAG + 'installation started');
-    const cache = await caches.open(CACHE_NAME);
-    const urlsToCache: RequestInfo[] = [];
-    for (const [file, integrity] of Object.entries(UI_DIST_MAP.files)) {
-      const reqOpts:
-          RequestInit = {cache: 'reload', mode: 'same-origin', integrity};
-      urlsToCache.push(new Request(file, reqOpts));
-      if (file === 'index.html' && location.host !== 'storage.googleapis.com') {
-        // Disable cachinig of '/' for cases where the UI is hosted on GCS.
-        // GCS doesn't support auto indexes. GCS returns a 404 page on / that
-        // fails the integrity check.
-        urlsToCache.push(new Request('/', reqOpts));
-      }
+
+    // The UI should register this as service_worker.js?v=v1.2.3. Extract the
+    // version number and pre-fetch all the contents for the version.
+    const match = /\bv=(v[\w.]+)/.exec(location.search);
+    if (match) {
+      await pullAppVersionIntoCache(match[1]);
     }
-    await cache.addAll(urlsToCache);
-    console.log(LOG_TAG + 'installation completed');
 
     // skipWaiting() still waits for the install to be complete. Without this
     // call, the new version would be activated only when all tabs are closed.
-    // Instead, we ask to activate it immediately. This is safe because each
-    // service worker version uses a different cache named after the SHA256 of
-    // the contents. When the old version is activated, the activate() method
-    // below will evict the cache for the old versions. If there is an old still
-    // opened, any further request from that tab will be a cache-miss and go
-    // through the network (which is inconsitent, but not the end of the world).
+    // Instead, we ask to activate it immediately. This is safe because the
+    // service worker version uses a different cache named after version. When
+    // the old version is activated, the activate() method below will evict the
+    // cache for the old versions. If there is an old UI tab opened, any further
+    // request from that tab will be a cache-miss and go through the network.
     self.skipWaiting();
   };
   event.waitUntil(doInstall());
 });
 
 self.addEventListener('activate', (event) => {
-  console.warn(LOG_TAG + 'activated');
+  console.info(LOG_TAG + 'activated');
   const doActivate = async () => {
-    // Clear old caches.
-    for (const key of await caches.keys()) {
-      if (key !== CACHE_NAME) await caches.delete(key);
-    }
     // This makes a difference only for the very first load, when no service
     // worker is present. In all the other cases the skipWaiting() will hot-swap
     // the active service worker anyways.
@@ -154,6 +200,7 @@ self.addEventListener('activate', (event) => {
   };
   event.waitUntil(doActivate());
 });
+
 
 self.addEventListener('fetch', event => {
   // The early return here will cause the browser to fall back on standard
