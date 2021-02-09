@@ -22,6 +22,30 @@
       },
       "revId": "2779f8b58d38bf9db6c6b54b134e2aa33fcc4789",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fde0d1e_a7d29340",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8266,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-09T16:49:49Z",
+      "side": 1,
+      "message": "Just the file name or also the class name?\n\nI was considering \"fake\" .. but we have soooo many \"fake\" classes for test only. Anyway, seems like TracingBackendFake will match TracingMuxerFake 😊",
+      "parentUuid": "819836ed_b3083356",
+      "range": {
+        "startLine": 8266,
+        "startChar": 26,
+        "endLine": 8266,
+        "endChar": 53
+      },
+      "revId": "2779f8b58d38bf9db6c6b54b134e2aa33fcc4789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
