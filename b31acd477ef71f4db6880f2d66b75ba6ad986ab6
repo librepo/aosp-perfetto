@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd7bfec_ba8b2a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-09T16:31:35Z",
+      "side": 1,
+      "message": "Alright, this should now finally be passing the bots too. PTAL Sami ;)",
+      "revId": "b31acd477ef71f4db6880f2d66b75ba6ad986ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
