@@ -1424,6 +1424,10 @@ UniquePid TrackEventParser::ParseProcessDescriptor(
     context_->process_tracker->SetProcessNameIfUnset(
         upid, context_->storage->InternString(decoder.process_name()));
   }
+  if (decoder.has_start_ts_nanoseconds()) {
+    context_->process_tracker->SetStartTsIfUnset(
+        upid, decoder.start_ts_nanoseconds());
+  }
   // TODO(skyostil): Remove parsing for legacy chrome_process_type field.
   if (decoder.has_chrome_process_type()) {
     auto process_type = decoder.chrome_process_type();
