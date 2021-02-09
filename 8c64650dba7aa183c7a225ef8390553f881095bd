@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54675563_7515bbfc",
+        "filename": "ui/build.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-09T11:45:37Z",
+      "side": 1,
+      "message": "I love this diagram",
+      "revId": "8c64650dba7aa183c7a225ef8390553f881095bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
