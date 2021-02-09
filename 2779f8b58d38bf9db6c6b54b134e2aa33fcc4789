@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819836ed_b3083356",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 8266,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-09T16:43:56Z",
+      "side": 1,
+      "message": "Sorry for the bikeshed, but tracing_backend_fake.cc to match tracing_muxer_fake.cc?",
+      "range": {
+        "startLine": 8266,
+        "startChar": 26,
+        "endLine": 8266,
+        "endChar": 53
+      },
+      "revId": "2779f8b58d38bf9db6c6b54b134e2aa33fcc4789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
