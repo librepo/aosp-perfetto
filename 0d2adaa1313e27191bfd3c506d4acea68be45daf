@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a9c19f_99fd65b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-09T19:35:27Z",
+      "side": 1,
+      "message": "Made a second pass. I\u0027ve successfully forgotten the intricacies of relaxed atomics, but it looks plausible. So at least on that aspect - we can submit and see if anything explodes. Other comments still stand however.",
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc88e9a_9f33cb46",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-09T19:35:27Z",
+      "side": 1,
+      "message": "There needs to be a comment somewhere (and maybe a longer CL description) stating the semantics of a poisoned state. As in: what happens to the rest of the profiling session, do the hooks ever get unpatched, what happens on future init attempts.",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79168f8d_4179db7c",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-09T19:35:27Z",
+      "side": 1,
+      "message": "Does this not become super-spammy as soon as we get into a poisoned spinlock state? As in, the hooks stay, but every acquisition attempt ends up re-entering this function, right? So if I\u0027m not mistaken, this will at the very least spam the logs.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 1
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a090ebc_41607802",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-09T19:35:27Z",
+      "side": 1,
+      "message": "Wanted to highlight that returning false out of heapprofd_init had some consequences, but I\u0027m hazy on details. iirc, if it\u0027s the first time the init is called, then we\u0027ll get dlclosed upon returning false.\n\nThis looks like the callsite in question: https://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/malloc_common_dynamic.cpp;l\u003d322;drc\u003dmaster\n\nCould you please double-check that we\u0027re not overlooking anything here.\n\n(also below)",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
