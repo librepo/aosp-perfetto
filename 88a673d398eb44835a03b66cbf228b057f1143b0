@@ -33,6 +33,46 @@
       "message": "1. how do we do the parsing? is it locale specific? Would be ideal if it isn\u0027t and we can always use dot.\n2. (not a big deal if it\u0027s a problem) negative numbers?",
       "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df9c856_749c3b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-10T20:11:45Z",
+      "side": 1,
+      "message": "Our parsing is locale specific so we should fix that?",
+      "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e750e441_43700147",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-10T20:11:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed right? Unless we want to support .01 or similar?",
+      "range": {
+        "startLine": 552,
+        "startChar": 35,
+        "endLine": 552,
+        "endChar": 46
+      },
+      "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
