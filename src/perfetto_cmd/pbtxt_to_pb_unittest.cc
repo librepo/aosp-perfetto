@@ -240,8 +240,8 @@ data_sources {
         field_sfixed64: 6;
         field_fixed32: 7;
         field_sfixed32: 8;
-        field_double: 9;
-        field_float: 10;
+        field_double: 9.9;
+        field_float: 10.10;
         field_sint64: 11;
         field_sint32: 12;
         field_string: "13";
@@ -261,8 +261,8 @@ data_sources {
   ASSERT_EQ(fields.field_sfixed64(), 6);
   ASSERT_EQ(fields.field_fixed32(), 7u);
   ASSERT_EQ(fields.field_sfixed32(), 8);
-  ASSERT_DOUBLE_EQ(fields.field_double(), 9);
-  ASSERT_FLOAT_EQ(fields.field_float(), 10);
+  ASSERT_DOUBLE_EQ(fields.field_double(), 9.9);
+  ASSERT_FLOAT_EQ(fields.field_float(), 10.10f);
   ASSERT_EQ(fields.field_sint64(), 11);
   ASSERT_EQ(fields.field_sint32(), 12);
   ASSERT_EQ(fields.field_string(), "13");
