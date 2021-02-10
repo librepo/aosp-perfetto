@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4847a99a_ae67a838",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7917,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-02-10T23:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc9978a_08a92913",
+      "revId": "9cff4cfc2fc028302011afa61468c744d9370776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09486568_f0cfe931",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-02-10T19:33:47Z",
       "side": 1,
       "message": "nit: maybe add a note that the last event may not be from same process. process could have ended earlier.",
+      "range": {
+        "startLine": 725,
+        "startChar": 68,
+        "endLine": 725,
+        "endChar": 76
+      },
+      "revId": "9cff4cfc2fc028302011afa61468c744d9370776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be039be0_f5e2230e",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-02-10T23:34:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09486568_f0cfe931",
       "range": {
         "startLine": 725,
         "startChar": 68,
