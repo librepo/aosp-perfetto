@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb9dcab_8273bb0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-10T19:28:34Z",
+      "side": 1,
+      "message": "1. how do we do the parsing? is it locale specific? Would be ideal if it isn\u0027t and we can always use dot.\n2. (not a big deal if it\u0027s a problem) negative numbers?",
+      "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
