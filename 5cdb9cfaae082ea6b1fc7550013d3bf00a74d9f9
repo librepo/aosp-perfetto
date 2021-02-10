@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbea57a9_14ea32c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44774686_c0b14d63",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7917,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "nit: Lot of instances in perfetto protos use just timestamp and leave out the units. Not sure why. It seems better to keep it. The ones that have unit, seems to use _ns instead of _nanoseconds. Also timestamp instead of ts. I guess the SQL tables use different convention.\n\nIt might be better to change this to start_timestamp_ns. but it needs comment to say:\nProcess start time in nanoseconds. The timestamp refers to the trace clock by default. Other clock IDs provided in TracePacket are not supported.",
+      "range": {
+        "startLine": 7917,
+        "startChar": 17,
+        "endLine": 7917,
+        "endChar": 37
+      },
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a8291d_057140fa",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "see comment below.\n\nthis probably needs more parameters,\nmetadata_arg_name\nmetadata_arg_value\n\nI know it doesn\u0027t make much sense to have a name and then arg name. but historically it\u0027s been that way and we need to keep it.. 😞\nit worked for thread and process names because they just used \"name\"",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90770185_313af94f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "_ns?",
+      "range": {
+        "startLine": 725,
+        "startChar": 12,
+        "endLine": 725,
+        "endChar": 19
+      },
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab742dbd_6ad7bf40",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "if (last \u003c\u003d 0) return ok();\nreduces indents.",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aeddf64_2edf9561",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "nit: optional_start_ts / maybe_start_ts.\nopt is not easy to read. it could mean start of \"opt\". auto does not make it better. maybe it is better to just do, Optional\u003cint64\u003e start_ts.\n\nalso please include the unit here? The statement below is confusing",
+      "range": {
+        "startLine": 729,
+        "startChar": 13,
+        "endLine": 729,
+        "endChar": 25
+      },
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ce672c_1d3a7ed5",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "same, if (!has_value()) continue;",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff16f33_c0980f97",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "did you mean (last_ts - opt_start_ts.value()) / 1000 ?\nalso last_ts is in nanoseconds, vs uptime is ms. even /1000 will make it \"us\" (microseconds).\n\nin any case we want seconds, else it is too hard to read. the screenshot above i sent is already bad because it says 32184 seconds. ms will be even worse.",
+      "range": {
+        "startLine": 731,
+        "startChar": 18,
+        "endLine": 731,
+        "endChar": 35
+      },
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c105377_248ab2ee",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "can you use the same string as chrome here?\nevent_name \u003d process_uptime_seconds\nvalue \u003d value in seconds\narg_name \u003d \"uptime\"\ntid \u003d 0 - unsure if this needs to be valid, maybe fine.\n\ncatapult looks for the specific names to display, else it will break the ui:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/catapult/telemetry/telemetry/timeline/trace_event_importer.py;l\u003d172?q\u003duptime%20f:catapult\n\nit might be worth deleting the chrome side event and taking a trace locally to see if the uptime shows up with this event. it will show next to process name I think.\nhttps://screenshot.googleplex.com/BZ5y5rLkVHGp6UT.png",
+      "range": {
+        "startLine": 732,
+        "startChar": 38,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c38988_090c0c9f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "nit: FindLastSliceTimestamp (maybe there are other thins in trace with timestamp), and also comment for this function.",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8561887b_ca776a1c",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-10T06:40:48Z",
+      "side": 1,
+      "message": "maybe also decoder.start_ts_nanoseconds() \u003e 0",
+      "revId": "5cdb9cfaae082ea6b1fc7550013d3bf00a74d9f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
