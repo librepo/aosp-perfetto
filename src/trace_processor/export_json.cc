@@ -19,6 +19,7 @@
 
 #include <inttypes.h>
 #include <stdio.h>
+#include <cstdint>
 #include <sstream>
 
 #include <algorithm>
@@ -110,6 +111,10 @@ class JsonExporter {
       return status;
 
     status = ExportProcessNames();
+    if (!status.ok())
+      return status;
+
+    status = ExportProcessUptimes();
     if (!status.ok())
       return status;
 
@@ -712,6 +717,39 @@ class JsonExporter {
       }
     }
     return util::OkStatus();
+  }
+
+  // For each process it writes an approximate uptime, based on the process'
+  // start time and the last slice in the entire trace.
+  util::Status ExportProcessUptimes() {
+    int64_t last_ts = FindLastTimestamp();
+    if (last_ts > 0) {
+      const auto& process_table = storage_->process_table();
+      for (UniquePid upid = 0; upid < process_table.row_count(); ++upid) {
+        auto opt_start_ts = process_table.start_ts()[upid];
+        if (opt_start_ts.has_value()) {
+          int64_t process_uptime_ms = (last_ts - opt_start_ts.value() / 1000);
+          writer_.WriteMetadataEvent("process_uptime_ms",
+                                     std::to_string(process_uptime_ms).c_str(),
+                                     UpidToPid(upid), /*tid=*/0);
+        }
+      }
+    }
+    return util::OkStatus();
+  }
+
+  int64_t FindLastTimestamp() {
+    int64_t last_ts = 0;
+    const auto& slices = storage_->slice_table();
+    for (uint32_t i = 0; i < slices.row_count(); ++i) {
+      int64_t duration_ns = slices.dur()[i];
+      int64_t timestamp_ns = slices.ts()[i];
+
+      if (duration_ns + timestamp_ns > last_ts) {
+        last_ts = duration_ns + timestamp_ns;
+      }
+    }
+    return last_ts;
   }
 
   util::Status ExportSlices() {
