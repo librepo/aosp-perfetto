@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df68f53_005ff90a",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-11T17:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da052ef8_dd1ff24b",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "7ef53da53d40e57f57b6f87e8fa69747dfcd6540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c087efd_54fdbe83",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-11T16:57:24Z",
       "side": 1,
       "message": "this is unnecessary, reset() sets automatically to an invalid fd.",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "7ef53da53d40e57f57b6f87e8fa69747dfcd6540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9823159_803ba5d6",
+        "filename": "src/traced/probes/kmem_activity_trigger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-11T17:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c087efd_54fdbe83",
       "range": {
         "startLine": 97,
         "startChar": 28,
