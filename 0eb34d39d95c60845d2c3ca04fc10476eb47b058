@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f38aad5_8d8bbf43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-11T17:55:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0eb34d39d95c60845d2c3ca04fc10476eb47b058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dac368d_a33d0826",
+        "filename": "src/trace_processor/metrics/chrome/rail_modes.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-11T17:55:09Z",
+      "side": 1,
+      "message": "nit: could mention \u003e10min somewhere here",
+      "range": {
+        "startLine": 95,
+        "startChar": 42,
+        "endLine": 95,
+        "endChar": 48
+      },
+      "revId": "0eb34d39d95c60845d2c3ca04fc10476eb47b058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
