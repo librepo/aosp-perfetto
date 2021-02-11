@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "edbbeeee_88f92983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-11T21:02:15Z",
+      "side": 1,
+      "message": "You clearly don\u0027t understand locales, it was LC_MESSAGES\u003dfr_FR.UTF-8 :P",
+      "parentUuid": "e33da42e_1c099fef",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "d1ba9187d8abe3b4221bfe469b31e573e090a9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "660d84fb_c8f0d183",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
