@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4bf14dd_c4dd17c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-11T02:03:22Z",
+      "side": 1,
+      "message": "Got confirmation from Ignacio that this solve the problem on his device.",
+      "revId": "7ef53da53d40e57f57b6f87e8fa69747dfcd6540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
