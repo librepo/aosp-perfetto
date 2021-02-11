@@ -33,6 +33,24 @@
       "message": "nit:",
       "revId": "74d90366e8c045913cbe81c96a4683e8ea7d08da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fdd2342_00adbf8e",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-11T13:18:11Z",
+      "side": 1,
+      "message": "oops. done",
+      "parentUuid": "0cdf9c15_185e7d87",
+      "revId": "74d90366e8c045913cbe81c96a4683e8ea7d08da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
