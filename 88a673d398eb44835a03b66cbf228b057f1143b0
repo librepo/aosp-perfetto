@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7deb321_43aa84ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-11T16:14:35Z",
+      "side": 1,
+      "message": "- will do strtod_l in a follow up\n- Negative numbers worked already (updated the test cases for them to include a . also)",
+      "parentUuid": "1bb9dcab_8273bb0e",
+      "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e750e441_43700147",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-02-10T20:11:45Z",
       "side": 1,
       "message": "I don\u0027t think this is needed right? Unless we want to support .01 or similar?",
+      "range": {
+        "startLine": 552,
+        "startChar": 35,
+        "endLine": 552,
+        "endChar": 46
+      },
+      "revId": "88a673d398eb44835a03b66cbf228b057f1143b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9531de7_d59cda78",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-11T16:14:35Z",
+      "side": 1,
+      "message": "Yeah it looks like foo: .2 is in the syntax (https://g3doc.corp.google.com/net/proto2/g3doc/textformat-spec.md?cl\u003dhead) so I put this in since I was here. I\u0027ve now added a test to check this.",
+      "parentUuid": "e750e441_43700147",
       "range": {
         "startLine": 552,
         "startChar": 35,
