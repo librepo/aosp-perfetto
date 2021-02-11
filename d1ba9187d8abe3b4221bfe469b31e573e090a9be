@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "d1ba9187d8abe3b4221bfe469b31e573e090a9be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f6d12f_32f57172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-11T19:10:43Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "d1ba9187d8abe3b4221bfe469b31e573e090a9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79263ff8_cb8be9b5",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-11T19:10:43Z",
+      "side": 1,
+      "message": "i\u0027d remove the inline. inline + static (field)... I don\u0027t know what i would expect to happen (is there still one static, or one per callsite?)\nI am pretty sure that the compiler will inline anyways, because this is has internal linkage, but i\u0027d avoid asking for trouble.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "d1ba9187d8abe3b4221bfe469b31e573e090a9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
