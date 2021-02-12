@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514ea82b_be3fe09c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-12T18:18:31Z",
+      "side": 1,
+      "message": "Removed the duplicate row inserter in expected display frame track to fix the CI failure. Didn\u0027t change anything else from the original CL. PTAL",
+      "revId": "aa352dc09392676a7a045b4ef4fde3e47500414d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
