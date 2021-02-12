@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37702074_d0b27757",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-12T16:43:41Z",
+      "side": 1,
+      "message": "A little tweak to reduce binary size and make the C bindings a bit smoother to implement. PTAL.",
+      "revId": "bec1a98d441d7506a9b2157f747fa78d7895adf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
