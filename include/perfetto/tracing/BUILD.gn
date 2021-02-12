@@ -60,3 +60,11 @@ source_set("tracing") {
     "track_event_state_tracker.h",
   ]
 }
+
+source_set("tracing_test_support") {
+  testonly = true
+
+  public_deps = [ ":tracing" ]
+
+  sources = [ "traced_value_test_support.h" ]
+}

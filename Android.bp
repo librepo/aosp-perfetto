@@ -1629,6 +1629,11 @@ filegroup {
   name: "perfetto_include_perfetto_tracing_tracing",
 }
 
+// GN: //include/perfetto/tracing:tracing_test_support
+filegroup {
+  name: "perfetto_include_perfetto_tracing_tracing_test_support",
+}
+
 // GN: //:perfetto_integrationtests
 cc_test {
   name: "perfetto_integrationtests",
@@ -8486,6 +8491,14 @@ filegroup {
   ],
 }
 
+// GN: //src/tracing:tracing_test_support
+filegroup {
+  name: "perfetto_src_tracing_tracing_test_support",
+  srcs: [
+    "src/tracing/traced_value_test_support.cc",
+  ],
+}
+
 // GN: //src/tracing:unittests
 filegroup {
   name: "perfetto_src_tracing_unittests",
@@ -8692,6 +8705,7 @@ cc_test {
     ":perfetto_include_perfetto_tracing_core_core",
     ":perfetto_include_perfetto_tracing_core_forward_decls",
     ":perfetto_include_perfetto_tracing_tracing",
+    ":perfetto_include_perfetto_tracing_tracing_test_support",
     ":perfetto_protos_perfetto_common_cpp_gen",
     ":perfetto_protos_perfetto_common_lite_gen",
     ":perfetto_protos_perfetto_common_zero_gen",
@@ -8906,6 +8920,7 @@ cc_test {
     ":perfetto_src_tracing_platform_impl",
     ":perfetto_src_tracing_test_test_support",
     ":perfetto_src_tracing_test_tracing_integration_test",
+    ":perfetto_src_tracing_tracing_test_support",
     ":perfetto_src_tracing_unittests",
     ":perfetto_tools_sanitizers_unittests_sanitizers_unittests",
   ],
