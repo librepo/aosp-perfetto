@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e8ecc_dd405476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-02-12T16:27:30Z",
+      "side": 1,
+      "message": "ptal, should be a noop move of the code ",
+      "revId": "de81ec72aa907c1c29e11a66338a1a26ac8ef0b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
