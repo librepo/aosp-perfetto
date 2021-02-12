@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e643bad_3c33f32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-12T17:31:15Z",
+      "side": 1,
+      "message": "Oh dear, this crashes Clang and fails to build on GCC 😄 Let me take another look...",
+      "revId": "69e17e7cd0cba1b1c4c0a6e6befb4ff8a2248520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
