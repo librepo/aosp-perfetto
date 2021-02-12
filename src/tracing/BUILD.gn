@@ -130,9 +130,26 @@ source_set("client_api_without_backends") {
   }
 }
 
+source_set("tracing_test_support") {
+  testonly = true
+
+  deps = [
+    "../../protos/perfetto/trace:lite",
+    "../../protos/perfetto/trace/track_event:lite",
+    "../base",
+    "../base:test_support",
+    "test:test_support",
+  ]
+
+  public_deps = [ "../../include/perfetto/tracing:tracing_test_support" ]
+
+  sources = [ "traced_value_test_support.cc" ]
+}
+
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
+    ":tracing_test_support",
     "../../protos/perfetto/trace:lite",
     "../../protos/perfetto/trace/track_event:lite",
     "../base",
