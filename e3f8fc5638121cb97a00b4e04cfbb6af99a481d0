@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f8688f_480178a4",
+        "filename": "infra/ui.perfetto.dev/appengine/deploy",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "eux?  also for all other shell scripts",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90822a48_27f88ba9",
+        "filename": "infra/ui.perfetto.dev/appengine/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "{key: flask.request.headers.get(key) for key in REQ_HEADERS}?",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5e30a2_2ae414fb",
+        "filename": "infra/ui.perfetto.dev/builder/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "Is there a reason we cannot use python3-pip from the debian repo?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4426ac87_d42736a4",
+        "filename": "infra/ui.perfetto.dev/builder/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "Is this necessary even with the update-alternatives?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6520ddc_e3d71281",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "I am not sure this alias is worth it.",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b1259c_32384c55",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "Consider renaming this to not be confused with current working directory.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d02cad_377952d3",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "If we actually need  this, call check_call_and_log?\n\nShould the print go to stderr?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006914ea_7c7e5edf",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this variable, just pass straight to the check_output",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c301f176_3f68a4b2",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "os.path.join",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 48
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fe2717_2082a5b9",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "Explain why, not clear without context to me.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 14
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9beeabf_8fdb0d00",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "Why not use shutil?",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 57
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b16302e_945e55c5",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "I think this is slightly dangerous to just stomp on the client like this. IMO either we deal with that properly, or we require it\u0027s clean before building. Someone might run this script on their working checkout by accident.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45122ea7_96b09462",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "rb+?",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bc51ea8_5ed7824b",
+        "filename": "ui/release/build_all_channels.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-12T14:24:05Z",
+      "side": 1,
+      "message": "os.path.join",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 110,
+        "endChar": 43
+      },
+      "revId": "e3f8fc5638121cb97a00b4e04cfbb6af99a481d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
