@@ -22,6 +22,30 @@
       },
       "revId": "4adbb52c0ef1ade132dbe47379bc7069e69a593e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885d0c84_ac5852c3",
+        "filename": "ui/release/builder_entrypoint.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T17:00:58Z",
+      "side": 1,
+      "message": "well but I didn\u0027t want to exclude them, that\u0027s the issue 😊\nI want to remove .git so we don\u0027t leave around the .git from github and end up accidentally referring to that.\nI can\u0027t rm -rf /workspace/ because it\u0027s a mount point in the container (its mounted on the host instance so different container invocations can use that as a scratch space)",
+      "parentUuid": "f2940c61_4b977600",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "4adbb52c0ef1ade132dbe47379bc7069e69a593e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
