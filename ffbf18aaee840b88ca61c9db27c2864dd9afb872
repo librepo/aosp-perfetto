@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce6e59a_7ca3309f",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "not sure I can follow this code:\n1. This first creates a vector of size + 1\n2. Then memcpy the src (which is a std::string) and append \\0\n3. Then call normalize on the .dat()\n4. Then turn this back into a std::string.\n\n\nWhy this is not just a std::string in the first place and then resize at the end?\nAlso in that case there should be no need to null-terminate as that seems guaranted by std::string itself (https://en.cppreference.com/w/cpp/string/basic_string/operator_at)\nSo, maybe something like:\n\nNormalize(const string\u0026 src) {\n  std::string normalized \u003d src;\n  new_sz \u003d NormalizeCmdLine(normalized.data(), normalized.size() + 1);\n  if (new_sz \u003c 0) { ... err + nullopt;)\n  normalized.resize(new_sz);\n  return normalized; ?\n}\n\n\nor if you want to be paranoid and not rely on the c++11 beavior just resize +1 and explicitly add the \\0 yourself, but still I don\u0027t see big reasons to use a vector\u003cchar\u003e (vector tends to spew a lot of code)",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9e390f_c151b89e",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "naming a variable like a namespace (::perfetto::base) is a little bit evil :P",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "172be3b9_487f04d4",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "Why a template out of curiosity? the pbzero and gen don\u0027t have the same API, especialy when it comes to nested fields.",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e0a899_285e1eb7",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "out of curiosity why this? IIRC this is only for printf formatters like %PRIu64 and the like?\nUint32/64 come from stdint (which is down 2 lines)",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67160560_b009ad78",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "can this be forward declared?\nIf not you need a public_deps in the GN source.\nBut I\u0027d try to minimize dependencies on generated headers in headers as it increases the risk of accidentally depending on the gen happening on the right order (i.e. if you forget a public_configs, most builds will still happily build because things happen to execute in the right order)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba1bedf_e4273cda",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:33:24Z",
+      "side": 1,
+      "message": "add the .size() to the ELOG? it helps to be able to tell if the problem was an empty config or something truncated in the various google3/gmscore stages (althoguh hopefully should never happen)",
+      "range": {
+        "startLine": 231,
+        "startChar": 55,
+        "endLine": 231,
+        "endChar": 56
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
