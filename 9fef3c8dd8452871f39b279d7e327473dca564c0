@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f52146_b355305e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T19:40:26Z",
+      "side": 1,
+      "message": "+2. as discussed offline either Process or Scope works at this point. leave it to you, both work for me.",
+      "revId": "9fef3c8dd8452871f39b279d7e327473dca564c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637a97f3_808b5f84",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T19:40:26Z",
+      "side": 1,
+      "message": "do we need the \"target_\" prefix here and below? (fine whatever  you end up doing, not worth another discussion)",
+      "range": {
+        "startLine": 145,
+        "startChar": 19,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "9fef3c8dd8452871f39b279d7e327473dca564c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
