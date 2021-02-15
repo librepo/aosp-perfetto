@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a233dcef_07e0238f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T17:47:15Z",
+      "side": 1,
+      "message": "Thanks!\n\nWill land this now and address comments in a separate patch as we don\u0027t have sticky lgtms anyway.",
+      "parentUuid": "b62d1375_ee193372",
+      "revId": "dfc4b6961da21b049b18d4122d14cc578a7f3b8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "28339c5c_d3d8c471",
         "filename": "include/perfetto/test/traced_value_test_support.h",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-15T17:38:09Z",
       "side": 1,
       "message": "nit: This seems a little disingenuous since we\u0027re doing just that in this patch :)",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "dfc4b6961da21b049b18d4122d14cc578a7f3b8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d504a0_58361365",
+        "filename": "include/perfetto/test/traced_value_test_support.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T17:47:15Z",
+      "side": 1,
+      "message": "Having a test for WriteIntoTracedValue is more than OK and is the main reason why I\u0027m exporting this function. I was hoping to avoid something like folks using TracedValueToString(a) \u003d\u003d TracedValueToString(b) instead of implementing a \u003d\u003d b. See the example in [1].\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/2679383/5/components/performance_manager/v8_memory/web_memory_aggregator_unittest.cc#b76",
+      "parentUuid": "28339c5c_d3d8c471",
       "range": {
         "startLine": 36,
         "startChar": 3,
