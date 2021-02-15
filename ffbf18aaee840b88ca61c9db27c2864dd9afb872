@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0cfc87_b17d4997",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T19:47:57Z",
+      "side": 1,
+      "message": "ahhh. ack. yeah the comment makes is clearer.",
+      "parentUuid": "abb859fd_5f6fef56",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96e0a899_285e1eb7",
