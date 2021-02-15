@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f411d2ab_148e5020",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "see comments below, but imho this reads more nicely if you do:\n\nsampling {\n  process_filter {\n   ...\n  }\n}",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0462ce_1e4e44b3",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "why not just \"sampling\" (without context?). \nNot sure if context adds anything useful here.\nAlso it\u0027s a bit weird that the comment says \"options for stack sampling\" but then the field is called context_sampling. Why not stack_sampling then? (but then, in doubt, just sampling)",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321a83f4_8e4951be",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "+Config (PerfTimebaseConfig)? Note that these are all in the same namespace (The protos::perfetto).\nSame with the other messages below",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f35fbd_3b16b96b",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "just process or process_filter?",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 41
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "960ccb9c_ea5e7e6c",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "PerfProcessFilter? PerfConfigProcessFilter.\nIf you say \"scope\" here then my question becomes \"scope for what?\"\nBut then IIUC you want to be able to reuse this for different semantic, so maybe just call it \"filter\" which does not imply any specific semantic and just sticks to what this message does.",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8083a36c_f981c170",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:25:43Z",
+      "side": 1,
+      "message": "This will conflict with the actual packet name with the data (how will you call the thing in TracePacket then?)\n\nPerfCountersConfig maybe?\n\nI\u0027d also consider flattening this in TimeBase (and then copy/pasting the same fields in the PerfEventConfig root config proto . If you try to follow this proto is already getting into so many indirection layers that make it hard to read IMHO.",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
