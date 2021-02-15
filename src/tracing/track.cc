@@ -16,6 +16,9 @@
 
 #include "perfetto/tracing/track.h"
 
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/hash.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
@@ -69,6 +72,30 @@ void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
 }
 
 namespace internal {
+namespace {
+
+uint64_t GetProcessStartTime() {
+  unsigned long long starttime = 0;
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  base::ScopedFile fd = base::OpenFile("/proc/self/stat", O_RDONLY);
+  if (!fd)
+    return 0;
+  char buf[1024] = {};
+  ssize_t result = PERFETTO_EINTR(read(fd.get(), buf, sizeof(buf)));
+  if (result <= 0)
+    return 0;
+  buf[sizeof(buf) - 1] = '\0';
+  if (sscanf(buf,
+             "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*lu %*lu "
+             "%*ld %*ld %*ld %*ld %*ld %*ld %llu",
+             &starttime) != 1) {
+    return 0;
+  }
+#endif  // !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  return static_cast<uint64_t>(starttime);
+}
+
+}  // namespace
 
 // static
 TrackRegistry* TrackRegistry::instance_;
@@ -83,7 +110,21 @@ void TrackRegistry::InitializeInstance() {
   if (instance_)
     return;
   instance_ = new TrackRegistry();
-  Track::process_uuid = static_cast<uint64_t>(base::Uuidv4().lsb());
+
+  // Use the process start time + pid as the unique identifier for this process.
+  // This ensures that if there are two independent copies of the Perfetto SDK
+  // in the same process (e.g., one in the app and another in a system
+  // framework), events emitted by each will be consistently interleaved on
+  // common thread and process tracks.
+  if (uint64_t start_time = GetProcessStartTime()) {
+    base::Hash hash;
+    hash.Update(start_time);
+    hash.Update(base::GetProcessId());
+    Track::process_uuid = hash.digest();
+  } else {
+    // Fall back to a randomly generated identifier.
+    Track::process_uuid = static_cast<uint64_t>(base::Uuidv4().lsb());
+  }
 }
 
 void TrackRegistry::UpdateTrack(Track track,
