@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf90542_71b90ab7",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "There\u0027s a bunch of NormalizeCmdline\u0027s quirks dealt with here, and while vector\u003c\u003e is a leftover of ConstChars days, I don\u0027t want to touch this further in this CL, lest I break something by accident.\n\nSome notes:\n* data() on string returns a const pointer in C++11, and even if str[0] is defined, it would be UB for a vector, so it\u0027s kinda a pattern I don\u0027t like using.\n* the normalized string might start in the middle of the original string (when we\u0027re throwing /system/bin/ prefixes).\n* the string is mutated in-place, and I don\u0027t immediately remember whether the null byte is safe, or will be overwritten.",
+      "parentUuid": "6ce6e59a_7ca3309f",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d2dd66_9d84ab7d",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b9e390f_c151b89e",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "172be3b9_487f04d4",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-15T08:33:24Z",
       "side": 1,
       "message": "Why a template out of curiosity? the pbzero and gen don\u0027t have the same API, especialy when it comes to nested fields.",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb859fd_5f6fef56",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "The parsing of both legacy and new fields is done here, because the field names are unchanged. What differs is the type of the protos::gen class passed in here - either the PerfEventConfig, or PerfProcessScope.",
+      "parentUuid": "172be3b9_487f04d4",
       "range": {
         "startLine": 101,
         "startChar": 19,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dd15cc_c86c6b72",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "Yep, this is for the PRIu64. I suppose I was getting it through some pbzero header before.",
+      "parentUuid": "96e0a899_285e1eb7",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67160560_b009ad78",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9582b71_499fc4ff",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67160560_b009ad78",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba1bedf_e4273cda",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-02-15T08:33:24Z",
       "side": 1,
       "message": "add the .size() to the ELOG? it helps to be able to tell if the problem was an empty config or something truncated in the various google3/gmscore stages (althoguh hopefully should never happen)",
+      "range": {
+        "startLine": 231,
+        "startChar": 55,
+        "endLine": 231,
+        "endChar": 56
+      },
+      "revId": "ffbf18aaee840b88ca61c9db27c2864dd9afb872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4198de1_847156e2",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T19:12:10Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027ll be particularly useful. Related: I\u0027m planning to eventually feed the failure/EINVAL-from-syscall into the trace as a packet, so this log is not the final state.",
+      "parentUuid": "9ba1bedf_e4273cda",
       "range": {
         "startLine": 231,
         "startChar": 55,
