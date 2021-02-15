@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5648527_5b3eb749",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T20:28:22Z",
+      "side": 1,
+      "message": "The problem is that I don\u0027t want to have an overload for const char* as it\u0027s rather hard to distinguish between std::string::data and constexpr const char[]. This implicit overload works pretty much only for cases when you directly pass a literal to the function, which is the effect I\u0027m going for here (IMO all other cases are rare enough, so they should be wrapped in StaticString/DynamicString call to avoid confusion).\n\n(and given that there are four functions (and I expect this number to go up later with proto stuff) down below which take StaticKey, I don\u0027t want to add explicit overloads to all of them).\n\nI\u0027m happy to add an implicit-from-literal constructor to perfetto::StaticString, if you think that it would be fine there.",
+      "parentUuid": "808c83f3_3bee0651",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2b8a80f_1954e03b",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "IMO it\u0027s fine to have some extra overhead for dynamic keys. That\u0027s already going to be more expensive than using static ones -- and as you said, not the most common case anyway. I think most of the time if you have a dynamic string it\u0027ll already be an std::string.",
       "parentUuid": "8e84bf76_1304394d",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e315720_8b2363d9",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T20:28:22Z",
+      "side": 1,
+      "message": "Yep, I\u0027m much less worried about the extra copy (although avoiding it would be nice), but I want to force all callers to wrap the callsite into a wrapper for better readability.",
+      "parentUuid": "84fe2ddd_4ac66489",
       "range": {
         "startLine": 245,
         "startChar": 13,
