@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/tracing/internal/track_event_data_source.h"
+#include "protos/perfetto/trace/track_event/counter_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/process_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.gen.h"
@@ -64,6 +65,21 @@ protos::gen::TrackDescriptor ThreadTrack::Serialize() const {
 }
 
 void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
+  auto bytes = Serialize().SerializeAsString();
+  desc->AppendRawProtoBytes(bytes.data(), bytes.size());
+}
+
+protos::gen::TrackDescriptor CounterTrack::Serialize() const {
+  auto desc = Track::Serialize();
+  desc.set_name(name_);
+  auto* counter = desc.mutable_counter();
+  counter->set_unit(static_cast<protos::gen::CounterDescriptor_Unit>(unit_));
+  counter->set_unit_multiplier(unit_multiplier_);
+  counter->set_is_incremental(is_incremental_);
+  return desc;
+}
+
+void CounterTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
   auto bytes = Serialize().SerializeAsString();
   desc->AppendRawProtoBytes(bytes.data(), bytes.size());
 }

@@ -71,6 +71,7 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/chrome_process_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/chrome_process_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.gen.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/log_message.gen.h"
@@ -3493,6 +3494,49 @@ TEST_P(PerfettoApiTest, ThreadSafetyAnnotation) {
                                   "B:cat.ScopedLegacy(value=(int)1)", "E"));
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_COMPILER_CLANG)
+
+TEST_P(PerfettoApiTest, Counters) {
+  auto* tracing_session = NewTraceWithCategories({"cat"});
+  tracing_session->get()->StartBlocking();
+
+  // Describe a counter track.
+  perfetto::Track fps_track(reinterpret_cast<uint64_t>(this));
+  perfetto::TrackEvent::SetTrackDescriptor(
+      fps_track, [](perfetto::protos::pbzero::TrackDescriptor* desc) {
+        desc->set_name("Frames per second");
+        auto* counter = desc->set_counter();
+        counter->set_unit(
+            perfetto::protos::pbzero::CounterDescriptor::UNIT_COUNT);
+      });
+
+  // Emit some counter samples.
+  for (double t = 0; t < 8.0 * M_PI; t += M_PI / 16.0) {
+    PERFETTO_INTERNAL_TRACK_EVENT(
+        "cat", nullptr, perfetto::protos::pbzero::TrackEvent::TYPE_COUNTER,
+        fps_track, [&](perfetto::EventContext ctx) {
+          ctx.event()->set_counter_value(
+              static_cast<int64_t>(512 + 512 * cos(t)));
+        });
+  }
+
+  perfetto::CounterTrack fps_track2 =
+      perfetto::CounterTrack("Frames per second")
+          .set_unit(perfetto::protos::pbzero::CounterDescriptor::UNIT_COUNT)
+          .set_unit_multiplier(1000);
+  (void)fps_track2;
+
+  constexpr auto fps_track3 =
+      perfetto::CounterTrack::Global("Frames per second")
+          .set_unit(perfetto::protos::pbzero::CounterDescriptor::UNIT_COUNT)
+          .set_unit_multiplier(1000);
+  (void)fps_track3;
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  int fd = open("counters.pftrace", O_WRONLY | O_TRUNC | O_CREAT, 0660);
+  write(fd, raw_trace.data(), raw_trace.size());
+  close(fd);
+}
 
 struct BackendTypeAsString {
   std::string operator()(
