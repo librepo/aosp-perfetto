@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74bfad00_0481ddf5",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T17:31:08Z",
+      "side": 1,
+      "message": "\u003e * \"sampling\" begs the question - what are you sampling?\n\nYeah but \"context\" doesn\u0027t add anything to this. Because now you are saying \"I am sampling \u0027context\u0027\". Well now you just moved the question to \"what is context?\" and the answer is \"something I reserve the right to change/expand in future\". Hence why my just \"sampling\".\n\n\u003e * \"sampling\" might be confusing for those more familiar with the underlying syscall, since it\u0027s perfectly normal to sample event counts, and we\u0027re not talking about the \"perf_event_open\u0027s definition of sampling\" here.\n\nWell but the underlying fields should clarify that.\n\n\u003e * \"stack_sampling\" will stop being correct if start sampling LBR-like records instead, and in general might be too specific (a more accurate name would be callstack_sampling or callchain_sampling for the current state of the producer).\n\nFair, that\u0027s why my initial proposal wast just \"sampling\" \n\n\u003e * To me (but maybe only me?), \"context\" fits well: we\u0027re sampling some count (what), and the context of where it occurred (when/where). Though I agree it\u0027s not completely obvious without an accompanying comment.\n\nDunno, I feel I became too allergic to the word \"context\" over the years. It doesn\u0027t tell me anything more than \"stuff\". It\u0027s just technically correct, because anything can potentially be \"context\".\n\n\u003e * Also note that we can\u0027t really rename fields in the future, even though it\u0027s a perfectly normal thing to do for protos, because of the txtproto input support.\n\ntrue.\n\n \n\u003e So I think I\u0027m mainly naming it as is to avoid making it look too odd when/if we start adding other options for \"where the sample happened\" sampling. OTOH I can only think of LBR at the moment, and that\u0027s unlikely to be supported anytime soon...\n\u003e \n\u003e WDYT? |callstack_sampling| and live with the oddness if we ever get to LBR?\n\nThat works. Also even if we get to LBR that\u0027s still technically \"callstack sampling\" (in some form)",
+      "parentUuid": "429850ab_9fa7482e",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321a83f4_8e4951be",
         "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
         "patchSetId": 2
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "The way I interpret \"scope\" -\u003e \"scoping/restricting whatever you\u0027re doing to some scope\". It doesn\u0027t really sound opinionated on how the scoping is achieved. OTOH \"filter\" implies some stream that is being filtered down, which is an action. And while post-filtering samples in userspace is how the producer operates at the moment, that will stop being true once/if we add support for |tid|-scoped counters, and the reason I have this containing message is to be able to reuse it later for exactly that.\n\nI\u0027m inclined to keep \"scope\", unless you feel strongly or we can find a 3rd party.",
       "parentUuid": "960ccb9c_ea5e7e6c",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca63e70_d0caed37",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T17:31:08Z",
+      "side": 1,
+      "message": "Like above, I don\u0027t think it adds anything that helps understanding what this is.\nIn doubt why not removing it and calling:\n1. this message PerfProcessConfig\n2. the field: just process {}",
+      "parentUuid": "b0104430_f4e2c223",
       "range": {
         "startLine": 136,
         "startChar": 8,
