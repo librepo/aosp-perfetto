@@ -65,6 +65,9 @@ void InstallCtrCHandler(CtrlCHandlerFunction handler) {
 #pragma GCC diagnostic pop
   sigaction(SIGINT, &sa, nullptr);
   sigaction(SIGTERM, &sa, nullptr);
+  // For perfetto-cmd on Android via adb, which translates ctrl-c into a SIGHUP.
+  // Shouldn't hurt on other platforms either.
+  sigaction(SIGHUP, &sa, nullptr);
 #else
   // Do nothing on NaCL and Fuchsia.
   ignore_result(handler);
