@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5cf984_a85640ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "typo: bundled",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "956a2dad_12543869",
@@ -14,6 +37,316 @@
       "writtenOn": "2021-02-15T09:10:16Z",
       "side": 1,
       "message": "Moving this to Eric",
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78cfaa1c_0266b18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "Cool stuff. Mostly nits and a few questions to confirm my understanding here 😊",
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c075e5da_e2ad47a7",
+        "filename": "ui/build.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "pre-existing typo?",
+      "range": {
+        "startLine": 286,
+        "startChar": 9,
+        "endLine": 286,
+        "endChar": 23
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ded490_bd051bf5",
+        "filename": "ui/build.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "nit: extra dot?",
+      "range": {
+        "startLine": 358,
+        "startChar": 69,
+        "endLine": 358,
+        "endChar": 70
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a087674_465ffdf6",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "nit: this space snuck back in 😊",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d371b48_de190e17",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "typo: different",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d758773_4afa104a",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "(I\u0027m curious, does the browser serve it from its own cache the second time though?)",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98adbe1_8a59b055",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "typo: respond",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401d8190_09461a2a",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "I do wonder if these timeouts are possibly a bit aggressive for my puny laptop (e.g. after restarting Chrome) 😄",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762ffbd9_474dd1b8",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "does this still exist?",
+      "range": {
+        "startLine": 59,
+        "startChar": 43,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55c9d70_b9dd08f3",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "I can\u0027t parse this 😊 should it be \"When the new version is activated\"?",
+      "range": {
+        "startLine": 88,
+        "startChar": 74,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa14c76_92c62bd8",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "this assumes that the UI is deployed at the root level right? (same for the handling of \u0027/offline\u0027 and \u0027/live_reload\u0027 I guess?)",
+      "range": {
+        "startLine": 151,
+        "startChar": 23,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f1bab7_d8c92be0",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "Does this delete the old service worker version\u0027s cache?",
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dccd16e_806536a1",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "typo: Invalid",
+      "range": {
+        "startLine": 188,
+        "startChar": 23,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ff4230_01522096",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T10:43:10Z",
+      "side": 1,
+      "message": "nit: \u0027/\u0027",
+      "range": {
+        "startLine": 195,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 39
+      },
       "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
