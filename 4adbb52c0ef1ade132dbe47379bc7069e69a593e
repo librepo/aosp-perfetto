@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2940c61_4b977600",
+        "filename": "ui/release/builder_entrypoint.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-15T12:37:35Z",
+      "side": 1,
+      "message": "Why not `rm -rf *`? That also excludes . and ..?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "4adbb52c0ef1ade132dbe47379bc7069e69a593e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
