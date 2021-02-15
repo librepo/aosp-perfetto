@@ -93,6 +93,30 @@
       },
       "revId": "952c33e983866792c067b7f8e2848a006b130047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d72716b_24926439",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T19:48:29Z",
+      "side": 1,
+      "message": "nah it\u0027s fine not too strong opinion.",
+      "parentUuid": "3df0c150_af1e9e24",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "952c33e983866792c067b7f8e2848a006b130047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
