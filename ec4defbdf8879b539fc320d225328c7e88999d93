@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "808c83f3_3bee0651",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T18:34:54Z",
+      "side": 1,
+      "message": "I think we can avoid the implicit constructors if we add another overload for const char*.\n\nOverall I want to avoid having two different ways for marking static strings as such.",
+      "parentUuid": "514251b2_a6f1a6cc",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2b8a80f_1954e03b",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "If we require std::string, it will require extra string copies \u0026 allocations for cases when e.g. StringPiece is passed around (it\u0027s probably not going to happen often, but still).\n\nIn any case, I think that forcing the choice to be explicit for the cases when the choice is non-obvious (\u003d\u003d when you pass anything except a string literal).",
       "parentUuid": "a2b8a80f_1954e03b",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fe2ddd_4ac66489",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T18:34:54Z",
+      "side": 1,
+      "message": "IMO it\u0027s fine to have some extra overhead for dynamic keys. That\u0027s already going to be more expensive than using static ones -- and as you said, not the most common case anyway. I think most of the time if you have a dynamic string it\u0027ll already be an std::string.",
+      "parentUuid": "8e84bf76_1304394d",
       "range": {
         "startLine": 245,
         "startChar": 13,
