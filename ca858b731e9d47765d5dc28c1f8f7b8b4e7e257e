@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59491908_d064e1fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T13:56:52Z",
+      "side": 1,
+      "message": "lgtm -- I guess +1 instruction per trace point is acceptable.. 😊",
+      "revId": "ca858b731e9d47765d5dc28c1f8f7b8b4e7e257e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f86ae8b_1cc42ec3",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-15T13:56:52Z",
+      "side": 1,
+      "message": "nit: should this move elsewhere now, e.g. into TraceEventInternal::WriteEvent?",
+      "range": {
+        "startLine": 605,
+        "startChar": 12,
+        "endLine": 605,
+        "endChar": 65
+      },
+      "revId": "ca858b731e9d47765d5dc28c1f8f7b8b4e7e257e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
