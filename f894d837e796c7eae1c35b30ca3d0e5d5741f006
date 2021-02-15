@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e059b679_e04d8c85",
+        "filename": "infra/perfetto.dev/appengine/deploy",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T14:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2796c69a_62b6af67",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "f894d837e796c7eae1c35b30ca3d0e5d5741f006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "247793c8_e8ad6abb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-15T12:49:49Z",
       "side": 1,
       "message": "This should be * I think, we shouldn\u0027t silently ignore wrong parameters",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "f894d837e796c7eae1c35b30ca3d0e5d5741f006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb0c264_4d4c3038",
+        "filename": "infra/perfetto.dev/appengine/deploy",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T14:05:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "247793c8_e8ad6abb",
       "range": {
         "startLine": 37,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cebaf605_c8f0e57d",
+        "filename": "infra/perfetto.dev/build",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T14:05:26Z",
+      "side": 1,
+      "message": "\u003e x?\n\nnah doesn\u0027t do anything eventful enough that requires seeing the commands",
+      "parentUuid": "d4862b8d_fb08e32e",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "f894d837e796c7eae1c35b30ca3d0e5d5741f006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8e0ccbf_6781469d",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-02-15T12:49:49Z",
       "side": 1,
       "message": "Does this work if the dependencies change? Is there any harm to just run it unconditionally?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "f894d837e796c7eae1c35b30ca3d0e5d5741f006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69dcbf8_0113dbec",
+        "filename": "infra/perfetto.dev/build",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T14:05:26Z",
+      "side": 1,
+      "message": "Yeah it\u0027s timestamp based. so every time package-lock changes, this will re-trigger.\n-nt -\u003e newer mtime\n\n\u003e Is there any harm to just run it unconditionally?\n\nIt\u0027s just annoying to re-do this all the time.\nRealistically this will be invoked only by a bot that will do this all the times.",
+      "parentUuid": "b8e0ccbf_6781469d",
       "range": {
         "startLine": 24,
         "startChar": 0,
