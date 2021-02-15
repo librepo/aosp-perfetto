@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4015ac_ff00730d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T17:44:34Z",
+      "side": 1,
+      "message": "Instead of adding this, could we use perfetto::StaticString here?",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b8a80f_1954e03b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T17:44:34Z",
+      "side": 1,
+      "message": "Instead of adding a wrapper type, how about requiring the use of std::string for dynamic keys?",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
