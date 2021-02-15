@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62d1375_ee193372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T17:38:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dfc4b6961da21b049b18d4122d14cc578a7f3b8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28339c5c_d3d8c471",
+        "filename": "include/perfetto/test/traced_value_test_support.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T17:38:09Z",
+      "side": 1,
+      "message": "nit: This seems a little disingenuous since we\u0027re doing just that in this patch :)",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "dfc4b6961da21b049b18d4122d14cc578a7f3b8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30394458_ddc686e1",
+        "filename": "src/tracing/test/traced_value_test_support.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-15T17:38:09Z",
+      "side": 1,
+      "message": "nit: Looks like you could remove all the return statements from here and below.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 10
+      },
+      "revId": "dfc4b6961da21b049b18d4122d14cc578a7f3b8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
