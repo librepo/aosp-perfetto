@@ -48,6 +48,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec2b153_be0458c8",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1e869d_b6b03599",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739d5d8f_bac06e7c",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Uploaded new structure per offline chat. Ended up going with plural \"processes\" for one proto, but otherwise as discussed.",
+      "parentUuid": "2a1e869d_b6b03599",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be0462ce_1e4e44b3",
@@ -119,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fed5cf3_13007f61",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bfad00_0481ddf5",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "321a83f4_8e4951be",
@@ -142,6 +214,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729d5b1c_8bea9ec2",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321a83f4_8e4951be",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f35fbd_3b16b96b",
@@ -155,6 +251,30 @@
       "writtenOn": "2021-02-15T09:25:43Z",
       "side": 1,
       "message": "just process or process_filter?",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 41
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9fba902_7fc1c462",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27f35fbd_3b16b96b",
       "range": {
         "startLine": 125,
         "startChar": 28,
@@ -236,6 +356,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37917d75_f46718ef",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca63e70_d0caed37",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 24
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8083a36c_f981c170",
@@ -273,6 +417,54 @@
       "side": 1,
       "message": "I agree that additional nesting levels make the txtproto harder to write. I do not agree that they hurt readability in this case, especially as more options are added. Once this \"PerfEvent\" is used in more than one place, it should be easier to recognise it by name, instead of having to pattern-match the same set of flattened fields. FTR, I\u0027m writing this under the assumption that we\u0027ll end up with something like: { counter, tracepoint, cache, uprobe, kprobe }.\n\nSo in terms of the txtproto, the flattened form indeed looks more appealing (repeating event {} feels off):\n\n```\nperf_event_config {\n  timebase {\n    frequency: 10\n    event { counter: SW_CTX_SWITCH }\n  }\n  event { counter: HW_CYCLES }\n  event { counter: HW_INSN_RETIRED }\n  event { tracepoint { name: \"sched:sched_waking\" } }\n}\n```\nvs\n```\nperf_event_config {\n  timebase {\n    frequency: 10\n    counter: SW_CTX_SWITCH\n  }\n  counter: HW_CYCLES\n  counter: HW_INSN_RETIRED\n  tracepoint { name: \"sched:sched_waking\" }\n}\n```\n\nBut on the other hand, I do not want to overly prioritise txtproto concerns, as it\u0027s a low-level configuration format, and we shouldn\u0027t be expecting it to be the primary API for most uses long-term. And even before that \"eventual golden future\", most of the txtproto configs will be copypasted from a template one of us writes once anyway, again making me less inclined to optimise for txtproto look \u0026 feel.\n\nAll in all, it\u0027s a strong \"I can see both ways\" from me. But I\u0027m ever so slightly on the side of having a dedicated \"PerfEvent\" message, as it imo improves readability, and will make more sense once we add a reference to it in the root proto for the counters.",
       "parentUuid": "8083a36c_f981c170",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5bbce8_61a10bc3",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ebe1f6e_bd0d593b",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "c73fe0e5d2450b7490d27b4bb7c9227b0b26839e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6b33fb_a419cf36",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-15T18:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ebe1f6e_bd0d593b",
       "range": {
         "startLine": 162,
         "startChar": 8,
