@@ -547,4 +547,38 @@ TEST(TracedValueTest, ConstAndNotConstSupport) {
   }
 }
 
+// Note: interning of the dictionary keys is not implemented yet, so there is no
+// difference in behaviour for StaticKey and DynamicKeys yet.
+TEST(TracedValueTest, DictionaryKeys) {
+  EXPECT_EQ("{literal:1}", TracedValueToString([&](TracedValue context) {
+              auto dict = std::move(context).WriteDictionary();
+              dict.Add("literal", 1);
+            }));
+
+  EXPECT_EQ("{static:1}", TracedValueToString([&](TracedValue context) {
+              auto dict = std::move(context).WriteDictionary();
+              const char* key = "static";
+              dict.Add(TracedDictionary::StaticKey{key}, 1);
+            }));
+
+  EXPECT_EQ("{dynamic:1}", TracedValueToString([&](TracedValue context) {
+              auto dict = std::move(context).WriteDictionary();
+              std::string key = "dynamic";
+              dict.Add(TracedDictionary::DynamicKey{key.data()}, 1);
+            }));
+
+  EXPECT_EQ(
+      "{dynamic:1}", TracedValueToString([&](TracedValue context) {
+        auto dict = std::move(context).WriteDictionary();
+        std::string key = "dynamic";
+        dict.Add(TracedDictionary::DynamicKey{key.data(), key.length()}, 1);
+      }));
+
+  EXPECT_EQ("{dynamic:1}", TracedValueToString([&](TracedValue context) {
+              auto dict = std::move(context).WriteDictionary();
+              std::string key = "dynamic";
+              dict.Add(TracedDictionary::DynamicKey{key}, 1);
+            }));
+}
+
 }  // namespace perfetto

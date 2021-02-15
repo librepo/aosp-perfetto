@@ -224,15 +224,50 @@ class PERFETTO_EXPORT TracedDictionary {
   TracedDictionary(TracedDictionary&&) = default;
   ~TracedDictionary() = default;
 
-  TracedValue AddItem(const char* key);
+  // There are two paths for writing dictionary keys: fast path for writing
+  // compile-time const, whose pointer is remains valid during the entire
+  // runtime of the program and the slow path for dynamic strings, which need to
+  // be copied.
+  // In the most common case, a string literal can be passed to `Add`/`AddItem`.
+  // In other cases, either StaticKey or DynamicKey declarations are needed.
+
+  struct StaticKey {
+    // implicit constructor for string literals.
+    template <size_t N>
+    StaticKey(const char (&str)[N]) : value(str) {}
+
+    explicit StaticKey(const char* str) : value(str) {}
+
+    const char* value;
+  };
+
+  struct DynamicKey {
+    explicit DynamicKey(const std::string& str)
+        : value(str.data()), length(str.length()) {}
+    explicit DynamicKey(const char* str) : value(str), length(strlen(str)) {}
+    DynamicKey(const char* str, size_t len) : value(str), length(len) {}
+
+    const char* value;
+    size_t length;
+  };
+
+  TracedValue AddItem(StaticKey key);
+  TracedValue AddItem(DynamicKey key);
 
   template <typename T>
-  void Add(const char* key, T&& value) {
+  void Add(StaticKey key, T&& value) {
     WriteIntoTracedValue(AddItem(key), std::forward<T>(value));
   }
 
-  TracedDictionary AddDictionary(const char* key);
-  TracedArray AddArray(const char* key);
+  template <typename T>
+  void Add(DynamicKey key, T&& value) {
+    WriteIntoTracedValue(AddItem(key), std::forward<T>(value));
+  }
+
+  TracedDictionary AddDictionary(StaticKey key);
+  TracedDictionary AddDictionary(DynamicKey key);
+  TracedArray AddArray(StaticKey key);
+  TracedArray AddArray(DynamicKey key);
 
  private:
   friend class TracedValue;
