@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5e8608e5_67896712",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5cf984_a85640ef",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "956a2dad_12543869",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88783e5e_96771bc5",
+        "filename": "ui/build.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c075e5da_e2ad47a7",
+      "range": {
+        "startLine": 286,
+        "startChar": 9,
+        "endLine": 286,
+        "endChar": 23
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ded490_bd051bf5",
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8d285a_9734df9b",
+        "filename": "ui/build.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ded490_bd051bf5",
+      "range": {
+        "startLine": 358,
+        "startChar": 69,
+        "endLine": 358,
+        "endChar": 70
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a087674_465ffdf6",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "nit: this space snuck back in 😊",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384fcdb0_8074df9a",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a087674_465ffdf6",
       "range": {
         "startLine": 16,
         "startChar": 20,
@@ -152,6 +248,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3fd063a5_6a9e2960",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d371b48_de190e17",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 29
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2d758773_4afa104a",
         "filename": "ui/src/service_worker/service_worker.ts",
         "patchSetId": 9
@@ -163,6 +283,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "(I\u0027m curious, does the browser serve it from its own cache the second time though?)",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d952f2ef_e3d7e17e",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "No because the service-worker does fetches with cache: \u0027reload\u0027 (line 193), which will cause a network request. TBH there isn\u0027t a strong reason for v1.2.3./* as they are supposed to be immutable.\nFor the index I am still nervous about the fact that, without this, we could get into a cycle where we serve the index from the serviceworker cache, and then we keep re-pulling that.\n\nBut this comment made me realize that it should be sufficient to do:\n1. The index with cache: reload (which forces a re-download)\n2. The subresources with cache: no-cache, which still causes an extra HTTP request, but will return a HTTP 304 (not modified).\n\nAlso updated comment",
+      "parentUuid": "2d758773_4afa104a",
       "range": {
         "startLine": 36,
         "startChar": 27,
@@ -186,6 +330,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "typo: respond",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 42
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50bdf3f_7093be1a",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98adbe1_8a59b055",
       "range": {
         "startLine": 47,
         "startChar": 36,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49ce3019_3bcb5727",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "up for debate TBH. what would happen here is that afte restart you get the cached, potentially old, version (which is probably not too bad) and if you open a new trace, the new one will fetch the newer version.\nNot sure what a good value would be. Maybe if a laptop is too slow after resume, we shouldn\u0027t add extra network load?\nThe reason why I want to keep it low-ish, is that if you are on a flaky network (or tethering) this will cause the UI to go blank (well, now show the spinner) for 3 seconds before you get the cached fallback. \u003e3s imho can become annoying on a flake network.",
+      "parentUuid": "401d8190_09461a2a",
+      "range": {
+        "startLine": 49,
+        "startChar": 25,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "762ffbd9_474dd1b8",
         "filename": "ui/src/service_worker/service_worker.ts",
         "patchSetId": 9
@@ -232,6 +424,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "does this still exist?",
+      "range": {
+        "startLine": 59,
+        "startChar": 43,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e60ccb7_8f3869de",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Oops, well spotted. This comment was completely outdated. Updated it.",
+      "parentUuid": "762ffbd9_474dd1b8",
       "range": {
         "startLine": 59,
         "startChar": 43,
@@ -265,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133155d4_c6506e59",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Oh right, the comment was wrong. reworded this entire comment better.",
+      "parentUuid": "a55c9d70_b9dd08f3",
+      "range": {
+        "startLine": 88,
+        "startChar": 74,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa14c76_92c62bd8",
@@ -278,6 +518,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "this assumes that the UI is deployed at the root level right? (same for the handling of \u0027/offline\u0027 and \u0027/live_reload\u0027 I guess?)",
+      "range": {
+        "startLine": 151,
+        "startChar": 23,
+        "endLine": 151,
+        "endChar": 26
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fceb5e_fe67c741",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "yeah see also the code in service_worker_controller.ts.\nI gave up trying to support the SW in non-root cases, it\u0027s just too brittle now that we have to deal with 2 layers of directories.\nCan\u0027t think of a case where we\u0027d actually want on a non-root path. All the non-root cases seem to be mostly for testing (e.g. the CI, where we disabled it anyways because GCS doesn\u0027t support / -\u003e /index.html auto-index)",
+      "parentUuid": "4fa14c76_92c62bd8",
       "range": {
         "startLine": 151,
         "startChar": 23,
@@ -305,6 +569,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c10fd2_3c9bc20b",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Yes because there is only one cache instance now (CACHE_NAME).\nSee the other re-worded comment. This means that while installing the new SW, the old one could start having cache misses if you have another tab open (which is fine).\nUnfortunately |caches| doesn\u0027t have a rename, otherwise the right thing to do would have been the usual UNIX-style: populate cache.tmp and only when successful, atomically rename cache.tmp   into cache. But I can\u0027t think of a low-complexity way to do it here (I could use another cache object just to mark the \"active cache  name\" but imho adds too much complexity and gives back little value).\n\nSo, yes, if your internet drops in the middle of the installation here, you\u0027ll end up in a state where you won\u0027t have neither the old version in cache (because we cleared it here) nor the new one (because didn\u0027t complete the install). BUt still everything will work correctly ( % offline)",
+      "parentUuid": "59f1bab7_d8c92be0",
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dccd16e_806536a1",
@@ -328,6 +610,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "457bc363_67252eac",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dccd16e_806536a1",
+      "range": {
+        "startLine": 188,
+        "startChar": 23,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ff4230_01522096",
@@ -341,6 +647,30 @@
       "writtenOn": "2021-02-15T10:43:10Z",
       "side": 1,
       "message": "nit: \u0027/\u0027",
+      "range": {
+        "startLine": 195,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "f0ca9b14f7a3abefd094177bcf0ffb8d32310732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217450e0_cd617576",
+        "filename": "ui/src/service_worker/service_worker.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T16:36:13Z",
+      "side": 1,
+      "message": "Actually, I just reverted this to \u0027/\u0027 and removed this comment. This was one of the many awkwardness that came up while trying to support SW in the non-root cases, which I got rid of (but then forgot about this).",
+      "parentUuid": "42ff4230_01522096",
       "range": {
         "startLine": 195,
         "startChar": 38,
