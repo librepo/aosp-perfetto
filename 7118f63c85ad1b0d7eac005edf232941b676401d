@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "029db268_0e1f92ec",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T19:50:45Z",
+      "side": 1,
+      "message": "ahhh i see. didn\u0027t realize sry.\nMaybe in these cases jsut a D check is fine.\nCHECK makes me always think \"we shouldn\u0027t get this wronog, but if we do I don\u0027t know how to handle differently\"\n\nanyhow, minor stuff",
+      "parentUuid": "19c6f6de_bd4eb955",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "7118f63c85ad1b0d7eac005edf232941b676401d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04445a86_b6bf4a27",
