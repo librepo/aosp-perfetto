@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "514251b2_a6f1a6cc",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T17:54:45Z",
+      "side": 1,
+      "message": "I thought about this and it ultimately decided against given that the requirements are a bit different (specifically, implicit constructor from string literals).",
+      "parentUuid": "9e4015ac_ff00730d",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2b8a80f_1954e03b",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-15T17:44:34Z",
       "side": 1,
       "message": "Instead of adding a wrapper type, how about requiring the use of std::string for dynamic keys?",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e84bf76_1304394d",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-15T17:54:45Z",
+      "side": 1,
+      "message": "If we require std::string, it will require extra string copies \u0026 allocations for cases when e.g. StringPiece is passed around (it\u0027s probably not going to happen often, but still).\n\nIn any case, I think that forcing the choice to be explicit for the cases when the choice is non-obvious (\u003d\u003d when you pass anything except a string literal).",
+      "parentUuid": "a2b8a80f_1954e03b",
       "range": {
         "startLine": 245,
         "startChar": 13,
