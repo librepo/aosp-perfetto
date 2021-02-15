@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3369d498_568ca1c6",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:38:27Z",
+      "side": 1,
+      "message": "can you add an explicit: Note: This is NOT just 1/period. The actual ....\nUp until recently I thought this was just that (Without thinking too much to the implicatons)",
+      "range": {
+        "startLine": 111,
+        "startChar": 70,
+        "endLine": 111,
+        "endChar": 74
+      },
+      "revId": "952c33e983866792c067b7f8e2848a006b130047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4830f09a_4f24fa44",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T08:38:27Z",
+      "side": 1,
+      "message": "move this before frequency? It\u0027s not about the field id, just I feel it helps me a bit more to reason about this if I see first the period (1:N) and then the frequency which has more sophisticated logic",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "952c33e983866792c067b7f8e2848a006b130047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
