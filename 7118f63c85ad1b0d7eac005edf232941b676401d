@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54277c90_d5902bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:12:16Z",
+      "side": 1,
+      "message": "LG with some minor comments",
+      "revId": "7118f63c85ad1b0d7eac005edf232941b676401d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141ba98b_233209c9",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:12:16Z",
+      "side": 1,
+      "message": "CHECK here seems too aggressive. It means that an invalid config which has neither will crash the sampler no?\nCan this be an ELOG + return nullopt?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "7118f63c85ad1b0d7eac005edf232941b676401d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04445a86_b6bf4a27",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:12:16Z",
+      "side": 1,
+      "message": "profiler / producer / \"our code\"? daemon is imho a bit generic.",
+      "range": {
+        "startLine": 225,
+        "startChar": 65,
+        "endLine": 225,
+        "endChar": 71
+      },
+      "revId": "7118f63c85ad1b0d7eac005edf232941b676401d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2d3c02_ab13314b",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-15T09:12:16Z",
+      "side": 1,
+      "message": "Can we add a small comment here might help to understand the math?\nI spent some time thinking this was wrong... to then conclude your math was right 😄\nRoughly what would have helped me here is a comment like:\n```\n#samples \u003d read_tick_ms / expected_period_ms,\nwhere expected_period_ms \u003d 1000/hz\nHence read_tick_ms / 1000 * hz, hence read_tick_ms * hz / 1000\n```",
+      "range": {
+        "startLine": 230,
+        "startChar": 13,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "7118f63c85ad1b0d7eac005edf232941b676401d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
