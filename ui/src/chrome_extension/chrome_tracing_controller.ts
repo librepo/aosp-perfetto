@@ -17,6 +17,7 @@ import {ProtocolProxyApi} from 'devtools-protocol/types/protocol-proxy-api';
 import * as rpc from 'noice-json-rpc';
 
 import {extractTraceConfig} from '../base/extract_utils';
+import {base64Encode} from '../base/string_utils';
 import {TraceConfig} from '../common/protos';
 import {
   ConsumerPortResponse,
@@ -91,9 +92,8 @@ export class ChromeTracingController extends RpcConsumerPort {
       this.sendErrorMessage('Invalid trace config');
       return;
     }
-    const traceConfig = TraceConfig.decode(traceConfigProto);
-    const chromeConfig = this.extractChromeConfig(traceConfig);
-    this.handleStartTracing(chromeConfig);
+
+    this.handleStartTracing(traceConfigProto);
   }
 
   toCamelCase(key: string, separator: string): string {
@@ -233,7 +233,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     this.lastBufferUsageEvent = params;
   }
 
-  handleStartTracing(traceConfig: Protocol.Tracing.TraceConfig) {
+  handleStartTracing(traceConfigProto: Uint8Array) {
     this.devtoolsSocket.attachToBrowser(async (error?: string) => {
       if (error) {
         this.sendErrorMessage(
@@ -241,13 +241,29 @@ export class ChromeTracingController extends RpcConsumerPort {
             `(req. Chrome >= M81): ${error}`);
         return;
       }
-      await this.api.Tracing.start({
-        traceConfig,
+
+      var requestParams: Protocol.Tracing.StartRequest = {
         streamFormat: 'proto',
         transferMode: 'ReturnAsStream',
         streamCompression: 'gzip',
         bufferUsageReportingInterval: 200
-      });
+      };
+
+      const configEncoded = base64Encode(traceConfigProto);
+      await this.api.Tracing.start(
+          {perfettoConfig: configEncoded, ...requestParams});
+
+      if (chrome.runtime.lastError) {
+        console.log(
+            'Used Chrome version is too old to support ' +
+            'perfettoConfig parameter. Let\'s try again ' +
+            'with regular chromeConfig');
+
+        const traceConfig = TraceConfig.decode(traceConfigProto);
+        const chromeConfig = this.extractChromeConfig(traceConfig);
+        await this.api.Tracing.start(
+            {traceConfig: chromeConfig, ...requestParams});
+      }
     });
   }
 }
