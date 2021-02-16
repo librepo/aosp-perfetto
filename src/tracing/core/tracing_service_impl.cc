@@ -3084,8 +3084,7 @@ bool TracingServiceImpl::MaybeSaveTraceForBugreport(
 void TracingServiceImpl::MaybeLogUploadEvent(const TraceConfig& cfg,
                                              PerfettoStatsdAtom atom,
                                              const std::string& trigger_name) {
-  // Only log events when extra guardrails are enabled.
-  if (!cfg.enable_extra_guardrails())
+  if (!cfg.enable_statsd_logging())
     return;
 
   // If the UUID is not set for some reason, don't log anything.
