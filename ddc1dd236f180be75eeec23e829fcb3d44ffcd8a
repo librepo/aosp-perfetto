@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee932283_67c21742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-16T09:21:54Z",
+      "side": 1,
+      "message": "Heya folks, can we skip zero timeline events until this gets fixed?\nThis is blocking the UI roll because now many pitot traces look empty",
+      "revId": "ddc1dd236f180be75eeec23e829fcb3d44ffcd8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
