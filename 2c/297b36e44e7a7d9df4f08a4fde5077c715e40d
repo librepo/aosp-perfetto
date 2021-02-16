@@ -1,0 +1,9 @@
+Code-Review+1: Perfetto CI <perfetto.ci.bot@gmail.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Submitted-by: Sami Kyostila <skyostil@google.com>
+Submitted-at: Tue, 16 Feb 2021 18:32:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1587353
+Project: platform/external/perfetto
+Branch: refs/heads/master
