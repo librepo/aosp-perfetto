@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d5dcd8_a8910648",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-16T11:27:24Z",
+      "side": 1,
+      "message": "Ah, TIL!",
+      "parentUuid": "5d70d08a_58cab86f",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7209d5_5971464b",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-15T20:17:36Z",
       "side": 1,
       "message": "so, this is a bit trickier because the thing reported in stat is \"($thread_name)\" BUT:\n1. (more likely) If thread name has a space in it, this will break\n2. (less likely) the thread name could even be \u0027foo) (bar\u0027 so /stat would look like \"1234 (foo) (bar) ...\"\n\nI think the most pragmatic option is:\n- find the first \u0027(\u0027 where the string starts\n- find the last \u0027) \u0027(paren followed by space) within the first 32 chars from that. In reality 16 is enough given the default kernel config, but you never know if somebody has a custom kernel where the enlarged that. For sure all the next 24+ elements are numeric and can\u0027t possiblly be strings.\n- Start tokenizing the numbers after that last \u0027) \u0027\n\n\nAlso instead of trying to manually parse all the right formats, I\u0027d just skip N spaces (after finding the \u0027) \u0027 and just parse the next one. Maybe you can use just base::StringSplitter in a for loop? (not too strong on this, up to you)",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b9ef40_42b7dc50",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-16T11:27:24Z",
+      "side": 1,
+      "message": "Thanks, I knew I was overlooking something here :\\ I ended up looking for the last \") \" in the string and parsing forward from that.",
+      "parentUuid": "fb7209d5_5971464b",
       "range": {
         "startLine": 89,
         "startChar": 18,
