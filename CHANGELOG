@@ -5,6 +5,8 @@ Unreleased:
     *
   UI:
     *
+  SDK:
+    * Record process and thread names into the trace.
 
 
 v12.1 - 2021-02-01:
