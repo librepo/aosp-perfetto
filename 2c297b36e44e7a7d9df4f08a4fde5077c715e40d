@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "2c297b36e44e7a7d9df4f08a4fde5077c715e40d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d184d14_4cab1bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-16T18:29:43Z",
+      "side": 1,
+      "message": "Discussed offline: we\u0027ll realistically need more tweaks to support N arrays (registries) on the C side given we cannot have dynamically 1 data source per client on the impl-side of the .so. Nevertheless, this seems a good step in that direction",
+      "revId": "2c297b36e44e7a7d9df4f08a4fde5077c715e40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
