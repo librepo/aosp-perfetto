@@ -22,6 +22,30 @@
       },
       "revId": "289ab3eaa8ff70b8f82baf008c2dd0beeba2e15d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7780628_48dd068b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-16T13:02:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "00ad2d2d_6cdbe804",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "289ab3eaa8ff70b8f82baf008c2dd0beeba2e15d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
