@@ -118,8 +118,8 @@ void CheckTraceStats(const protos::gen::TracePacket& packet) {
 class TracingIntegrationTest : public ::testing::Test {
  public:
   void SetUp() override {
-    DESTROY_TEST_SOCK(kProducerSockName);
-    DESTROY_TEST_SOCK(kConsumerSockName);
+    base::UnixSocket::Unlink(kProducerSockName);
+    base::UnixSocket::Unlink(kConsumerSockName);
     task_runner_.reset(new base::TestTaskRunner());
 
     // Create the service host.
@@ -174,8 +174,8 @@ class TracingIntegrationTest : public ::testing::Test {
     ASSERT_TRUE(testing::Mock::VerifyAndClearExpectations(&consumer_));
 
     task_runner_.reset();
-    DESTROY_TEST_SOCK(kProducerSockName);
-    DESTROY_TEST_SOCK(kConsumerSockName);
+    base::UnixSocket::Unlink(kProducerSockName);
+    base::UnixSocket::Unlink(kConsumerSockName);
   }
 
   virtual TracingService::ProducerSMBScrapingMode GetProducerSMBScrapingMode() {

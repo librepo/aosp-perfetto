@@ -51,6 +51,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 
@@ -205,6 +206,40 @@ ScopedSocketHandle CreateSocketHandle(SockFamily family, SockType type) {
 #endif
   return ScopedSocketHandle(
       socket(GetSockFamily(family), GetSockType(type), 0));
+}
+
+struct SocketEndpoint {
+  SockFamily family;
+  SockType type;
+  std::string address_str;
+};
+
+Optional<SocketEndpoint> ParseSockURI(const std::string& uri) {
+  std::string scheme;
+  std::string addr;
+  size_t sep = uri.find("://");
+  if (sep != std::string::npos) {
+    scheme = uri.substr(0, sep + 3);
+    addr = uri.substr(sep + 3);
+  } else {
+    // For legacy reasons (compatibility with the days when the env vars
+    // PERFETTO_PRODUCER_SOCK_NAME / PERFETTO_CONSUMER_SOCK_NAME where
+    // implicitly UNIX domain sockets), scheme-less URIs are considered AF_UNIX.
+    scheme = "unix://";
+    addr = uri;
+  }
+
+  if (scheme == "unix://") {
+    return make_optional(
+        SocketEndpoint{SockFamily::kUnix, SockType::kStream, addr});
+  } else if (scheme == "tcp://") {
+    return make_optional(
+        SocketEndpoint{SockFamily::kInet, SockType::kStream, addr});
+  } else {
+    // There are no active use-cases for udp:// or others. Don't bother.
+    PERFETTO_ELOG("Could not parse Perfetto URI \"%s\"", uri.c_str());
+    return nullopt;
+  }
 }
 
 }  // namespace
@@ -596,6 +631,16 @@ std::unique_ptr<UnixSocket> UnixSocket::Listen(const std::string& socket_name,
                 sock_type);
 }
 
+std::unique_ptr<UnixSocket> UnixSocket::Listen(const std::string& socket_uri,
+                                               EventListener* event_listener,
+                                               TaskRunner* task_runner) {
+  Optional<SocketEndpoint> ep = ParseSockURI(socket_uri);
+  if (!ep.has_value())
+    return nullptr;
+  return UnixSocket::Listen(ep->address_str, event_listener, task_runner,
+                            ep->family, ep->type);
+}
+
 // static
 std::unique_ptr<UnixSocket> UnixSocket::Listen(ScopedSocketHandle fd,
                                                EventListener* event_listener,
@@ -621,6 +666,18 @@ std::unique_ptr<UnixSocket> UnixSocket::Connect(
   return sock;
 }
 
+std::unique_ptr<UnixSocket> UnixSocket::Connect(
+    const std::string& socket_uri,
+    EventListener* event_listener,
+    TaskRunner* task_runner,
+    SockPeerCredMode peer_cred_mode) {
+  Optional<SocketEndpoint> ep = ParseSockURI(socket_uri);
+  if (!ep.has_value())
+    return nullptr;
+  return UnixSocket::Connect(ep->address_str, event_listener, task_runner,
+                             ep->family, ep->type, peer_cred_mode);
+}
+
 // static
 std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
     ScopedSocketHandle fd,
@@ -632,6 +689,16 @@ std::unique_ptr<UnixSocket> UnixSocket::AdoptConnected(
   return std::unique_ptr<UnixSocket>(new UnixSocket(
       event_listener, task_runner, std::move(fd), State::kConnected,
       sock_family, sock_type, peer_cred_mode));
+}
+
+// static
+bool UnixSocket::Unlink(const std::string& socket_uri) {
+  Optional<SocketEndpoint> ep = ParseSockURI(socket_uri);
+  if (ep.has_value() && ep->family == SockFamily::kUnix &&
+      !StartsWith(ep->address_str, "@")) {
+    return remove(ep->address_str.c_str()) == 0;
+  }
+  return false;
 }
 
 UnixSocket::UnixSocket(EventListener* event_listener,

@@ -67,11 +67,11 @@ class ServiceThread {
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.svc");
     runner_->PostTaskAndWaitForTesting([this]() {
       svc_ = ServiceIPCHost::CreateInstance(runner_->get());
-      if (remove(producer_socket_.c_str()) == -1) {
+      if (!base::UnixSocket::Unlink(producer_socket_.c_str())) {
         if (errno != ENOENT)
           PERFETTO_FATAL("Failed to remove %s", producer_socket_.c_str());
       }
-      if (remove(consumer_socket_.c_str()) == -1) {
+      if (!base::UnixSocket::Unlink(consumer_socket_.c_str())) {
         if (errno != ENOENT)
           PERFETTO_FATAL("Failed to remove %s", consumer_socket_.c_str());
       }

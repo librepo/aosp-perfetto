@@ -63,12 +63,12 @@ const char* GetProducerSocket() {
   const char* name = getenv("PERFETTO_PRODUCER_SOCK_NAME");
   if (name == nullptr) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-    name = "/dev/socket/traced_producer";
+    name = "unix:///dev/socket/traced_producer";
 #else
     // Use /run/perfetto if it exists. Then fallback to /tmp.
     static const char* producer_socket =
-        UseRunPerfettoBaseDir() ? "/run/perfetto/traced-producer.sock"
-                                : "/tmp/perfetto-producer";
+        UseRunPerfettoBaseDir() ? "unix:///run/perfetto/traced-producer.sock"
+                                : "unix:///tmp/perfetto-producer";
     name = producer_socket;
 #endif
   }
@@ -79,12 +79,12 @@ const char* GetConsumerSocket() {
   const char* name = getenv("PERFETTO_CONSUMER_SOCK_NAME");
   if (name == nullptr) {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-    name = "/dev/socket/traced_consumer";
+    name = "unix:///dev/socket/traced_consumer";
 #else
     // Use /run/perfetto if it exists. Then fallback to /tmp.
     static const char* consumer_socket =
-        UseRunPerfettoBaseDir() ? "/run/perfetto/traced-consumer.sock"
-                                : "/tmp/perfetto-consumer";
+        UseRunPerfettoBaseDir() ? "unix:///run/perfetto/traced-consumer.sock"
+                                : "unix:///tmp/perfetto-consumer";
     name = consumer_socket;
 #endif
   }

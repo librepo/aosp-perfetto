@@ -54,6 +54,7 @@ ClientImpl::ClientImpl(ConnArgs conn_args, base::TaskRunner* task_runner)
     // OnConnect().
     sock_ = base::UnixSocket::AdoptConnected(
         std::move(conn_args.socket_fd), this, task_runner_,
+        // TODO assuming this seems wrong. DNS
         base::SockFamily::kUnix, base::SockType::kStream,
         base::SockPeerCredMode::kIgnore);
   } else {
@@ -71,9 +72,8 @@ ClientImpl::~ClientImpl() {
 
 void ClientImpl::TryConnect() {
   PERFETTO_DCHECK(socket_name_);
-  sock_ = base::UnixSocket::Connect(
-      socket_name_, this, task_runner_, base::SockFamily::kUnix,
-      base::SockType::kStream, base::SockPeerCredMode::kIgnore);
+  sock_ = base::UnixSocket::Connect(socket_name_, this, task_runner_,
+                                    base::SockPeerCredMode::kIgnore);
 }
 
 void ClientImpl::BindService(base::WeakPtr<ServiceProxy> service_proxy) {

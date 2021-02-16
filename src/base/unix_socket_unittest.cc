@@ -78,8 +78,8 @@ class MockEventListener : public UnixSocket::EventListener {
 
 class UnixSocketTest : public ::testing::Test {
  protected:
-  void SetUp() override { DESTROY_TEST_SOCK(kSocketName); }
-  void TearDown() override { DESTROY_TEST_SOCK(kSocketName); }
+  void SetUp() override { UnixSocket::Unlink(kSocketName); }
+  void TearDown() override { UnixSocket::Unlink(kSocketName); }
 
   TestTaskRunner task_runner_;
   MockEventListener event_listener_;
@@ -486,6 +486,33 @@ TEST_F(UnixSocketTest, TcpStream) {
   for (size_t i = 0; i < kNumClients; i++) {
     task_runner_.RunUntilCheckpoint(std::to_string(i));
     ASSERT_TRUE(Mock::VerifyAndClearExpectations(cli[i].get()));
+  }
+}
+
+TEST_F(UnixSocketTest, UseURIs) {
+  std::vector<std::string> kUris{"tcp://127.0.0.1:1234"};
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  // Abstract AF_UNIX sockets are not supported on Windows.
+  kUris.emplace_back("unix://@test_abstract_name");
+#endif
+  for (const std::string& uri : kUris) {
+    auto srv = UnixSocket::Listen(uri, &event_listener_, &task_runner_);
+    ASSERT_TRUE(srv->is_listening());
+
+    auto cli = UnixSocket::Connect(uri, &event_listener_, &task_runner_);
+    auto cli_connected = task_runner_.CreateCheckpoint("cli_" + uri);
+    EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+        .WillOnce(InvokeWithoutArgs(cli_connected));
+    auto srv_conn_seen = task_runner_.CreateCheckpoint("srv_" + uri);
+    EXPECT_CALL(event_listener_, OnNewIncomingConnection(srv.get(), _))
+        .WillOnce(
+            Invoke([this, srv_conn_seen](UnixSocket*, UnixSocket* srv_conn) {
+              srv_conn_seen();
+            }));
+    task_runner_.RunUntilCheckpoint("srv_" + uri);
+    task_runner_.RunUntilCheckpoint("cli_" + uri);
   }
 }
 

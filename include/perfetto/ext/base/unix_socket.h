@@ -257,6 +257,12 @@ class PERFETTO_EXPORT UnixSocket {
                                             SockFamily,
                                             SockType);
 
+  // Like the above, but takes a socket URI rather than a (name, family, type),
+  // e.g., tcp://127.0.0.1:1234, unix://linked_path, unix://@abstract_name.
+  static std::unique_ptr<UnixSocket> Listen(const std::string& socket_uri,
+                                            EventListener*,
+                                            TaskRunner*);
+
   // Attaches to a pre-existing socket. The socket must have been created in
   // SOCK_STREAM mode and the caller must have called bind() on it.
   static std::unique_ptr<UnixSocket> Listen(ScopedSocketHandle,
@@ -276,6 +282,14 @@ class PERFETTO_EXPORT UnixSocket {
       SockType,
       SockPeerCredMode = SockPeerCredMode::kDefault);
 
+  // Like the above, but takes a socket URI rather than a (name, family, type),
+  // e.g., tcp://127.0.0.1:1234, unix://linked_path, unix://@abstract_name.
+  static std::unique_ptr<UnixSocket> Connect(
+      const std::string& socket_uri,
+      EventListener*,
+      TaskRunner*,
+      SockPeerCredMode = SockPeerCredMode::kDefault);
+
   // Constructs a UnixSocket using the given connected socket.
   static std::unique_ptr<UnixSocket> AdoptConnected(
       ScopedSocketHandle,
@@ -284,6 +298,11 @@ class PERFETTO_EXPORT UnixSocket {
       SockFamily,
       SockType,
       SockPeerCredMode = SockPeerCredMode::kDefault);
+
+  // For linked AF_UNIX sockets, Unlink(unix://foo) is the equivalent
+  // of unlink(foo). For other socket types, this is a no-op.
+  // Returns true if the removal is successful, false if not.
+  static bool Unlink(const std::string& socket_uri);
 
   UnixSocket(const UnixSocket&) = delete;
   UnixSocket& operator=(const UnixSocket&) = delete;

@@ -168,7 +168,7 @@ class FakeClient : public base::UnixSocket::EventListener {
 class HostImplTest : public ::testing::Test {
  public:
   void SetUp() override {
-    DESTROY_TEST_SOCK(kSockName);
+    base::UnixSocket::Unlink(kSockName);
     task_runner_.reset(new base::TestTaskRunner());
     Host* host = Host::CreateInstance(kSockName, task_runner_.get()).release();
     ASSERT_NE(nullptr, host);
@@ -185,7 +185,7 @@ class HostImplTest : public ::testing::Test {
     host_.reset();
     task_runner_->RunUntilIdle();
     task_runner_.reset();
-    DESTROY_TEST_SOCK(kSockName);
+    base::UnixSocket::Unlink(kSockName);
   }
 
   // ::testing::StrictMock<MockEventListener> proxy_events_;

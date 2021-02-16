@@ -19,6 +19,7 @@
 
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/base/version.h"
 #include "perfetto/ext/base/watchdog.h"
@@ -156,8 +157,8 @@ int PERFETTO_EXPORT_ENTRYPOINT ServiceMain(int argc, char** argv) {
     started = svc->Start(std::move(producer_fd), std::move(consumer_fd));
 #endif
   } else {
-    remove(GetProducerSocket());
-    remove(GetConsumerSocket());
+    base::UnixSocket::Unlink(GetProducerSocket());
+    base::UnixSocket::Unlink(GetConsumerSocket());
     started = svc->Start(GetProducerSocket(), GetConsumerSocket());
 
     if (!producer_socket_group.empty()) {

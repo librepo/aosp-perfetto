@@ -33,7 +33,7 @@ const char* ProducerSocketForMode(TestHelper::Mode mode) {
 #else
   switch (mode) {
     case TestHelper::Mode::kStartDaemons:
-      return "/data/local/tmp/traced_producer";
+      return "unix:///data/local/tmp/traced_producer";
     case TestHelper::Mode::kUseSystemService:
       return ::perfetto::GetProducerSocket();
   }
@@ -47,7 +47,7 @@ const char* ConsumerSocketForMode(TestHelper::Mode mode) {
 #else
   switch (mode) {
     case TestHelper::Mode::kStartDaemons:
-      return "/data/local/tmp/traced_consumer";
+      return "unix:///data/local/tmp/traced_consumer";
     case TestHelper::Mode::kUseSystemService:
       return ::perfetto::GetConsumerSocket();
   }

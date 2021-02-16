@@ -104,13 +104,13 @@ class FakeHost : public base::UnixSocket::EventListener {
   };  // FakeService.
 
   explicit FakeHost(base::TaskRunner* task_runner) {
-    DESTROY_TEST_SOCK(kSockName);
+    base::UnixSocket::Unlink(kSockName);
     listening_sock = base::UnixSocket::Listen(kSockName, this, task_runner,
                                               base::SockFamily::kUnix,
                                               base::SockType::kStream);
     EXPECT_TRUE(listening_sock->is_listening());
   }
-  ~FakeHost() override { DESTROY_TEST_SOCK(kSockName); }
+  ~FakeHost() override { base::UnixSocket::Unlink(kSockName); }
 
   FakeService* AddFakeService(const std::string& name) {
     auto it_and_inserted =

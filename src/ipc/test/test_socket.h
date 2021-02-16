@@ -20,14 +20,9 @@
 #include "perfetto/base/build_config.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-#define TEST_SOCK_NAME(x) "@" x
-#define DESTROY_TEST_SOCK(x) \
-  do {                       \
-  } while (0)
+#define TEST_SOCK_NAME(x) "unix://@" x
 #else
-#include <unistd.h>
-#define TEST_SOCK_NAME(x) "/tmp/" x ".sock"
-#define DESTROY_TEST_SOCK(x) unlink(x)
+#define TEST_SOCK_NAME(x) "unix:///tmp/" x ".sock"
 #endif
 
 #endif  // SRC_IPC_TEST_TEST_SOCKET_H_

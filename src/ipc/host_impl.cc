@@ -68,6 +68,7 @@ HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
                    base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  // TODO assuming this seems wrong.
   sock_ = base::UnixSocket::Listen(std::move(socket_fd), this, task_runner_,
                                    base::SockFamily::kUnix,
                                    base::SockType::kStream);
@@ -76,9 +77,7 @@ HostImpl::HostImpl(base::ScopedSocketHandle socket_fd,
 HostImpl::HostImpl(const char* socket_name, base::TaskRunner* task_runner)
     : task_runner_(task_runner), weak_ptr_factory_(this) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
-  sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_,
-                                   base::SockFamily::kUnix,
-                                   base::SockType::kStream);
+  sock_ = base::UnixSocket::Listen(socket_name, this, task_runner_);
   if (!sock_) {
     PERFETTO_PLOG("Failed to create %s", socket_name);
   }

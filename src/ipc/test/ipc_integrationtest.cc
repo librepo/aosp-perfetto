@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/ipc/client.h"
 #include "perfetto/ext/ipc/host.h"
 #include "src/base/test/test_task_runner.h"
@@ -26,14 +27,14 @@
 namespace ipc_test {
 namespace {
 
-using ::testing::_;
-using ::testing::Invoke;
 using ::perfetto::ipc::AsyncResult;
 using ::perfetto::ipc::Client;
 using ::perfetto::ipc::Deferred;
 using ::perfetto::ipc::Host;
 using ::perfetto::ipc::Service;
 using ::perfetto::ipc::ServiceProxy;
+using ::testing::_;
+using ::testing::Invoke;
 
 using namespace ::ipc_test::gen;
 
@@ -64,8 +65,8 @@ class MockGreeterService : public ::ipc_test::gen::Greeter {
 
 class IPCIntegrationTest : public ::testing::Test {
  protected:
-  void SetUp() override { DESTROY_TEST_SOCK(kSockName); }
-  void TearDown() override { DESTROY_TEST_SOCK(kSockName); }
+  void SetUp() override { perfetto::base::UnixSocket::Unlink(kSockName); }
+  void TearDown() override { perfetto::base::UnixSocket::Unlink(kSockName); }
 
   perfetto::base::TestTaskRunner task_runner_;
   MockEventListener svc_proxy_events_;
