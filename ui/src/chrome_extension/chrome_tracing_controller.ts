@@ -17,6 +17,7 @@ import {ProtocolProxyApi} from 'devtools-protocol/types/protocol-proxy-api';
 import * as rpc from 'noice-json-rpc';
 
 import {extractTraceConfig} from '../base/extract_utils';
+import {base64Encode} from '../base/string_utils';
 import {TraceConfig} from '../common/protos';
 import {
   ConsumerPortResponse,
@@ -91,9 +92,8 @@ export class ChromeTracingController extends RpcConsumerPort {
       this.sendErrorMessage('Invalid trace config');
       return;
     }
-    const traceConfig = TraceConfig.decode(traceConfigProto);
-    const chromeConfig = this.extractChromeConfig(traceConfig);
-    this.handleStartTracing(chromeConfig);
+
+    this.handleStartTracing(traceConfigProto);
   }
 
   toCamelCase(key: string, separator: string): string {
@@ -233,7 +233,7 @@ export class ChromeTracingController extends RpcConsumerPort {
     this.lastBufferUsageEvent = params;
   }
 
-  handleStartTracing(traceConfig: Protocol.Tracing.TraceConfig) {
+  handleStartTracing(traceConfigProto: Uint8Array) {
     this.devtoolsSocket.attachToBrowser(async (error?: string) => {
       if (error) {
         this.sendErrorMessage(
@@ -241,13 +241,61 @@ export class ChromeTracingController extends RpcConsumerPort {
             `(req. Chrome >= M81): ${error}`);
         return;
       }
-      await this.api.Tracing.start({
-        traceConfig,
+
+      const usePerfettoConfig = (): Boolean => {
+        const minimumChromeVersion = '89.0.4353.0';
+        const runningVersion = String(
+            (/Chrome\/(([0-9]+\.?){4})/.exec(navigator.userAgent) || [, 0])[1]);
+
+        if (!runningVersion) return false;
+
+        const minVerArray = minimumChromeVersion.split('.').map(Number);
+        const runVerArray = runningVersion.split('.').map(Number);
+
+        for (var index = 0; index < minVerArray.length; index++) {
+          if (runVerArray[index] == minVerArray[index]) continue;
+          return runVerArray[index] > minVerArray[index];
+        }
+        return true;  // Exact version match.
+      };
+
+      const hasSystemDataSource = (config: TraceConfig): Boolean => {
+        for (const ds of config.dataSources) {
+          if (ds.config && ds.config.name &&
+              !ds.config.name.startsWith('org.chromium.'))
+            return true;
+        }
+        return false;
+      };
+
+      const requestParams: Protocol.Tracing.StartRequest = {
         streamFormat: 'proto',
         transferMode: 'ReturnAsStream',
         streamCompression: 'gzip',
         bufferUsageReportingInterval: 200
-      });
+      };
+
+      if (usePerfettoConfig()) {
+        const configEncoded = base64Encode(traceConfigProto);
+        await this.api.Tracing.start(
+            {perfettoConfig: configEncoded, ...requestParams});
+      } else {
+        console.log(
+            'Used Chrome version is too old to support ' +
+            'perfettoConfig parameter. Using chrome config only instead');
+
+        const traceConfig = TraceConfig.decode(traceConfigProto);
+        if (hasSystemDataSource(traceConfig)) {
+          this.sendErrorMessage(
+              'System tracing is not supported by this Chrome version. Choose' +
+              ' the \'Chrome\' target instead to record a Chrome-only trace.');
+          return;
+        }
+
+        const chromeConfig = this.extractChromeConfig(traceConfig);
+        await this.api.Tracing.start(
+            {traceConfig: chromeConfig, ...requestParams});
+      }
     });
   }
 }
