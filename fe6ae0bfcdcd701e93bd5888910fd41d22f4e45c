@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4f636c_b106d57a",
+        "filename": "docs/quickstart/android-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-16T12:51:52Z",
+      "side": 1,
+      "message": "nit: based",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "fe6ae0bfcdcd701e93bd5888910fd41d22f4e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8795c684_ef11b57f",
+        "filename": "docs/quickstart/android-tracing.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-16T12:51:52Z",
+      "side": 1,
+      "message": "I think this was added only recently right? So this may not apply for P/Q(/R?)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "fe6ae0bfcdcd701e93bd5888910fd41d22f4e45c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
