@@ -51,8 +51,20 @@ inline bool MaybeSetThreadName(const std::string& name) {
   return pthread_setname_np(pthread_self(), buf) == 0;
 #endif
 }
+
+inline bool GetThreadName(std::string& out_result) {
+  char buf[16] = {};
+  if (pthread_getname_np(pthread_self(), buf, sizeof(buf)) != 0)
+    return false;
+  out_result = std::string(buf);
+  return true;
+}
+
 #else
 inline void MaybeSetThreadName(const std::string&) {}
+inline bool GetThreadName(std::string&) {
+  return false;
+}
 #endif
 
 }  // namespace base
