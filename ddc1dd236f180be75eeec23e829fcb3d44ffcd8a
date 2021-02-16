@@ -16,6 +16,46 @@
       "message": "Heya folks, can we skip zero timeline events until this gets fixed?\nThis is blocking the UI roll because now many pitot traces look empty",
       "revId": "ddc1dd236f180be75eeec23e829fcb3d44ffcd8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290f1b21_5e17ee53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-16T12:44:52Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "ddc1dd236f180be75eeec23e829fcb3d44ffcd8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd9d940_f5c8ec79",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-16T12:44:52Z",
+      "side": 1,
+      "message": "Can we explicitly add a TODO annotation so this is easier to search for in the future",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "ddc1dd236f180be75eeec23e829fcb3d44ffcd8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
