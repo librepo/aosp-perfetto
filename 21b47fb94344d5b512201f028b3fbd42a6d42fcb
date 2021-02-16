@@ -56,6 +56,30 @@
       },
       "revId": "21b47fb94344d5b512201f028b3fbd42a6d42fcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f81c3a_dfe593e2",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-16T10:41:53Z",
+      "side": 1,
+      "message": "This probably deserves a comment: since cmdline is a \\0-terminated list of arguments, this ends up writing just the first segment, i.e., the process name into process_name.\n\nAdded a comment.",
+      "parentUuid": "e2dc987b_05f2ecb4",
+      "range": {
+        "startLine": 54,
+        "startChar": 55,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "21b47fb94344d5b512201f028b3fbd42a6d42fcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
