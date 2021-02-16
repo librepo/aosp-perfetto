@@ -22,6 +22,30 @@
       },
       "revId": "b829cf0f2965153bb65bd3892c34ab54f333b635",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670dcbb5_3dce91e3",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-16T16:46:38Z",
+      "side": 1,
+      "message": "D\u0027oh, that\u0027s what I wrote in my head by vscode wasn\u0027t paying attention. This is why we have code review :P",
+      "parentUuid": "997ce38d_521e99fb",
+      "range": {
+        "startLine": 54,
+        "startChar": 55,
+        "endLine": 58,
+        "endChar": 34
+      },
+      "revId": "b829cf0f2965153bb65bd3892c34ab54f333b635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
