@@ -127,6 +127,30 @@
       },
       "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb1ef9f_346dbbf9",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-02-16T21:27:38Z",
+      "side": 1,
+      "message": "Sorry, I failed to send this draft yesterday. This parsing challenge is why it may be better to use the namespace inode which turns out is also available in the stat datastructure so no string parsing is necessary at all:\n\n  snprintf(path, sizeof(path), \"/proc/%d/ns/pid\", pid);\n  struct stat statbuf;\n  int result \u003d stat(path, \u0026statbuf);\n  statbuf.st_ino \u003c-- the namespace inode",
+      "parentUuid": "fb7209d5_5971464b",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bc769b_7e67a88d",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-02-16T21:27:38Z",
+      "side": 1,
+      "message": "Is this a consistent hash across C++ runtimes, builds, etc?",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "e8c0ff5e62f9fb72de1155b364994e3c20cf8b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
