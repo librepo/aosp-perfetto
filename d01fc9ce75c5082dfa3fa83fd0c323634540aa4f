@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fa9c26_4e8c4170",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T15:06:13Z",
+      "side": 1,
+      "message": "This is exactly what I\u0027m doing. UNKNOWN_THING \u003d 0 is the form I\u0027m familiar with (see codesearch for how much it\u0027s used). I don\u0027t believe the linter will block this.",
+      "parentUuid": "ddfe8e47_49811bc9",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "d01fc9ce75c5082dfa3fa83fd0c323634540aa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f2f285_07c3530f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-17T14:57:51Z",
       "side": 1,
       "message": "does this mean that this is a monotonic / absolute cunter, non-resetted between each snapshot?\n(found the statement a little bit hard to parse)",
+      "range": {
+        "startLine": 230,
+        "startChar": 36,
+        "endLine": 230,
+        "endChar": 55
+      },
+      "revId": "d01fc9ce75c5082dfa3fa83fd0c323634540aa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de0d93c_3b4ed340",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T15:06:13Z",
+      "side": 1,
+      "message": "Yes, absolute count. Not getting into the business of deltas / incremental state until we need it. I\u0027ll try to remember to expand the comment the next time I\u0027m editing the proto.",
+      "parentUuid": "a8f2f285_07c3530f",
       "range": {
         "startLine": 230,
         "startChar": 36,
