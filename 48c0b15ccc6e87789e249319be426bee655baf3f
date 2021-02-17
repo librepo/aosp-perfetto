@@ -80,6 +80,30 @@
       },
       "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7a9159_63af62ec",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T11:12:08Z",
+      "side": 1,
+      "message": "Just wanted to confirm that I understand this correctly. The enum would also be repeating, right?",
+      "parentUuid": "c18b8454_961fe4e2",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 62
+      },
+      "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
