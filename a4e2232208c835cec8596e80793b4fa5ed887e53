@@ -223,6 +223,30 @@
       },
       "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ae2078_aa7e5f92",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-17T16:02:48Z",
+      "side": 1,
+      "message": "That\u0027s right. If we have process tree snapshots in the trace we can resolve the reused pids, but that\u0027s not the case for the in-process service.",
+      "parentUuid": "8c727934_06b528d8",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
