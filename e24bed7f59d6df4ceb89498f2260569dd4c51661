@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c830e2fc_c395394f",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "I think you\u0027re right on the protozero point. I got distracted by all the yelling that the compilers do wrt enums in switches (\"plz add these labels to make it exhaustive!\" -\u003e \"can\u0027t have default because it\u0027s exhaustive!\").",
+      "parentUuid": "a1cdf636_fdeadf20",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d684165_58d782cd",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-17T10:52:24Z",
       "side": 1,
       "message": "This is ELOG-worthy.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b18aa8_7beb9329",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "Done in the called function.",
+      "parentUuid": "8d684165_58d782cd",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7fbf4a_16bceef4",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "This was the R config format, so I\u0027m willing to support it for a while (also allows us to keep a single R\u0026S droidfood config, among other users). The code to support it is not that bad, so I\u0027ll probably keep it for S. Don\u0027t think a TODO is warranted since there\u0027s no tricky/specific detail to remember here, just \"remove legacy eventually\".",
+      "parentUuid": "788d11f7_f0320dfc",
+      "range": {
+        "startLine": 219,
+        "startChar": 39,
+        "endLine": 219,
+        "endChar": 65
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1d2c9dd_69db4f85",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-02-17T10:52:24Z",
       "side": 1,
       "message": "This is ELOG-worthy.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02ec670_a9270d8a",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "ParseTracepointAndResolveId already logs a specific reason for why it is returning nullopt.",
+      "parentUuid": "f1d2c9dd_69db4f85",
       "range": {
         "startLine": 223,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d86939_a38ebf42",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "It\u0027s bulky, but at the same time quite well delineated by whitespace/comments, and imo is better off not abstracted away since this whole function is a chain of \"parse the config proto\" blocks.",
+      "parentUuid": "6eecfd22_4dfc81fa",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13984e58_784dfbfc",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-02-17T10:52:24Z",
       "side": 1,
       "message": "Put a TODO to remove this. I don\u0027t think we should get in the business of indefinitely supporting every pre-release version.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b5df53_8f15f70c",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "see other comment.",
+      "parentUuid": "13984e58_784dfbfc",
       "range": {
         "startLine": 235,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7406fe36_24af433b",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "Done in callee, though in practice I don\u0027t think this can ever happen (iirc the only way to fail normalization is to not be null-terminated).",
+      "parentUuid": "58e39659_fd8c46ae",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa285114_1f4fe795",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-02-17T10:52:24Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d50307f_c4fff4fb",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa285114_1f4fe795",
       "range": {
         "startLine": 51,
         "startChar": 15,
