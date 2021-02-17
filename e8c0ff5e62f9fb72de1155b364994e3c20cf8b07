@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa57436_0e66e12a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-17T13:13:44Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll put together a follow-up -- but see my other Q.",
+      "parentUuid": "8202708d_821f1037",
+      "revId": "e8c0ff5e62f9fb72de1155b364994e3c20cf8b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93bc769b_7e67a88d",

@@ -175,6 +175,30 @@
       },
       "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b9884b_2a61bf15",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-17T13:13:44Z",
+      "side": 1,
+      "message": "Also it looks like the namespace inode stays constant across process restarts (and is also shared by multiple pids)? If that\u0027s the case, then if the pid gets recycled, the tracks from unrelated processes will get merged together. From that point of view the start time seems like a better identifier.",
+      "parentUuid": "66c71433_e3625d97",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
