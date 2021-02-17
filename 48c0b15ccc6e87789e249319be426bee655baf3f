@@ -104,6 +104,30 @@
       },
       "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2c85df_d2ba11c8",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T13:14:40Z",
+      "side": 1,
+      "message": "As discussed - yes, to start with, the enum would end up the same as a bool.\n\n\u003cinsert \"optional fields are brittle, and redundant bools are probably the way anyway\" discussion here\u003e",
+      "parentUuid": "df7a9159_63af62ec",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 62
+      },
+      "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
