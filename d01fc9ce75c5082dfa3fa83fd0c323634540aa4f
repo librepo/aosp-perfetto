@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6114e0cc_46e4bc53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-17T14:57:51Z",
+      "side": 1,
+      "message": "LG with one comment",
+      "revId": "d01fc9ce75c5082dfa3fa83fd0c323634540aa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfe8e47_49811bc9",
+        "filename": "protos/perfetto/config/profiling/perf_event_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-17T14:57:51Z",
+      "side": 1,
+      "message": "COUNTER_UNSPECIFIED.\n\nNo big deal for us, bug when rolling in google3, that is picky about names of the 0 value (see \"Do include an unspecified value in an enum\" internally)",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "d01fc9ce75c5082dfa3fa83fd0c323634540aa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f2f285_07c3530f",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-17T14:57:51Z",
+      "side": 1,
+      "message": "does this mean that this is a monotonic / absolute cunter, non-resetted between each snapshot?\n(found the statement a little bit hard to parse)",
+      "range": {
+        "startLine": 230,
+        "startChar": 36,
+        "endLine": 230,
+        "endChar": 55
+      },
+      "revId": "d01fc9ce75c5082dfa3fa83fd0c323634540aa4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
