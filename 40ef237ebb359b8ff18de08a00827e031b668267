@@ -62,6 +62,30 @@
       },
       "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43727710_46a8beec",
+        "filename": "src/trace_processor/metrics/chrome/blink_gc_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-17T14:24:53Z",
+      "side": 1,
+      "message": "certainlly, but this sort of cpu view should definitely become a common view since a lot of metrics use cpu time. So then metric authors can go:\n```\nSELECT RUN_METRIC(\u0027chrome/cpu_slice.sql\u0027);\n```\n\nand then access `cpu_slice` table. I\u0027ll wait until our meeting and then we can figureout what we want here.",
+      "parentUuid": "0c9d98b9_f404f09f",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
