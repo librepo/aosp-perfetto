@@ -16,6 +16,190 @@
       "message": "PTAL, thanks in advance.",
       "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1cdf636_fdeadf20",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "i am not sure this works. What if the encoder has a newer version of the proto, then it could be neither of those options, and AFAIK protozero does not do the \"set to 0 if unknown\" thing.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d684165_58d782cd",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "This is ELOG-worthy.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788d11f7_f0320dfc",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "TODO to remove this before the platform ships? At least heapprofd does not support random pre-release versions of configs / output protos indefinitely.",
+      "range": {
+        "startLine": 219,
+        "startChar": 39,
+        "endLine": 219,
+        "endChar": 65
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d2c9dd_69db4f85",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "This is ELOG-worthy.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eecfd22_4dfc81fa",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "Consider factoring this into a function",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13984e58_784dfbfc",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "Put a TODO to remove this. I don\u0027t think we should get in the business of indefinitely supporting every pre-release version.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 0
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e39659_fd8c46ae",
+        "filename": "src/profiling/perf/event_config.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "Also ELOG-worthy.",
+      "range": {
+        "startLine": 245,
+        "startChar": 6,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa285114_1f4fe795",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-17T10:52:24Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 25
+      },
+      "revId": "e24bed7f59d6df4ceb89498f2260569dd4c51661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
