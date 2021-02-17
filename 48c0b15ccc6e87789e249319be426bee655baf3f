@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "47ce4cbc_90dfd5db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T11:00:23Z",
+      "side": 1,
+      "message": "thanks for the quick review",
+      "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "58ff18be_de689800",
         "filename": "protos/perfetto/config/perfetto_config.proto",
         "patchSetId": 2
@@ -31,6 +48,30 @@
       "writtenOn": "2021-02-17T10:41:15Z",
       "side": 1,
       "message": "Driveby thought: What if we get to the promised land that we can callstack sample everything and you don\u0027t want kernel_frames. Would you just do callstack_sampling { }? That is a bit awkward.",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 792,
+        "endChar": 62
+      },
+      "revId": "48c0b15ccc6e87789e249319be426bee655baf3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18b8454_961fe4e2",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-17T11:00:23Z",
+      "side": 1,
+      "message": "Yes, `callstack_sampling{}` would be required. I didn\u0027t come up with anything better at the moment:\n* a bool would be even more clumsy (repeating yourself)\n* could have an enum that states what kind of sampling/unwinding/symbolisation mode we\u0027re using, but I\u0027m yet to come up with how exactly we\u0027ll want that subdivided.\n\nWDYT?",
+      "parentUuid": "58ff18be_de689800",
       "range": {
         "startLine": 792,
         "startChar": 0,
