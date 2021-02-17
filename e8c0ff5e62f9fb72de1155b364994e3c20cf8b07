@@ -22,6 +22,30 @@
       },
       "revId": "e8c0ff5e62f9fb72de1155b364994e3c20cf8b07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bf32d7_dbddd627",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-17T08:24:41Z",
+      "side": 1,
+      "message": "Yup, it\u0027s a FNV-1a and doesn\u0027t depend on libc/libcx++\n(but well spotted, at some point in chromium hash instability became a source of problems)\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/hash.h?q\u003df:perfetto%20f:hash.h",
+      "parentUuid": "93bc769b_7e67a88d",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 14
+      },
+      "revId": "e8c0ff5e62f9fb72de1155b364994e3c20cf8b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

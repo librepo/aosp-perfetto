@@ -151,6 +151,30 @@
       },
       "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c71433_e3625d97",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-17T08:24:41Z",
+      "side": 1,
+      "message": "oh nice, that seems even better.\n\nI guess my only Q is: does it work on renderer sandboxes? (but if it doesn\u0027t, then very likely /proc/self/status won\u0027t work either. In my experience sandboxing often blocks open(), e.g. on child processes in Linux/Cros)",
+      "parentUuid": "adb1ef9f_346dbbf9",
+      "range": {
+        "startLine": 89,
+        "startChar": 18,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "a4e2232208c835cec8596e80793b4fa5ed887e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
