@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed0db18_3b41c8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-02-17T14:16:44Z",
+      "side": 1,
+      "message": "Thanks! LGTM % two minor comments.",
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9d8a22_27c69b23",
+        "filename": "protos/perfetto/metrics/chrome/blink_gc_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-02-17T14:16:44Z",
+      "side": 1,
+      "message": "Could we move this file to metrics/experimental for now? That\u0027s where all the hackathon metrics are going. \n\nSee https://android-review.googlesource.com/c/platform/external/perfetto/+/1556283",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9d98b9_f404f09f",
+        "filename": "src/trace_processor/metrics/chrome/blink_gc_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-02-17T14:16:44Z",
+      "side": 1,
+      "message": "Could we rename this to blink-gc-cpu_slice to not clash with other metric\u0027s cpu_slice table? Long term we will figure out how to enforce proper namespacing.",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
