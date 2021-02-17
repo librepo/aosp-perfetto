@@ -33,6 +33,24 @@
       "message": "I tested this change with couple of chrome/chromium versions but only with my local build I observed some strange behavior (for eg. no progress bar during tracing and empty tracing plot at the end).\nI will try to repeat my tests with newer version of chromium sources and then I will provide some more info.\n\nThese versions works fine and both accepts perfettoConfig as a parameter.\nCHROME: Version 85.0.4183.121 (Official Build) (64-bit)\nCHROMIUM: Version 87.0.4280.66 (Official Build) Built on Ubuntu , running on Ubuntu 18.04 (64-bit)\n\nAnd my local version is marked as below (master branch, no local changes):\nCHROMIUM: Version 90.0.4417.0 (Developer Build) (64-bit)",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2235577_10a8dbf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-17T09:21:56Z",
+      "side": 1,
+      "message": "\u003e These versions works fine and both accepts perfettoConfig as a parameter.\n\nI don\u0027t think those versions understand perfettoConfig, since support for it landed in M89: \nhttps://chromiumdash.appspot.com/commit/47281893d2443add0bc43c8ecc93b4515df558b0\n\nSo I\u0027d have expected those versions to fall back to the chromeConfig parameter. But it\u0027s possible that DevTools doesn\u0027t complain if an unknown parameter (perfettoConfig) is present. In that case, we need to check if the Chrome version is \u003e89.0.4353.0 before attempting to use perfettoConfig (we can find out like this: https://stackoverflow.com/questions/19294981/how-to-find-the-version-of-chrome-browser-from-my-extension).\n\nLet me know how things go with a newer checkout -- I\u0027d expect that the problems will persist though 😊",
+      "parentUuid": "c36666b7_01d61d4c",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
