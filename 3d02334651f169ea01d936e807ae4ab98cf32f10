@@ -16,6 +16,23 @@
       "message": "This change is ready for review. \n",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36666b7_01d61d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-17T01:27:52Z",
+      "side": 1,
+      "message": "I tested this change with couple of chrome/chromium versions but only with my local build I observed some strange behavior (for eg. no progress bar during tracing and empty tracing plot at the end).\nI will try to repeat my tests with newer version of chromium sources and then I will provide some more info.\n\nThese versions works fine and both accepts perfettoConfig as a parameter.\nCHROME: Version 85.0.4183.121 (Official Build) (64-bit)\nCHROMIUM: Version 87.0.4280.66 (Official Build) Built on Ubuntu , running on Ubuntu 18.04 (64-bit)\n\nAnd my local version is marked as below (master branch, no local changes):\nCHROMIUM: Version 90.0.4417.0 (Developer Build) (64-bit)",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
