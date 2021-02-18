@@ -177,11 +177,16 @@ class TrackEventParser::EventImporter {
       case 'I':  // TRACE_EVENT_PHASE_INSTANT.
         return ParseThreadInstantEvent();
       case 'b':  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_BEGIN
-        return ParseAsyncBeginEvent();
+      case 'S':
+        return ParseAsyncBeginEvent(phase);
       case 'e':  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_END
+      case 'F':
         return ParseAsyncEndEvent();
       case 'n':  // TRACE_EVENT_PHASE_NESTABLE_ASYNC_INSTANT
         return ParseAsyncInstantEvent();
+      case 'T':
+      case 'p':
+        return ParseAsyncStepEvent(phase);
       case 'M':  // TRACE_EVENT_PHASE_METADATA (process and thread names).
         return ParseMetadataEvent();
       default:
@@ -381,7 +386,11 @@ class TrackEventParser::EventImporter {
     switch (legacy_event_.phase()) {
       case 'b':
       case 'e':
-      case 'n': {
+      case 'n':
+      case 'S':
+      case 'T':
+      case 'p':
+      case 'F': {
         // Intern tracks for legacy async events based on legacy event ids.
         int64_t source_id = 0;
         bool source_id_is_process_scoped = false;
@@ -734,10 +743,20 @@ class TrackEventParser::EventImporter {
     return util::OkStatus();
   }
 
-  util::Status ParseAsyncBeginEvent() {
+  util::Status ParseAsyncBeginEvent(char phase) {
+    auto args_inserter = [this, phase](BoundInserter* inserter) {
+      ParseTrackEventArgs(inserter);
+
+      // For legacy ASYNC_BEGIN, add phase for JSON exporter.
+      if (phase == 'b')
+        return;
+      std::string phase_string(1, static_cast<char>(phase));
+      StringId phase_id = storage_->InternString(phase_string.c_str());
+      inserter->AddArg(parser_->legacy_event_phase_key_id_,
+                       Variadic::String(phase_id));
+    };
     auto opt_slice_id = context_->slice_tracker->Begin(
-        ts_, track_id_, category_id_, name_id_,
-        [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
+        ts_, track_id_, category_id_, name_id_, args_inserter);
     // For the time beeing, we only create vtrack slice rows if we need to
     // store thread timestamps/counters.
     if (legacy_event_.use_async_tts() && opt_slice_id.has_value()) {
@@ -753,6 +772,7 @@ class TrackEventParser::EventImporter {
   }
 
   util::Status ParseAsyncEndEvent() {
+    // Maybe end step here.
     auto opt_slice_id = context_->slice_tracker->End(
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
@@ -762,6 +782,23 @@ class TrackEventParser::EventImporter {
           opt_slice_id.value(), event_data_->thread_timestamp,
           event_data_->thread_instruction_count);
     }
+    return util::OkStatus();
+  }
+
+  util::Status ParseAsyncStepEvent(char phase) {
+    // Do not add duration to the step events, see b/178540838.
+    int64_t duration_ns = 0;
+    context_->slice_tracker->Scoped(
+        ts_, track_id_, category_id_, name_id_, duration_ns,
+        [this, phase](BoundInserter* inserter) {
+          ParseTrackEventArgs(inserter);
+
+          std::string phase_string(1, static_cast<char>(phase));
+          StringId phase_id = storage_->InternString(phase_string.c_str());
+          inserter->AddArg(parser_->legacy_event_phase_key_id_,
+                           Variadic::String(phase_id));
+        });
+    // Skip entries in virtual table.
     return util::OkStatus();
   }
 
@@ -1252,6 +1289,10 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
           context->storage->InternString("legacy_ipc.line")),
       chrome_host_app_package_name_id_(
           context->storage->InternString("chrome.host_app_package_name")),
+      chrome_legacy_async_step_name_id_(
+          context->storage->InternString("debug.step")),
+      chrome_legacy_async_step_parent_name_id_(
+          context->storage->InternString("debug.track_name")),
       chrome_legacy_ipc_class_ids_{
           {context->storage->InternString("UNSPECIFIED"),
            context->storage->InternString("AUTOMATION"),

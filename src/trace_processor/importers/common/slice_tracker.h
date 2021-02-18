@@ -116,6 +116,8 @@ class SliceTracker {
   void SetOnSliceBeginCallback(OnSliceBeginCallback callback);
 
   base::Optional<SliceId> GetTopmostSliceOnTrack(TrackId track_id) const;
+  base::Optional<uint32_t> GetBottomSliceIdxOnTrack(TrackId track_id) const;
+  base::Optional<uint32_t> GetLatestIncompleteSlice(TrackId track_id) const;
 
  private:
   struct SliceInfo {
@@ -150,7 +152,7 @@ class SliceTracker {
   base::Optional<uint32_t> MatchingIncompleteSliceIndex(
       const SlicesStack& stack,
       StringId name,
-      StringId category);
+      StringId category) const;
 
   int64_t GetStackHash(const SlicesStack&);
 

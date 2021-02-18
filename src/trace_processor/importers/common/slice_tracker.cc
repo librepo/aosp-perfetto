@@ -355,17 +355,17 @@ base::Optional<SliceId> SliceTracker::CompleteSlice(
 base::Optional<uint32_t> SliceTracker::MatchingIncompleteSliceIndex(
     const SlicesStack& stack,
     StringId name,
-    StringId category) {
-  auto* slices = context_->storage->mutable_slice_table();
+    StringId category) const {
+  const auto& slices = context_->storage->slice_table();
   for (int i = static_cast<int>(stack.size()) - 1; i >= 0; i--) {
     uint32_t slice_idx = stack[static_cast<size_t>(i)].row;
-    if (slices->dur()[slice_idx] != kPendingDuration)
+    if (slices.dur()[slice_idx] != kPendingDuration)
       continue;
-    const StringId& other_category = slices->category()[slice_idx];
+    const StringId& other_category = slices.category()[slice_idx];
     if (!category.is_null() &&
         (other_category.is_null() || category != other_category))
       continue;
-    const StringId& other_name = slices->name()[slice_idx];
+    const StringId& other_name = slices.name()[slice_idx];
     if (!name.is_null() && !other_name.is_null() && name != other_name)
       continue;
     return static_cast<uint32_t>(i);
@@ -393,11 +393,36 @@ base::Optional<SliceId> SliceTracker::GetTopmostSliceOnTrack(
   const auto iter = stacks_.find(track_id);
   if (iter == stacks_.end())
     return base::nullopt;
-  const auto& stack = iter->second.slice_stack;
+  const SlicesStack& stack = iter->second.slice_stack;
   if (stack.empty())
     return base::nullopt;
   uint32_t slice_idx = stack.back().row;
   return context_->storage->slice_table().id()[slice_idx];
+}
+
+base::Optional<uint32_t> SliceTracker::GetBottomSliceIdxOnTrack(
+    TrackId track_id) const {
+  const auto iter = stacks_.find(track_id);
+  if (iter == stacks_.end())
+    return base::nullopt;
+  const SlicesStack& stack = iter->second.slice_stack;
+  if (stack.empty())
+    return base::nullopt;
+  return stack.front().row;
+}
+
+base::Optional<uint32_t> SliceTracker::GetLatestIncompleteSlice(
+    TrackId track_id) const {
+  auto it = stacks_.find(track_id);
+  if (it == stacks_.end())
+    return base::nullopt;
+  const TrackInfo& track_info = it->second;
+  const SlicesStack& stack = track_info.slice_stack;
+  auto slice_idx =
+      MatchingIncompleteSliceIndex(stack, StringId::Null(), StringId::Null());
+  if (slice_idx)
+    return stack[*slice_idx].row;
+  return base::nullopt;
 }
 
 void SliceTracker::MaybeCloseStack(int64_t ts,
