@@ -16,6 +16,23 @@
       "message": "Hey Martin, PTAQL at whether the Android.bp changes solve your problem.",
       "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03770c75_e12759de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2021-02-18T16:17:35Z",
+      "side": 1,
+      "message": "Yes, the prebuilt looks good:\n\n/.../\n    6361  Defl:N     2249  65% 2008-01-01 00:00 fa8101b1  include/external/perfetto/heapprofd_client_api_include/perfetto/profiling/memory/heap_profile.h\n   12648  Defl:N     1756  86% 2008-01-01 00:00 22409dfa  arm64/lib/heapprofd_client_api.so\n    5384  Defl:N     1584  71% 2008-01-01 00:00 ee7accb7  x86_64/lib/heapprofd_client_api.so\n    4512  Defl:N     1689  63% 2008-01-01 00:00 0bac0086  arm/lib/heapprofd_client_api.so\n    4316  Defl:N     1559  64% 2008-01-01 00:00 d93f122a  x86/lib/heapprofd_client_api.so\n\nCan\u0027t vouch for the bp generator changes, of course.",
+      "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
