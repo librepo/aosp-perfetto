@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "772103f0_ce03d728",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-18T14:31:16Z",
+      "side": 1,
+      "message": "I think adding a few extra overloads here is a better tradeoff than having to explain to users why they need a different annotation for what is essentially the same thing depending on the context.\n\nAdding an implicit constructor to StaticString is fine if it doesn\u0027t compromise what it\u0027s designed to do :) I\u0027m not sure if it can be constexpr for instance.",
+      "parentUuid": "d5648527_5b3eb749",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2b8a80f_1954e03b",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
