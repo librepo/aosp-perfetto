@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbfb6ac8_4f1a5910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-18T21:26:20Z",
+      "side": 1,
+      "message": "PTAL. Note it\u0027s already deployed on ci.perfetto.dev",
+      "revId": "ef1c0268db4447cc6d367885753346488e726735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
