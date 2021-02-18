@@ -56,8 +56,8 @@
 // See https://perfetto.dev/docs/data-sources/native-heap-profiler for more
 // information on heapprofd in general.
 
-#ifndef INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
-#define INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
+#ifndef HEAPPROFD_CLIENT_API_INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
+#define HEAPPROFD_CLIENT_API_INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
 
 #include <inttypes.h>
 #include <stdlib.h>
@@ -182,4 +182,4 @@ void AHeapProfile_reportFree(uint32_t heap_id, uint64_t alloc_id);
 
 #pragma GCC diagnostic pop
 
-#endif  // INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
+#endif  // HEAPPROFD_CLIENT_API_INCLUDE_PERFETTO_PROFILING_MEMORY_HEAP_PROFILE_H_
