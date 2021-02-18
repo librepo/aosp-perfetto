@@ -57,7 +57,10 @@ source_set("platform_impl") {
     "../../include/perfetto/tracing",
     "../base",
   ]
-  sources = [ "platform_posix.cc" ]
+  sources = [
+    "platform_posix.cc",
+    "platform_windows.cc",
+  ]
 }
 
 # Fake platform that allows buiding the client lib on all OSes. You can only use
