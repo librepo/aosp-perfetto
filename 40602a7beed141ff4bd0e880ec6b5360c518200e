@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa404cab_c72f4de9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-18T00:38:05Z",
+      "side": 1,
+      "message": "Could we add a bit more context on why we want to rename this and about the macro?",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "40602a7beed141ff4bd0e880ec6b5360c518200e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb92b79_845760ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-18T00:38:05Z",
+      "side": 1,
+      "message": "non-owner lgtm and over to eseckler@ as an owner",
+      "revId": "40602a7beed141ff4bd0e880ec6b5360c518200e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef95ea6e_a67b91f4",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-18T00:38:05Z",
+      "side": 1,
+      "message": "Maybe check_support would be more descriptive than just \"do_check\"?",
+      "range": {
+        "startLine": 371,
+        "startChar": 14,
+        "endLine": 371,
+        "endChar": 22
+      },
+      "revId": "40602a7beed141ff4bd0e880ec6b5360c518200e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
