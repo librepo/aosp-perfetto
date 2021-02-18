@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6731b8df_24da1d6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-18T14:19:29Z",
+      "side": 1,
+      "message": "Hey Martin, PTAQL at whether the Android.bp changes solve your problem.",
+      "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
