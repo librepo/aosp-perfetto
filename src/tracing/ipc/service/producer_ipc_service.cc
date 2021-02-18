@@ -93,47 +93,62 @@ void ProducerIPCService::InitializeConnection(
   // If the producer provided an SMB, tell the service to attempt to adopt it.
   std::unique_ptr<SharedMemory> shmem;
   if (req.producer_provided_shmem()) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    if (!req.has_shm_key_windows() || req.shm_key_windows().empty()) {
+      PERFETTO_ELOG(
+          "shm_key_windows must be non-empty when producer_provided_shmem = "
+          "true ");
+    } else {
+      shmem = SharedMemoryWindows::Attach(req.shm_key_windows());
+      // Attach() does error logging if something fails, no need to extra ELOGs.
+    }
+#else
     base::ScopedFile shmem_fd = ipc::Service::TakeReceivedFD();
     if (shmem_fd) {
       shmem = PosixSharedMemory::AttachToFd(
           std::move(shmem_fd), /*require_seals_if_supported=*/true);
-      if (!shmem) {
-        PERFETTO_ELOG(
-            "Couldn't map producer-provided SMB, falling back to "
-            "service-provided SMB");
-      }
-    } else {
-      PERFETTO_DLOG(
-          "InitializeConnectionRequest's producer_provided_shmem flag is set "
-          "but the producer didn't provide an FD");
+#endif
+    if (!shmem) {
+      PERFETTO_ELOG(
+          "Couldn't map producer-provided SMB, falling back to "
+          "service-provided SMB");
     }
+  } else {
+    PERFETTO_DLOG(
+        "InitializeConnectionRequest's producer_provided_shmem flag is set "
+        "but the producer didn't provide an FD");
   }
-
-  // ConnectProducer will call OnConnect() on the next task.
-  producer->service_endpoint = core_service_->ConnectProducer(
-      producer.get(), client_info.uid(), req.producer_name(),
-      req.shared_memory_size_hint_bytes(),
-      /*in_process=*/false, smb_scraping_mode,
-      req.shared_memory_page_size_hint_bytes(), std::move(shmem));
-
-  // Could happen if the service has too many producers connected.
-  if (!producer->service_endpoint) {
-    response.Reject();
-    return;
-  }
-
-  bool using_producer_shmem =
-      producer->service_endpoint->IsShmemProvidedByProducer();
-
-  producers_.emplace(ipc_client_id, std::move(producer));
-  // Because of the std::move() |producer| is invalid after this point.
-
-  auto async_res =
-      ipc::AsyncResult<protos::gen::InitializeConnectionResponse>::Create();
-  async_res->set_using_shmem_provided_by_producer(using_producer_shmem);
-  async_res->set_direct_smb_patching_supported(true);
-  response.Resolve(std::move(async_res));
 }
+
+// ConnectProducer will call OnConnect() on the next task.
+producer->service_endpoint =
+    core_service_->ConnectProducer(producer.get(),
+                                   client_info.uid(),
+                                   req.producer_name(),
+                                   req.shared_memory_size_hint_bytes(),
+                                   /*in_process=*/false,
+                                   smb_scraping_mode,
+                                   req.shared_memory_page_size_hint_bytes(),
+                                   std::move(shmem));
+
+// Could happen if the service has too many producers connected.
+if (!producer->service_endpoint) {
+  response.Reject();
+  return;
+}
+
+bool using_producer_shmem =
+    producer->service_endpoint->IsShmemProvidedByProducer();
+
+producers_.emplace(ipc_client_id, std::move(producer));
+// Because of the std::move() |producer| is invalid after this point.
+
+auto async_res =
+    ipc::AsyncResult<protos::gen::InitializeConnectionResponse>::Create();
+async_res->set_using_shmem_provided_by_producer(using_producer_shmem);
+async_res->set_direct_smb_patching_supported(true);
+response.Resolve(std::move(async_res));
+}  // namespace perfetto
 
 // Called by the remote Producer through the IPC channel.
 void ProducerIPCService::RegisterDataSource(
