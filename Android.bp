@@ -239,8 +239,7 @@ cc_library_shared {
     "libasync_safe",
   ],
   export_include_dirs: [
-    "include",
-    "include/perfetto/base/build_configs/android_tree",
+    "heapprofd_client_include",
   ],
   generated_headers: [
     "perfetto_src_base_version_gen_h",
