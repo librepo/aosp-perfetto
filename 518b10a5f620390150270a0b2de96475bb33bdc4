@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ebdc06_49134457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-18T02:25:42Z",
+      "side": 1,
+      "message": "let me know if this is fine. I made the steps show as instant events instead of slice.\ncould you please tell me where to add tests for this?",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
