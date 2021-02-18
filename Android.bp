@@ -156,6 +156,9 @@ cc_binary {
     "-DGOOGLE_PROTOBUF_NO_RTTI",
     "-DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER",
   ],
+  local_include_dirs: [
+    "heapprofd_client_api_include",
+  ],
   header_libs: [
     "bionic_libc_platform_headers",
   ],
@@ -167,13 +170,20 @@ cc_library_shared {
   srcs: [
     "src/profiling/memory/client_api_noop.cc",
   ],
+  host_supported: true,
   export_include_dirs: [
-    "include",
-    "include/perfetto/base/build_configs/android_tree",
+    "heapprofd_client_api_include",
   ],
   defaults: [
     "perfetto_defaults",
   ],
+  version_script: "src/profiling/memory/heapprofd_client_api.map.txt",
+  stubs: {
+    symbol_file: "src/profiling/memory/heapprofd_client_api.map.txt",
+    versions: [
+      "S",
+    ],
+  },
 }
 
 // GN: //src/profiling/memory:heapprofd_client
@@ -239,8 +249,7 @@ cc_library_shared {
     "libasync_safe",
   ],
   export_include_dirs: [
-    "include",
-    "include/perfetto/base/build_configs/android_tree",
+    "heapprofd_client_api_include",
   ],
   generated_headers: [
     "perfetto_src_base_version_gen_h",
