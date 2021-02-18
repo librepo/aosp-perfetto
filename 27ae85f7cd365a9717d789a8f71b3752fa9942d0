@@ -68,6 +68,24 @@
       "message": "do we really need a top-level folder?\nCan this be include/heapprofd_whatever?\nTop-level folders always add confusion for people who open the codebase for the 1st time.",
       "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e92715b_cca5dd0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-18T17:47:56Z",
+      "side": 1,
+      "message": "Putting it into include/ is a bit confusing, because then there are two ways to include that \"heapprofd_whatever/...\" and \"...\". I did consider src/profiling/memory/include. Can move to there if you prefer, I have no strong feelings.",
+      "parentUuid": "3e54d619_dd0da041",
+      "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
