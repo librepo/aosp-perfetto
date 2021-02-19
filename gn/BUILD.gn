@@ -131,6 +131,7 @@ config("default_config") {
 config("public_config") {
   include_dirs = [
     "../include",
+    "../src/profiling/memory/include",
 
     # For perfetto_build_flags.h
     buildflag_gen_dir_,
