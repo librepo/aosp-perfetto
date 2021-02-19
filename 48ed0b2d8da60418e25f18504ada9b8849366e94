@@ -39,6 +39,30 @@
       },
       "revId": "48ed0b2d8da60418e25f18504ada9b8849366e94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce10c53a_96ad93b0",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T18:52:47Z",
+      "side": 1,
+      "message": "The point is to make it pretend it\u0027s larger than it is, so we only set the size_ but don\u0027t change when it wraps. I should put that to a comment.",
+      "parentUuid": "c135a231_c6000d35",
+      "range": {
+        "startLine": 164,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "48ed0b2d8da60418e25f18504ada9b8849366e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
