@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbef7459_b1ad5841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-19T14:24:48Z",
+      "side": 1,
+      "message": "(please ignore, dummy comment because my gerrit plugin is insisting I now have to review the latest patchset)",
+      "revId": "d4a3eb7d64c3585cf9e1603c5ecb79252f126698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
