@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "60f0249c_2312ba71",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T16:45:16Z",
+      "side": 1,
+      "message": "discussed offline, what I mean is propagating this from the profiling GN target that exposes this via public_configs.\nBut then it seems it won\u0027t have effect in the Android.bp, so better to keep consistent.\nIt\u0027s a bit unfortunate TBH, but we should move on.",
+      "parentUuid": "14cfc577_67a0efff",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "82757a97_e967c5b4",
         "filename": "src/profiling/memory/client_api.cc",
         "patchSetId": 8
