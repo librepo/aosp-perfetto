@@ -39,6 +39,30 @@
       },
       "revId": "84d2909324706cbd9fa14c18e355346638f6e5d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23e7d698_cec8db7f",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-02-19T13:17:43Z",
+      "side": 1,
+      "message": "Already above the enum in the comment, I just didn\u0027t even bother to compile my change so didn\u0027t catch it, but I added a comment here as well.",
+      "parentUuid": "6adb09a5_69c7dd67",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "84d2909324706cbd9fa14c18e355346638f6e5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
