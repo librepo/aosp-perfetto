@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef1f951_d836bd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T13:11:47Z",
+      "side": 1,
+      "message": "lg % comment",
+      "revId": "84d2909324706cbd9fa14c18e355346638f6e5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adb09a5_69c7dd67",
+        "filename": "protos/perfetto/trace/track_event/chrome_latency_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T13:11:47Z",
+      "side": 1,
+      "message": "we seem to have used 8 before.\n\nIs this in the right place for the order (\"All step are optional but the enum is ordered (not by number) below in the order we expect them to appear..\")?",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "84d2909324706cbd9fa14c18e355346638f6e5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
