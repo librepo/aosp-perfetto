@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7e4c97_3dedd5a7",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T15:06:44Z",
+      "side": 1,
+      "message": "(or clangd, for that matter)",
+      "parentUuid": "7545fe68_2c80d597",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37eaeff2_1cbb4c2a",
