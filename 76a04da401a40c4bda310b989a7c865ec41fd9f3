@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be6f2f3_546b4785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:08:43Z",
+      "side": 1,
+      "message": "Discussed offline.\n1. Fine src/profiling/memory/include as an approach (I understood why after an offline chat with Florian).\n2. In a follow up CL (which needs a topic) I\u0027d remove the nested include/perfetto/profiling/memory/heap_profile.h and just make it  src/profiling/memory/include/perfetto_heap_profile.h or similar\n3. Fix the gen_android_bp \n",
+      "revId": "76a04da401a40c4bda310b989a7c865ec41fd9f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
