@@ -51,6 +51,24 @@
       "parentUuid": "c36666b7_01d61d4c",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b2723f_34b74320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-19T01:07:03Z",
+      "side": 1,
+      "message": "I thought that if I didn\u0027t see my fancy consol.log() massage then used Chrome/Chromium official builds have to be in sufficient version to support perfettoConfig parameter.\n\nAs you said, it looks like that DevTools doesn\u0027t complain about unknown parameter and chrome.runtime.lastError is not set.\n\nI tested adding chrome version checking to my change and it seems that versions \u003c89.0.4353.0 are finally handled properly.\n\nHowever, I\u0027ve checked my old (2) and new (3) patchest with newer version of chromium sources(90.0.4421.0, no local changes) but still I receive below error: \n|Unchecked runtime.lastError: {\"code\":-32000,\"message\":\"Tracing was stopped before start has been completed.\"}|\n\nI looked into chromium sources and I found that tracingHandler.cc can\u0027t parse chromeConfig which is inside perfettoConfig (like it was not there). \nThis is interesting because I can read other perfettoConfig parameters like durationMs etc.  \nAfter looking into chrome_tracing_controller.ts I\u0027ve noticed that for older solution, chromeConfig is created by calling convertToDevToolsConfig() method.\nMaybe we need to convert chromeConfig inside perfettoConfigProto using that function as well.",
+      "parentUuid": "a2235577_10a8dbf5",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
