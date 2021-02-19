@@ -16,6 +16,29 @@
       "message": "This change is ready for review.",
       "revId": "c8460e66c9ff9ef3e78a73ade826e06e4661c1e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa896116_e198abb4",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T09:11:08Z",
+      "side": 1,
+      "message": "This doesn\u0027t handle cases correctly where an earlier segment is greater but a later one is smaller, I think. Maybe instead:\n\n        for (var index \u003d 0; index \u003c minVerArray.length; index++) {\n          if (runVerArray[index] \u003d\u003d minVerArray[index])) continue;\n          return runVerArray[index] \u003e minVerArray[index];\n        }\n        return true; // Exact version match.",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 20
+      },
+      "revId": "c8460e66c9ff9ef3e78a73ade826e06e4661c1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

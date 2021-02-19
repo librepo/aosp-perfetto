@@ -69,6 +69,24 @@
       "parentUuid": "a2235577_10a8dbf5",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c88091_a6cf85ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T09:11:08Z",
+      "side": 1,
+      "message": "Hmm very weird indeed. The trace you sent is indeed missing the chrome data source entirely. Did you select any Chrome probes when generating it in the UI?\n\nIf yes, I think I\u0027d debug this by logging:\n(1) TraceConfig.decode(traceConfigProto) before calling this.api.Tracing.start().\n(2) The base64 encoded bytes at the same place.\n(3) And the base64 encoded data received by TracingHandler::Start (e.g. use base::Base64Encode(perfetto_config.fromJust(), ..) to generate it).\n\nWith (1), you can check that the extension actually sends a config with a data source in it. With (2) \u0026 (3) you can check that all data makes it over (I don\u0027t see why it wouldn\u0027t though).\n\nIf all of that looks good, the problem is probably in tracing_handler somewhere. If (1) doesn\u0027t include what you expect, then the problem is in the UI/extension.",
+      "parentUuid": "d6b2723f_34b74320",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
