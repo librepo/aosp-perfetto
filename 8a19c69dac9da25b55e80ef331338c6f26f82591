@@ -16,6 +16,120 @@
       "message": "Hey hey.\nFInally had time to go back to this. With this windows finally builds and runs.\nI am still conservatively disabling in chromium.\nI think I want to eventually enable the build but disable at runtime in chrome, but we can figure out that later.",
       "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a6bda0_c42d68be",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "nit: conservatively?",
+      "range": {
+        "startLine": 147,
+        "startChar": 29,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ee4085_f7d339fa",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "CROS too? (I don\u0027t recall if we switched the OS macro for it yet to be !LINUX.)",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5b47ff_9c4f3b91",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "no longer needed here",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 42
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3dd24f_85fd74a3",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "Uhh, until we support system tracing on Windows (haha) 😊",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337c827a_4c6820e8",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "nit: maybe an empty line before",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4500ee_944dc57f",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:27:37Z",
+      "side": 1,
+      "message": "Is this comment related to the _WIN64 ifndef? (If so maybe explain why, otherwise move to the pragmas below)",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
