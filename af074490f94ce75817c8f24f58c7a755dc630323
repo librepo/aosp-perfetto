@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65628a9_678bd532",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-02-19T19:23:45Z",
+      "side": 1,
+      "message": "Should this refer to an object we can verify is not part of the flame chart? 1 is a root already it seems",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "af074490f94ce75817c8f24f58c7a755dc630323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
