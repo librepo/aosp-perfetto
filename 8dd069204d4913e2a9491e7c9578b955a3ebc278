@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec14865_e4d47f3e",
+        "filename": "infra/ci/frontend/frontend.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T10:24:53Z",
+      "side": 1,
+      "message": "nit: no parens",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "8dd069204d4913e2a9491e7c9578b955a3ebc278",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
