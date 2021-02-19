@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb6b630_38fc4125",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:02:07Z",
+      "side": 1,
+      "message": "__has_attribute?",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64c411f_c372a2ad",
+        "filename": "src/ipc/test/test_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T11:02:07Z",
+      "side": 1,
+      "message": "Haha, I was wondering how you\u0027d choose the ports. Would this fail if the port is in use already?",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
