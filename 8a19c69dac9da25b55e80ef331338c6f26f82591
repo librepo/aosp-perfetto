@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762603f2_c08751ca",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2a6bda0_c42d68be",
+      "range": {
+        "startLine": 147,
+        "startChar": 29,
+        "endLine": 147,
+        "endChar": 41
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64fec3ed_ba6f1dac",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-19T13:07:02Z",
       "side": 1,
       "message": "nit: Please update :)",
+      "range": {
+        "startLine": 53,
+        "startChar": 68,
+        "endLine": 53,
+        "endChar": 75
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f7e272_a0fa1340",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64fec3ed_ba6f1dac",
       "range": {
         "startLine": 53,
         "startChar": 68,
@@ -98,6 +146,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b45e16c_fcfcafa4",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "No we don\u0027t have yet OS_CROS in our build_config, for us OS_LINUX means also OS_CROS.\nI realize this is an undesirable state (as it diverges from chromium). it\u0027s not intended, I just haven\u0027t caught up with that change.",
+      "parentUuid": "87ee4085_f7d339fa",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5b47ff_9c4f3b91",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-02-19T11:27:37Z",
       "side": 1,
       "message": "no longer needed here",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 42
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a37c5e_65bd522d",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "ah well spotted. thanks.",
+      "parentUuid": "6f5b47ff_9c4f3b91",
       "range": {
         "startLine": 172,
         "startChar": 0,
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c207a298_d8c1e145",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "I know. TBH we should fix the other one. (happy to do in a separate CL, although will require some chromium dance)\nI realized later than PosixSharedMemory was the wrong one:\n1. File-wise, the habit we inherited from Chromium is file_name_{windows,linux, }.cc (which in turn comes from the days of GN file name filter)\n2. But then the class name should match the file name, so you can code search.\n\nSo IMHO the real bug is PosixSHM which should be SharedMemoryPosix, will fix that one.",
+      "parentUuid": "f97e5877_4d586b23",
+      "range": {
+        "startLine": 271,
+        "startChar": 26,
+        "endLine": 271,
+        "endChar": 45
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0b11e04_bd5ebde4",
@@ -167,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd7e41e_0d20a8ce",
+        "filename": "src/tracing/ipc/shared_memory_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0b11e04_bd5ebde4",
+      "range": {
+        "startLine": 34,
+        "startChar": 53,
+        "endLine": 34,
+        "endChar": 60
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ecfcdca_a425ee01",
@@ -180,6 +318,30 @@
       "writtenOn": "2021-02-19T13:07:02Z",
       "side": 1,
       "message": "static_cast\u003cDWORD\u003e(size \u003e\u003e 32) for future-proofness?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d24d37_bdd2a76d",
+        "filename": "src/tracing/ipc/shared_memory_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ecfcdca_a425ee01",
       "range": {
         "startLine": 39,
         "startChar": 6,
@@ -215,6 +377,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "024540e7_40b64661",
+        "filename": "src/tracing/ipc/shared_memory_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "fair. Done.",
+      "parentUuid": "a69a4f55_abcbe772",
+      "range": {
+        "startLine": 66,
+        "startChar": 45,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ca3dd24f_85fd74a3",
         "filename": "src/tracing/ipc/shared_memory_windows.h",
         "patchSetId": 8
@@ -226,6 +412,24 @@
       "writtenOn": "2021-02-19T11:27:37Z",
       "side": 1,
       "message": "Uhh, until we support system tracing on Windows (haha) 😊",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0eb98b_eb91c035",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "one day ... :)",
+      "parentUuid": "ca3dd24f_85fd74a3",
       "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -243,6 +447,24 @@
       "writtenOn": "2021-02-19T11:27:37Z",
       "side": 1,
       "message": "nit: maybe an empty line before",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8734bcda_c0eb9a83",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337c827a_4c6820e8",
       "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -272,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddaec2c3_e8d8fe25",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "hmm dunno, I don\u0027t feel that adventurous to diverge from chromium here 😊",
+      "parentUuid": "c7821de3_6ac10804",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa4500ee_944dc57f",
         "filename": "src/tracing/platform_windows.cc",
         "patchSetId": 8
@@ -283,6 +529,24 @@
       "writtenOn": "2021-02-19T11:27:37Z",
       "side": 1,
       "message": "Is this comment related to the _WIN64 ifndef? (If so maybe explain why, otherwise move to the pragmas below)",
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9907d5_4e2ff4e6",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "no it\u0027s related to the all TLS magic. Moved and added a \\n to make less ambiguous",
+      "parentUuid": "aa4500ee_944dc57f",
       "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -310,6 +574,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4027bc_bcfb090c",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "true- done.",
+      "parentUuid": "7188a9a5_583d6388",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 56
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f9a6239_18494b11",
@@ -323,6 +611,30 @@
       "writtenOn": "2021-02-19T13:07:02Z",
       "side": 1,
       "message": "I think we should also bump this to XLC or something to avoid a (potential) conflict with Chrome.",
+      "range": {
+        "startLine": 153,
+        "startChar": 24,
+        "endLine": 153,
+        "endChar": 27
+      },
+      "revId": "8a19c69dac9da25b55e80ef331338c6f26f82591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b2f28_2e10e8db",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T13:33:43Z",
+      "side": 1,
+      "message": "XLC was taken by boringssl[1], so I took XLP \n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/boringssl/src/crypto/thread_win.c?q\u003dconst_seg.*.CRT\u0026ss\u003dchromium",
+      "parentUuid": "8f9a6239_18494b11",
       "range": {
         "startLine": 153,
         "startChar": 24,
