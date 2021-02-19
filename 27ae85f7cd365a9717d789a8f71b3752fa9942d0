@@ -104,6 +104,24 @@
       "parentUuid": "1e92715b_cca5dd0f",
       "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a3135c_83260c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T11:15:16Z",
+      "side": 1,
+      "message": "The problem is that the export_include_dirs of libraries were incorrect. Previously, libperfetto_client_experimental would also export the heapprofd client header, and the heapprofd_client_api would export all Perfetto SDK headers.\n\nOnce people make prebuilts from those, they will include all the files in the export_include_dirs. This can lead to all sorts of problems, including duplicate headers and unnecessary version clashes.\n\nAs to why putting it into include/ isn\u0027t great: then it is still incorrectly included in the export_include_dirs of the libperfetto_client_experimental as \"heapprofd_whatever/perfetto/profiling/memory/heap_profile.h\".",
+      "parentUuid": "98177f5e_029eec2a",
+      "revId": "27ae85f7cd365a9717d789a8f71b3752fa9942d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
