@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21077ff8_c437e86d",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:18:18Z",
+      "side": 1,
+      "message": "Ah fair. Done. Thanks.",
+      "parentUuid": "7f5b4c2e_ddf4c4af",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "09f74f4a10b4aab5f46dcb4f121bb7dbd66f9052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdda7e0a_f467325e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-19T10:31:18Z",
       "side": 1,
       "message": "nit: is the indentation correct here?",
+      "range": {
+        "startLine": 181,
+        "startChar": 24,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "09f74f4a10b4aab5f46dcb4f121bb7dbd66f9052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ea6fb6_57e70c78",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:18:18Z",
+      "side": 1,
+      "message": "now yes (we don\u0027t seem to have a css formatter)",
+      "parentUuid": "fdda7e0a_f467325e",
       "range": {
         "startLine": 181,
         "startChar": 24,
