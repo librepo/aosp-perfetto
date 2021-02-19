@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a7d3c6c2_a6eb40e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb6b630_38fc4125",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b36dc066_1c21f685",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-19T11:45:50Z",
       "side": 1,
       "message": "nano-nit: extra space or intentional?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6b3bf1_8c2f47a8",
+        "filename": "include/perfetto/ext/ipc/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:42:15Z",
+      "side": 1,
+      "message": "I have the habit of doing that for URLs, so when gerrit / cs urlifies things, doesn\u0027t add the \u0027.\u0027 to the URL.\nHowever in this case I just realized it\u0027s irrelevant because go/xxx is not auto-urlified.",
+      "parentUuid": "b5c036ce_275dd3c0",
       "range": {
         "startLine": 39,
         "startChar": 22,
@@ -113,6 +161,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8aefa6f1_4a1442d8",
+        "filename": "src/ipc/test/test_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:42:15Z",
+      "side": 1,
+      "message": "Yeah I think as long as becomes a problem will run into this (note that the ports are deterministic because are a function of the test name)",
+      "parentUuid": "1a7ed9c9_89516d64",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9a73b57_b4d37b70",
         "filename": "src/tracing/ipc/default_socket.cc",
         "patchSetId": 5
@@ -124,6 +196,30 @@
       "writtenOn": "2021-02-19T11:45:50Z",
       "side": 1,
       "message": "Chosen with a fair roll of dice? :)",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504e45f4_23cda91a",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T12:42:15Z",
+      "side": 1,
+      "message": "I imagined typing \"trace\" on a T9 phone, that gives: 87223. But 872233 is \u003e 65536, so I reversed and got 32278 :D",
+      "parentUuid": "a9a73b57_b4d37b70",
       "range": {
         "startLine": 66,
         "startChar": 22,
