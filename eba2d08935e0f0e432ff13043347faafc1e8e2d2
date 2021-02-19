@@ -26,6 +26,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b36dc066_1c21f685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-19T11:45:50Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c036ce_275dd3c0",
+        "filename": "include/perfetto/ext/ipc/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-19T11:45:50Z",
+      "side": 1,
+      "message": "nano-nit: extra space or intentional?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c64c411f_c372a2ad",
         "filename": "src/ipc/test/test_socket.h",
         "patchSetId": 5
@@ -42,6 +82,53 @@
         "startChar": 53,
         "endLine": 49,
         "endChar": 75
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7ed9c9_89516d64",
+        "filename": "src/ipc/test/test_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-19T11:45:50Z",
+      "side": 1,
+      "message": "I think we\u0027d get a fairly obvious error from listen() in that case, so this seems fine for test code. In the worst case we could have an older test instance hang and keep ahold of the port forever, but the logs should tell us that too I think.",
+      "parentUuid": "c64c411f_c372a2ad",
+      "range": {
+        "startLine": 49,
+        "startChar": 53,
+        "endLine": 49,
+        "endChar": 75
+      },
+      "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a73b57_b4d37b70",
+        "filename": "src/tracing/ipc/default_socket.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-19T11:45:50Z",
+      "side": 1,
+      "message": "Chosen with a fair roll of dice? :)",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 27
       },
       "revId": "eba2d08935e0f0e432ff13043347faafc1e8e2d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
