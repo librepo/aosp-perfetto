@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42ceb81_66a92a2b",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T14:41:29Z",
+      "side": 1,
+      "message": "can we have this only in the targets where is needed ?\nGiven the splitting you are doing here, it seems that this should be inherited by virtue of depending on some target that then depends your the exported library in Android.bp",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82757a97_e967c5b4",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T14:41:29Z",
+      "side": 1,
+      "message": "imho this is precisely what I said with \"it\u0027s going to be very confusing. Pick N arbitrary perfetto developers and ask them where heap_profile lives, see if they can tell you the right answer\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eaeff2_1cbb4c2a",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T14:41:29Z",
+      "side": 1,
+      "message": "same comment, why this is in the \"default\" and not on the targets that depend on this?",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 49
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

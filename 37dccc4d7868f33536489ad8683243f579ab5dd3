@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caa1ec9_6bf79c6d",
+        "filename": "Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-19T14:41:29Z",
+      "side": 0,
+      "message": "Isn\u0027t this is going to fail building iorap?",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 4
+      },
+      "revId": "37dccc4d7868f33536489ad8683243f579ab5dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
