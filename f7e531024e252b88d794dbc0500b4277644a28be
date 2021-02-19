@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cfc577_67a0efff",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T15:03:34Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "c42ceb81_66a92a2b",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "82757a97_e967c5b4",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7545fe68_2c80d597",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T15:03:34Z",
+      "side": 1,
+      "message": "That\u0027s why we have Code Search or `find`. I don\u0027t know by hear where half the files are one way or the other.\n\nOnce you have multiple include dirs that becomes kind of unavoidable, and we have established that we need them. A way to make this a bit more intuitive would be to change the perfetto/heap_profile.h to be heapprofd/heap_profile.h or similar, then people would be less inclined to expect it to be in external/perfetto/include.\n\nSee other comment about why I think including by src/profiling/memory/include/perfetto/heap_profile.h would be a mistake.",
+      "parentUuid": "82757a97_e967c5b4",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37eaeff2_1cbb4c2a",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-19T14:41:29Z",
       "side": 1,
       "message": "same comment, why this is in the \"default\" and not on the targets that depend on this?",
+      "range": {
+        "startLine": 963,
+        "startChar": 0,
+        "endLine": 963,
+        "endChar": 49
+      },
+      "revId": "f7e531024e252b88d794dbc0500b4277644a28be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9837f628_e2a5dcfb",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T15:03:34Z",
+      "side": 1,
+      "message": "The same logic as with include/. Why is that not just on the targets that depend on libperfetto_client_experimental? Because it\u0027s also used in the implementation of perfetto itself.\n\nDoing #include \"src/profiling/memory/include/perfetto/heap_profile.h\" works for now, but only until we have two files that depend on each other there. Once we have src/profiling/memory/include/perfetto/something_else.h that we want to include in heap_profile.h, that doesn\u0027t work anymore; that\u0027s why generally one canonical path per include file is preferable. I\u0027d prefer to avoid getting into a brittle situation.",
+      "parentUuid": "37eaeff2_1cbb4c2a",
       "range": {
         "startLine": 963,
         "startChar": 0,

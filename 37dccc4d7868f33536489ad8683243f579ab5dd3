@@ -22,6 +22,30 @@
       },
       "revId": "37dccc4d7868f33536489ad8683243f579ab5dd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e896d4e_13f9db71",
+        "filename": "Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-19T15:03:34Z",
+      "side": 0,
+      "message": "Good point. I did `m` and it built (and I assumed no one except us depended on this). But that is because they also set the include_path themselves. Putting back to keep this more sane.\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/iorap/Android.bp;l\u003d311?q\u003df:Android.bp%20iorapd\u0026ss\u003dandroid",
+      "parentUuid": "4caa1ec9_6bf79c6d",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 551,
+        "endChar": 4
+      },
+      "revId": "37dccc4d7868f33536489ad8683243f579ab5dd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
