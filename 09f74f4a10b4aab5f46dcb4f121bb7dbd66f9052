@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837b0cda_fbb7c3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T10:31:18Z",
+      "side": 1,
+      "message": "Neat 😊",
+      "revId": "09f74f4a10b4aab5f46dcb4f121bb7dbd66f9052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5b4c2e_ddf4c4af",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T10:31:18Z",
+      "side": 1,
+      "message": "nit: I\u0027d make this inline-block and vertical middle (and maybe border-box), to align with the other icon on the left:\n\n  display: inline-block;\n  vertical-align: middle;\n  box-sizing: border-box;\n  width: 18px;\n  height: 18px;\n\n(also no need for the \"left: 10px;\" then)",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 37
+      },
+      "revId": "09f74f4a10b4aab5f46dcb4f121bb7dbd66f9052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdda7e0a_f467325e",
+        "filename": "ui/src/assets/sidebar.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-19T10:31:18Z",
+      "side": 1,
+      "message": "nit: is the indentation correct here?",
+      "range": {
+        "startLine": 181,
+        "startChar": 24,
+        "endLine": 182,
+        "endChar": 24
+      },
+      "revId": "09f74f4a10b4aab5f46dcb4f121bb7dbd66f9052",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
