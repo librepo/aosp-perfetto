@@ -16,6 +16,29 @@
       "message": "PTAL. Turns out PauseTiming inflates the timings a lot.",
       "revId": "48ed0b2d8da60418e25f18504ada9b8849366e94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c135a231_c6000d35",
+        "filename": "src/profiling/memory/shared_ring_buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-19T18:48:51Z",
+      "side": 1,
+      "message": "nit_: set_size and also\n```\nstd::numeric_limits\u003cuint64_t\u003e::max() / 2\n```?\nfor readability?",
+      "range": {
+        "startLine": 164,
+        "startChar": 35,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "48ed0b2d8da60418e25f18504ada9b8849366e94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
