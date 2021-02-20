@@ -76,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b2d424_191df2b4",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94abfdae_b7e7f041",
+      "range": {
+        "startLine": 736,
+        "startChar": 18,
+        "endLine": 736,
+        "endChar": 23
+      },
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac550602_c1bc3582",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-02-18T10:00:29Z",
       "side": 1,
       "message": "should this condition be legacy_phase.empty()?\n\nI don\u0027t see us ever setting the legacy phase arg to \"n\" - only to the legacy async phases.",
+      "range": {
+        "startLine": 930,
+        "startChar": 14,
+        "endLine": 930,
+        "endChar": 26
+      },
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6b325e_6553198b",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "right, done.",
+      "parentUuid": "ac550602_c1bc3582",
       "range": {
         "startLine": 930,
         "startChar": 14,
@@ -122,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c61eb3_ac419e21",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0b4e1f_f14d6e2f",
+      "range": {
+        "startLine": 945,
+        "startChar": 26,
+        "endLine": 945,
+        "endChar": 38
+      },
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a67a0f_755abfe2",
@@ -135,6 +207,24 @@
       "writtenOn": "2021-02-18T10:00:29Z",
       "side": 1,
       "message": "Do you still need these new methods?",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64d8568_339ba8e5",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "forgot to remove them.",
+      "parentUuid": "63a67a0f_755abfe2",
       "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -156,6 +246,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cca679_05f5e70a",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cae8c49f_d1ed443a",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "112e3492_73788247",
@@ -169,6 +277,24 @@
       "writtenOn": "2021-02-18T10:00:29Z",
       "side": 1,
       "message": "nit: move below the early out and maybe add a PERFETTO_DCHECK(phase \u003d\u003d \u0027B\u0027) after?",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0527a81d_0dfd8dfc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112e3492_73788247",
       "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -190,6 +316,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb1ee6c_94ae364e",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "yes, added this in case i missed step processing :) removed",
+      "parentUuid": "8f217f0b_fba590bc",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03b3d3e6_fb042d8a",
@@ -203,6 +347,24 @@
       "writtenOn": "2021-02-18T10:00:29Z",
       "side": 1,
       "message": "Maybe instead:\n\n  // Parse step events as instant events. Reconstructing the begin/end times\n  // of the child slice would be too complicated, see b/178540838. For JSON\n  // export, we still record the original step\u0027s phase in an arg.",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8951abea_ea8673d5",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b3d3e6_fb042d8a",
       "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -226,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82580818_f34b68df",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "step name is still a bit confusing. getting step name from args can fail sometimes when we dont have the arg. note that chrome_legacy_async_step_name_id_ is currently unused and should be removed.\n1. we change the step name as event name and use \"stripped\" when not available. json exporter will have to look for \"track_name\" arg and replace name with that.\n2. Just leave the async steps as is. when the name is available, it will be displayed as arg in the instant event. json exporter will just convert event as is, no special handling. (since it is instant event the name has to be read in the details panel anyways, so reading step instead should not affect readability).\n\nI prefer 2 since it is simpler.",
+      "parentUuid": "31765db8_6c9100d8",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "578984e1_dd1b3feb",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
@@ -237,6 +417,24 @@
       "writtenOn": "2021-02-18T10:00:29Z",
       "side": 1,
       "message": "maybe: // Step events don\u0027t support thread timestamps, so no need to add a row to virtual_track_slices.",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330aa07e_f68c40c8",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-20T00:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578984e1_dd1b3feb",
       "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
