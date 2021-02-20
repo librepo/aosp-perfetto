@@ -34,7 +34,7 @@ env
 
 mkdir src && cd src
 
-if [[ $PERFETTO_TEST_GIT_REF == "file://"* ]]; then
+if [[ -f "$PERFETTO_TEST_GIT_REF" ]]; then
 # This is used only by tools/run_test_like_ci.
 git clone -q --no-tags --single-branch --depth=1 "$PERFETTO_TEST_GIT_REF" .
 else
@@ -76,13 +76,12 @@ export CCACHE_DEPEND=1
 export CCACHE_MAXSIZE=8G
 export CCACHE_DIR=/ci/cache/ccache
 export CCACHE_SLOPPINESS=include_file_ctime,include_file_mtime
-export CCACHE_COMPRESS=1
-export CCACHE_COMPRESSLEVEL=4
+export CCACHE_NOCOMPRESS=1
 mkdir -m 777 -p $CCACHE_DIR
 
 export PERFETTO_TEST_GN_ARGS="${PERFETTO_TEST_GN_ARGS} cc_wrapper=\"ccache\""
 
-export PERFETTO_TEST_NINJA_ARGS="-l 100"
+export PERFETTO_TEST_NINJA_ARGS=""
 $PERFETTO_TEST_SCRIPT
 
 # The code after this point will NOT run if the test fails (because of set -e).
