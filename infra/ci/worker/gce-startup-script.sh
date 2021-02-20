@@ -19,6 +19,11 @@ set -eux -o pipefail
 URL='http://metadata.google.internal/computeMetadata/v1/instance/attributes/num-workers'
 NUM_WORKERS=$(curl --silent --fail -H'Metadata-Flavor:Google' $URL || echo 1)
 
+for SSD in /dev/nvme0n*; do
+mkswap $SSD
+swapon -p -1 $SSD
+done
+
 # This is used by the sandbox containers, NOT needed by the workers.
 export SHARED_WORKER_CACHE=/mnt/disks/shared_worker_cache
 rm -rf $SHARED_WORKER_CACHE
@@ -26,9 +31,11 @@ mkdir -p $SHARED_WORKER_CACHE
 mount -t tmpfs tmpfs $SHARED_WORKER_CACHE -o mode=777
 
 # This is used to queue build artifacts that are uploaded to GCS.
-export ARTIFACTS_DIR=/mnt/stateful_partition/artifacts
+export ARTIFACTS_DIR=/mnt/disks/artifacts
 rm -rf $ARTIFACTS_DIR
-mkdir -m 777 -p $ARTIFACTS_DIR
+mkdir -p $ARTIFACTS_DIR
+mount -t tmpfs tmpfs $ARTIFACTS_DIR -o mode=777
+
 
 # Pull the latest images from the registry.
 docker pull eu.gcr.io/perfetto-ci/worker
