@@ -87,6 +87,24 @@
       "parentUuid": "d6b2723f_34b74320",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eeb1267_bc453526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-21T01:18:49Z",
+      "side": 1,
+      "message": "I think I know what\u0027s going on here.\n\nIn TracingHandler::Start() function, we have piece of code which is responsible for parsing protoConfig and chrome traceConfig arguments. \nFor case where perfettoConfig is not used, we see that default traceConfig is created and it is overwritten with its more specific version which come from passed traceConfig argument.\nThis means that even if traceConfig is not passed to TracingHandler::Start() function, tracing will start based on default value of base::trace_event::TraceConfig and tracing::GetDefaultPerfettoConfig() result.\n\nhttps://source.chromium.org/chromium/chromium/src/+/master:content/browser/devtools/protocol/tracing_handler.cc;l\u003d695?q\u003dtracing_handler\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nAs you noticed, I didn\u0027t specify any chrome probes in the UI so chrome extension sends empty traceConfig or perfettoConfig with none dataSource specified. \nFinally this case is handled in mentioned way in TracingHandler.cc what at the end give us some trace results which come from tracing::GetDefaultPerfettoConfig() and base::trace_event::TraceConfig().",
+      "parentUuid": "c4c88091_a6cf85ae",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

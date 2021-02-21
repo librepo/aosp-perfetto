@@ -39,6 +39,30 @@
       },
       "revId": "c8460e66c9ff9ef3e78a73ade826e06e4661c1e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84627d7_65a37514",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-21T01:18:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa896116_e198abb4",
+      "range": {
+        "startLine": 255,
+        "startChar": 8,
+        "endLine": 258,
+        "endChar": 20
+      },
+      "revId": "c8460e66c9ff9ef3e78a73ade826e06e4661c1e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
