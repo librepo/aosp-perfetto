@@ -39,6 +39,30 @@
       },
       "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "206825b1_09340fbc",
+        "filename": "protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1088174
+      },
+      "writtenOn": "2021-02-22T21:06:23Z",
+      "side": 1,
+      "message": "I debated this. Originally went with 32bits because it\u0027s intended to just be a differentiator but in retrospect, why not uint64.\n\nYes it\u0027ll always be 64-bits (even on 32-bit I\u0027ll cast to uint64 because I don\u0027t think proto can handle different pointer sizes from different architectures)",
+      "parentUuid": "6fd6cb25_d4054003",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
