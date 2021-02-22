@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e26ae03_92d3d2ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T13:23:43Z",
+      "side": 1,
+      "message": "Some comments below",
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85416a6_8f3e3feb",
+        "filename": "protos/perfetto/metrics/android/g2d_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T13:23:43Z",
+      "side": 1,
+      "message": "Would name this AndroidG2dMetrics for consistency with other metrics.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbaef23b_4194223f",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T13:23:43Z",
+      "side": 1,
+      "message": "nit: android_g2d",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaf2fa7_1d595f40",
+        "filename": "src/trace_processor/metrics/android/g2d_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T13:23:43Z",
+      "side": 1,
+      "message": "This file would be named android_g2d once the proto field is renamed.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
