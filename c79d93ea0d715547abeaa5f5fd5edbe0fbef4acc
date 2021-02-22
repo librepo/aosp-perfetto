@@ -109,6 +109,30 @@
       },
       "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7e2baa_0a8b2387",
+        "filename": "src/trace_processor/metrics/android/g2d_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T15:06:49Z",
+      "side": 1,
+      "message": "If it\u0027s not android specific, then using just g2d would work as well. Adding the metrics just feels very redundant and inconsistent given that every field is a metric.",
+      "parentUuid": "5982f90a_25a1b21b",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
