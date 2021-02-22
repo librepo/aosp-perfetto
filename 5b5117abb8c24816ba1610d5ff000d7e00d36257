@@ -16,6 +16,149 @@
       "message": "made a bunch of changes to separate the chrome system probes parsing. let me know how this look, thanks",
       "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306f067d_d66d4e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "looks good overall, Lalit should have a look too given this got a little more invasive into TP modules, I think.",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32cd80c7_ac7eec08",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "No need to override TokenizePacket(), the base class does the same 😊",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af19f906_fd11d6ff",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment what this parses / why it\u0027s a separate module.",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62764b60_7c75b406",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "field_id_and_name",
+      "range": {
+        "startLine": 320,
+        "startChar": 20,
+        "endLine": 320,
+        "endChar": 29
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d3e248_40a0edc6",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "auto\u0026 ?",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 19
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adc33c9_2d0ac780",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "can we avoid the additional lookup by using field_it / field_id_and_name?",
+      "range": {
+        "startLine": 330,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 57
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d146e7_9b96fd59",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "could it just be another vector?",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

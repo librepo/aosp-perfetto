@@ -50,6 +50,24 @@
       "message": "IIRC these syscall constants are large in binary size. I\u0027d try a manual tryjob in chromium with this patch patched in to check (following these instructions, replacing skia with perfetto: https://skia.org/dev/chrome/multi_repo_trybots).\n\nWe may need to separate the parts of the system probes module/parser you require into another trace processor module (and continue excluding the syscall tracking) to avoid binary size regressions in Clank.",
       "revId": "195c2ec7b61882060401b2b185dd02d2d603f527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02dbbc2_f163e687",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T10:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c389ca_55607d4b",
+      "revId": "195c2ec7b61882060401b2b185dd02d2d603f527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
