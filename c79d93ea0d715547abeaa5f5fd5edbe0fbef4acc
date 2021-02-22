@@ -85,6 +85,30 @@
       },
       "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5982f90a_25a1b21b",
+        "filename": "src/trace_processor/metrics/android/g2d_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-02-22T15:04:43Z",
+      "side": 1,
+      "message": "Initially, I also wanted to use android_g2d, but midaschieh@ said it might be not suitable since G2D is a hw component. And then, he agreed with g2d_metrics.",
+      "parentUuid": "eaaf2fa7_1d595f40",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
