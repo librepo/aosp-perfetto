@@ -69,12 +69,6 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       cpu_times_softirq_ns_id_(
           context->storage->InternString("cpu.times.softirq_ns")),
       oom_score_adj_id_(context->storage->InternString("oom_score_adj")),
-      is_peak_rss_resettable_id_(
-          context->storage->InternString("is_peak_rss_resettable")),
-      chrome_private_footprint_kb_(
-          context->storage->InternString("chrome.private_footprint_kb")),
-      chrome_peak_resident_set_kb_(
-          context->storage->InternString("chrome.peak_resident_set_kb")),
       thread_time_in_state_id_(context->storage->InternString("time_in_state")),
       thread_time_in_state_cpu_id_(
           context_->storage->InternString("time_in_state_cpu_id")),
@@ -105,12 +99,6 @@ SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
       context->storage->InternString("mem.rss.watermark");
   proc_stats_process_names_[ProcessStats::Process::kOomScoreAdjFieldNumber] =
       oom_score_adj_id_;
-  proc_stats_process_names_
-      [ProcessStats::Process::kChromePrivateFootprintKbFieldNumber] =
-          chrome_private_footprint_kb_;
-  proc_stats_process_names_
-      [ProcessStats::Process::kChromePeakResidentSetKbFieldNumber] =
-          chrome_peak_resident_set_kb_;
 }
 
 void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
@@ -282,28 +270,27 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
 }
 
 void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
+  using Process = protos::pbzero::ProcessStats::Process;
   protos::pbzero::ProcessStats::Decoder stats(blob.data, blob.size);
   const auto kOomScoreAdjFieldNumber =
       protos::pbzero::ProcessStats::Process::kOomScoreAdjFieldNumber;
   for (auto it = stats.processes(); it; ++it) {
     // Maps a process counter field it to its value.
     // E.g., 4 := 1024 -> "mem.rss.anon" := 1024.
-    std::array<int64_t, kProcStatsProcessSize> counter_values{};
-    std::array<bool, kProcStatsProcessSize> has_counter{};
+    std::unordered_map<size_t, int64_t> counter_values;
+    std::unordered_map<size_t, bool> has_counter;
 
     protozero::ProtoDecoder proc(*it);
     uint32_t pid = 0;
-    bool is_peak_rss_resettable = false;
-    bool has_peak_rrs_resettable = false;
     for (auto fld = proc.ReadField(); fld.valid(); fld = proc.ReadField()) {
       if (fld.id() == protos::pbzero::ProcessStats::Process::kPidFieldNumber) {
         pid = fld.as_uint32();
         continue;
       }
-      if (fld.id() == protos::pbzero::ProcessStats::Process::
-                          kIsPeakRssResettableFieldNumber) {
-        is_peak_rss_resettable = fld.as_bool();
-        has_peak_rrs_resettable = true;
+      // Chrome fields are processed by ChromeSystemProbesParser.
+      if (fld.id() == Process::kIsPeakRssResettableFieldNumber ||
+          fld.id() == Process::kChromePrivateFootprintKbFieldNumber ||
+          fld.id() == Process::kChromePrivateFootprintKbFieldNumber) {
         continue;
       }
       if (fld.id() ==
@@ -317,8 +304,7 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
         ParseThreadStats(ts, pid, fld.as_bytes());
         continue;
       }
-      bool is_counter_field = fld.id() < proc_stats_process_names_.size() &&
-                              !proc_stats_process_names_[fld.id()].is_null();
+      bool is_counter_field = proc_stats_process_names_.count(fld.id()) != 0;
       if (is_counter_field) {
         // Memory counters are in KB, keep values in bytes in the trace
         // processor.
@@ -331,14 +317,8 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       }
     }
 
-    if (has_peak_rrs_resettable) {
-      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
-      context_->process_tracker->AddArgsTo(upid).AddArg(
-          is_peak_rss_resettable_id_,
-          Variadic::Boolean(is_peak_rss_resettable));
-    }
-    // Skip field_id 0 (invalid) and 1 (pid).
-    for (size_t field_id = 2; field_id < counter_values.size(); field_id++) {
+    for (const auto fields_it : proc_stats_process_names_) {
+      uint64_t field_id = fields_it.first;
       if (!has_counter[field_id] || field_id ==
                                         protos::pbzero::ProcessStats::Process::
                                             kIsPeakRssResettableFieldNumber) {
