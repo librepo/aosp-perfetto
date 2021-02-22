@@ -123,6 +123,24 @@
       "parentUuid": "2eeb1267_bc453526",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659e50b2_22071df4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-22T10:17:01Z",
+      "side": 1,
+      "message": "Yep, now it works 😊\nI think you\u0027re right but I wonder if this is related to the problem where progress bar is still missing when we use perfettoConfig to trigger recording tracing. I guess it means that OnBufferUsage() callback is not executed in tracingHandler.cc.\n\n\nThis is quite strange because in tracing_handler.cc we use perfettoConfig to configure tracing at the end. It looks like there is still something missing. \nI tried to compare pftrace from UI for both cases (passed pertettoConfig and tracing::GetDefaultPerfettoConfig() result(based on chromeCOnfig) and yes, there is some differences. The question is which one causes that missing progress bar scenario. I will paste here some pftrace comparison later.",
+      "parentUuid": "0c0da9d0_964cccfd",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
