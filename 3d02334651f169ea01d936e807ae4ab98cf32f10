@@ -105,6 +105,24 @@
       "parentUuid": "c4c88091_a6cf85ae",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0da9d0_964cccfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T09:04:06Z",
+      "side": 1,
+      "message": "\u003e As you noticed, I didn\u0027t specify any chrome probes in the UI so chrome extension sends empty traceConfig or perfettoConfig with none dataSource specified. \n\nAh, indeed, it falls back to a default config then when perfettoConfig isn\u0027t used. Good catch. I think this is generally fine though, usually I\u0027d expect people to select probes in the UI if they want any data to show up.\n\nDoes this patch work with your prototype then, when you select some probes? 😊\n\nIs there anything else still missing? I believe we thought about waiting before we send \"tracing started\" replies until the session was actually started, or failed to start (in the DevTools TracingHandler), right?",
+      "parentUuid": "2eeb1267_bc453526",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
