@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5370734f_40b30367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-22T22:41:55Z",
+      "side": 1,
+      "message": "drive by: this might be missing a tools/gen_all out/xxx (git cl presubmit should warn about it? LMK if it doesn\u0027t) \n\nP.S. If you wonder how come this drive-by... I was going to check some CL of mine on ci.perfetto.dev, but then this CL caught my attention because of this https://screenshot.googleplex.com/6damwNKCZdfDgYk :P (where is my \"CSS is awesome\" coffee mug?)\n",
+      "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

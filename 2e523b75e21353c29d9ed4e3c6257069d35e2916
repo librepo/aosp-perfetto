@@ -63,6 +63,30 @@
       },
       "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb50221_eafb6d79",
+        "filename": "protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-22T22:41:55Z",
+      "side": 1,
+      "message": "yeah if we know this is always a ptr, fixed64 is more efficient, a 64-bit varint takes 64/7 \u003d 10 bytes",
+      "parentUuid": "206825b1_09340fbc",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
