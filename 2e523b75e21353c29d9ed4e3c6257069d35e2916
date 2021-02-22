@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d65d173_da4af7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-22T21:00:30Z",
+      "side": 1,
+      "message": "please add @google.com for reviews. thanks.",
+      "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd6cb25_d4054003",
+        "filename": "protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-22T21:00:30Z",
+      "side": 1,
+      "message": "since it says ptr, should it be uint64?\nalso if the value is always going to be 32/64 bit, consider fixed32/fixed64 for better efficiency.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "2e523b75e21353c29d9ed4e3c6257069d35e2916",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
