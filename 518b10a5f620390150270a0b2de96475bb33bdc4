@@ -404,6 +404,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ca33fc_ed03ecc8",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T09:20:23Z",
+      "side": 1,
+      "message": "Makes sense, I didn\u0027t realize they were already handled by ParseTrackEventArgs() and didn\u0027t understand why the chrome_legacy_async_step_name_id_ weren\u0027t used 😊",
+      "parentUuid": "82580818_f34b68df",
+      "revId": "518b10a5f620390150270a0b2de96475bb33bdc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "578984e1_dd1b3feb",

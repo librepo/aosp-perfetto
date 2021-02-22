@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f63b2a_74ed3641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T09:20:23Z",
+      "side": 1,
+      "message": "lgtm with a nit and a question on the legacy_passthrough_utid",
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ae3d34_f13dea98",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T09:20:23Z",
+      "side": 1,
+      "message": "nit: still here, let\u0027s remove it 😊",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 27
+      },
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4696abbe_ae94bd3e",
+        "filename": "test/trace_processor/track_event/legacy_async_event.textproto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-22T09:20:23Z",
+      "side": 1,
+      "message": "But it seems to be \"[NULL]\" in the expectation file for all events.. is that expected? Maybe we\u0027re not handling the legacy utid correctly for these events in the parser (I believe they should be there...)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
