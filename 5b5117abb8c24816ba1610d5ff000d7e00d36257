@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c7bcd81_7316211b",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T12:11:15Z",
+      "side": 1,
+      "message": "Eric: I forget: does this mean that SystemProbesParser no longer gets access to this field? Or do they both get it?",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32cd80c7_ac7eec08",
         "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
         "patchSetId": 4
@@ -65,6 +88,52 @@
       "writtenOn": "2021-02-22T10:52:01Z",
       "side": 1,
       "message": "Let\u0027s add a comment what this parses / why it\u0027s a separate module.",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2efa862_2cb71ba2",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T12:11:15Z",
+      "side": 1,
+      "message": "Feels like this function is basically a copy of SystemProbesParser. Can we share this code instead of copy pasting given the quantity/subtlety?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 79
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f84f046_fbae64ee",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-22T12:11:15Z",
+      "side": 1,
+      "message": "Why are we changing these data structures?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 0
+      },
       "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
