@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41754365_0b26e853",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-22T12:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c50874ff_9fb2468a",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "fafdf60c02dba499fd754bde95162d669659bd88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adc97794_ffa4533e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac43ccf4_085f6017",
+        "filename": "infra/ci/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-22T12:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc97794_ffa4533e",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "fafdf60c02dba499fd754bde95162d669659bd88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8202a27_071f23d5",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-22T12:00:37Z",
       "side": 1,
       "message": "0o664",
+      "range": {
+        "startLine": 119,
+        "startChar": 24,
+        "endLine": 119,
+        "endChar": 42
+      },
+      "revId": "fafdf60c02dba499fd754bde95162d669659bd88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f63a74_0bd8de29",
+        "filename": "tools/run_test_like_ci",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-22T12:52:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8202a27_071f23d5",
       "range": {
         "startLine": 119,
         "startChar": 24,
