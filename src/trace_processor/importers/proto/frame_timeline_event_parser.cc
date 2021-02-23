@@ -68,7 +68,7 @@ static StringId JankTypeBitmaskToStringId(TraceProcessorContext* context,
   if (jank_type & FrameTimelineEvent::JANK_BUFFER_STUFFING)
     jank_reasons.emplace_back("Buffer Stuffing");
   if (jank_type & FrameTimelineEvent::JANK_UNKNOWN)
-    jank_reasons.emplace_back("Unknown jank");
+    jank_reasons.emplace_back("Unknown Jank");
 
   std::string jank_str(
       std::accumulate(jank_reasons.begin(), jank_reasons.end(), std::string(),
@@ -89,7 +89,13 @@ FrameTimelineEventParser::FrameTimelineEventParser(
            context->storage->InternString("Late Present") /* PRESENT_LATE */,
            context->storage->InternString("Early Present") /* PRESENT_EARLY */,
            context->storage->InternString(
-               "Dropped Frame") /* PRESENT_DROPPED */}},
+               "Dropped Frame") /* PRESENT_DROPPED */,
+           context->storage->InternString("Unknown Present") /* PRESENT_UNKNOWN */}},
+      prediction_type_ids_{
+          {context->storage->InternString("Unspecified Prediction") /* PREDICTION_UNSPECIFIED */,
+           context->storage->InternString("Valid Prediction") /* PREDICTION_VALID */,
+           context->storage->InternString("Expired Prediction") /* PREDICTION_EXPIRED */,
+           context->storage->InternString("Unknown Prediction") /* PREDICTION_UNKNOWN */}},
       expected_timeline_track_name_(
           context->storage->InternString("Expected Timeline")),
       actual_timeline_track_name_(
@@ -102,9 +108,8 @@ FrameTimelineEventParser::FrameTimelineEventParser(
       on_time_finish_id_(context->storage->InternString("On time finish")),
       gpu_composition_id_(context->storage->InternString("GPU composition")),
       jank_type_id_(context->storage->InternString("Jank type")),
-      layer_name_id_(context->storage->InternString("Layer name"))
-
-{}
+      layer_name_id_(context->storage->InternString("Layer name")),
+      prediction_type_id_(context->storage->InternString("Prediction type")) {}
 
 void FrameTimelineEventParser::ParseExpectedDisplayFrameStart(
     int64_t timestamp,
@@ -202,9 +207,13 @@ void FrameTimelineEventParser::ParseActualDisplayFrameStart(
   actual_row.gpu_composition = event.gpu_composition();
   StringId jank_type = JankTypeBitmaskToStringId(context_, event.jank_type());
   actual_row.jank_type = jank_type;
+  StringId prediction_type = prediction_type_ids_[0];
+  if (event.has_prediction_type())
+    prediction_type = prediction_type_ids_[static_cast<size_t>(event.prediction_type())];
+  actual_row.prediction_type = prediction_type;
 
   SliceId slice_id = context_->slice_tracker->BeginFrameTimeline(
-      actual_row, [this, token, jank_type, present_type,
+      actual_row, [this, token, jank_type, present_type, prediction_type,
                    &event](ArgsTracker::BoundInserter* inserter) {
         inserter->AddArg(display_frame_token_id_, Variadic::Integer(token));
         inserter->AddArg(present_type_id_, Variadic::String(present_type));
@@ -213,6 +222,7 @@ void FrameTimelineEventParser::ParseActualDisplayFrameStart(
         inserter->AddArg(gpu_composition_id_,
                          Variadic::Integer(event.gpu_composition()));
         inserter->AddArg(jank_type_id_, Variadic::String(jank_type));
+        inserter->AddArg(prediction_type_id_, Variadic::String(prediction_type));
       });
 
   // SurfaceFrames will always be parsed before the matching DisplayFrame
@@ -370,10 +380,14 @@ void FrameTimelineEventParser::ParseActualSurfaceFrameStart(
   actual_row.gpu_composition = event.gpu_composition();
   StringId jank_type = JankTypeBitmaskToStringId(context_, event.jank_type());
   actual_row.jank_type = jank_type;
+  StringId prediction_type = prediction_type_ids_[0];
+  if (event.has_prediction_type())
+    prediction_type = prediction_type_ids_[static_cast<size_t>(event.prediction_type())];
+  actual_row.prediction_type = prediction_type;
 
   SliceId slice_id = context_->slice_tracker->BeginFrameTimeline(
       actual_row,
-      [this, jank_type, present_type, token, layer_name_id, display_frame_token,
+      [this, jank_type, present_type, token, layer_name_id, display_frame_token, prediction_type,
        &event](ArgsTracker::BoundInserter* inserter) {
         inserter->AddArg(surface_frame_token_id_, Variadic::Integer(token));
         inserter->AddArg(display_frame_token_id_,
@@ -385,6 +399,7 @@ void FrameTimelineEventParser::ParseActualSurfaceFrameStart(
         inserter->AddArg(gpu_composition_id_,
                          Variadic::Integer(event.gpu_composition()));
         inserter->AddArg(jank_type_id_, Variadic::String(jank_type));
+        inserter->AddArg(prediction_type_id_, Variadic::String(prediction_type));
       });
 
   display_token_to_surface_slice_.emplace(display_frame_token, slice_id);
