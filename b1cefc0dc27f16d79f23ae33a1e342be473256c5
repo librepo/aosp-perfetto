@@ -70,6 +70,24 @@
       "parentUuid": "253a4f1b_fa6ffb4f",
       "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36f363d_869e11fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-23T20:42:20Z",
+      "side": 1,
+      "message": "Oh yeah very likely something is going wrong on Windows with the presubmit. None of us so far contributed too much on windows other than my port for go/perfetto-win, but I didn\u0027t touch proto there.\n\n1. Land this as-is and ignore perfetto CI, I will send a follow up for the merged proto\n2. I\u0027ll take a look to presubmits on Windows",
+      "parentUuid": "87709e6d_67cdd64d",
+      "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
