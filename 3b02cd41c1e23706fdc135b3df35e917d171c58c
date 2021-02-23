@@ -41,6 +41,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "826f849e_412bae4f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-23T04:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ae3d34_f13dea98",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 27
+      },
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cc1f51_aaecefa9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-23T04:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ae3d34_f13dea98",
+      "range": {
+        "startLine": 809,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 27
+      },
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4696abbe_ae94bd3e",
@@ -54,6 +102,30 @@
       "writtenOn": "2021-02-22T09:20:23Z",
       "side": 1,
       "message": "But it seems to be \"[NULL]\" in the expectation file for all events.. is that expected? Maybe we\u0027re not handling the legacy utid correctly for these events in the parser (I believe they should be there...)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "3b02cd41c1e23706fdc135b3df35e917d171c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62bbf030_2a992818",
+        "filename": "test/trace_processor/track_event/legacy_async_event.textproto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-23T04:56:32Z",
+      "side": 1,
+      "message": "okay sorry I copied this mostly from track events, so the comments might not make sense. fixed it.",
+      "parentUuid": "4696abbe_ae94bd3e",
       "range": {
         "startLine": 29,
         "startChar": 0,
