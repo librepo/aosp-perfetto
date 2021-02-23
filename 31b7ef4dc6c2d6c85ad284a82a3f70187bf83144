@@ -22,6 +22,30 @@
       },
       "revId": "31b7ef4dc6c2d6c85ad284a82a3f70187bf83144",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0eb9042_20ed3a9e",
+        "filename": "ui/src/assets/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-23T18:23:44Z",
+      "side": 1,
+      "message": "That is a timeout only to fetch index.html and does not cause a bsod. In the worst cases causes the old version to be sent back.\nTBH if you cannot fetch few KB in a couple of seconds maybe shouldn\u0027t try to load 8mb of JS and wasm.\n\nIn reality I think (didn\u0027t check) that even if you miss the timeout, the page will go into cache, and the next request will be a quicker 304/Not Modified",
+      "parentUuid": "5c598a43_ac266843",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "31b7ef4dc6c2d6c85ad284a82a3f70187bf83144",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
