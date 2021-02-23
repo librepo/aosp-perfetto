@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c598a43_ac266843",
+        "filename": "ui/src/assets/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-23T16:41:41Z",
+      "side": 1,
+      "message": "I actually assumed you wanted to tweak this timeout: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/service_worker/service_worker.ts;l\u003d51\n\nBut I guess this one here also makes sense.",
+      "range": {
+        "startLine": 54,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "31b7ef4dc6c2d6c85ad284a82a3f70187bf83144",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
