@@ -22,6 +22,30 @@
       },
       "revId": "2145e988a16b7d6cd1052ff63c4465f0faadcfe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669bd2a7_27fedc8d",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-23T19:15:32Z",
+      "side": 1,
+      "message": "Good catch. We do actually expect them to fail.\n\nAs we also do not actually assert anything about the process, remove the ifs completely.",
+      "parentUuid": "94caf2c9_e71bfca4",
+      "range": {
+        "startLine": 348,
+        "startChar": 6,
+        "endLine": 348,
+        "endChar": 59
+      },
+      "revId": "2145e988a16b7d6cd1052ff63c4465f0faadcfe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
