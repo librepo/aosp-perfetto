@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d934693c_abdc9d34",
+        "filename": "protos/perfetto/metrics/android/g2d_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-02-23T09:56:37Z",
+      "side": 1,
+      "message": "Since it\u0027s not android specific, I will keep this as G2dMetrics.",
+      "parentUuid": "e85416a6_8f3e3feb",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbaef23b_4194223f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-22T13:23:43Z",
       "side": 1,
       "message": "nit: android_g2d",
+      "range": {
+        "startLine": 137,
+        "startChar": 22,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac2b2da_4f0a8a4b",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-02-23T09:56:37Z",
+      "side": 1,
+      "message": "I renamed it to g2d instead.",
+      "parentUuid": "cbaef23b_4194223f",
       "range": {
         "startLine": 137,
         "startChar": 22,
@@ -125,6 +173,30 @@
       "side": 1,
       "message": "If it\u0027s not android specific, then using just g2d would work as well. Adding the metrics just feels very redundant and inconsistent given that every field is a metric.",
       "parentUuid": "5982f90a_25a1b21b",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c79d93ea0d715547abeaa5f5fd5edbe0fbef4acc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6368c3_fd32ebd8",
+        "filename": "src/trace_processor/metrics/android/g2d_metrics.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-02-23T09:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c7e2baa_0a8b2387",
       "range": {
         "startLine": 1,
         "startChar": 1,
