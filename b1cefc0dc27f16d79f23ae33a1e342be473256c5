@@ -52,6 +52,24 @@
       "parentUuid": "e906f3f2_db9738dd",
       "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87709e6d_67cdd64d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-23T20:10:01Z",
+      "side": 1,
+      "message": "I am unsure what is going on. I did a git cl patch this cl and ran presubmit:\n\nRunning presubmit commit checks ...\n\n** Presubmit ERRORS **\nperfetto_config.proto or perfetto_trace.proto is out of date. Please run tools/gen_merged_protos to update it.\n\nPresubmit checks took 3.1s to calculate.\n\nMaybe it doesn\u0027t work well in Windows. Primiano might be able to explain..\n\n\nrunning tools/gen_merged_protos will add this diff:\ndiff --git a/protos/perfetto/trace/perfetto_trace.proto b/protos/perfetto/trace/perfetto_trace.proto\nindex 9af238915..d0697e048 100644\n--- a/protos/perfetto/trace/perfetto_trace.proto\n+++ b/protos/perfetto/trace/perfetto_trace.proto\n@@ -6513,6 +6513,7 @@ message ChromeUserEvent {\n message ChromeWindowHandleEventInfo {\n   optional uint32 dpi \u003d 1;\n   optional uint32 message_id \u003d 2;\n+  optional fixed64 hwnd_ptr \u003d 3;\n }",
+      "parentUuid": "253a4f1b_fa6ffb4f",
+      "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
