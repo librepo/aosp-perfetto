@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b77e08f_6a471af7",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-24T19:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5967d6ea_2356c1c0",
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5bba3e_59169a84",
@@ -113,6 +131,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "905d74ff_d8bc09a9",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-24T19:46:05Z",
+      "side": 1,
+      "message": "Done. Thanks for the clarification. Added some checks for both present and prediction types.",
+      "parentUuid": "f21ce880_0a454f4e",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 74
+      },
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab3afa44_cf64b5da",
@@ -126,6 +168,24 @@
       "writtenOn": "2021-02-24T08:44:57Z",
       "side": 1,
       "message": "ditto",
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c920f1d_98fec7ee",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-02-24T19:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab3afa44_cf64b5da",
       "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
