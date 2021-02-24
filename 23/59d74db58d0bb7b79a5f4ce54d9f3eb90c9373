@@ -1,0 +1,9 @@
+Lint+1: Gabriel Charette <gab@chromium.org>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Primiano Tucci <primiano@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Siddhartha S <ssid@google.com>
+Submitted-at: Wed, 24 Feb 2021 20:40:10 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/perfetto/+/1599718
+Project: platform/external/perfetto
+Branch: refs/heads/master
