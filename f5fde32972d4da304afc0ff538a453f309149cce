@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c2389f_bc0de1dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-02-24T22:14:29Z",
+      "side": 1,
+      "message": "Hi Raymond, are all the prior comments addressed in the latest patch? If so, could you resolve them and invite folks to review?",
+      "revId": "f5fde32972d4da304afc0ff538a453f309149cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
