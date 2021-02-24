@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f21ce880_0a454f4e",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-24T19:03:28Z",
+      "side": 1,
+      "message": "+1. Whenever we use data in the trace to lookup stuff in trace processor, we always guard against invalid packets like this.\n\nLike Primiano said, memory crashes are super bad especially because trace processor is a library and runs in a pipeline where it is executed on thousands of traces in a single processor.\n\nIf you add an error stat, we have alerts set up which tell us about errors and we can file bugs so you don\u0027t need to worry about them going silently undetected.",
+      "parentUuid": "a82813bf_871bdbe7",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 74
+      },
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab3afa44_cf64b5da",
         "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
         "patchSetId": 3
