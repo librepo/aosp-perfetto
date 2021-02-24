@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a82813bf_871bdbe7",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-24T16:57:02Z",
+      "side": 1,
+      "message": "\u003e Doesn\u0027t the crash help in catching weird bugs? \n\nYou can make that argument only for CHECK(s), not invalid memory references.\n\nBut for trace processor, we shouldn\u0027t CHECK for invalid input, because that makes traces impossible to open if a single event is broken (or in this case, again, if you upgrade the proto with a new enum and open with older tp)\n\n\u003e The only alternate that comes to my mind is to use the parser errors field to reflect how many packets have an invalid prediction type. But we might need a separate count for individual errors like this (the present_type above is also similar to this). Is that a good way to monitor this situation?\n\nYes, that. I\u0027d start with one general stat for \"frame timeline parse errors\", and make more granular only if we need.",
+      "parentUuid": "1f15065b_ae8534a5",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 74
+      },
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab3afa44_cf64b5da",
         "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
         "patchSetId": 3
