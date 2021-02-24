@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5967d6ea_2356c1c0",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-24T08:44:57Z",
+      "side": 1,
+      "message": "nit: { } around multi-line ifs",
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5bba3e_59169a84",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-24T08:44:57Z",
+      "side": 1,
+      "message": "this needs to be something checked (use a helper):\n\n1. If you forge a proto which has a larger prediction_type, it will cause an invalid memory access. The fuzzer (we fuzz the whole trace processor code) will find this within a day.\n\n2. More in general, if at some point you have a newer trace (imagine at some point you add a new prediction type) and an older version of trace processor, it will crash TP.",
+      "range": {
+        "startLine": 218,
+        "startChar": 28,
+        "endLine": 218,
+        "endChar": 74
+      },
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3afa44_cf64b5da",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-24T08:44:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "3c1dfa8f33a78d777667659c3d60a1f29dba5f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
