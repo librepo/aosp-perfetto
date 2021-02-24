@@ -88,6 +88,24 @@
       "parentUuid": "87709e6d_67cdd64d",
       "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8806340e_539be6a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101425
+      },
+      "writtenOn": "2021-02-24T16:47:08Z",
+      "side": 1,
+      "message": "Manually ran `python3 tools/gen_merged_protos` an it worked\n\nFound the magic command @ https://ci.perfetto.dev/#!/logs/20210223204609--cls-1599718-2--linux-clang-x86_64-libfuzzer",
+      "parentUuid": "a36f363d_869e11fd",
+      "revId": "b1cefc0dc27f16d79f23ae33a1e342be473256c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
