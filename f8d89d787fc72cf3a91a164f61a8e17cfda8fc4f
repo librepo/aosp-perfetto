@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278e5736_de110b05",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-24T16:17:12Z",
+      "side": 1,
+      "message": "There\u0027s a typo and some odd wording, suggestion:\n\nThen, change to the project directory, download and build additional dependencies, and then build the standalone library:\n\n```\n$ cd perfetto\n$ tools/install-build-deps --android\n$ tools/build_all_configs.py --android\n$ ninja -C out/android_release_incl_heapprofd_arm64 \\\nlibheapprofd_standalone_client.so\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 9
+      },
+      "revId": "f8d89d787fc72cf3a91a164f61a8e17cfda8fc4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23196ec_81181a2f",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-24T16:17:12Z",
+      "side": 1,
+      "message": "\"so it will\"?",
+      "range": {
+        "startLine": 57,
+        "startChar": 24,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "f8d89d787fc72cf3a91a164f61a8e17cfda8fc4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6d9d2d_1d477030",
+        "filename": "docs/instrumentation/heapprofd-api.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-24T16:17:12Z",
+      "side": 1,
+      "message": "optional: s/note/include",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 11
+      },
+      "revId": "f8d89d787fc72cf3a91a164f61a8e17cfda8fc4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
