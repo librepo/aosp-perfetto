@@ -159,6 +159,24 @@
       "parentUuid": "659e50b2_22071df4",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac5fd68_920b2ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-02-25T02:46:21Z",
+      "side": 1,
+      "message": "I added Tracing.start error propagation in tracingHandler.cc but still that progress bar is missing. \nI think that in case when we send perfettoConfig with no chrome probes specified that behavior could be expected. \nQuestion is why that bar is missing even if we use proper perfettoConfig (with data_sources defined).",
+      "parentUuid": "3a427179_4ed77656",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
