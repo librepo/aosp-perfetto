@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8803645d_faba1b66",
+        "filename": "src/trace_processor/metrics/android/android_fastrpc.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1558410
+      },
+      "writtenOn": "2021-02-25T20:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc82d2b_ab265ce9",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "60e28bfabfd6bb41e4bd228ff7a00a160bf52638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe15b231_da1507bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-25T09:54:41Z",
       "side": 1,
       "message": "This file was probably not meant for this CL?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 56
+      },
+      "revId": "60e28bfabfd6bb41e4bd228ff7a00a160bf52638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37220886_c4bea285",
+        "filename": "src/trace_processor/metrics/android/android_startup_cpu.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1558410
+      },
+      "writtenOn": "2021-02-25T20:53:16Z",
+      "side": 1,
+      "message": "Yeah, sorry about that. Thought I had cleared everything from the bulk tracing work.",
+      "parentUuid": "fe15b231_da1507bf",
       "range": {
         "startLine": 34,
         "startChar": 0,
