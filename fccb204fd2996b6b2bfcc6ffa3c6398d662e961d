@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "fccb204fd2996b6b2bfcc6ffa3c6398d662e961d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa382f5e_67e36f7a",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-25T15:41:08Z",
+      "side": 1,
+      "message": "Will this add to the binary size of each trace point?",
+      "revId": "fccb204fd2996b6b2bfcc6ffa3c6398d662e961d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
