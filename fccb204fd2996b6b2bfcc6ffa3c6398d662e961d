@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a240d994_ba1ba696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-25T17:53:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "fccb204fd2996b6b2bfcc6ffa3c6398d662e961d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aa382f5e_67e36f7a",
         "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "writtenOn": "2021-02-25T15:41:08Z",
       "side": 1,
       "message": "Will this add to the binary size of each trace point?",
+      "revId": "fccb204fd2996b6b2bfcc6ffa3c6398d662e961d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531d080e_1c4174a5",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-02-25T17:53:38Z",
+      "side": 1,
+      "message": "No, since the callers of this function (which sit between the trace point and the internal impl) will be outlined. In other words, there will be one copy of this per combination of trace point argument types. Good question though :)",
+      "parentUuid": "aa382f5e_67e36f7a",
       "revId": "fccb204fd2996b6b2bfcc6ffa3c6398d662e961d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
