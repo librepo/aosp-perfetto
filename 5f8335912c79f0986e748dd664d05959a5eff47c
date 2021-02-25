@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7246fd8b_25d3adb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-25T15:53:18Z",
+      "side": 1,
+      "message": "Ahh I see what\u0027s happening, the fix makes sense (just one comment) thanks a lot.\nNote: I think you are using the wrong address though, should be the shortened one (mzz.lrd)",
+      "revId": "5f8335912c79f0986e748dd664d05959a5eff47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24359b78_7489c003",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-25T15:53:18Z",
+      "side": 1,
+      "message": "swap for a std::move can have some unexpected behaviors.\nCan we do somethig similar to what the original code did, like,std::move(ing) the other, and then clearing it manually?",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "5f8335912c79f0986e748dd664d05959a5eff47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
