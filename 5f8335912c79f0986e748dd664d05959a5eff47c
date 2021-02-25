@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5d7e6a_3dbc164d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1858785
+      },
+      "writtenOn": "2021-02-25T17:43:03Z",
+      "side": 1,
+      "message": "I ended up signing the CLA on the long address as well, as I\u0027d rather use that one for the future. If this is an issue I can revert back to the shortened one.",
+      "parentUuid": "7246fd8b_25d3adb1",
+      "revId": "5f8335912c79f0986e748dd664d05959a5eff47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24359b78_7489c003",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-25T15:53:18Z",
       "side": 1,
       "message": "swap for a std::move can have some unexpected behaviors.\nCan we do somethig similar to what the original code did, like,std::move(ing) the other, and then clearing it manually?",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 32
+      },
+      "revId": "5f8335912c79f0986e748dd664d05959a5eff47c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0d9b3e_f67c478c",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1858785
+      },
+      "writtenOn": "2021-02-25T17:43:03Z",
+      "side": 1,
+      "message": "Yes indeed. I also missed that swap() is not noexcept.",
+      "parentUuid": "24359b78_7489c003",
       "range": {
         "startLine": 276,
         "startChar": 0,
