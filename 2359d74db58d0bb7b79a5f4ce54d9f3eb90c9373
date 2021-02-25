@@ -51,6 +51,24 @@
       "parentUuid": "7b5a3237_3d237f58",
       "revId": "2359d74db58d0bb7b79a5f4ce54d9f3eb90c9373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d17ed7_6861bf19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-25T19:08:12Z",
+      "side": 1,
+      "message": "Sorry I thought you were unable to submit the cl, so i clicked it for you. Didn\u0027t realize.\nYeah it is slightly different w.r.t. to comments. In the perfetto repo the comments would tend to explain the trace writer how it should write the fields. It would also explain how the trace processor will process this field.\nIn the internal proto, the comments should specify what data the field holds and if the field is safe to upload. So, they have slightly different context and need not be in sync. I added some note to the Chrometto doc about this.\nIt is good to wait till internal cl is approved in general if the field semantics need to be updated, but it is trivial in this case.",
+      "parentUuid": "866d0b6a_93b687ce",
+      "revId": "2359d74db58d0bb7b79a5f4ce54d9f3eb90c9373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
