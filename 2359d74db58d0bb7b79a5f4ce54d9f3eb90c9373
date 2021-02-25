@@ -33,6 +33,24 @@
       "message": "I\u0027m surprised this was submitted? The docs specifically say we should upload this first but then wait on approval on Critique to land this one (and update it to match before landing).\n\nIn this case you had requested an additional comment @ https://critique-ng.corp.google.com/cl/358877492 so now I\u0027ll need a second CL I guess",
       "revId": "2359d74db58d0bb7b79a5f4ce54d9f3eb90c9373",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866d0b6a_93b687ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101425
+      },
+      "writtenOn": "2021-02-25T17:36:11Z",
+      "side": 1,
+      "message": "Looks like none of the events here have a comment, unlike the proto in google3. I guess it\u0027s fine like this then? The divergence is unexpected to me as first time reader of this code.",
+      "parentUuid": "7b5a3237_3d237f58",
+      "revId": "2359d74db58d0bb7b79a5f4ce54d9f3eb90c9373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
