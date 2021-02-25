@@ -68,4 +68,11 @@ message ChromeFrameReporter {
   // |STATE_PRESENTED_PARTIAL|), then indicates whether this frame impacts
   // smoothness.
   optional bool affects_smoothness = 5;
+
+  // If any scroll interaction is active during this frame.
+  optional bool has_scroll = 6;
+  // If any main thread animation is active during this frame.
+  optional bool has_main_animation = 7;
+  // If any compositor thread animation is active during this frame.
+  optional bool has_compositor_animation = 8;
 }
