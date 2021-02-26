@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fc21d8_c08c07f6",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T15:44:36Z",
+      "side": 1,
+      "message": "Because we do not need to use NoDestructor on something that is trivially destructible, because it doesn\u0027t run one anyway.",
+      "parentUuid": "63737eec_d41b5767",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd751e1f_0c2f63b0",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "The latter question still holds: do we have a way of detecting that a trace got lameducked / not started due to a poisoned lock? Is it difficult to achieve that? (could be outside of this cl if it\u0027s involved)\n\nre: debuggerd: sounds good.",
       "parentUuid": "cc052f38_962dbee4",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4385b2d_dc5847e0",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T15:44:36Z",
+      "side": 1,
+      "message": "It is hard to achieve, because we are in an indeterminate state, so it is hard to communicate stuff to the service.",
+      "parentUuid": "43007b26_c9502c6a",
       "range": {
         "startLine": 151,
         "startChar": 5,

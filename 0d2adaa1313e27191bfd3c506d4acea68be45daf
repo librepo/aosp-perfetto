@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2709aa2_796fb743",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T15:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c439afc_6df4ea75",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79168f8d_4179db7c",
@@ -173,6 +197,30 @@
       "writtenOn": "2021-02-09T19:35:27Z",
       "side": 1,
       "message": "Wanted to highlight that returning false out of heapprofd_init had some consequences, but I\u0027m hazy on details. iirc, if it\u0027s the first time the init is called, then we\u0027ll get dlclosed upon returning false.\n\nThis looks like the callsite in question: https://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/malloc_common_dynamic.cpp;l\u003d322;drc\u003dmaster\n\nCould you please double-check that we\u0027re not overlooking anything here.\n\n(also below)",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23536c5b_150eea44",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T15:44:36Z",
+      "side": 1,
+      "message": "We only dlclose if this was the initial attempt (and we hadn\u0027t installed the hooks yet).",
+      "parentUuid": "0a090ebc_41607802",
       "range": {
         "startLine": 486,
         "startChar": 6,
