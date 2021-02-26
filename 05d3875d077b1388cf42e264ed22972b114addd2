@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466ea593_c6ef18fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T13:49:03Z",
+      "side": 1,
+      "message": "Design makes a lot more sense now. LGTM with Eric\u0027s comments addressed",
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95ba531_c58e496c",
@@ -71,6 +88,30 @@
       "writtenOn": "2021-02-26T08:54:09Z",
       "side": 1,
       "message": "Can we keep this an std::array and just add kNullStringId in here for the chrome names, and skip fields with kNullStringId during parsing?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e61931_b8746df1",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T13:49:03Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "6d8765d5_d849a8c7",
       "range": {
         "startLine": 74,
         "startChar": 0,
