@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5612db07_83bfcd5f",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T14:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc88e9a_9f33cb46",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79168f8d_4179db7c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-09T19:35:27Z",
       "side": 1,
       "message": "Does this not become super-spammy as soon as we get into a poisoned spinlock state? As in, the hooks stay, but every acquisition attempt ends up re-entering this function, right? So if I\u0027m not mistaken, this will at the very least spam the logs.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 1
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b16f54_54e2d95c",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T14:53:01Z",
+      "side": 1,
+      "message": "This is why we do DisableAllHeaps, which the hooks return early.",
+      "parentUuid": "79168f8d_4179db7c",
       "range": {
         "startLine": 151,
         "startChar": 0,

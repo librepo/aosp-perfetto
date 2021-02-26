@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83127810_1586553a",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T14:53:01Z",
+      "side": 1,
+      "message": "I do not think this is a better option.",
+      "parentUuid": "e89fcc09_e0e468b7",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd751e1f_0c2f63b0",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc052f38_962dbee4",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T14:53:01Z",
+      "side": 1,
+      "message": "That feels a bit brittle to introduce at this point in time, maybe in T.",
+      "parentUuid": "cd751e1f_0c2f63b0",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250b36b8_3a05db81",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-02-08T19:48:17Z",
       "side": 1,
       "message": "nit: typedef shouldn\u0027t be necessarily in C++ iirc (it\u0027s a C thing).",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fb36bd_1429fe38",
+        "filename": "src/profiling/memory/scoped_spinlock.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-02-26T14:53:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "250b36b8_3a05db81",
       "range": {
         "startLine": 31,
         "startChar": 0,
