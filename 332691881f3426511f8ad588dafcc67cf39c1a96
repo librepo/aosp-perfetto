@@ -16,6 +16,155 @@
       "message": "PTAL thanks!",
       "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808a3895_c8a3b92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "makes sense to me, but feels there is a missing bit (the propagation to traced)",
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1964ae5_22fbdc98",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "a bit hard to parse.\nI\u0027d probably say: perfetto_cmd sets this to true (Even if it\u0027s not set in the config) when specifying --upload",
+      "range": {
+        "startLine": 391,
+        "startChar": 55,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbcd0aa_96835d0e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "shouldn\u0027t this say \"IncidentReportConfig.destination_package\" (i know that you didn\u0027t change this but... since you are here)",
+      "range": {
+        "startLine": 552,
+        "startChar": 27,
+        "endLine": 552,
+        "endChar": 47
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037fe88a_282e816b",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "isn\u0027t this just:\n\n statsd_logging_ \u003d upload_flag || trace_config_-\u003eenable_statsd_logging();\n\nseems easier to read and reason about.\n\nWe shouldn\u0027t try to be clever between \"unset\" and \"set to false\".\nIf you need that semantic, have an explicit tristate enum (or just an int).\nThis is too surprising (but not sure we need that behavior)\n\nAlso shouldn\u0027t we propagate this value somehow into the traceconfig we pass to traced?",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 3
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b181ef5_292f6701",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "don\u0027t we need to set_enable_statsd_logging() here?\nTHe comment somewhat implies that.",
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9a06f1_f2786973",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "since you are here, we can also rename this method as it\u0027s highly misleading :)\nI think this should be CreateUnlikedTmpFile()",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 27
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8d46f0_49648c5a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:59:52Z",
+      "side": 1,
+      "message": "don\u0027t we need to set this from perfetto_cmd.cc when --upload?",
+      "range": {
+        "startLine": 3087,
+        "startChar": 11,
+        "endLine": 3087,
+        "endChar": 32
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
