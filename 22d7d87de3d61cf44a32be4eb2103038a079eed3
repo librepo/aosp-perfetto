@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eaa2acd_d18ba886",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:49:37Z",
+      "side": 1,
+      "message": "I was thinking more about the client, where the \"is initialised\" is hand-rolled. Anyways, fine to keep as is.\n\nThere might still technically be UB here, since I\u0027m not sure if triviality of the destructor stops the lifetime of the object from ending. But I\u0027m quite confident this is not a real concern in practice.",
+      "parentUuid": "b5fc21d8_c08c07f6",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd751e1f_0c2f63b0",
@@ -198,6 +222,30 @@
       "side": 1,
       "message": "It is hard to achieve, because we are in an indeterminate state, so it is hard to communicate stuff to the service.",
       "parentUuid": "43007b26_c9502c6a",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d06f56_d47c59bb",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:49:37Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "d4385b2d_dc5847e0",
       "range": {
         "startLine": 151,
         "startChar": 5,

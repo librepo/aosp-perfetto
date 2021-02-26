@@ -229,6 +229,30 @@
       },
       "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335413e3_f4db7024",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:49:37Z",
+      "side": 1,
+      "message": "(and I presume you\u0027ve checked that returning false from successive attempts didn\u0027t have unexpected side-effects)",
+      "parentUuid": "23536c5b_150eea44",
+      "range": {
+        "startLine": 486,
+        "startChar": 6,
+        "endLine": 486,
+        "endChar": 18
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
