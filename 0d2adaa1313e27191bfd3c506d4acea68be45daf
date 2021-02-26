@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c439afc_6df4ea75",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:31:53Z",
+      "side": 1,
+      "message": "Please also include those semantics as a comment, as that\u0027s what most readers will be looking for.",
+      "parentUuid": "5612db07_83bfcd5f",
+      "range": {
+        "startLine": 132,
+        "startChar": 30,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79168f8d_4179db7c",
         "filename": "src/profiling/memory/client_api.cc",
         "patchSetId": 7
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "This is why we do DisableAllHeaps, which the hooks return early.",
       "parentUuid": "79168f8d_4179db7c",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 1
+      },
+      "revId": "0d2adaa1313e27191bfd3c506d4acea68be45daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4470cea0_46f54cd3",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:31:53Z",
+      "side": 1,
+      "message": "Ah yes, I see it now.",
+      "parentUuid": "f7b16f54_54e2d95c",
       "range": {
         "startLine": 151,
         "startChar": 0,

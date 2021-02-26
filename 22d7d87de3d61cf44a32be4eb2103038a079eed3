@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63737eec_d41b5767",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:31:53Z",
+      "side": 1,
+      "message": "Why?",
+      "parentUuid": "83127810_1586553a",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 13
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd751e1f_0c2f63b0",
         "filename": "src/profiling/memory/client_api.cc",
         "patchSetId": 6
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "That feels a bit brittle to introduce at this point in time, maybe in T.",
       "parentUuid": "cd751e1f_0c2f63b0",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 22
+      },
+      "revId": "22d7d87de3d61cf44a32be4eb2103038a079eed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43007b26_c9502c6a",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-02-26T15:31:53Z",
+      "side": 1,
+      "message": "The latter question still holds: do we have a way of detecting that a trace got lameducked / not started due to a poisoned lock? Is it difficult to achieve that? (could be outside of this cl if it\u0027s involved)\n\nre: debuggerd: sounds good.",
+      "parentUuid": "cc052f38_962dbee4",
       "range": {
         "startLine": 151,
         "startChar": 5,
