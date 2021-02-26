@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <benchmark/benchmark.h>
+#include <random>
 
 #include "perfetto/heap_profile.h"
 #include "src/profiling/memory/heap_profile_internal.h"
@@ -226,6 +227,26 @@ static void BM_ClientApiMallocFree(benchmark::State& state) {
 }
 
 BENCHMARK(BM_ClientApiMallocFree);
+
+static void BM_ClientApiExponentialDistribution(benchmark::State& state) {
+  std::exponential_distribution<> dist(1. / 32000.);
+  std::default_random_engine engine;
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(dist(engine));
+  }
+}
+
+BENCHMARK(BM_ClientApiExponentialDistribution);
+
+static void BM_ClientApiGeometricDistribution(benchmark::State& state) {
+  std::geometric_distribution<> dist(1. / 32000.);
+  std::default_random_engine engine;
+  for (auto _ : state) {
+    benchmark::DoNotOptimize(dist(engine));
+  }
+}
+
+BENCHMARK(BM_ClientApiGeometricDistribution);
 
 }  // namespace profiling
 }  // namespace perfetto
