@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "cec393506083cbaab96c657e6a26f4240adf7a61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949dd5f6_c9375b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:34:37Z",
+      "side": 1,
+      "message": "This LGTM but I don\u0027t think this alone will make anything work, we still need a custom parser (See comment below).\nFor the future, in perfetto, we don\u0027t consume the textual endpoint of ftrace, we consume the raw bytes, so what really matters is the ABI of the tracepoint, not its printk (we ignore that)",
+      "revId": "cec393506083cbaab96c657e6a26f4240adf7a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78587dbd_1d7ece58",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/mali/tracing_mark_write/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-02-26T17:34:37Z",
+      "side": 1,
+      "message": "Ah this is really fun. they store only the integers and emulate systrace at printk time (but we don\u0027t look at the text /trace endpoint).\nSo while at the printk level this looks identical to systrace, at the tracepoint ABI level it doesn\u0027t (the tracepoint ABI is what we care about).\n\nSo when it gets to the protos, this doesn\u0027t really help, we still need to do some custom parsing anyways.",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "cec393506083cbaab96c657e6a26f4240adf7a61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
