@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a393930_2bf84838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:22:32Z",
+      "side": 1,
+      "message": "lgtm, with change suggested by sadrul",
+      "revId": "aa86a0a72eb0b9f75cb8cdd05ec7d1a464d057ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f8c65a9_bb4dca16",
