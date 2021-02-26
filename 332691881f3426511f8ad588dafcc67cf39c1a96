@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaecfbe6_71bd2d43",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1964ae5_22fbdc98",
+      "range": {
+        "startLine": 391,
+        "startChar": 55,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbcd0aa_96835d0e",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-02-26T17:59:52Z",
       "side": 1,
       "message": "shouldn\u0027t this say \"IncidentReportConfig.destination_package\" (i know that you didn\u0027t change this but... since you are here)",
+      "range": {
+        "startLine": 552,
+        "startChar": 27,
+        "endLine": 552,
+        "endChar": 47
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a04a42_c5751914",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbcd0aa_96835d0e",
       "range": {
         "startLine": 552,
         "startChar": 27,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72bbf7f9_cfd6c7be",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "Made the enum tri-state because we do actually want a difference between unset and disabled. If you think to mm_event case, we will want to explicitly disable even when --upload is specified.\n\nAlso this is propogated to the TraceConfig - see the next line :)",
+      "parentUuid": "037fe88a_282e816b",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 3
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b181ef5_292f6701",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 2
@@ -117,6 +189,24 @@
       "writtenOn": "2021-02-26T17:59:52Z",
       "side": 1,
       "message": "don\u0027t we need to set_enable_statsd_logging() here?\nTHe comment somewhat implies that.",
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd409a7e_aca456c3",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "THis is done above.",
+      "parentUuid": "4b181ef5_292f6701",
       "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +234,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e71a6ee_305e9e31",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c9a06f1_f2786973",
+      "range": {
+        "startLine": 944,
+        "startChar": 9,
+        "endLine": 944,
+        "endChar": 27
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d8d46f0_49648c5a",
@@ -157,6 +271,30 @@
       "writtenOn": "2021-02-26T17:59:52Z",
       "side": 1,
       "message": "don\u0027t we need to set this from perfetto_cmd.cc when --upload?",
+      "range": {
+        "startLine": 3087,
+        "startChar": 11,
+        "endLine": 3087,
+        "endChar": 32
+      },
+      "revId": "332691881f3426511f8ad588dafcc67cf39c1a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc34f77_5a005ebf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-02-26T19:41:47Z",
+      "side": 1,
+      "message": "This is done - I commented in perfetto_cmd.",
+      "parentUuid": "5d8d46f0_49648c5a",
       "range": {
         "startLine": 3087,
         "startChar": 11,
