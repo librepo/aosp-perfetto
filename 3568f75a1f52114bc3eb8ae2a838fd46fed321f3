@@ -22,6 +22,30 @@
       },
       "revId": "3568f75a1f52114bc3eb8ae2a838fd46fed321f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c396495c_020255e2",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-02-26T19:35:21Z",
+      "side": 0,
+      "message": "Nope, I haven\u0027t — was just uploading a fixed version.\n\n(Now I need your stamp again!)",
+      "parentUuid": "8c6b2842_8906ba7e",
+      "range": {
+        "startLine": 169,
+        "startChar": 50,
+        "endLine": 169,
+        "endChar": 53
+      },
+      "revId": "3568f75a1f52114bc3eb8ae2a838fd46fed321f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
