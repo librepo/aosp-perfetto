@@ -16,6 +16,69 @@
       "message": "thanks for the review. addressed comments and cleanups.",
       "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e6fc37_35d7906e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-26T08:54:09Z",
+      "side": 1,
+      "message": "still lgtm with two nits",
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95ba531_c58e496c",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-26T08:54:09Z",
+      "side": 1,
+      "message": "These don\u0027t really need to be members right?",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8765d5_d849a8c7",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-02-26T08:54:09Z",
+      "side": 1,
+      "message": "Can we keep this an std::array and just add kNullStringId in here for the chrome names, and skip fields with kNullStringId during parsing?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
