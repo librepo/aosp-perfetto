@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cca29c5_28864912",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "yeah see change in src/trace_processor/importers/proto/proto_trace_parser.cc",
+      "parentUuid": "f45ca881_a4668afb",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 67
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32cd80c7_ac7eec08",
@@ -99,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "758c657a_a9176373",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32cd80c7_ac7eec08",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af19f906_fd11d6ff",
@@ -112,6 +154,24 @@
       "writtenOn": "2021-02-22T10:52:01Z",
       "side": 1,
       "message": "Let\u0027s add a comment what this parses / why it\u0027s a separate module.",
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c402bb_e35ea748",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af19f906_fd11d6ff",
       "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -163,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a58138_a16fce84",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "I removed lot of code from here that is not necessary, sharing just this one function seems unnecessary given this function doesn\u0027t involve any more subtleties.",
+      "parentUuid": "afad6940_f3502e17",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 79
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f84f046_fbae64ee",
@@ -176,6 +260,30 @@
       "writtenOn": "2021-02-22T12:11:15Z",
       "side": 1,
       "message": "Why are we changing these data structures?",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 0
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a0284d_54c210d2",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f84f046_fbae64ee",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -232,6 +340,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd779bab_96c82012",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "oh wow i thought this one returned iterators!",
+      "parentUuid": "41d3e248_40a0edc6",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 19
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0789608d_db8cf101",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62764b60_7c75b406",
+      "range": {
+        "startLine": 320,
+        "startChar": 20,
+        "endLine": 320,
+        "endChar": 29
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1adc33c9_2d0ac780",
@@ -255,6 +411,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cdbbbb_9f4b8b95",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1adc33c9_2d0ac780",
+      "range": {
+        "startLine": 330,
+        "startChar": 22,
+        "endLine": 330,
+        "endChar": 57
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8d146e7_9b96fd59",
@@ -268,6 +448,30 @@
       "writtenOn": "2021-02-22T10:52:01Z",
       "side": 1,
       "message": "could it just be another vector?",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "5b5117abb8c24816ba1610d5ff000d7e00d36257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ec240b_711325fb",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-02-26T01:42:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d146e7_9b96fd59",
       "range": {
         "startLine": 116,
         "startChar": 14,
