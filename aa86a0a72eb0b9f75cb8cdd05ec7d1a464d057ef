@@ -33,6 +33,24 @@
       "message": "Can this be an enum instead? e.g.\n  enum ScrollState {\n    SCROLL_NONE \u003d 0;\n    SCROLL_MAIN_THREAD \u003d 1;\n    SCROLL_COMPOSITOR_THREAD \u003d 2;\n  };\n\nThinking about touch-driven UX that\u0027s not scroll, perhaps there should also be a flag for that? e.g.\n  bool has_smooth_input_main",
       "revId": "aa86a0a72eb0b9f75cb8cdd05ec7d1a464d057ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3332169b_c1e2f5a7",
+        "filename": "protos/perfetto/trace/track_event/chrome_frame_reporter.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1859448
+      },
+      "writtenOn": "2021-02-26T18:57:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f8c65a9_bb4dca16",
+      "revId": "aa86a0a72eb0b9f75cb8cdd05ec7d1a464d057ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
