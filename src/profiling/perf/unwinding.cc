@@ -294,7 +294,7 @@ CompletedSample Unwinder::UnwindSample(const ParsedSample& sample,
   PERFETTO_DCHECK(unwind_state);
 
   CompletedSample ret;
-  ret.common = sample.common;
+  ret.common = std::move(sample.common);
 
   // Overlay the stack bytes over /proc/<pid>/mem.
   std::shared_ptr<unwindstack::Memory> overlay_memory =
