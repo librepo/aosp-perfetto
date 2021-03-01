@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10a2ef4_46a5c102",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-01T10:36:26Z",
+      "side": 1,
+      "message": "Is the incremental state supposed to just be mostly invisible to the client? Should we have some method in the context that says if incremental state was reset?",
+      "revId": "67cdc662c5394573a143aa1c557d8e07b15abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
