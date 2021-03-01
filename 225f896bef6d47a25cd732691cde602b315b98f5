@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b750cd3_cb722336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-01T14:30:50Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "225f896bef6d47a25cd732691cde602b315b98f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fdb7e2a_0b261203",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-01T13:18:06Z",
       "side": 1,
       "message": "What does that actually mean?",
+      "range": {
+        "startLine": 55,
+        "startChar": 64,
+        "endLine": 57,
+        "endChar": 10
+      },
+      "revId": "225f896bef6d47a25cd732691cde602b315b98f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b08605_0270d4ac",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-01T14:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fdb7e2a_0b261203",
       "range": {
         "startLine": 55,
         "startChar": 64,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddfcc35_8fbb5c7e",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-01T14:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b85b979_c1b035db",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 78
+      },
+      "revId": "225f896bef6d47a25cd732691cde602b315b98f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b451de_5e08eabe",
@@ -60,6 +125,24 @@
       "writtenOn": "2021-03-01T13:18:06Z",
       "side": 1,
       "message": "comment that now we are at sorting_mode \u003d\u003d kDefaultHeuristics?",
+      "revId": "225f896bef6d47a25cd732691cde602b315b98f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbc8273_a02b4372",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-01T14:30:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b451de_5e08eabe",
       "revId": "225f896bef6d47a25cd732691cde602b315b98f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
