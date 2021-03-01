@@ -177,6 +177,24 @@
       "parentUuid": "3a427179_4ed77656",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9833b7_2e1e2a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1791108
+      },
+      "writtenOn": "2021-03-01T09:17:22Z",
+      "side": 1,
+      "message": "I think I\u0027ve found something according to missing progress bar in perfetto UI.\nIt looks like this problem is associated with buffers numbers defined in the perfettoConfig.\nCurrently, the perfettoConfig passed from UI has 2 buffers and for this configuration \nthe PerfettoTracingSession::OnBufferUsage() receives \u0027success\u003dfalse\u0027 what means reading trace stats failed at some place.\nIf I remove this second buffer from perfettoConfig.buffers vector then everything works fine.\nI will have to look deeper into this issue but as I understand ReadTraceStats will pass \u0027success\u003dfalse\u0027 only if perfetto couldn\u0027t find tracing session by its id, for taking its stats.",
+      "parentUuid": "1ac5fd68_920b2ff4",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
