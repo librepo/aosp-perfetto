@@ -31,7 +31,7 @@ namespace base {
 class Hash {
  public:
   // Creates an empty hash object
-  Hash() {}
+  constexpr Hash() {}
 
   // Hashes a numeric value.
   template <
@@ -49,9 +49,25 @@ class Hash {
     }
   }
 
-  uint64_t digest() { return result_; }
+  // Hashes a byte array at compile time.
+  constexpr Hash ConstexprUpdate(const char* data, size_t size) const {
+    return Hash(HashRecursively(kFnv1a64OffsetBasis, data, size));
+  }
+
+  constexpr uint64_t digest() const { return result_; }
 
  private:
+  constexpr Hash(uint64_t result) : result_(result) {}
+
+  static constexpr inline uint64_t HashRecursively(uint64_t value,
+                                                   const char* data,
+                                                   size_t size) {
+    return !size ? value
+                 : HashRecursively(
+                       (value ^ static_cast<uint8_t>(*data)) * kFnv1a64Prime,
+                       data + 1, size - 1);
+  }
+
   static constexpr uint64_t kFnv1a64OffsetBasis = 0xcbf29ce484222325;
   static constexpr uint64_t kFnv1a64Prime = 0x100000001b3;
 
