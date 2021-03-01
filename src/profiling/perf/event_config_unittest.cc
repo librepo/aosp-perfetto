@@ -204,9 +204,9 @@ TEST(EventConfigTest, SelectTimebaseEvent) {
 
   {
     protos::gen::PerfEventConfig cfg;
-    protos::gen::PerfEvents::Tracepoint* mutable_tracpoint =
+    protos::gen::PerfEvents::Tracepoint* mutable_tracepoint =
         cfg.mutable_timebase()->mutable_tracepoint();
-    mutable_tracpoint->set_name("sched:sched_switch");
+    mutable_tracepoint->set_name("sched:sched_switch");
 
     base::Optional<EventConfig> event_config =
         EventConfig::Create(AsDataSourceConfig(cfg), id_lookup);
@@ -324,6 +324,43 @@ TEST(EventConfigTest, CallstackSamplingModeDetection) {
 
     EXPECT_NE(event_config->perf_attr()->sample_regs_user, 0u);
     EXPECT_NE(event_config->perf_attr()->sample_stack_user, 0u);
+  }
+}
+
+TEST(EventConfigTest, AdditionalEvents) {
+  using protos::gen::PerfEvents;
+  auto id_lookup = [](const std::string& group, const std::string& name) {
+    return (group == "sched" && name == "sched_switch") ? 42 : 0;
+  };
+
+  {
+    protos::gen::PerfEventConfig cfg;
+    auto* mutable_timebase = cfg.mutable_timebase();
+    mutable_timebase->set_frequency(100);
+
+    cfg.add_counter(PerfEvents::HW_CPU_CYCLES);
+    cfg.add_counter(PerfEvents::SW_PAGE_FAULTS);
+
+    PerfEvents::Tracepoint tracepoint_pb;
+    tracepoint_pb.set_name("sched:sched_switch");
+    *cfg.add_tracepoint() = tracepoint_pb;
+
+    base::Optional<EventConfig> event_config =
+        EventConfig::Create(AsDataSourceConfig(cfg), id_lookup);
+
+    ASSERT_TRUE(event_config.has_value());
+
+    const auto& evts = event_config->additional_events();
+    EXPECT_EQ(evts.size(), 3u);
+    EXPECT_THAT(evts, UnorderedElementsAreArray(
+                          {PerfCounter::Counter(PerfEvents::HW_CPU_CYCLES,
+                                                PERF_TYPE_HARDWARE,
+                                                PERF_COUNT_HW_CPU_CYCLES),
+                           PerfCounter::Counter(PerfEvents::SW_PAGE_FAULTS,
+                                                PERF_TYPE_SOFTWARE,
+                                                PERF_COUNT_SW_PAGE_FAULTS),
+                           PerfCounter::Tracepoint(tracepoint_pb,
+                                                   /*id=*/42)}));
   }
 }
 

@@ -480,7 +480,7 @@ bool PerfProducer::ReadAndParsePerCpuBuffer(EventReader* reader,
     // output immediately.
     if (!ds->event_config.sample_callstacks()) {
       CompletedSample output;
-      output.common = sample->common;
+      output.common = std::move(sample->common);
       PostEmitSample(ds_id, std::move(output));
       continue;
     }
@@ -690,11 +690,15 @@ void PerfProducer::EmitSample(DataSourceInstanceID ds_id,
   perf_sample->set_pid(static_cast<uint32_t>(sample.common.pid));
   perf_sample->set_tid(static_cast<uint32_t>(sample.common.tid));
   perf_sample->set_cpu_mode(ToCpuModeEnum(sample.common.cpu_mode));
-  perf_sample->set_timebase_count(sample.common.timebase_count);
   perf_sample->set_callstack_iid(callstack_iid);
   if (sample.unwind_error != unwindstack::ERROR_NONE) {
     perf_sample->set_unwind_error(ToProtoEnum(sample.unwind_error));
   }
+  perf_sample->set_timebase_count(sample.common.timebase_count);
+  protozero::PackedVarInt additional_counts;
+  for (uint64_t v : sample.common.additional_counts)
+    additional_counts.Append(v);
+  perf_sample->set_additional_counts(additional_counts);
 }
 
 void PerfProducer::EmitRingBufferLoss(DataSourceInstanceID ds_id,
@@ -756,6 +760,11 @@ void PerfProducer::EmitSkippedSample(DataSourceInstanceID ds_id,
   perf_sample->set_pid(static_cast<uint32_t>(sample.common.pid));
   perf_sample->set_tid(static_cast<uint32_t>(sample.common.tid));
   perf_sample->set_cpu_mode(ToCpuModeEnum(sample.common.cpu_mode));
+  perf_sample->set_timebase_count(sample.common.timebase_count);
+  protozero::PackedVarInt additional_counts;
+  for (uint64_t v : sample.common.additional_counts)
+    additional_counts.Append(v);
+  perf_sample->set_additional_counts(additional_counts);
 
   using PerfSample = protos::pbzero::PerfSample;
   switch (reason) {

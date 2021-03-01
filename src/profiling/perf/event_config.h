@@ -29,6 +29,8 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/tracing/core/data_source_config.h"
 
+#include "protos/perfetto/common/perf_events.gen.h"
+
 namespace perfetto {
 namespace protos {
 namespace gen {
@@ -48,21 +50,24 @@ struct TargetFilter {
   uint32_t additional_cmdline_count = 0;
 };
 
-// Information to configure a counter via perf_event_open.
 struct PerfCounter {
-  // perf_event_attr.type
-  uint32_t type = 0;
-  // perf_event_attr.config
-  uint32_t config = 0;
+  // Either a predefined counter, or a tracepoint:
+  protos::gen::PerfEvents::Counter counter =
+      protos::gen::PerfEvents::PerfEvents::UNKNOWN_COUNTER;
+  protos::gen::PerfEvents::Tracepoint tracepoint;
 
-  // Optional filter, ignored unless type == PERF_TYPE_TRACEPOINT.
-  std::string tracepoint_filter;
+  // sycall-level description of the event:
+  uint32_t type = 0;    // perf_event_attr.type
+  uint32_t config = 0;  // perf_event_attr.config
 
-  PerfCounter() = default;
-  PerfCounter(uint32_t _type,
-              uint32_t _config,
-              std::string filter = std::string())
-      : type(_type), config(_config), tracepoint_filter(filter) {}
+  static PerfCounter Counter(protos::gen::PerfEvents::Counter counter,
+                             uint32_t type,
+                             uint32_t config);
+
+  static PerfCounter Tracepoint(protos::gen::PerfEvents::Tracepoint tracepoint,
+                                uint32_t id);
+
+  bool operator==(const PerfCounter&) const;  // for tests
 };
 
 // Describes a single profiling configuration. Bridges the gap between the data
@@ -99,12 +104,16 @@ class EventConfig {
     return const_cast<perf_event_attr*>(&perf_event_attr_);
   }
   const PerfCounter& timebase_event() const { return timebase_event_; }
+  const std::vector<PerfCounter>& additional_events() const {
+    return additional_events_;
+  }
   const DataSourceConfig& raw_ds_config() const { return raw_ds_config_; }
 
  private:
   EventConfig(const DataSourceConfig& raw_ds_config,
               const perf_event_attr& pe,
               const PerfCounter& timebase_event,
+              std::vector<PerfCounter> additional_events,
               bool sample_callstacks,
               TargetFilter target_filter,
               bool kernel_frames,
@@ -121,6 +130,9 @@ class EventConfig {
   // additionally carries a tracepoint filter if that needs to be set via an
   // ioctl after creating the event.
   const PerfCounter timebase_event_;
+
+  // Optional: additional counters to snapshot when sampling on the timebase.
+  const std::vector<PerfCounter> additional_events_;
 
   // TODO(rsavitski): consider adding an Optional<CallstackSampling> that
   // contains the kernel_frames_ and target_filter, once the complexity warrants

@@ -159,17 +159,21 @@ base::Optional<PerfCounter> ToPerfCounter(
   using protos::gen::PerfEvents;
   switch (static_cast<int>(pb_enum)) {  // cast to pacify -Wswitch-enum
     case PerfEvents::SW_CPU_CLOCK:
-      return base::make_optional<PerfCounter>(PERF_TYPE_SOFTWARE,
-                                              PERF_COUNT_SW_CPU_CLOCK);
+      return base::make_optional<PerfCounter>(
+          PerfCounter::Counter(PerfEvents::SW_CPU_CLOCK, PERF_TYPE_SOFTWARE,
+                               PERF_COUNT_SW_CPU_CLOCK));
     case PerfEvents::SW_PAGE_FAULTS:
-      return base::make_optional<PerfCounter>(PERF_TYPE_SOFTWARE,
-                                              PERF_COUNT_SW_PAGE_FAULTS);
+      return base::make_optional<PerfCounter>(
+          PerfCounter::Counter(PerfEvents::SW_PAGE_FAULTS, PERF_TYPE_SOFTWARE,
+                               PERF_COUNT_SW_PAGE_FAULTS));
     case PerfEvents::HW_CPU_CYCLES:
-      return base::make_optional<PerfCounter>(PERF_TYPE_HARDWARE,
-                                              PERF_COUNT_HW_CPU_CYCLES);
+      return base::make_optional<PerfCounter>(
+          PerfCounter::Counter(PerfEvents::HW_CPU_CYCLES, PERF_TYPE_HARDWARE,
+                               PERF_COUNT_HW_CPU_CYCLES));
     case PerfEvents::HW_INSTRUCTIONS:
-      return base::make_optional<PerfCounter>(PERF_TYPE_HARDWARE,
-                                              PERF_COUNT_HW_INSTRUCTIONS);
+      return base::make_optional<PerfCounter>(
+          PerfCounter::Counter(PerfEvents::HW_INSTRUCTIONS, PERF_TYPE_HARDWARE,
+                               PERF_COUNT_HW_INSTRUCTIONS));
     default:
       PERFETTO_ELOG("Unrecognised PerfEvents::Counter enum value: %zu",
                     static_cast<size_t>(pb_enum));
@@ -178,6 +182,33 @@ base::Optional<PerfCounter> ToPerfCounter(
 }
 
 }  // namespace
+
+// static
+PerfCounter PerfCounter::Counter(protos::gen::PerfEvents::Counter counter,
+                                 uint32_t type,
+                                 uint32_t config) {
+  PerfCounter ret;
+  ret.counter = counter;
+  ret.type = type;
+  ret.config = config;
+  return ret;
+}
+
+// static
+PerfCounter PerfCounter::Tracepoint(
+    protos::gen::PerfEvents::Tracepoint tracepoint,
+    uint32_t id) {
+  PerfCounter ret;
+  ret.tracepoint = std::move(tracepoint);
+  ret.type = PERF_TYPE_TRACEPOINT;
+  ret.config = id;
+  return ret;
+}
+
+bool PerfCounter::operator==(const PerfCounter& other) const {
+  return counter == other.counter && tracepoint == other.tracepoint &&
+         type == other.type && config == other.config;
+}
 
 // static
 base::Optional<EventConfig> EventConfig::Create(
@@ -224,11 +255,29 @@ base::Optional<EventConfig> EventConfig::Create(
         ParseTracepointAndResolveId(tracepoint_pb, tracepoint_id_lookup);
     if (!maybe_id)
       return base::nullopt;
-    timebase_event =
-        PerfCounter{PERF_TYPE_TRACEPOINT, *maybe_id, tracepoint_pb.filter()};
+    timebase_event = PerfCounter::Tracepoint(tracepoint_pb, *maybe_id);
 
   } else {
-    timebase_event = PerfCounter{PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CPU_CLOCK};
+    timebase_event =
+        PerfCounter::Counter(protos::gen::PerfEvents::PerfEvents::SW_CPU_CLOCK,
+                             PERF_TYPE_SOFTWARE, PERF_COUNT_SW_CPU_CLOCK);
+  }
+
+  // Additional (follower/sibling) events.
+  std::vector<PerfCounter> additional_events;
+  for (const auto& counter_enum : pb_config.counter()) {
+    auto maybe_counter = ToPerfCounter(counter_enum);
+    if (!maybe_counter)
+      return base::nullopt;
+    additional_events.push_back(*maybe_counter);
+  }
+  for (const auto& tracepoint_pb : pb_config.tracepoint()) {
+    base::Optional<uint32_t> maybe_id =
+        ParseTracepointAndResolveId(tracepoint_pb, tracepoint_id_lookup);
+    if (!maybe_id)
+      return base::nullopt;
+    additional_events.push_back(
+        PerfCounter::Tracepoint(tracepoint_pb, *maybe_id));
   }
 
   // Callstack sampling.
@@ -299,7 +348,7 @@ base::Optional<EventConfig> EventConfig::Create(
   // Build the underlying syscall config struct.
   perf_event_attr pe = {};
   pe.size = sizeof(perf_event_attr);
-  pe.disabled = true;  // will be activated via ioctl
+  pe.disabled = 1;  // will be activated via ioctl
 
   // Sampling timebase.
   pe.type = timebase_event.type;
@@ -318,6 +367,11 @@ base::Optional<EventConfig> EventConfig::Create(
   // works only for software events.
   pe.clockid = CLOCK_MONOTONIC_RAW;
   pe.use_clockid = true;
+
+  // PERF_SAMPLE_READ and read(2) on the fd:
+  if (!additional_events.empty()) {
+    pe.read_format |= PERF_FORMAT_GROUP;
+  }
 
   if (sample_callstacks) {
     pe.sample_type |= PERF_SAMPLE_STACK_USER | PERF_SAMPLE_REGS_USER;
@@ -338,16 +392,17 @@ base::Optional<EventConfig> EventConfig::Create(
     }
   }
 
-  return EventConfig(raw_ds_config, pe, timebase_event, sample_callstacks,
-                     std::move(target_filter), kernel_frames,
-                     ring_buffer_pages.value(), read_tick_period_ms,
-                     samples_per_tick_limit, remote_descriptor_timeout_ms,
-                     pb_config.unwind_state_clear_period_ms());
+  return EventConfig(
+      raw_ds_config, pe, timebase_event, std::move(additional_events),
+      sample_callstacks, std::move(target_filter), kernel_frames,
+      ring_buffer_pages.value(), read_tick_period_ms, samples_per_tick_limit,
+      remote_descriptor_timeout_ms, pb_config.unwind_state_clear_period_ms());
 }
 
 EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
                          const perf_event_attr& pe,
                          const PerfCounter& timebase_event,
+                         std::vector<PerfCounter> additional_events,
                          bool sample_callstacks,
                          TargetFilter target_filter,
                          bool kernel_frames,
@@ -358,6 +413,7 @@ EventConfig::EventConfig(const DataSourceConfig& raw_ds_config,
                          uint32_t unwind_state_clear_period_ms)
     : perf_event_attr_(pe),
       timebase_event_(timebase_event),
+      additional_events_(std::move(additional_events)),
       sample_callstacks_(sample_callstacks),
       target_filter_(std::move(target_filter)),
       kernel_frames_(kernel_frames),
