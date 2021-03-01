@@ -16,6 +16,24 @@
       "message": "Is the incremental state supposed to just be mostly invisible to the client? Should we have some method in the context that says if incremental state was reset?",
       "revId": "67cdc662c5394573a143aa1c557d8e07b15abb72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22775f03_6d925287",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-01T11:35:36Z",
+      "side": 1,
+      "message": "Incremental state isn\u0027t really invisible, since the client needs to anyway define what kind of incremental data they want to manage, and write that out explicitly etc.\n\nAccordingly, the reset flag is basically only exposed through the lifetime of the incremental state object itself. For example here\u0027s how track event deals with it: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/internal/track_event_internal.h;drc\u003df16cad21ac6fc30b080b57bfd77db7f61a9a8927;l\u003d81\n\nIMO adding a separate flag would be a bit redundant with the state object getting constructed, and the clients already need to deal with that, so I suggest leaving this as is.",
+      "parentUuid": "d10a2ef4_46a5c102",
+      "revId": "67cdc662c5394573a143aa1c557d8e07b15abb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
