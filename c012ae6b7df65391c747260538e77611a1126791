@@ -98,6 +98,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c21a84_a03574f9",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7f18809_8c556b38",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3537f52b_818654c3",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "This is reading the ODPM data via the IPowerStats::getEnergyConsumed API",
+      "parentUuid": "85e32ce0_f41ceade",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "104cdb88_87c22591",
@@ -121,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182cd2cf_ea31022c",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Added power_entity_descriptor.proto",
+      "parentUuid": "104cdb88_87c22591",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d21b1881_0079d8dd",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-02-02T12:09:36Z",
       "side": 1,
       "message": "entity_id / component_id / subsystem_id ?\nID is too generic",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351aa933_f497f0cd",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Done. renamed power_entity_id.",
+      "parentUuid": "d21b1881_0079d8dd",
       "range": {
         "startLine": 22,
         "startChar": 17,
@@ -190,6 +286,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22a3591_a936fd1d",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb04aa17_f8be3e99",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce464c7b_9d74b1fc",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151e5460_96033157",
+      "range": {
+        "startLine": 27,
+        "startChar": 37,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98091048_65c8cbdd",
@@ -203,6 +347,30 @@
       "writtenOn": "2021-02-02T12:09:36Z",
       "side": 1,
       "message": "I find this confusing. Is this the energ consumer id or the os UID? they are two different concepts IIUC.\nIf the former, same questions of above apply.\nIf the latter, make it clear this is the app/package uid.\nThe name \"uid\" is fine as long as we are talking about the UNIX uid here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a091f6f_8f6d9601",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-01T21:48:39Z",
+      "side": 1,
+      "message": "Done. It\u0027s UNIX uid.",
+      "parentUuid": "98091048_65c8cbdd",
       "range": {
         "startLine": 31,
         "startChar": 2,
