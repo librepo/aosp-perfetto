@@ -16,6 +16,23 @@
       "message": "PTAL again - had to make quite a few changes to make tests pass.",
       "revId": "f523f2a118367384b28030c3ddd20c42a116e2d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442007a8_20b23eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-01T14:26:33Z",
+      "side": 1,
+      "message": "still lgtm!",
+      "revId": "f523f2a118367384b28030c3ddd20c42a116e2d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
