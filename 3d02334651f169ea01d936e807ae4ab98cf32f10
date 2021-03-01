@@ -195,6 +195,24 @@
       "parentUuid": "1ac5fd68_920b2ff4",
       "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5b4681_3e22a955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-01T09:34:32Z",
+      "side": 1,
+      "message": "Ah, this makes sense. In Chrome, we only use a single buffer. Maybe we can tweak the config generation in the UI\u0027s record_controller.ts [1] to avoid adding the second buffer if the target is Chrome. For CrOS, we still need the second buffer though. If we want the buffer status indication to work correctly there, we would have to adapt the buffer usage calculation in Chrome [2] to support multiple buffers, similar to the Perfetto UI [3] (i.e. taking the max usage of individual buffers).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d95?q\u003drecord_controller.ts\n[2] https://source.chromium.org/chromium/chromium/src/+/master:services/tracing/public/cpp/perfetto/perfetto_session.cc;drc\u003df16cad21ac6fc30b080b57bfd77db7f61a9a8927;bpv\u003d1;bpt\u003d1;l\u003d15\n[3] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/ui/src/controller/record_controller.ts;l\u003d723?q\u003drecord_controller.ts",
+      "parentUuid": "9e9833b7_2e1e2a07",
+      "revId": "3d02334651f169ea01d936e807ae4ab98cf32f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
