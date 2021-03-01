@@ -618,9 +618,11 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
+      base::Optional<uint32_t> opt_row =
+          storage_->slice_table().id().IndexOf(*opt_slice_id);
       auto* thread_slices = storage_->mutable_thread_slices();
       thread_slices->UpdateThreadDeltasForSliceId(
-          opt_slice_id.value(), event_data_->thread_timestamp,
+          *opt_row, event_data_->thread_timestamp,
           event_data_->thread_instruction_count);
     }
 
@@ -810,9 +812,11 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (legacy_event_.use_async_tts() && opt_slice_id.has_value()) {
+      base::Optional<uint32_t> opt_row =
+          storage_->slice_table().id().IndexOf(*opt_slice_id);
       auto* vtrack_slices = storage_->mutable_virtual_track_slices();
       vtrack_slices->UpdateThreadDeltasForSliceId(
-          opt_slice_id.value(), event_data_->thread_timestamp,
+          *opt_row, event_data_->thread_timestamp,
           event_data_->thread_instruction_count);
     }
     return util::OkStatus();

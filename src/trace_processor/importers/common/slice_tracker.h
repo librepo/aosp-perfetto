@@ -79,7 +79,7 @@ class SliceTracker {
                            SetArgsCallback args_callback = SetArgsCallback());
 
   // virtual for testing
-  virtual base::Optional<uint32_t> End(
+  virtual base::Optional<SliceId> End(
       int64_t timestamp,
       TrackId track_id,
       StringId opt_category = {},
@@ -93,23 +93,6 @@ class SliceTracker {
                                    StringId category,
                                    StringId name,
                                    SetArgsCallback args_callback);
-
-  // TODO(lalitm): eventually this method should become End and End should
-  // be renamed EndChrome.
-  base::Optional<SliceId> EndGpu(
-      int64_t ts,
-      TrackId track_id,
-      SetArgsCallback args_callback = SetArgsCallback());
-
-  base::Optional<SliceId> EndFrameEvent(
-      int64_t ts,
-      TrackId track_id,
-      SetArgsCallback args_callback = SetArgsCallback());
-
-  base::Optional<SliceId> EndFrameTimeline(
-      int64_t ts,
-      TrackId track_id,
-      SetArgsCallback args_callback = SetArgsCallback());
 
   void FlushPendingSlices();
 

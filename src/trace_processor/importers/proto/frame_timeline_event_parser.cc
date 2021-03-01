@@ -458,7 +458,7 @@ void FrameTimelineEventParser::ParseFrameEnd(int64_t timestamp,
     return;
   auto track_set_id = it->second;
   auto track_id = context_->async_track_set_tracker->End(track_set_id, cookie);
-  context_->slice_tracker->EndFrameTimeline(timestamp, track_id);
+  context_->slice_tracker->End(timestamp, track_id);
   cookie_track_set_id_map_.erase(it);
 }
 
