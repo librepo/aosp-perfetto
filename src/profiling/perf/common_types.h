@@ -31,6 +31,12 @@
 namespace perfetto {
 namespace profiling {
 
+// TODO(rsavitski): restructure event processing to not require as many distinct
+// heap allocations. Note that the heap might still be correct for the stack
+// bytes, as it'll keep recycling the same memory unless the unwinding queue
+// starts filling up. If the stack was to be stored inline, the entirety of the
+// unwind queue's memory footprint would be dirtied, as it is a ring buffer.
+
 // Data present in all types of samples.
 struct CommonSampleData {
   uint16_t cpu_mode = PERF_RECORD_MISC_CPUMODE_UNKNOWN;
@@ -39,6 +45,7 @@ struct CommonSampleData {
   pid_t tid = 0;
   uint64_t timestamp = 0;
   uint64_t timebase_count = 0;
+  std::vector<uint64_t> additional_counts;
 };
 
 // A parsed perf sample record (PERF_RECORD_SAMPLE from the kernel buffer).

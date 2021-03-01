@@ -95,15 +95,16 @@ class EventReader {
 
   // move-only
   EventReader(const EventReader&) = delete;
-  EventReader& operator=(const EventReader) = delete;
-  EventReader(EventReader&&) noexcept;
+  EventReader& operator=(const EventReader&) = delete;
+  EventReader(EventReader&&) noexcept = default;
   EventReader& operator=(EventReader&&) noexcept;
 
  private:
   EventReader(uint32_t cpu,
               perf_event_attr event_attr,
               base::ScopedFile perf_fd,
-              PerfRingBuffer ring_buffer);
+              PerfRingBuffer ring_buffer,
+              std::vector<base::ScopedFile> sibling_fds);
 
   ParsedSample ParseSampleRecord(uint32_t cpu, const char* record_start);
 
@@ -112,6 +113,7 @@ class EventReader {
   const perf_event_attr event_attr_;
   base::ScopedFile perf_fd_;
   PerfRingBuffer ring_buffer_;
+  std::vector<base::ScopedFile> sibling_fds_;
 };
 
 }  // namespace profiling
