@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "403ea9fd_b91b28db",
+        "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-01T22:33:55Z",
+      "side": 1,
+      "message": "I think there may be a misunderstanding about the Power Stats HAL API. \n\nIPowerStats::getEnergyConsumed() returns energy consumption (along with any uid attribution) for energy consumers for the purposes of blaming. It is does not return measured ODPM readings.\n\nMeasured ODPM reading are provided by IPowerStats::readEnergyMeter.\n\nI will take an action item to clean up the documentation surrounding these functions.",
+      "parentUuid": "3537f52b_818654c3",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "c012ae6b7df65391c747260538e77611a1126791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "104cdb88_87c22591",
         "filename": "protos/perfetto/trace/power/energy_consumer_result.proto",
         "patchSetId": 4
