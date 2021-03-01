@@ -46,6 +46,7 @@ source_set("producer") {
     ":regs_parsing",
     ":unwinding",
     "../../../include/perfetto/tracing/core",
+    "../../../protos/perfetto/common:cpp",
     "../../../src/tracing/core:service",  # for metatrace
   ]
   deps = [
