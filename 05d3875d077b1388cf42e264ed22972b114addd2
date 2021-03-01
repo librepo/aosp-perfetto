@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6f2876_beeadb48",
+        "filename": "src/trace_processor/importers/proto/chrome_system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-03-01T20:59:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e95ba531_c58e496c",
+      "range": {
+        "startLine": 41,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8765d5_d849a8c7",
@@ -112,6 +136,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6d8765d5_d849a8c7",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 65
+      },
+      "revId": "05d3875d077b1388cf42e264ed22972b114addd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fcf307_f0f1731b",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-03-01T20:59:52Z",
+      "side": 1,
+      "message": "I still prefer map here over array, if you are worried about memory, we should introduce a flat_map based on array, but i thought unordered_map doesn\u0027t have big overheads. It feels weird using arrays. I have fixed bugs in perfetto in the past very similar to this, because of array usage instead of map. changed this to match style anyways.",
+      "parentUuid": "62e61931_b8746df1",
       "range": {
         "startLine": 74,
         "startChar": 0,
