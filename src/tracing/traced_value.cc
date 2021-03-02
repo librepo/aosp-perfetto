@@ -20,6 +20,9 @@
 #include "perfetto/tracing/debug_annotation.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
+#include <codecvt>
+#include <locale>
+
 namespace perfetto {
 
 namespace internal {
@@ -27,6 +30,17 @@ namespace internal {
 TracedValue CreateTracedValueFromProto(
     protos::pbzero::DebugAnnotation* context) {
   return TracedValue::CreateFromProto(context);
+}
+
+void WriteUTF16StringIntoTracedValue(TracedValue context,
+                                     const char16_t* value) {
+  std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+  std::move(context).WriteString(convert.to_bytes(value));
+}
+
+void WriteWideStringIntoTracedValue(TracedValue context, const wchar_t* value) {
+  std::wstring_convert<std::codecvt_utf8<wchar_t>, wchar_t> convert;
+  std::move(context).WriteString(convert.to_bytes(value));
 }
 
 }  // namespace internal

@@ -82,9 +82,14 @@ ASSERT_TYPE_SUPPORTED(long double);
 
 // Strings.
 ASSERT_TYPE_SUPPORTED(const char*);
+ASSERT_TYPE_SUPPORTED(const char16_t*);
 ASSERT_TYPE_SUPPORTED(const char[]);
+ASSERT_TYPE_SUPPORTED(const char16_t[]);
 ASSERT_TYPE_SUPPORTED(const char[2]);
+ASSERT_TYPE_SUPPORTED(const char16_t[2]);
 ASSERT_TYPE_SUPPORTED(std::string);
+ASSERT_TYPE_SUPPORTED(std::u16string);
+ASSERT_TYPE_SUPPORTED(std::wstring);
 
 // Pointers.
 ASSERT_TYPE_SUPPORTED(int*);
@@ -545,6 +550,18 @@ TEST(TracedValueTest, ConstAndNotConstSupport) {
     const std::vector<HasConstAndNonConstWriteMember> arr(1, value);
     EXPECT_EQ("[T::WriteIntoTracedValue const]", TracedValueToString(arr));
   }
+}
+
+TEST(TracedValueTest, U16String) {
+  EXPECT_EQ("utf-16 string", TracedValueToString(u"utf-16 string"));
+  std::u16string value = u"utf-16 string";
+  EXPECT_EQ("utf-16 string", TracedValueToString(value));
+}
+
+TEST(TracedValueTest, WideString) {
+  EXPECT_EQ("wide string", TracedValueToString(u"wide string"));
+  std::wstring value = L"wide string";
+  EXPECT_EQ("wide string", TracedValueToString(value));
 }
 
 }  // namespace perfetto

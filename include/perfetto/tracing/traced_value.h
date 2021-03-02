@@ -24,6 +24,7 @@
 #include "perfetto/tracing/traced_value_forward.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 
+#include <string>
 #include <type_traits>
 #include <utility>
 
@@ -311,7 +312,7 @@ struct safe_underlying_type<T, false> {
 
 template <typename T>
 struct is_incomplete_type {
-  static constexpr bool value = sizeof(T) != 0;
+  static constexpr bool value = sizeof(T) == 0;
 };
 
 // sizeof is not available for const char[], but it's still not considered to be
@@ -319,7 +320,15 @@ struct is_incomplete_type {
 // due to strings being null-terminated.
 template <>
 struct is_incomplete_type<const char[]> {
-  static constexpr bool value = true;
+  static constexpr bool value = false;
+};
+template <>
+struct is_incomplete_type<const char16_t[]> {
+  static constexpr bool value = false;
+};
+template <>
+struct is_incomplete_type<const wchar_t[]> {
+  static constexpr bool value = false;
 };
 
 }  // namespace internal
@@ -344,7 +353,7 @@ struct check_traced_value_support<T,
                                   Result,
                                   check_traced_value_support_t<T, Result>> {
   static_assert(
-      internal::is_incomplete_type<T>::value,
+      !internal::is_incomplete_type<T>::value,
       "perfetto::TracedValue should not be used with incomplete types");
 
   static constexpr bool value = true;
@@ -488,12 +497,34 @@ struct TraceFormatTraits<
   }
 };
 
+namespace internal {
+void WriteUTF16StringIntoTracedValue(TracedValue context,
+                                     const char16_t* value);
+void WriteWideStringIntoTracedValue(TracedValue context, const wchar_t* value);
+}  // namespace internal
+
 // Specialisations for C-style strings.
 template <>
 struct TraceFormatTraits<const char*> {
   inline static void WriteIntoTracedValue(TracedValue context,
                                           const char* value) {
     std::move(context).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<const char16_t*> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const char16_t* value) {
+    internal::WriteUTF16StringIntoTracedValue(std::move(context), value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<const wchar_t*> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const wchar_t* value) {
+    internal::WriteWideStringIntoTracedValue(std::move(context), value);
   }
 };
 
@@ -505,11 +536,43 @@ struct TraceFormatTraits<char[]> {
   }
 };
 
+template <>
+struct TraceFormatTraits<char16_t[]> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const char16_t value[]) {
+    internal::WriteUTF16StringIntoTracedValue(std::move(context), value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<wchar_t[]> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const wchar_t value[]) {
+    internal::WriteWideStringIntoTracedValue(std::move(context), value);
+  }
+};
+
 template <size_t N>
 struct TraceFormatTraits<char[N]> {
   inline static void WriteIntoTracedValue(TracedValue context,
                                           const char value[N]) {
     std::move(context).WriteString(value);
+  }
+};
+
+template <size_t N>
+struct TraceFormatTraits<char16_t[N]> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const char16_t value[N]) {
+    internal::WriteUTF16StringIntoTracedValue(std::move(context), value);
+  }
+};
+
+template <size_t N>
+struct TraceFormatTraits<wchar_t[N]> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const wchar_t value[N]) {
+    internal::WriteWideStringIntoTracedValue(std::move(context), value);
   }
 };
 
@@ -519,6 +582,22 @@ struct TraceFormatTraits<std::string> {
   inline static void WriteIntoTracedValue(TracedValue context,
                                           const std::string& value) {
     std::move(context).WriteString(value);
+  }
+};
+
+template <>
+struct TraceFormatTraits<std::u16string> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const std::u16string& value) {
+    internal::WriteUTF16StringIntoTracedValue(std::move(context), value.data());
+  }
+};
+
+template <>
+struct TraceFormatTraits<std::wstring> {
+  inline static void WriteIntoTracedValue(TracedValue context,
+                                          const std::wstring& value) {
+    internal::WriteWideStringIntoTracedValue(std::move(context), value.data());
   }
 };
 
