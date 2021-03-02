@@ -19,6 +19,7 @@
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/importers/proto/stack_profile_tracker.h"
@@ -29,6 +30,9 @@
 #include "src/trace_processor/types/trace_processor_context.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/config/data_source_config.pbzero.h"
+#include "protos/perfetto/config/profiling/perf_event_config.pbzero.h"
+#include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_packet.pbzero.h"
 
 namespace perfetto {
@@ -73,6 +77,46 @@ void ProfileModule::ParsePacket(const TracePacket::Decoder& decoder,
       ParsePerfSample(ttp.timestamp, ttp.packet_data.sequence_state.get(),
                       decoder.perf_sample());
       return;
+  }
+}
+
+void ProfileModule::ParseTraceConfig(
+    const protos::pbzero::TraceConfig_Decoder& trace_config) {
+  using protos::pbzero::PerfEventConfig;
+  // TODO(rsavitski): temporary way to describe the type of profiling within a
+  // trace. The long-term approach likely includes extra data within the trace
+  // itself.
+  for (auto ds_it = trace_config.data_sources(); ds_it; ++ds_it) {
+    protos::pbzero::TraceConfig::DataSource::Decoder ds(*ds_it);
+    protos::pbzero::DataSourceConfig::Decoder ds_config(ds.config());
+    if (!ds_config.has_perf_event_config())
+      continue;
+
+    PerfEventConfig::Decoder pe_config(ds_config.perf_event_config());
+    PerfEventConfig::Timebase::Decoder timebase(pe_config.timebase());
+
+    StringId id = kNullStringId;
+    if (timebase.counter() == PerfEventConfig::SW_CPU_CLOCK ||
+        (timebase.counter() == PerfEventConfig::UNKNOWN_COUNTER &&
+         !timebase.has_tracepoint())) {
+      id = context_->storage->InternString("SW_CPU_CLOCK");
+    } else if (timebase.counter() == PerfEventConfig::SW_PAGE_FAULTS) {
+      id = context_->storage->InternString("SW_PAGE_FAULTS");
+    } else if (timebase.counter() == PerfEventConfig::HW_CPU_CYCLES) {
+      id = context_->storage->InternString("HW_CPU_CYCLES");
+    } else if (timebase.counter() == PerfEventConfig::HW_INSTRUCTIONS) {
+      id = context_->storage->InternString("HW_INSTRUCTIONS");
+    } else {  // should be a tracepoint
+      PerfEventConfig::Tracepoint::Decoder tracepoint(timebase.tracepoint());
+      auto tp_name = tracepoint.name().ToStdString();
+      if (tp_name.empty()) {
+        PERFETTO_ELOG("unexpected type of counter in perf_event_config");
+        return;
+      }
+      id = context_->storage->InternString(tracepoint.name());
+    }
+    context_->metadata_tracker->AppendMetadata(
+        metadata::experimental_perf_timebase, Variadic::String(id));
   }
 }
 
