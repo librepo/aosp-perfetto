@@ -62,6 +62,10 @@ class CheckedScope {
  public:
   inline explicit CheckedScope(CheckedScope*) {}
   inline ~CheckedScope() {}
+  CheckedScope(CheckedScope&&) = default;
+  CheckedScope& operator=(CheckedScope&&) = default;
+  CheckedScope(const CheckedScope&) = delete;
+  CheckedScope& operator=(const CheckedScope&) = delete;
 
   inline void Reset() {}
 
