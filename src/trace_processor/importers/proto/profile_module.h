@@ -44,6 +44,9 @@ class ProfileModule : public ProtoImporterModule {
                    const TimestampedTracePiece& ttp,
                    uint32_t field_id) override;
 
+  void ParseTraceConfig(
+      const protos::pbzero::TraceConfig_Decoder& trace_config) override;
+
  private:
   ModuleResult TokenizeStreamingProfilePacket(
       PacketSequenceState*,
