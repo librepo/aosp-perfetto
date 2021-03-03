@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36b92d6_ccfb4101",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-03T12:53:15Z",
+      "side": 1,
+      "message": "Since codecvt is deprecated in C++17, I dont think we should add a dependency to it here. I\u0027m not sure we want to roll our own either. Maybe we should just do this in Chromium for now?\n\n+Primiano for thoughts.",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "889f35b96516073e9ef9d144ee3fabffc2ffd487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
