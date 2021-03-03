@@ -73,6 +73,9 @@ message ChromeFrameReporter {
     SCROLL_NONE = 0;
     SCROLL_MAIN_THREAD = 1;
     SCROLL_COMPOSITOR_THREAD = 2;
+
+    // Used when viz thread is blocked and reporters are skipped.
+    SCROLL_UNKNOWN = 3;
   }
 
   // The type of active scroll
