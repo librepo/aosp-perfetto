@@ -229,6 +229,7 @@ additional_args = {
         '//apex_available:platform',
         'com.android.art',
         'com.android.art.debug'}),
+      ('min_sdk_version', {'S'}),
       ('shared_libs', {'liblog'}),
       ('export_include_dirs', {'include', buildflags_dir}),
     ],
@@ -237,6 +238,7 @@ additional_args = {
         '//apex_available:platform',
         'com.android.art',
         'com.android.art.debug'}),
+      ('min_sdk_version', {'S'}),
     ],
     'libperfetto': [
       ('export_include_dirs', {'include', buildflags_dir}),
