@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fb68d63_3fdc3f8a",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-04T19:17:35Z",
+      "side": 1,
+      "message": "The ordinal is what enforces the ordering. There is no implicit ordering in the energy consumers array. Otherwise it can be too error prone from an implementation perspective.",
+      "parentUuid": "a9e03d25_414dded5",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31612e09_72fd6591",
         "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
         "patchSetId": 8
@@ -143,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c6e9a37_803509dd",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-04T19:17:35Z",
+      "side": 1,
+      "message": "Is this in reference to the proto, or is the ask that changes to the aidl interface be made?",
+      "parentUuid": "31612e09_72fd6591",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cf2d41e_747f354f",
         "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
         "patchSetId": 8
@@ -154,6 +202,30 @@
       "writtenOn": "2021-03-04T10:29:51Z",
       "side": 1,
       "message": "why these are enums and not just a \"string type\"? strings seems less plumbing / less ad hoc code",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf2c7e2_8be085a3",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-04T19:17:35Z",
+      "side": 1,
+      "message": "Enums are used by the .aidl interface to provide structured typing to framework, which acts on the energy consumer information based on the type of the energy consumer.\n\nStrings must either be opaque to framework or specified by the interface as constants or in some other structured way.\n\nThe name field below provides a string name that can uniquely specify the energy consumer and may be used for reporting/display/printing purposes.",
+      "parentUuid": "0cf2d41e_747f354f",
       "range": {
         "startLine": 34,
         "startChar": 4,
