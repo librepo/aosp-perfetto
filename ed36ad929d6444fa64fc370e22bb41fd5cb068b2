@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e274caa_fe5ae9d4",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-04T19:30:00Z",
+      "side": 1,
+      "message": "The string name is guaranteed to be unique, but it is up to the implementer to use names that make sense to a consumer.\n\nWould it be okay to use that field and ignore the types altogether? Or did you want the proto to expose certain strings like \"bluetooth\" or \"cpu_cluster\", etc?",
+      "parentUuid": "24d4da0d_f4080347",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecbe1a7c_f697ed1c",
         "filename": "protos/perfetto/trace/power/energy_estimation_breakdown.proto",
         "patchSetId": 8
