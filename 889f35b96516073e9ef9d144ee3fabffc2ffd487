@@ -22,6 +22,30 @@
       },
       "revId": "889f35b96516073e9ef9d144ee3fabffc2ffd487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b0f9b5_cbfa0a46",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T11:09:13Z",
+      "side": 1,
+      "message": "IMHO either:\n1. just do in chromium\n2. Copy breakpad\u0027s UTF16ToUTF8()  [1] into perfetto\u0027s string_utils.h, seems quite self contained (especially if you remove the |swap| part)\n\n [1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/breakpad/breakpad/src/common/string_conversion.cc;l\u003d121;drc\u003d92a46414765f4873251cf9ecefbef130648e2af8;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "a36b92d6_ccfb4101",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "889f35b96516073e9ef9d144ee3fabffc2ffd487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
