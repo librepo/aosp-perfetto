@@ -643,6 +643,14 @@ class JsonExporter {
           if (args["task"].empty())
             args.removeMember("task");
         }
+        if (args.isMember("source")) {
+          Json::Value source = args["source"];
+          if (source.isMember("function_name")) {
+            args["function_name"] = posted_from["function_name"];
+            args["file_name"] = posted_from["file_name"];
+          }
+          args.removeMember("soucre");
+        }
       }
     }
 
