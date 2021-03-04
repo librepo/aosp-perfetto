@@ -22,6 +22,30 @@
       },
       "revId": "ecc7ff244a5234aada75348082a66e7ff34ff816",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84946cc9_3890a827",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-04T23:11:25Z",
+      "side": 1,
+      "message": "I\u0027ve intentionally done it this way. The using-declaration is based purely on nesting, so it always makes sense for this operation. The fact that dependencies might come from your own sub-messages is an addition on top of this (even if it was written first).",
+      "parentUuid": "6e34c981_4eeda8e9",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 77
+      },
+      "revId": "ecc7ff244a5234aada75348082a66e7ff34ff816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
