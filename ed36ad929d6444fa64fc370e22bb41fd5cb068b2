@@ -358,6 +358,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a4a4b7_e3455630",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T20:22:38Z",
+      "side": 1,
+      "message": "I thought it was useful for grouping in the UI (but there a string suffices imho)",
+      "parentUuid": "959f8f42_8926fe32",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecbe1a7c_f697ed1c",
         "filename": "protos/perfetto/trace/power/energy_estimation_breakdown.proto",
         "patchSetId": 8
