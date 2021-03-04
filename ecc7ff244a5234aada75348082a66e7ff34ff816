@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e34c981_4eeda8e9",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T21:46:38Z",
+      "side": 1,
+      "message": "make it clear that this is for nested messages that are not referneced within the same proto. otherwise my objection (which was my original mistake) would be \"but surely the recursive traversal will find them anyways as they are referenced, no?\"",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 77
+      },
+      "revId": "ecc7ff244a5234aada75348082a66e7ff34ff816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
