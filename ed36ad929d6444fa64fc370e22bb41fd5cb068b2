@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9e03d25_414dded5",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-03-04T18:29:11Z",
+      "side": 1,
+      "message": "I mean within one type of consumer.\n\nMaybe ordinal can be used to associated with something else for better data representation in the UI? Any thoughts from the power folks here?",
+      "parentUuid": "1d0aa62e_382999b3",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31612e09_72fd6591",
         "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
         "patchSetId": 8
