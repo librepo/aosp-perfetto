@@ -334,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "959f8f42_8926fe32",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-04T19:31:07Z",
+      "side": 1,
+      "message": "For example on Pixel we have \"CPUCL0\", \"CPUCL1\", \"CPUCL2\", \"display\", \"GPU\", \"MODEM\" names of the various energy consumers",
+      "parentUuid": "2e274caa_fe5ae9d4",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecbe1a7c_f697ed1c",
         "filename": "protos/perfetto/trace/power/energy_estimation_breakdown.proto",
         "patchSetId": 8
