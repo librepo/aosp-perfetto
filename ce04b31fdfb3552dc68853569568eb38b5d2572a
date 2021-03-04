@@ -171,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6a3231_5bc39183",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-03-04T21:03:24Z",
+      "side": 1,
+      "message": "okay thanks.",
+      "parentUuid": "446db3f7_03c85b3a",
+      "range": {
+        "startLine": 1316,
+        "startChar": 42,
+        "endLine": 1316,
+        "endChar": 55
+      },
+      "revId": "ce04b31fdfb3552dc68853569568eb38b5d2572a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30372281_2f640ad4",
