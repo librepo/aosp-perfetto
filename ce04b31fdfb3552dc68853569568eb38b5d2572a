@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "446db3f7_03c85b3a",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-04T10:57:20Z",
+      "side": 1,
+      "message": "It would add some context as to what these fields belong to especially when there are more than just these arguments on the event (e.g. grouping \u0027line_number\u0027 with the \u0027file_name\u0027 explicitly), but I\u0027m also happy to leave them out. Your choice.\n\nRegarding the allowlist -- we have some special casing in the JSON exporter for arguments that need to be renamed to maintain backwards compat, so we could do that for these too: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/export_json.cc;l\u003d631",
+      "parentUuid": "e623533e_1d52e889",
+      "range": {
+        "startLine": 1316,
+        "startChar": 42,
+        "endLine": 1316,
+        "endChar": 55
+      },
+      "revId": "ce04b31fdfb3552dc68853569568eb38b5d2572a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30372281_2f640ad4",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
