@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6ed564_3eb03a25",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T19:26:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fb68d63_3fdc3f8a",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31612e09_72fd6591",
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "417e1479_ef6cb21c",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T19:26:36Z",
+      "side": 1,
+      "message": "No only here. It\u0027s just to keep the internal google3 linter happy.",
+      "parentUuid": "3c6e9a37_803509dd",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cf2d41e_747f354f",
         "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
         "patchSetId": 8
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Enums are used by the .aidl interface to provide structured typing to framework, which acts on the energy consumer information based on the type of the energy consumer.\n\nStrings must either be opaque to framework or specified by the interface as constants or in some other structured way.\n\nThe name field below provides a string name that can uniquely specify the energy consumer and may be used for reporting/display/printing purposes.",
       "parentUuid": "0cf2d41e_747f354f",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ed36ad929d6444fa64fc370e22bb41fd5cb068b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d4da0d_f4080347",
+        "filename": "protos/perfetto/common/energy_consumer_descriptor.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-04T19:26:36Z",
+      "side": 1,
+      "message": "I understand that it is an enum at the AIDL level, not asking to change that.\nI am just saying, once we get here, why don\u0027t we just make a string like \"bluetooth\", \"cpu_cluster\", etc?\nThis will reduce the cost of adding a new type.\nI guess, here\u0027s the question: if at some point you add a new type in the AIDL, what happens here?\n\nI see two options:\n1. if here is a string: We only change the code in perfetto, the rest passes throgh the string.\n2. if here is an enum: we need a proto change here, then a matching change in trace processor.",
+      "parentUuid": "ddf2c7e2_8be085a3",
       "range": {
         "startLine": 34,
         "startChar": 4,
