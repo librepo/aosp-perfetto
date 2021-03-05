@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95003554_09f1a6ff",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-05T12:50:40Z",
+      "side": 1,
+      "message": "This might be a time where just listing values in a grammar might make sense.\n\nLike the following is a valid TRACE_EVENT\n\n```\nTRACE_EVENT(\"cat\", \"name\"[, perfettoTrack][, time_in_ns][, Lambda]);\n\nOR\n\nTRACE_EVENT(\"cat\", \"name\"[, perfettoTrack][, time_in_ns][, \"debugName1\", debugValue1][, \"debugname2\", debugValue2]);\n```\n\nI believe that this covers all the examples below (it still makes sense to list the examples since they provide real code examples), but I think having something listed in this general way for people who just want to quickly remember the order might be useful as well.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 14
+      },
+      "revId": "5cc7aca082826af3e75d24847531773c29703e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a9568a_01160afd",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-05T12:50:40Z",
+      "side": 1,
+      "message": "Don\u0027t we have plans to add more debug args now? I understand we don\u0027t support it but might be good to point to a plan to add more?",
+      "revId": "5cc7aca082826af3e75d24847531773c29703e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
