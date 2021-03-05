@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7db805_8077be66",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-05T13:12:48Z",
+      "side": 1,
+      "message": "Good idea, the grammar version is a lot quicker to scan. Done!",
+      "parentUuid": "95003554_09f1a6ff",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 14
+      },
+      "revId": "5cc7aca082826af3e75d24847531773c29703e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70a9568a_01160afd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-05T12:50:40Z",
       "side": 1,
       "message": "Don\u0027t we have plans to add more debug args now? I understand we don\u0027t support it but might be good to point to a plan to add more?",
+      "revId": "5cc7aca082826af3e75d24847531773c29703e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153d9725_8e5ab663",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-05T13:12:48Z",
+      "side": 1,
+      "message": "We do have a plan, yes, but let\u0027s update the documentation only once it\u0027s actually supported :)",
+      "parentUuid": "70a9568a_01160afd",
       "revId": "5cc7aca082826af3e75d24847531773c29703e7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
