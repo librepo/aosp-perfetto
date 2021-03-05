@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f0aad6_f0e6568a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-05T15:13:29Z",
+      "side": 1,
+      "message": "Great. LGTM % making the CI happy (I think you just miss a tools/gen_all to regenerate the build files)",
+      "revId": "ec5b8a48dfaf401865dd0356cf285f9992277f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
