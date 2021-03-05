@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0597015c_587c8e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-05T12:26:07Z",
+      "side": 1,
+      "message": "For the record: we think that the malloc hook reset in bionic might realistically be stuck here, as a result of the on-disabled-heap callback (if the fork happened at a bad point):\nhttps://cs.android.com/android/platform/superproject/+/master:bionic/libc/bionic/malloc_heapprofd.cpp;l\u003d436;drc\u003dc618960288e51d5e44686c4402be093e76f15b15\n\nBut to reiterate, I still insist on a timeout in the hprof thread, as there are other quirks of arbitrary fork points that we cannot foresee.",
+      "revId": "812bdfff19fedd02c5139375e2437d1f771a455e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
