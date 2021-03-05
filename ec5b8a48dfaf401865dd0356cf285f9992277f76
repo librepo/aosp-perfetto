@@ -16,6 +16,23 @@
       "message": "Great. LGTM % making the CI happy (I think you just miss a tools/gen_all to regenerate the build files)",
       "revId": "ec5b8a48dfaf401865dd0356cf285f9992277f76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de19a64f_ae21fcc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-03-05T17:38:21Z",
+      "side": 1,
+      "message": "LGTM, despite CI said some Android.bp file needs to be re-gen\u0027ed.",
+      "revId": "ec5b8a48dfaf401865dd0356cf285f9992277f76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
