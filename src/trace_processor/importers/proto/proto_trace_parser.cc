@@ -491,21 +491,35 @@ void ProtoTraceParser::ParseChromeEvents(int64_t ts, ConstBytes blob) {
     for (auto it = bundle.metadata(); it; ++it) {
       protos::pbzero::ChromeMetadata::Decoder metadata(*it);
       StringId name_id = storage->InternString(metadata.name());
+
+      char buffer[2048];
+      base::StringWriter writer(buffer, sizeof(buffer));
+      writer.AppendString(metadata.name());
+      writer.AppendString(": ");
+
       Variadic value;
       if (metadata.has_string_value()) {
         value =
             Variadic::String(storage->InternString(metadata.string_value()));
+        writer.AppendString(metadata.string_value());
       } else if (metadata.has_int_value()) {
         value = Variadic::Integer(metadata.int_value());
+        writer.AppendInt(metadata.int_value());
       } else if (metadata.has_bool_value()) {
         value = Variadic::Integer(metadata.bool_value());
+        writer.AppendBool(metadata.bool_value());
       } else if (metadata.has_json_value()) {
         value = Variadic::Json(storage->InternString(metadata.json_value()));
+        writer.AppendString(metadata.json_value());
       } else {
         context_->storage->IncrementStats(stats::empty_chrome_metadata);
         continue;
       }
       args.AddArgsTo(id).AddArg(name_id, value);
+
+      auto metadata_id = storage->InternString(writer.GetStringView());
+      context_->metadata_tracker->AppendMetadata(metadata::chrome_metadata,
+                                                 Variadic::String(metadata_id));
     }
   }
 

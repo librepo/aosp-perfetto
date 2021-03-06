@@ -2583,6 +2583,60 @@ TEST_F(ProtoTraceParserTest, LoadChromeBenchmarkMetadata) {
                                          std::make_pair(tags, kTag2)}));
 }
 
+TEST_F(ProtoTraceParserTest, LoadChromeMetadata) {
+  context_.sorter.reset(new TraceSorter(
+      CreateParser(), std::numeric_limits<int64_t>::max() /*window size*/));
+
+  auto* track_event = trace_->add_packet()->set_chrome_events();
+  {
+    auto* metadata = track_event->add_metadata();
+    metadata->set_name("str_name");
+    metadata->set_string_value("foostr");
+  }
+
+  {
+    auto* metadata = track_event->add_metadata();
+    metadata->set_name("int_name");
+    metadata->set_int_value(42);
+  }
+
+  {
+    auto* metadata = track_event->add_metadata();
+    metadata->set_name("bool_name");
+    metadata->set_bool_value(true);
+  }
+
+  {
+    auto* metadata = track_event->add_metadata();
+    metadata->set_name("json_name");
+    metadata->set_json_value("{key: value}");
+  }
+
+  Tokenize();
+
+  base::StringView chrome_metadata =
+      metadata::kNames[metadata::chrome_metadata];
+
+  context_.sorter->ExtractEventsForced();
+
+  const auto& meta_keys = storage_->metadata_table().name();
+  const auto& meta_values = storage_->metadata_table().str_value();
+  EXPECT_EQ(storage_->metadata_table().row_count(), 4u);
+
+  std::vector<std::pair<base::StringView, base::StringView>> meta_entries;
+  for (uint32_t i = 0; i < storage_->metadata_table().row_count(); i++) {
+    meta_entries.emplace_back(
+        std::make_pair(meta_keys.GetString(i), meta_values.GetString(i)));
+  }
+  EXPECT_THAT(
+      meta_entries,
+      UnorderedElementsAreArray(
+          {std::make_pair(chrome_metadata, "str_name: foostr"),
+           std::make_pair(chrome_metadata, "int_name: 42"),
+           std::make_pair(chrome_metadata, "bool_name: true"),
+           std::make_pair(chrome_metadata, "json_name: {key: value}")}));
+}
+
 TEST_F(ProtoTraceParserTest, AndroidPackagesList) {
   auto* packet = trace_->add_packet();
   auto* pkg_list = packet->set_packages_list();
