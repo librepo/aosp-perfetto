@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f033291e_8378710a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:50:13Z",
+      "side": 1,
+      "message": "lgtm % one comment \u0026 nit",
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760cea24_74c7a37f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:50:13Z",
+      "side": 1,
+      "message": "Will this g_id_counter conflict with the one in ExportCpuProfileSamples()?\n\n(IIRC, the nestable IDs are scoped by the event category, so at least it likely won\u0027t conflict with other async events, but we probably have to use the same g_id_counter here and in ExportCpuProfileSamples()?)",
+      "range": {
+        "startLine": 1279,
+        "startChar": 22,
+        "endLine": 1279,
+        "endChar": 34
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c364fdb_58111802",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:50:13Z",
+      "side": 1,
+      "message": "nit: strike \"to\"",
+      "range": {
+        "startLine": 1293,
+        "startChar": 27,
+        "endLine": 1293,
+        "endChar": 32
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d3e5fe_f1804ea6",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:50:13Z",
+      "side": 1,
+      "message": "That\u0027s because of the ordering - i.e. this parent event being emitted after the child events, right?\n\n(I guess the alternative would be to add them to the front of the events array/list?)",
+      "range": {
+        "startLine": 1293,
+        "startChar": 72,
+        "endLine": 1294,
+        "endChar": 76
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
