@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b259fe_bff93b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:56:43Z",
+      "side": 1,
+      "message": "+lalit FYI",
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b4b0d0_2dd6dcd2",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:56:43Z",
+      "side": 1,
+      "message": "An alternative would be to emit every bundle as one \"metadata\" entry, e.g. as a JSON-style object. This would look more similar to how the old UI displayed metadata, and would make it a little easier to deal with metadata from multiple instances of Chrome in the same trace (e.g. Canary + Stable chrome on Android), because it would group them.\n\ne.g.\n\nentry1: chrome_metadata \u003d\u003e { \"version\": 91, \"channel\": \"dev\", .. }\nentry2: chrome_metadata \u003d\u003e { \"version\": 89, \"channel\": \"stable\", .. }\n...\n\nWDYT?",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7422a7f4_658c1e60",
+        "filename": "src/trace_processor/storage/metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-08T19:56:43Z",
+      "side": 1,
+      "message": "mind fixing the indent here and in the following line? (should be two spaces AFAICT)",
+      "range": {
+        "startLine": 53,
+        "startChar": 56,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
