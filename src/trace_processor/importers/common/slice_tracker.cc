@@ -380,6 +380,14 @@ base::Optional<uint32_t> SliceTracker::MatchingIncompleteSliceIndex(
 }
 
 void SliceTracker::FlushPendingSlices() {
+  auto* thread_slices = context_->storage->mutable_thread_slices();
+  for (auto slice_id : thread_slices->slice_ids()) {
+    auto it = thread_slices->thread_duration_ns().at(
+        *thread_slices->FindRowForSliceId(slice_id));
+    context_->storage->mutable_cpu_slice_table()->Insert(
+        tables::CpuSliceTable::Row(SliceId(slice_id), it));
+  }
+
   // Clear the remaining stack entries. This ensures that any pending args are
   // written to the storage. We don't close any slices with kPendingDuration so
   // that the UI can still distinguish such "incomplete" slices.

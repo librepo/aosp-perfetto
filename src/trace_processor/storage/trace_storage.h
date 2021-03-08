@@ -38,6 +38,7 @@
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/tables/android_tables.h"
 #include "src/trace_processor/tables/counter_tables.h"
+#include "src/trace_processor/tables/cpu_slice.h"
 #include "src/trace_processor/tables/flow_tables.h"
 #include "src/trace_processor/tables/memory_tables.h"
 #include "src/trace_processor/tables/metadata_tables.h"
@@ -457,6 +458,11 @@ class TraceStorage {
   const tables::FlowTable& flow_table() const { return flow_table_; }
   tables::FlowTable* mutable_flow_table() { return &flow_table_; }
 
+  const tables::CpuSliceTable& cpu_slice_table() const {
+    return cpu_slice_table_;
+  }
+  tables::CpuSliceTable* mutable_cpu_slice_table() { return &cpu_slice_table_; }
+
   const ThreadSlices& thread_slices() const { return thread_slices_; }
   ThreadSlices* mutable_thread_slices() { return &thread_slices_; }
 
@@ -806,6 +812,9 @@ class TraceStorage {
 
   // Flow events from userspace events (e.g. Chromium TRACE_EVENT macros).
   tables::FlowTable flow_table_{&string_pool_, nullptr};
+
+  // Flow events from userspace events (e.g. Chromium TRACE_EVENT macros).
+  tables::CpuSliceTable cpu_slice_table_{&string_pool_, nullptr};
 
   // Slices from CPU scheduling data.
   tables::SchedSliceTable sched_slice_table_{&string_pool_, nullptr};
