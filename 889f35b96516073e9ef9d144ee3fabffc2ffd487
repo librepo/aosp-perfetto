@@ -46,6 +46,30 @@
       },
       "revId": "889f35b96516073e9ef9d144ee3fabffc2ffd487",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff502d90_fd25a27e",
+        "filename": "src/tracing/traced_value.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-03-08T16:17:57Z",
+      "side": 1,
+      "message": "Thanks! I didn\u0027t know that codecvt was deprecated. \n\nJust doing it in chromium seems like the easiest way for now (crrev.com/c/2741593), as the breakpad code has some interesting dependencies [1].\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/breakpad/breakpad/src/common/convert_UTF.cc;l\u003d238;drc\u003d6687e9201a1b0d2c9c81ad7e4dd113fb09547953",
+      "parentUuid": "e7b0f9b5_cbfa0a46",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "889f35b96516073e9ef9d144ee3fabffc2ffd487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
