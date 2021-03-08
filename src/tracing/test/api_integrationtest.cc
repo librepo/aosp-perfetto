@@ -71,6 +71,8 @@
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/chrome_process_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/chrome_process_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/counter_descriptor.gen.h"
+#include "protos/perfetto/trace/track_event/counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.gen.h"
 #include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
 #include "protos/perfetto/trace/track_event/log_message.gen.h"
@@ -3570,6 +3572,107 @@ TEST_P(PerfettoApiTest, ThreadSafetyAnnotation) {
                                   "B:cat.ScopedLegacy(value=(int)1)", "E"));
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_COMPILER_CLANG)
+
+TEST_P(PerfettoApiTest, Counters) {
+  auto* tracing_session = NewTraceWithCategories({"cat"});
+  tracing_session->get()->StartBlocking();
+
+  // Describe a counter track.
+  perfetto::CounterTrack fps_track = perfetto::CounterTrack("Framerate", "fps");
+
+  // Emit an integer sample.
+  TRACE_COUNTER("cat", fps_track, 120);
+
+  // Global tracks can be constructed at build time.
+  constexpr auto goats_track =
+      perfetto::CounterTrack::Global("Goats teleported", "goats x 1000")
+          .set_unit_multiplier(1000);
+  EXPECT_EQ(0xd1d65a5e36f25c8flu, goats_track.uuid);
+
+  // Emit some floating point samples.
+  TRACE_COUNTER("cat", goats_track, 0.25);
+  TRACE_COUNTER("cat", goats_track, 0.5);
+  TRACE_COUNTER("cat", goats_track, 0.75);
+
+  // Emit a sample using an inline track name.
+  TRACE_COUNTER("cat", "Voltage", 220);
+
+  // Emit sample with a custom timestamp.
+  TRACE_COUNTER("cat", perfetto::CounterTrack("Power", "GW"),
+                MyTimestamp(1985u), 1.21f);
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+  std::map<uint64_t, std::string> counter_names;
+  std::vector<std::string> counter_samples;
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_track_event()) {
+      auto event = packet.track_event();
+      EXPECT_EQ(perfetto::protos::gen::TrackEvent_Type_TYPE_COUNTER,
+                event.type());
+      std::stringstream sample;
+      std::string counter_name = counter_names[event.track_uuid()];
+      sample << counter_name << " = ";
+      if (event.has_counter_value()) {
+        sample << event.counter_value();
+      } else if (event.has_double_counter_value()) {
+        sample << event.double_counter_value();
+      }
+      if (counter_name == "Power") {
+        EXPECT_EQ(1985u, packet.timestamp());
+      }
+      counter_samples.push_back(sample.str());
+    }
+
+    if (!packet.has_track_descriptor() ||
+        !packet.track_descriptor().has_counter()) {
+      continue;
+    }
+    auto desc = packet.track_descriptor();
+    counter_names[desc.uuid()] = desc.name();
+    if (desc.name() == "Framerate") {
+      EXPECT_EQ("fps", desc.counter().unit_name());
+    } else if (desc.name() == "Goats teleported") {
+      EXPECT_EQ("goats x 1000", desc.counter().unit_name());
+      EXPECT_EQ(1000, desc.counter().unit_multiplier());
+    } else if (desc.name() == "Power") {
+      EXPECT_EQ("GW", desc.counter().unit_name());
+    }
+  }
+  EXPECT_EQ(4u, counter_names.size());
+  EXPECT_THAT(counter_samples,
+              ElementsAre("Framerate = 120", "Goats teleported = 0.25",
+                          "Goats teleported = 0.5", "Goats teleported = 0.75",
+                          "Voltage = 220", "Power = 1.21"));
+  /*
+    // Emit some counter samples.
+    for (double t = 0; t < 8.0 * M_PI; t += M_PI / 16.0) {
+      TRACE_COUNTER("cat", fps_track, static_cast<int64_t>(512 + 512 * cos(t)));
+    }
+
+    constexpr auto global_track =
+        perfetto::CounterTrack::Global("Framerate", "fps")
+            .set_unit(perfetto::protos::pbzero::CounterDescriptor::UNIT_COUNT)
+            .set_unit_multiplier(1000);
+
+    TRACE_COUNTER("cat", "Squirrels", 15);
+    TRACE_COUNTER("cat", "Owls", 2.4);
+    TRACE_COUNTER("cat", global_track, 4096.0);
+
+    const MyTimestamp kTimestamp{1000};
+    TRACE_COUNTER("cat", "Foxes", kTimestamp, 10);
+
+    tracing_session->get()->StopBlocking();
+    std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+    int fd = open("counters.pftrace", O_WRONLY | O_TRUNC | O_CREAT, 0660);
+    write(fd, raw_trace.data(), raw_trace.size());
+    close(fd);
+  */
+}
 
 struct BackendTypeAsString {
   std::string operator()(
