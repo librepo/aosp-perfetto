@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69298565_b78cdbeb",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T10:55:57Z",
+      "side": 1,
+      "message": "Rather than adding extra layers of complications, can we instead add a method to MetadataTracker to allow dynamic strings, something like MetadataTracker::SetDynamicMetadata(const std::string\u0026 key, Variadic value) ?\n\nSome historical notes:\nOne of the reasons why the keys are statically defined it\u0027s because back in the days, tables had to directly implement the sqlite vtable interface and its cursor, the macros back then was convenient to do a for loop over all the keys.\n\nThese days, after lalitm@ refactored the DB internals, everything is based on actual columnar tables. Nothing should rely on the fixed key set.\n\nIn other words, I think that implementing MetadataTracker::SetDynamicMetadata should take like 5 minutes.\n\nThat would allow what we discussed on the chat",
+      "parentUuid": "47222b9f_c979ee46",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
