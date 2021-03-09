@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e29e9f58_85e27cf2",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T02:14:57Z",
+      "side": 1,
+      "message": "Hmm. Easy enough change (I have a local version which does this). Random thoughts:\n* It would mean a little additional parsing needed if this is used in TP queries (for metrics, etc). Some parsing would already be needed, so maybe not the end of the world.\n* If we output actual JSON, it\u0027d be conditional on the TP being compiled with JSON support. Not sure if that\u0027s problematic or not. If not actual JSON, it\u0027d mean much more custom output code (and more work to parse, too).\n* If we have data from multiple Chrome instances in the same trace, we\u0027d still have no way of knowing which set of trace data is tied to which metadata entry.\n\nA less readable but more queryable solution could be to append \"something\" (like an index) to each of the keys, like:\nchrome_metadata \u003d\u003e version-1: 91\nchrome_metadata \u003d\u003e channel-1: \"dev\"\nchrome_metadata \u003d\u003e version-2: 89\nchrome_metadata \u003d\u003e channel-2: \"stable\"\n\nOf course, we could also just insert this index(?) in the merged JSON version, to solve the last point in isolation.\n\nI\u0027m happy to go either way here, with maybe some slight preference to the merged version if we\u0027re able to depend on JSON support here rather than doing something custom. wdyt?",
+      "parentUuid": "d0b4b0d0_2dd6dcd2",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
