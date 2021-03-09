@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b85de44_c959f88a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-09T12:04:09Z",
+      "side": 1,
+      "message": "\u003e Is it for the case when you have \u003e1 chrome instances (e.g. stable and canary)?\n\nYes correct, see the discussion in this comment thread above 😊",
+      "parentUuid": "c03d200b_54d1e288",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
