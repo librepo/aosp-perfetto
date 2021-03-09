@@ -134,6 +134,30 @@
       },
       "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a46eabc_d0298900",
+        "filename": "src/trace_processor/metrics/chrome/blink_gc_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-09T20:16:40Z",
+      "side": 1,
+      "message": "Yes this is really not ideal. We\u0027ve thought about this before https://buganizer.corp.google.com/issues/170483683#comment13\nCould you note it in your feedback?",
+      "parentUuid": "3aa0813b_28373ee6",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

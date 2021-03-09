@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c912ca9_c78b7a89",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-09T20:16:40Z",
+      "side": 1,
+      "message": "I think since this is not too complicated I\u0027d rather leave it as it is (the slightly incorrect version) and pass the validation. This gives us high confidence that no bug was introduced during metric porting. As a follow up the v8 team can decide to make the metric more correct by fixing this line. \n\nThe other nesting bug that came up on chat yesterday is probably much more rare / more complicated to work around, so deliberately accepting that validation error was ok.",
+      "parentUuid": "cd531590_3a09906a",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91d32b55_ea89f152",
         "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-09T19:12:09Z",
       "side": 1,
       "message": "This is a table I made in this CL that gets the exact value. I think we need to decide\n\n1) Should we have something like this table?\n     For context I found cases where using cpu_start and cpu_end up above (just using MIN or MAX to remove duplicates) could result in sums exceed 1 ms making the validator sort of pointless if we accepted it.\n     \n     In addition I found that 25 out of 200 runs failed at a 1e-2 precision when using imprecise CPU values which seems quite high. And 1e-1 would remove some of them but the maximum I saw above would not be covered.\n\n2) If we want this what should this table be called? chrome_cpu_slice? or thread_time_slice (since we\u0027re joining on threads name thread_time?)\n\n3) Should this table have a different format than a list of slice IDs to their cpuDurations, should it be an arg (I found it quite hard to add args to either since the tables are constructed so differently so this was the easy way).\n\n\n+dproy@ for number 1, and opinions on 2. And then we can add in Lalitm@ based on our choices.",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f7f10e_8e9abb20",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-09T20:16:40Z",
+      "side": 1,
+      "message": "(1) Do have an example trace of 1ms difference in cpu time? I think we should dig in and see what\u0027s happening. Intuitively, I feel that we should never have two cpu time on the same timestamp differing by more than a few microseconds. I\u0027d like to know why this intuition is wrong. \n\n(2) \"slice_thread_time\" sounds most natural to me but \"thread_time_slice\" also works. I don\u0027t think it\u0027s necessary to call it \"chrome_foo\" since it\u0027s not necessarily something that will only be useful to chrome, but lalit@ probably has better context here. I don\u0027t have strong opinions here.\n\n(3) I\u0027d do slice id  + cpu start + cpuEnd/cpuDur, so it\u0027s easy to get cpu start/end information as well as cpu duration for a slice.",
+      "parentUuid": "91d32b55_ea89f152",
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
