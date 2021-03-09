@@ -235,6 +235,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5b9f6dc_2c9cd4da",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T18:55:00Z",
+      "side": 1,
+      "message": "Sample partial metadata dict:\n\n{\n\t\"antivirus-product-1219687172\" : \"0\",\n\t\"antivirus-product-2121598057\" : \"1\",\n\t\"app-locale\" : \"de\",\n\t\"channel\" : \"CHANNEL_CANARY\",\n...\n\t\"field-trial-3840373325\" : \"4064091626\",\n\t\"field-trial-3875989318\" : \"505559747\",\n\t\"field-trial-3885884780\" : \"1061820383\",\n...\n\t\"os-arch\" : \"x86_64\",\n\t\"os-name\" : \"Windows NT\",\n\t\"os-version\" : \"10.0.19041\",\n\t\"physical-memory\" : \"16234\",\n\t\"product-version\" : \"89.0.4389.1\"\n}\n\n(Field trial names actually get symbolized, but I probably can\u0027t post those here.",
+      "parentUuid": "0571ada4_17fd203e",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
