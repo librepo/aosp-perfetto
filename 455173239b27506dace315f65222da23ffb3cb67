@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9ddc02_f7f47438",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T16:59:54Z",
+      "side": 1,
+      "message": "so frequency is based on time, period based on the event?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7120a2a3_031d31f7",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T16:59:54Z",
+      "side": 1,
+      "message": "nit: should not be necessary anymore.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8397f4df_41ea7c12",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T16:59:54Z",
+      "side": 1,
+      "message": "nit: should not be necessary anymore.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
