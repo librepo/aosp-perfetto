@@ -259,6 +259,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2bde928_e8a2f737",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T20:43:54Z",
+      "side": 1,
+      "message": "I-d probably create a chrome_metadata table where we index properties by name \"app-locale\" etc and have separate columns to disambiguate (channel and version).\n\nAs a fallback using the metadta table with dynanmic keys and a prefix per bundle (per channel) could also work, e.g. cr-stable-antivirus-product, cr-canary-physical-memory etc etc.\n\nUp to you, but I\u0027d pick one of those two",
+      "parentUuid": "e5b9f6dc_2c9cd4da",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
