@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b6164a_431040cb",
+        "filename": "protos/perfetto/metrics/chrome/blink_gc_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T19:12:09Z",
+      "side": 1,
+      "message": "Done, note its the sql file not the proto file I moved.",
+      "parentUuid": "4f9d8a22_27c69b23",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9d98b9_f404f09f",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "certainlly, but this sort of cpu view should definitely become a common view since a lot of metrics use cpu time. So then metric authors can go:\n```\nSELECT RUN_METRIC(\u0027chrome/cpu_slice.sql\u0027);\n```\n\nand then access `cpu_slice` table. I\u0027ll wait until our meeting and then we can figureout what we want here.",
       "parentUuid": "0c9d98b9_f404f09f",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa0813b_28373ee6",
+        "filename": "src/trace_processor/metrics/chrome/blink_gc_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T19:12:09Z",
+      "side": 1,
+      "message": "I\u0027ve renamed it but perhaps we shouldn\u0027t be relying on names not colliding, isn\u0027t that what DROP TABLE IF EXISTS is for?",
+      "parentUuid": "43727710_46a8beec",
       "range": {
         "startLine": 60,
         "startChar": 21,

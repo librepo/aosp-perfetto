@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd531590_3a09906a",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T19:12:09Z",
+      "side": 1,
+      "message": "Do we want this restriction?\n\nduration of the event is not the same thing as CPU duration, but TBMv2 ignores the event if the duration of the event is zero. So for validation I added this, but it seems like its an incorrect choice for the metric?",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d32b55_ea89f152",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T19:12:09Z",
+      "side": 1,
+      "message": "This is a table I made in this CL that gets the exact value. I think we need to decide\n\n1) Should we have something like this table?\n     For context I found cases where using cpu_start and cpu_end up above (just using MIN or MAX to remove duplicates) could result in sums exceed 1 ms making the validator sort of pointless if we accepted it.\n     \n     In addition I found that 25 out of 200 runs failed at a 1e-2 precision when using imprecise CPU values which seems quite high. And 1e-1 would remove some of them but the maximum I saw above would not be covered.\n\n2) If we want this what should this table be called? chrome_cpu_slice? or thread_time_slice (since we\u0027re joining on threads name thread_time?)\n\n3) Should this table have a different format than a list of slice IDs to their cpuDurations, should it be an arg (I found it quite hard to add args to either since the tables are constructed so differently so this was the easy way).\n\n\n+dproy@ for number 1, and opinions on 2. And then we can add in Lalitm@ based on our choices.",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
