@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0571ada4_17fd203e",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-09T16:34:38Z",
+      "side": 1,
+      "message": "From TBMv3 point of view, I\u0027d prefer not to use \"json_extract\" in my SQL code. I know the sqlite json functions are part of an optional extension, so I don\u0027t know if we can count on them to be available everywhere (e.g. maybe someday if we want to run metrics as part of chrome and trace processor has to use the chromium version of sqlite). I know we designed the args table do deal with json-looking data like this; does it make sense to put these in the args table? I don\u0027t know what SetDynamicMetadata does but I\u0027m guessing we don\u0027t have to use any json with that, so that sounds fine too.",
+      "parentUuid": "c1429ee5_167cb722",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
