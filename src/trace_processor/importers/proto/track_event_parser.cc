@@ -1330,6 +1330,8 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
           context->storage->InternString("legacy_ipc.line")),
       chrome_host_app_package_name_id_(
           context->storage->InternString("chrome.host_app_package_name")),
+      chrome_crash_trace_id_name_id_(
+          context->storage->InternString("chrome.crash_trace_id")),
       chrome_legacy_ipc_class_ids_{
           {context->storage->InternString("UNSPECIFIED"),
            context->storage->InternString("AUTOMATION"),
@@ -1505,6 +1507,13 @@ UniquePid TrackEventParser::ParseProcessDescriptor(
   if (decoder.has_start_timestamp_ns() && decoder.start_timestamp_ns() > 0) {
     context_->process_tracker->SetStartTsIfUnset(upid,
                                                  decoder.start_timestamp_ns());
+  }
+  if (decoder.has_chrome_crash_trace_id()) {
+    ArgsTracker::BoundInserter process_args =
+        context_->process_tracker->AddArgsTo(upid);
+    process_args.AddArg(
+        chrome_crash_trace_id_name_id_,
+        Variadic::UnsignedInteger(decoder.chrome_crash_trace_id()));
   }
   // TODO(skyostil): Remove parsing for legacy chrome_process_type field.
   if (decoder.has_chrome_process_type()) {
