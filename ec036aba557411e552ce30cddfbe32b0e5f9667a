@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1000be_53a8e00d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-09T19:14:19Z",
+      "side": 1,
+      "message": "What does it mean to have multiple entries? When does it happen? Is it per location? Could you add some comments?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255dc766_34001739",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-09T19:14:19Z",
+      "side": 1,
+      "message": "Can there be spaces in these strings (which would throw split off)",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 46
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
