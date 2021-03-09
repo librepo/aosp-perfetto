@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1429ee5_167cb722",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T12:18:46Z",
+      "side": 1,
+      "message": "out of curiosity, can somebody link a paste/ to see how a metadata dict looks like. I can\u0027t quite tell if these shoudl be:\n1. A property of the process (e.g. args of |process| table entries\n2. Global properties (where |metadata| is fine) (e.g. the OS name/ OS version)\n3. A dedicated chrome_metadata table, and which things shoudl be columns, which should be rows.",
+      "parentUuid": "2b85de44_c959f88a",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
