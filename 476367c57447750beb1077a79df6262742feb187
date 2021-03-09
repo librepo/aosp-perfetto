@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b3c889_e25fe2c2",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-09T10:35:14Z",
+      "side": 1,
+      "message": "We should update this after your two other patches land to the version that they are included in.",
+      "range": {
+        "startLine": 246,
+        "startChar": 38,
+        "endLine": 246,
+        "endChar": 49
+      },
+      "revId": "476367c57447750beb1077a79df6262742feb187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd297df2_1a1ea15c",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-09T10:35:14Z",
+      "side": 1,
+      "message": "maybe: \"Using chrome config only instead.\"\n\nI\u0027m also wondering if we should check if there are any system data sources specified in the traceConfig, and if so, send back an error to the UI and abort (e.g. \"System tracing is not supported by this Chrome version. Choose the \u0027Chrome\u0027 target instead to record a Chrome-only trace.\").",
+      "range": {
+        "startLine": 276,
+        "startChar": 39,
+        "endLine": 277,
+        "endChar": 38
+      },
+      "revId": "476367c57447750beb1077a79df6262742feb187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
