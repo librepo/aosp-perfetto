@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "659b881820c782807261e7c4e649603aef8ee51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65761b40_fc163801",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T17:20:46Z",
+      "side": 1,
+      "message": "Should we have documentation for this somewhere?\n\nMy first question was What other things can I set?\n\nMy second question was which file do I look in for comments?\n\nOnce I found it I asked what is_incremental mean for a counter?\n\nI think we should expand this section or link to the code and comment the code more extensively.",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 26
+      },
+      "revId": "659b881820c782807261e7c4e649603aef8ee51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6f6bcf_5c08bd4f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-09T17:20:46Z",
+      "side": 1,
+      "message": "What about a test of is_incremental?",
+      "revId": "659b881820c782807261e7c4e649603aef8ee51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
