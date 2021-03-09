@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c03d200b_54d1e288",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T11:55:31Z",
+      "side": 1,
+      "message": "uh sorry I missed that part of the conversation.\nWhat\u0027s the deal with the bundles? \nIs it for the case when you have \u003e1 chrome instances (e.g. stable and canary)?\nIf that\u0027s the case, maybe we need a dedicated table so we can both select distinct(chrome_version) , select distinct(key), and so on.\n\nchrome1,chrome2 will cause flakiness for the metrics I fear.",
+      "parentUuid": "d0fdea60_17d2386a",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
