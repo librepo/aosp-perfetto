@@ -283,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "906f808b_3eb21162",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T23:06:32Z",
+      "side": 1,
+      "message": "Hm it would be nice to not have to hardcode assumptions about specific metadata key names here (like \"channel\" etc), since these are all just coming from a loosely typed key:value pair list (which we reconstruct in the Chrometto backend).\n\nFor now I\u0027m just suffixing a count after the first encountered metadata bundle (meaning we\u0027ll see just \"chrome-app-locale\" for 99.9% of traces), but I feel like there should be some more generic way to differentiate between multiple Chrome (or whatever app) instances in the same trace we could use here in the future.",
+      "parentUuid": "a2bde928_e8a2f737",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
@@ -294,6 +318,30 @@
       "writtenOn": "2021-03-08T19:56:43Z",
       "side": 1,
       "message": "mind fixing the indent here and in the following line? (should be two spaces AFAICT)",
+      "range": {
+        "startLine": 53,
+        "startChar": 56,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b42f2d_fe0b04e0",
+        "filename": "src/trace_processor/storage/metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T23:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7422a7f4_658c1e60",
       "range": {
         "startLine": 53,
         "startChar": 56,
