@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47222b9f_c979ee46",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-09T09:36:07Z",
+      "side": 1,
+      "message": "All good points 😊\n\n\u003e It would mean a little additional parsing needed if this is used in TP queries (for metrics, etc). Some parsing would already be needed, so maybe not the end of the world.\n\nRight. For metrics, I think we support json_extract and similar. See e.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/metrics/chrome/chrome_event_metadata.sql;l\u003d34\n\n+Deep also for TBMv3 input.\n\n\u003e If we output actual JSON, it\u0027d be conditional on the TP being compiled with JSON support. Not sure if that\u0027s problematic or not. If not actual JSON, it\u0027d mean much more custom output code (and more work to parse, too).\n\nTrue. I think we can rely on JSON support though. AFAIK the only place where we don\u0027t compile with JSON support is when building in the android tree (for deployment on devices?). Internal builds, UI \u0026 chrome builds have JSON support.\n\n\u003e If we have data from multiple Chrome instances in the same trace, we\u0027d still have no way of knowing which set of trace data is tied to which metadata entry.\n\nThat\u0027s not entirely true -- for Android system traces, the package name in the process title will tell you about the channel of the Chrome app you\u0027re looking at (at least for the browser process, not completely sure about the child processes). So you should be able to match those to some degree, assuming the metadata also contains the channel.",
+      "parentUuid": "e29e9f58_85e27cf2",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
