@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca42dcd_b76d4e67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T17:16:05Z",
+      "side": 1,
+      "message": "LGTM with some final comment",
+      "revId": "6be4f8ced7b634a5c8b48d5d9a480a8ac1dce343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894b2dc6_e14d81c9",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T17:16:05Z",
+      "side": 1,
+      "message": "minor thing, but given the name of the field I\u0027d drop \"state\", adds very little (if you really want to be pedantic and match the name, STATSD_LOGGING_ENABLED/DISABLED/UNSP)",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 21
+      },
+      "revId": "6be4f8ced7b634a5c8b48d5d9a480a8ac1dce343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c7a5c8_e4fdb0d8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-09T17:16:05Z",
+      "side": 1,
+      "message": "for backwards compat (or for anything not using the cmdline client) shouldn\u0027t this be:\n\nif logging \u003d\u003d UNDEFINED -\u003e use exta_guardrails, otherwise use ENABLED/DISABLED",
+      "range": {
+        "startLine": 3094,
+        "startChar": 30,
+        "endLine": 3094,
+        "endChar": 67
+      },
+      "revId": "6be4f8ced7b634a5c8b48d5d9a480a8ac1dce343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
