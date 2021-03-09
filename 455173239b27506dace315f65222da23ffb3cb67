@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39a8db0_a8a2c031",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-09T17:10:52Z",
+      "side": 1,
+      "message": "The comment tries to explain this. The frequency is still a period in \"event counts\", but the actual period is tuned by the kernel itself, to approximate the desired sampling frequency. What part of the comment could I clarify to get this point across better?\n\nIf you want frequency in terms of time, then you should specify a timer as the counting event. This is what you normally expect, so it (SW_CPU_CLOCK) is also the default if you don\u0027t specify an event.\n\nAside: for SW_CPU_CLOCK, that is known to have a static count rate, the kernel converts frequency into a static period.",
+      "parentUuid": "db9ddc02_f7f47438",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7120a2a3_031d31f7",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baf5173_1adaf938",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-09T17:10:52Z",
+      "side": 1,
+      "message": "Right, I\u0027ll start a new follow-up patch with such misc fixups, as to not have to regenerate proto descriptors \u0026 rebase everything.",
+      "parentUuid": "7120a2a3_031d31f7",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8397f4df_41ea7c12",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-09T16:59:54Z",
       "side": 1,
       "message": "nit: should not be necessary anymore.",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001f9576_7f0f9873",
+        "filename": "protos/perfetto/common/perf_events.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-09T17:10:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8397f4df_41ea7c12",
       "range": {
         "startLine": 49,
         "startChar": 6,
