@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c1c094_1d4fdb8c",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1279,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T00:15:05Z",
+      "side": 1,
+      "message": "Not sure if these would\u0027ve actually conflicted in practice (unless there\u0027s events here that don\u0027t have callsite_id?), but merged them to make sure.",
+      "parentUuid": "760cea24_74c7a37f",
+      "range": {
+        "startLine": 1279,
+        "startChar": 22,
+        "endLine": 1279,
+        "endChar": 34
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c364fdb_58111802",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ed9fd47_15a73cd2",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T00:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c364fdb_58111802",
+      "range": {
+        "startLine": 1293,
+        "startChar": 27,
+        "endLine": 1293,
+        "endChar": 32
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21d3e5fe_f1804ea6",
         "filename": "src/trace_processor/export_json.cc",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-08T19:50:13Z",
       "side": 1,
       "message": "That\u0027s because of the ordering - i.e. this parent event being emitted after the child events, right?\n\n(I guess the alternative would be to add them to the front of the events array/list?)",
+      "range": {
+        "startLine": 1293,
+        "startChar": 72,
+        "endLine": 1294,
+        "endChar": 76
+      },
+      "revId": "4bba9c72bad109eeb4879c79b44d3449fb2ba6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34084ebb_bb30fd3f",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1294,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-09T00:15:05Z",
+      "side": 1,
+      "message": "Yep, it just complicates things a little as we only know if we want to emit a merged event or not at the point where we see if there\u0027s another sample and it\u0027s from the same callsite.",
+      "parentUuid": "21d3e5fe_f1804ea6",
       "range": {
         "startLine": 1293,
         "startChar": 72,
