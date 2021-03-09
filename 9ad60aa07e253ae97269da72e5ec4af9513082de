@@ -22,6 +22,30 @@
       },
       "revId": "9ad60aa07e253ae97269da72e5ec4af9513082de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1236c86f_f3f2ca6b",
+        "filename": "src/profiling/perf/event_config_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-09T17:03:54Z",
+      "side": 1,
+      "message": "Should be resolved in one of the successor patches.",
+      "parentUuid": "e6cc0e93_f970ccca",
+      "range": {
+        "startLine": 207,
+        "startChar": 41,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "9ad60aa07e253ae97269da72e5ec4af9513082de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
