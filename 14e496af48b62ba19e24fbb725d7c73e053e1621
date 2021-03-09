@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0fdea60_17d2386a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-09T11:31:51Z",
+      "side": 1,
+      "message": "I\u0027d be happy with that as well, maybe together with a per-bundle prefix like Oystein suggested, e.g.\n\nchrome1-os-name  // from the first bundle\nchrome1-version\n..\nchrome2-os-name  // from the second bundle\n..",
+      "parentUuid": "69298565_b78cdbeb",
+      "range": {
+        "startLine": 491,
+        "startChar": 19,
+        "endLine": 491,
+        "endChar": 36
+      },
+      "revId": "14e496af48b62ba19e24fbb725d7c73e053e1621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7422a7f4_658c1e60",
         "filename": "src/trace_processor/storage/metadata.h",
         "patchSetId": 1
