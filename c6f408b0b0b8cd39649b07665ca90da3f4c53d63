@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ab2064_e517de91",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T17:46:13Z",
+      "side": 1,
+      "message": "I would build some convenience functions\n\nis_counter()\n\nto encapsulate that complexity",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e8511a_abc34065",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T17:46:13Z",
+      "side": 1,
+      "message": "you could define this in the test as freestanding\n\nbool operator\u003d\u003d(const PerfCounter\u0026, const PerfCounter\u0026) const\n\nif you want",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4cf116_a58e8ee1",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T17:46:13Z",
+      "side": 1,
+      "message": "As said in PerfCounter, this would read nicer as timebase.is_counter()",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 58
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

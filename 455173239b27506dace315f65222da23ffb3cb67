@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e7a41e_97ecdce7",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-09T17:46:13Z",
+      "side": 0,
+      "message": "Mention that this is now in the defaults.",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 680,
+        "endChar": 78
+      },
+      "revId": "455173239b27506dace315f65222da23ffb3cb67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
