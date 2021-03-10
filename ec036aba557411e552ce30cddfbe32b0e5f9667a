@@ -117,6 +117,30 @@
       },
       "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f511e365_4b93f918",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T13:34:12Z",
+      "side": 1,
+      "message": "good idea, updated (also fixed the bug where I extracted the value for status for other fields)",
+      "parentUuid": "b03889ad_0c2ee828",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 46
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
