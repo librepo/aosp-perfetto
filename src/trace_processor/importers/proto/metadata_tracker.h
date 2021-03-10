@@ -41,6 +41,10 @@ class MetadataTracker {
   // Returns the id of the new entry.
   MetadataId AppendMetadata(metadata::KeyId key, Variadic value);
 
+  // Sets a metadata entry using any interned string as key.
+  // Returns the id of the new entry.
+  MetadataId SetDynamicMetadata(StringId key, Variadic value);
+
   // Reads back a set metadata value.
   // For use in tests only.
   SqlValue GetMetadataForTesting(metadata::KeyId key);
