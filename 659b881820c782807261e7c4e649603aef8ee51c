@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72e30a7_7c4a7d89",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-10T11:13:49Z",
+      "side": 1,
+      "message": "Good point. I don\u0027t think we should try to make this bit of documentation exhaustive, because that doesn\u0027t really fit into the prose style here and will quickly get out of sync with the code. I\u0027ve now instead linked to counter_track.proto here (and elsewhere) to serve as the source of truth.\n\nI also checked that is_incremental() documented well there.",
+      "parentUuid": "65761b40_fc163801",
+      "range": {
+        "startLine": 511,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 26
+      },
+      "revId": "659b881820c782807261e7c4e649603aef8ee51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6f6bcf_5c08bd4f",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-09T17:20:46Z",
       "side": 1,
       "message": "What about a test of is_incremental?",
+      "revId": "659b881820c782807261e7c4e649603aef8ee51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd3550d_c3bc1f07",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3588,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-10T11:13:49Z",
+      "side": 1,
+      "message": "Done. (It really only tests the track descriptor serialization part since we don\u0027t have anything here that interacts with is_incremental otherwise.)",
+      "parentUuid": "9e6f6bcf_5c08bd4f",
       "revId": "659b881820c782807261e7c4e649603aef8ee51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
