@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de656a5f_9553d2dc",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-10T16:49:42Z",
+      "side": 1,
+      "message": "I usually do\n\nstatic const std::string kInstance \u003d\n    std::string() + ::aidl::android::hardware::power::stats::IPowerStats::descriptor + \"/default\";\n\n\nYou\u0027ll see similar code throughout android like that\n\nCan then do\ng_svc \u003d ::aidl::android::hardware::power::stats::IPowerStats::fromBinder(\n            ::ndk::SpAIBinder(AServiceManager_getService(kInstance.c_str())));",
+      "parentUuid": "c4c7b39a_7d688798",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "955da36c_9165c159",
         "filename": "src/android_internal/power_stats_aidl.h",
         "patchSetId": 3
