@@ -94,6 +94,7 @@ WHERE slice.name IN (
   'inflate')
   OR slice.name LIKE 'performResume:%'
   OR slice.name LIKE 'performCreate:%'
+  OR slice.name LIKE 'location=% status=% filter=% reason=%'
 GROUP BY 1, 2;
 
 DROP TABLE IF EXISTS report_fully_drawn_per_launch;
@@ -294,6 +295,16 @@ SELECT
       ))
       FROM report_fully_drawn_per_launch r
       WHERE r.launch_id = launches.id
+    ),
+    'optimization_status',(
+      SELECT RepeatedField(AndroidStartupMetric_OptimizationStatus(
+        'location', SUBSTR(STR_SPLIT(name, ' ', 0), LENGTH("location=") + 1),
+        'odex_status', SUBSTR(STR_SPLIT(name, ' ', 1), LENGTH("status=") + 1),
+        'compilation_filter', SUBSTR(STR_SPLIT(name, ' ', 1), LENGTH("filter=") + 1),
+        'compilation_reason', SUBSTR(STR_SPLIT(name, ' ', 1), LENGTH("reason=") + 1)
+      ))
+      FROM main_process_slice s
+      WHERE name LIKE 'location=% status=% filter=% reason=%'
     )
   ) as startup
 FROM launches;

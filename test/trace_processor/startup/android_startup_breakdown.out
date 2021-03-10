@@ -54,6 +54,18 @@ android_startup {
         dur_ms: 8.3e-05
       }
     }
+    optimization_status {
+      odex_status: "up-to-date"
+      compilation_filter: "up-to-date"
+      compilation_reason: "up-to-date"
+      location: "/system/framework/oat/arm/com.android.location.provider.odex"
+    }
+    optimization_status {
+      odex_status: "io-error-no-oat"
+      compilation_filter: "io-error-no-oat"
+      compilation_reason: "io-error-no-oat"
+      location: "error"
+    }
     activity_hosting_process_count: 1
   }
 }
