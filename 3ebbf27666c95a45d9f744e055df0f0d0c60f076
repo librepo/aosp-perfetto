@@ -16,6 +16,29 @@
       "message": "thanks",
       "revId": "3ebbf27666c95a45d9f744e055df0f0d0c60f076",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b86a69a_e3726b29",
+        "filename": "protos/perfetto/trace/track_event/process_descriptor.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T08:17:13Z",
+      "side": 1,
+      "message": "We should move this into ChromeProcessDescriptor. Let\u0027s do that before we start writing to this field from Chrome, so we can just get rid of it here and reuse the field ID later.",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "3ebbf27666c95a45d9f744e055df0f0d0c60f076",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
