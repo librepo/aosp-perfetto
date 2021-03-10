@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7778b925_6456e288",
+        "filename": "test/trace_processor/startup/android_startup_breakdown.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-10T13:37:15Z",
+      "side": 1,
+      "message": "Do we need to repeat this token?",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "758d41058f2af20708d1548eb82efda611cba294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
