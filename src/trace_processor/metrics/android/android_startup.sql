@@ -66,24 +66,34 @@ SELECT launch_id, state, SUM(dur) AS dur
 FROM main_thread_state
 GROUP BY 1, 2;
 
+DROP TABLE IF EXISTS slices_per_launch;
+CREATE TABLE slices_per_launch AS
+SELECT
+  launches.id AS launch_id,
+  slice.dur AS dur,
+  slice.name AS name,
+  slice.ts as ts
+FROM launches
+JOIN launch_processes ON(launches.id = launch_processes.launch_id)
+JOIN thread USING(upid)
+JOIN thread_track USING(utid)
+JOIN slice ON(
+  slice.track_id = thread_track.id AND
+  slice.ts BETWEEN launches.ts AND launches.ts_end
+);
+
 -- Tracks all slices for the main process threads
 DROP TABLE IF EXISTS main_process_slice;
 CREATE TABLE main_process_slice AS
 SELECT
-  launches.id AS launch_id,
-  slice.name AS name,
+  launch_id,
+  name,
   AndroidStartupMetric_Slice(
-    'dur_ns', SUM(slice.dur),
-    'dur_ms', SUM(slice.dur) / 1e6
+    'dur_ns', SUM(dur),
+    'dur_ms', SUM(dur) / 1e6
   ) AS slice_proto
-FROM launches
-JOIN launch_processes ON (launches.id = launch_processes.launch_id)
-JOIN thread ON (launch_processes.upid = thread.upid)
-JOIN thread_track USING (utid)
-JOIN slice ON (
-  slice.track_id = thread_track.id
-  AND slice.ts BETWEEN launches.ts AND launches.ts + launches.dur)
-WHERE slice.name IN (
+FROM slices_per_launch
+WHERE name IN (
   'PostFork',
   'ActivityThreadMain',
   'bindApplication',
@@ -92,8 +102,8 @@ WHERE slice.name IN (
   'activityResume',
   'Choreographer#doFrame',
   'inflate')
-  OR slice.name LIKE 'performResume:%'
-  OR slice.name LIKE 'performCreate:%'
+  OR name LIKE 'performResume:%'
+  OR name LIKE 'performCreate:%'
 GROUP BY 1, 2;
 
 DROP TABLE IF EXISTS report_fully_drawn_per_launch;
@@ -294,6 +304,17 @@ SELECT
       ))
       FROM report_fully_drawn_per_launch r
       WHERE r.launch_id = launches.id
+    ),
+    'attribution', (
+      SELECT NULL_IF_EMPTY(AndroidStartupMetric_AttributionMetrics(
+        'total_dex_open_duration', (
+          SELECT NULL_IF_EMPTY(AndroidStartupMetric_Slice(
+            'dur_ns', SUM(dur),
+            'dur_ms', SUM(dur) / 1e6))
+          FROM slices_per_launch s
+          WHERE s.launch_id = launches.id AND name = 'OpenDexFilesFromOat'
+        )
+      ))
     )
   ) as startup
 FROM launches;
