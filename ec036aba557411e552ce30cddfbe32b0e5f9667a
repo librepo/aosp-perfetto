@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "407ae185_984b8e2d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T13:09:15Z",
+      "side": 1,
+      "message": "There are multiple odex profiles getting loaded, but also loading a profile might fail (e.g. after OS update) and we would fall back to another one\n\nhttps://screenshot.googleplex.com/AZWQXXBoatH6QBa\n\nhttps://source.corp.google.com/android/art/runtime/oat_file_assistant.cc;l\u003d1038?q\u003dboot-image-more-recent%20p:android\u0026ct\u003dos\n\nAdded comments",
+      "parentUuid": "3c1000be_53a8e00d",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 31
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255dc766_34001739",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-09T19:14:19Z",
       "side": 1,
       "message": "Can there be spaces in these strings (which would throw split off)",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 46
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aab17eb_844302a4",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T13:09:15Z",
+      "side": 1,
+      "message": "AFAIK status, filter, and reason are always lowercase with dashes. The path in location does not seem to contain spaces either",
+      "parentUuid": "255dc766_34001739",
       "range": {
         "startLine": 298,
         "startChar": 37,
