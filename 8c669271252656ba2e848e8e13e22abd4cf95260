@@ -16,6 +16,86 @@
       "message": "PTAL thanks!",
       "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932eee5e_8b899991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T16:36:09Z",
+      "side": 1,
+      "message": "This seems reasonable, but it adds to the manual JSON parser, so most likely we\u0027ll find a bug later 😊",
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91181e79_a4fd98cb",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T16:36:09Z",
+      "side": 1,
+      "message": "nit since you\u0027re here already: // PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)\n\n(I\u0027d also match the empty line before the #endif with an empty line after the #if, but I\u0027ll leave that up to you.)",
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb81569_1f297a35",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T16:36:09Z",
+      "side": 1,
+      "message": "drive-by: what\u0027s this variable used for? :P",
+      "range": {
+        "startLine": 196,
+        "startChar": 15,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed0b28d_e85c3705",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T16:36:09Z",
+      "side": 1,
+      "message": "can we have one test with whitespaces and a comma as well, particularly with whitespace before the comma?",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
