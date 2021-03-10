@@ -94,7 +94,12 @@ message AndroidStartupMetric {
     optional Slice slice = 3;
   }
 
-  // Next id: 12
+  message AttributionMetrics {
+    // The total time spent on opening dex files.
+    optional Slice total_dex_open_duration = 1;
+  }
+
+  // Next id: 13
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
     optional uint32 startup_id = 1;
@@ -123,6 +128,8 @@ message AndroidStartupMetric {
     optional AndroidProcessMetadata process = 7;
 
     optional HscMetrics hsc = 8;
+
+    optional AttributionMetrics attribution = 12;
 
     // The time taken in the startup from intent recieved to the start time
     // of the reportFullyDrawn slice. This should be longer than the time to

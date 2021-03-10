@@ -72,6 +72,7 @@ CREATE TABLE main_process_slice AS
 SELECT
   launches.id AS launch_id,
   slice.name AS name,
+  sum(slice.dur) AS dur,
   AndroidStartupMetric_Slice(
     'dur_ns', SUM(slice.dur),
     'dur_ms', SUM(slice.dur) / 1e6
@@ -91,7 +92,8 @@ WHERE slice.name IN (
   'activityRestart',
   'activityResume',
   'Choreographer#doFrame',
-  'inflate')
+  'inflate',
+  'OpenDexFilesFromOat')
   OR slice.name LIKE 'performResume:%'
   OR slice.name LIKE 'performCreate:%'
 GROUP BY 1, 2;
@@ -294,6 +296,15 @@ SELECT
       ))
       FROM report_fully_drawn_per_launch r
       WHERE r.launch_id = launches.id
+    ),
+    'attribution', (
+      SELECT NULL_IF_EMPTY(AndroidStartupMetric_AttributionMetrics(
+        'total_dex_open_duration', (
+          SELECT slice_proto
+          FROM main_process_slice s
+          WHERE s.launch_id = launches.id AND name = 'OpenDexFilesFromOat'
+        )
+      ))
     )
   ) as startup
 FROM launches;
