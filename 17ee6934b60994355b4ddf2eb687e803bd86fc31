@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "17ee6934b60994355b4ddf2eb687e803bd86fc31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d2d6ba_e115affe",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T11:30:01Z",
+      "side": 1,
+      "message": "Does this not just silently hide the issue rather than fixing it? Do we end up with negative ts correctly in the tables?",
+      "range": {
+        "startLine": 156,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "17ee6934b60994355b4ddf2eb687e803bd86fc31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
