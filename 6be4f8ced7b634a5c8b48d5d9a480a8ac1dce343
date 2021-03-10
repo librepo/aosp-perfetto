@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75544b78_3c44d301",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T01:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894b2dc6_e14d81c9",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 21
+      },
+      "revId": "6be4f8ced7b634a5c8b48d5d9a480a8ac1dce343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c7a5c8_e4fdb0d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-09T17:16:05Z",
       "side": 1,
       "message": "for backwards compat (or for anything not using the cmdline client) shouldn\u0027t this be:\n\nif logging \u003d\u003d UNDEFINED -\u003e use exta_guardrails, otherwise use ENABLED/DISABLED",
+      "range": {
+        "startLine": 3094,
+        "startChar": 30,
+        "endLine": 3094,
+        "endChar": 67
+      },
+      "revId": "6be4f8ced7b634a5c8b48d5d9a480a8ac1dce343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b5624f_d021e3a2",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3094,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T01:45:24Z",
+      "side": 1,
+      "message": "Great catch. Totally forgot about backward compat situation.\n\nDone.",
+      "parentUuid": "76c7a5c8_e4fdb0d8",
       "range": {
         "startLine": 3094,
         "startChar": 30,
