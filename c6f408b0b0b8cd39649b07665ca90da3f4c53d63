@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7add9a_17e80d45",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T13:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ab2064_e517de91",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e8511a_abc34065",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6a2a18_e276ce94",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T13:42:50Z",
+      "side": 1,
+      "message": "Ack. Looks like the operator became unnecessary along the way, deleted.",
+      "parentUuid": "71e8511a_abc34065",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4cf116_a58e8ee1",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-09T17:46:13Z",
       "side": 1,
       "message": "As said in PerfCounter, this would read nicer as timebase.is_counter()",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 58
+      },
+      "revId": "c6f408b0b0b8cd39649b07665ca90da3f4c53d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab07a4e_f00a53ed",
+        "filename": "src/profiling/perf/perf_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T13:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee4cf116_a58e8ee1",
       "range": {
         "startLine": 118,
         "startChar": 6,
