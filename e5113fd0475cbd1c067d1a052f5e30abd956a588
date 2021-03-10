@@ -87,6 +87,24 @@
       "parentUuid": "d9f7f10e_8e9abb20",
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7cd3ba2_887e6ab0",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-10T11:24:01Z",
+      "side": 1,
+      "message": "+lalitm@ since it sounds like we might want to do something like this.\n\nLalit this was the fastest way (to just prototype the issue). Is this a reasonable solution (not added as args as discussed because it was very complex to do so counters are done before we insert/know the slice so we\u0027d need to do a larger refactor and I just wanted to see if this would work).\n\nSo the question for you is, do you think this table outputted after we\u0027re done all slices make sense? Or should it be a dynamic table? Or should I do the refactor work to get the args set up?\n\nAnd finally feel free to chime in on the name question (2) and the info we\u0027d want to expose (3).",
+      "parentUuid": "e3def149_b265af07",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
