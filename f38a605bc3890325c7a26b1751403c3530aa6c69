@@ -336,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0e84098_76ecc40f",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-10T19:41:46Z",
+      "side": 1,
+      "message": "and regarding how long it can block, as far as I know indefinitely.",
+      "parentUuid": "5bb357a9_c121b4ac",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e15deda1_47f8eb15",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
