@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e48f49a_3b3d5676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T11:18:04Z",
+      "side": 1,
+      "message": "LG with some final small comments",
+      "revId": "2d83202ea089b5e71fcb388593eb732c5a6417ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ad8f79_2c4d20a3",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T11:18:04Z",
+      "side": 1,
+      "message": "minor bikeshedding, but feel free to ignore, \"cr-\" keeps key column in the UI \"info\" page narrower and is also easier to type in queries (also seems a common prefix used elsewhere for chromium)",
+      "range": {
+        "startLine": 516,
+        "startChar": 27,
+        "endLine": 516,
+        "endChar": 33
+      },
+      "revId": "2d83202ea089b5e71fcb388593eb732c5a6417ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b03758d_11280664",
+        "filename": "src/trace_processor/storage/metadata.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T11:18:04Z",
+      "side": 1,
+      "message": "this is unnecessary now?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 76
+      },
+      "revId": "2d83202ea089b5e71fcb388593eb732c5a6417ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
