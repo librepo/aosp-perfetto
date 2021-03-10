@@ -39,6 +39,30 @@
       },
       "revId": "17ee6934b60994355b4ddf2eb687e803bd86fc31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e6251d_c3d80936",
+        "filename": "src/trace_processor/importers/common/slice_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1272943
+      },
+      "writtenOn": "2021-03-10T22:40:57Z",
+      "side": 1,
+      "message": "Seems to just work:\n\n~/s/perfetto (fix-neg|✔) $ cat ~/Desktop/traces/neg_timestamps.json\n{\n  \"displayTimeUnit\":\"ns\",\n  \"traceEvents\":[\n  {\n    \"name\": \"process_name\",\n    \"pid\": 1,\n    \"ph\": \"M\",\n    \"args\": {\n      \"name\": \"hello\"\n    }\n  },\n  {\n    \"name\": \"a\",\n    \"pid\": 1,\n    \"tid\": 1,\n    \"ph\": \"B\",\n    \"ts\": -1000\n  },\n  {\n    \"name\": \"a\",\n    \"pid\": 1,\n    \"tid\": 1,\n    \"ph\": \"E\",\n    \"ts\": -500\n  },\n  {\n    \"name\": \"b\",\n    \"pid\": 1,\n    \"tid\": 1,\n    \"ph\": \"B\",\n    \"ts\": 500\n  },\n  {\n    \"name\": \"b\",\n    \"pid\": 1,\n    \"tid\": 1,\n    \"ph\": \"E\",\n    \"ts\": 1000\n  }\n]\n}\n~/s/perfetto (fix-neg|✔) $ ninja -C out/r trace_processor_shell; and out/r/trace_processor_shell ~/Desktop/traces/neg_timestamps.json\nninja: Entering directory `out/r\u0027\nninja: no work to do.\n[703.310] processor_shell.cc:1072 Trace loaded: 0.00 MB (1.2 MB/s)\n\u003e select name, ts, dur from slice\nname                 ts                   dur\n-------------------- -------------------- --------------------\na                                   -1000                  500\nb                                     500                  500\n\nQuery executed in 0.214 ms\n\n\u003e\n~/s/perfetto (fix-neg|✔) $\n\nOn the bug I had forget we changed everything to int64_t",
+      "parentUuid": "44d2d6ba_e115affe",
+      "range": {
+        "startLine": 156,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 0
+      },
+      "revId": "17ee6934b60994355b4ddf2eb687e803bd86fc31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
