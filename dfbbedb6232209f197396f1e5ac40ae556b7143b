@@ -16,6 +16,92 @@
       "message": "Thanks!",
       "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f953241_d002b34d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T12:12:10Z",
+      "side": 1,
+      "message": "lgtm as well 😊",
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc85b23_bac8df25",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T12:12:10Z",
+      "side": 1,
+      "message": "Ah, this is because the name of a counter is really part of the track and not the counter event itself right? (might be worth a more specific comment)\n\nI do wonder if we would ever want to hide some of the counters depending on their categories in the UI. Should the category be part of the track descriptor? Technically that probably would not be straight-forward to realize?",
+      "range": {
+        "startLine": 686,
+        "startChar": 52,
+        "endLine": 686,
+        "endChar": 64
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f10c3bd_6b1bb2a4",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T12:12:10Z",
+      "side": 1,
+      "message": "qq: Can you already use this as a user of the SDK (are you told when incremental state resets)? If not, should we add a comment here (or remove it / move it to private for now)?",
+      "range": {
+        "startLine": 225,
+        "startChar": 25,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d8c519_20ec497e",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-10T12:12:10Z",
+      "side": 1,
+      "message": "Parsing support in TP will follow? 😊",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
