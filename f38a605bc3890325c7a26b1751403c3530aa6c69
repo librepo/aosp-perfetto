@@ -288,6 +288,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bb357a9_c121b4ac",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-10T19:26:10Z",
+      "side": 1,
+      "message": "AServiceManager_getService will return the binder if the service is available and will not wait until it is available.\n\nSo I suppose the downside is you may return false in GetEnergyConsumed() until the service is available.\n\nI think as long as you\u0027re not re-getting the service every call to GetEnergyConsumed you should be good to go.",
+      "parentUuid": "8645e01f_da8fa350",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15deda1_47f8eb15",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-10T19:26:10Z",
+      "side": 1,
+      "message": "Should add a check\nif (status.getStatus() \u003d\u003d STATUS_DEAD_OBJECT) {\n    g_svc \u003d nullptr;\n}\n\nor something similar.\n\nThis indicates that the service died and would need to be re-acquired.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "955da36c_9165c159",
         "filename": "src/android_internal/power_stats_aidl.h",
         "patchSetId": 3
