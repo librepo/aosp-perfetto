@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "babb1b69_f5ee11f4",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-10T18:11:06Z",
+      "side": 1,
+      "message": "Sure, done.\n\nI\u0027ve thought about it, but decided I don\u0027t have a preference towards either option - on one hand, yes, we do have a few durations there already, but on the other hand, we have some durations outside of it as well (e.g. fully drawn and hsc).",
+      "parentUuid": "292e659b_96c84586",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 47
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4375480d_d06b6ec1",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-10T18:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541b45ae_096f5e74",
+      "range": {
+        "startLine": 755,
+        "startChar": 19,
+        "endLine": 755,
+        "endChar": 42
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c698261_1107e998",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-10T17:25:18Z",
       "side": 1,
       "message": "Seems that this slice name will also contain a path - https://screenshot.googleplex.com/9VffqzwJo7AVz2T\n\nhttps://source.corp.google.com/android/art/runtime/oat_file_manager.cc;l\u003d230?q\u003dOpenDexFilesFromOat%20p:android$",
+      "range": {
+        "startLine": 315,
+        "startChar": 53,
+        "endLine": 315,
+        "endChar": 74
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cec3f8_82d04279",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-10T18:11:06Z",
+      "side": 1,
+      "message": "Well, that\u0027s new\nhttps://screenshot.googleplex.com/7yUWRFYApWYD7to\nThanks, updated",
+      "parentUuid": "3c698261_1107e998",
       "range": {
         "startLine": 315,
         "startChar": 53,
