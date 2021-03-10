@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61344cfa_b571b3bd",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T18:28:39Z",
+      "side": 1,
+      "message": "but the API that takes it (getService) expects a c_string, so you end up wasting CPU cycles  to build and destroy a std::string on the heap for no reason.\nsprintf is strictly less code (binary size) and cpu cycles (less allocator churn)",
+      "parentUuid": "de656a5f_9553d2dc",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3f7b043_27f36a8a",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
@@ -204,6 +228,30 @@
       "writtenOn": "2021-03-10T17:01:55Z",
       "side": 1,
       "message": "This will wait until the service is available. which is okay but just be aware that this could potentially block.\n\nIf you decide it would be better to return quickly but potentially fail, consider AServiceManager_getService",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8645e01f_da8fa350",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T18:28:39Z",
+      "side": 1,
+      "message": "uh good catch. for how long can this blck? Seems worrying.\nThis can end up blocking other tracing data sources.\nCan we switch to AServiceManager_getService ? what\u0027s the downside?",
+      "parentUuid": "c3f7b043_27f36a8a",
       "range": {
         "startLine": 50,
         "startChar": 27,
