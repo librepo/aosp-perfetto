@@ -97,36 +97,69 @@ class MetricErrors implements m.ClassComponent {
 
 class TraceMetadata implements m.ClassComponent {
   private queryDispatched = false;
-  private readonly QUERY_ID = 'info_metadata';
+  private readonly QUERY_ID_PREFIX = 'info_metadata_';
+  // TODO: Consider using attributes instead?
+  private filter = '';
+  private dispatchedFilter = '';
+  private hasMetadata = false;
+
+  createQueryId() {
+    // TODO: Do we need to careful if |this.filter| contains odd characters?
+    return this.QUERY_ID_PREFIX + this.filter;
+  }
+
+  filterConstraints() {
+    if (this.filter.trim() === '') return '1=1';
+    // TODO: Validate |this.filter| input.
+    return `name LIKE '%${this.filter}%'`;
+  }
 
   view() {
-    if (!this.queryDispatched) {
+    // TODO: Generalize this concept across the other info lists.
+    const queryId = this.createQueryId();
+    if (!this.queryDispatched || this.dispatchedFilter !== this.filter) {
       this.queryDispatched = true;
+      this.dispatchedFilter = this.filter;
       globals.dispatch(Actions.executeQuery({
         engineId: '0',
-        queryId: this.QUERY_ID,
+        queryId,
         query: `select name, ifnull(str_value, cast(int_value as text)) as value
-                from metadata order by name`,
+                from metadata
+                where ${this.filterConstraints()}
+                order by name`,
       }));
     }
 
-    const resp = globals.queryResults.get(this.QUERY_ID) as QueryResponse;
-    if (resp === undefined || resp.totalRowCount === 0) {
+    const resp = globals.queryResults.get(queryId) as QueryResponse;
+    if (!this.hasMetadata && (resp === undefined || resp.totalRowCount === 0)) {
       return m('');
     }
+    // If we ever reach this point, there was at least some data available.
+    this.hasMetadata = true;
 
     const tableRows = [];
-    for (const row of resp.rows) {
-      tableRows.push(m(
-          'tr',
-          m('td', `${row.name}`),
-          m('td', `${row.value}`),
-          ));
+    if (resp !== undefined) {
+      for (const row of resp.rows) {
+        tableRows.push(m(
+            'tr',
+            m('td', `${row.name}`),
+            m('td', `${row.value}`),
+            ));
+      }
     }
 
     return m(
         'section',
         m('h2', 'System info and metadata'),
+        // TODO: Style this element.
+        m('input[type=text][placeholder=Filter...]', {
+          oninput: (e: Event) => {
+            const target = (e.target as HTMLInputElement);
+            this.filter = target.value;
+            // TODO: This is a hack to refresh the current page and redraw.
+            globals.rafScheduler.scheduleFullRedraw();
+          }
+        }),
         m(
             'table',
             m('thead', m('tr', m('td', 'Name'), m('td', 'Value'))),
