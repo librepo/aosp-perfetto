@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541b45ae_096f5e74",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T17:25:18Z",
+      "side": 1,
+      "message": "nit: maybe time_dex_open to be consistent with the other fields?",
+      "range": {
+        "startLine": 755,
+        "startChar": 19,
+        "endLine": 755,
+        "endChar": 42
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292e659b_96c84586",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T17:25:18Z",
+      "side": 1,
+      "message": "maybe let\u0027s add that next to the other timings in ToFirstFrame? it already contains quite a few  time_* fields",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 47
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c698261_1107e998",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T17:25:18Z",
+      "side": 1,
+      "message": "Seems that this slice name will also contain a path - https://screenshot.googleplex.com/9VffqzwJo7AVz2T\n\nhttps://source.corp.google.com/android/art/runtime/oat_file_manager.cc;l\u003d230?q\u003dOpenDexFilesFromOat%20p:android$",
+      "range": {
+        "startLine": 315,
+        "startChar": 53,
+        "endLine": 315,
+        "endChar": 74
+      },
+      "revId": "3e6f15f4377814a12d13c9944b81039807b1736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

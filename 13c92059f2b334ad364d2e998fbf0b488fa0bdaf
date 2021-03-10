@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691aac24_b674d13a",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-10T17:25:18Z",
+      "side": 1,
+      "message": "nit: not used",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 24
+      },
+      "revId": "13c92059f2b334ad364d2e998fbf0b488fa0bdaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
