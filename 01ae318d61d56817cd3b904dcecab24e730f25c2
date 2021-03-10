@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b870cd_a9a21fc7",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T14:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "174e9bc1_8b167680",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 61
+      },
+      "revId": "01ae318d61d56817cd3b904dcecab24e730f25c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e09a6c3_154fe578",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-10T01:17:37Z",
       "side": 1,
       "message": "nit: either this should be an unordered map or, if the indices are dense, just a vector.",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 12
+      },
+      "revId": "01ae318d61d56817cd3b904dcecab24e730f25c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4fc7650_57f8671d",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T14:29:47Z",
+      "side": 1,
+      "message": "Done. Maps not guaranteed to be dense - sequence ids are global, and not all CPUs might emit samples in a given trace.",
+      "parentUuid": "3e09a6c3_154fe578",
       "range": {
         "startLine": 64,
         "startChar": 9,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ceed36_185b6dd6",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T14:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7761e579_9126154a",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 47
+      },
+      "revId": "01ae318d61d56817cd3b904dcecab24e730f25c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec099a0_28dafdf2",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-10T01:17:37Z",
       "side": 1,
       "message": "To avoid including this in chrome\u0027s build rules, you should make this a Destructible similar to the fields below.",
+      "range": {
+        "startLine": 79,
+        "startChar": 59,
+        "endLine": 81,
+        "endChar": 0
+      },
+      "revId": "01ae318d61d56817cd3b904dcecab24e730f25c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "010ffe96_a178109c",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-03-10T14:29:47Z",
+      "side": 1,
+      "message": "Per chat, this is used by ProfileModule, which is a default module (and contains the chrome stack sampling parsing). So the tracker should always be present as well.",
+      "parentUuid": "6ec099a0_28dafdf2",
       "range": {
         "startLine": 79,
         "startChar": 59,
