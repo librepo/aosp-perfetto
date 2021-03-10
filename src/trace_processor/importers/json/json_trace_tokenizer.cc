@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-
 #include "src/trace_processor/importers/json/json_trace_tokenizer.h"
 
 #include <memory>
@@ -27,6 +26,7 @@
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/trace_sorter.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -101,6 +101,7 @@ ReadStringRes ReadOneJsonString(const char* start,
   }
   return ReadStringRes::kNeedsMoreData;
 }
+
 #endif
 
 }  // namespace
@@ -108,7 +109,7 @@ ReadStringRes ReadOneJsonString(const char* start,
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
 ReadDictRes ReadOneJsonDict(const char* start,
                             const char* end,
-                            Json::Value* value,
+                            base::StringView* value,
                             const char** next) {
   int braces = 0;
   int square_brackets = 0;
@@ -142,12 +143,7 @@ ReadDictRes ReadOneJsonDict(const char* start,
       if (--braces > 0)
         continue;
       size_t len = static_cast<size_t>((s + 1) - dict_begin);
-      auto opt_value = json::ParseJsonString(base::StringView(dict_begin, len));
-      if (!opt_value) {
-        PERFETTO_ELOG("Error while parsing JSON string during tokenization");
-        return ReadDictRes::kFatalError;
-      }
-      *value = std::move(*opt_value);
+      *value = base::StringView(dict_begin, len);
       *next = s + 1;
       return ReadDictRes::kFoundDict;
     }
@@ -232,6 +228,101 @@ ReadKeyRes ReadOneJsonKey(const char* start,
     }
   }
   return ReadKeyRes::kNeedsMoreData;
+}
+
+util::Status ExtractValueForJsonKey(base::StringView dict,
+                                    const std::string& key,
+                                    base::Optional<std::string>* value) {
+  PERFETTO_DCHECK(dict.size() >= 2);
+
+  const char* start = dict.data();
+  const char* end = dict.data() + dict.size();
+
+  enum ExtractValueState {
+    kBeforeDict,
+    kInsideDict,
+    kAfterDict,
+  };
+
+  ExtractValueState state = kBeforeDict;
+  for (const char* s = start; s < end;) {
+    if (isspace(*s)) {
+      ++s;
+      continue;
+    }
+
+    if (state == kBeforeDict) {
+      if (*s == '{') {
+        ++s;
+        state = kInsideDict;
+        continue;
+      }
+      return util::ErrStatus("Unexpected character before JSON dict");
+    }
+
+    if (state == kAfterDict)
+      return util::ErrStatus("Unexpected character after JSON dict");
+
+    PERFETTO_DCHECK(state == kInsideDict);
+
+    if (*s == '}') {
+      ++s;
+      state = kAfterDict;
+      continue;
+    }
+
+    std::string current_key;
+    auto res = ReadOneJsonKey(s, end, &current_key, &s);
+    if (res == ReadKeyRes::kEndOfDictionary)
+      break;
+
+    if (res == ReadKeyRes::kFatalError)
+      return util::ErrStatus("Encountered fatal error while parsing JSON");
+
+    if (res == ReadKeyRes::kNeedsMoreData)
+      return util::ErrStatus("Encountered unexpected partial JSON dictionary");
+
+    PERFETTO_DCHECK(res == ReadKeyRes::kFoundKey);
+    PERFETTO_DCHECK(s < end);
+
+    if (*s == '[')
+      return util::ErrStatus("JSON dictionary with array not supported");
+
+    std::string value_str;
+    if (*s == '{') {
+      base::StringView dict_str;
+      ReadDictRes dict_res = ReadOneJsonDict(s, end, &dict_str, &s);
+      if (dict_res == ReadDictRes::kNeedsMoreData ||
+          dict_res == ReadDictRes::kEndOfArray ||
+          dict_res == ReadDictRes::kEndOfTrace) {
+        return util::ErrStatus("Error while parsing JSON dictionary");
+      }
+      value_str = dict_str.ToStdString();
+    } else if (*s == '"') {
+      auto str_res = ReadOneJsonString(s + 1, end, &value_str, &s);
+      if (str_res == ReadStringRes::kNeedsMoreData ||
+          str_res == ReadStringRes::kFatalError) {
+        return util::ErrStatus("Error while parsing JSON string");
+      }
+    } else {
+      const char* value_start = s;
+      const char* value_end = end;
+      for (; s < end; ++s) {
+        if (*s == ',' || isspace(*s) || *s == '}') {
+          value_end = s;
+          break;
+        }
+      }
+      value_str = std::string(value_start, value_end);
+    }
+
+    if (key == current_key) {
+      *value = value_str;
+      return util::OkStatus();
+    }
+  }
+  *value = base::nullopt;
+  return util::OkStatus();
 }
 
 ReadSystemLineRes ReadOneSystemTraceLine(const char* start,
@@ -437,9 +528,9 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
             "Failed to parse: illegal JSON format when parsing metadata");
       }
 
-      auto value = std::unique_ptr<Json::Value>(new Json::Value());
-      const auto res = ReadOneJsonDict(next, end, value.get(), &next);
-      if (res == ReadDictRes::kFatalError || res == ReadDictRes::kEndOfArray)
+      base::StringView unparsed;
+      const auto res = ReadOneJsonDict(next, end, &unparsed, &next);
+      if (res == ReadDictRes::kEndOfArray)
         return util::ErrStatus("Encountered fatal error while parsing JSON");
       if (res == ReadDictRes::kEndOfTrace ||
           res == ReadDictRes::kNeedsMoreData) {
@@ -452,10 +543,8 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
     }
     case TracePosition::kTraceEventsArray: {
       while (next < end) {
-        auto value = std::unique_ptr<Json::Value>(new Json::Value());
-        const auto res = ReadOneJsonDict(next, end, value.get(), &next);
-        if (res == ReadDictRes::kFatalError)
-          return util::ErrStatus("Encountered fatal error while parsing JSON");
+        base::StringView unparsed;
+        const auto res = ReadOneJsonDict(next, end, &unparsed, &next);
         if (res == ReadDictRes::kEndOfTrace ||
             res == ReadDictRes::kNeedsMoreData) {
           break;
@@ -468,20 +557,23 @@ util::Status JsonTraceTokenizer::ParseInternal(const char* start,
           break;
         }
 
+        base::Optional<std::string> opt_raw_ts;
+        RETURN_IF_ERROR(ExtractValueForJsonKey(unparsed, "ts", &opt_raw_ts));
         base::Optional<int64_t> opt_ts =
-            json_tracker->CoerceToTs((*value)["ts"]);
+            opt_raw_ts ? json_tracker->CoerceToTs(*opt_raw_ts) : base::nullopt;
         int64_t ts = 0;
         if (opt_ts.has_value()) {
           ts = opt_ts.value();
         } else {
           // Metadata events may omit ts. In all other cases error:
-          auto& ph = (*value)["ph"];
-          if (!ph.isString() || *ph.asCString() != 'M') {
+          base::Optional<std::string> opt_raw_ph;
+          RETURN_IF_ERROR(ExtractValueForJsonKey(unparsed, "ph", &opt_raw_ph));
+          if (!opt_raw_ph || *opt_raw_ph != "M") {
             context_->storage->IncrementStats(stats::json_tokenizer_failure);
             continue;
           }
         }
-        trace_sorter->PushJsonValue(ts, std::move(value));
+        trace_sorter->PushJsonValue(ts, unparsed.ToStdString());
       }
       break;
     }
@@ -498,4 +590,3 @@ void JsonTraceTokenizer::NotifyEndOfFile() {}
 
 }  // namespace trace_processor
 }  // namespace perfetto
-
