@@ -241,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2729eef9_bc6605fa",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-10T19:30:18Z",
+      "side": 1,
+      "message": "Alternatively \n\nstatic const char kInstance[] \u003d \"android.hardware.power.stats.IPowerStats/default\";\n\nis equivalent here. Using IPowerStats::descriptor is not strictly required.",
+      "parentUuid": "86ca3575_6eb47389",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3f7b043_27f36a8a",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
