@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9b503e_4ce3a29a",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T17:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91181e79_a4fd98cb",
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fb81569_1f297a35",
@@ -75,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66532148_0817b9f9",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T17:05:47Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "2fb81569_1f297a35",
+      "range": {
+        "startLine": 196,
+        "startChar": 15,
+        "endLine": 196,
+        "endChar": 25
+      },
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed0b28d_e85c3705",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-03-10T16:36:09Z",
       "side": 1,
       "message": "can we have one test with whitespaces and a comma as well, particularly with whitespace before the comma?",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "8c669271252656ba2e848e8e13e22abd4cf95260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b57bb3_86472544",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T17:05:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed0b28d_e85c3705",
       "range": {
         "startLine": 234,
         "startChar": 1,
