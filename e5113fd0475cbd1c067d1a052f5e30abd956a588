@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b776b5b_763976cc",
+        "filename": "src/trace_processor/importers/common/slice_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T11:53:07Z",
+      "side": 1,
+      "message": "You definitely don\u0027t want code like this - see my comment below.",
+      "range": {
+        "startLine": 382,
+        "startChar": 41,
+        "endLine": 389,
+        "endChar": 3
+      },
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd531590_3a09906a",
         "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
         "patchSetId": 4
@@ -103,6 +126,47 @@
       "side": 1,
       "message": "+lalitm@ since it sounds like we might want to do something like this.\n\nLalit this was the fastest way (to just prototype the issue). Is this a reasonable solution (not added as args as discussed because it was very complex to do so counters are done before we insert/know the slice so we\u0027d need to do a larger refactor and I just wanted to see if this would work).\n\nSo the question for you is, do you think this table outputted after we\u0027re done all slices make sense? Or should it be a dynamic table? Or should I do the refactor work to get the args set up?\n\nAnd finally feel free to chime in on the name question (2) and the info we\u0027d want to expose (3).",
       "parentUuid": "e3def149_b265af07",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c6f3fe_4d909d55",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T11:53:07Z",
+      "side": 1,
+      "message": "I\u0027ve left a comment about how we should do this.",
+      "parentUuid": "d7cd3ba2_887e6ab0",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb87d59_ff930265",
+        "filename": "src/trace_processor/tables/cpu_slice.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-10T11:53:07Z",
+      "side": 1,
+      "message": "This is absolutely *not* what I would do. The correct thing instead is to port the \"ThreadSlices\" table in TraceStorage into a macro table (called ChromeThreadSlice) and expose that in SQL.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
