@@ -93,6 +93,30 @@
       },
       "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03889ad_0c2ee828",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-10T13:23:26Z",
+      "side": 1,
+      "message": "I would rather we didn\u0027t make the assumption - we can split on the tokens (e.g. STR_SPLIT(name, \u0027 location\u003d\u0027, etcetc)",
+      "parentUuid": "2aab17eb_844302a4",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 46
+      },
+      "revId": "ec036aba557411e552ce30cddfbe32b0e5f9667a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
