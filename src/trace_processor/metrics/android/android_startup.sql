@@ -71,7 +71,11 @@ DROP TABLE IF EXISTS main_process_slice;
 CREATE TABLE main_process_slice AS
 SELECT
   launches.id AS launch_id,
-  slice.name AS name,
+  CASE
+    WHEN slice.name LIKE 'OpenDexFilesFromOat%' THEN 'OpenDexFilesFromOat'
+    WHEN slice.name LIKE 'VerifyClass%' THEN 'VerifyClass'
+    ELSE slice.name
+  END AS name,
   AndroidStartupMetric_Slice(
     'dur_ns', SUM(slice.dur),
     'dur_ms', SUM(slice.dur) / 1e6
@@ -95,6 +99,8 @@ WHERE slice.name IN (
   'ResourcesManager#getResources')
   OR slice.name LIKE 'performResume:%'
   OR slice.name LIKE 'performCreate:%'
+  OR slice.name LIKE 'OpenDexFilesFromOat%'
+  OR slice.name LIKE 'VerifyClass%'
 GROUP BY 1, 2;
 
 DROP TABLE IF EXISTS report_fully_drawn_per_launch;
@@ -285,6 +291,16 @@ SELECT
         FROM main_process_slice s
         WHERE s.launch_id = launches.id
         AND name = 'ResourcesManager#getResources'
+      ),
+      'time_dex_open', (
+        SELECT slice_proto
+        FROM main_process_slice s
+        WHERE s.launch_id = launches.id AND name = 'OpenDexFilesFromOat'
+      ),
+      'time_verify_class', (
+        SELECT slice_proto
+        FROM main_process_slice s
+        WHERE s.launch_id = launches.id AND name = 'VerifyClass'
       )
     ),
     'hsc', (
