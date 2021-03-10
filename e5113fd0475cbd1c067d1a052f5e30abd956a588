@@ -69,6 +69,24 @@
       "parentUuid": "91d32b55_ea89f152",
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3def149_b265af07",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-10T11:20:44Z",
+      "side": 1,
+      "message": "(1) https://console.developers.google.com/m/cloudstorage/b/chrome-telemetry-output/o/20210113T083456_35/v8.browsing_desktop-future/browse_news_reddit_2020/retry_0/trace.html\n\n```\n    test_ctx.assertAlmostEqual(v2_running.sum, v3_running.sum, delta\u003dprecision)\nAssertionError: Error comparing TBMv2 histogram unified-gc-total with TBMv3 histogram blink_gc::unified_gc_total: 387.273 !\u003d 385.9139999999996 within 0.01 delta\n```\n\nAlso in my hackathon doc.",
+      "parentUuid": "d9f7f10e_8e9abb20",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
