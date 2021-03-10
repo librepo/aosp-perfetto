@@ -33,6 +33,207 @@
       "message": "PTAL at the implementation for EnergyEstimationBreakdown data source. Thanks.",
       "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3ce538_3781b0a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "Thanks. Overall LG I have some questions below, mainly:\n1. the fact that we don\u0027t propagate any string from the HAL (how are we going to make sense of this)?\n2. The C boundary in android_internal seems a bit weird and arbitrarily capping at 64 packages, which is surprising",
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d91bef3_243aa875",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "how come we need both libbinder and libbdiner_ndk? shoudln\u0027t we need only the former given this is an in-tree build?",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f2b8c1_90506eae",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "does this need to be a global static? how frequently will we poll this?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a6705b_a42c4d55",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "less error prone if you make this\n\nIPowerStats* MaybeGetService(), which might return nullptr\n\nso you don\u0027t have to rely on the other code to check \"GetService()\" returned bool before deferencing g_svc, which seems a weird pattern",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c7b39a_7d688798",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "isnt\u0027s this just\n\nsnprintf(svc_name, sizeof(svc_name), \"%s/default\", IPowerStats::descriptor).\n\n?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955da36c_9165c159",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "shouldn we get also a name (the strings) somewhere? How will we make any use of this?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c23118_8ca461f1",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "this seems quite arbitrary. What if there are \u003e64 packages installed ( Which is not that unlikely)",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708dd212_90770fce",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "The way I would arrange this is proably the following:\n- Make this return just a one-level variable length array of {uid, consumer_id, energy_uws}\n- Have a special UID (e.g. 0xffffff) being the canary for \"this is really the total for the consumer_id\"\n- So instead of having:\n\nconsumer 42:\n  uws (total) \u003d 100\n  uid 1, uws \u003d 11\n  uid 2, uws \u003d 12\nconsumer 43:\n  uws (total) \u003d 200\n  uid 1, uws \u003d 21\n  uid 2, uws \u003d 22\n\n\nyou have:\n[\n  {cons\u003d42, uid\u003d0xff..ff , uws\u003d100},\n  {cons\u003d42, uid\u003d1, uws\u003d11},\n  {cons\u003d42, uid\u003d2, uws\u003d12},\n  {cons\u003d43, uid\u003d0xff..ff , uws\u003d200},\n  {cons\u003d43, uid\u003d1, uws\u003d21},\n  {cons\u003d43, uid\u003d2, uws\u003d22},\n]",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b59f33_cb9c0cd5",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-10T12:47:22Z",
+      "side": 1,
+      "message": "just remove the argument name (cfg) if unneeded.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
