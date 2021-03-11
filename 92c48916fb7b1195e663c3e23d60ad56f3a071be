@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c1ec76_dd196b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "Some further comments. \nQ: does this work? From the use of the writer below, this should have crashed (maybe I am holding something wrong)\n\n+smoreland@, I have a small question for you (see comment below)",
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56fba21_54f0802d",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "some small comments could make this more readable, like\n\n// Iterate through all consumer IDs\nfor (size_t....) {\n\n  // Iterate though all UIDs for this consumer\n  for (...) {",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be17f4a2_263276a0",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "uh how does this work? don\u0027t you need two separate variables, one for iterating through results, and one for flattening the output?\nWon\u0027t this skip consumers after you add a bunch of UIDs below and increment i?\n\nIMHO this is more readable you use i just to append to the output, like:\n\nmax_size \u003d std::min(in_array_size, result.size());\nfor (const result\u0026 : result) {\n  if (*size_of_arr \u003e\u003d max_size)\n    break;\n  auto\u0026 cur \u003d breakdown[(*size_of_arr)++];\n  cur.energy \u003d ...\n\n  for (const auto\u0026 attrib : result.attribution) {\n    if (*size_of_arr \u003e\u003d max_size)\n      break;\n    auto\u0026 cur \u003d breakdown[(*size_of_arr)++];\n    cur.energy \u003d ...    \n  }\n}",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d82d81_e7744cb5",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1b56a8_b9d90d0e",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "if you move this down in the loop below, you reduce the chances that this is accidentally invalid (See my comment below)",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3369a275_52e8e5a8",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "imho this is more readable if you call this ALL_UIDS_FOR_CONSUMER or something similar.",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0c9da8_5ca15904",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "you need to declare this outside of the loop.\npacket is a RAII handler and will finalize the packet once it goes out of scope.\nThis should crash in a debug build (and should not emit valid data in release).\n\nThis needs to be something like.\n\nfor (breakdown ...) {\n  TraceWriter::TracePacketHandle packet;\n  energy_estimation_proto \u003d nullptr;\n  if (ALL_UIDS) {\n    packet \u003d writer-\u003eNewPacket()\n    energy_estimation_proto \u003d ...\n    ...\n  } else {\n    breakdown \u003d energy_estimation_proto-\u003e ...\n  }",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1dcd0e_a0311df8",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

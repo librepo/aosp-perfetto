@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a95fcaa1_a1ee7560",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "ah ok. Lemme just quickly ask confirmation to The President™.\n\n+smoreland, small Q for you: is it expected that we have to use both binder and binder_ndk? No big concern from my side but seems a bit odd, I am mainly checking that we are not doing something unideal here,",
+      "parentUuid": "30c786cb_2e4ab25a",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
@@ -183,6 +207,30 @@
       "side": 1,
       "message": "I am following the pattern in power_stats_hal.cc.  Is it really any issue? I don\u0027t think we would want to call AServiceManager_getService every time GetEnergyConsumed is called.",
       "parentUuid": "35f2b8c1_90506eae",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a400b2_a8ddd24b",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "yeah I saw later that this is every 200ms. ack.",
+      "parentUuid": "ad7dd696_144b6c33",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -586,6 +634,30 @@
       "side": 1,
       "message": "This is from PowerEntityDescriptor that is not implement in this CL yet.  I just want to break down the changes into smaller CLs.",
       "parentUuid": "955da36c_9165c159",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e638e0a_33aa3ac9",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T10:45:22Z",
+      "side": 1,
+      "message": "ah okok. Maybe next time just add a TODO so it\u0027s clear will come later.",
+      "parentUuid": "ee34901d_7a9b7408",
       "range": {
         "startLine": 36,
         "startChar": 0,
