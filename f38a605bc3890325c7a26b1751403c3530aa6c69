@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c3feb2c_74065fc3",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-11T17:44:57Z",
+      "side": 1,
+      "message": "it shouldn\u0027t be necessary, but whether it works depends on where the code is running and what exactly you\u0027re trying to do\n\nsee also https://source.android.com/devices/architecture/aidl/aidl-hals#choosing-runtime\n\nI suspect this is running only in the system side of things, so it\u0027s using libbinder to communicate with other system processes. Then, if this wanted to continue using only libbinder, it could use \u0027-V1-cpp\u0027 instead. Though - the current code should be more flexible in the long run.",
+      "parentUuid": "a95fcaa1_a1ee7560",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
