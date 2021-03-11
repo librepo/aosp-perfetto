@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30c786cb_2e4ab25a",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "The AServiceManager_* functions I am using is part of binder_ndk, but not binder.",
+      "parentUuid": "9d91bef3_243aa875",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
@@ -88,6 +112,30 @@
       "writtenOn": "2021-03-10T17:01:55Z",
       "side": 1,
       "message": "I don\u0027t see this used anywhere. should be okay to remove.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f263874c_e780479e",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87f33b7_6ebe3b5c",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -123,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad7dd696_144b6c33",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "I am following the pattern in power_stats_hal.cc.  Is it really any issue? I don\u0027t think we would want to call AServiceManager_getService every time GetEnergyConsumed is called.",
+      "parentUuid": "35f2b8c1_90506eae",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3a6705b_a42c4d55",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
@@ -134,6 +206,30 @@
       "writtenOn": "2021-03-10T12:47:22Z",
       "side": 1,
       "message": "less error prone if you make this\n\nIPowerStats* MaybeGetService(), which might return nullptr\n\nso you don\u0027t have to rely on the other code to check \"GetService()\" returned bool before deferencing g_svc, which seems a weird pattern",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d97b1d_3b663440",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a6705b_a42c4d55",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -263,6 +359,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969218ee_ce17e13f",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done.  Using static const char.",
+      "parentUuid": "2729eef9_bc6605fa",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 33
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3f7b043_27f36a8a",
@@ -358,6 +478,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b44be9_2b33715f",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e84098_76ecc40f",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 57
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e15deda1_47f8eb15",
@@ -371,6 +515,30 @@
       "writtenOn": "2021-03-10T19:26:10Z",
       "side": 1,
       "message": "Should add a check\nif (status.getStatus() \u003d\u003d STATUS_DEAD_OBJECT) {\n    g_svc \u003d nullptr;\n}\n\nor something similar.\n\nThis indicates that the service died and would need to be re-acquired.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f0d1e2_18849721",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e15deda1_47f8eb15",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -406,6 +574,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee34901d_7a9b7408",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "This is from PowerEntityDescriptor that is not implement in this CL yet.  I just want to break down the changes into smaller CLs.",
+      "parentUuid": "955da36c_9165c159",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4c23118_8ca461f1",
         "filename": "src/android_internal/power_stats_aidl.h",
         "patchSetId": 3
@@ -417,6 +609,30 @@
       "writtenOn": "2021-03-10T12:47:22Z",
       "side": 1,
       "message": "this seems quite arbitrary. What if there are \u003e64 packages installed ( Which is not that unlikely)",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903d4a5a_8c96739a",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Ack.  Irrelevant after implementing the suggested change.",
+      "parentUuid": "c4c23118_8ca461f1",
       "range": {
         "startLine": 41,
         "startChar": 34,
@@ -450,6 +666,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b5f3e6_29a5ec55",
+        "filename": "src/android_internal/power_stats_aidl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done.  Good idea!",
+      "parentUuid": "708dd212_90770fce",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 77
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1b59f33_cb9c0cd5",
@@ -463,6 +703,30 @@
       "writtenOn": "2021-03-10T12:47:22Z",
       "side": 1,
       "message": "just remove the argument name (cfg) if unneeded.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ad882d_83105fad",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1b59f33_cb9c0cd5",
       "range": {
         "startLine": 76,
         "startChar": 0,
