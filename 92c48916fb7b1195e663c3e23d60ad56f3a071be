@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7abce58_350ecad0",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56fba21_54f0802d",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be17f4a2_263276a0",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-11T10:45:22Z",
       "side": 1,
       "message": "uh how does this work? don\u0027t you need two separate variables, one for iterating through results, and one for flattening the output?\nWon\u0027t this skip consumers after you add a bunch of UIDs below and increment i?\n\nIMHO this is more readable you use i just to append to the output, like:\n\nmax_size \u003d std::min(in_array_size, result.size());\nfor (const result\u0026 : result) {\n  if (*size_of_arr \u003e\u003d max_size)\n    break;\n  auto\u0026 cur \u003d breakdown[(*size_of_arr)++];\n  cur.energy \u003d ...\n\n  for (const auto\u0026 attrib : result.attribution) {\n    if (*size_of_arr \u003e\u003d max_size)\n      break;\n    auto\u0026 cur \u003d breakdown[(*size_of_arr)++];\n    cur.energy \u003d ...    \n  }\n}",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bba355_c1c2d9da",
+        "filename": "src/android_internal/power_stats_aidl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be17f4a2_263276a0",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5930d7a_c6053e24",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d82d81_e7744cb5",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba1b56a8_b9d90d0e",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-11T10:45:22Z",
       "side": 1,
       "message": "if you move this down in the loop below, you reduce the chances that this is accidentally invalid (See my comment below)",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fcb22d_2ca98a17",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba1b56a8_b9d90d0e",
       "range": {
         "startLine": 101,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65b39b6_ff220327",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3369a275_52e8e5a8",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0c9da8_5ca15904",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ca6294_ce9294f4",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0c9da8_5ca15904",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1dcd0e_a0311df8",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-03-11T10:45:22Z",
       "side": 1,
       "message": "nit: 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "92c48916fb7b1195e663c3e23d60ad56f3a071be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd056c9_2df93c44",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1dcd0e_a0311df8",
       "range": {
         "startLine": 2,
         "startChar": 17,

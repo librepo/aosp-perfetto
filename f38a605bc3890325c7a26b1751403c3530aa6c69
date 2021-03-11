@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2820fa59_629ce702",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-11T21:37:32Z",
+      "side": 1,
+      "message": "I tried removing binder_ndk and got errors like \u0027lld: error: undefined symbol: AStatus_isOk\u0027\n\nAs for using \u0027-V1-cpp\u0027, doesn\u0027t it require cpp to be enable in the aidl_interface? Because it currently doesn\u0027t https://source.corp.google.com/android/hardware/interfaces/power/stats/aidl/Android.bp.",
+      "parentUuid": "a149f071_d9bd9cfb",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
