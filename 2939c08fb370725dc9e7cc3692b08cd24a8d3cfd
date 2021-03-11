@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "2939c08fb370725dc9e7cc3692b08cd24a8d3cfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b18a7a6_ea856690",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-11T17:49:41Z",
+      "side": 1,
+      "message": "Why does this mkdir the genDir but the other genrule uses it?",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2896,
+        "endChar": 45
+      },
+      "revId": "2939c08fb370725dc9e7cc3692b08cd24a8d3cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446627f6_286feadf",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7283,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-11T17:49:41Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 7283,
+        "startChar": 7,
+        "endLine": 7283,
+        "endChar": 44
+      },
+      "revId": "2939c08fb370725dc9e7cc3692b08cd24a8d3cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
