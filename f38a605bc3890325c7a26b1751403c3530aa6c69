@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a149f071_d9bd9cfb",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-11T20:21:12Z",
+      "side": 1,
+      "message": "For now this code runs only when building in-tree (That\u0027s why it in our src/android_internal).\nIn out-of-tree standalone builds, I guess it would work if we copied the AIDL in our repo (or somehow referenced), which mmmaybe we can do once that becomes really stable.\n\nI am mainly worried about what happens if you link both libbinder and libbinder-ndk w.r.t. ODR violations and the like (can they end up defining the same symbols with some slightly different impl?)",
+      "parentUuid": "4c3feb2c_74065fc3",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
