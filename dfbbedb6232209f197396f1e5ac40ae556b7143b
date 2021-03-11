@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbc9eb4_2762241a",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-11T13:04:18Z",
+      "side": 1,
+      "message": "Yeah, associating the category with the counter isn\u0027t easy because there\u0027s nothing stopping you from doing this:\n\n  TRACE_COUNTER(\"foo\", \"MyCounter\", 123);\n  TRACE_COUNTER(\"bar\", \"MyCounter\", 456);\n\nIn terms of hiding counters in the UI, I think it makes more sense to do it on a per-track than a per-category basis. I can see the argument for hiding events from certain categories on a single track, but hiding some samples on a counter track doesn\u0027t seem useful. In other words, I don\u0027t think we should save the category information here. We can add it later to the counter descriptor (as in, the user needs to set it), but I think having the name here is enough for now.\n\nAdded a comment and also exposed set_category() on CounterTrack.",
+      "parentUuid": "5cc85b23_bac8df25",
+      "range": {
+        "startLine": 686,
+        "startChar": 52,
+        "endLine": 686,
+        "endChar": 64
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f10c3bd_6b1bb2a4",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc810bb_4efd1dba",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-11T13:04:18Z",
+      "side": 1,
+      "message": "Hmm, good point, you can\u0027t really tell at the moment when the state was reset, and more importantly you can\u0027t easily keep track of your own incremental state together with TrackEvent (unlike with the underlying data source). I think I\u0027ll make this private for now and expose it later once we figure out the full story for incremental state here.",
+      "parentUuid": "6f10c3bd_6b1bb2a4",
+      "range": {
+        "startLine": 225,
+        "startChar": 25,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d8c519_20ec497e",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-03-10T12:12:10Z",
       "side": 1,
       "message": "Parsing support in TP will follow? 😊",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "dfbbedb6232209f197396f1e5ac40ae556b7143b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059ec61b_bcaa2d39",
+        "filename": "protos/perfetto/trace/track_event/counter_descriptor.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-11T13:04:18Z",
+      "side": 1,
+      "message": "Given that we don\u0027t seem to even parse the existing unit field yet, I chose to leave that as a follow-up :)",
+      "parentUuid": "57d8c519_20ec497e",
       "range": {
         "startLine": 78,
         "startChar": 18,
