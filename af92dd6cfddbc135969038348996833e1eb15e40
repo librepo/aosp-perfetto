@@ -16,6 +16,29 @@
       "message": "PTAL - this allows cl/362257801 to pass presubmit.",
       "revId": "af92dd6cfddbc135969038348996833e1eb15e40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c180a71_0daee146",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-11T18:08:08Z",
+      "side": 1,
+      "message": "typo: Allowed",
+      "range": {
+        "startLine": 221,
+        "startChar": 11,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "af92dd6cfddbc135969038348996833e1eb15e40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

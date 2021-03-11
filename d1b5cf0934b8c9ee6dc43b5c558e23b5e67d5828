@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f504a04_5e8ae6b1",
+        "filename": "src/trace_processor/importers/json/json_trace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-11T18:08:08Z",
+      "side": 0,
+      "message": "was this just an unnecessary check? seems like we still rely on this below right?",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 29
+      },
+      "revId": "d1b5cf0934b8c9ee6dc43b5c558e23b5e67d5828",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
