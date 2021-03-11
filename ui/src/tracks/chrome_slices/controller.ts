@@ -94,7 +94,9 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     for (let row = 0; row < numRows; row++) {
       const startNsQ = +cols[0].longValues![row];
       const startNs = +cols[1].longValues![row];
-      const durNs = +cols[2].longValues![row];
+      // Don't propagate negative lengths for incomplete slices as it ends up
+      // subtly breaking assumptions in the frontend.
+      const durNs = Math.max(+cols[2].longValues![row], 0);
       const endNs = startNs + durNs;
       const isInstant = +cols[6].longValues![row];
       const isIncomplete = +cols[7].longValues![row];
