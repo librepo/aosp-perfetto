@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8f4999_07a181fb",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-11T19:17:38Z",
+      "side": 1,
+      "message": "By other one do you mean the gen_cc_proto_descriptor.py script? Since that\u0027s a Python script, we create the directory inside thescript. I\u0027d prefer not to change this in this change given how much stuff this change alredy contains.",
+      "parentUuid": "8b18a7a6_ea856690",
+      "range": {
+        "startLine": 2896,
+        "startChar": 8,
+        "endLine": 2896,
+        "endChar": 45
+      },
+      "revId": "2939c08fb370725dc9e7cc3692b08cd24a8d3cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446627f6_286feadf",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-11T17:49:41Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 7283,
+        "startChar": 7,
+        "endLine": 7283,
+        "endChar": 44
+      },
+      "revId": "2939c08fb370725dc9e7cc3692b08cd24a8d3cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d58c2e_dd48e7b0",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 7283,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-11T19:17:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "446627f6_286feadf",
       "range": {
         "startLine": 7283,
         "startChar": 7,
