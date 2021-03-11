@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd31d11_3b37d0bd",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-11T16:36:15Z",
+      "side": 1,
+      "message": "nit: newline please",
+      "range": {
+        "startLine": 34,
+        "startChar": 81,
+        "endLine": 34,
+        "endChar": 103
+      },
+      "revId": "5d605fbf32af28f0f5a5bab874be020087543ba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
