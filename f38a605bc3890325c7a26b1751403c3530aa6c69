@@ -245,6 +245,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cc90f93_f1d1af00",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-12T08:59:26Z",
+      "side": 1,
+      "message": "\u003e I am mainly worried about what happens if you link both libbinder and libbinder-ndk w.r.t. ODR violations and the like\n\nlibbinder_ndk link libbinder as a shared_library, so there shouldn\u0027t be ODR violations, right?\nhttps://source.corp.google.com/android/frameworks/native/libs/binder/ndk/Android.bp;rcl\u003de464a4782931a18d3b5caea23454f0895100bcb7;l\u003d86\n\n\n@Primiano, I don\u0027t think there is any issue with the current approach, but I don\u0027t mind doing what Yiwei suggested if that\u0027s what you prefer.  Thoughts?",
+      "parentUuid": "7025c0b9_d93dcc19",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
