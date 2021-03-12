@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1c0241_81677bd3",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-12T18:36:29Z",
+      "side": 1,
+      "message": "I actually do need this because NewTracePacket is called before the move and the DCHECK requires it to be finalize first.\nhttps://source.corp.google.com/android/external/perfetto/src/tracing/core/trace_writer_impl.cc;rcl\u003d085d65b5eff9817d5ce3f5f431a3d098c0f1d050;l\u003d96",
+      "parentUuid": "585ee02a_59a65690",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0d784b_bf564b22",
