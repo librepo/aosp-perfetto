@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f62bbc46_63da9d2f",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2021-03-12T16:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f4d25b_977ad176",
+      "range": {
+        "startLine": 104,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "c322896d78d37cc9f62ccb8b3593e283c689d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39c9bb08_628a5cbd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-12T15:59:15Z",
       "side": 1,
       "message": "Where does this function come from?",
+      "range": {
+        "startLine": 113,
+        "startChar": 16,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "c322896d78d37cc9f62ccb8b3593e283c689d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3c6288_fee49c71",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1065473
+      },
+      "writtenOn": "2021-03-12T16:06:53Z",
+      "side": 1,
+      "message": "It is defined in libunwindstack\n(supporting both APIs for now).",
+      "parentUuid": "39c9bb08_628a5cbd",
       "range": {
         "startLine": 113,
         "startChar": 16,
