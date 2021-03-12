@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "321648c6_0b8df162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-03-12T17:27:51Z",
+      "side": 1,
+      "message": "Short answer is...Raymond just got a supported device from me. Now he\u0027s able to locally verify before pushing an update(we verified Patchset 3 together before inviting reviewers). Sad story on the limited distribution.",
+      "parentUuid": "0541f91b_0e87003e",
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "585ee02a_59a65690",
         "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
         "patchSetId": 10
