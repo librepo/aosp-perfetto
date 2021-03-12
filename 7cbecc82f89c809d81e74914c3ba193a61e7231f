@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b5bc8b_e6775fa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-12T16:12:42Z",
+      "side": 1,
+      "message": "Thanks, lgtm with a question.",
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f6125b_26966ce2",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-12T16:12:42Z",
+      "side": 1,
+      "message": "Stop living in the past, man! :)",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01432075_5c549de8",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-12T16:12:42Z",
+      "side": 1,
+      "message": "Just a sanity check: Could this cause problems together with the implicit constructor? I wonder if the compiler could try to automatically insert this class in surprising places because of this operator?\n\nFrom a quick scan it looks like we might not necessarily even need this operator.",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 21
+      },
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac7e086_02139603",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-12T16:12:42Z",
+      "side": 1,
+      "message": "Unrelated change?",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
