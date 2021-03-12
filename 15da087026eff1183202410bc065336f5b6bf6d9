@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5eef35e6_1f2bd8ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-12T17:31:51Z",
+      "side": 1,
+      "message": "Gotcha.\nthen add a test hooking up at the point wher you call that GetEnergyConsumed in src/android_internal, so we can spot these things without needing the actual HAL there?",
+      "parentUuid": "321648c6_0b8df162",
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "585ee02a_59a65690",
         "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
         "patchSetId": 10
