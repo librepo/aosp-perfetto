@@ -33,6 +33,24 @@
       "message": "wait this might not be privacy safe. This will include unexpected strings into the traces uploaded. If this is being done, we should also set TRACE_EVENT_FLAG_COPY to the event so that we don\u0027t add this event into the trace.\n\nservices/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc\nhas a logic to throw away trace events with dynamic strings.",
       "revId": "700389e02c7a5aee8a9aaa24d120fcc9a5be1f6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26512c9f_0e69385f",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-12T22:28:43Z",
+      "side": 1,
+      "message": "Do we upload the TrackEvent.name or just the TrackEvent.name_iid field? Events with static names only end up setting the latter, whereas dynamic strings only set the former (at least in Perfetto; I haven\u0027t checked Chrome).\n\nIn any case, if we want to distinguish between the two, we should add a new field into track_event.proto to do that, since TRACE_EVENT_FLAG_COPY isn\u0027t a thing at the trace wire format level.\n\nIn any case, let\u0027s follow up separately since this patch isn\u0027t changing any behavior here (or in Chrome).",
+      "parentUuid": "15f4f387_d777f203",
+      "revId": "700389e02c7a5aee8a9aaa24d120fcc9a5be1f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
