@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0541f91b_0e87003e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-12T13:56:27Z",
+      "side": 1,
+      "message": "Q: are you checking that the resulting proto actually makes sense (with trace_to_text text)?\nIt\u0027s the second time in this CL that I spot something that should cause an invalid proto (or a crash). See comment on calling set_android_energy_estimation_breakdown() more than once.",
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585ee02a_59a65690",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-12T13:56:27Z",
+      "side": 1,
+      "message": "note this should be redundant as the move-operator for MessageHandle calls that when re-assigning. Not a concern, but really not needed.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0d784b_bf564b22",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-12T13:56:27Z",
+      "side": 1,
+      "message": "this seems wrong, this should be hoisted outside.\nIf you call this every time, it\u0027s as if you start a new android_energy_estimation_breakdown field for each UID.\nBut then android_energy_estimation_breakdown is not a repeated field.\nset_android_energy_estimation_breakdown() should be called once when you start the packet, and then you should reuse the same, until you create a new packet.",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 60
+      },
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
