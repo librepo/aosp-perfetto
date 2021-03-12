@@ -197,6 +197,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "740cd4cb_7699acdd",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-03-12T00:42:39Z",
+      "side": 1,
+      "message": "So 2 options:\n\n(1) remove \"libbinder\" from the blueprint and see if there\u0027s some other dependency not satisfied by just replying on \"libbinder_ndk\".\n\n(2) flip the cpp support to be enabled in the aidl interface while removing the \"libbinder_ndk\" here.\n\nHi Raymond, since the biggest concern is them co-existing here, can we give option (1) a try first?",
+      "parentUuid": "2820fa59_629ce702",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
