@@ -152,26 +152,30 @@ constexpr bool IsDynamicCategory(const ::perfetto::DynamicCategory&) {
 }  // namespace PERFETTO_TRACK_EVENT_NAMESPACE
 
 namespace perfetto {
-
-// A wrapper for marking strings that can't be determined to be static at build
-// time, but are in fact static.
-class PERFETTO_EXPORT StaticString final {
- public:
-  const char* value;
-
-  operator const char*() const { return value; }
-};
-
 namespace internal {
 
-template <typename T = void>
-constexpr bool IsStaticString(const char*) {
-  return true;
-}
-
-template <typename T = void>
-constexpr bool IsStaticString(...) {
-  return false;
+// Ensure that |string| is a static constant string.
+//
+// If you get a compiler failure here, you are most likely trying to use
+// TRACE_EVENT with a dynamic event name. There are two ways to fix this:
+//
+// 1) If the event name is actually dynamic (e.g., std::string), write it into
+//    the event manually:
+//
+//      TRACE_EVENT("category", nullptr, [&](perfetto::EventContext ctx) {
+//        ctx.event()->set_name(dynamic_name);
+//      });
+//
+// 2) If the name is static, but the pointer is computed at runtime, wrap it
+//    with perfetto::StaticString:
+//
+//      TRACE_EVENT("category", perfetto::StaticString{name});
+//
+//    DANGER: Using perfetto::StaticString with strings whose contents change
+//            dynamically can cause silent trace data corruption.
+//
+constexpr const char* GetStaticString(StaticString string) {
+  return string.value;
 }
 
 }  // namespace internal
@@ -221,35 +225,6 @@ constexpr bool IsStaticString(...) {
 #if defined(__GNUC__) || defined(__clang__)
 #pragma GCC system_header
 #endif
-
-// Ensure that |string| is a static constant string.
-//
-// If you get a compiler failure here, you are most likely trying to use
-// TRACE_EVENT with a dynamic event name. There are two ways to fix this:
-//
-// 1) If the event name is actually dynamic (e.g., std::string), write it into
-//    the event manually:
-//
-//      TRACE_EVENT("category", nullptr, [&](perfetto::EventContext ctx) {
-//        ctx.event()->set_name(dynamic_name);
-//      });
-//
-// 2) If the name is static, but the pointer is computed at runtime, wrap it
-//    with perfetto::StaticString:
-//
-//      TRACE_EVENT("category", perfetto::StaticString{name});
-//
-//    DANGER: Using perfetto::StaticString with strings whose contents change
-//            dynamically can cause silent trace data corruption.
-//
-#define PERFETTO_GET_STATIC_STRING(string)                                 \
-  [&]() {                                                                  \
-    static_assert(                                                         \
-        std::is_same<decltype(string), ::perfetto::StaticString>::value || \
-            ::perfetto::internal::IsStaticString(string),                  \
-        "String must be static");                                          \
-    return static_cast<const char*>(string);                               \
-  }()
 
 // Begin a slice under |category| with the title |name|. Both strings must be
 // static constants. The track event is only recorded if |category| is enabled
@@ -332,9 +307,9 @@ constexpr bool IsStaticString(...) {
 //   TRACE_EVENT("category", "Name", perfetto::Track(1234),
 //       "arg", value, "arg2", value2);
 //
-#define TRACE_EVENT_BEGIN(category, name, ...)    \
-  PERFETTO_INTERNAL_TRACK_EVENT(                  \
-      category, PERFETTO_GET_STATIC_STRING(name), \
+#define TRACE_EVENT_BEGIN(category, name, ...)               \
+  PERFETTO_INTERNAL_TRACK_EVENT(                             \
+      category, ::perfetto::internal::GetStaticString(name), \
       ::perfetto::protos::pbzero::TrackEvent::TYPE_SLICE_BEGIN, ##__VA_ARGS__)
 
 // End a slice under |category|.
@@ -348,9 +323,9 @@ constexpr bool IsStaticString(...) {
   PERFETTO_INTERNAL_SCOPED_TRACK_EVENT(category, name, ##__VA_ARGS__)
 
 // Emit a slice which has zero duration.
-#define TRACE_EVENT_INSTANT(category, name, ...)  \
-  PERFETTO_INTERNAL_TRACK_EVENT(                  \
-      category, PERFETTO_GET_STATIC_STRING(name), \
+#define TRACE_EVENT_INSTANT(category, name, ...)             \
+  PERFETTO_INTERNAL_TRACK_EVENT(                             \
+      category, ::perfetto::internal::GetStaticString(name), \
       ::perfetto::protos::pbzero::TrackEvent::TYPE_INSTANT, ##__VA_ARGS__)
 
 // Efficiently determine if the given static or dynamic trace category or
