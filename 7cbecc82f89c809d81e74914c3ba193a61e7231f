@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2f5909_a598558a",
+        "filename": "include/perfetto/tracing/string_helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-03-12T20:14:28Z",
+      "side": 1,
+      "message": "2019 was a good year.",
+      "parentUuid": "91f6125b_26966ce2",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01432075_5c549de8",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-03-12T16:12:42Z",
       "side": 1,
       "message": "Unrelated change?",
+      "range": {
+        "startLine": 245,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "7cbecc82f89c809d81e74914c3ba193a61e7231f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9a260d_8440e6c4",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-03-12T20:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac7e086_02139603",
       "range": {
         "startLine": 245,
         "startChar": 2,
