@@ -33,6 +33,24 @@
       "message": "This LGTM but wasn\u0027t the consensus to remove this altogether given there are similar guardrails elsewhere?",
       "revId": "ee47a7e62b6889ac0a7dfbbcb38f17400642b145",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4771a95_45cc4427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-12T14:33:10Z",
+      "side": 1,
+      "message": "I think for S, it\u0027s best to keep this around to minimise changes which may accidentally break something especially given where we are in the release cycle.\n\nWe can look into removing this altogether down the line.",
+      "parentUuid": "23cb810a_75b24817",
+      "revId": "ee47a7e62b6889ac0a7dfbbcb38f17400642b145",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
