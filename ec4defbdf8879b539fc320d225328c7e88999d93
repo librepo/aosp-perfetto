@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa9e881_7b3d0571",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-03-12T02:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "772103f0_ce03d728",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 234,
+        "endChar": 18
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2b8a80f_1954e03b",
@@ -222,6 +246,30 @@
       "side": 1,
       "message": "Yep, I\u0027m much less worried about the extra copy (although avoiding it would be nice), but I want to force all callers to wrap the callsite into a wrapper for better readability.",
       "parentUuid": "84fe2ddd_4ac66489",
+      "range": {
+        "startLine": 245,
+        "startChar": 13,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "ec4defbdf8879b539fc320d225328c7e88999d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc084255_d3cf3689",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-03-12T02:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e315720_8b2363d9",
       "range": {
         "startLine": 245,
         "startChar": 13,
