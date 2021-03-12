@@ -221,6 +221,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7025c0b9_d93dcc19",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1339259
+      },
+      "writtenOn": "2021-03-12T00:46:39Z",
+      "side": 1,
+      "message": "Ah...nvm, the legacy HIDL rely on \"libbinder\", and this build target is not separated between different android_internal modules. I think the easiest would be (2) then.",
+      "parentUuid": "740cd4cb_7699acdd",
+      "range": {
+        "startLine": 635,
+        "startChar": 5,
+        "endLine": 635,
+        "endChar": 18
+      },
+      "revId": "f38a605bc3890325c7a26b1751403c3530aa6c69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e87f33b7_6ebe3b5c",
         "filename": "src/android_internal/power_stats_aidl.cc",
         "patchSetId": 3
