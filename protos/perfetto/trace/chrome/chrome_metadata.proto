@@ -25,6 +25,9 @@ message ChromeMetadataPacket {
   // Version code of Chrome used by Android's Play Store. This field is only set
   // on Android.
   optional int32 chrome_version_code = 2;
+
+  // Interned EventCategoryName. List of enabled categories in tracing.
+  repeated uint64 enabled_categories_iid = 3;
 }
 
 // Metadata related to background tracing scenarios, states and triggers.

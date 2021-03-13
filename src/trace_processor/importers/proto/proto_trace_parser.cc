@@ -56,6 +56,7 @@
 #include "protos/perfetto/common/trace_stats.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
+#include "protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_trace_event.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.h"
@@ -142,6 +143,10 @@ void ProtoTraceParser::ParseTracePacketImpl(
 
   if (packet.has_chrome_benchmark_metadata()) {
     ParseChromeBenchmarkMetadata(packet.chrome_benchmark_metadata());
+  }
+
+  if (packet.has_chrome_metadata()) {
+    ParseChromeMetadataPacket(sequence_state, packet.chrome_metadata());
   }
 
   if (packet.has_chrome_events()) {
@@ -474,6 +479,35 @@ void ProtoTraceParser::ParseChromeBenchmarkMetadata(ConstBytes blob) {
   if (packet.has_had_failures()) {
     metadata->SetMetadata(metadata::benchmark_had_failures,
                           Variadic::Integer(packet.had_failures()));
+  }
+}
+
+void ProtoTraceParser::ParseChromeMetadataPacket(
+    PacketSequenceStateGeneration* sequence_state,
+    ConstBytes blob) {
+  TraceStorage* storage = context_->storage.get();
+  MetadataTracker* metadata = context_->metadata_tracker.get();
+
+  protos::pbzero::ChromeMetadataPacket::Decoder packet(blob.data, blob.size);
+
+  if (packet.has_chrome_version_code()) {
+    metadata->SetMetadata(metadata::chrome_version_code,
+                          Variadic::Integer(packet.chrome_version_code()));
+  }
+  std::vector<std::string> enabled_categories;
+  for (auto it = packet.enabled_categories_iid(); it; ++it) {
+    auto* decoder = sequence_state->LookupInternedMessage<
+        protos::pbzero::InternedData::kEventCategoriesFieldNumber,
+        protos::pbzero::EventCategory>(*it);
+    if (decoder) {
+      enabled_categories.push_back(decoder->name().ToStdString());
+    }
+  }
+  if (!enabled_categories.empty()) {
+    auto categories_id = storage->InternString(
+        base::StringView(base::Join(enabled_categories, ",")));
+    metadata->SetMetadata(metadata::chrome_enabled_categories,
+                          Variadic::String(categories_id));
   }
 }
 
