@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387f76ee_866a266f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1868390
+      },
+      "writtenOn": "2021-03-15T17:56:42Z",
+      "side": 1,
+      "message": "I\u0027ve been finding that the traces we (Waymo) generate seem to load more slowly than the example traces, and whilst I haven\u0027t found out why that is yet I did spot this which feels wrong.",
+      "revId": "87c784f03b4588b445bce2838270d76354e7b22c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
