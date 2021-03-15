@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3626ab88_e49ee388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-15T23:43:24Z",
+      "side": 1,
+      "message": "Hi Ioannis,\n\nThe kernel dependency is yet to be merged but could you please help me out with an early review to see if I got everything correct?\n\nThanks!\n\nRegards,\nHridya",
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
