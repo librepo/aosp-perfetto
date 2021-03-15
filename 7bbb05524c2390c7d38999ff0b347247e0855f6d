@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44131d4c_bc73489b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-15T18:02:32Z",
+      "side": 1,
+      "message": "This LG but if I git grep pftrace in docs/ there seem to be more instances (e.g. in quickstart/trace-analysis.md). Mind fixing also those so we are consistent?",
+      "revId": "7bbb05524c2390c7d38999ff0b347247e0855f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
