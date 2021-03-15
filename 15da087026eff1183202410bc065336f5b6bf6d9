@@ -146,6 +146,30 @@
       },
       "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0dde33_d47dbd5d",
+        "filename": "src/traced/probes/power/android_power_stats_data_source.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-15T18:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0d784b_bf564b22",
+      "range": {
+        "startLine": 110,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 60
+      },
+      "revId": "15da087026eff1183202410bc065336f5b6bf6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
