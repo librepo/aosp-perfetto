@@ -33,6 +33,23 @@
       "message": "moving to fmayer, seems legit to me but I am not too familiar with this script",
       "revId": "1ca5728cc01b1c182c3a5385de4ab984e9091eed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3b7a04_3e951729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-03-15T18:07:18Z",
+      "side": 1,
+      "message": "A general question: are you using this on Windows with your self-built trace_to_text given in --trace-to-text-binary?",
+      "revId": "1ca5728cc01b1c182c3a5385de4ab984e9091eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
