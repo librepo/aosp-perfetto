@@ -93,6 +93,30 @@
       },
       "revId": "476367c57447750beb1077a79df6262742feb187",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd10aaf6_4ca12d2d",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-15T11:24:18Z",
+      "side": 1,
+      "message": "For now what you have is probably fine. If you want to move them, I\u0027d put them into base/extract_utils.ts, rename the file to trace_config_utils.ts, and maybe rename the functions (browserSupportsPerfettoConfig / hasSystemDataSourceConfig).",
+      "parentUuid": "4bb527d4_2a2c838d",
+      "range": {
+        "startLine": 276,
+        "startChar": 39,
+        "endLine": 277,
+        "endChar": 38
+      },
+      "revId": "476367c57447750beb1077a79df6262742feb187",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

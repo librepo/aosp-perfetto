@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5e4a2c_8f325e34",
+        "filename": "ui/src/chrome_extension/chrome_tracing_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-15T11:24:18Z",
+      "side": 1,
+      "message": "nit: braces around this",
+      "range": {
+        "startLine": 265,
+        "startChar": 58,
+        "endLine": 266,
+        "endChar": 24
+      },
+      "revId": "c1aee3211c715084c5a0870ba342bcfdc41f9ddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
