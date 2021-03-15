@@ -16,6 +16,24 @@
       "message": "Thanks. LGTM %:\n- whatever is not working in the CI\n- the pending discussion on whether we can use that cpp flag in the AIDL and avoid a double libbinder dep. Fine if it doesn\u0027t work and we have to keep this as-is.\n\nThanks everybody",
       "revId": "e8b79eb977f837d3dd176d2318055c092f6bb2ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57ed3ab_837e91d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-15T05:51:29Z",
+      "side": 1,
+      "message": "- Old CI failure seems to be a transient downloading issue.\n- Changed code to use -V1-cpp and removed libbinder_ndk dependency.",
+      "parentUuid": "6d00a625_e1b29946",
+      "revId": "e8b79eb977f837d3dd176d2318055c092f6bb2ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
