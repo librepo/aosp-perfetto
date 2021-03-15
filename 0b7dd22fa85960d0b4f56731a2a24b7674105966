@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30c6ee7_c2220b60",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1478,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-15T18:54:13Z",
+      "side": 1,
+      "message": "tbh feels like this entire thing could have been avoided if we just did\nconst std::string\u0026 key \u003d keys[i];\nif (key \u003d\u003d \"benchmark_description\") {\n...\n} else if (key \u003d\u003d \"benchmark_name\")\n...\n\navoiding the all dependency on metadata fixed keys.\n\nHaving said this, my suggestions have a track record of causing cascading effects so it\u0027s fine as it is also 😊",
+      "range": {
+        "startLine": 1478,
+        "startChar": 6,
+        "endLine": 1478,
+        "endChar": 41
+      },
+      "revId": "0b7dd22fa85960d0b4f56731a2a24b7674105966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

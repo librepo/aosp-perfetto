@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "e2e719172a7cce113200ff8172eb2ea74870183d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a0751a_770213ac",
+        "filename": "src/trace_processor/export_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-15T18:54:13Z",
+      "side": 1,
+      "message": "maybe just mention:\n \"(cr-xxx keys that come from the metadata event in chrome)\" or something like that so we can tell in future what this is about.",
+      "range": {
+        "startLine": 1470,
+        "startChar": 39,
+        "endLine": 1470,
+        "endChar": 40
+      },
+      "revId": "e2e719172a7cce113200ff8172eb2ea74870183d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
