@@ -23,6 +23,7 @@
 #include "perfetto/tracing/data_source.h"
 #include "perfetto/tracing/event_context.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
+#include "perfetto/tracing/traced_proto.h"
 #include "perfetto/tracing/track.h"
 #include "perfetto/tracing/track_event_category_registry.h"
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
@@ -406,6 +407,26 @@ class TrackEventDataSource
         instances, category, event_name, type,
         TrackEventInternal::kDefaultTrack, arg_name,
         std::forward<ArgType>(arg_value));
+  }
+
+  template <typename CategoryType, typename ArgNameType, typename ArgValueType>
+  static base::enable_if_t<
+      std::is_same<decltype(ArgNameType::kFieldId), const int>::value>
+  TraceForCategory(uint32_t instances,
+                   const CategoryType& category,
+                   const char* event_name,
+                   perfetto::protos::pbzero::TrackEvent::Type type,
+                   ArgNameType,
+                   ArgValueType&& arg_value) PERFETTO_ALWAYS_INLINE {
+    TraceForCategoryImpl(
+        instances, category, event_name, type,
+        TrackEventInternal::kDefaultTrack, TrackEventInternal::GetTimeNs(),
+        [&](EventContext event_ctx) {
+          TypedProtoWriter<ArgNameType>::Write(
+              TracedProto<protos::pbzero::TrackEvent>::FromProto(
+                  event_ctx.event()),
+              std::forward<ArgValueType>(arg_value));
+        });
   }
 
   // A one argument trace point which takes an explicit track.

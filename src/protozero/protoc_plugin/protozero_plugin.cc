@@ -243,6 +243,98 @@ class GeneratorJob {
     return "";
   }
 
+  const char* FieldToCppFieldType(const FieldDescriptor* field) {
+    switch (field->type()) {
+      case FieldDescriptor::TYPE_BOOL:
+        return "kBool";
+      case FieldDescriptor::TYPE_INT32:
+        return "kInt32";
+      case FieldDescriptor::TYPE_INT64:
+        return "kInt64";
+      case FieldDescriptor::TYPE_UINT32:
+        return "kUint32";
+      case FieldDescriptor::TYPE_UINT64:
+        return "kUint64";
+      case FieldDescriptor::TYPE_SINT32:
+        return "kSint32";
+      case FieldDescriptor::TYPE_SINT64:
+        return "kSint64";
+      case FieldDescriptor::TYPE_FIXED32:
+        return "kFixed32";
+      case FieldDescriptor::TYPE_FIXED64:
+        return "kFixed64";
+      case FieldDescriptor::TYPE_SFIXED32:
+        return "kSfixed32";
+      case FieldDescriptor::TYPE_SFIXED64:
+        return "kSfixed64";
+      case FieldDescriptor::TYPE_FLOAT:
+        return "kFloat";
+      case FieldDescriptor::TYPE_DOUBLE:
+        return "kDouble";
+      case FieldDescriptor::TYPE_ENUM:
+        return IsTinyEnumField(field) ? "kTinyEnum" : "kEnum";
+      case FieldDescriptor::TYPE_STRING:
+        return "kString";
+      case FieldDescriptor::TYPE_MESSAGE:
+        return "kMessage";
+      case FieldDescriptor::TYPE_BYTES:
+        return "kBytes";
+
+      case FieldDescriptor::TYPE_GROUP:
+        Abort("Groups not supported.");
+        return "";
+    }
+  }
+
+  std::string FieldToCppTypeName(const FieldDescriptor* field) {
+    switch (field->type()) {
+      case FieldDescriptor::TYPE_BOOL:
+        return "bool";
+      case FieldDescriptor::TYPE_INT32:
+        return "int32_t";
+      case FieldDescriptor::TYPE_INT64:
+        return "int64_t";
+      case FieldDescriptor::TYPE_UINT32:
+        return "uint32_t";
+      case FieldDescriptor::TYPE_UINT64:
+        return "uint64_t";
+      case FieldDescriptor::TYPE_SINT32:
+        return "int32_t";
+      case FieldDescriptor::TYPE_SINT64:
+        return "int64_t";
+      case FieldDescriptor::TYPE_FIXED32:
+        return "uint32_t";
+      case FieldDescriptor::TYPE_FIXED64:
+        return "uint64_t";
+      case FieldDescriptor::TYPE_SFIXED32:
+        return "int32_t";
+      case FieldDescriptor::TYPE_SFIXED64:
+        return "int64_t";
+      case FieldDescriptor::TYPE_FLOAT:
+        return "float";
+      case FieldDescriptor::TYPE_DOUBLE:
+        return "double";
+      case FieldDescriptor::TYPE_ENUM:
+        return GetCppClassName(field->enum_type(), true);
+      case FieldDescriptor::TYPE_STRING:
+      case FieldDescriptor::TYPE_BYTES:
+        return "std::string";
+      case FieldDescriptor::TYPE_MESSAGE:
+        return GetCppClassName(field->message_type());
+      case FieldDescriptor::TYPE_GROUP:
+        Abort("Groups not supported.");
+        return "";
+    }
+  }
+
+  const char* FieldToRepetitionType(const FieldDescriptor* field) {
+    if (!field->is_repeated())
+      return "kNotRepeated";
+    if (field->is_packed())
+      return "kRepeatedPacked";
+    return "kRepeatedNotPacked";
+  }
+
   void CollectDescriptors() {
     // Collect message descriptors in DFS order.
     std::vector<const Descriptor*> stack;
@@ -383,6 +475,7 @@ class GeneratorJob {
         "#include <stddef.h>\n"
         "#include <stdint.h>\n\n"
         "#include \"perfetto/protozero/message.h\"\n"
+        "#include \"perfetto/protozero/field_message_writer.h\"\n"
         "#include \"perfetto/protozero/packed_repeated_fields.h\"\n"
         "#include \"perfetto/protozero/proto_decoder.h\"\n"
         "#include \"perfetto/protozero/proto_utils.h\"\n",
@@ -460,14 +553,14 @@ class GeneratorJob {
   // where the payload is the concatenation of invidually encoded elements.
   void GeneratePackedRepeatedFieldDescriptor(const FieldDescriptor* field) {
     std::map<std::string, std::string> setter;
-    setter["id"] = std::to_string(field->number());
     setter["name"] = field->lowercase_name();
     setter["action"] = "set";
     setter["buffer_type"] = FieldTypeToPackedBufferType(field->type());
     stub_h_->Print(
         setter,
         "void $action$_$name$(const $buffer_type$& packed_buffer) {\n"
-        "  AppendBytes($id$, packed_buffer.data(), packed_buffer.size());\n"
+        "  AppendBytes(fields::Field_$name$::kFieldId, packed_buffer.data(), "
+        "packed_buffer.size());\n"
         "}\n");
   }
 
@@ -476,109 +569,36 @@ class GeneratorJob {
     setter["id"] = std::to_string(field->number());
     setter["name"] = field->lowercase_name();
     setter["action"] = field->is_repeated() ? "add" : "set";
+    setter["cpp_type"] = FieldToCppTypeName(field);
+    setter["field_type"] = FieldToCppFieldType(field);
 
-    std::string appender;
-    std::string cpp_type;
     const char* code_stub =
         "void $action$_$name$($cpp_type$ value) {\n"
-        "  $appender$($id$, value);\n"
+        "  ::protozero::internal::SimpleFieldWriter<\n"
+        "       ::protozero::internal::FieldType::$field_type$>::Write(\n"
+        "    *this, fields::Field_$name$::kFieldId, value);\n"
         "}\n";
 
-    switch (field->type()) {
-      case FieldDescriptor::TYPE_BOOL: {
-        appender = "AppendTinyVarInt";
-        cpp_type = "bool";
-        break;
-      }
-      case FieldDescriptor::TYPE_INT32: {
-        appender = "AppendVarInt";
-        cpp_type = "int32_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_INT64: {
-        appender = "AppendVarInt";
-        cpp_type = "int64_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_UINT32: {
-        appender = "AppendVarInt";
-        cpp_type = "uint32_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_UINT64: {
-        appender = "AppendVarInt";
-        cpp_type = "uint64_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_SINT32: {
-        appender = "AppendSignedVarInt";
-        cpp_type = "int32_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_SINT64: {
-        appender = "AppendSignedVarInt";
-        cpp_type = "int64_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_FIXED32: {
-        appender = "AppendFixed";
-        cpp_type = "uint32_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_FIXED64: {
-        appender = "AppendFixed";
-        cpp_type = "uint64_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_SFIXED32: {
-        appender = "AppendFixed";
-        cpp_type = "int32_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_SFIXED64: {
-        appender = "AppendFixed";
-        cpp_type = "int64_t";
-        break;
-      }
-      case FieldDescriptor::TYPE_FLOAT: {
-        appender = "AppendFixed";
-        cpp_type = "float";
-        break;
-      }
-      case FieldDescriptor::TYPE_DOUBLE: {
-        appender = "AppendFixed";
-        cpp_type = "double";
-        break;
-      }
-      case FieldDescriptor::TYPE_ENUM: {
-        appender = IsTinyEnumField(field) ? "AppendTinyVarInt" : "AppendVarInt";
-        cpp_type = GetCppClassName(field->enum_type(), true);
-        break;
-      }
-      case FieldDescriptor::TYPE_STRING:
-      case FieldDescriptor::TYPE_BYTES: {
-        if (field->type() == FieldDescriptor::TYPE_STRING) {
-          cpp_type = "const char*";
-        } else {
-          cpp_type = "const uint8_t*";
-        }
-        code_stub =
-            "void $action$_$name$(const std::string& value) {\n"
-            "  AppendBytes($id$, value.data(), value.size());\n"
-            "}\n"
-            "void $action$_$name$($cpp_type$ data, size_t size) {\n"
-            "  AppendBytes($id$, data, size);\n"
-            "}\n";
-        break;
-      }
-      case FieldDescriptor::TYPE_GROUP:
-      case FieldDescriptor::TYPE_MESSAGE: {
-        Abort("Unsupported field type.");
-        return;
-      }
+    if (field->type() == FieldDescriptor::TYPE_STRING) {
+      // Strings and bytes should have an additional accessor which specifies
+      // the length explicitly.
+      const char* additional_method =
+          "void $action$_$name$(const char* data, size_t size) {\n"
+          "  AppendBytes(fields::Field_$name$::kFieldId, data, size);\n"
+          "}\n";
+      stub_h_->Print(setter, additional_method);
+    } else if (field->type() == FieldDescriptor::TYPE_BYTES) {
+      const char* additional_method =
+          "void $action$_$name$(const uint8_t* data, size_t size) {\n"
+          "  AppendBytes(fields::Field_$name$::kFieldId, data, size);\n"
+          "}\n";
+      stub_h_->Print(setter, additional_method);
+    } else if (field->type() == FieldDescriptor::TYPE_GROUP ||
+               field->type() == FieldDescriptor::TYPE_MESSAGE) {
+      Abort("Unsupported field type.");
+      return;
     }
-    setter["appender"] = appender;
-    setter["cpp_type"] = cpp_type;
+
     stub_h_->Print(setter, code_stub);
   }
 
@@ -792,6 +812,30 @@ class GeneratorJob {
                        value_name_prefix + value->name());
       }
     }
+
+    stub_h_->Print("struct fields {\n");
+    stub_h_->Indent();
+    for (int i = 0; i < message->field_count(); ++i) {
+      auto* field = message->field(i);
+      const char* code_stub =
+          "struct Field_$field_name$ {\n"
+          "  static constexpr int kFieldId = $field_id$;\n"
+          "  static constexpr ::protozero::internal::RepetitionType "
+          "kRepetitionType =\n"
+          "    ::protozero::internal::RepetitionType::$repetition_type$;\n"
+          "  static constexpr ::protozero::internal::FieldType kFieldType =\n"
+          "    ::protozero::internal::FieldType::$field_type$;\n"
+          "  using kType = $cpp_type$;\n"
+          "};\n"
+          "static constexpr Field_$field_name$ $field_name${};\n";
+      stub_h_->Print(code_stub, "field_name", field->lowercase_name(),
+                     "field_id", std::to_string(field->number()),
+                     "repetition_type", FieldToRepetitionType(field),
+                     "field_type", FieldToCppFieldType(field), "cpp_type",
+                     FieldToCppTypeName(field));
+    }
+    stub_h_->Outdent();
+    stub_h_->Print("};\n");
 
     // Field descriptors.
     for (int i = 0; i < message->field_count(); ++i) {
