@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae816bde_e1859f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Thanks Lalit, I have tried to split the metrics section into aosp/1640664. Please do take a look when you get a chance.",
+      "parentUuid": "826e5667_68f5cab7",
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc2f060_0c0427a6",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-16T18:51:19Z",
       "side": 1,
       "message": "rename",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79161227_cb34be3c",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cc2f060_0c0427a6",
       "range": {
         "startLine": 21,
         "startChar": 3,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac9bdd4_453dac95",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Removed it in the next PS.",
+      "parentUuid": "f0606a86_8a7ca333",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a4398a4_d079d228",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-03-16T18:51:19Z",
       "side": 1,
       "message": "These are not per exporter, given the total_allocated is a global counter. Let\u0027s move them to the top level?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e069b4_03e30108",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4398a4_d079d228",
       "range": {
         "startLine": 25,
         "startChar": 1,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21630ac4_2b0be5fa",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "I am not sure I understand Ioannis. The tracepoints do not expose the exporter name right?",
+      "parentUuid": "7760cd14_0068d523",
+      "range": {
+        "startLine": 928,
+        "startChar": 60,
+        "endLine": 928,
+        "endChar": 79
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a2f137_b0e394be",
         "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
         "patchSetId": 1
@@ -140,6 +254,30 @@
       "writtenOn": "2021-03-16T18:51:19Z",
       "side": 1,
       "message": "This should not be needed? All counter values are just mem.dma_heap as far as I can tell (there\u0027s no name). Ditto for the following entries.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee601e6a_0b001316",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "You are right, I have eliminated the heap_name field and in the rest of the file in the next PS.",
+      "parentUuid": "e4a2f137_b0e394be",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2104e5_893ad1be",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a12529_58dc4967",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4535c6d_309de53f",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-03-16T18:51:19Z",
       "side": 1,
       "message": "Let\u0027s not do this at this point.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c423b96_3513ad29",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-03-16T22:02:13Z",
+      "side": 1,
+      "message": "Do you mean to remove this section(android_dma_heap_event) altogether Ioannis?",
+      "parentUuid": "c4535c6d_309de53f",
       "range": {
         "startLine": 72,
         "startChar": 0,
