@@ -16,6 +16,167 @@
       "message": "Hi Ioannis,\n\nThe kernel dependency is yet to be merged but could you please help me out with an early review to see if I got everything correct?\n\nThanks!\n\nRegards,\nHridya",
       "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc2f060_0c0427a6",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "rename",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0606a86_8a7ca333",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "This is probably exporter",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a4398a4_d079d228",
+        "filename": "protos/perfetto/metrics/android/dma_heap_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "These are not per exporter, given the total_allocated is a global counter. Let\u0027s move them to the top level?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7760cd14_0068d523",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "You likely want to incorporate the exporter name here",
+      "range": {
+        "startLine": 928,
+        "startChar": 60,
+        "endLine": 928,
+        "endChar": 79
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a2f137_b0e394be",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "This should not be needed? All counter values are just mem.dma_heap as far as I can tell (there\u0027s no name). Ditto for the following entries.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a12529_58dc4967",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "Likewise, should not be needed",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4535c6d_309de53f",
+        "filename": "src/trace_processor/metrics/android/android_dma_heap.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-16T18:51:19Z",
+      "side": 1,
+      "message": "Let\u0027s not do this at this point.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
