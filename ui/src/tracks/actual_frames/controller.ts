@@ -22,10 +22,21 @@ import {
 
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND, Config, Data} from './common';
 
-const ERROR_COLOR = '#03A9F4';    // Blue 500
-const GOOD_COLOR = '#4CAF50';     // Green 500
-const WARNING_COLOR = '#FFEB3B';  // Yellow 500
-const BAD_COLOR = '#FF5722';      // Red 500
+// Color code used by trace processor. Should be in sync with
+// frame_timeline_event_parser.h
+enum ColorCodes {
+  COLOR_OK = 0,
+  COLOR_SELF_JANK = 1,
+  COLOR_OTHER_JANK = 2,
+  COLOR_DROPPED_FRAME = 3,
+  COLOR_BUFFER_STUFFING = 4,
+}
+
+const BLUE_COLOR = '#03A9F4';    // Blue 500
+const GREEN_COLOR = '#4CAF50';     // Green 500
+const YELLOW_COLOR = '#FFEB3B';  // Yellow 500
+const RED_COLOR = '#FF5722';      // Red 500
+const ORANGE_COLOR = '#C0D588'; //'#B94BF3';   // Violet 500
 
 class ActualFramesSliceTrackController extends TrackController<Config, Data> {
   static readonly kind = ACTUAL_FRAMES_SLICE_TRACK_KIND;
@@ -63,11 +74,12 @@ class ActualFramesSliceTrackController extends TrackController<Config, Data> {
         s.id,
         s.dur = 0 as is_instant,
         s.dur = -1 as is_incomplete,
-        CASE
-          WHEN afs.present_type = 'Dropped Frame' THEN '${ERROR_COLOR}'
-          WHEN jank_type = 'None' THEN '${GOOD_COLOR}'
-          WHEN not afs.on_time_finish THEN '${BAD_COLOR}'
-          ELSE '${WARNING_COLOR}'
+        CASE afs.color_code
+          WHEN '${ColorCodes.COLOR_SELF_JANK}' THEN '${RED_COLOR}'
+          WHEN '${ColorCodes.COLOR_OTHER_JANK}' THEN '${YELLOW_COLOR}'
+          WHEN '${ColorCodes.COLOR_DROPPED_FRAME}' THEN '${BLUE_COLOR}'
+          WHEN '${ColorCodes.COLOR_BUFFER_STUFFING}' THEN '${ORANGE_COLOR}'
+          ELSE '${GREEN_COLOR}'
         END as color
       from experimental_slice_layout s
       join actual_frame_timeline_slice afs using(id)
