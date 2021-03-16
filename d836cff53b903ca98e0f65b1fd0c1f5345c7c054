@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "826e5667_68f5cab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-16T20:16:10Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at this in depth but have a more meta comment: Generally, we tend to split the ftrace importer CLs from the trace processor parsing/exposing and metrics. This is to make it easier to track and review these changes and reduce any potential reverts (e.g. if the on-device stuff needs to be reverted for some reason).\n\nWould it be possible to do the same here and split off the on-device ftrace changes from tp and metrics changes?",
+      "revId": "d836cff53b903ca98e0f65b1fd0c1f5345c7c054",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc2f060_0c0427a6",
