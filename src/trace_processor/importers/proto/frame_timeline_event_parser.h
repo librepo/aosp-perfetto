@@ -45,6 +45,14 @@ class FrameTimelineEventParser {
   using TrackSetId = AsyncTrackSetTracker::TrackSetId;
   explicit FrameTimelineEventParser(TraceProcessorContext*);
 
+  enum ColorCodes : int32_t {
+    COLOR_OK = 0,
+    COLOR_SELF_JANK = 1,
+    COLOR_OTHER_JANK = 2,
+    COLOR_DROPPED_FRAME = 3,
+    COLOR_BUFFER_STUFFING = 4,
+  };
+
   void ParseFrameTimelineEvent(int64_t timestamp, ConstBytes);
 
  private:
