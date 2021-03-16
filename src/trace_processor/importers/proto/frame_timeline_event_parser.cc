@@ -78,6 +78,26 @@ static StringId JankTypeBitmaskToStringId(TraceProcessorContext* context,
   return context->storage->InternString(base::StringView(jank_str));
 }
 
+static bool DisplayFrameJanky(int32_t jank_type) {
+  if (jank_type == FrameTimelineEvent::JANK_UNSPECIFIED || jank_type == FrameTimelineEvent::JANK_NONE)
+    return false;
+
+  int32_t display_frame_jank_bitmask = FrameTimelineEvent::JANK_SF_SCHEDULING | FrameTimelineEvent::JANK_PREDICTION_ERROR | FrameTimelineEvent::JANK_DISPLAY_HAL | FrameTimelineEvent::JANK_SF_CPU_DEADLINE_MISSED | FrameTimelineEvent::JANK_SF_GPU_DEADLINE_MISSED;
+  if (jank_type & display_frame_jank_bitmask)
+      return true;
+  return false;
+}
+
+static bool SurfaceFrameJanky(int32_t jank_type) {
+  if (jank_type == FrameTimelineEvent::JANK_UNSPECIFIED || jank_type == FrameTimelineEvent::JANK_NONE)
+    return false;
+
+  int32_t surface_frame_jank_bitmask = FrameTimelineEvent::JANK_APP_DEADLINE_MISSED | FrameTimelineEvent::JANK_UNKNOWN;
+  if (jank_type & surface_frame_jank_bitmask)
+    return true;
+  return false;
+}
+
 static bool ValidatePredictionType(TraceProcessorContext* context,
                                    int32_t prediction_type) {
   if (prediction_type >= FrameTimelineEvent::PREDICTION_VALID /*1*/ &&
@@ -241,6 +261,10 @@ void FrameTimelineEventParser::ParseActualDisplayFrameStart(
         prediction_type_ids_[static_cast<size_t>(event.prediction_type())];
   }
   actual_row.prediction_type = prediction_type;
+  if (DisplayFrameJanky(event.jank_type()))
+    actual_row.color_code = ColorCodes::COLOR_SELF_JANK;
+  else
+    actual_row.color_code = ColorCodes::COLOR_OK;
 
   base::Optional<SliceId> opt_slice_id =
       context_->slice_tracker->BeginTyped(
@@ -411,8 +435,10 @@ void FrameTimelineEventParser::ParseActualSurfaceFrameStart(
   actual_row.upid = upid;
   actual_row.layer_name = layer_name_id;
   StringId present_type = present_type_ids_[0];
+  bool present_type_validated = false;
   if (event.has_present_type() &&
       ValidatePresentType(context_, event.present_type())) {
+    present_type_validated = true;
     present_type = present_type_ids_[static_cast<size_t>(event.present_type())];
   }
   actual_row.present_type = present_type;
@@ -427,6 +453,16 @@ void FrameTimelineEventParser::ParseActualSurfaceFrameStart(
         prediction_type_ids_[static_cast<size_t>(event.prediction_type())];
   }
   actual_row.prediction_type = prediction_type;
+  if (SurfaceFrameJanky(event.jank_type()))
+    actual_row.color_code = ColorCodes::COLOR_SELF_JANK;
+  else if (DisplayFrameJanky(event.jank_type()))
+    actual_row.color_code = ColorCodes::COLOR_OTHER_JANK;
+  else if (event.jank_type() == FrameTimelineEvent::JANK_BUFFER_STUFFING)
+    actual_row.color_code = ColorCodes::COLOR_BUFFER_STUFFING;
+  else if (present_type_validated && event.present_type() == FrameTimelineEvent::PRESENT_DROPPED)
+    actual_row.color_code = ColorCodes::COLOR_DROPPED_FRAME;
+  else
+    actual_row.color_code = ColorCodes::COLOR_OK;
 
   base::Optional<SliceId> opt_slice_id =
       context_->slice_tracker->BeginTyped(
