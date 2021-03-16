@@ -33,6 +33,24 @@
       "message": "Just to be clear, in which case the out path is empty but save_to_incidentd_ is true?",
       "revId": "b56d523d62e29cd00e3de684fd8b3002e4f330e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04491e5b_6217acf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-16T21:04:55Z",
+      "side": 1,
+      "message": "\"out path being empty but save_to_incidentd_ is true\" - this should never happen. The command line parsing code does all the checks to make sure this does not occur.\n\nThis CL is really trying to guard against the case where out path is empty but save_to_incidentd_ is false which happens when skip_incidentd is set.",
+      "parentUuid": "cd1c9026_316663b4",
+      "revId": "b56d523d62e29cd00e3de684fd8b3002e4f330e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
