@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "b56d523d62e29cd00e3de684fd8b3002e4f330e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1c9026_316663b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-16T20:43:53Z",
+      "side": 1,
+      "message": "Just to be clear, in which case the out path is empty but save_to_incidentd_ is true?",
+      "revId": "b56d523d62e29cd00e3de684fd8b3002e4f330e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
