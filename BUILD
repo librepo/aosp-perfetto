@@ -1454,8 +1454,6 @@ filegroup(
     srcs = [
         "src/traced/probes/power/android_power_data_source.cc",
         "src/traced/probes/power/android_power_data_source.h",
-        "src/traced/probes/power/android_power_stats_data_source.cc",
-        "src/traced/probes/power/android_power_stats_data_source.h",
     ],
 )
 
