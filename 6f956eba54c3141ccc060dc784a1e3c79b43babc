@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3412327_cdc68982",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-17T19:21:22Z",
+      "side": 1,
+      "message": "Yeah, I was drawing a blank coming up with a name for this. ScopedReentrancyAnnotator sgtm!",
+      "parentUuid": "51ea1040_d5e4e33e",
+      "range": {
+        "startLine": 459,
+        "startChar": 9,
+        "endLine": 459,
+        "endChar": 31
+      },
+      "revId": "6f956eba54c3141ccc060dc784a1e3c79b43babc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba5e33d_964c5f8e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-17T18:13:47Z",
       "side": 1,
       "message": "uh never though to what happens when you have a member reference. I guess this is just a pointer really?",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 60
+      },
+      "revId": "6f956eba54c3141ccc060dc784a1e3c79b43babc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904a0f1b_14563f0b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-17T19:21:22Z",
+      "side": 1,
+      "message": "Right, it\u0027s basically a pointer that can\u0027t be null (except through undefined behavior).",
+      "parentUuid": "cba5e33d_964c5f8e",
       "range": {
         "startLine": 468,
         "startChar": 0,
