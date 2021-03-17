@@ -39,4 +39,6 @@ message AndroidPowerConfig {
 
   // Where available enables per-power-rail measurements.
   optional bool collect_power_rails = 3;
+
+  optional bool collect_energy_estimation_breakdown = 4;
 }
