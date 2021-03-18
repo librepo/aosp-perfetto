@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92867ad0_0e54f9cb",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-18T14:40:02Z",
+      "side": 1,
+      "message": "I\u0027m pretty strongly opposed to the idea of adding display logic (even if we\u0027re not choosing the color itself) to trace processor. We\u0027ve avoided this until now and I\u0027d prefer to continue doing so.\n\nHow I would do this would be remove the concept of color from the trace processor tables and instead replace this with some sort of \"tag\" field where you have a description of the frame timeline slices which the UI can interpret and choose the color based on that. That way, we could theoretically reuse this in metrics as well down the line.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 4
+      },
+      "revId": "7a0ef19ffebee28aaae8ac17923f33aca4654afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
