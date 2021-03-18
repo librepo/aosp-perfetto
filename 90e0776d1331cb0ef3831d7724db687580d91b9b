@@ -22,6 +22,30 @@
       },
       "revId": "90e0776d1331cb0ef3831d7724db687580d91b9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4abe6f_7c4b0c4c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 6561,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-03-18T18:49:52Z",
+      "side": 1,
+      "message": "hm interning needs special parsing code, but it is useful in this case. I will try to do it in follow up.",
+      "parentUuid": "dbff667e_41808c7c",
+      "range": {
+        "startLine": 6561,
+        "startChar": 11,
+        "endLine": 6561,
+        "endChar": 17
+      },
+      "revId": "90e0776d1331cb0ef3831d7724db687580d91b9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
