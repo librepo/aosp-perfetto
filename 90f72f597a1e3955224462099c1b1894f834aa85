@@ -33,6 +33,24 @@
       "message": "@bsschwar I notice power rails shares the same poll rate as battery.  Does it makes sense for energy attribution to do the same?",
       "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18a1cfe_c651f274",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2021-03-19T19:34:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure poll rate means in this context. Can you help me understand what that means?",
+      "parentUuid": "71df19cd_1f1be1c3",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
