@@ -582,13 +582,15 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp,
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      PERFETTO_DCHECK(thread_slices->slice_id().row_map().empty() ||
+                      thread_slices->slice_id().Max().value().long_value <
+                          opt_slice_id.value());
+      tables::ChromeThreadSliceTable::Row row(
+          tables::SliceTable::Id(*opt_slice_id), event_data_->thread_timestamp,
           kPendingThreadDuration, event_data_->thread_instruction_count,
           kPendingThreadInstructionDelta);
+      thread_slices->Insert(std::move(row));
       MaybeParseFlowEvents();
     }
 
@@ -605,10 +607,15 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      thread_slices->UpdateThreadDeltasForSliceId(
-          opt_slice_id.value(), event_data_->thread_timestamp,
-          event_data_->thread_instruction_count);
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      auto maybe_row = thread_slices->slice_id().IndexOf(*opt_slice_id);
+      PERFETTO_DCHECK(maybe_row.has_value());
+      auto tts = thread_slices->thread_ts()[*maybe_row];
+      auto tic = thread_slices->thread_instruction_count()[*maybe_row];
+      thread_slices->mutable_thread_dur()->Set(
+          *maybe_row, event_data_->thread_timestamp - tts);
+      thread_slices->mutable_thread_instruction_delta()->Set(
+          *maybe_row, event_data_->thread_instruction_count - tic);
     }
 
     return util::OkStatus();
@@ -627,14 +634,16 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_, duration_ns,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      PERFETTO_DCHECK(thread_slices->slice_id().row_map().empty() ||
+                      thread_slices->slice_id().Max().value().long_value <
+                          opt_slice_id.value());
       auto thread_duration_ns = legacy_event_.thread_duration_us() * 1000;
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp,
+      tables::ChromeThreadSliceTable::Row row(
+          tables::SliceTable::Id(*opt_slice_id), event_data_->thread_timestamp,
           thread_duration_ns, event_data_->thread_instruction_count,
           legacy_event_.thread_instruction_delta());
+      thread_slices->Insert(std::move(row));
       MaybeParseFlowEvents();
     }
 
@@ -749,12 +758,14 @@ class TrackEventParser::EventImporter {
     }
     MaybeParseFlowEvents();
     if (utid_) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp, duration_ns,
-          event_data_->thread_instruction_count, tidelta);
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      PERFETTO_DCHECK(thread_slices->slice_id().row_map().empty() ||
+                      thread_slices->slice_id().Max().value().long_value <
+                          opt_slice_id.value());
+      tables::ChromeThreadSliceTable::Row row(
+          tables::SliceTable::Id(*opt_slice_id), event_data_->thread_timestamp,
+          duration_ns, event_data_->thread_instruction_count, tidelta);
+      thread_slices->Insert(std::move(row));
     }
     return util::OkStatus();
   }

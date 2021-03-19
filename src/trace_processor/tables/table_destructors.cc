@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/tables/android_tables.h"
+#include "src/trace_processor/tables/chrome_thread_slice_tables.h"
 #include "src/trace_processor/tables/counter_tables.h"
 #include "src/trace_processor/tables/flow_tables.h"
 #include "src/trace_processor/tables/memory_tables.h"
@@ -67,6 +68,7 @@ GpuCounterGroupTable::~GpuCounterGroupTable() = default;
 // slice_tables.h
 SliceTable::~SliceTable() = default;
 FlowTable::~FlowTable() = default;
+ChromeThreadSliceTable::~ChromeThreadSliceTable() = default;
 InstantTable::~InstantTable() = default;
 SchedSliceTable::~SchedSliceTable() = default;
 GpuSliceTable::~GpuSliceTable() = default;
