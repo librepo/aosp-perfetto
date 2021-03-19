@@ -51,6 +51,24 @@
       "parentUuid": "71df19cd_1f1be1c3",
       "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d061dd9_2a95caf6",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-19T19:56:40Z",
+      "side": 1,
+      "message": "The android.power data source periodically sends battery data (e.g. from IHeatlh.getChargeCounter) and rail data (from IPowerStats.getEnergyData). \nThe frequency is controlled by \u0027battery_poll_ms\u0027.\n\nIt\u0027s a bit counterintuitive to me that the frequency of the rail data is controlled by the same config as the batter counters, but I assumed there is a reason for that.  So I am wondering if the same reason would apply to energy attribution data as well.",
+      "parentUuid": "b18a1cfe_c651f274",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
