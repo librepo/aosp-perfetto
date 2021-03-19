@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67af1e70_11ec8ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-19T19:23:55Z",
+      "side": 1,
+      "message": "PTAL.\n\nI have merged power_stat_hal with power_stat_aidl.",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71df19cd_1f1be1c3",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-19T19:23:55Z",
+      "side": 1,
+      "message": "@bsschwar I notice power rails shares the same poll rate as battery.  Does it makes sense for energy attribution to do the same?",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
