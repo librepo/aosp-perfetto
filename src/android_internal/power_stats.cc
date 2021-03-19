@@ -16,6 +16,8 @@
 
 #include "src/android_internal/power_stats.h"
 
+#include "perfetto/ext/base/utils.h"
+
 #include <string.h>
 
 #include <algorithm>
@@ -47,6 +49,7 @@ class PowerStatsDataProvider {
   virtual bool GetRailEnergyData(RailEnergyData*, size_t* size_of_arr) = 0;
 
   // Available from Android S+.
+  virtual bool GetEnergyConsumerInfo(EnergyConsumerInfo* consumers, size_t* size_of_arr) = 0;
   virtual bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown,
                                  size_t* size_of_arr) = 0;
   virtual ~PowerStatsDataProvider() = default;
@@ -56,8 +59,8 @@ class PowerStatsHalDataProvider : public PowerStatsDataProvider {
  public:
   bool GetAvailableRails(RailDescriptor*, size_t* size_of_arr) override;
   bool GetRailEnergyData(RailEnergyData*, size_t* size_of_arr) override;
-  bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown,
-                         size_t* size_of_arr) override;
+  bool GetEnergyConsumerInfo(EnergyConsumerInfo* consumers, size_t* size_of_arr) override;
+  bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown, size_t* size_of_arr) override;
 
   PowerStatsHalDataProvider() = default;
   ~PowerStatsHalDataProvider() override = default;
@@ -74,6 +77,7 @@ class PowerStatsAidlDataProvider : public PowerStatsDataProvider {
 
   bool GetAvailableRails(RailDescriptor*, size_t* size_of_arr) override;
   bool GetRailEnergyData(RailEnergyData*, size_t* size_of_arr) override;
+  bool GetEnergyConsumerInfo(EnergyConsumerInfo* consumers, size_t* size_of_arr) override;
   bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown,
                          size_t* size_of_arr) override;
 
@@ -111,6 +115,11 @@ bool GetAvailableRails(RailDescriptor* descriptor, size_t* size_of_arr) {
 bool GetRailEnergyData(RailEnergyData* data, size_t* size_of_arr) {
   return GetDataProvider()->GetRailEnergyData(data, size_of_arr);
 }
+
+bool GetEnergyConsumerInfo(EnergyConsumerInfo* consumers, size_t* size_of_arr) {
+  return GetDataProvider()->GetEnergyConsumerInfo(consumers, size_of_arr);
+}
+
 
 bool GetEnergyConsumed(EnergyEstimationBreakdown* breakdown,
                        size_t* size_of_arr) {
@@ -198,6 +207,11 @@ bool PowerStatsHalDataProvider::GetRailEnergyData(
   return status == hal::Status::SUCCESS;
 }
 
+bool PowerStatsHalDataProvider::GetEnergyConsumerInfo(EnergyConsumerInfo*,
+                                                  size_t*) {
+  return false;
+}
+
 bool PowerStatsHalDataProvider::GetEnergyConsumed(EnergyEstimationBreakdown*,
                                                   size_t*) {
   return false;
@@ -254,6 +268,21 @@ bool PowerStatsAidlDataProvider::GetAvailableRails(RailDescriptor* descriptor,
   return true;
 }
 
+namespace {
+
+const char* const ENERGY_CONSUMER_TYPE[] = {
+    "OTHER",
+    "BLUETOOTH",
+    "CPU_CLUSTER",
+    "DISPLAY",
+    "GNSS",
+    "MOBILE_RADIO",
+    "WIFI",
+    "UNKNOWN" // "UNKNOWN" should be last.
+};
+
+} // anonymous namespace
+
 bool PowerStatsAidlDataProvider::GetRailEnergyData(RailEnergyData* data,
                                                    size_t* size_of_arr) {
   const size_t in_array_size = *size_of_arr;
@@ -288,6 +317,33 @@ bool PowerStatsAidlDataProvider::GetRailEnergyData(RailEnergyData* data,
   return true;
 }
 
+bool PowerStatsAidlDataProvider::GetEnergyConsumerInfo(
+    EnergyConsumerInfo* consumers,
+    size_t* size_of_arr) {
+  const size_t in_array_size = *size_of_arr;
+  *size_of_arr = 0;
+
+  std::vector<aidl::EnergyConsumer> results;
+  android::binder::Status status = svc_->getEnergyConsumerInfo(&results);
+
+  if (!status.isOk()) {
+    return false;
+  }
+  size_t max_size = std::min(in_array_size, results.size());
+  for (const auto& result : results) {
+    if (*size_of_arr >= max_size) {
+      break;
+    }
+    auto& cur = consumers[(*size_of_arr)++];
+    cur.energy_consumer_id = result.id;
+    cur.ordinal = result.ordinal;
+    strncpy(cur.name, result.name.c_str(), sizeof(cur.name));
+    cur.name[sizeof(cur.name) - 1] = '\0';
+    size_t type = std::min(static_cast<size_t>(result.type), base::ArraySize(ENERGY_CONSUMER_TYPE) - 1);
+    strncpy(cur.type, ENERGY_CONSUMER_TYPE[type], sizeof(cur.type));
+  }
+  return true;
+}
 bool PowerStatsAidlDataProvider::GetEnergyConsumed(
     EnergyEstimationBreakdown* breakdown,
     size_t* size_of_arr) {
