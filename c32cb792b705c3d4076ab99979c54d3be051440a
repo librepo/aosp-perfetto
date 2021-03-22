@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3648b109_761c4b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-22T11:51:27Z",
+      "side": 1,
+      "message": "lgtm for the ui side, lalitm: any concerns about the tp side after the new changes?",
+      "revId": "c32cb792b705c3d4076ab99979c54d3be051440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986961f4_a199b0a6",
+        "filename": "ui/src/tracks/actual_frames/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-22T11:51:27Z",
+      "side": 1,
+      "message": "nit: Small thing, you might want something like:\n\n          WHEN \u0027No jank\u0027 THEN \u0027${GREEN_COLOR}\u0027\n          ELSE \u0027${PINK_COLOR}\u0027\n\nor something, that way if someone comes along and adds a new jank_tag it will be obvious in the UI that we\u0027re missing a color mapping rather than everything we don\u0027t understand showing as green",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "c32cb792b705c3d4076ab99979c54d3be051440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
