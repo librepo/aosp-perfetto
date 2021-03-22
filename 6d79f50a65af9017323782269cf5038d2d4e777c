@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561617f9_33675db0",
+        "filename": "src/trace_processor/tables/chrome_thread_slice_tables.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-22T12:18:33Z",
+      "side": 1,
+      "message": "Instead of doing this can we just make this a subclass of the slice table instead? That way you won\u0027t have to do indexof lookups etc and insertions will be a lot faster",
+      "range": {
+        "startLine": 33,
+        "startChar": 62,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "6d79f50a65af9017323782269cf5038d2d4e777c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
