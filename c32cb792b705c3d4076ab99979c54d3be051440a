@@ -56,6 +56,30 @@
       },
       "revId": "c32cb792b705c3d4076ab99979c54d3be051440a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7f8c71_27146e57",
+        "filename": "ui/src/tracks/actual_frames/controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-03-22T18:01:03Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll put up a new CL on top to address this to avoid the RTT for another TH and +2.",
+      "parentUuid": "986961f4_a199b0a6",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "c32cb792b705c3d4076ab99979c54d3be051440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
