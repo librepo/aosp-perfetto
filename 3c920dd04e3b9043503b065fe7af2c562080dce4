@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3875fb_53da6607",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "add a comment saying that:\n\n1. It\u0027s a new S feature that comes from the new IPowerStat AIDL interface (or whatever is the name)\n2. It provides a breakdown of energy estimation for various subsystems (like GPU) by UID",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede359da_6281befa",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "maybe add a bunch of comments to explain what\u0027s going on, e.g.:\n\n// Legacy HAL interface for devices shipped pre-S\n\nand below\n\n// Newer AIDL interface for devices that ship with Android S.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085b1d44_878d4ab1",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "Add a comment saying that the problem this is solving is the fact that the powerstats service was migrated from HAL to AIDL, so some (older) devices have only the HAL, some others only the AIDL interface",
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b9fa4b_1b6e5f5c",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "just \u003d 0 these to prevent that somebody accidentally forgets to implement one of these?\n(Not very strong on this, will ultimately leave this decision up to you)",
+      "range": {
+        "startLine": 39,
+        "startChar": 71,
+        "endLine": 41,
+        "endChar": 3
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4151c018_e2d9ef64",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "std::move(svc)",
+      "range": {
+        "startLine": 59,
+        "startChar": 70,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b188d154_550c3d89",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "std::move\n\n(Does android::sp have a copy ctor? Isn\u0027t that a unique_ptr equivalent?)",
+      "range": {
+        "startLine": 75,
+        "startChar": 72,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d8d64d_7f0e94d9",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "This is fine but can this be done lazily on the first call?\nE.g. if you make this something like:\n\nPowerStatsDataProvider* GetDataProvider() {\n static PowerStatsDataProvider* instance \u003d nullptr;\n if (instance \u003d\u003d nullptr) {\n   // Try both, as this code is doing.\n }\n // Also if both fail, just create a base instance (that returns always false) rather than nullptr.\n return instance;\n}",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51c38d5_269a82a7",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "can this just be:\n\nreturn std::make_unique\u003cPowerStatsHalDataProvider\u003e(hal::IPowerStats::getService()); ?\n\nWhy do you first get a naked pointer and then wrap it? the branch doesn\u0027t make too much sense to me, in the else case you still return a nullptr",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a5a20e_34cf7924",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "ditto, why this boilerplate and not just the make_unique?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e9c4d5_2ed3e44c",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "don\u0027t we need to retry the connection in this case? or can we keep using the same?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e170b5_82f3b5fb",
+        "filename": "src/android_internal/power_stats.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "can we lazily call this the on the first call to GetEnergyConsumed?",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

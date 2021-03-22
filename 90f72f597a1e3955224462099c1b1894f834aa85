@@ -69,6 +69,24 @@
       "parentUuid": "b18a1cfe_c651f274",
       "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff8b1d7_b3d1f986",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-22T21:34:52Z",
+      "side": 1,
+      "message": "There isn\u0027t a good reason other than: before this change the only counters we had were:\n1. coulomb counter\n2. power rails\n\nEven if they can theoretically polled at a different rate, it didn\u0027t seem to make sense to expose a different knob, as the data rate is equivalent.\n\nFor energy estimation, might make sense to have a different timing (fine if in another CL) because the data volume is quite different (list of uids on every snapshot), so feels like we should have a different polling time for that.",
+      "parentUuid": "9d061dd9_2a95caf6",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
