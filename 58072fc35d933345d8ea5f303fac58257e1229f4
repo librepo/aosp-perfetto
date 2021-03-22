@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c384beb_57471d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-22T22:58:58Z",
+      "side": 1,
+      "message": "This lgtm. I have to say SQL still feels super wordy read (not a fault of the SQL you wrote, more a general comment on SQL) \nI\u0027m having a hard time locating the actual logic in the sea of\nSELECT\n  playback_id,\n  playback_start,\n  PlaybackStart.upid,\n... \nAND s.upid \u003d PlaybackStart.upid \n\nReally wish we could wrap these up nicely in a function so there wasn\u0027t so much duplication, but I\u0027m not sure if it\u0027s possible. They\u0027re also different enough that I don\u0027t think using templated sql files will help much. \n\nLet\u0027s land this now, and we can revisit how to make queries more readable later. \n",
+      "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c32897_e37444a6",
+        "filename": "src/trace_processor/metrics/experimental/media_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-22T22:58:58Z",
+      "side": 1,
+      "message": "super-nit: Do you think it would be more readable if we did PlaybackStart.* here and elsewhere to make this a little more compact?",
+      "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a61f732_44e2dde9",
+        "filename": "src/trace_processor/metrics/experimental/media_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-22T22:58:58Z",
+      "side": 1,
+      "message": "Wishful thinking: I wonder if we should expose a dynamic table per slice name somehow where the column is each of the columns. Do we have plans to do that for strongly typed protos? It would be so nice if we had a table for VideoRendererImpl::Render with the args as column.",
+      "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
