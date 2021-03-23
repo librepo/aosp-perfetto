@@ -270,6 +270,30 @@
       },
       "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4d72dc_3ea34fa6",
+        "filename": "src/android_internal/power_stats.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-23T18:18:54Z",
+      "side": 1,
+      "message": "\u003eto implement both the HAL and AIDL implementation.  I wrote this CL assuming this is possible.\n\nBut if that\u0027s the case we\u0027ll always pick the first one, regardless of global vs re-initializing all the times. Why re-initialization makes this problem different?\n\n\u003e or we will be stuck with the HAL data provider if the AIDL happens to be unavailable on first call.\n\nbsschwar@ can that happen in practice? Aren\u0027t the HALs / AIDLs always there?",
+      "parentUuid": "7eff1614_a3f4fc23",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
