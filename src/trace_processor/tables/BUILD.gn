@@ -17,6 +17,7 @@ import("../../../gn/test.gni")
 source_set("tables") {
   sources = [
     "android_tables.h",
+    "chrome_thread_slice_tables.h",
     "counter_tables.h",
     "flow_tables.h",
     "macros.h",
