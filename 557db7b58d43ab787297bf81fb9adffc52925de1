@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d6e86e_7692cc7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-23T11:52:14Z",
+      "side": 1,
+      "message": "nit: Normally we try to make the subject imperative/present tense, e.g. \"Migrate scripts to Python 3\", although there is no hard and fast rule. https://chris.beams.io/posts/git-commit/#imperative has some of the arguments for doing it that way.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5455b2_6a5533cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-23T11:52:14Z",
+      "side": 1,
+      "message": "nit: put a new line between the subject (line 7) and the rest otherwise the whole commit message shows up in the subject of the review :)",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92453565_278fd5b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-23T11:52:14Z",
+      "side": 1,
+      "message": "nit: wrap body text to 72ish chars to match the commit message format guide: https://source.android.com/setup/contribute/submit-patches",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ed2d4b_7f8f879e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-23T11:52:14Z",
+      "side": 1,
+      "message": "Nice! Thanks for going the extra mile and fixing these other scripts, just had a couple tiny nits.\nAbout the commit message, once you\u0027ve uploaded a patch for the first time gerrit will ignore changes to your commit message so if you want to edit it you have to do it through the gerrit UI.",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9111af_63c53f21",
+        "filename": "gn/standalone/toolchain/mac_find_llvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-23T11:52:14Z",
+      "side": 1,
+      "message": "Small thing, would it be possible to put:\n\n  from __future__ import print_function\n\nat the top of these files, I\u0027m a bit worried some people are probably still ending up running python2 for these files and it would be nice to avoid breaking there setups if possible.",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
