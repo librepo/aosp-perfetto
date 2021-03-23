@@ -246,6 +246,30 @@
       },
       "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eff1614_a3f4fc23",
+        "filename": "src/android_internal/power_stats.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-23T18:14:03Z",
+      "side": 1,
+      "message": "The crux of the issue is whether it is possible for a device to implement both the HAL and AIDL implementation.  I wrote this CL assuming this is possible.\n\nIf we lazily call this, we either have to call android::checkDeclaredService\u003caidl::IPowerStats\u003e on every tick, or we will be stuck with the HAL data provider if the AIDL happens to be unavailable on first call.",
+      "parentUuid": "90e170b5_82f3b5fb",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
