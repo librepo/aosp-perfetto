@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776f3420_81b5c2f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1869540
+      },
+      "writtenOn": "2021-03-23T17:36:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82d6e86e_7692cc7d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b5455b2_6a5533cd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-23T11:52:14Z",
       "side": 1,
       "message": "nit: put a new line between the subject (line 7) and the rest otherwise the whole commit message shows up in the subject of the review :)",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0911e1e7_06bbc072",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1869540
+      },
+      "writtenOn": "2021-03-23T17:36:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b5455b2_6a5533cd",
       "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63776d47_2bf8e866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1869540
+      },
+      "writtenOn": "2021-03-23T17:36:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92453565_278fd5b2",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08ed2d4b_7f8f879e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -77,6 +143,23 @@
       "writtenOn": "2021-03-23T11:52:14Z",
       "side": 1,
       "message": "Nice! Thanks for going the extra mile and fixing these other scripts, just had a couple tiny nits.\nAbout the commit message, once you\u0027ve uploaded a patch for the first time gerrit will ignore changes to your commit message so if you want to edit it you have to do it through the gerrit UI.",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66c9d70_ec8f2f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1869540
+      },
+      "writtenOn": "2021-03-23T17:36:31Z",
+      "side": 1,
+      "message": "Thank you for the reviews!\n\nI have one clarification question which I posted as a comment.",
       "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -112,6 +195,24 @@
       "side": 1,
       "message": "Oh yeah unfortunately these scripts (the one ran by GN) need to work with both py2 and py3 because:\n1. the choice of python depends on GN (it runs all the scripts with the same interpreter)\n2, chrome is still on py2, trying to move to py3 (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d941669), so if we force the use of python3 in our .gn it would break more likely when rolling into chromium",
       "parentUuid": "1a9111af_63c53f21",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f970f3_c2617ca9",
+        "filename": "gn/standalone/toolchain/mac_find_llvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1869540
+      },
+      "writtenOn": "2021-03-23T17:36:31Z",
+      "side": 1,
+      "message": "Sure, that makes sense. I\u0027ll update this GN file. \n\nDo the files under `tools` need to be backwards compatible as well? Because in those I changed more behaviour than printing.",
+      "parentUuid": "d3b11c84_566d62ac",
       "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
