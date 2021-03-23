@@ -96,6 +96,24 @@
       "message": "Small thing, would it be possible to put:\n\n  from __future__ import print_function\n\nat the top of these files, I\u0027m a bit worried some people are probably still ending up running python2 for these files and it would be nice to avoid breaking there setups if possible.",
       "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b11c84_566d62ac",
+        "filename": "gn/standalone/toolchain/mac_find_llvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-23T12:37:33Z",
+      "side": 1,
+      "message": "Oh yeah unfortunately these scripts (the one ran by GN) need to work with both py2 and py3 because:\n1. the choice of python depends on GN (it runs all the scripts with the same interpreter)\n2, chrome is still on py2, trying to move to py3 (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d941669), so if we force the use of python3 in our .gn it would break more likely when rolling into chromium",
+      "parentUuid": "1a9111af_63c53f21",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
