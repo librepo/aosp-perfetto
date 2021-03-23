@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e048c61_1ea6a404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-23T21:56:57Z",
+      "side": 1,
+      "message": "Had some follow-up conversation with Steven, I think (Steven to keep me honest) the logic should be:\n\n1. Check if the AIDL is supposed to be there (via AServiceManager_isDeclared(...))\n2. If it\u0027s supposed to be there, try connecting to that (via checkDeclaredService\u003caidl::IPowerStats\u003e)\n  If it\u0027s there -\u003e use it\n  If it\u0027s not there -\u003e log some error in the trace, so we can turn this into an error stat in the pipeline (i.e. a kError in trace_processor/storage/stats.h)\n\n3. Check if the HIDL is supposed to be there, via \n     sp\u003cIServiceManager\u003e sm \u003d ::android::hardware::defaultServiceManager();\n     Return\u003cTransport\u003e transport \u003d sm-\u003egetTransport(...IPowerStats::descriptor, \"default\")\n     transport.isOk() \u0026\u0026 !\u003d EMPTY\n4. Try connect (tryGetService)\n  If it\u0027s there -\u003e use it\n  if it\u0027s not there -\u003elog an error like above",
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3875fb_53da6607",
