@@ -294,6 +294,30 @@
       },
       "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d27e905_d2faa8c1",
+        "filename": "src/android_internal/power_stats.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-23T19:08:06Z",
+      "side": 1,
+      "message": "I probably misunderstood how things works then.  I thought there is an actual service running.  If we can be sure it will be there if it is implemented, then we can lazily initialize it without issue.",
+      "parentUuid": "eb4d72dc_3ea34fa6",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
