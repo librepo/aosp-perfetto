@@ -158,6 +158,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04c56e53_77db4b9c",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-23T20:53:53Z",
+      "side": 1,
+      "message": "I pinged smoreland and he pointed me to https://source.android.com/devices/architecture/aidl/aidl-backends#service-management and those isDeclared functions.\n\nFrom our chat:\n```\nthe VINTF manifest is the static object which determines whether or not a HAL is installed\nwaitForService will return the HAL \u003c-\u003e the HAL is in the manifest\nhttps://source.android.com/devices/architecture/aidl/aidl-backends#service-management\nthese call an \u0027isDeclared\u0027 function which tells you whether the HAL is in the manifest\n```",
+      "parentUuid": "d5d8d64d_7f0e94d9",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a51c38d5_269a82a7",
         "filename": "src/android_internal/power_stats.cc",
         "patchSetId": 8
