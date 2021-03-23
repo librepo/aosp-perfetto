@@ -215,6 +215,24 @@
       "parentUuid": "d3b11c84_566d62ac",
       "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0059d9d_18f5c5c7",
+        "filename": "gn/standalone/toolchain/mac_find_llvm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-23T18:14:33Z",
+      "side": 1,
+      "message": "no, tools can be python3 only as they get run according to their shebang (#!/usr/bin/env python3).\n... unless they are run as part of GN, in which case they\u0027d use whatever GN uses.\nBut we tried to keep them separate (//gn/standalone/*.py vs //tools/) so *sholud* not happen.\n\nI am pretty sure that those two you are touching are not used as part of the build \n hence they are fine.",
+      "parentUuid": "32f970f3_c2617ca9",
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
