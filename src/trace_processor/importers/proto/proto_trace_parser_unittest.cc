@@ -840,13 +840,15 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedData) {
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 2u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], SliceId(0u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2003000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 12000);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], SliceId(1u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2005000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 5000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().id().row_map().size(), 2u);
+  auto id_0 = storage_->chrome_thread_slice_table().id().IndexOf(0u);
+  EXPECT_TRUE(id_0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_0], 2003000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_0], 12000);
+  auto id_1 = storage_->chrome_thread_slice_table().id().IndexOf(1u);
+  EXPECT_TRUE(id_1);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_1], 2005000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_1], 5000);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedDataWithTypes) {
@@ -931,13 +933,15 @@ TEST_F(ProtoTraceParserTest, TrackEventWithoutInternedDataWithTypes) {
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 2u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], SliceId(0u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2005000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 5000);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], SliceId(1u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2007000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().id().row_map().size(), 2u);
+  auto id_0 = storage_->chrome_thread_slice_table().id().IndexOf(0u);
+  EXPECT_TRUE(id_0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_0], 2005000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_0], 5000);
+  auto id_1 = storage_->chrome_thread_slice_table().id().IndexOf(1u);
+  EXPECT_TRUE(id_1);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_1], 2007000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_1], 0);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
@@ -1137,22 +1141,37 @@ TEST_F(ProtoTraceParserTest, TrackEventWithInternedData) {
 
   context_.sorter->ExtractEventsForced();
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 3u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], SliceId(0u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2003000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 12000);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[0], 3010);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[0], 50);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], SliceId(1u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2005000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 5000);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[1], 3020);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[1], 20);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[2], SliceId(2u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[2], 2030000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[2], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[2], 3100);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[2], 0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().id().row_map().size(), 3u);
+  auto id_0 = storage_->chrome_thread_slice_table().id().IndexOf(0u);
+  EXPECT_TRUE(id_0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_0], 2003000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_0], 12000);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_count()[*id_0],
+      3010);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_delta()[*id_0],
+      50);
+  auto id_1 = storage_->chrome_thread_slice_table().id().IndexOf(1u);
+  EXPECT_TRUE(id_1);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_1], 2005000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_1], 5000);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_count()[*id_1],
+      3020);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_delta()[*id_1],
+      20);
+  auto id_2 = storage_->chrome_thread_slice_table().id().IndexOf(2u);
+  EXPECT_TRUE(id_2);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_2], 2030000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_2], 0);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_count()[*id_2],
+      3100);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_delta()[*id_2],
+      0);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventAsyncEvents) {
@@ -1501,17 +1520,27 @@ TEST_F(ProtoTraceParserTest, TrackEventWithTrackDescriptors) {
   EXPECT_EQ(storage_->virtual_track_slices().thread_instruction_deltas()[0],
             20);
 
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 2u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], SliceId(1u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 2007000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[0], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[0], 0);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[1], SliceId(2u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[1], 2008000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[1], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_counts()[1], 0);
-  EXPECT_EQ(storage_->thread_slices().thread_instruction_deltas()[1], 0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().id().row_map().size(), 2u);
+  auto id_0 = storage_->chrome_thread_slice_table().id().IndexOf(1u);
+  EXPECT_TRUE(id_0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_0], 2007000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_0], 0);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_count()[*id_0],
+      0);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_delta()[*id_0],
+      0);
+  auto id_1 = storage_->chrome_thread_slice_table().id().IndexOf(2u);
+  EXPECT_TRUE(id_1);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_1], 2008000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_1], 0);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_count()[*id_1],
+      0);
+  EXPECT_EQ(
+      storage_->chrome_thread_slice_table().thread_instruction_delta()[*id_1],
+      0);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithResortedCounterDescriptor) {
@@ -1613,10 +1642,11 @@ TEST_F(ProtoTraceParserTest, TrackEventWithResortedCounterDescriptor) {
   EXPECT_EQ(storage_->thread_track_table().utid()[0], 1u);
 
   // Counter values should also be imported into thread slices.
-  EXPECT_EQ(storage_->thread_slices().slice_count(), 1u);
-  EXPECT_EQ(storage_->thread_slices().slice_ids()[0], SliceId(0u));
-  EXPECT_EQ(storage_->thread_slices().thread_timestamp_ns()[0], 1000000);
-  EXPECT_EQ(storage_->thread_slices().thread_duration_ns()[0], 10000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().id().row_map().size(), 1u);
+  auto id_0 = storage_->chrome_thread_slice_table().id().IndexOf(0u);
+  EXPECT_TRUE(id_0);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_ts()[*id_0], 1000000);
+  EXPECT_EQ(storage_->chrome_thread_slice_table().thread_dur()[*id_0], 10000);
 }
 
 TEST_F(ProtoTraceParserTest, TrackEventWithoutIncrementalStateReset) {
