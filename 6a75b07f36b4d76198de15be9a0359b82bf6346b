@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5ed1c3_bfab825f",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T18:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfcd862e_1be3f233",
+      "range": {
+        "startLine": 52,
+        "startChar": 35,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "6a75b07f36b4d76198de15be9a0359b82bf6346b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3768b5d_81659dee",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-24T14:48:51Z",
       "side": 1,
       "message": "+ override?",
+      "range": {
+        "startLine": 63,
+        "startChar": 30,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "6a75b07f36b4d76198de15be9a0359b82bf6346b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0718641_43202d33",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T18:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3768b5d_81659dee",
       "range": {
         "startLine": 63,
         "startChar": 30,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d542faa7_f7667cb7",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T18:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4232b0e6_bdf4586a",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "6a75b07f36b4d76198de15be9a0359b82bf6346b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5db31b0_6ae27dbb",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27f18e9_f8545aa8",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T18:52:43Z",
+      "side": 1,
+      "message": "Done.  Old code was using getService",
+      "parentUuid": "c5db31b0_6ae27dbb",
+      "range": {
+        "startLine": 127,
+        "startChar": 29,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "6a75b07f36b4d76198de15be9a0359b82bf6346b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e53aefb_92e59bd9",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-03-24T14:48:51Z",
       "side": 1,
       "message": "do we ELOG or (better) write something in the trace when this fails?",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 17
+      },
+      "revId": "6a75b07f36b4d76198de15be9a0359b82bf6346b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0d2c28_861931ba",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T18:52:43Z",
+      "side": 1,
+      "message": "Done.  Added log in android_power_data_source.  Will change to write to trace in another CL.",
+      "parentUuid": "8e53aefb_92e59bd9",
       "range": {
         "startLine": 139,
         "startChar": 0,
