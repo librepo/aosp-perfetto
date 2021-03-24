@@ -16,6 +16,23 @@
       "message": "Awesome this is a lot cleaner on the trace processor side. LGTM :)",
       "revId": "46e445a0db331bce5a4b1825eaa3fa9bcf757e9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89fea3c_39dc0f0b",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-24T18:29:48Z",
+      "side": 1,
+      "message": "I need to change all of these Begin calls into BeginTyped and then validate the provided row. I won\u0027t finish that today. Will work on this tomorrow.\n\nBut the rest of the CL should be fine since the metric validates so we\u0027re basically verified it works as expected.",
+      "revId": "46e445a0db331bce5a4b1825eaa3fa9bcf757e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
