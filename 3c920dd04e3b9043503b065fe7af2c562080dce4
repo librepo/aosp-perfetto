@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "989e9ba0_22b734bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T02:31:35Z",
+      "side": 1,
+      "message": "\u003e If it\u0027s not there -\u003e log some error in the trace, so we can turn this into an error stat in the pipeline (i.e. a kError in trace_processor/storage/stats.h)\n\nIs there an existing generic error log proto I can use to log the error in the trace?  Or is that something I should add to the power stats proto?",
+      "parentUuid": "5e048c61_1ea6a404",
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3875fb_53da6607",
