@@ -132,6 +132,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d83bc315_865c5c26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-24T13:32:44Z",
+      "side": 1,
+      "message": "Just fyi, people normally only use the \u0027Ack\u0027 when they didn\u0027t actually make a change (because the comment became moot or because the suggestion was optional and you decided against it) see https://sites.google.com/corp/google.com/tops-wiki/tools-dashboards/critique#h.p_4XA9EqcZhdKq for some context. That link is about critique not gerrit but a lot still applies.",
+      "parentUuid": "63776d47_2bf8e866",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "557db7b58d43ab787297bf81fb9adffc52925de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "08ed2d4b_7f8f879e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
