@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad5fcb1_c9113f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-24T17:10:54Z",
+      "side": 1,
+      "message": "Now using the sub-table this is ~equal in performance and has accurate thread_dur for chromium thread slices.\n\nPTAL. I\u0027ve validated it on 400 traces and the only one that failed was the one where when we export it the old viewer stacks them wrong and ignores an event.",
+      "revId": "de0d2951fe5d6efa0b6986e816dcf90fdb451648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

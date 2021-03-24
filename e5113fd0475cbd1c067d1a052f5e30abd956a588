@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25e1465_9b6f9343",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-24T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c912ca9_c78b7a89",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91d32b55_ea89f152",
@@ -168,6 +186,24 @@
       "side": 1,
       "message": "I\u0027ve left a comment about how we should do this.",
       "parentUuid": "d7cd3ba2_887e6ab0",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde2f45a_a6d817a1",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-24T17:10:54Z",
+      "side": 1,
+      "message": "Should this be chrome_thread_slice or as Deep suggests slice_thread_time or thread_time_slice? I personally think thread_time_slice or track_thread_slice makes the most sense since this is something that the Client API will emit for track events as well right? Not just chrome.\n\nAnd it also has thread counters not just thread_time.",
+      "parentUuid": "89c6f3fe_4d909d55",
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
