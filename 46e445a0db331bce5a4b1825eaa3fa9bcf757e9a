@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017a02cb_aef0e067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-24T17:18:55Z",
+      "side": 1,
+      "message": "Awesome this is a lot cleaner on the trace processor side. LGTM :)",
+      "revId": "46e445a0db331bce5a4b1825eaa3fa9bcf757e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
