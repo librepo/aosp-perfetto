@@ -87,6 +87,24 @@
       "parentUuid": "9d061dd9_2a95caf6",
       "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ccc6b9_6e9b2479",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Ack.  Will consider this in another CL.",
+      "parentUuid": "5ff8b1d7_b3d1f986",
+      "revId": "90f72f597a1e3955224462099c1b1894f834aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

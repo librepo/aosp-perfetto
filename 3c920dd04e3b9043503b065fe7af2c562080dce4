@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd9e679_26a6ab4b",
+        "filename": "protos/perfetto/config/power/android_power_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d3875fb_53da6607",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede359da_6281befa",
@@ -82,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1f172d_3af7bc44",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ede359da_6281befa",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085b1d44_878d4ab1",
@@ -95,6 +143,24 @@
       "writtenOn": "2021-03-22T21:34:52Z",
       "side": 1,
       "message": "Add a comment saying that the problem this is solving is the fact that the powerstats service was migrated from HAL to AIDL, so some (older) devices have only the HAL, some others only the AIDL interface",
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fe99df_3da787f9",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085b1d44_878d4ab1",
       "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -145,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ef7417_d464b4f9",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4151c018_e2d9ef64",
+      "range": {
+        "startLine": 59,
+        "startChar": 70,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b188d154_550c3d89",
@@ -158,6 +248,30 @@
       "writtenOn": "2021-03-22T21:34:52Z",
       "side": 1,
       "message": "std::move\n\n(Does android::sp have a copy ctor? Isn\u0027t that a unique_ptr equivalent?)",
+      "range": {
+        "startLine": 75,
+        "startChar": 72,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1fe91b_d7866888",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Ack. android::sp does have a copy ctor.  It\u0027s a shared_ptr equivalent.",
+      "parentUuid": "b188d154_550c3d89",
       "range": {
         "startLine": 75,
         "startChar": 72,
@@ -215,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e82c83a_34ca6b4d",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c56e53_77db4b9c",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a51c38d5_269a82a7",
@@ -228,6 +366,30 @@
       "writtenOn": "2021-03-22T21:34:52Z",
       "side": 1,
       "message": "can this just be:\n\nreturn std::make_unique\u003cPowerStatsHalDataProvider\u003e(hal::IPowerStats::getService()); ?\n\nWhy do you first get a naked pointer and then wrap it? the branch doesn\u0027t make too much sense to me, in the else case you still return a nullptr",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 17
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dfda20_7860c0a9",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a51c38d5_269a82a7",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -261,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e2c5fa_eb478c6e",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7a5a20e_34cf7924",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e9c4d5_2ed3e44c",
@@ -274,6 +460,30 @@
       "writtenOn": "2021-03-22T21:34:52Z",
       "side": 1,
       "message": "don\u0027t we need to retry the connection in this case? or can we keep using the same?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 23
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f8c0ff_08a6ac98",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Added retry back in.  In the previous patch, I had the InitializePowerStatsService which will retry on the start of every trace.  So I don\u0027t feel necessary to retry on every tick in the case that the service is lazily initialized.",
+      "parentUuid": "53e9c4d5_2ed3e44c",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -369,6 +579,30 @@
       "side": 1,
       "message": "I probably misunderstood how things works then.  I thought there is an actual service running.  If we can be sure it will be there if it is implemented, then we can lazily initialize it without issue.",
       "parentUuid": "eb4d72dc_3ea34fa6",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "3c920dd04e3b9043503b065fe7af2c562080dce4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2decab85_9ec5323b",
+        "filename": "src/android_internal/power_stats.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-24T10:52:14Z",
+      "side": 1,
+      "message": "Removed now that I have a better understanding of how services are declared.",
+      "parentUuid": "7d27e905_d2faa8c1",
       "range": {
         "startLine": 72,
         "startChar": 44,
