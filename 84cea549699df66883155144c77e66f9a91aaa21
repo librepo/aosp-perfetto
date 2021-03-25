@@ -39,6 +39,30 @@
       },
       "revId": "84cea549699df66883155144c77e66f9a91aaa21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cfab8b7_d6c4890c",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1044651
+      },
+      "writtenOn": "2021-03-25T19:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d370d558_471d72dc",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 42
+      },
+      "revId": "84cea549699df66883155144c77e66f9a91aaa21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
