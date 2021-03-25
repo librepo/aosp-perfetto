@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e248624_24d12663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T19:31:18Z",
+      "side": 1,
+      "message": "Thanks some comments!",
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e64fc0d_0fcb8c15",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T19:31:18Z",
+      "side": 1,
+      "message": "the copyright header should be the same for all files, shouldn\u0027t add extra names here or anywhere else (I believe that\u0027s the point of signing the CLA).",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 1
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a710f808_6de6473f",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T19:31:18Z",
+      "side": 1,
+      "message": "can you add a comment saying that this file supports only the SDK (https://perfetto.dev/docs/instrumentation/tracing-sdk) from the release branches",
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6157cfad_258e2b14",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T19:31:18Z",
+      "side": 1,
+      "message": "do we need this? If so we need a way to keep this up to date or will diverge 100% over time if people have to manually keep it in sync.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d91d036_a8bf7f63",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T19:31:18Z",
+      "side": 1,
+      "message": "\"e.g., v13.0\" so people know how they look like 😊",
+      "range": {
+        "startLine": 26,
+        "startChar": 59,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
