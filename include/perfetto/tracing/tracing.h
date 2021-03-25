@@ -80,7 +80,7 @@ struct TracingError {
 };
 
 struct TracingInitArgs {
-  uint32_t backends = 0;                     // One or more BackendFlags.
+  uint32_t backends = 0;                     // One or more BackendTypes.
   TracingBackend* custom_backend = nullptr;  // [Optional].
 
   // [Optional] Platform implementation. It allows the embedder to take control
@@ -116,6 +116,21 @@ struct TracingInitArgs {
   // Note: With the default value of 0ms, batching still happens but with a zero
   // delay, i.e. commits will be sent to the service at the next opportunity.
   uint32_t shmem_batch_commits_duration_ms = 0;
+
+  // [Optional] If set, this callback is executed (on an internal perfetto
+  // thread) when the current process attempts to connect to the backend of
+  // |backend_type| to check if the connection should be allowed. It should
+  // execute |result_callback| with the result of the check (synchronuosly or
+  // asynchronously on any thread). If the result is false, the consumer
+  // connection is aborted. Chrome uses this to restrict creating tracing
+  // sessions based on an enterprise policy.
+  struct AllowConsumerSessionCallbackArgs {
+    BackendType backend_type;
+    std::function<void(bool /*allow*/)> result_callback;
+  };
+  using AllowConsumerSessionCallback =
+      std::function<void(const AllowConsumerSessionCallbackArgs&)>;
+  AllowConsumerSessionCallback allow_consumer_session_callback = nullptr;
 
  protected:
   friend class Tracing;
