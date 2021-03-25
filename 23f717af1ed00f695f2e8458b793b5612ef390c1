@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "071d0ba1_07a11e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-25T18:18:53Z",
+      "side": 1,
+      "message": "Sami, PTAL when you get back.\n\nWe ended up needing this callback-based per-consumer check, because we can\u0027t check the enterprise policy when tracing and the SDK are initialized in Chrome (too early during startup..).",
+      "revId": "23f717af1ed00f695f2e8458b793b5612ef390c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
