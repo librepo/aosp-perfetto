@@ -31,9 +31,9 @@ bool g_was_initialized = false;
 
 // static
 void Tracing::InitializeInternal(const TracingInitArgs& args) {
-  static TracingInitArgs init_args;
+  static TracingInitArgs* init_args;  // Leaked.
   if (g_was_initialized) {
-    if (!(init_args == args)) {
+    if (!(*init_args == args)) {
       PERFETTO_ELOG(
           "Tracing::Initialize() called more than once with different args. "
           "This is not supported, only the first call will have effect.");
@@ -47,7 +47,7 @@ void Tracing::InitializeInternal(const TracingInitArgs& args) {
   internal::TracingMuxerImpl::InitializeInstance(args);
   internal::TrackRegistry::InitializeInstance();
   g_was_initialized = true;
-  init_args = args;
+  init_args = new TracingInitArgs(args);
 }
 
 // static

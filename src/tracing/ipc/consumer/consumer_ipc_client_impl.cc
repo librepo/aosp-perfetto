@@ -63,7 +63,6 @@ void ConsumerIPCClientImpl::OnConnect() {
 }
 
 void ConsumerIPCClientImpl::OnDisconnect() {
-  PERFETTO_DLOG("Tracing service connection failure");
   connected_ = false;
   consumer_->OnDisconnect();  // Note: may delete |this|.
 }
