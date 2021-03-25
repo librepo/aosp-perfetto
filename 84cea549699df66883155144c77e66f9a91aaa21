@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31008fb_6a8bc2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T10:54:28Z",
+      "side": 1,
+      "message": "LGTM with a final comment",
+      "revId": "84cea549699df66883155144c77e66f9a91aaa21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d370d558_471d72dc",
+        "filename": "src/android_internal/power_stats.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-25T10:54:28Z",
+      "side": 1,
+      "message": "you need the same for cur.type. If for any reason result.type is too long it would copy a non-terminated string",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 42
+      },
+      "revId": "84cea549699df66883155144c77e66f9a91aaa21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
