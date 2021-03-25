@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2f51ec_b3ac2af1",
+        "filename": "test/trace_processor/chrome/scroll_jank_cause_queuing_delay.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-25T10:55:55Z",
+      "side": 1,
+      "message": "So this trace was captured locally so this will appear as CrProcessMain for everything normally, but you\u0027ve got the process which should be fine.\n\nNote that system traces the process name will be different (it will be like \"com.google.chrome\" for browser and \"sandbox\" for renderer and so on).\n\nThis isn\u0027t a problem but just a heads up. I\u0027m not sure if we store the chrome version of the name anywhere. I think its in the trace but not exposed currently.",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "fc2989f9c74c32df3a778c92d7dc2c0c49b8fcc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
