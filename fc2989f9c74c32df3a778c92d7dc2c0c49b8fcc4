@@ -22,6 +22,30 @@
       },
       "revId": "fc2989f9c74c32df3a778c92d7dc2c0c49b8fcc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427801ed_2fdeec35",
+        "filename": "test/trace_processor/chrome/scroll_jank_cause_queuing_delay.out",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-03-25T13:39:08Z",
+      "side": 1,
+      "message": "Yeah I saw the thread name issue coming but had thought chrome_processes.sql did some canonicalisation of the process name itself. Apparently not.\n\nIf we\u0027re going to put this into a metric and do summation then I think we need to make sure the names we record are consistent.\n\nIf we don\u0027t then we\u0027ll have a bias in our results towards things that happen in non-system traces. (We will anyway but this will segment them).\n\nI think we should augment chrome_processes.sql with a descriptive name and make that report consistently either one of CrProcessMain or CrRendererMain. I have a feeling we can use the reported thread names to help determine the process names.\n\nWill land this now and then fix it up in a follow up.",
+      "parentUuid": "9c2f51ec_b3ac2af1",
+      "range": {
+        "startLine": 3,
+        "startChar": 11,
+        "endLine": 3,
+        "endChar": 24
+      },
+      "revId": "fc2989f9c74c32df3a778c92d7dc2c0c49b8fcc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
