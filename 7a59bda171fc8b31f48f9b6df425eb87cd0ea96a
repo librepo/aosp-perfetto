@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4662373b_2b3caeda",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1660382
+      },
+      "writtenOn": "2021-03-26T12:20:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "9e64fc0d_0fcb8c15",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 1
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a710f808_6de6473f",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-03-25T19:31:18Z",
       "side": 1,
       "message": "can you add a comment saying that this file supports only the SDK (https://perfetto.dev/docs/instrumentation/tracing-sdk) from the release branches",
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf28c82_7ceafe45",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1660382
+      },
+      "writtenOn": "2021-03-26T12:20:36Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "a710f808_6de6473f",
       "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -105,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908495b9_f8fd4f87",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1660382
+      },
+      "writtenOn": "2021-03-26T12:20:36Z",
+      "side": 1,
+      "message": "A meson wrap-git can anyway specify a revision, like a release tag, so this line is not really needed.",
+      "parentUuid": "225840be_52417e49",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d91d036_a8bf7f63",
@@ -118,6 +184,30 @@
       "writtenOn": "2021-03-25T19:31:18Z",
       "side": 1,
       "message": "\"e.g., v13.0\" so people know how they look like 😊",
+      "range": {
+        "startLine": 26,
+        "startChar": 59,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "7a59bda171fc8b31f48f9b6df425eb87cd0ea96a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d263ed_3d728755",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1660382
+      },
+      "writtenOn": "2021-03-26T12:20:36Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "1d91d036_a8bf7f63",
       "range": {
         "startLine": 26,
         "startChar": 59,
