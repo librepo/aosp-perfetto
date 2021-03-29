@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59fcb62_12b21ab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T12:03:13Z",
+      "side": 1,
+      "message": "As discussed, let\u0027s split the callback into a separate policy/observer interface that we can extend later with similar things if needed.",
+      "revId": "c4c2f98303bc4c1f74619cd2b04b7302068290fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7402bb13_eaaf80e7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T12:03:13Z",
+      "side": 1,
+      "message": "nit: Make an early return instead to reduce indentation?",
+      "range": {
+        "startLine": 1525,
+        "startChar": 6,
+        "endLine": 1525,
+        "endChar": 8
+      },
+      "revId": "c4c2f98303bc4c1f74619cd2b04b7302068290fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0965be_a8bfbab0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2882,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T12:03:13Z",
+      "side": 1,
+      "message": "Should we reset this flag to avoid leaking it to other tests?",
+      "range": {
+        "startLine": 2882,
+        "startChar": 2,
+        "endLine": 2882,
+        "endChar": 36
+      },
+      "revId": "c4c2f98303bc4c1f74619cd2b04b7302068290fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
