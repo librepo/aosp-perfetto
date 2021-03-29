@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b246483d_d2db774e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-29T17:04:50Z",
+      "side": 1,
+      "message": "Gentle ping :)",
+      "revId": "32653fce7d08ba5dcfb775bf1e744e261e92cc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
