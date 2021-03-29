@@ -301,6 +301,30 @@
       },
       "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89484f2d_30ae3867",
+        "filename": "src/trace_processor/tables/cpu_slice.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-29T15:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ea31f3_dbc25cc4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

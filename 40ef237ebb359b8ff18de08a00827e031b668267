@@ -158,6 +158,30 @@
       },
       "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5687ffa2_c4554fc0",
+        "filename": "src/trace_processor/metrics/chrome/blink_gc_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-29T15:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a46eabc_d0298900",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "40ef237ebb359b8ff18de08a00827e031b668267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
