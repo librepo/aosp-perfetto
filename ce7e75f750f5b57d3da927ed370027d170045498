@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd40068b_66bdde18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T16:32:59Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24ec26f_5aa8bdee",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T16:32:59Z",
+      "side": 1,
+      "message": "nit: \u003d nullptr;",
+      "range": {
+        "startLine": 403,
+        "startChar": 17,
+        "endLine": 403,
+        "endChar": 24
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb8b8eb_090e79f6",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T16:32:59Z",
+      "side": 1,
+      "message": "nit: I can\u0027t remember if we disallow complex statically constructed objects in tests, but if not this could just be a plain old TestTracingPolicy g_test_tracing_policy;",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 17
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fb4284_476ba675",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-03-29T16:32:59Z",
+      "side": 1,
+      "message": "Does this comment need updating?",
+      "range": {
+        "startLine": 2890,
+        "startChar": 5,
+        "endLine": 2890,
+        "endChar": 11
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
