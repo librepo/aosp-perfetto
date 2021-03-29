@@ -33,6 +33,23 @@
       "message": "Sorry this slipped under the radar somehow :/\n\nlgtm!",
       "revId": "32653fce7d08ba5dcfb775bf1e744e261e92cc7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d554d0a5_092c227e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2021-03-29T17:25:00Z",
+      "side": 1,
+      "message": "np, thanks!",
+      "revId": "32653fce7d08ba5dcfb775bf1e744e261e92cc7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
