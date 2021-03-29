@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58dbd8bd_e88f145d",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1359352
+      },
+      "writtenOn": "2021-03-29T12:36:06Z",
+      "side": 1,
+      "message": "maybe lets add a separate table before main_process_slice that does not group by and define main_process_slice as that table + groubpy)? this will be useful for other things too - count of binder calls, extracting timestamps for activities, etc",
+      "range": {
+        "startLine": 315,
+        "startChar": 7,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
