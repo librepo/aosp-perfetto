@@ -22,6 +22,30 @@
       },
       "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb272925_0c0aa6cd",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-29T13:05:57Z",
+      "side": 1,
+      "message": "I am a bit worried about the impact of such a change on query performance and resource usage. Right now `main_process_slice` table is a very small one, because of very strict grouping and filtering. What you are suggesting is to materialise an intermediate table that could in theory be arbitrarily large, although filtering might still keep it relatively small.\n\nIoannis, based on the commit history you\u0027ve worked on optimising this part in the past, WDYT?",
+      "parentUuid": "58dbd8bd_e88f145d",
+      "range": {
+        "startLine": 315,
+        "startChar": 7,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
