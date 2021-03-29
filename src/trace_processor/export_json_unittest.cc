@@ -32,6 +32,7 @@
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/metadata_tracker.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
+#include "src/trace_processor/tables/slice_tables.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 #include "test/gtest_and_gmock.h"
@@ -130,13 +131,11 @@ TEST_F(ExportJsonTest, StorageWithOneSlice) {
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
-  SliceId slice_id =
-      context_.storage->mutable_slice_table()
-          ->Insert({kTimestamp, kDuration, track, cat_id, name_id, 0, 0, 0})
-          .id;
-  context_.storage->mutable_thread_slices()->AddThreadSlice(
-      slice_id, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
-      kThreadInstructionDelta);
+  // The chrome_thread_slice table is a sub table of slice.
+  context_.storage->mutable_chrome_thread_slice_table()->Insert(
+      {kTimestamp, kDuration, track, cat_id, name_id, 0, 0, 0, SliceId(0u), 0,
+       kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
+       kThreadInstructionDelta});
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
@@ -178,13 +177,10 @@ TEST_F(ExportJsonTest, StorageWithOneUnfinishedSlice) {
   context_.args_tracker->Flush();  // Flush track args.
   StringId cat_id = context_.storage->InternString(base::StringView(kCategory));
   StringId name_id = context_.storage->InternString(base::StringView(kName));
-  SliceId slice_id =
-      context_.storage->mutable_slice_table()
-          ->Insert({kTimestamp, kDuration, track, cat_id, name_id, 0, 0, 0})
-          .id;
-  context_.storage->mutable_thread_slices()->AddThreadSlice(
-      slice_id, kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
-      kThreadInstructionDelta);
+  context_.storage->mutable_chrome_thread_slice_table()->Insert(
+      {kTimestamp, kDuration, track, cat_id, name_id, 0, 0, 0, SliceId(0u), 0,
+       kThreadTimestamp, kThreadDuration, kThreadInstructionCount,
+       kThreadInstructionDelta});
 
   base::TempFile temp_file = base::TempFile::Create();
   FILE* output = fopen(temp_file.path().c_str(), "w+");
