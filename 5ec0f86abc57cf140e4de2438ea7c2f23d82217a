@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271dcbd4_68570f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-29T09:25:01Z",
+      "side": 1,
+      "message": "Looks fab to me 😊\n\nCan I tick autosubmit on this?\nIIRC you won\u0027t get a \"submit\" button even after I LGTM. Some google need to press it for you (or tick autosubmit)",
+      "revId": "5ec0f86abc57cf140e4de2438ea7c2f23d82217a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
