@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b7e7952_d91a9216",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-30T10:13:43Z",
+      "side": 1,
+      "message": "Can we name this jit_compiling_methods ? The current wording implies that they were compiled in advance",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdefdf56_97789a50",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-30T10:13:43Z",
+      "side": 1,
+      "message": "Why distinct here (i\u0027d expect we wouldn\u0027t jit the same method twice, and if we do we probably want to know?)",
+      "range": {
+        "startLine": 316,
+        "startChar": 16,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8029f2a0_8042d914",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-30T10:13:43Z",
+      "side": 1,
+      "message": "Can there be other prefixes (AFAICT from JitCompiler::CompileMethod it cannot)",
+      "range": {
+        "startLine": 325,
+        "startChar": 31,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58dbd8bd_e88f145d",
         "filename": "src/trace_processor/metrics/android/android_startup.sql",
         "patchSetId": 1
@@ -38,6 +107,30 @@
       "side": 1,
       "message": "I am a bit worried about the impact of such a change on query performance and resource usage. Right now `main_process_slice` table is a very small one, because of very strict grouping and filtering. What you are suggesting is to materialise an intermediate table that could in theory be arbitrarily large, although filtering might still keep it relatively small.\n\nIoannis, based on the commit history you\u0027ve worked on optimising this part in the past, WDYT?",
       "parentUuid": "58dbd8bd_e88f145d",
+      "range": {
+        "startLine": 315,
+        "startChar": 7,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9370de90_91533686",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-03-30T10:13:43Z",
+      "side": 1,
+      "message": "Assuming we\u0027ll always filter for specific slice names it\u0027s hard to predict without measuring.\n\nIf the intent is to share the launch_processes -\u003e slices set of joins we can just create a view. I would also support adding a count on main_process_slice for everything",
+      "parentUuid": "cb272925_0c0aa6cd",
       "range": {
         "startLine": 315,
         "startChar": 7,
