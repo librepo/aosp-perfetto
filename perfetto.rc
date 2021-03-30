@@ -72,3 +72,25 @@ on property:persist.traced.enable=0
 # Reset the Perfetto guard rail state on boot:
 on post-fs-data
     rm /data/misc/perfetto-traces/.guardraildata
+
+#############################################################################
+#  mm_events.sh - Arms a perfetto trace config that is triggered
+#                 on memory pressure (kmem_activity trigger)
+#############################################################################
+
+service mm_events-sh /system/bin/mm_events.sh \
+                        --buffer_size_kb ${persist.mm_events.buffer_size.kb:-512} \
+                        --vmstat_period_ms ${persist.mm_events.vmstat_period.ms:-500} \
+                        --trigger_timeout_ms ${persist.mm_events.trigger_timeout.ms:-3600000} \
+                        --stop_delay_ms ${persist.mm_events.stop_delay.ms:-360000}
+    class late_start
+    disabled
+    oneshot
+    user nobody
+    group nobody
+
+on property:persist.mm_events.enabled=true && property:persist.traced.enable=1
+    restart mm_events-sh   # Restart to reset backoff interval
+
+on property:persist.mm_events.enabled=false
+    stop mm_events-sh
