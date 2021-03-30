@@ -16,6 +16,161 @@
       "message": "PTAL thanks!",
       "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60782803_430bdd8e",
+        "filename": "include/perfetto/ext/base/base64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "given it\u0027s only one function can we put it in string_utils.h/cc?  we start having quite some build edges at this point",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56a1e93_d514d34d",
+        "filename": "protos/perfetto/trace/ui_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "add a TODO explaining this will be filled later on and add a go/ link to the doc?",
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a4e48c_1b4bfd4a",
+        "filename": "src/base/base64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "const void* (and reinrepret cast in the impl), so this works with const char as well?",
+      "range": {
+        "startLine": 31,
+        "startChar": 31,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd6c1c2_dd781d42",
+        "filename": "src/base/base64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "out.reserve((size +2) * 4 / 3) ?",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1c497e_c4cca482",
+        "filename": "src/trace_processor/importers/proto/metadata_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1df707_07f06365",
+        "filename": "src/trace_processor/importers/proto/metadata_module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "add a TODO to add all the other metadata stuff that predates modules in here?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e12fdb_37397d31",
+        "filename": "src/trace_processor/importers/proto/metadata_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T14:23:23Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0be42475a99e2a04c8e9f80892af4a92b2648c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
