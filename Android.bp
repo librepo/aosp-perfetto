@@ -9686,6 +9686,7 @@ cc_binary {
     "perfetto_defaults",
   ],
   required: [
+    "arm-mm_events-sh",
     "libperfetto_android_internal",
     "traced_perf",
     "trigger_perfetto",
