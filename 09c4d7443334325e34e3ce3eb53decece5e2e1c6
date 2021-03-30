@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "09c4d7443334325e34e3ce3eb53decece5e2e1c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e21811f_f49613ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T17:04:25Z",
+      "side": 1,
+      "message": "LG with some comments",
+      "revId": "09c4d7443334325e34e3ce3eb53decece5e2e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94749a0_aac8285e",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T17:04:25Z",
+      "side": 1,
+      "message": "can you add:\n1. a buffer that has a \\0 in the middle?\n2. a binary buffer\n2. A case that ends up having + and / to formalize the base64 dialect?",
+      "range": {
+        "startLine": 302,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 49
+      },
+      "revId": "09c4d7443334325e34e3ce3eb53decece5e2e1c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
