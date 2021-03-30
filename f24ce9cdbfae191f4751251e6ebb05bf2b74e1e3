@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0983c3a_4d4afbb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2021-03-30T12:19:32Z",
+      "side": 1,
+      "message": "The TH failures are just due to automerger delays.",
+      "revId": "f24ce9cdbfae191f4751251e6ebb05bf2b74e1e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
