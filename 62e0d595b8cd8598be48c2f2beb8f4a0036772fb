@@ -73,6 +73,30 @@
       },
       "revId": "62e0d595b8cd8598be48c2f2beb8f4a0036772fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2104394_f511caa8",
+        "filename": "src/trace_processor/importers/systrace/systrace_line_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-03-30T12:11:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "6e60be4d_59a38533",
+      "range": {
+        "startLine": 255,
+        "startChar": 30,
+        "endLine": 255,
+        "endChar": 45
+      },
+      "revId": "62e0d595b8cd8598be48c2f2beb8f4a0036772fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
