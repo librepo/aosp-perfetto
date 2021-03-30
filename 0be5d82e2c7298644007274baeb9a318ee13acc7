@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "0be5d82e2c7298644007274baeb9a318ee13acc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33bfd959_d7b5f45e",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T18:12:49Z",
+      "side": 1,
+      "message": "I don\u0027t think you needed the std::string wrapper for this? the same should work without the std::string and the helper function",
+      "range": {
+        "startLine": 303,
+        "startChar": 26,
+        "endLine": 303,
+        "endChar": 52
+      },
+      "revId": "0be5d82e2c7298644007274baeb9a318ee13acc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
