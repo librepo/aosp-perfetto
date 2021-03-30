@@ -288,6 +288,20 @@ TEST(StringUtilsTest, TrimLeading) {
   EXPECT_EQ(TrimLeading(" aaaaa     "), "aaaaa     ");
 }
 
+TEST(StringUtilsTest, Base64Encode) {
+  auto base64_encode = [](const std::string& str) {
+    return Base64Encode(str.c_str(), str.size());
+  };
+
+  EXPECT_EQ(base64_encode(""), "");
+  EXPECT_EQ(base64_encode("f"), "Zg==");
+  EXPECT_EQ(base64_encode("fo"), "Zm8=");
+  EXPECT_EQ(base64_encode("foo"), "Zm9v");
+  EXPECT_EQ(base64_encode("foob"), "Zm9vYg==");
+  EXPECT_EQ(base64_encode("fooba"), "Zm9vYmE=");
+  EXPECT_EQ(base64_encode("foobar"), "Zm9vYmFy");
+}
+
 }  // namespace
 }  // namespace base
 }  // namespace perfetto
