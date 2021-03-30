@@ -16,6 +16,23 @@
       "message": "Looks good to me, seems like you would want to add test for the base64 but that\u0027s not really my call.",
       "revId": "8532fc9c9374007c509b78a401e199bae4c2055d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c77f4a_25148d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-30T16:05:33Z",
+      "side": 1,
+      "message": "Added the tests in a followup CL - aosp/1658329",
+      "revId": "8532fc9c9374007c509b78a401e199bae4c2055d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
