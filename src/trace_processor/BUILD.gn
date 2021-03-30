@@ -233,6 +233,8 @@ source_set("storage_full") {
     "importers/proto/heap_graph_module.h",
     "importers/proto/heap_graph_tracker.cc",
     "importers/proto/heap_graph_tracker.h",
+    "importers/proto/metadata_module.cc",
+    "importers/proto/metadata_module.h",
     "importers/proto/system_probes_module.cc",
     "importers/proto/system_probes_module.h",
     "importers/proto/system_probes_parser.cc",
