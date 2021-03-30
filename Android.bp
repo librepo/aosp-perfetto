@@ -9687,6 +9687,7 @@ cc_binary {
   ],
   required: [
     "libperfetto_android_internal",
+    "mm_events-sh",
     "traced_perf",
     "trigger_perfetto",
   ],
@@ -9905,6 +9906,12 @@ genrule {
     out: [
         "statslog_perfetto.cpp",
     ],
+}
+
+sh_binary {
+    name: "mm_events-sh",
+    src: "tools/mm_events.sh",
+    filename: "mm_events.sh",
 }
 
 package {
