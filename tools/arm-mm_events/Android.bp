@@ -1,0 +1,6 @@
+sh_binary {
+    name: "arm-mm_events-sh",
+    src: "arm-mm_events.sh",
+    filename: "arm-mm_events.sh",
+    init_rc: ["arm-mm_events.rc"],
+}
