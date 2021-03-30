@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "637370c8e72bc22679cdee1d2ec1d032cc1920a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5cf760_9c525036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T19:24:35Z",
+      "side": 1,
+      "message": "LGTM with comment added.\n+ chrome folks FYI in case I missed something (should be a no-op change but... you know how it something works) :)",
+      "revId": "637370c8e72bc22679cdee1d2ec1d032cc1920a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46be8fa8_4b0baeaf",
+        "filename": "src/trace_processor/importers/proto/metadata_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-30T19:24:35Z",
+      "side": 1,
+      "message": "add a comment explaining why the triggers are processed here and the rest in the tokenizer (i.e. the insertion in the table which requires ordering)",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "637370c8e72bc22679cdee1d2ec1d032cc1920a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
