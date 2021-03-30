@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835f394f_ff40d828",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-30T12:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c24ec26f_5aa8bdee",
+      "range": {
+        "startLine": 403,
+        "startChar": 17,
+        "endLine": 403,
+        "endChar": 24
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb8b8eb_090e79f6",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44cced6e_69062a31",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-30T12:56:11Z",
+      "side": 1,
+      "message": "exit-time destructors are forbidden also in tests 😞",
+      "parentUuid": "8cb8b8eb_090e79f6",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 17
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66fb4284_476ba675",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-03-29T16:32:59Z",
       "side": 1,
       "message": "Does this comment need updating?",
+      "range": {
+        "startLine": 2890,
+        "startChar": 5,
+        "endLine": 2890,
+        "endChar": 11
+      },
+      "revId": "ce7e75f750f5b57d3da927ed370027d170045498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f21a29_69d38f2e",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-30T12:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66fb4284_476ba675",
       "range": {
         "startLine": 2890,
         "startChar": 5,
