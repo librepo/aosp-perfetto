@@ -365,6 +365,20 @@ SELECT
         SELECT slice_proto
         FROM main_process_slice s
         WHERE s.launch_id = launches.id AND name = 'VerifyClass'
+      ),
+      'jit_compiled_methods', (
+        SELECT
+          COUNT(DISTINCT slice.name)
+        FROM launch_processes
+        JOIN thread ON (launch_processes.upid = thread.upid)
+        JOIN thread_track USING (utid)
+        JOIN slice ON (
+          slice.track_id = thread_track.id
+          AND slice.ts BETWEEN launches.ts AND launches.ts + launches.dur)
+        WHERE
+          launch_processes.launch_id = launches.id
+          AND slice.name LIKE '%JIT compiling%'
+          AND thread.name = 'Jit thread pool'
       )
     ),
     'hsc', (
