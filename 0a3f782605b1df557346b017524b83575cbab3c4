@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8064a578_05b244f8",
+        "filename": "test/trace_processor/chrome/chrome_processes.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-03-31T20:05:26Z",
+      "side": 1,
+      "message": "It\u0027s either that or that this is an old trace where something has changed in the format since it was made which means it misses data.",
+      "parentUuid": "0ac69311_24e4173c",
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58628661_6a53a1d7",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c00ae8_8d454d4c",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-03-31T20:05:26Z",
+      "side": 1,
+      "message": "That makes sense. type is also useless since it\u0027s always internal_process or internal_thread.",
+      "parentUuid": "58628661_6a53a1d7",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 125
+      },
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4973b6fb_722aff81",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-03-31T17:51:47Z",
       "side": 1,
       "message": "What are NULL threads? Did we just not write metadata for them?",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbf5da9_5fe6aa6f",
+        "filename": "test/trace_processor/chrome/chrome_threads_android_systrace.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-03-31T20:05:26Z",
+      "side": 1,
+      "message": "I suspect these are threads that don\u0027t actually execute during the trace.\n\nThe thread ids are declared in the process_tree, but without names. It\u0027s only when the threads execute that you get ftrace events with blocks like sched_switch that contain the thread name and this is I think how trace_processor names them.\n\nThese are all fields that are just pulled out the thread table so if there\u0027s a bug here it\u0027s in trace_processor itself.",
+      "parentUuid": "4973b6fb_722aff81",
       "range": {
         "startLine": 68,
         "startChar": 22,
