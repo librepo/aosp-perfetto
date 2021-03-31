@@ -228,6 +228,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac2ddb4f_3282dc94",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-03-31T16:26:42Z",
+      "side": 1,
+      "message": "Discussed offline - we\u0027re going to rename the table to thread_slice, and make the fields optional because technically we can have thread slices with missing thread_dur/ts or thread_instruction_count/delta and we\u0027d rather they not end up as default 0 values.",
+      "parentUuid": "dc9b7bc7_9d819491",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edb87d59_ff930265",
         "filename": "src/trace_processor/tables/cpu_slice.h",
         "patchSetId": 4
