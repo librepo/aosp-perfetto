@@ -204,6 +204,30 @@
       },
       "revId": "a5a39b0ac059d82439eb552616c3ed7f04f3012e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc94ea0_3e8311cb",
+        "filename": "protos/perfetto/trace/ui_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-03-31T18:51:01Z",
+      "side": 1,
+      "message": "But if we go there doesn\u0027t make more sense to use the upid (are they stable?)\nWe already have a notion of non-ambiguous PID (UPID) which the UIs can query, why do we need to synthesize it?\n\nFor the specific case we are talking about though, I am not sure they will have neither upid nor start time, as IIUC they will write this at benchmark run time probably?\n\nMy theory is that we won\u0027t need this for a while as, in the case of a benchmark, the pid we care about is likely to be a long-running pid which is valid throughout all the trace.",
+      "parentUuid": "0f4ff63d_49d15bac",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "a5a39b0ac059d82439eb552616c3ed7f04f3012e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
