@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "503b3afd_36837563",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-31T16:27:47Z",
+      "side": 1,
+      "message": "I\u0027d argue that \u0027jit_compiling_methods\u0027 is even more confusing because it suggests the compiling may not have been finished for some reason.\n\nI think jit_compiled_methods is OK, especially considering it\u0027s part of startup metrics, and I don\u0027t see how number of precompiled methods would be relevant to startup, so it should be clear in context. Maybe \u0027jit_compiled_methods_during_startup\u0027, but that seems a bit tautological in context.\n\nI did expand the comment a bit, though. That should help as well.",
+      "parentUuid": "4b7e7952_d91a9216",
+      "range": {
+        "startLine": 84,
+        "startChar": 20,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdefdf56_97789a50",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8d6220_3e68509a",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-31T16:27:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdefdf56_97789a50",
+      "range": {
+        "startLine": 316,
+        "startChar": 16,
+        "endLine": 316,
+        "endChar": 24
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8029f2a0_8042d914",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-03-30T10:13:43Z",
       "side": 1,
       "message": "Can there be other prefixes (AFAICT from JitCompiler::CompileMethod it cannot)",
+      "range": {
+        "startLine": 325,
+        "startChar": 31,
+        "endLine": 325,
+        "endChar": 32
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81dee04_9c7683d3",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-31T16:27:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8029f2a0_8042d914",
       "range": {
         "startLine": 325,
         "startChar": 31,
@@ -131,6 +203,30 @@
       "side": 1,
       "message": "Assuming we\u0027ll always filter for specific slice names it\u0027s hard to predict without measuring.\n\nIf the intent is to share the launch_processes -\u003e slices set of joins we can just create a view. I would also support adding a count on main_process_slice for everything",
       "parentUuid": "cb272925_0c0aa6cd",
+      "range": {
+        "startLine": 315,
+        "startChar": 7,
+        "endLine": 326,
+        "endChar": 45
+      },
+      "revId": "f82b2ef91670b199610d5ab9d44e7da2048a1cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6eebda3_89f5b925",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-03-31T16:27:47Z",
+      "side": 1,
+      "message": "OK, let\u0027s try adding a view\nI think it\u0027d be more flexible than adding everything to the existing table",
+      "parentUuid": "9370de90_91533686",
       "range": {
         "startLine": 315,
         "startChar": 7,
