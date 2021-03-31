@@ -8543,9 +8543,36 @@ message Trigger {
 
 // Begin of protos/perfetto/trace/ui_state.proto
 
-// TODO(lalitm): this will be filled in later with definition from
-// go/trace-ui-state.
-message UiState {}
+// Common state for UIs visualizing Perfetto traces.
+message UiState {
+  // The start and end bounds of the viewport of the UI in nanoseconds.
+  //
+  // The clock used for these timestamps is CLOCK_BOOTIME, the native clock
+  // used by trace processor for all timestamps.
+  optional int64 timeline_start_ts = 1;
+  optional int64 timeline_end_ts = 2;
+
+  // Indicates that the indicated process should be highlighted by the UI.
+  message HighlightProcess {
+    // The pid of the process to highlight. This is useful for UIs to focus
+    // on tracks of a particular process in the trace.
+    //
+    // If more than one process in a trace has the same pid, |start_ts| can
+    // be used (if available) to disambiguate. If start_ts is not present,
+    // it is UI implementation specific how the process to be focused will be
+    // chosen.
+    optional uint32 pid = 1;
+
+    // The start time of the process to highlight. This is useful to
+    // disambiguate between two processes which have the same pid in the
+    // trace.
+    //
+    // Implementation note: This field can be filled with the |start_ts|
+    // column of the |process| table (if non-null.)
+    optional int64 start_ts = 2;
+  }
+  optional HighlightProcess highlight_process = 3;
+}
 // End of protos/perfetto/trace/ui_state.proto
 
 // Begin of protos/perfetto/trace/trace_packet.proto
