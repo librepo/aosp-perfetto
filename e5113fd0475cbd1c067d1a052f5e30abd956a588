@@ -210,6 +210,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc9b7bc7_9d819491",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-31T12:49:03Z",
+      "side": 1,
+      "message": "Sounds like lalit is fine with chrome_thread_slice, Deep does this CL look good? Any concerns?",
+      "parentUuid": "dde2f45a_a6d817a1",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "edb87d59_ff930265",
         "filename": "src/trace_processor/tables/cpu_slice.h",
         "patchSetId": 4
