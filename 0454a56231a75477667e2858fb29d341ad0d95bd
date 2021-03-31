@@ -16,6 +16,29 @@
       "message": "It really needs a couple of tests for chrome_processes.sql itself, which I\u0027ll do now.",
       "revId": "0454a56231a75477667e2858fb29d341ad0d95bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01f79c8_dedd7fbf",
+        "filename": "src/trace_processor/metrics/chrome/chrome_processes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-31T14:36:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we have a system trace in the test traces and I think this is now complex enough we should at least have a regression test, whereas before it was pretty straight forward.\n\nSo lets record a small system trace (with system process scraping to get system names) and store it as a binary trace file that triggers a lot of these names (Bonus points if it has multiple chromes in the trace).\n\nProbably include the benchmark category as well so we compute our other metrics on it if we ever want to test something else with it.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0454a56231a75477667e2858fb29d341ad0d95bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
