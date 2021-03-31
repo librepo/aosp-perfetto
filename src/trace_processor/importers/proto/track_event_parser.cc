@@ -33,6 +33,7 @@
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
 #include "src/trace_processor/importers/track_event.descriptor.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/status_macros.h"
 
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -591,17 +592,29 @@ class TrackEventParser::EventImporter {
           "TrackEvent with phase B without thread association");
     }
 
-    auto opt_slice_id = context_->slice_tracker->Begin(
-        ts_, track_id_, category_id_, name_id_,
-        [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
+    base::Optional<tables::SliceTable::Id> opt_slice_id;
+    auto args_inserter = [this](BoundInserter* inserter) {
+      ParseTrackEventArgs(inserter);
+    };
+    if (utid_) {
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      tables::ChromeThreadSliceTable::Row row;
+      row.ts = ts_;
+      row.track_id = track_id_;
+      row.category = category_id_;
+      row.name = name_id_;
+      row.thread_ts = event_data_->thread_timestamp;
+      row.thread_dur = kPendingThreadDuration;
+      row.thread_instruction_count = event_data_->thread_instruction_count;
+      row.thread_instruction_delta = kPendingThreadInstructionDelta;
+      opt_slice_id = context_->slice_tracker->BeginTyped(
+          thread_slices, row, std::move(args_inserter));
+    } else {
+      opt_slice_id = context_->slice_tracker->Begin(
+          ts_, track_id_, category_id_, name_id_, std::move(args_inserter));
+    }
+
     if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp,
-          kPendingThreadDuration, event_data_->thread_instruction_count,
-          kPendingThreadInstructionDelta);
       MaybeParseFlowEvents();
     }
 
@@ -618,10 +631,15 @@ class TrackEventParser::EventImporter {
         ts_, track_id_, category_id_, name_id_,
         [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
     if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      thread_slices->UpdateThreadDeltasForSliceId(
-          opt_slice_id.value(), event_data_->thread_timestamp,
-          event_data_->thread_instruction_count);
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      auto maybe_row = thread_slices->id().IndexOf(*opt_slice_id);
+      PERFETTO_DCHECK(maybe_row.has_value());
+      auto tts = thread_slices->thread_ts()[*maybe_row];
+      auto tic = thread_slices->thread_instruction_count()[*maybe_row];
+      thread_slices->mutable_thread_dur()->Set(
+          *maybe_row, event_data_->thread_timestamp - tts);
+      thread_slices->mutable_thread_instruction_delta()->Set(
+          *maybe_row, event_data_->thread_instruction_count - tic);
     }
 
     return util::OkStatus();
@@ -636,18 +654,31 @@ class TrackEventParser::EventImporter {
     auto duration_ns = legacy_event_.duration_us() * 1000;
     if (duration_ns < 0)
       return util::ErrStatus("TrackEvent with phase X with negative duration");
-    auto opt_slice_id = context_->slice_tracker->Scoped(
-        ts_, track_id_, category_id_, name_id_, duration_ns,
-        [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
-    if (opt_slice_id.has_value()) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
+
+    base::Optional<tables::SliceTable::Id> opt_slice_id;
+    auto args_inserter = [this](BoundInserter* inserter) {
+      ParseTrackEventArgs(inserter);
+    };
+    if (utid_) {
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
       auto thread_duration_ns = legacy_event_.thread_duration_us() * 1000;
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp,
-          thread_duration_ns, event_data_->thread_instruction_count,
-          legacy_event_.thread_instruction_delta());
+      tables::ChromeThreadSliceTable::Row row;
+      row.ts = ts_;
+      row.track_id = track_id_;
+      row.category = category_id_;
+      row.name = name_id_;
+      row.thread_ts = event_data_->thread_timestamp;
+      row.thread_dur = thread_duration_ns;
+      row.thread_instruction_count = event_data_->thread_instruction_count;
+      row.thread_instruction_delta = legacy_event_.thread_instruction_delta();
+      opt_slice_id = context_->slice_tracker->BeginTyped(
+          thread_slices, row, std::move(args_inserter));
+    } else {
+      opt_slice_id = context_->slice_tracker->Begin(
+          ts_, track_id_, category_id_, name_id_, std::move(args_inserter));
+    }
+
+    if (opt_slice_id.has_value()) {
       MaybeParseFlowEvents();
     }
 
@@ -754,21 +785,32 @@ class TrackEventParser::EventImporter {
     // up nested underneath their parent slices.
     int64_t duration_ns = 0;
     int64_t tidelta = 0;
-    auto opt_slice_id = context_->slice_tracker->Scoped(
-        ts_, track_id_, category_id_, name_id_, duration_ns,
-        [this](BoundInserter* inserter) { ParseTrackEventArgs(inserter); });
+    base::Optional<tables::SliceTable::Id> opt_slice_id;
+    auto args_inserter = [this](BoundInserter* inserter) {
+      ParseTrackEventArgs(inserter);
+    };
+    if (utid_) {
+      auto* thread_slices = storage_->mutable_chrome_thread_slice_table();
+      tables::ChromeThreadSliceTable::Row row;
+      row.ts = ts_;
+      row.track_id = track_id_;
+      row.category = category_id_;
+      row.name = name_id_;
+      row.thread_ts = event_data_->thread_timestamp;
+      row.thread_dur = duration_ns;
+      row.thread_instruction_count = event_data_->thread_instruction_count;
+      row.thread_instruction_delta = tidelta;
+      opt_slice_id = context_->slice_tracker->ScopedTyped(
+          thread_slices, row, std::move(args_inserter));
+    } else {
+      opt_slice_id = context_->slice_tracker->Scoped(
+          ts_, track_id_, category_id_, name_id_, duration_ns,
+          std::move(args_inserter));
+    }
     if (!opt_slice_id.has_value()) {
       return util::OkStatus();
     }
     MaybeParseFlowEvents();
-    if (utid_) {
-      auto* thread_slices = storage_->mutable_thread_slices();
-      PERFETTO_DCHECK(!thread_slices->slice_count() ||
-                      thread_slices->slice_ids().back() < opt_slice_id.value());
-      thread_slices->AddThreadSlice(
-          opt_slice_id.value(), event_data_->thread_timestamp, duration_ns,
-          event_data_->thread_instruction_count, tidelta);
-    }
     return util::OkStatus();
   }
 
