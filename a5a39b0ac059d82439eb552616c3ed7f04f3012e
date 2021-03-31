@@ -228,6 +228,30 @@
       },
       "revId": "a5a39b0ac059d82439eb552616c3ed7f04f3012e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5b5f6b_af4758a8",
+        "filename": "protos/perfetto/trace/ui_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-03-31T19:37:49Z",
+      "side": 1,
+      "message": "upids are not stable and should not be relied upon at the proto level.\n\nPoint taken about the benchmark case: I was hoping this would be uncontentious (I discussed with jwg@ offline) but I don\u0027t want this to be a blocker so removing.",
+      "parentUuid": "4bc94ea0_3e8311cb",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "a5a39b0ac059d82439eb552616c3ed7f04f3012e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
