@@ -16,7 +16,7 @@ extra_cflags=\"$CFLAGS -Wno-implicit-int-float-conversion\" \
 extra_cxxflags=\"$CXXFLAGS\" extra_ldflags=\"$CXXFLAGS\" \
 is_system_compiler=true cc=\"$CC\" cxx=\"$CXX\" linker=\"gold\""
 
-if [ "$SANITIZER" = "address" ]; then
+if [ "$SANITIZER" = "address" || "$SANITIZER" = "coverage" ]; then
   GN_ARGS="$GN_ARGS is_asan=true";
 fi;
 
