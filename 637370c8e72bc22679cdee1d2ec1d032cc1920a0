@@ -35,6 +35,40 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "633a5dd9_437f81fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-31T07:16:34Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "637370c8e72bc22679cdee1d2ec1d032cc1920a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d562cc_af5e6e4e",
+        "filename": "src/trace_processor/importers/proto/metadata_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-03-31T07:16:34Z",
+      "side": 1,
+      "message": "Don\u0027t we need to register for the other fields as well?",
+      "revId": "637370c8e72bc22679cdee1d2ec1d032cc1920a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46be8fa8_4b0baeaf",
