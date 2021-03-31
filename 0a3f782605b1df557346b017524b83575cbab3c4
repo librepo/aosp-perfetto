@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac69311_24e4173c",
+        "filename": "test/trace_processor/chrome/chrome_processes.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-31T17:51:47Z",
+      "side": 1,
+      "message": "Same here, (in terms of which rows we test against) also why is start_ts and end_ts and the rest all null here? Just because its not a system trace? Strange trace_processor can\u0027t fill in the start_ts to the start of the trace...",
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58628661_6a53a1d7",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-31T17:51:47Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t expect on upid \u0026 id (trace processor implementation detail). Lets keep it to things that are trace dependent. Like pid, name, etc... Most of the others aren\u0027t related to our metric so probably just\n\npid,type,name,process_type",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 125
+      },
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4973b6fb_722aff81",
+        "filename": "test/trace_processor/chrome/chrome_threads_android_systrace.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-03-31T17:51:47Z",
+      "side": 1,
+      "message": "What are NULL threads? Did we just not write metadata for them?",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "0a3f782605b1df557346b017524b83575cbab3c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
