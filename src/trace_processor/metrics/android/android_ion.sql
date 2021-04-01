@@ -57,8 +57,8 @@ WINDOW win AS (
   ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
 );
 
-DROP VIEW IF EXISTS ion_alloc_stats;
-CREATE VIEW ion_alloc_stats AS
+DROP TABLE IF EXISTS ion_alloc_stats;
+CREATE TABLE ion_alloc_stats AS
 SELECT
   heap_name,
   SUM(instant_value) AS total_alloc_size_bytes
@@ -69,8 +69,8 @@ GROUP BY 1;
 -- different processes occurring at the same timestamp. We take the
 -- max as this will take both allocations into account at that
 -- timestamp.
-DROP VIEW IF EXISTS android_ion_event;
-CREATE VIEW android_ion_event AS
+DROP TABLE IF EXISTS android_ion_event;
+CREATE TABLE android_ion_event AS
 SELECT
   'counter' AS track_type,
   printf('ION allocations (heap: %s)', heap_name) AS track_name,
