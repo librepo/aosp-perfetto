@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc87fa8_61f8cdce",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T18:01:54Z",
+      "side": 1,
+      "message": "Fair.",
+      "parentUuid": "576ec790_b68ea412",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 77
+      },
+      "revId": "f5158e59d571e9286dc407fe8a474ed6f0d25619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb5bdf7_b2a66a72",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-01T17:39:35Z",
       "side": 1,
       "message": "Why are the ScrollUpdates now appearing in different tracks?\n\n(FYI If you ever want to look at them with the UI, you can do this:\npython tools/serialize_test_trace.py -- --descriptor \u003cOUTDIR\u003e/gen/protos/perfetto/trace/trace.descriptor \u003cINPUT\u003e.py \u003e \u003cOUTPUT\u003e.pb",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "f5158e59d571e9286dc407fe8a474ed6f0d25619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35befe77_d9547faf",
+        "filename": "test/trace_processor/chrome/scroll_jank_mojo_simple_watcher.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T18:01:54Z",
+      "side": 1,
+      "message": "This more closely reflects reality, each async update gets its own trace (because they overlap and each track needs to be a proper stack). https://source.chromium.org/chromium/chromium/src/+/master:ui/latency/latency_info.cc;l\u003d279;drc\u003d1f1f6c13b1351766d0c29e1609bc4e36c5e3b12c\n\nYeah I had to get Lalit to tell me how, but I had included in my review note an image of what this looks like: https://screenshot.googleplex.com/A9vngnqidbYKSiL",
+      "parentUuid": "5fb5bdf7_b2a66a72",
       "range": {
         "startLine": 111,
         "startChar": 10,
