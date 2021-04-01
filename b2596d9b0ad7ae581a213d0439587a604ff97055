@@ -22,6 +22,30 @@
       },
       "revId": "b2596d9b0ad7ae581a213d0439587a604ff97055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35292432_d0bc1b99",
+        "filename": "docs/contributing/sdk-releasing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-01T12:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3cfb235_65d63f65",
+      "range": {
+        "startLine": 24,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 53
+      },
+      "revId": "b2596d9b0ad7ae581a213d0439587a604ff97055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
