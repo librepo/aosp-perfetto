@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e790b0_32a174e3",
+        "filename": "test/trace_processor/chrome/chrome_processes.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T18:03:15Z",
+      "side": 1,
+      "message": "There is somewhere else for chrome only traces to look (the metadata table I think?) But we could figure that out later.",
+      "parentUuid": "c0b559f4_1b7b8167",
+      "revId": "837f29889cd9830f353be00a957cd53dfacd0713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c034d82d_84669bde",
