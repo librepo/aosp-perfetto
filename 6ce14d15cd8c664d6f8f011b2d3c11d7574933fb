@@ -50,6 +50,24 @@
       "message": "I\u0027d still add a diff test which takes e.g. the example trace and just dumps the stats for that trace. It will make sure we don\u0027t break this down the line.",
       "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35ca4ea_30242a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-01T17:21:07Z",
+      "side": 1,
+      "message": "Well, dumping the full stats table will become a change-detector, but I could pick out some exemplary stats entries from e.g. parsing the traced buffer stats packet.\n\nso it\u0027d be something like:\n  select * from stats where name in (... list of a handful of entries here ...)\n\nAnd maybe an invocation of the trace_stats.sql metric, with an asserion of non-zero bytes in output.\n\nDoes that sound like what you\u0027ve had in mind?",
+      "parentUuid": "74cbdcb4_836d7476",
+      "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
