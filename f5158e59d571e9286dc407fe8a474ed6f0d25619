@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d269112d_60b0d351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T14:34:41Z",
+      "side": 1,
+      "message": "Handy thing having the python is... to be able to quickly check this. \n\nThe trace looks like this after my modifications: https://screenshot.googleplex.com/A9vngnqidbYKSiL",
+      "revId": "f5158e59d571e9286dc407fe8a474ed6f0d25619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
