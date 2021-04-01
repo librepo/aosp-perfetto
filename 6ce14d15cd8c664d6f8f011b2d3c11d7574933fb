@@ -68,6 +68,24 @@
       "parentUuid": "74cbdcb4_836d7476",
       "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fd3703_083728bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-01T17:25:04Z",
+      "side": 1,
+      "message": "Fair point about change detector. I think we already have a test for stats table itself so don\u0027t think it\u0027s necessary to add another.\n\nLet\u0027s just go with this - LGTM.",
+      "parentUuid": "f35ca4ea_30242a6a",
+      "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
