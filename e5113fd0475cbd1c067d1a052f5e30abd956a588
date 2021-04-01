@@ -244,6 +244,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d48297_c94bec8a",
+        "filename": "src/trace_processor/metrics/experimental/blink_gc_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T17:10:13Z",
+      "side": 1,
+      "message": "Reworked it, a bit messy with all the base::Optional\u0027s everywhere but performance seems fine already validated 5 as I uploaded.",
+      "parentUuid": "ac2ddb4f_3282dc94",
+      "revId": "e5113fd0475cbd1c067d1a052f5e30abd956a588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb87d59_ff930265",
