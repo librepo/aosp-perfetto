@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442e95e0_8576d08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-01T16:42:53Z",
+      "side": 1,
+      "message": "I\u0027m ok with this as a temporary thing but I\u0027d prefer if in the future, we had SQL functions which generated the proto enum values rather than having just plain ints. This will allow us to do typechecking as well\n\nCan you please open a bug for me to look at in fixit to refine this?",
+      "revId": "a78a7bd1bf1110ddc94c3b16bf8487110f178e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
