@@ -36,39 +36,44 @@ import {
 const MARGIN_TOP = 3.5;
 const RECT_HEIGHT = 24.5;
 
+const follower: Map<CounterScaleOptions, CounterScaleOptions> = new Map([
+  [CounterScaleOptions.ZERO_BASED, CounterScaleOptions.MIN_MAX],
+  [CounterScaleOptions.MIN_MAX, CounterScaleOptions.DELTA_FROM_PREVIOUS],
+  [CounterScaleOptions.DELTA_FROM_PREVIOUS, CounterScaleOptions.ZERO_BASED]
+]);
+
+const tooltip: Map<CounterScaleOptions, string> = new Map([
+  [CounterScaleOptions.ZERO_BASED, 'zero based'],
+  [CounterScaleOptions.MIN_MAX, 'min/max'],
+  [CounterScaleOptions.DELTA_FROM_PREVIOUS, 'delta']
+]);
+
+const icon: Map<CounterScaleOptions, string> = new Map([
+  [CounterScaleOptions.ZERO_BASED, 'waterfall_chart'],
+  [CounterScaleOptions.MIN_MAX, 'show_chart'],
+  [CounterScaleOptions.DELTA_FROM_PREVIOUS, 'bar_chart']
+]);
+
 function scaleTooltip(scale?: CounterScaleOptions): string {
-  switch (scale) {
-    case 'RELATIVE':
-      return 'Use zero-based scale';
-    case 'DELTA':
-      return 'Use delta scale';
-    case 'DEFAULT':
-    default:
-      return 'Use zero-based scale';
-  }
+  const source: string = extractFromMap(
+      tooltip, tooltip.get(CounterScaleOptions.ZERO_BASED)!, scale);
+  const destination: string = extractFromMap(
+      tooltip, '', nextScale(scale));  // fallback case will never occur
+  return `Toggle scale from ${source} to ${destination}`;
 }
 
 function scaleIcon(scale?: CounterScaleOptions): string {
-  switch (scale) {
-    case 'DELTA':
-      return 'bar_chart';
-    case 'RELATIVE':
-    case 'DEFAULT':
-    default:
-      return 'show_chart';
-  }
+  return extractFromMap(icon, icon.get(CounterScaleOptions.ZERO_BASED)!, scale);
 }
 
 function nextScale(scale?: CounterScaleOptions): CounterScaleOptions {
-  switch (scale) {
-    case 'RELATIVE':
-      return 'DELTA';
-    case 'DELTA':
-      return 'DEFAULT';
-    case 'DEFAULT':
-    default:
-      return 'RELATIVE';
-  }
+  return extractFromMap(follower, CounterScaleOptions.MIN_MAX, scale);
+}
+
+function extractFromMap<T>(
+    map: Map<CounterScaleOptions, T>, fallback: T, scale?: CounterScaleOptions):
+    T {
+  return (scale !== undefined && map.has(scale)) ? map.get(scale)! : fallback;
 }
 
 class CounterTrack extends Track<Config, Data> {
@@ -101,7 +106,11 @@ class CounterTrack extends Track<Config, Data> {
       },
       i: scaleIcon(this.config.scale),
       tooltip: scaleTooltip(this.config.scale),
-      showButton: !!this.config.scale && this.config.scale !== 'DEFAULT',
+      /**
+       * this check underneath catches ZERO_BASED because it's the first element
+       * in the enum
+       */
+      showButton: !!this.config.scale,
     }));
     return buttons;
   }
@@ -121,14 +130,15 @@ class CounterTrack extends Track<Config, Data> {
     assertTrue(data.timestamps.length === data.lastValues.length);
     assertTrue(data.timestamps.length === data.totalDeltas.length);
 
-    const scale: CounterScaleOptions = this.config.scale || 'DEFAULT';
+    const scale: CounterScaleOptions =
+        this.config.scale || CounterScaleOptions.ZERO_BASED;
 
     let minValues = data.minValues;
     let maxValues = data.maxValues;
     let lastValues = data.lastValues;
     let maximumValue = data.maximumValue;
     let minimumValue = data.minimumValue;
-    if (scale === 'DELTA') {
+    if (scale === CounterScaleOptions.DELTA_FROM_PREVIOUS) {
       lastValues = data.totalDeltas;
       minValues = data.totalDeltas;
       maxValues = data.totalDeltas;
@@ -151,7 +161,7 @@ class CounterTrack extends Track<Config, Data> {
     const unitGroup = Math.floor(exp / 3);
     let yMin = 0;
     let yLabel = '';
-    if (scale === 'RELATIVE') {
+    if (scale === CounterScaleOptions.MIN_MAX) {
       yRange = maximumValue - minimumValue;
       yMin = minimumValue;
       yLabel = 'min - max';
@@ -159,7 +169,7 @@ class CounterTrack extends Track<Config, Data> {
       yRange = minimumValue < 0 ? yMax * 2 : yMax;
       yMin = minimumValue < 0 ? -yMax : 0;
       yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
-      if (scale === 'DELTA') {
+      if (scale === CounterScaleOptions.DELTA_FROM_PREVIOUS) {
         yLabel += '\u0394';
       }
     }
@@ -226,7 +236,8 @@ class CounterTrack extends Track<Config, Data> {
 
     if (this.hoveredValue !== undefined && this.hoveredTs !== undefined) {
       // TODO(hjd): Add units.
-      let text = scale === 'DELTA' ? 'delta: ' : 'value: ';
+      let text = scale === CounterScaleOptions.DELTA_FROM_PREVIOUS ? 'delta: ' :
+                                                                     'value: ';
       text += `${this.hoveredValue.toLocaleString()}`;
 
       ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
@@ -297,7 +308,9 @@ class CounterTrack extends Track<Config, Data> {
     const time = timeScale.pxToTime(x);
 
     const values =
-        this.config.scale === 'DELTA' ? data.totalDeltas : data.lastValues;
+        this.config.scale === CounterScaleOptions.DELTA_FROM_PREVIOUS ?
+        data.totalDeltas :
+        data.lastValues;
     const [left, right] = searchSegment(data.timestamps, time);
     this.hoveredTs = left === -1 ? undefined : data.timestamps[left];
     this.hoveredTsEnd = right === -1 ? undefined : data.timestamps[right];
