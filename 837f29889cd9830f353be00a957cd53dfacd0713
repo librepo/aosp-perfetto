@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4ce7c_cfacefca",
+        "filename": "test/trace_processor/chrome/chrome_processes.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T14:55:22Z",
+      "side": 1,
+      "message": "Do you think we could get the type? (Canary, dev, beta, stable, chromium)? Or is that to difficult?\n\nFine if we don\u0027t, just thinking about tagging. Currently we do the tagging in a complex way in the chrometto pipeline, but if we could get the type here we could say which one has the most \"chrome time\" and tag the trace as that version.",
+      "revId": "837f29889cd9830f353be00a957cd53dfacd0713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c034d82d_84669bde",
+        "filename": "test/trace_processor/chrome/chrome_processes_android_systrace.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-04-01T14:55:22Z",
+      "side": 1,
+      "message": "Looks like this test is failing:\n\nLooks this is all the output for the threads in the expectations but this is supposed to be the output for processes.\n\n\nhttps://ci.perfetto.dev/#!/logs/20210331200427--cls-1656680-4--linux-clang-x86_64-debug\n\n```\n759,\"ThreadPoolForegroundWorker\",0,\"ThreadPoolForegroundWorker\"\n[00:13:39] -13760,\"Chrome_ChildIOThread\",0,\"Chrome_ChildIOThread\"\n[00:13:39] -13761,\"GpuMemoryThread\",0,\"GpuMemoryThread\"\n[00:13:39] -13763,\"Compositor\",0,\"Compositor\"\n[00:13:39] -13765,\"ThreadPoolSingl\",0,\"ThreadPoolSingl\"\n[00:13:39] -13766,\"CompositorTileWorker1\",0,\"CompositorTileWorker1\"\n[00:13:39] -13767,\"CompositorTileWorkerBackground\",0,\"CompositorTileWorkerBackground\"\n[00:13:39] -13795,\"ThreadPoolForegroundWorker\",0,\"ThreadPoolForegroundWorker\"\n[00:13:39] -13796,\"ThreadPoolForeg\",0,\"ThreadPoolForeg\"\n[00:13:39] -0,\"[NULL]\",0,\"[NULL]\"\n[00:13:39] +\"pid\",\"name\",\"process_type\"\n[00:13:39] +13315,\"com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7\",\"Renderer\"\n[00:13:39] +10090,\"com.android.chrome\",\"Browser\"\n[00:13:39] +9523,\"org.chromium.chrome\",\"Browser\"\n[00:13:39] +10168,\"com.android.chrome:privileged_process0\",\"Gpu\"\n[00:13:39] +8982,\"com.chrome.dev\",\"Browser\"\n[00:13:39] +9065,\"com.chrome.dev_zygote\",\"Zygote\"\n[00:13:39] +9102,\"com.chrome.dev:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\",\"Renderer\"\n[00:13:39] +9119,\"com.chrome.dev:privileged_process0\",\"Gpu\"\n[00:13:39] +9267,\"com.chrome.dev:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1\",\"Renderer\"\n[00:13:39] +9564,\"org.chromium.chrome_zygote\",\"Zygote\"\n[00:13:39] +9592,\"org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0\",\"Renderer\"\n[00:13:39] +9597,\"org.chromium.chrome:privileged_process0\",\"Privileged\"\n[00:13:39] +27524,\"com.android.chrome_zygote\",\"Zygote\"\n[00:13:39] +13698,\"com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12\",\"Renderer\"\n[00:13:39] +13736,\"com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13\",\"Renderer\"\n```",
+      "revId": "837f29889cd9830f353be00a957cd53dfacd0713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
