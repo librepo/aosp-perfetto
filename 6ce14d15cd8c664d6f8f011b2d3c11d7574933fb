@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41df93f_e60cfb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-01T15:26:10Z",
+      "side": 1,
+      "message": "Ioannis, before I go through the effort of adding a diff test, how does this look?",
+      "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
