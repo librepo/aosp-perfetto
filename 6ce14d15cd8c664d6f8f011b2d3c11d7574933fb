@@ -33,6 +33,23 @@
       "message": "Actually, given that the only useful output of this metric is in a serialized proto form, I can\u0027t think of a particularly useful diff test given the current options. We\u0027d need a way to deserialise \u0026 query protos as part of a diff test.\n\nHence sending the patch as is to Lalit for the final call. Do tell if there\u0027s indeed a testing approach I\u0027ve overlooked.",
       "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cbdcb4_836d7476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-01T16:44:32Z",
+      "side": 1,
+      "message": "I\u0027d still add a diff test which takes e.g. the example trace and just dumps the stats for that trace. It will make sure we don\u0027t break this down the line.",
+      "revId": "6ce14d15cd8c664d6f8f011b2d3c11d7574933fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
