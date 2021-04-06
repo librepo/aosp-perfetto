@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2425f4be_bc5cf215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-06T19:44:36Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "65cf1a6ae51966e6a72ce29272cb55e869858965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917324fc_e59f6ac5",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-06T19:44:36Z",
+      "side": 1,
+      "message": "nit: base::ArraySize",
+      "range": {
+        "startLine": 84,
+        "startChar": 53,
+        "endLine": 84,
+        "endChar": 59
+      },
+      "revId": "65cf1a6ae51966e6a72ce29272cb55e869858965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec25fad8_76c10a5b",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-06T19:44:36Z",
+      "side": 1,
+      "message": "nnit: you can just intern event.layer_name() directly I think. No need to do all of this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 92,
+        "endChar": 64
+      },
+      "revId": "65cf1a6ae51966e6a72ce29272cb55e869858965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41bc7ae1_ca9e6875",
+        "filename": "src/trace_processor/importers/proto/graphics_frame_event_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-06T19:44:36Z",
+      "side": 1,
+      "message": "nit:: base::ArraySize",
+      "range": {
+        "startLine": 213,
+        "startChar": 53,
+        "endLine": 213,
+        "endChar": 59
+      },
+      "revId": "65cf1a6ae51966e6a72ce29272cb55e869858965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
