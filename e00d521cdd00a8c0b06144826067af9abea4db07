@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fe806d_dab8aec0",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-04-06T14:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac3202e_dd728f40",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "e00d521cdd00a8c0b06144826067af9abea4db07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed5e391_022e5187",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-06T11:11:22Z",
       "side": 1,
       "message": "please use something other than ts as the vast majority of time this means timestamp",
+      "range": {
+        "startLine": 405,
+        "startChar": 35,
+        "endLine": 405,
+        "endChar": 37
+      },
+      "revId": "e00d521cdd00a8c0b06144826067af9abea4db07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3caa96d4_87de96b4",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-04-06T14:12:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed5e391_022e5187",
       "range": {
         "startLine": 405,
         "startChar": 35,
