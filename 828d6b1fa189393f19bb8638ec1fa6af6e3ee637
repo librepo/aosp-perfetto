@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "403ffa4d_19bf98cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "Instead of having one-property per setting (this is really exploding the trace config onto properties) can we have a property to pass a file path with a trace config? So you can tell OEMs: this is our reference config, this is how we suggest to tweak that?",
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926c177a_2f1da687",
+        "filename": "tools/arm-mm_events/arm-mm_events.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "TVH \"arm\" here is a bit confusing. For a while I thought \"why is this ARM specific?\" Then I realized you really meant \"arm \" as in \"arming a trigger\" 😄\n\nAlso just move this to perfetto.rc, adding a ###### banner to explain these lines are about go:mm/events/design. no need to create a separate file IMHO.",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cd22e8_0c3ff9c4",
+        "filename": "tools/arm-mm_events/arm-mm_events.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "same about \"arm\" in the name. Just call it mm_events?",
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eebef20_623cbef2",
+        "filename": "tools/arm-mm_events/arm-mm_events.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "does this work on android? Isn\u0027t it /system/bin/sh?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf472ff_7843c576",
+        "filename": "tools/arm-mm_events/arm-mm_events.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "Explain in the comment that this might be pulled in the system partition by perfetto.rc",
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8045c66_d10dae3a",
+        "filename": "tools/arm-mm_events/arm-mm_events.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "/dev/null ?",
+      "range": {
+        "startLine": 156,
+        "startChar": 62,
+        "endLine": 156,
+        "endChar": 63
+      },
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74874da_faa56a1f",
+        "filename": "tools/arm-mm_events/arm-mm_events.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:42:19Z",
+      "side": 1,
+      "message": "won\u0027t this cause init to respawn this and repeat?",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 18
+      },
+      "revId": "828d6b1fa189393f19bb8638ec1fa6af6e3ee637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
