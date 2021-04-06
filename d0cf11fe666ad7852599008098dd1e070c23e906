@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9134ea68_934bab15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-04-06T20:50:16Z",
+      "side": 1,
+      "message": "\u003e I only have one question for +enh: is /system/bin/ ok as a path for a .sh script? If not is there a better path?\n\n`adb shell file /system/bin/ldd` should answer your question :-)\n\nmy main suggestion would be to remove the .sh --- no-one should need to care about the implementation language, and it lets you change your mind in future without looking so odd.\n\n\u003e TL;Dr it\u0027s a tool OEMs can enable in their QA / internal beta programs\n\ni think historically this would have been a candidate for xbin instead, but personally i\u0027d like to deprecate and remove that one day. i\u0027ve never seen the problem with having \"optional\" stuff in /bin.",
+      "parentUuid": "dc0bbd28_7f21c9b5",
+      "revId": "d0cf11fe666ad7852599008098dd1e070c23e906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c7f3f9_f981cbe7",
