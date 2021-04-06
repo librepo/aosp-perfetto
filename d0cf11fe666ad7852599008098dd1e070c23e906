@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0bbd28_7f21c9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T19:57:34Z",
+      "side": 1,
+      "message": "LGTM given also all the background offline conversation about when this is going to be enabled and handing the comms with OEM (TL;Dr it\u0027s a tool OEMs can enable in their QA / internal beta programs).\n\nI only have one question for +enh: is /system/bin/ ok as a path for a .sh script? If not is there a better path?\n\n% this q, it\u0027s a +2 for me, but I\u0027d just kindly ask to wait for enh (or anybody in his behalf) to answer the above\n",
+      "revId": "d0cf11fe666ad7852599008098dd1e070c23e906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c7f3f9_f981cbe7",
+        "filename": "Android.bp.extras",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T19:57:34Z",
+      "side": 1,
+      "message": "out of curiosity, is the default behavior to end up in /system/bin in SoonG? I was expecting the full path to be listed here",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 29
+      },
+      "revId": "d0cf11fe666ad7852599008098dd1e070c23e906",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
