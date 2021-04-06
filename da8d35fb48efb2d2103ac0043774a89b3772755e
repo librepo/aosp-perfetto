@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc9e21e_d76152c1",
+        "filename": "src/trace_processor/metrics/android/android_ion.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-06T09:34:41Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary. The data in this table is read just onnce by the UI.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
