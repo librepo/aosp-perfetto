@@ -327,15 +327,10 @@ The following optional arguments can be passed to `TRACE_EVENT` to add extra
 information to events:
 
 ```C++
-TRACE_EVENT("cat", "name"[, track][, timestamp][, lambda]);
-```
-
-or
-
-```C++
 TRACE_EVENT("cat", "name"[, track][, timestamp]
                          [, "debug_name1", debug_value1]
-                         [, "debug_name2", debug_value2]);
+                         [, "debug_name2", debug_value2],
+                         [, lambda]);
 ```
 
 Some examples of valid combinations:
@@ -371,7 +366,16 @@ Some examples of valid combinations:
 
    See |TracedValue| for recording custom types as debug annotations.
 
-4. An overridden track:
+4. One or two debug annotations and a lambda:
+
+   ```C++
+     TRACE_EVENT("category", "Name", "arg", value,
+         [&](perfetto::EventContext ctx) {
+       ctx.event()->set_custom_value(...);
+     });
+   ```
+
+5. An overridden track:
 
    ```C++
      TRACE_EVENT("category", "Name", perfetto::Track(1234));
@@ -379,7 +383,7 @@ Some examples of valid combinations:
 
    See |Track| for other types of tracks which may be used.
 
-5. A track and a lambda:
+6. A track and a lambda:
 
    ```C++
      TRACE_EVENT("category", "Name", perfetto::Track(1234),
@@ -388,14 +392,14 @@ Some examples of valid combinations:
      });
    ```
 
-6. A track and a timestamp:
+7. A track and a timestamp:
 
    ```C++
      TRACE_EVENT("category", "Name", perfetto::Track(1234),
          time_in_nanoseconds);
    ```
 
-7. A track, a timestamp and a lambda:
+8. A track, a timestamp and a lambda:
 
    ```C++
      TRACE_EVENT("category", "Name", perfetto::Track(1234),
@@ -404,7 +408,7 @@ Some examples of valid combinations:
      });
    ```
 
-8. A track and up to two debug annotions:
+9. A track and up to two debug annotions:
 
    ```C++
      TRACE_EVENT("category", "Name", perfetto::Track(1234),
