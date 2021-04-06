@@ -34,6 +34,23 @@
       "parentUuid": "fa1f4914_63df5cef",
       "revId": "523fff39493c030505977ba18ab08bed27bbe0eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97e0817_4cf1f835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T09:16:10Z",
+      "side": 1,
+      "message": "+2 given everybody is fine.",
+      "revId": "523fff39493c030505977ba18ab08bed27bbe0eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
