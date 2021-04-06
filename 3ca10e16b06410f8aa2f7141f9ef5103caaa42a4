@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb744df8_3bcb57cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-06T11:52:22Z",
+      "side": 1,
+      "message": "lgtm. I think this compat break is fairly benign. Would you mind also updating the documentation in track-event.md and adding a changelog entry about this? The former could also use a concrete example of how this works.",
+      "revId": "3ca10e16b06410f8aa2f7141f9ef5103caaa42a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
