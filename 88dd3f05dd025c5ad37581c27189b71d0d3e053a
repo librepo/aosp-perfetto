@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1ab632_53eb0436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-06T12:37:07Z",
+      "side": 1,
+      "message": "Exciting! Didn\u0027t read all the details yet, but had some high-level questions.\n\nAlso, reminder to update the documentation in track-event.md and tracks.h related to this.",
+      "revId": "88dd3f05dd025c5ad37581c27189b71d0d3e053a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176be63e_68d51df2",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-06T12:37:07Z",
+      "side": 1,
+      "message": "What do you think about allowing more than one lambda in the same way we do with debug annotations? I wonder if that would be a more composable way to add flow events, user-defined counters, etc. without adding a ton more overloads.",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "88dd3f05dd025c5ad37581c27189b71d0d3e053a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe9394a_a8948818",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-06T12:37:07Z",
+      "side": 1,
+      "message": "Is this a note for the user or a note on the internal implementation? In other words, is this a compatibility break?",
+      "range": {
+        "startLine": 240,
+        "startChar": 16,
+        "endLine": 240,
+        "endChar": 21
+      },
+      "revId": "88dd3f05dd025c5ad37581c27189b71d0d3e053a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
