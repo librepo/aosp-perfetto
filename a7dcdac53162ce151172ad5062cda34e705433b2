@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e60df8_4a7273ee",
+        "filename": "perfetto.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T15:16:43Z",
+      "side": 1,
+      "message": "discussed offline, let\u0027s just turn this into a /vendor/ file that the vendor can customize, rather than selecting some random properties they can override.\n\nsomething like:\nif ( -f /vendor/alternative_mm_event.perfetto-config); then\n  use that one\nelse\n  use the default one\nfi",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 85,
+        "endChar": 82
+      },
+      "revId": "a7dcdac53162ce151172ad5062cda34e705433b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c4bff3_a0dbe4c4",
+        "filename": "tools/mm_events/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T15:16:43Z",
+      "side": 1,
+      "message": "can you just add it to /Android.bp.extra? so we know that all extra extension points are in one place. gen_anroid_bp will append that to the root /Android.bp",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "a7dcdac53162ce151172ad5062cda34e705433b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
