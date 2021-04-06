@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1a2d4f_6f87c8f6",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-06T10:58:49Z",
+      "side": 0,
+      "message": "Are we still enforcing this somehow? Or is it no longer necessary?",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "8724789e2c69455605d70f27d1b07c6ce9bce6ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
