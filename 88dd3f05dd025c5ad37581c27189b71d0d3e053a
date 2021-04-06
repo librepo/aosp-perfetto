@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b451666_9dacdce7",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-06T18:52:11Z",
+      "side": 1,
+      "message": "Please see a TODO in the extra_track_event_args.h :) \n\nThe only immediate obstacle is that perfetto::EventContext is non-copyable and each lambda gets it by value. Dealing with this doesn\u0027t seems to be too difficult, but it probably belongs to a follow-up.",
+      "parentUuid": "176be63e_68d51df2",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 25
+      },
+      "revId": "88dd3f05dd025c5ad37581c27189b71d0d3e053a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abe9394a_a8948818",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-06T12:37:07Z",
       "side": 1,
       "message": "Is this a note for the user or a note on the internal implementation? In other words, is this a compatibility break?",
+      "range": {
+        "startLine": 240,
+        "startChar": 16,
+        "endLine": 240,
+        "endChar": 21
+      },
+      "revId": "88dd3f05dd025c5ad37581c27189b71d0d3e053a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f759250b_32576a0f",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-06T18:52:11Z",
+      "side": 1,
+      "message": "Yep, it\u0027s purely an note on the implementation.\n(I felt that it was worth including as it wasn\u0027t immediately obvious and caused me some grief)\n\nIt indeed was somewhat confusing, thanks, so I tweaked the wording here a bit (s/passed/captured, most importantly).",
+      "parentUuid": "abe9394a_a8948818",
       "range": {
         "startLine": 240,
         "startChar": 16,
