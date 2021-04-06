@@ -16,6 +16,23 @@
       "message": "(I was making proto changes and when running the tool it was stamping ridiculous paths into the generated headers.)\n\nPTAL?",
       "revId": "4aa09f80b936ee70e60240145acbf457a659cd3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38021c6b_ae54de41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-06T20:01:01Z",
+      "side": 1,
+      "message": "Ah makes totally sense, I never realized it before, tried to use the same rationale of yours elsewhere (depend on the __file__ not cwd()), but missed it here.\nI guess everybody else so far has ran it from the root and went unnoticed.",
+      "revId": "4aa09f80b936ee70e60240145acbf457a659cd3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
