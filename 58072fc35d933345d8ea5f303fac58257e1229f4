@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "245463ad_4a803c60",
+        "filename": "src/trace_processor/metrics/experimental/media_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-07T09:16:01Z",
+      "side": 1,
+      "message": "Hmm, with the \"GROUP BY\" this is a little more complicated than just PlaybackStart.* sadly. IIRC you can\u0027t use * in the GROUP BY clause, so you\u0027d have to list the columns there explicitly, and using explicit columns in one place but not the other is a bit inconsistent.",
+      "parentUuid": "b9c32897_e37444a6",
+      "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5a61f732_44e2dde9",
         "filename": "src/trace_processor/metrics/experimental/media_metric.sql",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2021-03-22T22:58:58Z",
       "side": 1,
       "message": "Wishful thinking: I wonder if we should expose a dynamic table per slice name somehow where the column is each of the columns. Do we have plans to do that for strongly typed protos? It would be so nice if we had a table for VideoRendererImpl::Render with the args as column.",
+      "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c8758f_444241b9",
+        "filename": "src/trace_processor/metrics/experimental/media_metric.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-07T09:16:01Z",
+      "side": 1,
+      "message": "Hmm good question. Probably something worth exploring, maybe we could have a helper like \"SELECT * FROM typed_slice(\u0027VideoRendererImpl::Render\u0027)\".",
+      "parentUuid": "5a61f732_44e2dde9",
       "revId": "58072fc35d933345d8ea5f303fac58257e1229f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
