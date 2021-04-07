@@ -267,6 +267,10 @@ export class FrontendLocalState {
     this.ratelimitedUpdateVisible();
   }
 
+  getVisibleStateBounds(): [number, number] {
+    return [this._visibleState.startSec, this._visibleState.endSec];
+  }
+
   // Whenever start/end px of the timeScale is changed, update
   // the resolution.
   updateLocalLimits(pxStart: number, pxEnd: number) {
