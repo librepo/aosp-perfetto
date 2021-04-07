@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20180397_d4953381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-07T08:26:42Z",
+      "side": 1,
+      "message": "Nice :) some comments on my side will leave the rest to Hector",
+      "revId": "83b8f8537854dad5af1cd37b6cf5e5c34b1bf990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701770bd_e3e11d9a",
+        "filename": "ui/src/tracks/counter/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-07T08:26:42Z",
+      "side": 1,
+      "message": "I\u0027d leave this as it was (see other comment for rationale)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "83b8f8537854dad5af1cd37b6cf5e5c34b1bf990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a5edb7_cbbe930a",
+        "filename": "ui/src/tracks/counter/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-07T08:26:42Z",
+      "side": 1,
+      "message": "imho a switch statement is more robust and reliable than this, as you can deal with catching extensions later on (also I\u0027d leave the type as a \u0027X\u0027|\u0027Y\u0027|\u0027Z\u0027 rather than enum)\n\nInstead of these enums I\u0027d do something like\n\ninterface CounterScaleOption {\n  tooltip: string;\n  icon: string;\n  ...\n}\n\nfunction getCounterScaleOption(type: string) : CounterScaleOption {\n  switch(type) {\n    case \u0027ZERO_BASED\u0027:\n      return  {tooltip: \u0027zero based\u0027, icon:\u0027min/max\u0027, ...}\n    ... and so on\n  }\n\n}",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "83b8f8537854dad5af1cd37b6cf5e5c34b1bf990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
