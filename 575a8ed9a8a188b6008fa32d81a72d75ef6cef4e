@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8644d1_2af4026d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-07T19:23:03Z",
+      "side": 1,
+      "message": "Ah ok thanks for the context. LGTM in that case :)",
+      "parentUuid": "b4f38fa0_eb44c527",
+      "revId": "575a8ed9a8a188b6008fa32d81a72d75ef6cef4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9539377_e8f25cda",
@@ -113,6 +131,30 @@
       "writtenOn": "2021-04-07T16:09:29Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "c634ab76_ee573c25",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "575a8ed9a8a188b6008fa32d81a72d75ef6cef4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031d50d0_adb10646",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-07T19:23:03Z",
+      "side": 1,
+      "message": "Ack",
       "parentUuid": "c634ab76_ee573c25",
       "range": {
         "startLine": 87,
