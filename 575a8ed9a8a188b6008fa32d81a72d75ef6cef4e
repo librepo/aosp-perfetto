@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f38fa0_eb44c527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1482115
+      },
+      "writtenOn": "2021-04-07T13:21:07Z",
+      "side": 1,
+      "message": "I would like to add some (internal only) tradefed tests that use Python. The Python scripts will also be usable standalone (without tradefed), which can be useful for ad hoc testing, prototyping new tests, etc.",
+      "parentUuid": "63264437_13e5b495",
+      "revId": "575a8ed9a8a188b6008fa32d81a72d75ef6cef4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9539377_e8f25cda",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-07T13:00:05Z",
       "side": 1,
       "message": "Naming wise, I would not call this libperfetto as there\u0027s a separate thing called libperfetto which is unrelated to this. Can we call this perfetto-trace-processor-python or similar?",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "575a8ed9a8a188b6008fa32d81a72d75ef6cef4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c634ab76_ee573c25",
+        "filename": "Android.bp.extras",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1482115
+      },
+      "writtenOn": "2021-04-07T13:21:07Z",
+      "side": 1,
+      "message": "OK. Done.",
+      "parentUuid": "d9539377_e8f25cda",
       "range": {
         "startLine": 87,
         "startChar": 11,
