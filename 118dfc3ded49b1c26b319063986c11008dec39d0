@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cc00e2_a8d7f9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-04-07T11:16:00Z",
+      "side": 1,
+      "message": "Approvals got lost because of aosp/1666139, could you re-approve?",
+      "revId": "118dfc3ded49b1c26b319063986c11008dec39d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
