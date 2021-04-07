@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e2f982_66bd7a4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-07T12:54:44Z",
+      "side": 1,
+      "message": "moving this to Lalit who owns the python library. seems fine to me but will leave him to comment",
+      "revId": "575a8ed9a8a188b6008fa32d81a72d75ef6cef4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
