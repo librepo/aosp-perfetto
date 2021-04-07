@@ -38,7 +38,7 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
 
     if (this.maxDurNs === 0) {
       const maxDurResult = await this.query(`
-        select max(dur)
+        select max(CASE dur WHEN -1 THEN (SELECT end_ts FROM trace_bounds) - ts ELSE dur END)
         from experimental_slice_layout
         where filter_track_ids = '${this.config.trackIds.join(',')}'
       `);
@@ -51,12 +51,12 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
       SELECT
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
         ts,
-        max(dur) as dur,
+        max(CASE dur WHEN -1 THEN (SELECT end_ts FROM trace_bounds) - ts ELSE dur END) as dur,
         layout_depth,
         name,
         id,
         dur = 0 as is_instant,
-        dur = -1 as is_incomplete
+        FALSE as is_incomplete
       from experimental_slice_layout
       where
         filter_track_ids = '${this.config.trackIds.join(',')}' and

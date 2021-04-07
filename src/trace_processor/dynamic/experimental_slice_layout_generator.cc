@@ -37,9 +37,11 @@ struct GroupInfo {
 
 ExperimentalSliceLayoutGenerator::ExperimentalSliceLayoutGenerator(
     StringPool* string_pool,
-    const tables::SliceTable* table)
+    const tables::SliceTable* table,
+    const TraceStorage* storage)
     : string_pool_(string_pool),
       slice_table_(table),
+      storage_(storage),
       empty_string_id_(string_pool_->InternString("")) {}
 ExperimentalSliceLayoutGenerator::~ExperimentalSliceLayoutGenerator() = default;
 
@@ -197,7 +199,9 @@ Table ExperimentalSliceLayoutGenerator::ComputeLayoutTable(
     uint32_t depth = depth_col[i];
     int64_t start = ts_col[i];
     int64_t dur = dur_col[i];
-    int64_t end = start + dur;
+    // Extend unfinished slices to the end of the trace.
+    int64_t end =
+        dur == -1 ? storage_->GetTraceTimestampBoundsNs().second : start + dur;
     InsertSlice(id_map, id, parent_id);
     std::map<tables::SliceTable::Id, GroupInfo>::iterator it;
     bool inserted;

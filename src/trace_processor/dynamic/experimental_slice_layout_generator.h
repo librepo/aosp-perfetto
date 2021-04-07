@@ -32,7 +32,8 @@ class ExperimentalSliceLayoutGenerator
       static_cast<uint32_t>(tables::SliceTable::ColumnIndex::arg_set_id) + 2;
 
   ExperimentalSliceLayoutGenerator(StringPool* string_pool,
-                                   const tables::SliceTable* table);
+                                   const tables::SliceTable* table,
+                                   const TraceStorage* storage);
   virtual ~ExperimentalSliceLayoutGenerator() override;
 
   Table::Schema CreateSchema() override;
@@ -55,6 +56,7 @@ class ExperimentalSliceLayoutGenerator
 
   StringPool* string_pool_;
   const tables::SliceTable* slice_table_;
+  const TraceStorage* storage_;
   const StringPool::Id empty_string_id_;
 };
 
