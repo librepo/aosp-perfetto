@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b442f1e0_7d3b1d29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15eaf07c_79cdef9d",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4af285c8_cd1daa5c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b05e3dc_4db7a978",
+        "filename": "ui/src/frontend/drag/border_drag_strategy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ded65b2_95e530c6",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdb2d514_ad489e95",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-04-07T13:25:50Z",
       "side": 1,
       "message": "nit: need copyright header",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8f778b_922d5ece",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdb2d514_ad489e95",
       "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa24acde_311d03c4",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Yes, it\u0027s left over. Thanks for spotting.",
+      "parentUuid": "48389285_a5f1d030",
+      "range": {
+        "startLine": 14,
+        "startChar": 34,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b545be_626b3ab1",
@@ -109,6 +187,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a12a0d_740fbe92",
+        "filename": "ui/src/frontend/drag/inner_drag_strategy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78b545be_626b3ab1",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edd58dee_a24de436",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-04-07T13:25:50Z",
       "side": 1,
       "message": "nit: need copyright header",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8819e6_e2d3d6c9",
+        "filename": "ui/src/frontend/drag/outer_drag_strategy.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "edd58dee_a24de436",
       "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -151,6 +265,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bbb4614_848c6622",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "`visibleWindowTime` works the same. I\u0027ll switch it to that. Why are these 2 separate variables?",
+      "parentUuid": "05a9b74a_dca26951",
+      "range": {
+        "startLine": 271,
+        "startChar": 11,
+        "endLine": 271,
+        "endChar": 66
+      },
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abc0c723_1dbfa4b3",
         "filename": "ui/src/frontend/overview_timeline_panel.ts",
         "patchSetId": 2
@@ -162,6 +300,30 @@
       "writtenOn": "2021-04-07T13:25:50Z",
       "side": 1,
       "message": "is this needed? It seems like typescript should be able to infer it here.",
+      "range": {
+        "startLine": 139,
+        "startChar": 21,
+        "endLine": 139,
+        "endChar": 39
+      },
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7f3c7f_95c67583",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-07T15:49:36Z",
+      "side": 1,
+      "message": "For timeSpan, it will infer correctly. For pixelBounds, it will infer number[] `[number, number]`.\n\nAs a coding style, do you prefer not specifying the type if the compiler can infer it?",
+      "parentUuid": "abc0c723_1dbfa4b3",
       "range": {
         "startLine": 139,
         "startChar": 21,
