@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e13967_5eea85eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-07T10:14:13Z",
+      "side": 1,
+      "message": "I\u0027d just bypass presubmit at this point for this CL. It\u0027s been in limbo long enough and this change is certainly not causing a boot test to fail",
+      "revId": "f848d46ce55e8e3489a33a75110dd3d0aae56a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
