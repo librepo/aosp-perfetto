@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7308f744_8d273a7f",
+        "filename": "protos/perfetto/trace/track_event/traced_value.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T20:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8fdeb33_27b7bf7a",
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b0d2c3_967cf091",
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "Yeah, after thinking about this for a bit, I think I agree — will update this patch accordingly.",
       "parentUuid": "d2b0d2c3_967cf091",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7687a9_4a7d76f1",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T20:00:01Z",
+      "side": 1,
+      "message": "Okay, done now, PTAL!",
+      "parentUuid": "b8a09eac_d9f642af",
       "range": {
         "startLine": 231,
         "startChar": 11,
