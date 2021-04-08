@@ -22,6 +22,30 @@
       },
       "revId": "310f4bf4d3a3b4cb6bbea41de66dbe3a9d0a1563",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5480910a_68f70bb0",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-08T18:44:34Z",
+      "side": 1,
+      "message": "I have a WIP that introduces some more stats, will fold into that.",
+      "parentUuid": "39b825b3_35892faa",
+      "range": {
+        "startLine": 180,
+        "startChar": 72,
+        "endLine": 180,
+        "endChar": 74
+      },
+      "revId": "310f4bf4d3a3b4cb6bbea41de66dbe3a9d0a1563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
