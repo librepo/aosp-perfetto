@@ -787,7 +787,9 @@ message AndroidStartupMetric {
   message Activity {
     optional string name = 1;
     optional string method = 2;
-    optional Slice slice = 3;
+    optional int64 ts = 4;
+
+    reserved 3;
   }
 
   // Metrics with information about the status of odex files and the outcome
