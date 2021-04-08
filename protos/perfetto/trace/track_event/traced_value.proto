@@ -1,0 +1,51 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+// Underlying representation of perfetto::TracedValue C++ API and considered to
+// be an implementation detail as such. Users are strongly encouraged to use
+// TracedValue C++ API directly.
+//
+// Next ID: 11.
+message NamedTracedValue {
+  // For optimisation purposes, the proto message corresponds to a
+  // (name,TracedValue) pair, so a dictionary can be represented as repeated
+  // NamedTracedValue instead of having a separate message and incurring
+  // additional overhead. For TracedValues which are a part of an array, the
+  // name should always be empty.
+  oneof name_field {
+    uint64 name_iid = 1;
+    string name = 2;
+  }
+
+  optional bool bool_value = 3;
+  optional uint64 uint_value = 4;
+  optional int64 int_value = 5;
+  optional double double_value = 6;
+  optional string string_value = 7;
+  optional uint64 pointer_value = 8;
+  repeated NamedTracedValue dict_key_values = 9;
+  repeated NamedTracedValue array_values = 10;
+
+  // Both empty array and empty dictionary correspond to empty |dict_key_values|
+  // and |array_values|, use additional metadata to distinguish these cases (if
+  // |is_empty_array| is not present, the TracedValue is considered to be an
+  // empty dict).
+  optional bool is_empty_array = 11;
+}

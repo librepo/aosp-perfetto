@@ -331,7 +331,7 @@ class PERFETTO_EXPORT TrackEventLegacy {
                                char phase,
                                uint32_t flags,
                                Args&&... args) PERFETTO_NO_INLINE {
-    AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    WriteUntypedArguments(&ctx, std::forward<Args>(args)...);
     SetTrackIfNeeded(&ctx, phase, flags);
     if (NeedLegacyFlags(phase, flags)) {
       auto legacy_event = ctx.event()->set_legacy_event();
@@ -359,7 +359,7 @@ class PERFETTO_EXPORT TrackEventLegacy {
     //    internally. This is already done at the call site.
     //
     flags |= id.id_flags();
-    AddDebugAnnotations(&ctx, std::forward<Args>(args)...);
+    WriteUntypedArguments(&ctx, std::forward<Args>(args)...);
     int32_t pid_override = 0;
     int32_t tid_override = 0;
     uint64_t track_uuid = 0;
@@ -388,25 +388,25 @@ class PERFETTO_EXPORT TrackEventLegacy {
   }
 
   // No arguments.
-  static void AddDebugAnnotations(EventContext*) {}
+  static void WriteUntypedArguments(EventContext*) {}
 
   // One argument.
   template <typename ArgType>
-  static void AddDebugAnnotations(EventContext* ctx,
-                                  const char* arg_name,
-                                  ArgType&& arg_value) {
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name, arg_value);
+  static void WriteUntypedArguments(EventContext* ctx,
+                                    const char* arg_name,
+                                    ArgType&& arg_value) {
+    TrackEventInternal::WriteUntypedArgument(ctx, arg_name, arg_value);
   }
 
   // Two arguments.
   template <typename ArgType, typename ArgType2>
-  static void AddDebugAnnotations(EventContext* ctx,
-                                  const char* arg_name,
-                                  ArgType&& arg_value,
-                                  const char* arg_name2,
-                                  ArgType2&& arg_value2) {
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name, arg_value);
-    TrackEventInternal::AddDebugAnnotation(ctx, arg_name2, arg_value2);
+  static void WriteUntypedArguments(EventContext* ctx,
+                                    const char* arg_name,
+                                    ArgType&& arg_value,
+                                    const char* arg_name2,
+                                    ArgType2&& arg_value2) {
+    TrackEventInternal::WriteUntypedArgument(ctx, arg_name, arg_value);
+    TrackEventInternal::WriteUntypedArgument(ctx, arg_name2, arg_value2);
   }
 
  private:
@@ -496,7 +496,7 @@ class PERFETTO_EXPORT TrackEventLegacy {
       category, ::perfetto::StaticString{name},                            \
       [&](perfetto::EventContext ctx) PERFETTO_NO_THREAD_SAFETY_ANALYSIS { \
         using ::perfetto::internal::TrackEventLegacy;                      \
-        TrackEventLegacy::AddDebugAnnotations(&ctx, ##__VA_ARGS__);        \
+        TrackEventLegacy::WriteUntypedArguments(&ctx, ##__VA_ARGS__);      \
       })
 
 // PERFETTO_INTERNAL_SCOPED_TRACK_EVENT does not require GetStaticString, as it

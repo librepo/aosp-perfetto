@@ -82,6 +82,7 @@
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/traced_value.gen.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/track_event.gen.h"
 
@@ -639,7 +640,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
       if (track_event.has_name_iid())
         slice += "." + event_names[track_event.name_iid()];
 
-      if (track_event.debug_annotations_size()) {
+      if (track_event.debug_annotations_size() ||
+          track_event.untyped_arguments_size()) {
         slice += "(";
         bool first_annotation = true;
         for (const auto& it : track_event.debug_annotations()) {
@@ -664,6 +666,29 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
             value << "(json)" << it.legacy_json_value();
           } else if (it.has_nested_value()) {
             value << "(nested)" << it.nested_value().string_value();
+          }
+          slice += value.str();
+          first_annotation = false;
+        }
+
+        for (const auto& it : track_event.untyped_arguments()) {
+          if (!first_annotation) {
+            slice += ",";
+          }
+          slice += debug_annotation_names[it.name_iid()] + "=";
+          std::stringstream value;
+          if (it.has_bool_value()) {
+            value << "(bool)" << it.bool_value();
+          } else if (it.has_uint_value()) {
+            value << "(uint)" << it.uint_value();
+          } else if (it.has_int_value()) {
+            value << "(int)" << it.int_value();
+          } else if (it.has_double_value()) {
+            value << "(double)" << it.double_value();
+          } else if (it.has_string_value()) {
+            value << "(string)" << it.string_value();
+          } else if (it.has_pointer_value()) {
+            value << "(pointer)" << std::hex << it.pointer_value();
           }
           slice += value.str();
           first_annotation = false;
@@ -2062,7 +2087,7 @@ TEST_P(PerfettoApiTest, TrackEventCustomDebugAnnotations) {
       slices,
       ElementsAre(
           R"(B:test.E(custom_arg=(json){"key": 123}))",
-          R"(B:test.E(normal_arg=(string)x,custom_arg=(json){"key": 123}))"));
+          R"(B:test.E(custom_arg=(json){"key": 123},normal_arg=(string)x))"));
 }
 
 TEST_P(PerfettoApiTest, TrackEventCustomRawDebugAnnotations) {
@@ -2104,7 +2129,7 @@ TEST_P(PerfettoApiTest, TrackEventCustomRawDebugAnnotations) {
   EXPECT_THAT(
       slices,
       ElementsAre("B:test.E(raw_arg=(nested)nested_value)",
-                  "B:test.E(plain_arg=(int)42,raw_arg=(nested)nested_value)"));
+                  "B:test.E(raw_arg=(nested)nested_value,plain_arg=(int)42)"));
 }
 
 TEST_P(PerfettoApiTest, ManyDebugAnnotations) {
@@ -2156,8 +2181,8 @@ TEST_P(PerfettoApiTest, DebugAnnotationAndLambda) {
     const auto& log = track_event.log_message();
     EXPECT_EQ(42u, log.source_location_iid());
 
-    const auto& dbg = track_event.debug_annotations()[0];
-    EXPECT_EQ("value", dbg.string_value());
+    const auto& arg = track_event.untyped_arguments()[0];
+    EXPECT_EQ("value", arg.string_value());
 
     found_args = true;
   }
@@ -3445,28 +3470,16 @@ void EmitConsoleEvents() {
   thread.join();
 
   TRACE_EVENT_INSTANT(
-      "foo", "More annotations", [](perfetto::EventContext ctx) {
-        {
-          auto* dbg = ctx.event()->add_debug_annotations();
-          dbg->set_name("dict");
-          auto* nested = dbg->set_nested_value();
-          nested->set_nested_type(
-              perfetto::protos::pbzero::DebugAnnotation::NestedValue::DICT);
-          nested->add_dict_keys("key");
-          auto* value = nested->add_dict_values();
-          value->set_int_value(123);
-        }
-        {
-          auto* dbg = ctx.event()->add_debug_annotations();
-          dbg->set_name("array");
-          auto* nested = dbg->set_nested_value();
-          nested->set_nested_type(
-              perfetto::protos::pbzero::DebugAnnotation::NestedValue::ARRAY);
-          auto* value = nested->add_array_values();
-          value->set_string_value("first");
-          value = nested->add_array_values();
-          value->set_string_value("second");
-        }
+      "foo", "More annotations", "dict",
+      [](perfetto::TracedValue ctx) {
+        auto dict = std::move(ctx).WriteDictionary();
+        dict.Add("key", 123);
+      },
+      "array",
+      [](perfetto::TracedValue ctx) {
+        auto array = std::move(ctx).WriteArray();
+        array.Append("first");
+        array.Append("second");
       });
 }
 
@@ -3486,6 +3499,10 @@ TEST_P(PerfettoApiTest, ConsoleInterceptorPrint) {
   tracing_session->get()->StopBlocking();
 }
 
+// If empty container type is not specified explicitly, then it's considered
+// to be a dict.
+// If empty container type is not specified explicitly, then it's considered
+// to be a dict.
 TEST_P(PerfettoApiTest, ConsoleInterceptorVerify) {
   perfetto::ConsoleInterceptor::Register();
   auto temp_file = perfetto::test::CreateTempFile();

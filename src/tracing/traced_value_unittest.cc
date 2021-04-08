@@ -136,7 +136,7 @@ ASSERT_TYPE_NOT_SUPPORTED(std::unique_ptr<NonSupportedType>);
 
 
 TEST(TracedValueTest, FlatDictionary_Explicit) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   {
     auto dict =
         internal::CreateTracedValueFromProto(message.get()).WriteDictionary();
@@ -151,12 +151,12 @@ TEST(TracedValueTest, FlatDictionary_Explicit) {
   // limitation. Fix after sorting out the NestedValue.
   EXPECT_EQ(
       "{bool:true,double:0,int:2014,string:string,truncated_string:truncated,"
-      "ptr:4660}",
-      internal::DebugAnnotationToString(message.SerializeAsString()));
+      "ptr:0x1234}",
+      internal::NamedTracedValueToString(message.SerializeAsString()));
 }
 
 TEST(TracedValueTest, FlatDictionary_Short) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   {
     auto dict =
         internal::CreateTracedValueFromProto(message.get()).WriteDictionary();
@@ -168,12 +168,12 @@ TEST(TracedValueTest, FlatDictionary_Short) {
   }
   // TODO(altimin): Nested pointers are recorded as ints due to proto
   // limitation. Fix after sorting out the NestedValue.
-  EXPECT_EQ("{bool:true,double:0,int:2014,string:string,ptr:4660}",
-            internal::DebugAnnotationToString(message.SerializeAsString()));
+  EXPECT_EQ("{bool:true,double:0,int:2014,string:string,ptr:0x1234}",
+            internal::NamedTracedValueToString(message.SerializeAsString()));
 }
 
 TEST(TracedValueTest, Hierarchy_Explicit) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   {
     auto root_dict =
         internal::CreateTracedValueFromProto(message.get()).WriteDictionary();
@@ -209,11 +209,11 @@ TEST(TracedValueTest, Hierarchy_Explicit) {
       "dict1:{dict2:{b2:false},i1:2014,s1:foo},"
       "i0:2014,"
       "s0:foo}",
-      internal::DebugAnnotationToString(message.SerializeAsString()));
+      internal::NamedTracedValueToString(message.SerializeAsString()));
 }
 
 TEST(TracedValueTest, Hierarchy_Short) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   {
     auto root_dict =
         internal::CreateTracedValueFromProto(message.get()).WriteDictionary();
@@ -249,7 +249,7 @@ TEST(TracedValueTest, Hierarchy_Short) {
       "dict1:{dict2:{b2:false},i1:2014,s1:foo},"
       "i0:2014,"
       "s0:foo}",
-      internal::DebugAnnotationToString(message.SerializeAsString()));
+      internal::NamedTracedValueToString(message.SerializeAsString()));
 }
 
 namespace {
@@ -323,11 +323,11 @@ struct TraceFormatTraits<HasAllConversionMethods> {
 
 template <typename T>
 std::string ToStringWithFallback(T&& value, const std::string& fallback) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   WriteIntoTracedValueWithFallback(
       internal::CreateTracedValueFromProto(message.get()),
       std::forward<T>(value), fallback);
-  return internal::DebugAnnotationToString(message.SerializeAsString());
+  return internal::NamedTracedValueToString(message.SerializeAsString());
 }
 
 ASSERT_TYPE_SUPPORTED(HasConvertorMember);
@@ -397,7 +397,7 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
   EXPECT_DEATH(
 
       {
-        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
         auto dict = internal::CreateTracedValueFromProto(message.get())
                         .WriteDictionary();
         auto scope1 = dict.AddItem("key1");
@@ -411,7 +411,7 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
   // consumed.
   EXPECT_DEATH(
       {
-        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
         auto array =
             internal::CreateTracedValueFromProto(message.get()).WriteArray();
         auto scope1 = array.AppendItem();
@@ -424,7 +424,7 @@ TEST(TracedValueTest, FailOnIncorrectUsage) {
   // Writing to parent scope is not allowed.
   EXPECT_DEATH(
       {
-        protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+        protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
         auto outer_dict = internal::CreateTracedValueFromProto(message.get())
                               .WriteDictionary();
         {
@@ -577,6 +577,18 @@ TEST(TracedValueTest, DictionaryKeys) {
               auto dict = std::move(context).WriteDictionary();
               std::string key = "dynamic";
               dict.Add(DynamicString{key}, 1);
+            }));
+}
+
+TEST(TracedValueTest, EmptyDict) {
+  EXPECT_EQ("{}", TracedValueToString([&](TracedValue context) {
+              auto dict = std::move(context).WriteDictionary();
+            }));
+}
+
+TEST(TracedValueTest, EmptyArray) {
+  EXPECT_EQ("[]", TracedValueToString([&](TracedValue context) {
+              auto array = std::move(context).WriteArray();
             }));
 }
 

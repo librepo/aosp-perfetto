@@ -417,12 +417,20 @@ EventContext TrackEventInternal::WriteEvent(
 }
 
 // static
+protos::pbzero::NamedTracedValue* TrackEventInternal::AddTracedValue(
+    perfetto::EventContext* event_ctx,
+    const char* name) {
+  auto proto = event_ctx->event()->add_untyped_arguments();
+  proto->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
+  return proto;
+}
+
 protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
     perfetto::EventContext* event_ctx,
     const char* name) {
-  auto annotation = event_ctx->event()->add_debug_annotations();
-  annotation->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
-  return annotation;
+  auto proto = event_ctx->event()->add_debug_annotations();
+  proto->set_name_iid(InternedDebugAnnotationName::Get(event_ctx, name));
+  return proto;
 }
 
 }  // namespace internal

@@ -48,6 +48,7 @@
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "protos/perfetto/trace/track_event/task_execution.pbzero.h"
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
+#include "protos/perfetto/trace/track_event/traced_value.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
 
@@ -103,12 +104,11 @@ bool MaybeParseSourceLocation(
   return true;
 }
 
-std::string SafeDebugAnnotationName(const std::string& raw_name) {
+std::string SanitizeDebugAnnotationName(const std::string& raw_name) {
   std::string result = raw_name;
   std::replace(result.begin(), result.end(), '.', '_');
   std::replace(result.begin(), result.end(), '[', '_');
   std::replace(result.begin(), result.end(), ']', '_');
-  result = "debug." + result;
   return result;
 }
 }  // namespace
@@ -898,16 +898,23 @@ class TrackEventParser::EventImporter {
             "process_name metadata event without process association");
       }
 
-      auto it = event_.debug_annotations();
-      if (!it) {
+      std::string process_name;
+      if (event_.has_debug_annotations()) {
+        protos::pbzero::DebugAnnotation::Decoder annotation(
+            *event_.debug_annotations());
+        process_name = annotation.string_value().ToStdString();
+      } else if (event_.has_untyped_arguments()) {
+        protos::pbzero::NamedTracedValue::Decoder arg(
+            *event_.untyped_arguments());
+        process_name = arg.string_value().ToStdString();
+      } else {
         return util::ErrStatus(
             "process_name metadata event without debug annotations");
       }
-      protos::pbzero::DebugAnnotation::Decoder annotation(*it);
-      auto process_name = annotation.string_value();
-      if (!process_name.size)
+      if (!process_name.length())
         return util::OkStatus();
-      auto process_name_id = storage_->InternString(process_name);
+      auto process_name_id =
+          storage_->InternString(base::StringView(process_name));
       // Don't override system-provided names.
       procs->SetProcessNameIfUnset(*upid_, process_name_id);
       return util::OkStatus();
@@ -1012,6 +1019,10 @@ class TrackEventParser::EventImporter {
       log_errors(ParseDebugAnnotationArgs(*it, inserter));
     }
 
+    for (auto it = event_.untyped_arguments(); it; ++it) {
+      log_errors(ParseUntypedArgument(*it, inserter));
+    }
+
     if (event_.has_source_location_iid()) {
       log_errors(AddSourceLocationArgs(event_.source_location_iid(), inserter));
     }
@@ -1039,6 +1050,90 @@ class TrackEventParser::EventImporter {
     }
   }
 
+  util::Status ParseUntypedArgumentName(
+      protos::pbzero::NamedTracedValue::Decoder& arg,
+      std::string& result) {
+    uint64_t name_iid = arg.name_iid();
+    if (PERFETTO_LIKELY(name_iid)) {
+      auto* decoder = sequence_state_->LookupInternedMessage<
+          protos::pbzero::InternedData::kDebugAnnotationNamesFieldNumber,
+          protos::pbzero::DebugAnnotationName>(name_iid);
+      if (!decoder)
+        return util::ErrStatus("Untyped argument with invalid name_iid");
+
+      result = SanitizeDebugAnnotationName(decoder->name().ToStdString());
+    } else if (arg.has_name()) {
+      result = arg.name().ToStdString();
+    } else {
+      return util::ErrStatus("Untyped argument without name");
+    }
+    return util::OkStatus();
+  }
+
+  util::Status ParseUntypedArgument(ConstBytes data, BoundInserter* inserter) {
+    protos::pbzero::NamedTracedValue::Decoder arg(data);
+
+    std::string name;
+    util::Status name_parse_result = ParseUntypedArgumentName(arg, name);
+    if (!name_parse_result.ok())
+      return name_parse_result;
+
+    return ParseUntypedArgumentValue(arg, inserter, "debug." + name);
+  }
+
+  util::Status ParseUntypedArgumentValue(
+      protos::pbzero::NamedTracedValue::Decoder& arg,
+      BoundInserter* inserter,
+      std::string context_name) {
+    StringId name_id = storage_->InternString(base::StringView(context_name));
+
+    if (arg.has_bool_value()) {
+      inserter->AddArg(name_id, Variadic::Boolean(arg.bool_value()));
+    } else if (arg.has_uint_value()) {
+      inserter->AddArg(name_id, Variadic::UnsignedInteger(arg.uint_value()));
+    } else if (arg.has_int_value()) {
+      inserter->AddArg(name_id, Variadic::Integer(arg.int_value()));
+    } else if (arg.has_double_value()) {
+      inserter->AddArg(name_id, Variadic::Real(arg.double_value()));
+    } else if (arg.has_string_value()) {
+      inserter->AddArg(
+          name_id,
+          Variadic::String(storage_->InternString(arg.string_value())));
+    } else if (arg.has_pointer_value()) {
+      inserter->AddArg(name_id, Variadic::Pointer(arg.pointer_value()));
+    } else if (arg.has_dict_key_values()) {
+      for (auto it = arg.dict_key_values(); it; ++it) {
+        protos::pbzero::NamedTracedValue::Decoder key_value(*it);
+        std::string key;
+        util::Status key_parse_result =
+            ParseUntypedArgumentName(key_value, key);
+        if (!key_parse_result.ok())
+          return key_parse_result;
+
+        std::string child_flat_key = context_name + "." + key;
+        util::Status value_parse_result =
+            ParseUntypedArgumentValue(key_value, inserter, child_flat_key);
+        if (!value_parse_result.ok())
+          return value_parse_result;
+      }
+    } else if (arg.has_array_values()) {
+      size_t index = 0;
+      for (auto it = arg.array_values(); it; ++it) {
+        protos::pbzero::NamedTracedValue::Decoder value(*it);
+
+        std::string child_flat_key =
+            context_name + "[" + std::to_string(index) + "]";
+        util::Status value_parse_result =
+            ParseUntypedArgumentValue(value, inserter, child_flat_key);
+        if (!value_parse_result.ok())
+          return value_parse_result;
+        ++index;
+      }
+    }
+
+    return util::OkStatus();
+  }
+
   util::Status ParseDebugAnnotationArgs(ConstBytes debug_annotation,
                                         BoundInserter* inserter) {
     protos::pbzero::DebugAnnotation::Decoder annotation(debug_annotation);
@@ -1054,7 +1149,7 @@ class TrackEventParser::EventImporter {
         return util::ErrStatus("Debug annotation with invalid name_iid");
 
       std::string name_prefixed =
-          SafeDebugAnnotationName(decoder->name().ToStdString());
+          "debug." + SanitizeDebugAnnotationName(decoder->name().ToStdString());
       name_id = storage_->InternString(base::StringView(name_prefixed));
     } else if (annotation.has_name()) {
       name_id = storage_->InternString(annotation.name());

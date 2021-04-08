@@ -55,8 +55,6 @@ class PERFETTO_EXPORT DebugAnnotation {
 
   // Called to write the contents of the debug annotation into the trace.
   virtual void Add(protos::pbzero::DebugAnnotation*) const = 0;
-
-  void WriteIntoTracedValue(TracedValue context) const;
 };
 
 }  // namespace perfetto

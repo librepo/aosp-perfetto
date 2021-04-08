@@ -20,12 +20,12 @@
 #include "perfetto/base/export.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/tracing/traced_value.h"
-#include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
+#include "protos/perfetto/trace/track_event/traced_value.pbzero.h"
 
 namespace perfetto {
 
 namespace internal {
-PERFETTO_EXPORT std::string DebugAnnotationToString(
+PERFETTO_EXPORT std::string NamedTracedValueToString(
     const std::string& proto_message);
 }  // namespace internal
 
@@ -38,10 +38,10 @@ PERFETTO_EXPORT std::string DebugAnnotationToString(
 // test as the stability of this representation is not guaranteed.
 template <typename T>
 std::string TracedValueToString(T&& value) {
-  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  protozero::HeapBuffered<protos::pbzero::NamedTracedValue> message;
   WriteIntoTracedValue(internal::CreateTracedValueFromProto(message.get()),
                        std::forward<T>(value));
-  return internal::DebugAnnotationToString(message.SerializeAsString());
+  return internal::NamedTracedValueToString(message.SerializeAsString());
 }
 
 }  // namespace perfetto

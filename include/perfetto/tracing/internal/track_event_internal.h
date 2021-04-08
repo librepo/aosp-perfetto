@@ -143,12 +143,59 @@ class PERFETTO_EXPORT TrackEventInternal {
 
   static void ResetIncrementalState(TraceWriterBase*, uint64_t timestamp);
 
+ private:
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation* proto,
+                                   const ::perfetto::DebugAnnotation& value) {
+    value.Add(proto);
+  }
+
+  template <typename T,
+            typename Check = typename std::enable_if<
+                std::is_base_of<::perfetto::DebugAnnotation, T>::value>::type>
+  static void WriteDebugAnnotation(protos::pbzero::DebugAnnotation* proto,
+                                   const std::unique_ptr<T>& value) {
+    value->Add(proto);
+  }
+
+  template <typename T,
+            typename Check = decltype(WriteDebugAnnotation(nullptr,
+                                                           std::declval<T>()))>
+  static constexpr bool IsDebugAnnotationImpl(int) {
+    return true;
+  }
+
   template <typename T>
-  static void AddDebugAnnotation(perfetto::EventContext* event_ctx,
-                                 const char* name,
-                                 T&& value) {
-    auto annotation = AddDebugAnnotation(event_ctx, name);
-    WriteIntoTracedValue(internal::CreateTracedValueFromProto(annotation),
+  static constexpr bool IsDebugAnnotationImpl(...) {
+    return false;
+  }
+
+  // Helper function to determine if the given class is a
+  // perfetto::DebugAnnotation or a unique pointer to it.
+  template <typename T>
+  static constexpr bool IsDebugAnnotation() {
+    return IsDebugAnnotationImpl<T>(0);
+  }
+
+ public:
+  // Main path for writing untyped arguments (using perfetto::TracedValue API).
+  template <typename T>
+  static typename std::enable_if<!IsDebugAnnotation<T>()>::type
+  WriteUntypedArgument(perfetto::EventContext* event_ctx,
+                       const char* name,
+                       T&& value) {
+    auto proto = AddTracedValue(event_ctx, name);
+    WriteIntoTracedValue(internal::CreateTracedValueFromProto(proto),
+                         std::forward<T>(value));
+  }
+
+  // Legacy path for writing untyped arguments (using perfetto::DebugAnnotation
+  // API).
+  template <typename T>
+  static typename std::enable_if<IsDebugAnnotation<T>()>::type
+  WriteUntypedArgument(perfetto::EventContext* event_ctx,
+                       const char* name,
+                       T&& value) {
+    WriteDebugAnnotation(AddDebugAnnotation(event_ctx, name),
                          std::forward<T>(value));
   }
 
@@ -196,6 +243,9 @@ class PERFETTO_EXPORT TrackEventInternal {
       uint64_t timestamp,
       uint32_t seq_flags =
           protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE);
+  static protos::pbzero::NamedTracedValue* AddTracedValue(
+      perfetto::EventContext*,
+      const char* name);
   static protos::pbzero::DebugAnnotation* AddDebugAnnotation(
       perfetto::EventContext*,
       const char* name);

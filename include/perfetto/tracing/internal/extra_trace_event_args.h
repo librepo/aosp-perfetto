@@ -18,6 +18,8 @@
 #define INCLUDE_PERFETTO_TRACING_INTERNAL_EXTRA_TRACE_EVENT_ARGS_H_
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/base/template_util.h"
+#include "perfetto/tracing/debug_annotation.h"
 #include "perfetto/tracing/event_context.h"
 
 namespace perfetto {
@@ -31,11 +33,8 @@ namespace internal {
 // TRACE_EVENT parameters which do not translate to directly writing something
 // into TrackEvent proto (like tracks and timestamps are _not_ covered by this
 // function).
-template <typename... Args, typename TypeCheck = void>
-void WriteExtraTraceEventArgs(EventContext event_context, Args&&... args);
 
 // No arguments means that we don't have to write anything.
-template <>
 PERFETTO_ALWAYS_INLINE inline void WriteExtraTraceEventArgs(EventContext) {}
 
 namespace {
@@ -81,13 +80,38 @@ PERFETTO_ALWAYS_INLINE void WriteExtraTraceEventArgs(
 }
 
 // Write one debug annotation and recursively write the rest of the arguments.
+template <typename... Args>
+PERFETTO_ALWAYS_INLINE void WriteExtraTraceEventArgs(
+    EventContext event_ctx,
+    const char* arg_name,
+    const perfetto::DebugAnnotation& annotation,
+    Args&&... args) {
+  auto proto = event_ctx.event()->add_debug_annotations();
+  proto->set_name(arg_name);
+  annotation.Add(proto);
+  WriteExtraTraceEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+PERFETTO_ALWAYS_INLINE void WriteExtraTraceEventArgs(
+    EventContext event_ctx,
+    const char* arg_name,
+    const std::unique_ptr<::perfetto::DebugAnnotation>& annotation,
+    Args&&... args) {
+  auto proto = event_ctx.event()->add_debug_annotations();
+  proto->set_name(arg_name);
+  annotation->Add(proto);
+  WriteExtraTraceEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
+}
+
+// Write one untyped value and recursively write the rest of the arguments.
 template <typename ArgValue, typename... Args>
 PERFETTO_ALWAYS_INLINE void WriteExtraTraceEventArgs(EventContext event_ctx,
                                                      const char* arg_name,
                                                      ArgValue&& arg_value,
                                                      Args&&... args) {
-  TrackEventInternal::AddDebugAnnotation(&event_ctx, arg_name,
-                                         std::forward<ArgValue>(arg_value));
+  TrackEventInternal::WriteUntypedArgument(&event_ctx, arg_name,
+                                           std::forward<ArgValue>(arg_value));
   WriteExtraTraceEventArgs(std::move(event_ctx), std::forward<Args>(args)...);
 }
 

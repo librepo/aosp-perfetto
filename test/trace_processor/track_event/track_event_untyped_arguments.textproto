@@ -1,0 +1,93 @@
+packet {
+  trusted_packet_sequence_id: 1
+  timestamp: 0
+  incremental_state_cleared: true
+  track_descriptor {
+    uuid: 1
+    thread {
+      pid: 5
+      tid: 1
+      thread_name: "t1"
+    }
+  }
+}
+packet {
+  trusted_packet_sequence_id: 2
+  timestamp: 0
+  incremental_state_cleared: true
+  track_descriptor {
+    uuid: 1
+    thread {
+      pid: 5
+      tid: 5
+      thread_name: "t1"
+    }
+  }
+}
+packet {
+  # Emitted on tid 1.
+  # Should set the legacy_passthrough_utid to utid 1.
+  trusted_packet_sequence_id: 1
+  timestamp: 1000
+  track_event {
+    categories: "cat"
+    name: "name1"
+    untyped_arguments {
+      name: "arg1"
+      dict_key_values {
+        name: "key1"
+        int_value: 10
+      }
+      dict_key_values {
+        name: "key2"
+        array_values {
+          int_value: 20
+        }
+        array_values {
+          int_value: 21
+        }
+      }
+    }
+    untyped_arguments {
+      name: "arg2"
+      int_value: 31
+    }
+    legacy_event {
+      phase: 98  # 'b'
+      global_id: 1234
+    }
+  }
+}
+packet {
+  # Emitted on tid 5.
+  # Should NOT override the legacy_passthrough_utid from the BEGIN event.
+  trusted_packet_sequence_id: 2
+  timestamp: 2000
+  track_event {
+    categories: "cat"
+    untyped_arguments {
+      name: "arg1"
+      dict_key_values {
+        name: "key3"
+        int_value: 30
+      }
+      dict_key_values {
+        name: "key4"
+        array_values {
+          int_value: 22
+        }
+        array_values {
+          int_value: 23
+        }
+      }
+    }
+    untyped_arguments {
+      name: "arg2"
+      int_value: 32
+    }
+    legacy_event {
+      phase: 101  # 'e'
+      global_id: 1234
+    }
+  }
+}

@@ -6655,6 +6655,42 @@ message TaskExecution {
 }
 // End of protos/perfetto/trace/track_event/task_execution.proto
 
+// Begin of protos/perfetto/trace/track_event/traced_value.proto
+
+// Underlying representation of perfetto::TracedValue C++ API and considered to
+// be an implementation detail as such. Users are strongly encouraged to use
+// TracedValue C++ API directly.
+//
+// Next ID: 11.
+message NamedTracedValue {
+  // For optimisation purposes, the proto message corresponds to a
+  // (name,TracedValue) pair, so a dictionary can be represented as repeated
+  // NamedTracedValue instead of having a separate message and incurring
+  // additional overhead. For TracedValues which are a part of an array, the
+  // name should always be empty.
+  oneof name_field {
+    uint64 name_iid = 1;
+    string name = 2;
+  }
+
+  optional bool bool_value = 3;
+  optional uint64 uint_value = 4;
+  optional int64 int_value = 5;
+  optional double double_value = 6;
+  optional string string_value = 7;
+  optional uint64 pointer_value = 8;
+  repeated NamedTracedValue dict_key_values = 9;
+  repeated NamedTracedValue array_values = 10;
+
+  // Both empty array and empty dictionary correspond to empty |dict_key_values|
+  // and |array_values|, use additional metadata to distinguish these cases (if
+  // |is_empty_array| is not present, the TracedValue is considered to be an
+  // empty dict).
+  optional bool is_empty_array = 11;
+}
+
+// End of protos/perfetto/trace/track_event/traced_value.proto
+
 // Begin of protos/perfetto/trace/track_event/track_event.proto
 
 // NOTE: Full TrackEvent support in the client lib and chrome is WIP, thus these
@@ -6722,7 +6758,7 @@ message TaskExecution {
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 13 (up to 15). Next id: 47.
+// Next reserved id: 13 (up to 15). Next id: 48.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -6847,7 +6883,9 @@ message TrackEvent {
   // ---------------------------------------------------------------------------
 
   // Unstable key/value annotations shown in the trace viewer but not intended
-  // for metrics use.
+  // for automated processing (like metrics or privacy filtering).
+  repeated NamedTracedValue untyped_arguments = 47;
+  // Deprecated.
   repeated DebugAnnotation debug_annotations = 4;
 
   // Typed event arguments:

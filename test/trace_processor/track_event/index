@@ -21,6 +21,9 @@ legacy_async_event.textproto track_event_slice_with_args.sql legacy_async_event.
 # Legacy atrace
 track_event_with_atrace.textproto track_event_slices.sql track_event_with_atrace.out
 
+# Untyped arguments
+track_event_untyped_arguments.textproto track_event_args.sql track_event_untyped_arguments_args.out
+
 # Debug annotations
 track_event_merged_debug_annotations.textproto track_event_args.sql track_event_merged_debug_annotations_args.out
 

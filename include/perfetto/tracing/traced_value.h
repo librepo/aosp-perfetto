@@ -23,14 +23,12 @@
 #include "perfetto/tracing/internal/checked_scope.h"
 #include "perfetto/tracing/string_helpers.h"
 #include "perfetto/tracing/traced_value_forward.h"
-#include "protos/perfetto/trace/track_event/debug_annotation.pbzero.h"
+#include "protos/perfetto/trace/track_event/traced_value.pbzero.h"
 
 #include <type_traits>
 #include <utility>
 
 namespace perfetto {
-
-class DebugAnnotation;
 
 // These classes provide a JSON-inspired way to write structed data into traces.
 //
@@ -109,7 +107,7 @@ class DebugAnnotation;
 // }
 namespace internal {
 PERFETTO_EXPORT TracedValue
-CreateTracedValueFromProto(protos::pbzero::DebugAnnotation*);
+CreateTracedValueFromProto(protos::pbzero::NamedTracedValue*);
 }
 
 class PERFETTO_EXPORT TracedValue {
@@ -156,28 +154,20 @@ class PERFETTO_EXPORT TracedValue {
   friend class TracedArray;
   friend class TracedDictionary;
   friend TracedValue internal::CreateTracedValueFromProto(
-      protos::pbzero::DebugAnnotation*);
+      protos::pbzero::NamedTracedValue*);
 
-  static TracedValue CreateFromProto(protos::pbzero::DebugAnnotation*);
+  static TracedValue CreateFromProto(protos::pbzero::NamedTracedValue*);
 
-  inline explicit TracedValue(protos::pbzero::DebugAnnotation* root_context,
+  inline explicit TracedValue(protos::pbzero::NamedTracedValue* context,
                               internal::CheckedScope* parent_scope)
-      : root_context_(root_context), checked_scope_(parent_scope) {}
-  inline explicit TracedValue(
-      protos::pbzero::DebugAnnotation::NestedValue* nested_context,
-      internal::CheckedScope* parent_scope)
-      : nested_context_(nested_context), checked_scope_(parent_scope) {}
+      : context_(context), checked_scope_(parent_scope) {}
 
   // Temporary support for perfetto::DebugAnnotation C++ class before it's going
   // to be replaced by TracedValue.
   // TODO(altimin): Convert v8 to use TracedValue directly and delete it.
   friend class DebugAnnotation;
 
-  // Only one of them can be null.
-  // TODO(altimin): replace DebugAnnotation with something that doesn't require
-  // this duplication.
-  protos::pbzero::DebugAnnotation* root_context_ = nullptr;
-  protos::pbzero::DebugAnnotation::NestedValue* nested_context_ = nullptr;
+  protos::pbzero::NamedTracedValue* const context_ = nullptr;
 
   internal::CheckedScope checked_scope_;
 };
@@ -187,8 +177,8 @@ class PERFETTO_EXPORT TracedArray {
   TracedArray(const TracedArray&) = delete;
   TracedArray& operator=(const TracedArray&) = delete;
   TracedArray& operator=(TracedArray&&) = delete;
-  TracedArray(TracedArray&&) = default;
-  ~TracedArray() = default;
+  TracedArray(TracedArray&&);
+  ~TracedArray();
 
   TracedValue AppendItem();
 
@@ -203,14 +193,17 @@ class PERFETTO_EXPORT TracedArray {
  private:
   friend class TracedValue;
 
-  inline explicit TracedArray(
-      protos::pbzero::DebugAnnotation::NestedValue* value,
-      internal::CheckedScope* parent_scope)
-      : value_(value), checked_scope_(parent_scope) {}
+  inline explicit TracedArray(protos::pbzero::NamedTracedValue* context,
+                              internal::CheckedScope* parent_scope)
+      : context_(context), checked_scope_(parent_scope) {}
 
-  protos::pbzero::DebugAnnotation::NestedValue* value_;
+  protos::pbzero::NamedTracedValue* context_;
 
   internal::CheckedScope checked_scope_;
+
+  // Tracks whether this arrays has been populated or not to fill
+  // |is_empty_array| field in proto if needed.
+  bool is_empty_ = true;
 };
 
 class PERFETTO_EXPORT TracedDictionary {
@@ -250,12 +243,11 @@ class PERFETTO_EXPORT TracedDictionary {
  private:
   friend class TracedValue;
 
-  inline explicit TracedDictionary(
-      protos::pbzero::DebugAnnotation::NestedValue* value,
-      internal::CheckedScope* parent_scope)
-      : value_(value), checked_scope_(parent_scope) {}
+  inline explicit TracedDictionary(protos::pbzero::NamedTracedValue* context,
+                                   internal::CheckedScope* parent_scope)
+      : context_(context), checked_scope_(parent_scope) {}
 
-  protos::pbzero::DebugAnnotation::NestedValue* value_;
+  protos::pbzero::NamedTracedValue* context_;
 
   internal::CheckedScope checked_scope_;
 };
