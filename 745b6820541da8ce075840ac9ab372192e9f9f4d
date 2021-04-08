@@ -16,6 +16,69 @@
       "message": "ptal, with Arm Macs \u0026 RaspberryPi being requested would be nice if we could have arm buildtools. Most of the groundwork (ninja, gn, etc) seems to have been done for Chrome already and we would just have to re-upload the relevant binaries to our repo.",
       "revId": "745b6820541da8ce075840ac9ab372192e9f9f4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a5dbaf_8409a77d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-08T17:50:37Z",
+      "side": 1,
+      "message": "Thanks! LG with some minor edits",
+      "revId": "745b6820541da8ce075840ac9ab372192e9f9f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688f3c63_c3a9be5d",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-08T17:50:37Z",
+      "side": 1,
+      "message": "all, this seems a source tree",
+      "range": {
+        "startLine": 165,
+        "startChar": 62,
+        "endLine": 165,
+        "endChar": 65
+      },
+      "revId": "745b6820541da8ce075840ac9ab372192e9f9f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f11ba54_d3cc6c64",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-08T17:50:37Z",
+      "side": 1,
+      "message": "x64. This contains emulator images only for linux \u0026 mac on x64",
+      "range": {
+        "startLine": 289,
+        "startChar": 60,
+        "endLine": 289,
+        "endChar": 63
+      },
+      "revId": "745b6820541da8ce075840ac9ab372192e9f9f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
