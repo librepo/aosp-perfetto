@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c9e677_ecb26f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Nice, glad to see this simplified the code too! Overall looks great -- I just had a few minor suggestions.",
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5eb5c8_3307dc79",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Would you mind mirroring these changes to track_event.h too please? It\u0027s not great that we have two copies of this section, but right now we don\u0027t have a better way of surfacing related documentation in both places.",
+      "range": {
+        "startLine": 329,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 4
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e404615_682a5b9a",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Should we have some ellipsis here showing that there\u0027s no upper limit to debug annotations?",
+      "range": {
+        "startLine": 332,
+        "startChar": 43,
+        "endLine": 332,
+        "endChar": 55
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cab72b_96dc51ab",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Sounds like this needs updating too?",
+      "range": {
+        "startLine": 360,
+        "startChar": 3,
+        "endLine": 360,
+        "endChar": 12
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7ca0ea_2e38156f",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 369,
+        "startChar": 3,
+        "endLine": 369,
+        "endChar": 14
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277150a7_408165ef",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 411,
+        "startChar": 15,
+        "endLine": 411,
+        "endChar": 26
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4048cd16_0e862c3e",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "s/TraceEvent/TrackEvent/ here and elsewhere to keep the terminology consistent.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df36b265_c503c92f",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Idle thought: maybe later we could support lambdas that take EventContext\u0026 and thus can appear multiple times in one trace point.",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684db9dd_d47547fd",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "bikeshed: Should we just call this WriteTrackEventArgs? Not sure the extra is adding anything...extra :)",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06c5054_bdba8be0",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Should we add some constraints on ArgValue here, i.e., to make sure it\u0027s one of the supported debug annotation types or a TracedValue? I\u0027m just wondering if that would improve the error messages you get from getting something wrong with the arguments.",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079ffa1b_e3bc3cfb",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Can this be a universal reference too? (here and below)",
+      "range": {
+        "startLine": 309,
+        "startChar": 31,
+        "endLine": 309,
+        "endChar": 43
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1b340f_50d09402",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-08T18:50:31Z",
+      "side": 1,
+      "message": "Unrelated changes?",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 14
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
