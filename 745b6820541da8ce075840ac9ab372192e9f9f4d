@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9793c630_ba34f980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-08T17:37:31Z",
+      "side": 1,
+      "message": "ptal, with Arm Macs \u0026 RaspberryPi being requested would be nice if we could have arm buildtools. Most of the groundwork (ninja, gn, etc) seems to have been done for Chrome already and we would just have to re-upload the relevant binaries to our repo.",
+      "revId": "745b6820541da8ce075840ac9ab372192e9f9f4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
