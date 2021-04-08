@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b825b3_35892faa",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-08T15:38:01Z",
+      "side": 1,
+      "message": "Please add a description here. This goes into the docs / UI.",
+      "range": {
+        "startLine": 180,
+        "startChar": 72,
+        "endLine": 180,
+        "endChar": 74
+      },
+      "revId": "310f4bf4d3a3b4cb6bbea41de66dbe3a9d0a1563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
