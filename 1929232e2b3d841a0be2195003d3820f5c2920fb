@@ -16,6 +16,63 @@
       "message": "We\u0027ve talked about doing something about the DebugAnnotation proto and it seems like the right time to fix that — PTAL!\n\n",
       "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090cf37b_3f78d0d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-08T11:19:17Z",
+      "side": 1,
+      "message": "Haven\u0027t looked at the details of the impl, just two higher level comments / questions on the proto model.",
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b219ab14_247f83ef",
+        "filename": "protos/perfetto/trace/track_event/traced_value.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-08T11:19:17Z",
+      "side": 1,
+      "message": "Hm, do we need this? I think in the trace processor arg model these args would be thrown out anyway during import.",
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b0d2c3_967cf091",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-08T11:19:17Z",
+      "side": 1,
+      "message": "High-level comment (also chatted offline): I think I would prefer if we integrated this into the existing DebugAnnotation proto (i.e. just mark the NestedValue field inside it \"deprecated\", and add the new nested DebugAnnotation fields there). That way, we can keep the \"DebugAnnotation\" name (I still prefer that over TracedValue or NamedTracedValue), and the existing (low) field IDs for debug annotations here, without having to give up another \u003c16 field ID.",
+      "range": {
+        "startLine": 231,
+        "startChar": 11,
+        "endLine": 231,
+        "endChar": 27
+      },
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
