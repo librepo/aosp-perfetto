@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea450c0_09f3f2e4",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba5eb5c8_3307dc79",
+      "range": {
+        "startLine": 329,
+        "startChar": 3,
+        "endLine": 329,
+        "endChar": 4
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e404615_682a5b9a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-08T18:50:31Z",
       "side": 1,
       "message": "Should we have some ellipsis here showing that there\u0027s no upper limit to debug annotations?",
+      "range": {
+        "startLine": 332,
+        "startChar": 43,
+        "endLine": 332,
+        "endChar": 55
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd4d025_fa4bed64",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e404615_682a5b9a",
       "range": {
         "startLine": 332,
         "startChar": 43,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ceae267_00a48508",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91cab72b_96dc51ab",
+      "range": {
+        "startLine": 360,
+        "startChar": 3,
+        "endLine": 360,
+        "endChar": 12
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f7ca0ea_2e38156f",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-08T18:50:31Z",
       "side": 1,
       "message": "Ditto",
+      "range": {
+        "startLine": 369,
+        "startChar": 3,
+        "endLine": 369,
+        "endChar": 14
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce622a3_cb554bfa",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f7ca0ea_2e38156f",
       "range": {
         "startLine": 369,
         "startChar": 3,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ffa9db_a6e87367",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "277150a7_408165ef",
+      "range": {
+        "startLine": 411,
+        "startChar": 15,
+        "endLine": 411,
+        "endChar": 26
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4048cd16_0e862c3e",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-04-08T18:50:31Z",
       "side": 1,
       "message": "s/TraceEvent/TrackEvent/ here and elsewhere to keep the terminology consistent.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f277b6_dd7b3ad0",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4048cd16_0e862c3e",
       "range": {
         "startLine": 35,
         "startChar": 15,
@@ -202,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be1021d_efd7a062",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "684db9dd_d47547fd",
+      "range": {
+        "startLine": 77,
+        "startChar": 28,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06c5054_bdba8be0",
@@ -215,6 +383,30 @@
       "writtenOn": "2021-04-08T18:50:31Z",
       "side": 1,
       "message": "Should we add some constraints on ArgValue here, i.e., to make sure it\u0027s one of the supported debug annotation types or a TracedValue? I\u0027m just wondering if that would improve the error messages you get from getting something wrong with the arguments.",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 27
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa38d2fd_aecac141",
+        "filename": "include/perfetto/tracing/internal/extra_trace_event_args.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "I have intentionally avoided adding any restrictions here — that ensures that if the type doesn\u0027t support being passed as a trace event arg, this static_assert will fail: https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/include/perfetto/tracing/traced_value.h;l\u003d398;drc\u003dcc28562083ad547aadf1f037ff08d331acfd4a68",
+      "parentUuid": "a06c5054_bdba8be0",
       "range": {
         "startLine": 84,
         "startChar": 19,
@@ -250,6 +442,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9709d2b_507bb85a",
+        "filename": "include/perfetto/tracing/internal/track_event_data_source.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "No, because only universal references apply only to templates (and here we have a regular non-templated class).",
+      "parentUuid": "079ffa1b_e3bc3cfb",
+      "range": {
+        "startLine": 309,
+        "startChar": 31,
+        "endLine": 309,
+        "endChar": 43
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a1b340f_50d09402",
         "filename": "tools/gen_android_bp",
         "patchSetId": 8
@@ -261,6 +477,30 @@
       "writtenOn": "2021-04-08T18:50:31Z",
       "side": 1,
       "message": "Unrelated changes?",
+      "range": {
+        "startLine": 1028,
+        "startChar": 2,
+        "endLine": 1028,
+        "endChar": 14
+      },
+      "revId": "6e5958e7f1a7750b95dda9cecabe60310a2036e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267352b7_c70fe909",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T19:18:24Z",
+      "side": 1,
+      "message": "I actually couldn\u0027t upload \u0026 run this patch (presumably due to python being updated recently on my machine without it).",
+      "parentUuid": "1a1b340f_50d09402",
       "range": {
         "startLine": 1028,
         "startChar": 2,
