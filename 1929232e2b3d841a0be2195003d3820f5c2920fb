@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf7130d_585f1df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-08T10:38:39Z",
+      "side": 1,
+      "message": "We\u0027ve talked about doing something about the DebugAnnotation proto and it seems like the right time to fix that — PTAL!\n\n",
+      "revId": "1929232e2b3d841a0be2195003d3820f5c2920fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
