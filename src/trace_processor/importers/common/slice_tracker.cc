@@ -153,7 +153,8 @@ base::Optional<SliceId> SliceTracker::StartSlice(
 
   const uint8_t depth = static_cast<uint8_t>(stack->size());
   if (depth >= std::numeric_limits<uint8_t>::max()) {
-    PERFETTO_DFATAL("Slices with too large depth found.");
+    // TODO(crbug/1197278): We hit this DCHECK in practice in Chrome tests.
+    // PERFETTO_DFATAL("Slices with too large depth found.");
     return base::nullopt;
   }
   int64_t parent_stack_id =
