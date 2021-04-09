@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "813f9e5a6dee11320d95236c2f786dab2804deed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e183a9_c2b90014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-09T13:45:38Z",
+      "side": 1,
+      "message": "Can I haz a gpaste to see how this new metadata (in the generated code) looks like?",
+      "revId": "813f9e5a6dee11320d95236c2f786dab2804deed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
