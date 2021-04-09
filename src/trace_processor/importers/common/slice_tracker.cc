@@ -153,6 +153,12 @@ base::Optional<SliceId> SliceTracker::StartSlice(
 
   const uint8_t depth = static_cast<uint8_t>(stack->size());
   if (depth >= std::numeric_limits<uint8_t>::max()) {
+    for (unsigned i = 0; i < stack->size(); ++i) {
+      NullTermStringView st =
+          context_->storage->GetString(slices->name()[stack->back().row]);
+      PERFETTO_LOG("too many slice in stack %u th: %d %s", i,
+                   slices->id()[stack->back().row].value, st.c_str());
+    }
     PERFETTO_DFATAL("Slices with too large depth found.");
     return base::nullopt;
   }
