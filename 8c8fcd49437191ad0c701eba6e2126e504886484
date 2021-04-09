@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaef388b_d2abef79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "Thanks! Definitely a positive impact on TracedValue 😊\n\nMind also adding a message about this to the changelog (and also mention the fix for the missing \"debug.\" prefixes)?",
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a5613d5_ed4b3af5",
         "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
         "patchSetId": 5
@@ -139,6 +156,138 @@
         "startChar": 48,
         "endLine": 60,
         "endChar": 37
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3349f7_a56f7665",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "Hm I think we should be santizing this as well. Mind adding a call to SanitizeDebugAnnotationName around this?\n\n(I see this is why we didn\u0027t have the \"debug.\" prefix for these before.)",
+      "range": {
+        "startLine": 1066,
+        "startChar": 15,
+        "endLine": 1066,
+        "endChar": 46
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf315f7_030c3316",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "const ref? or std::move(child_flat_key) in the calls below?",
+      "range": {
+        "startLine": 1076,
+        "startChar": 6,
+        "endLine": 1076,
+        "endChar": 17
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b67c2c_2ad03791",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "Also pre-existing: I think we should be sanitizing (but not prefixing) here too.\n\nWe can fix it as a follow-up too if you prefer.",
+      "range": {
+        "startLine": 1175,
+        "startChar": 35,
+        "endLine": 1175,
+        "endChar": 58
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4bb63f_4eeca2cb",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "This is resolved now right?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 55
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b8ac95_a4da3803",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "same",
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee8890c_4d52213e",
+        "filename": "test/trace_processor/track_event/track_event_merged_debug_annotations_args.out",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:43:50Z",
+      "side": 1,
+      "message": "Was this a bug before? 😮\n\nEDIT: ah, it\u0027s the missing sanitizing for the non-interned variant. Thanks for fixing this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 6
       },
       "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
