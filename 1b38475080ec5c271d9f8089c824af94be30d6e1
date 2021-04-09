@@ -34,6 +34,24 @@
       "parentUuid": "3789bb19_ce7c2054",
       "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f3ffe7_ef2e7f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-09T15:36:25Z",
+      "side": 1,
+      "message": "One option would be to use \"using\" instead of static constexpr.\n\nThat means that the generated bindings will use\n\nusing FieldName \u003d FieldMetadata\u003c...\u003e;\n\ninstead of static constexpr FieldMetadata\u003c...\u003e kFieldName\n\nand the endpoint will have to create the object:\n\nTRACE_EVENT(..., TrackEvent::FieldName{}, ...);\n\ninstead of \n\nTRACE_EVENT(..., TrackEvent::kFieldName, ...);\n\n\nI think I like TrackEvent::kFieldName more significantly more, so I would like to use them.\n\nThe nice property of these failures is that the linking will fail only if someone actually uses TrackEvent::kFieldName somewhere, so the existing builds will not be affected.\n\nWDYT?",
+      "parentUuid": "85c805f6_f1b07aba",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
