@@ -16,6 +16,24 @@
       "message": "The inline support seems to be in a pretty good shape now, PTAL!\n\nThe only thing that makes me a bit said is that I had to put static constexpr definitions in the .pbzero.cc files, which means that they are not completely empty now.\n\nUnfortunately, before C++17\u0027s inline static constexpr arrives, I don\u0027t think we can do anything about that. ",
       "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c805f6_f1b07aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-09T15:28:19Z",
+      "side": 1,
+      "message": "\u003eThe only thing that makes me a bit said is that I had to put static constexpr definitions in the .pbzero.cc files, which means that they are not completely empty now.\n\n\nCan we really avoid that? I really want to get rid of building those .cc files completely as it wastes build time.\nAlso given we have not been using them today there is a high chance that some project has a mis-configured build and they don\u0027t pull the right .o files (we have no way to know since they have been empty for years now). SO adding some new dependency new would be quite high risk",
+      "parentUuid": "3789bb19_ce7c2054",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
