@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e8d9c0_794c61d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "Couple of suggestions on the proto. Looking at the impl next 😊",
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5613d5_ed4b3af5",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "Can we make this something like:\n\nProto representation of untyped key/value annotations provided in TRACE_EVENT macros. Users of the Perfetto SDK should prefer to use the perfetto::TracedValue API to fill these protos, rather than filling them manually.\n\nDebug annotations are intended for debug use and are not considered a stable API of the trace contents. Trace-based metrics that use debug annotation values are prone to breakage, so please rely on typed TrackEvent fields for these instead.",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5e2d50_b91425f3",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "Let\u0027s add an example of a textproto annotation here, e.g.\n\n// DebugAnnotations support nested arrays and dictionaries. Each entry is\n// encoded as a single DebugAnnotation message. Only dictionary entries\n// set the \"name\" field. The TrackEvent message forms an implicit root\n// dictionary.\n//\n// Example TrackEvent with nested annotations:\n//   track_event {\n//     debug_annotations {\n//       name: \"foo\"\n//       dict_entries {\n//         name: \"a\"\n//         bool_value: true\n//       }\n//       dict_entries {\n//         name: \"b\"\n//         int_value: 123\n//       }\n//     }\n//     debug_annotations {\n//       name: \"bar\"\n//       array_values {\n//         string_value: \"hello\"\n//       }\n//       dict_entries {\n//         string_value: \"world\"\n//       }\n//     }\n//   }",
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139f6975_782af2ce",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "With the above example, we probably don\u0027t need this. Instead, I\u0027d just add a comment like \"Name fields are only set for dictionary entries.\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06f7415_2d99ab17",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "// Deprecated. Use dict_entries / array_values instead.",
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe8ed1b_e6005e6b",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "bikeshed: dict_entries?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d90f33_025f989f",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1642237
+      },
+      "writtenOn": "2021-04-09T11:23:40Z",
+      "side": 1,
+      "message": "Only kept for backwards-compatibility in TraceProcessor. May be removed in the future.",
+      "range": {
+        "startLine": 59,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "8c8fcd49437191ad0c701eba6e2126e504886484",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
