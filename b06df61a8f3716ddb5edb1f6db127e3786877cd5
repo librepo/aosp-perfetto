@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41791c6_82ee13e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-09T16:25:10Z",
+      "side": 1,
+      "message": "Couple of nits I noticed.",
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b762fd12_e6614382",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-09T16:25:10Z",
+      "side": 1,
+      "message": "nit: use base::CStringToDouble from string_utils.h - we have a bunch of functions there which wrap libc to remove the rough edges.",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054f3473_91ffe2cd",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-09T16:25:10Z",
+      "side": 1,
+      "message": "For consistency, I think we should simplify this and we should always parse the json timestamp as a double. I\u0027m pretty sure chrome://tracing (the legacy UI) would do this given there are no ints in Javascript.",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
