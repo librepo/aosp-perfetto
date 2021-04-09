@@ -59,10 +59,17 @@ base::Optional<int64_t> CoerceToTs(TimeUnit unit, const Json::Value& value) {
     case Json::stringValue: {
       std::string s = value.asString();
       char* end;
-      int64_t n = strtoll(s.c_str(), &end, 10);
+      int64_t n;
+      if (s.find('.') < s.length()) {
+        double d = strtod(s.c_str(), &end);
+        n = static_cast<std::int64_t>(d *
+                                      static_cast<double>(TimeUnitToNs(unit)));
+      } else {
+        n = strtoll(s.c_str(), &end, 10) * TimeUnitToNs(unit);
+      }
       if (end != s.data() + s.size())
         return base::nullopt;
-      return n * TimeUnitToNs(unit);
+      return n;
     }
     default:
       return base::nullopt;
