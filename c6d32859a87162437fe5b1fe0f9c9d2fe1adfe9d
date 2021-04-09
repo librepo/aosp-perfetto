@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b3ce291_309fcacf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-09T16:50:08Z",
+      "side": 1,
+      "message": "Got it!",
+      "parentUuid": "b907db8c_51b58f47",
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4af285c8_cd1daa5c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -319,6 +337,30 @@
       "side": 1,
       "message": "I\u0027m not sure, it may not be necessary now.\n\nHistorically the visible time window in the frontend (aka the main thread) can be updated:\na. Via the main thread at 60Hz (e.g. when scrolling)\nb. Via the controller thread at 10Hz (due to the state updates from a) being mirrored back to the main thread)\nc. Via the controller thread  at 10Hz (due to the window being updated as the result of some legitimate action)\n\nThis caused a bunch of complexity (lastUpdate, ratelimitedUpdateVisible, chooseLatest, etc) all of which we hope to avoid when we remove the controller thread. I suspect we ended up with the two variables due to trying to fix bugs caused by this complexity.",
       "parentUuid": "1bbb4614_848c6622",
+      "range": {
+        "startLine": 271,
+        "startChar": 11,
+        "endLine": 271,
+        "endChar": 66
+      },
+      "revId": "c6d32859a87162437fe5b1fe0f9c9d2fe1adfe9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94732f4d_875e65eb",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-09T16:50:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "facd4348_770b2c40",
       "range": {
         "startLine": 271,
         "startChar": 11,
