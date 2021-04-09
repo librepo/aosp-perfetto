@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3789bb19_ce7c2054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-09T15:04:53Z",
+      "side": 1,
+      "message": "The inline support seems to be in a pretty good shape now, PTAL!\n\nThe only thing that makes me a bit said is that I had to put static constexpr definitions in the .pbzero.cc files, which means that they are not completely empty now.\n\nUnfortunately, before C++17\u0027s inline static constexpr arrives, I don\u0027t think we can do anything about that. ",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
