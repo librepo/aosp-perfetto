@@ -52,6 +52,24 @@
       "parentUuid": "85c805f6_f1b07aba",
       "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cad1b4f_707bb7b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-09T18:01:59Z",
+      "side": 1,
+      "message": "What you write above doesn\u0027t seem a big justification for regressing the non-empyt cc-file. Are these things going to be written by humans or auto-generated?\n\nAnyways, we are not going to regress the header-only .pbzero for this. It seems solvable in different ways. The original problem you are trying to solve doesn\u0027t seem complex enough to warrant adding this layer of complications and re-adding .o files.\n\nSo if none of these option works, find another one that works and doesn\u0027t require a .cc file, you can do it ;)",
+      "parentUuid": "f3f3ffe7_ef2e7f6d",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
