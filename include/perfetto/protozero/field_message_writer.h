@@ -53,15 +53,25 @@ enum class RepetitionType {
   kRepeatedNotPacked,
 };
 
+// Provide a common base struct for all templated FieldMetadata types to allow
+// simple checks if a given type is a FieldMetadata or not.
+struct FieldMetadataBase {
+  constexpr FieldMetadataBase() = default;
+};
+
 template <int field_id,
           RepetitionType repetition_type,
           FieldType field_type,
-          typename Type>
-struct FieldMetadata {
+          typename Type,
+          typename ParentType>
+struct FieldMetadata : public FieldMetadataBase {
+  constexpr FieldMetadata() = default;
+
   static constexpr int kFieldId = field_id;
   static constexpr RepetitionType kRepetitionType = repetition_type;
   static constexpr FieldType kFieldType = field_type;
   using type = Type;
+  using parent_type = ParentType;
 };
 
 template <FieldType field_type>

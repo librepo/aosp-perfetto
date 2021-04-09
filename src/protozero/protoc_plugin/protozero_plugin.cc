@@ -89,8 +89,10 @@ inline std::string ProtoStubName(const FileDescriptor* proto) {
 
 class GeneratorJob {
  public:
-  GeneratorJob(const FileDescriptor* file, Printer* stub_h_printer)
-      : source_(file), stub_h_(stub_h_printer) {}
+  GeneratorJob(const FileDescriptor* file,
+               Printer* stub_h_printer,
+               Printer* stub_cc_printer)
+      : source_(file), stub_h_(stub_h_printer), stub_cc_(stub_cc_printer) {}
 
   bool GenerateStubs() {
     Preprocess();
@@ -391,8 +393,9 @@ class GeneratorJob {
   void CollectDependencies() {
     // Public import basically means that callers only need to import this
     // proto in order to use the stuff publicly imported by this proto.
-    for (int i = 0; i < source_->public_dependency_count(); ++i)
+    for (int i = 0; i < source_->public_dependency_count(); ++i) {
       public_imports_.insert(source_->public_dependency(i));
+    }
 
     if (source_->weak_dependency_count() > 0)
       Abort("Weak imports are not supported.");
@@ -480,6 +483,10 @@ class GeneratorJob {
         "#include \"perfetto/protozero/proto_decoder.h\"\n"
         "#include \"perfetto/protozero/proto_utils.h\"\n",
         "greeting", greeting, "guard", guard);
+    stub_cc_->Print(
+        "$greeting$\n"
+        "#include \"$header_path$\"\n",
+        "greeting", greeting, "header_path", ProtoStubName(source_) + ".h");
 
     // Print includes for public imports.
     for (const FileDescriptor* dependency : public_imports_) {
@@ -500,8 +507,10 @@ class GeneratorJob {
     // Print namespaces.
     for (const std::string& ns : namespaces_) {
       stub_h_->Print("namespace $ns$ {\n", "ns", ns);
+      stub_cc_->Print("namespace $ns$ {\n", "ns", ns);
     }
     stub_h_->Print("\n");
+    stub_cc_->Print("\n");
 
     // Print forward declarations.
     for (const Descriptor* message : referenced_messages_) {
@@ -817,7 +826,7 @@ class GeneratorJob {
 
     // Field descriptors.
     for (int i = 0; i < message->field_count(); ++i) {
-      GenerateFieldDescriptor(message->field(i));
+      GenerateFieldDescriptor(GetCppClassName(message), message->field(i));
     }
 
     stub_h_->Outdent();
@@ -831,23 +840,38 @@ class GeneratorJob {
     return "k" + name;
   }
 
-  void GenerateFieldMetadata(const FieldDescriptor* field) {
+  void GenerateFieldMetadata(const std::string& class_name,
+                             const FieldDescriptor* field) {
+    std::map<std::string, std::string> setter;
+    setter["field_name"] = field->lowercase_name();
+    setter["field_id"] = std::to_string(field->number());
+    setter["repetition_type"] = FieldToRepetitionType(field);
+    setter["field_type"] = FieldToCppFieldType(field);
+    setter["cpp_type"] = FieldToCppTypeName(field);
+    setter["field_metadata_name"] = GetFieldMetadataName(field);
+    setter["message_name"] = class_name;
+
     const char* code_stub =
         "static constexpr ::protozero::internal::FieldMetadata<\n"
         "  $field_id$,\n"
         "  ::protozero::internal::RepetitionType::$repetition_type$,\n"
         "  ::protozero::internal::FieldType::$field_type$,\n"
-        "  $cpp_type$> $field_metadata_name$ = {};\n";
-    stub_h_->Print(code_stub, "field_name", field->lowercase_name(), "field_id",
-                   std::to_string(field->number()), "repetition_type",
-                   FieldToRepetitionType(field), "field_type",
-                   FieldToCppFieldType(field), "cpp_type",
-                   FieldToCppTypeName(field), "field_metadata_name",
-                   GetFieldMetadataName(field));
+        "  $cpp_type$, $message_name$> $field_metadata_name$ = {};\n";
+    stub_h_->Print(setter, code_stub);
+
+    const char* cc_code_stub =
+        "constexpr ::protozero::internal::FieldMetadata<\n"
+        "  $field_id$,\n"
+        "  ::protozero::internal::RepetitionType::$repetition_type$,\n"
+        "  ::protozero::internal::FieldType::$field_type$,\n"
+        "  $cpp_type$, $message_name$> "
+        "$message_name$::$field_metadata_name$;\n";
+    stub_cc_->Print(setter, cc_code_stub);
   }
 
-  void GenerateFieldDescriptor(const FieldDescriptor* field) {
-    GenerateFieldMetadata(field);
+  void GenerateFieldDescriptor(const std::string& class_name,
+                               const FieldDescriptor* field) {
+    GenerateFieldMetadata(class_name, field);
     if (field->is_packed()) {
       GeneratePackedRepeatedFieldDescriptor(field);
     } else if (field->type() != FieldDescriptor::TYPE_MESSAGE) {
@@ -897,7 +921,7 @@ class GeneratorJob {
         Abort("one wrapper should extend only one message");
         return;
       }
-      GenerateFieldDescriptor(field);
+      GenerateFieldDescriptor(extension_name, field);
     }
     stub_h_->Outdent();
     stub_h_->Print("};\n");
@@ -906,12 +930,14 @@ class GeneratorJob {
   void GenerateEpilogue() {
     for (unsigned i = 0; i < namespaces_.size(); ++i) {
       stub_h_->Print("} // Namespace.\n");
+      stub_cc_->Print("} // Namespace.\n");
     }
     stub_h_->Print("#endif  // Include guard.\n");
   }
 
   const FileDescriptor* const source_;
   Printer* const stub_h_;
+  Printer* const stub_cc_;
   std::string error_;
 
   std::string package_;
@@ -956,10 +982,15 @@ bool ProtoZeroGenerator::Generate(const FileDescriptor* file,
 
   // Variables are delimited by $.
   Printer stub_h_printer(stub_h_file_stream.get(), '$');
-  GeneratorJob job(file, &stub_h_printer);
-
   Printer stub_cc_printer(stub_cc_file_stream.get(), '$');
-  stub_cc_printer.Print("// Intentionally empty (crbug.com/998165)\n");
+  stub_cc_printer.Print(
+      "// Generated protozero bindings are (mostly) header-only.\n"
+      "// The only exception are the static constexpr variables, which\n"
+      "// need to be explicitly defined before inline variables arrive\n"
+      "// with C++17.\n"
+      "// See crbug.com/998165 for more details.\n");
+
+  GeneratorJob job(file, &stub_h_printer, &stub_cc_printer);
 
   // Parse additional options.
   for (const std::string& option : SplitString(options, ",")) {
