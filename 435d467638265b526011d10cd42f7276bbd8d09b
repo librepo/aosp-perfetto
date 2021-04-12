@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd02671a_e12324d1",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-12T12:52:30Z",
+      "side": 1,
+      "message": "I think we should have a more descriptive name than ts to disambiguate exactly what timestamp this is. For example, as an outside reader I would have the question: does this represent the time where the activity began launching or ended launching?",
+      "range": {
+        "startLine": 122,
+        "startChar": 19,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "435d467638265b526011d10cd42f7276bbd8d09b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3846eb_9f361b03",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-12T12:52:30Z",
+      "side": 1,
+      "message": "Can we add a comment about what this contained?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "435d467638265b526011d10cd42f7276bbd8d09b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
