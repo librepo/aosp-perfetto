@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522edea9_16b5bda1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T17:19:03Z",
+      "side": 1,
+      "message": "PTAL, not hyper-urgent given that it\u0027s quite a bit of code being reshuffled. Thanks in advance.",
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
