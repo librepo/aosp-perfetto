@@ -39,6 +39,30 @@
       },
       "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751a51e1_f8476c0a",
+        "filename": "src/trace_processor/metrics/android/android_ion.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-12T12:44:41Z",
+      "side": 1,
+      "message": "I was a bit confused also but it seemed like it appeared more than once in the queries executed on load: https://docs.google.com/spreadsheets/d/1XExYS0flhYmWxmb_0wEjB5SAhTgJmF1m_VR9U60W7Os/edit?resourcekey\u003d0-xb509N_z982IFnwj7dLymg#gid\u003d2036553929\n\nI think we do SELECT * FROM android_ion_event LIMIT 1 for example (that ends up having to scan everything) then later:\n\n  INSERT INTO annotation_counter_track [...]\n  FROM android_ion_event        \n  WHERE track_type \u003d \u0027counter\u0027\n\nwhich does it all a second time. Maybe there\u0027s a better alternative to the LIMIT 1 query and we could fix this at the UI level?",
+      "parentUuid": "cbc9e21e_d76152c1",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
