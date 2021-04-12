@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d64bf0b_480f9d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1873452
+      },
+      "writtenOn": "2021-04-12T02:57:06Z",
+      "side": 1,
+      "message": "Before/after screenshots of a Waymo trace illustrating the problem I\u0027m trying to solve.\n\nAfter: Many trace types are visible, https://screenshot.googleplex.com/Aq57ZhSJBGeMvar\nBefore: Many of the trace types in the \u0027after\u0027 screenshot are indistinguishable shades of purple, https://screenshot.googleplex.com/6PvaffnewgDZzhM",
+      "revId": "2195b688489d9a812f4167846e1fc05e561d5c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
