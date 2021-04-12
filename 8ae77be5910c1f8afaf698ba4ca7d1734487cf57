@@ -33,6 +33,23 @@
       "message": "Awesome! Thanks for taking the time to improve this. lgtm",
       "revId": "8ae77be5910c1f8afaf698ba4ca7d1734487cf57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c61dc2e_c167f985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1873452
+      },
+      "writtenOn": "2021-04-12T15:18:05Z",
+      "side": 1,
+      "message": "Thank you for the review, Hector.\n\nMerged!",
+      "revId": "8ae77be5910c1f8afaf698ba4ca7d1734487cf57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
