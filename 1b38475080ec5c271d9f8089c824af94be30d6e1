@@ -88,6 +88,24 @@
       "parentUuid": "0cad1b4f_707bb7b6",
       "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edde0771_e74f94d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-12T19:56:59Z",
+      "side": 1,
+      "message": "Thanks Sami and Primiano for your thoughts and Sami for your suggestion (that\u0027s neat - I didn\u0027t think about using anonymous namespaces).\n\nOverall I played with the things a bit and I think that using static constexpr functions (which are inlined) are the best option. It might cause folks looking into the implementation details (e.g. in what the type of Message::kFieldName actually is), but I\u0027ve tried to explain that.\n\n\nPTAL (both at this patch and the protozero one).",
+      "parentUuid": "4d24f8b1_7a61b0c1",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
