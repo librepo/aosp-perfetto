@@ -8175,6 +8175,14 @@ message TestEvent {
     optional uint32 remaining_nesting_depth = 3;
   }
   optional TestPayload payload = 5;
+
+  repeated string repeated_strings = 6;
+
+  repeated int32 repeated_ints = 7;
+
+  message NestedMessage { optional uint64 value = 1; }
+  repeated NestedMessage repeated_message = 8;
+  optional NestedMessage single_message = 9;
 }
 
 // End of protos/perfetto/trace/test_event.proto
