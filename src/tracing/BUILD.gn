@@ -210,6 +210,9 @@ if (enable_perfetto_benchmarks) {
       "../../gn:benchmark",
       "../../gn:default_deps",
     ]
-    sources = [ "api_benchmark.cc" ]
+    sources = [
+      "api_benchmark.cc",
+      "overhead_benchmark.cc",
+    ]
   }
 }
