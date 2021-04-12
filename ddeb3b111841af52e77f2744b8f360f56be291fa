@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee1c0c_f05f945e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T15:30:06Z",
+      "side": 1,
+      "message": "Adding Lalit back to the attention set for whether the dynamic table implementation itself makes sense.",
+      "revId": "ddeb3b111841af52e77f2744b8f360f56be291fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
