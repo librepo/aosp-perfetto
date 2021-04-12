@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd9847f_d5e52725",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-12T12:10:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b762fd12_e6614382",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054f3473_91ffe2cd",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-09T16:25:10Z",
       "side": 1,
       "message": "For consistency, I think we should simplify this and we should always parse the json timestamp as a double. I\u0027m pretty sure chrome://tracing (the legacy UI) would do this given there are no ints in Javascript.",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83557e23_3c6d3fc1",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-12T12:10:15Z",
+      "side": 1,
+      "message": "Yes, I can change this. The disadvantage is that some of the precision will be lost(see test output below).\n\nI guess for JavaScript converting to Double is unavoidable(unless we change Number to BigInt). However, this decrease in precision will also impact the SQL engine. Is this acceptable?\n\n\n\nout/linux_clang_release/trace_processor_shell -q /Users/octaviant/Development/perfetto/test/trace_processor/parsing/slices.sql --perf-file /var/folders/64/95j34bks1cx974658zn8hdwc00sygl/T/tmplcjrixiw /Users/octaviant/Development/perfetto/test/data/display_time_unit.json\n--- expected\n+++ actual\n@@ -1,2 +1,2 @@\n \"ts\",\"dur\",\"name\"\n-1597071955492308000,211463000,\"add_graph\"\n+1597071955492307968,211462912,\"add_graph\"",
+      "parentUuid": "054f3473_91ffe2cd",
       "range": {
         "startLine": 62,
         "startChar": 16,
