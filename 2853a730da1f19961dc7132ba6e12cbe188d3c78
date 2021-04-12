@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe346e7_3b8ae612",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T14:21:35Z",
+      "side": 1,
+      "message": "It\u0027s clunky to do here since GetConstraintColumnIndex requires the context. I think I\u0027ll leave it at \"correct by inspection\".",
+      "parentUuid": "a1159e60_4bee3428",
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db5715b_6c03f592",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-12T10:52:17Z",
       "side": 1,
       "message": "Why is this optional? https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/tables/profiler_tables.h;l\u003d142;drc\u003dmaster is not optional in the table def.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5f3133_031258ba",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T14:21:35Z",
+      "side": 1,
+      "message": "Agreed, done. Think I got mixed up with IndexOf returning an Optional. \n\nWhile we\u0027re here: I\u0027m not double-checking that the returns of IndexOf are present, but I could change that to be more robust against bugs in stack tracker tables, WDYT?",
+      "parentUuid": "4db5715b_6c03f592",
       "range": {
         "startLine": 133,
         "startChar": 4,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb31b5c_d3e7bcd7",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T14:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7c6f56_6ea982fa",
+      "range": {
+        "startLine": 138,
+        "startChar": 47,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "191c9670_4092a4e1",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d7de58_45e8a792",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T14:21:35Z",
+      "side": 1,
+      "message": "Done. Was originally thinking that it makes sense for everything to be local, but I agree that it makes more sense to abstract away the map classification (it\u0027s long, but conceptually simple).",
+      "parentUuid": "191c9670_4092a4e1",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d082f1c7_8bd5e152",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-04-12T10:52:17Z",
       "side": 1,
       "message": "I am not happy with a continue this far into a loop.\n\nMaybe pull out a function StringId GetMapAnnotation(AnnotationState, MapType)?\n\nConsider making the annotations an enum and converting in the reversing loop below, so you don\u0027t have to mess around with interned strings in that function.",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 14
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf2ac41_025f6d71",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-12T14:21:35Z",
+      "side": 1,
+      "message": "How does this look without the map lambda in the way? \n\nI feel like adding intermediate helpers like |IsManagedCode(MapType)| and |ToManagedCodeAnnotation(MapType)| is not worth the indirection - ultimately it\u0027s just this if-block that cares about that logic.\n\nSimilarly, enums will add nothing as they don\u0027t need to be inspected, they\u0027re set once and propagated as-is for a given frame. So might as well use the string ids directly. But I\u0027ll keep it in mind, if/when this code becomes more complex.",
+      "parentUuid": "d082f1c7_8bd5e152",
       "range": {
         "startLine": 237,
         "startChar": 6,
