@@ -63,6 +63,30 @@
       },
       "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b22039_7447137a",
+        "filename": "src/trace_processor/metrics/android/android_ion.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-12T12:50:01Z",
+      "side": 1,
+      "message": "Ahhh yes - we should use:\n```\npragma table_info(%view_name%);\n```\ninstead of the limit 1 query. That way, we can keep using a view there - I don\u0027t want to use a table to avoid bloating memory for no reason.",
+      "parentUuid": "751a51e1_f8476c0a",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "da8d35fb48efb2d2103ac0043774a89b3772755e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
