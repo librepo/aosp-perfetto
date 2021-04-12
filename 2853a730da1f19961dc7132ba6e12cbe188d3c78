@@ -16,6 +16,115 @@
       "message": "+Lalit for the table implementation.\n+Florian for logic from the perspective of profiling.",
       "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1159e60_4bee3428",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-12T10:52:17Z",
+      "side": 1,
+      "message": "Add a check here that start_id index \u003d\u003d GetConstraintColumnIndex?",
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db5715b_6c03f592",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-12T10:52:17Z",
+      "side": 1,
+      "message": "Why is this optional? https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/tables/profiler_tables.h;l\u003d142;drc\u003dmaster is not optional in the table def.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 28
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7c6f56_6ea982fa",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-12T10:52:17Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 138,
+        "startChar": 47,
+        "endLine": 138,
+        "endChar": 54
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191c9670_4092a4e1",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-12T10:52:17Z",
+      "side": 1,
+      "message": "Maybe pull this out, the function is long enough as it is and this is self contained.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 6
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d082f1c7_8bd5e152",
+        "filename": "src/trace_processor/dynamic/experimental_annotated_stack_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-12T10:52:17Z",
+      "side": 1,
+      "message": "I am not happy with a continue this far into a loop.\n\nMaybe pull out a function StringId GetMapAnnotation(AnnotationState, MapType)?\n\nConsider making the annotations an enum and converting in the reversing loop below, so you don\u0027t have to mess around with interned strings in that function.",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 14
+      },
+      "revId": "2853a730da1f19961dc7132ba6e12cbe188d3c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
