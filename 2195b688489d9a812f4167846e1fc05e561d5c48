@@ -16,6 +16,23 @@
       "message": "Before/after screenshots of a Waymo trace illustrating the problem I\u0027m trying to solve.\n\nAfter: Many trace types are visible, https://screenshot.googleplex.com/Aq57ZhSJBGeMvar\nBefore: Many of the trace types in the \u0027after\u0027 screenshot are indistinguishable shades of purple, https://screenshot.googleplex.com/6PvaffnewgDZzhM",
       "revId": "2195b688489d9a812f4167846e1fc05e561d5c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c3c0eb_629a82d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1873551
+      },
+      "writtenOn": "2021-04-12T03:36:14Z",
+      "side": 1,
+      "message": "Upon playing with it more, I don\u0027t think my changes to the hash function helped, so I reverted those.  Colors should now be more similar to what they were, though HSLuv still changes it significantly sometimes.",
+      "revId": "2195b688489d9a812f4167846e1fc05e561d5c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
