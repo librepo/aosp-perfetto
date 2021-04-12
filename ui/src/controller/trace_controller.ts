@@ -518,8 +518,7 @@ export class TraceController extends Controller<States> {
 
       this.updateStatus(`Inserting data for ${metric} metric`);
       try {
-        const result = await engine.query(`
-        SELECT * FROM ${metric}_event LIMIT 1`);
+        const result = await engine.query(`pragma table_info(${metric}_event)`);
 
         const hasSliceName =
             result.columnDescriptors.some(x => x.name === 'slice_name');
