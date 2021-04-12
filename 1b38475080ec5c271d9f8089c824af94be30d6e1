@@ -70,6 +70,24 @@
       "parentUuid": "f3f3ffe7_ef2e7f6d",
       "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d24f8b1_7a61b0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-12T12:03:36Z",
+      "side": 1,
+      "message": "Another trick that could work:\n\n  namespace {\n  constexpr FieldMetadata\u003c...\u003e kMessage_FieldName{};\n  }\n\n  struct FooMessage {\n    static constexpr const FieldMetadata\u003c...\u003e\u0026 kFieldName \u003d kMessage_FieldName;\n  };\n\nThis means kFieldName might have a different address in every translation unit, but I think the linker should still be able combine the multiple definitions.",
+      "parentUuid": "0cad1b4f_707bb7b6",
+      "revId": "1b38475080ec5c271d9f8089c824af94be30d6e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
