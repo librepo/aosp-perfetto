@@ -16,6 +16,24 @@
       "message": "is this preferrable to just setting it to the empty string, or CHROME in the producer?",
       "revId": "c43b94ecc782c5cbd463ab750eb7665731d40aaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d874b8e4_844d0c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-04-12T20:41:29Z",
+      "side": 1,
+      "message": "feels like unnecessary use of buffer. I am working on reducing the dump size so it is possible to upload. do you have a better way to handle missing location ids?",
+      "parentUuid": "56ceec5d_2251e9a9",
+      "revId": "c43b94ecc782c5cbd463ab750eb7665731d40aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
