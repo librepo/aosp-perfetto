@@ -16,6 +16,259 @@
       "message": "PTAL, not hyper-urgent given that it\u0027s quite a bit of code being reshuffled. Thanks in advance.",
       "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a07e13_d23986c3",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "What is this change about?",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 59
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ce9b55_5d399e41",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "Why this rather than just a single Line in the vector without a line_no? This just complicates the downstream code.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b28cfa36_e8b0ec9f",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "optional.\n\nbool inserted;\nstd::tie(it, inserted) \u003d locations_.emplace(...)",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 33
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caed9550_922caeaf",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "optional.\n\nbool inserted;\nstd::tie(it, inserted) \u003d locations_.emplace(...)",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77381525_38186f35",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "This can just be an .emplace, which is a noop if it\u0027s already there.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 55
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b9adcf_12775cfc",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "Not sure what the preprocessing is? the interning?",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 265,
+        "endChar": 25
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60aef74_294c951d",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "does that actually matter? don\u0027t we visit each of them once because of 339?",
+      "range": {
+        "startLine": 330,
+        "startChar": 6,
+        "endLine": 330,
+        "endChar": 48
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c0e9fa_00199383",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "/*param_name\u003d*/",
+      "range": {
+        "startLine": 361,
+        "startChar": 31,
+        "endLine": 361,
+        "endChar": 33
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb14ce95_d531ba38",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "intern_demangled_function?",
+      "range": {
+        "startLine": 363,
+        "startChar": 11,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9314f5fd_3637ac94",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "as above std::tie",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 33
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12aaec8_f2e19fde",
+        "filename": "tools/trace_to_text/trace_to_profile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-13T15:50:54Z",
+      "side": 1,
+      "message": "Why not the enum type?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
