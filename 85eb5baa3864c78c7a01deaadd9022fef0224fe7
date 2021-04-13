@@ -45,6 +45,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104be79e_416516ac",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T12:26:35Z",
+      "side": 1,
+      "message": "We can keep the existing code, but I would prefer not to:\n\n1. That means that we will have the same logic (based on the proto field type, which method should we use?) in two places, with the corresponding impact on things like testing.\n\n2. I\u0027m not entirely sure where there is any real difference between\n\nvoid set_foo(Type value) {\n AppendBytes(42, value);\n}\n\nand \n\nvoid set_foo(Type value) {\n  SimpleFieldWriter\u003cMetadata\u003e::Write(Metadata::kFieldId, value);\n}\n \n3. Template inference bugs are very unlikely here as we are actually passing an particular enum value to the template and no type inference is taking place.",
+      "parentUuid": "87d84c4d_98af354b",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
