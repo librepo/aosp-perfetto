@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35fbdbb_d229ea44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T10:23:25Z",
+      "side": 1,
+      "message": "Thanks Primiano! A bunch of quick replies inline with the most important question being whether we are happy to remove TinyEnum logic.",
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64ebd628_8f050cc5",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a01ef5f2_0c9d7b06",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T10:23:25Z",
+      "side": 1,
+      "message": "Yep, I\u0027ve been contemplating using ProtoSchemaType, but started using a separate enum to preserve the behaviour around tiny enums (see here [1]).\n\nThe main question is how important this logic is? Your comment down below seems to imply that it\u0027s not particularly important – happy to remove it, which should simplify things here.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/protozero/protoc_plugin/protozero_plugin.cc;l\u003d554;drc\u003decc7ff244a5234aada75348082a66e7ff34ff816",
+      "parentUuid": "64ebd628_8f050cc5",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1d92c30_5adbbe5f",
         "filename": "include/perfetto/protozero/field_message_writer.h",
         "patchSetId": 2
@@ -54,6 +95,30 @@
       "writtenOn": "2021-04-13T10:01:03Z",
       "side": 1,
       "message": "What is \"simple\" here?\nWhy a submessage is not-simple (that makes sense) but a string is (the wire format is the same).\nIs it about the corresponding C++ type of what?",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8e56dd_c2b657e9",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T10:23:25Z",
+      "side": 1,
+      "message": "It\u0027s more about how proto field types translate to C++ bindings: for all types except submessages the method is void set_foo(...), while for submessages it\u0027s T* set_foo();\n\nSo from that perspective it felt that \"strings\" are much closer to other \"built-in\" types than messages.\n\nMaybe \"primitive\" is a better word here?",
+      "parentUuid": "e1d92c30_5adbbe5f",
       "range": {
         "startLine": 46,
         "startChar": 15,
@@ -133,6 +198,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2cafdf_40ce6d4a",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T10:23:25Z",
+      "side": 1,
+      "message": "I believe that it has to be a dedicated class, because partial template specialisations of a method are not allowed (only the structs/classes can be partially specialised).",
+      "parentUuid": "0e652855_d2c7c895",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "644832ef_42c0ae24",
@@ -146,6 +235,30 @@
       "writtenOn": "2021-04-13T10:01:03Z",
       "side": 1,
       "message": "use TODO(b/) or TODO(ldap), we don\u0027t use FIXME. So we can just grep for one 😊\nALso maybe I\u0027d remove it completely:\n1. Not sure how enums are common\n2. Not sure there is an easy way in C++11 to tell the max/min of an enum\nso maybe this is a TODO doomed to stay here forever, in which case it\u0027s better to not having it. AppendVarInt isn\u0027t that bad. the Tiny version just saves a branch.",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7816439_7ec767c0",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T10:23:25Z",
+      "side": 1,
+      "message": "Happy to remove it, just one clarification below:\n\n2. This methods are used only for specific enums which are a part of protozero bindings and for them we always know the size.",
+      "parentUuid": "644832ef_42c0ae24",
       "range": {
         "startLine": 207,
         "startChar": 7,
