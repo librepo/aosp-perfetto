@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e0fd80_1ab42e3a",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T11:52:56Z",
+      "side": 1,
+      "message": "IsProtoMessageType and reverse the logic? :)",
+      "range": {
+        "startLine": 247,
+        "startChar": 15,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d84c4d_98af354b",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T11:52:56Z",
+      "side": 1,
+      "message": "why are we changing the current code emitted protozero plugin?\nWhat doesn\u0027t work? I thought you needed only the reflection for  the TracedValue logic?\nTHe previous code was way more codesearchable, now you need to follow a template?\nIt makes more room for template inference bugs.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

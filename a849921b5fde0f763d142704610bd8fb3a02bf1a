@@ -155,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e132158_1a093573",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T11:52:56Z",
+      "side": 1,
+      "message": "Maybe then go for IsSubmessage() and reverse the logic in the callsite? Bettern than trying to guess what Primitive or Simple is",
+      "parentUuid": "cc8e56dd_c2b657e9",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d210bbd_d791c7eb",
         "filename": "include/perfetto/protozero/field_message_writer.h",
         "patchSetId": 2
@@ -331,6 +355,30 @@
       "side": 1,
       "message": "Happy to remove it, just one clarification below:\n\n2. This methods are used only for specific enums which are a part of protozero bindings and for them we always know the size.",
       "parentUuid": "644832ef_42c0ae24",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a713f37f_9098ae69",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T11:52:56Z",
+      "side": 1,
+      "message": "I\u0027d honestly won\u0027t bother if this allows to avoid another enum and simplify the rest.",
+      "parentUuid": "a7816439_7ec767c0",
       "range": {
         "startLine": 207,
         "startChar": 7,
