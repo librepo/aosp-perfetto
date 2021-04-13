@@ -21,7 +21,9 @@
 #include <limits>
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+#include <include/perfetto/ext/base/string_utils.h>
 #include <json/reader.h>
+
 #endif
 
 namespace perfetto {
@@ -58,11 +60,17 @@ base::Optional<int64_t> CoerceToTs(TimeUnit unit, const Json::Value& value) {
       return value.asInt64() * TimeUnitToNs(unit);
     case Json::stringValue: {
       std::string s = value.asString();
-      char* end;
-      int64_t n = strtoll(s.c_str(), &end, 10);
-      if (end != s.data() + s.size())
+      if (s.find('.') < s.length()) {
+        base::Optional<double> d = base::CStringToDouble(s.c_str());
+        if (!d.has_value())
+          return base::nullopt;
+        return static_cast<int64_t>(d.value() *
+                                    static_cast<double>(TimeUnitToNs(unit)));
+      }
+      base::Optional<int64_t> n = base::StringToInt64(s);
+      if (!n.has_value())
         return base::nullopt;
-      return n * TimeUnitToNs(unit);
+      return n.value() * TimeUnitToNs(unit);
     }
     default:
       return base::nullopt;
