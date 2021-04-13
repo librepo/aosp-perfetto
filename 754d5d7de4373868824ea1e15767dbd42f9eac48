@@ -1,6 +1,230 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1de1e43_33788b48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "bunch of nits (sorry for being pedantic) 😊",
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ec148f_b8f3e8b1",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "couple of nits:\n- can we keep the space after the commas? (in both places in this line)\n- correct indent please (4 spaces)",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 5
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef675a15_1199a601",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "pre-existing: remove space before EOL",
+      "range": {
+        "startLine": 355,
+        "startChar": 19,
+        "endLine": 355,
+        "endChar": 20
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519f82d6_8ffe7c4e",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "pre-existing: remove space before EOL",
+      "range": {
+        "startLine": 364,
+        "startChar": 66,
+        "endLine": 364,
+        "endChar": 67
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2488e75_2d684484",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "pre-existing: this is also a weird way to indent.",
+      "range": {
+        "startLine": 365,
+        "startChar": 17,
+        "endLine": 365,
+        "endChar": 37
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3c7f42_f750185d",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: correct indentation (align this line and line below with opening brace of line above)",
+      "range": {
+        "startLine": 387,
+        "startChar": 6,
+        "endLine": 387,
+        "endChar": 7
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f879e96_f368a687",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "pre-existing: this should ideally also be alined with opening brace",
+      "range": {
+        "startLine": 405,
+        "startChar": 6,
+        "endLine": 405,
+        "endChar": 9
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd493f5_aeba56d3",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "pre-existing: same",
+      "range": {
+        "startLine": 414,
+        "startChar": 7,
+        "endLine": 414,
+        "endChar": 9
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba207f8_85b62fc9",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 421,
+        "startChar": 8,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14eda331_dfa95d2f",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: 11 .. or change them all to \"1\", since md will take of the correct numbering anyway",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 2
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6692d024_bcd71f62",
@@ -66,6 +290,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ba72b49_0e8fcfe4",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "should the \"class\" in all these templates be \"typename\" instead? When do we use which?",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b47a03e_030a1e84",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "and/or name it \"MessageType\"",
+      "parentUuid": "019c18af_0fdd0ebe",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c2004ec_b13e1990",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 2
@@ -112,6 +383,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96dd2fd4_2ff36a28",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: FieldMetadata? or what is this? might be worth adding a comment as well explaining what type of class this is expected to be.",
+      "range": {
+        "startLine": 45,
+        "startChar": 16,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20666ae6_fd414223",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "do we need the \"F\" template param on these methods if we already have Field on the TypedProtoWriter template (why?) 😊",
+      "range": {
+        "startLine": 52,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 49
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8746eb0_abc6e8a7",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: MessageType (also below)",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 23
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ffce3e_d101a9e7",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: ValueType?",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186e0680_e54989f6",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 2
@@ -128,6 +491,75 @@
         "startChar": 47,
         "endLine": 91,
         "endChar": 65
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6203765_736107f6",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "(altimin)?",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 12
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c5d0c8_06ba91b7",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: ValueType",
+      "range": {
+        "startLine": 106,
+        "startChar": 65,
+        "endLine": 106,
+        "endChar": 70
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff4a0b7_e5dfe319",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: MessageType",
+      "range": {
+        "startLine": 106,
+        "startChar": 19,
+        "endLine": 106,
+        "endChar": 26
       },
       "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -174,6 +606,75 @@
         "startChar": 7,
         "endLine": 19,
         "endChar": 13
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6473ca_b60bb892",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "nit: {}",
+      "range": {
+        "startLine": 1712,
+        "startChar": 60,
+        "endLine": 1713,
+        "endChar": 15
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb75ab32_3ea9fdd3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "{}",
+      "range": {
+        "startLine": 1753,
+        "startChar": 60,
+        "endLine": 1754,
+        "endChar": 15
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d0b141_b94a9f6b",
+        "filename": "src/tracing/traced_proto_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T13:03:49Z",
+      "side": 1,
+      "message": "I wonder if we should reduce the bulkiness of this, e.g. the \u003cTestEvent\u003e could be inferred from the type of |event.get()|. I think we were considering something like \n\n  context().wrap(event.get())\n\nin our design notes",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 39
       },
       "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
