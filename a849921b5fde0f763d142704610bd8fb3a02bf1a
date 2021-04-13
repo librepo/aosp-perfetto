@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36748545_5f6d52bf",
+        "filename": "include/perfetto/tracing/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:22:52Z",
+      "side": 0,
+      "message": "why this is going away? looks like a merge/rebase conflict.\nProbably same below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
