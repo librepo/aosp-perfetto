@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20db899d_c13d5ab4",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T11:43:31Z",
+      "side": 1,
+      "message": "I\u0027ve updated the patch to remove the kTinyEnum logic — PTAL.",
+      "parentUuid": "a01ef5f2_0c9d7b06",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1d92c30_5adbbe5f",
         "filename": "include/perfetto/protozero/field_message_writer.h",
         "patchSetId": 2
@@ -152,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1509507_7083b803",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T11:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d210bbd_d791c7eb",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b46b7ec_f02817ab",
@@ -165,6 +213,30 @@
       "writtenOn": "2021-04-13T10:01:03Z",
       "side": 1,
       "message": "this needs to be either kProtoFieldType or kCppFieldType.\nThe notion of \"field type\" in proto is too ambiguous.",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb05499_fdab20e8",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T11:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b46b7ec_f02817ab",
       "range": {
         "startLine": 72,
         "startChar": 29,
