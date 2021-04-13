@@ -360,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7675d6a4_6709502c",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T13:13:38Z",
+      "side": 1,
+      "message": "Yep, I\u0027m in the middle of writing comments / docs here, but I wanted to get your opinions early, in particular about the name.\n\nMy current favourite is the TracedProto, mostly due to align with TracedValue / TracedDictionary / TracedArray.\n\nCouple of notes on what this class will do:\n- Its main job is indeed to wrap a given message subtype (similar to how TracedValue wraps DebugAnnotation proto).\n- It also has reference to EventContext (but I\u0027m planning to add it to TracedValue as well as it\u0027s needed for supporting interning nested keys).\n- A follow-up patch would add TracedDictionary TracedProto::WriteDebugAnnotations() methods for embedding untyped values into a typed one (which would require the given message to have repeated DebugAnnotation field).\n\nTraceProtoContext is a viable option, but I feel that given that we have preferred TracedValue to TracedValueContext, I think Trace(d)Proto would be a better option here as well.",
+      "parentUuid": "7c2004ec_b13e1990",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41aa0caf_6b8d6ab7",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 2
@@ -486,6 +510,30 @@
       "writtenOn": "2021-04-13T10:22:52Z",
       "side": 1,
       "message": "for PackedRepeated can we have an error message like static_assert(\"Packed repeated fields not supported yet?\")\nHow will they fail?\n\n(I am totally fine not supporting them , they are extremely rare and very fiddly to deal with)",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 91,
+        "endChar": 65
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1794b7_480f0383",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T13:13:38Z",
+      "side": 1,
+      "message": "There is a static assert on line 47, which would fail when attempting to write a packed repeated field.",
+      "parentUuid": "186e0680_e54989f6",
       "range": {
         "startLine": 91,
         "startChar": 47,
