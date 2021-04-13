@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9381ff_dc1ba41c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T14:05:13Z",
+      "side": 1,
+      "message": "I quickly glanced at the proto changes and seems fine.\nAs long as Eric/Sami are fine, I am as well.\nThanks for the work here",
+      "revId": "b77879091fc5e840afcf829eed249ee89f3f8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
