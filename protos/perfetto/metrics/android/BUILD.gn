@@ -39,6 +39,7 @@ perfetto_proto_library("@TYPE@") {
     "mem_metric.proto",
     "mem_unagg_metric.proto",
     "package_list.proto",
+    "panel.proto",
     "powrails_metric.proto",
     "process_metadata.proto",
     "startup_metric.proto",

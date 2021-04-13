@@ -37,6 +37,7 @@ import "protos/perfetto/metrics/android/lmk_reason_metric.proto";
 import "protos/perfetto/metrics/android/mem_metric.proto";
 import "protos/perfetto/metrics/android/mem_unagg_metric.proto";
 import "protos/perfetto/metrics/android/package_list.proto";
+import "protos/perfetto/metrics/android/panel.proto";
 import "protos/perfetto/metrics/android/powrails_metric.proto";
 import "protos/perfetto/metrics/android/startup_metric.proto";
 import "protos/perfetto/metrics/android/surfaceflinger.proto";
@@ -89,7 +90,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 34
+// Next id: 35
 message TraceMetrics {
   reserved 4, 10, 13, 14, 19;
 
@@ -175,6 +176,9 @@ message TraceMetrics {
 
   // Dmabuf heap metrics.
   optional AndroidDmaHeapMetric android_dma_heap = 32;
+
+  // Panel
+  optional PanelMetric panel = 34;
 
   // Demo extensions.
   extensions 450 to 499;
