@@ -33,6 +33,24 @@
       "message": "nit: remove empty line",
       "revId": "7ad2a8e822c8e2b95505ca7449ee0831e8dfe5a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b0cc8a_60a39507",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-13T11:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01bd3bee_3bf87947",
+      "revId": "7ad2a8e822c8e2b95505ca7449ee0831e8dfe5a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
