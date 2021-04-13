@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9d1f44_486ffa4f",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-13T12:28:11Z",
+      "side": 1,
+      "message": "I meant \u0027Done\u0027 in the next revision, that I didn\u0027t upload because I had a question on another comment. I\u0027ll be more explicit next time.",
+      "parentUuid": "cbdfd323_48930b7e",
+      "range": {
+        "startLine": 64,
+        "startChar": 19,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f815b87b_36f8c32d",
@@ -119,6 +143,30 @@
       "writtenOn": "2021-04-12T12:42:45Z",
       "side": 1,
       "message": "nit: we use the c stdint types so you can drop the the std:: here",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611228d5_375017ef",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-13T12:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f815b87b_36f8c32d",
       "range": {
         "startLine": 65,
         "startChar": 24,
@@ -226,6 +274,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f8142e_730300e6",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-13T12:28:11Z",
+      "side": 1,
+      "message": "I tried this but the code became too complex. That\u0027s because there were some edge cases for parsing such as \".42\" (when tokenising, no integral part would be shown).\n\nLet me know if you see an easier way.\n\n\nCode:\n\n\n   case Json::stringValue: {\n      std::string s \u003d value.asString();\n      if(!s.empty() \u0026\u0026 s.at(0) \u003d\u003d \u0027.\u0027)    s.insert(0, \"0\");\n      std::vector\u003cstd::string\u003e parts \u003d base::SplitString(s, \".\");\n      base::Optional\u003cint64_t\u003e prefix \u003d base::StringToInt64(parts.front());\n      if(!prefix.has_value())   return base::nullopt;\n      int64_t integralPart \u003d\n          prefix.value() * TimeUnitToNs(unit);\n      int64_t fractionalPart \u003d 0;\n      if (parts.size() \u003d\u003d 2) {\n        base::Optional\u003cdouble\u003e decimal \u003d\n            base::CStringToDouble((\"0.\" + parts.back()).c_str());\n        if(!decimal.has_value())   return base::nullopt;\n        fractionalPart \u003d static_cast\u003cint64_t\u003e(\n            decimal.value() * static_cast\u003cdouble\u003e(TimeUnitToNs(unit)));\n      }\n      return integralPart + fractionalPart;\n    }",
+      "parentUuid": "21277405_673ee269",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "849303b9_8d04ea6c",
         "filename": "src/trace_processor/importers/json/json_utils_unittest.cc",
         "patchSetId": 3
@@ -237,6 +309,24 @@
       "writtenOn": "2021-04-12T12:42:45Z",
       "side": 1,
       "message": "Great! While you\u0027re here might be good to test a few other edge cases that could come up:\n\".42\"\n\".\"\n\"42.\"\n\"42.0\"\n\"0.2\"\netc",
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f454c28_4ccd52cb",
+        "filename": "src/trace_processor/importers/json/json_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-13T12:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849303b9_8d04ea6c",
       "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
