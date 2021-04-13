@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae94fe50_80123eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T11:10:39Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "7ad2a8e822c8e2b95505ca7449ee0831e8dfe5a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01bd3bee_3bf87947",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-13T11:10:39Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "7ad2a8e822c8e2b95505ca7449ee0831e8dfe5a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
