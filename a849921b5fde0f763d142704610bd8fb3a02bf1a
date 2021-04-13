@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdd7d97_bc49a67d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "sry for the delay on this.\nReflection(-ish) support makes sense, some comments below.",
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ebd628_8f050cc5",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "can you be a bit more explicit of what this \"field type\" is?\nNote that we have a bunch of definition of field types in proto_utils.h (e.g. ProtoSchemaType).\nIs this:\nA) The proto type\nB) The c++ type.\nC) Something else\n\nThis seems to be 99% A, although I am bit confused by that kTinyEnum one, where does it come from?\nCan we reuse the existing ProtoSchemaType from proto_utils.h given we use it already somewhere else in protozero?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d92c30_5adbbe5f",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "What is \"simple\" here?\nWhy a submessage is not-simple (that makes sense) but a string is (the wire format is the same).\nIs it about the corresponding C++ type of what?",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d210bbd_d791c7eb",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "we used uint32_t elsewhere in protozero, can we stay consistent?",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b46b7ec_f02817ab",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "this needs to be either kProtoFieldType or kCppFieldType.\nThe notion of \"field type\" in proto is too ambiguous.",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e652855_d2c7c895",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "question: could these just be member methods of protozero::Message class?\nOr does it need to be its own class for... reasons?",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644832ef_42c0ae24",
+        "filename": "include/perfetto/protozero/field_message_writer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-13T10:01:03Z",
+      "side": 1,
+      "message": "use TODO(b/) or TODO(ldap), we don\u0027t use FIXME. So we can just grep for one 😊\nALso maybe I\u0027d remove it completely:\n1. Not sure how enums are common\n2. Not sure there is an easy way in C++11 to tell the max/min of an enum\nso maybe this is a TODO doomed to stay here forever, in which case it\u0027s better to not having it. AppendVarInt isn\u0027t that bad. the Tiny version just saves a branch.",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "a849921b5fde0f763d142704610bd8fb3a02bf1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
