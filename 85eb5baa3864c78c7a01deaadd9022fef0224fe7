@@ -69,6 +69,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2713c20e_c3025818",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-14T09:22:18Z",
+      "side": 1,
+      "message": "So I looked at the diff between out/gen before and after to understand what this CL does, here\u0027s what I cannot get:\n\n\nThe metadata you emit looks like:\n\n static constexpr ::protozero::proto_utils::FieldMetadata\u003c\n    1,\n    ::protozero::proto_utils::RepetitionType::kNotRepeated,\n    ::protozero::proto_utils::ProtoSchemaType::kInt64,\n    int64_t,\n    ChromeBenchmarkMetadata\u003e kBenchmarkStartTimeUs() { return {}; }\n\nBut then if the ProtoSchemaType and RepetitionType are template arguments, how can you look them up?\nI mean say that I want to write a method that given a field name kBenchmarkStartTimeUs() returns me the type (kInt64) how do you do that?\nMaybe there\u0027s something I am missing in the template magic?\n\n\nRe \n\u003e 2. I\u0027m not entirely sure where there is any real difference between\n\nvoid set_foo(Type value) {\n AppendBytes(42, value);\n}\n\nVS\n\nvoid set_foo(Type value) {\n  SimpleFieldWriter\u003cMetadata\u003e::Write(Metadata::kFieldId, value);\n}\n\n\n\nThere is a *strong* difference between the two. One Makes completely obvious what\u0027s going on and requires one click to see what happens next (follow AppendBytes).\n\nTHe other one, in order to get the same understanding, requires you to:\n\n1. Read SimpleFieldWriter and understand what the template does\n2. Look up kFieldId in the same file\n3. Guess yourself which template will be used\n4. Conclude that you need to look into AppendBytes\n\nBenefit of doing so? None. It only adds extra complier time and human time to do the same thing.\n\nMy default position on complexity is always the same: you need to have a strong argument for adding extra complexity, not for \"why not adding it\".",
+      "parentUuid": "104be79e_416516ac",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
