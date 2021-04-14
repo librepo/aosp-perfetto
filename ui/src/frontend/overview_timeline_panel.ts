@@ -29,11 +29,12 @@ import {Panel, PanelSize} from './panel';
 import {TimeScale} from './time_scale';
 
 export class OverviewTimelinePanel extends Panel {
+  private static BORDER_PIXEL_DELTA = 7;
+
   private width = 0;
   private gesture?: DragGestureHandler;
   private timeScale?: TimeScale;
   private totTime = new TimeSpan(0, 0);
-  private static BORDER_PIXEL_DELTA = 30;
   private dragStrategy?: DragStrategy;
 
   // Must explicitly type now; arguments types are no longer auto-inferred.
@@ -109,22 +110,34 @@ export class OverviewTimelinePanel extends Panel {
     ctx.fillRect(0, size.height - 1, this.width, 1);
 
     // Draw semi-opaque rects that occlude the non-visible time range.
-    const vizTime = globals.frontendLocalState.visibleWindowTime;
-    const vizStartPx = Math.floor(this.timeScale.timeToPx(vizTime.start));
-    const vizEndPx = Math.ceil(this.timeScale.timeToPx(vizTime.end));
+    const [vizStartPx, vizEndPx] = this.extractBounds();
 
     ctx.fillStyle = 'rgba(200, 200, 200, 0.8)';
     ctx.fillRect(
         TRACK_SHELL_WIDTH - 1,
         headerHeight,
-        vizStartPx - TRACK_SHELL_WIDTH,
+        vizStartPx - TRACK_SHELL_WIDTH + 1,
         tracksHeight);
     ctx.fillRect(vizEndPx, headerHeight, this.width - vizEndPx, tracksHeight);
 
     // Draw brushes.
     ctx.fillStyle = '#999';
-    ctx.fillRect(vizStartPx - 1, headerHeight, 1, tracksHeight);
+    ctx.fillRect(vizStartPx, headerHeight, 1, tracksHeight);
     ctx.fillRect(vizEndPx, headerHeight, 1, tracksHeight);
+
+    const hbarWidth = OverviewTimelinePanel.BORDER_PIXEL_DELTA;
+    const hbarDivisionFactor = 3.5;
+    // Draw handlebar
+    ctx.fillRect(
+        vizStartPx - hbarWidth / 2,
+        headerHeight,
+        hbarWidth,
+        tracksHeight / hbarDivisionFactor);
+    ctx.fillRect(
+        vizEndPx - hbarWidth / 2,
+        headerHeight,
+        hbarWidth,
+        tracksHeight / hbarDivisionFactor);
   }
 
   onDrag(x: number) {
@@ -134,11 +147,7 @@ export class OverviewTimelinePanel extends Panel {
 
   onDragStart(x: number) {
     if (this.timeScale === undefined) return;
-    const timeSpan = globals.frontendLocalState.getVisibleStateBounds();
-    const pixelBounds: [number, number] = [
-      this.timeScale.timeToPx(timeSpan[0]),
-      this.timeScale.timeToPx(timeSpan[1])
-    ];
+    const pixelBounds = this.extractBounds();
     if (OverviewTimelinePanel.inBorderRange(x, pixelBounds[0]) ||
         OverviewTimelinePanel.inBorderRange(x, pixelBounds[1])) {
       this.dragStrategy = new BorderDragStrategy(this.timeScale, pixelBounds);
@@ -154,7 +163,15 @@ export class OverviewTimelinePanel extends Panel {
     this.dragStrategy = undefined;
   }
 
+  private extractBounds(): [number, number] {
+    const vizTime = globals.frontendLocalState.getVisibleStateBounds();
+    return [
+      Math.floor(this.timeScale!.timeToPx(vizTime[0])) - 1,
+      Math.ceil(this.timeScale!.timeToPx(vizTime[1]))
+    ];
+  }
+
   private static inBorderRange(a: number, b: number): boolean {
-    return Math.abs(a - b) < this.BORDER_PIXEL_DELTA;
+    return Math.abs(a - b) < this.BORDER_PIXEL_DELTA / 2;
   }
 }

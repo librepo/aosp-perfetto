@@ -17,9 +17,12 @@ import {TimeScale} from '../time_scale';
 
 export abstract class DragStrategy {
   protected timeScale: TimeScale;
+  protected pixelBounds?: [number, number];
+  protected swappedEnds = false;
 
-  constructor(timeScale: TimeScale) {
+  constructor(timeScale: TimeScale, pixelBounds?: [number, number]) {
     this.timeScale = timeScale;
+    this.pixelBounds = pixelBounds;
   }
 
   abstract onDrag(x: number): void;
@@ -30,5 +33,10 @@ export abstract class DragStrategy {
     const vizTime = new TimeSpan(tStart, tEnd);
     globals.frontendLocalState.updateVisibleTime(vizTime);
     globals.rafScheduler.scheduleRedraw();
+    if (this.swappedEnds) {
+      this.pixelBounds =
+          [this.timeScale.timeToPx(tStart), this.timeScale.timeToPx(tEnd)];
+      this.swappedEnds = false;
+    }
   }
 }
