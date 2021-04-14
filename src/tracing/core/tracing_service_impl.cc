@@ -56,6 +56,7 @@
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/watchdog.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
 #include "perfetto/ext/tracing/core/consumer.h"
@@ -2177,6 +2178,10 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
   bool is_long_trace = (tracing_session->config.write_into_file() &&
           tracing_session->config.file_write_period_ms() < kMillisPerDay);
   bool seized_for_bugreport = tracing_session->seized_for_bugreport;
+  base::Uuid uuid{};
+  uuid.set_lsb_msb(tracing_session->config.trace_uuid_lsb(),
+                   tracing_session->config.trace_uuid_msb());
+
   tracing_sessions_.erase(tsid);
   tracing_session = nullptr;
   UpdateMemoryGuardrail();
@@ -2186,12 +2191,16 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) && \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  if (uuid != base::Uuid{}) {
+    PERFETTO_LOG("Session UUID: %s", uuid.ToString().c_str());
+  }
   if (notify_traceur && (seized_for_bugreport || is_long_trace)) {
     PERFETTO_LAZY_LOAD(android_internal::NotifyTraceSessionEnded, notify_fn);
     if (!notify_fn || !notify_fn(seized_for_bugreport))
       PERFETTO_ELOG("Failed to notify Traceur long tracing has ended");
   }
 #else
+  base::ignore_result(uuid);
   base::ignore_result(notify_traceur);
   base::ignore_result(is_long_trace);
   base::ignore_result(seized_for_bugreport);
