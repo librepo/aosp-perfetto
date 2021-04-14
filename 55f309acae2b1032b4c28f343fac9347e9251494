@@ -16,6 +16,23 @@
       "message": "(forgot to click reply yesterday)",
       "revId": "55f309acae2b1032b4c28f343fac9347e9251494",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5f2709_5ec8f6c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-14T16:43:51Z",
+      "side": 1,
+      "message": "Thank you, sending to autosubmit.",
+      "revId": "55f309acae2b1032b4c28f343fac9347e9251494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
