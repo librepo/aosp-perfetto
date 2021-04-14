@@ -141,6 +141,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89cba0e_fabe06b1",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-14T11:59:52Z",
+      "side": 1,
+      "message": "AFAICT you\u0027re coming at this from two sides:\n- Primiano is suggesting that calling directly into AppendBytes makes the *generated* code simpler.\n- Alex is suggesting that having a single place where you dispatch to AppendBytes etc. based on the field type makes the *generating* code simpler.\n\nGenerally agree that most users of this will see the generated code only, and never look at the generator. So probably makes sense to strive for simpler generated code as Primiano suggests.",
+      "parentUuid": "dec44a72_5b4ff0ab",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
