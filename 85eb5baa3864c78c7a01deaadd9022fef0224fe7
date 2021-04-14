@@ -189,6 +189,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6f02c9_078901bc",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-14T13:22:34Z",
+      "side": 1,
+      "message": "If that is the concern you can easily make the generator cleaner by having one switch and a struct for each proto type that defines both the inline methods and the templates.\n\nI am still strongly convinced that \"we (perfetto team) wanted to keep the generator easier / more mtainainable\" is not an argument for \"we (perfetto) made your (chromium developer) life harder when trying to read these headers\"\n\nAs per testing. Testing is very easy here. This is what I do:\n\nninja -C out/xxx; cp -a out/xxx/gen{,.old}\ngit cl patch your cl\nninja -C out/xxx\nkdiff3 -r out/xxx/gen{,.old}\n\nlook at the diff. I don\u0027t see what\u0027s the deal with the testing story.\nIf anything you need to have tests for TracedValue and TracedProto regardless and they will necessarily cover the generator.",
+      "parentUuid": "63592108_cc88b86c",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
