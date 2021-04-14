@@ -441,6 +441,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f73d8eb_0c66b837",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca47973_a3796db4",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 2
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6692d024_bcd71f62",
@@ -489,6 +513,30 @@
       "writtenOn": "2021-04-13T10:22:52Z",
       "side": 1,
       "message": "add a comment to say what this is. The name is very generic and, without having read the rest of this class, I don\u0027t know what to expect.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66da3dbf_9dcd0b42",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624b3245_3d5d6639",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -654,6 +702,30 @@
       "side": 1,
       "message": "Yep, I\u0027m in the middle of writing comments / docs here, but I wanted to get your opinions early, in particular about the name.\n\nMy current favourite is the TracedProto, mostly due to align with TracedValue / TracedDictionary / TracedArray.\n\nCouple of notes on what this class will do:\n- Its main job is indeed to wrap a given message subtype (similar to how TracedValue wraps DebugAnnotation proto).\n- It also has reference to EventContext (but I\u0027m planning to add it to TracedValue as well as it\u0027s needed for supporting interning nested keys).\n- A follow-up patch would add TracedDictionary TracedProto::WriteDebugAnnotations() methods for embedding untyped values into a typed one (which would require the given message to have repeated DebugAnnotation field).\n\nTraceProtoContext is a viable option, but I feel that given that we have preferred TracedValue to TracedValueContext, I think Trace(d)Proto would be a better option here as well.",
       "parentUuid": "7c2004ec_b13e1990",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e24df16_a88954ca",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:21:41Z",
+      "side": 1,
+      "message": "Talked with Primiano offline about this a bit and TracedProto seems like the best name (as it\u0027s short and aligned with TracedValue).",
+      "parentUuid": "7675d6a4_6709502c",
       "range": {
         "startLine": 39,
         "startChar": 0,
