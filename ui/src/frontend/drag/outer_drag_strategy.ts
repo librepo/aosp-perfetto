@@ -19,7 +19,10 @@ export class OuterDragStrategy extends DragStrategy {
   onDrag(x: number) {
     let tStart = this.timeScale.pxToTime(this.dragStartPx);
     let tEnd = this.timeScale.pxToTime(x);
-    if (tStart > tEnd) [tStart, tEnd] = [tEnd, tStart];
+    if (tStart > tEnd) {
+      this.swappedEnds = true;
+      [tStart, tEnd] = [tEnd, tStart];
+    }
     super.updateGlobals(tStart, tEnd);
   }
 
