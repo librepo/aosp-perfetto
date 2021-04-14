@@ -165,6 +165,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63592108_cc88b86c",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T13:18:03Z",
+      "side": 1,
+      "message": "I\u0027m not too worried about the generator code complexity per se, but I\u0027m more worried about testing and such.\n\nFrom my perspective, what we are talking about is the map from proto field type to the right operation (AppendBytes / AppendVarInt / etc) — we need to have this map in C++ (for inline writing), but then having the second copy of exactly the same thing in protozero generator seems unfortunate.",
+      "parentUuid": "d89cba0e_fabe06b1",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
