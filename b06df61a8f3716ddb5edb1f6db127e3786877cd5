@@ -298,6 +298,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ea2635_fbca41d8",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-14T10:03:12Z",
+      "side": 1,
+      "message": "Maybe something like:\n\n  int64_t conv(const std::string\u0026 s) {\n    size_t lhs_end \u003d std::min\u003csize_t\u003e(s.find(\u0027.\u0027), s.size());\n    size_t rhs_start \u003d std::min\u003csize_t\u003e(lhs_end + 1, s.size());\n    int64_t lhs \u003d StringToInt64(s.substr(0, lhs_end)).value_or(0);\n    double rhs \u003d StringToDouble(\"0.\" + s.substr(rhs_start, \n  std::string::npos)).value_or(0);\n    return lhs * factor + rhs * factor;\n  }\n\n?\n\nI might have missed some of the edge cases though, if you want to play with it there is a snippet at https://godbolt.org/z/PWEETfTb8",
+      "parentUuid": "64f8142e_730300e6",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "849303b9_8d04ea6c",
         "filename": "src/trace_processor/importers/json/json_utils_unittest.cc",
         "patchSetId": 3
