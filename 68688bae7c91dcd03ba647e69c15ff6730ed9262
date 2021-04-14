@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea792592_c14082e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-14T18:45:13Z",
+      "side": 1,
+      "message": "LGTM but one question: in the worst case, how many rows would you expect this table to have? If it\u0027s O(thousands), this should be fine but we should discuss if this is more on the order of O(high tens of thousands)+",
+      "revId": "68688bae7c91dcd03ba647e69c15ff6730ed9262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
