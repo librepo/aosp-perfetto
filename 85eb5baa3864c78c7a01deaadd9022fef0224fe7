@@ -117,6 +117,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec44a72_5b4ff0ab",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-14T11:27:35Z",
+      "side": 1,
+      "message": "\u003e \u003e So I looked at the diff between out/gen before and after to understand what this CL does, here\u0027s what I cannot get:\n\u003e \u003e \n\u003e \u003e \n\u003e \u003e The metadata you emit looks like:\n\u003e \u003e \n\u003e \u003e  static constexpr ::protozero::proto_utils::FieldMetadata\u003c\n\u003e \u003e     1,\n\u003e \u003e     ::protozero::proto_utils::RepetitionType::kNotRepeated,\n\u003e \u003e     ::protozero::proto_utils::ProtoSchemaType::kInt64,\n\u003e \u003e     int64_t,\n\u003e \u003e     ChromeBenchmarkMetadata\u003e kBenchmarkStartTimeUs() { return {}; }\n\u003e \u003e \n\u003e \u003e But then if the ProtoSchemaType and RepetitionType are template arguments, how can you look them up?\n\u003e \u003e I mean say that I want to write a method that given a field name kBenchmarkStartTimeUs() returns me the type (kInt64) how do you do that?\n\u003e \u003e Maybe there\u0027s something I am missing in the template magic?\n\u003e \n\u003e FieldMetadata has a kFieldId (and other members), so you can just use FieldMetadata::kFieldId to get the value.\n\u003e \n\u003e (or decltype(kBenchmarkStartTimeUs())::kFieldId if you have the field name, which is a bit ugly, but it\u0027s the best we can do given the no-cc-file and no-C++17 limitation, I believe).\n\n\nAhh I see, ack.\n\n\u003e  \n\u003e \u003e Re \n\u003e \u003e \u003e 2. I\u0027m not entirely sure where there is any real difference between\n\u003e \u003e \n\u003e \u003e void set_foo(Type value) {\n\u003e \u003e  AppendBytes(42, value);\n\u003e \u003e }\n\u003e \u003e \n\u003e \u003e VS\n\u003e \u003e \n\u003e \u003e void set_foo(Type value) {\n\u003e \u003e   SimpleFieldWriter\u003cMetadata\u003e::Write(Metadata::kFieldId, value);\n\u003e \u003e }\n\u003e \u003e \n\u003e \u003e \n\u003e \u003e \n\u003e \u003e There is a *strong* difference between the two. One Makes completely obvious what\u0027s going on and requires one click to see what happens next (follow AppendBytes).\n\u003e \u003e \n\u003e \u003e THe other one, in order to get the same understanding, requires you to:\n\u003e \u003e \n\u003e \u003e 1. Read SimpleFieldWriter and understand what the template does\n\u003e \u003e 2. Look up kFieldId in the same file\n\u003e \u003e 3. Guess yourself which template will be used\n\u003e \u003e 4. Conclude that you need to look into AppendBytes\n\u003e \u003e \n\u003e \u003e Benefit of doing so? None. It only adds extra complier time and human time to do the same thing.\n\u003e \u003e \n\u003e \u003e My default position on complexity is always the same: you need to have a strong argument for adding extra complexity, not for \"why not adding it\".\n\u003e \n\u003e I agree with that, but I believe that having two ways to figure out the right protozero::Message method to call based on the field type (both in field_writer.h and protozero_plugin.cc) is the complexity we should worry about here.\n\u003e \n\nYeah but we will continue to have both, you are not getting rid of AppendBYtes and the like, are you? So if the lower layer (Message::AppendBytes) stays, why are you forcing the addition of an extra layer here?\n\n\u003e I agree that there is a layer of indirection (although only one as you can click on \"Write\" and the codesearch will take you to the right place), but this seems extremely small compared to the cost of maintaining two things doing exactly the same thing.\n\nI disagree with the \"cost of maintaining\". We have to maintain AppendBytes AppendVarInt etc regardless, because your template magic uses them.",
+      "parentUuid": "cbeb7631_7c0a9532",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
