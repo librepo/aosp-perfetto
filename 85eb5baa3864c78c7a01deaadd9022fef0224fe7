@@ -213,6 +213,30 @@
       },
       "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4b009d_a63127b3",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T13:46:19Z",
+      "side": 1,
+      "message": "Re: testing: what I meant was that the latest patch ensures correctness for SimpleFieldWriter using all the existing tests working with protozero bindings. If we make them separate, we would need to recreate these tests.\n(and in the future if we decide to tweak the bindings (e.g. AppendVarInt vs AppendTinyVarInt, similar to tiny-enum), we will have to do it in two places.\n\nRe: chromium developers: I don\u0027t think that the number of cases when a chromium developers looks into protozero bindings and needs to know the minute implementation details (e.g. difference between AppendBytes or AppendVarInt) happens more than a handful of times a year, so I don\u0027t think that saving an extra click in codesearch is something we should optimise for.",
+      "parentUuid": "6f6f02c9_078901bc",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
