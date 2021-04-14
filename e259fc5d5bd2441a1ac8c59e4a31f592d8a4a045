@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ce751e_effad106",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-14T14:47:34Z",
+      "side": 1,
+      "message": "Unless we are heavily optimizing for memory, I am not sure how much that helps, especially as we need to keep the std::vector (without backing storage) around anyway. But I don\u0027t feel strongly.",
+      "parentUuid": "ec35c303_15e1fad8",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b28cfa36_e8b0ec9f",
@@ -300,6 +324,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de54f80d_dde04ff9",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-14T14:47:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8ec4d83_626c0d5d",
+      "range": {
+        "startLine": 265,
+        "startChar": 7,
+        "endLine": 265,
+        "endChar": 25
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d60aef74_294c951d",
@@ -337,6 +385,30 @@
       "side": 1,
       "message": "consider four callsite chains:\n[start (1)]\n[start (1)] -\u003e [main (2)]\n[start (1)] -\u003e [main (2)] -\u003e [foo (3)]\n[start (1)] -\u003e [main (2)] -\u003e [bar (4)]\n\nProcessing the callstack for (4) fills in (1) and (2) as it\u0027ll use the experimental table to build \u0026 annotate the full callstack.\nHowever if we went in ascending callsite_id order, we\u0027d have to process a single-frame callstack where the leaf is (1), and then separately a two-frame callstack where the leaf is (2), etc.\n\nSo descending id order should cut down on the number of dynamic table calls, I think.",
       "parentUuid": "d60aef74_294c951d",
+      "range": {
+        "startLine": 330,
+        "startChar": 6,
+        "endLine": 330,
+        "endChar": 48
+      },
+      "revId": "e259fc5d5bd2441a1ac8c59e4a31f592d8a4a045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2add79_ecd0bd96",
+        "filename": "tools/trace_to_text/pprof_builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-14T14:47:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "14e9c3a3_b86df79a",
       "range": {
         "startLine": 330,
         "startChar": 6,
