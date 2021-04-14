@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e69b81_c38652dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:04:02Z",
+      "side": 1,
+      "message": "PTAL!",
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e0fd80_1ab42e3a",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-13T11:52:56Z",
       "side": 1,
       "message": "IsProtoMessageType and reverse the logic? :)",
+      "range": {
+        "startLine": 247,
+        "startChar": 15,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5802cb0e_258a10d4",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e0fd80_1ab42e3a",
       "range": {
         "startLine": 247,
         "startChar": 15,
@@ -253,6 +294,30 @@
       "side": 1,
       "message": "\u003e Re: chromium developers: I don\u0027t think that the number of cases when a chromium developers looks into protozero bindings and needs to know the minute implementation details (e.g. difference between AppendBytes or AppendVarInt) happens more than a handful of times a year,\n\nI think you underestimate how many time myself (and many other developers) eneded up looking in .mojom.h/cc when debugging crashes or understanding how thing worked.\nIt\u0027s going to be the same here.\n\n\u003e so I don\u0027t think that saving an extra click in codesearch is something we should optimise for.\n\nIt\u0027s not an extra click. It\u0027s a significant cognitive load that requires you to internalize all the teamplte logic in your mind before you can tell which method gets invoked.  It\u0027s 10 minutes vs 5 seconds.",
       "parentUuid": "6d4b009d_a63127b3",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 13
+      },
+      "revId": "85eb5baa3864c78c7a01deaadd9022fef0224fe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d945b16b_c51af593",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-14T20:04:02Z",
+      "side": 1,
+      "message": "Talked with Primiano about this offline.\n\nKey notes:\n- Having to maintain two maps (field_type \u003d\u003e Append*) is indeed unfortunate. \n- The readability of the generated bindings matters as various developers will look into that.\n- Code search alleviates some of the problems as clicking on Write() method points the developer to the right definition.\n- There doesn\u0027t seem to be a solution which does not define two maps and is better than the current one (macros might work, but they create more readability problems).   \n\n\u003d\u003e decided to go ahead with the the current approach and tweak it to make more readable:\n- s/SimpleFieldWriter::Write/FieldWriter::Append/\n- Added an explicit comment in the setters that FieldWriter::Append just calls protozero::Message::Append*().",
+      "parentUuid": "42326d7f_25107c4e",
       "range": {
         "startLine": 573,
         "startChar": 0,
