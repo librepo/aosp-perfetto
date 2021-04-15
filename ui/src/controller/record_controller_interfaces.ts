@@ -41,6 +41,14 @@ export abstract class RpcConsumerPort {
   sendStatus(status: string) {
     this.consumerPortListener.onStatus(status);
   }
+
+  // Allows the recording controller to customise the suffix added to recorded
+  // traces when they are downloaded. In the general case this will be
+  // .pftrace however if the trace is recorded compressed if could be
+  // .pftrace.gz etc.
+  getRecordedTraceSuffix(): string {
+    return '.pftrace';
+  }
 }
 
 export interface Consumer {

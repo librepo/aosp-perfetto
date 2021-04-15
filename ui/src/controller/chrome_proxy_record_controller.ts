@@ -95,4 +95,8 @@ export class ChromeExtensionConsumerPort extends RpcConsumerPort {
     const reqEncoded = binaryEncode(requestData);
     this.extensionPort.postMessage({method, requestData: reqEncoded});
   }
+
+  getRecordedTraceSuffix(): string {
+    return '.pftrace.gz';
+  }
 }
