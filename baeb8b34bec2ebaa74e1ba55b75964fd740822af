@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8f3071_7928fd6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-15T16:00:17Z",
+      "side": 1,
+      "message": "Post-landing nit: I think my eye twitches a little that we ended up naming a function with kConstantCase :P The fact that this is potentially surfaced to a lot of trace events makes it worse -- I think the general consensus is that there\u0027s already a lot of magic going on in tracing macros and little things like this can add to the confusion.\n\nShould we consider calling this something like GetBlahFieldData() or something similar? With C++17 we can add the kBlahField version too. WDYT?",
+      "revId": "baeb8b34bec2ebaa74e1ba55b75964fd740822af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
