@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1111ab_05d451d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:05:54Z",
+      "side": 1,
+      "message": "LG after offline chat, where ultimately we agreed this is the least worst having to keep two places in sync. Still would have preferred if the generated code was easy and direct but couln\u0027t figure out a way to do that.",
+      "revId": "91183bdd985d249614ba3dc9ee3bf4bfcc5bad9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3074a1_b73e8264",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:05:54Z",
+      "side": 1,
+      "message": "name seems unused here? I guess is a leftover from a previous patchset?",
+      "range": {
+        "startLine": 819,
+        "startChar": 3,
+        "endLine": 821,
+        "endChar": 52
+      },
+      "revId": "91183bdd985d249614ba3dc9ee3bf4bfcc5bad9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
