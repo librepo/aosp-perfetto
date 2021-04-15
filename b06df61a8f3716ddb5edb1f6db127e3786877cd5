@@ -322,6 +322,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "850cce19_78e78ff9",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-15T09:51:58Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve used your suggestion, changing it a bit.",
+      "parentUuid": "57ea2635_fbca41d8",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "849303b9_8d04ea6c",
         "filename": "src/trace_processor/importers/json/json_utils_unittest.cc",
         "patchSetId": 3
