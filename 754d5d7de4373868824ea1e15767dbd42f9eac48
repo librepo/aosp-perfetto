@@ -1039,6 +1039,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b67ed023_1c4b6faa",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-15T11:56:23Z",
+      "side": 1,
+      "message": "TypedProtoWriter is already in internal namespace (the public entrypoint is WriteIntoTracedProto), so I\u0027m not too worried about this.\n\nIn any case, replaced with with typename Check\u003dvoid — LMK if you prefer this!",
+      "parentUuid": "9fc1ee73_893923c2",
+      "range": {
+        "startLine": 52,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 49
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186e0680_e54989f6",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 2
