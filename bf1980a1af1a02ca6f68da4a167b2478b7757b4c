@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0423b3_78b898b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:57:55Z",
+      "side": 1,
+      "message": "some minor drive-by comments, will leave a final pass to hector.",
+      "revId": "bf1980a1af1a02ca6f68da4a167b2478b7757b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df469f1b_f0905dd2",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:57:55Z",
+      "side": 1,
+      "message": "nit: for repo-local includes use \"\". \u003c\u003e should be just for 3p libraries",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "bf1980a1af1a02ca6f68da4a167b2478b7757b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff33d27b_4d5c3d7a",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:57:55Z",
+      "side": 1,
+      "message": "nit braces {} around multi-line ifs",
+      "revId": "bf1980a1af1a02ca6f68da4a167b2478b7757b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
