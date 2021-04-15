@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fece4bf_d395dbdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "I like your style. LGTM with very minor comments ",
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6976a14b_be650b71",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "nit: this seems incorrect (or the semantic is weird). If this is a period this will poll the values every X ms, not just at the start?",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 68
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb66e244_81f8b53a",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "can you just mention where they come from (i.e. /sys/class/devfreq) so somebody stumbling on this code can tell what\u0027s it\u0027s about. frequency is always a bit vague as it could be either CPUfreq or system board frequencies (or timer frequencies even)",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86cc60bc_7023ee6a",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "given the usage below, you don\u0027t seem to need the ToStdString here.\nIn essence, either:\n1. You do ToStdString and then you use \"%s\", x.c_str() (or .data()), because at this point will be null terminated\n\n2. You keep it a stringview and do what you are doing below with %.*s and size\n\nGiven you did it already I\u0027d stick with 2 but drop the ToStdString here.",
+      "range": {
+        "startLine": 124,
+        "startChar": 54,
+        "endLine": 124,
+        "endChar": 67
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efcbcc04_85a3a7fa",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "very minor stylistic thing, but for single-line statements I tend to avoid braces as, in a larger scale, reduces #lines of files and make them easy to scroll around.\n(but the styleguide is really fine with both for single-line ifs)",
+      "range": {
+        "startLine": 224,
+        "startChar": 36,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf967a07_30ecf5ec",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "nit: auto*\n\ndoesn\u0027t change anything in practice but makes the code a bit more readable as it\u0027s clear it\u0027s a pointer.",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 10
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e673f82_3e078709",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "should we PLOG something (once) if we failed to open this?\nsomething like:\n\nif (!fd \u0026\u0026 !cpufreq_error_logged_) {\n  cpufreq_error_logged_ \u003d true;\n  PERFETTO_PLOG(\"Failed to read %s\"...)\n}",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 52
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12756b2_96a67353",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:52:02Z",
+      "side": 1,
+      "message": "nit: just return static_Cast..... ? the assignment seems unnecessary here.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 13
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
