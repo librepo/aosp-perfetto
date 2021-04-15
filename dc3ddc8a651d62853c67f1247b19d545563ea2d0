@@ -39,6 +39,48 @@
       "message": "Maybe we should only log this if it\u0027s a --upload trace, thoughts from others?",
       "revId": "dc3ddc8a651d62853c67f1247b19d545563ea2d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9070f1e_56250aa0",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:35:01Z",
+      "side": 1,
+      "message": "Yeah I was going to say the same. I\u0027d put outside of the #if and do conditioned by the --upload. Maybe we should really do this in perfetto_cmd in SaveOutputToIncidentTraceOrCrash rather than here? I don\u0027t think we know about the upload here (without re-looking into the incidentd seciotn, but I\u0027d not add this concept here if it\u0027s not there)",
+      "parentUuid": "66c57223_26b3bcf6",
+      "revId": "dc3ddc8a651d62853c67f1247b19d545563ea2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5fbb59_4e9ae012",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T09:35:01Z",
+      "side": 1,
+      "message": "\"go/trace-uuid/%s\"  (I just took that go link)",
+      "parentUuid": "5c9dbb20_5581485e",
+      "range": {
+        "startLine": 2195,
+        "startChar": 18,
+        "endLine": 2195,
+        "endChar": 31
+      },
+      "revId": "dc3ddc8a651d62853c67f1247b19d545563ea2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
