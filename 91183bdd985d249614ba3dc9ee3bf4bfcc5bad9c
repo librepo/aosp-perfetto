@@ -39,6 +39,30 @@
       },
       "revId": "91183bdd985d249614ba3dc9ee3bf4bfcc5bad9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc3dd61d_b1b85ecd",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-15T11:16:41Z",
+      "side": 1,
+      "message": "Yep, thanks!",
+      "parentUuid": "1a3074a1_b73e8264",
+      "range": {
+        "startLine": 819,
+        "startChar": 3,
+        "endLine": 821,
+        "endChar": 52
+      },
+      "revId": "91183bdd985d249614ba3dc9ee3bf4bfcc5bad9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
