@@ -16,6 +16,115 @@
       "message": "ptal, thanks!",
       "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c97e433_4e9de080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T14:35:44Z",
+      "side": 1,
+      "message": "lg % some comments",
+      "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a7657b_b8c6468c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T14:35:44Z",
+      "side": 1,
+      "message": "fileName maybe?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 6
+      },
+      "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c20b99_3664b9d5",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T14:35:44Z",
+      "side": 1,
+      "message": "I think somewhere Carmen was trying to normalize for .perfetto-trace, IIRC she updated the docs also. Let\u0027s go with that?",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 20
+      },
+      "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c561e5_f60837b5",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T14:35:44Z",
+      "side": 1,
+      "message": "same here about .perfetto-trace",
+      "range": {
+        "startLine": 587,
+        "startChar": 34,
+        "endLine": 587,
+        "endChar": 41
+      },
+      "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3055599b_66dfb8da",
+        "filename": "ui/src/controller/record_controller_interfaces.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T14:35:44Z",
+      "side": 1,
+      "message": "ditto\n\n(maybe we should have some constant in base??)",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 20
+      },
+      "revId": "5ba9d3563dc39c5275986c79077e588ebcd5ce69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
