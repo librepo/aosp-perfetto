@@ -344,6 +344,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8772cea_85a612e1",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-15T12:03:29Z",
+      "side": 1,
+      "message": "cool, looks good!",
+      "parentUuid": "850cce19_78e78ff9",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 7
+      },
+      "revId": "b06df61a8f3716ddb5edb1f6db127e3786877cd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849303b9_8d04ea6c",
