@@ -1015,6 +1015,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fc1ee73_893923c2",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-15T10:56:17Z",
+      "side": 1,
+      "message": "Hm, I wonder if we should put all these Append() outside the class then and just have a template helper method (internal::AppendProtoField\u003ckField\u003e(..)) instead of a template helper class?\n\nIt\u0027s a bit weird that you could write TypedProtoWriter\u003ckField1\u003e::Append\u003c.., kField2\u003e(..).",
+      "parentUuid": "8ee18d4d_d2772c30",
+      "range": {
+        "startLine": 52,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 49
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "186e0680_e54989f6",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 2
@@ -1450,6 +1474,30 @@
       "side": 1,
       "message": "I like this idea, but I would move this into a follow-up.",
       "parentUuid": "72d0b141_b94a9f6b",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06beb2ed_8e189555",
+        "filename": "src/tracing/traced_proto_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-15T10:56:17Z",
+      "side": 1,
+      "message": "follow-up is probably fine.",
+      "parentUuid": "a72c5faf_d2448d44",
       "range": {
         "startLine": 46,
         "startChar": 6,
