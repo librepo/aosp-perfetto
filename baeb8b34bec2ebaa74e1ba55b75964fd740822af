@@ -16,6 +16,24 @@
       "message": "Post-landing nit: I think my eye twitches a little that we ended up naming a function with kConstantCase :P The fact that this is potentially surfaced to a lot of trace events makes it worse -- I think the general consensus is that there\u0027s already a lot of magic going on in tracing macros and little things like this can add to the confusion.\n\nShould we consider calling this something like GetBlahFieldData() or something similar? With C++17 we can add the kBlahField version too. WDYT?",
       "revId": "baeb8b34bec2ebaa74e1ba55b75964fd740822af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48c2d8a_0dad0747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-15T18:57:30Z",
+      "side": 1,
+      "message": "I actually don\u0027t want to rename it because it\u0027s actually a variable (of type FieldMetadataVariable), which due to implementation constraints is also a function.\n\n(I think that the kCamelCase name is the best for endpoint readability: TRACE_EVENT(..., TrackEvent::kFoo, ...) looks better than TRACE_EVENT(..., TrackEvent::Foo, ...).\n\nHowever I agree that it\u0027s confusing without context, so my preference here would be to add a comment to the generated bindings, WDYT?",
+      "parentUuid": "af8f3071_7928fd6e",
+      "revId": "baeb8b34bec2ebaa74e1ba55b75964fd740822af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
