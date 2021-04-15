@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01900efa_3996c1df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:12:43Z",
+      "side": 1,
+      "message": "sg but would really like if Eric/Sami did a pass as well (especially on the template stuff, this is not really my area)",
+      "revId": "4be804cc7ff207d3d875294afa310e58e14ad09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc178c4_5c2cf459",
+        "filename": "include/perfetto/base/template_util.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:12:43Z",
+      "side": 1,
+      "message": "out of curiosity what is this for? isn\u0027t enble_if in \u003ctype_traits\u003e?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "4be804cc7ff207d3d875294afa310e58e14ad09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb144e9_81fda811",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:12:43Z",
+      "side": 1,
+      "message": "message-\u003eset_int_field(this-\u003eint_field)... just to make it a bit more complete?",
+      "revId": "4be804cc7ff207d3d875294afa310e58e14ad09e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -754,6 +754,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "893c4f9f_7d1f88e9",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:12:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7675d6a4_6709502c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41aa0caf_6b8d6ab7",
@@ -1261,6 +1285,30 @@
       "side": 1,
       "message": "All extensions need to be public with the current protozero generation as the protozero only includes public headers (for other headers only forward-declarations are generated) and for the extensions we need to include the parent class.",
       "parentUuid": "629e37c3_059ff27c",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "754d5d7de4373868824ea1e15767dbd42f9eac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fecfdb_1b03e6c1",
+        "filename": "protos/perfetto/trace/test_extensions.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-15T10:12:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01d5ac0f_d5a5037f",
       "range": {
         "startLine": 19,
         "startChar": 7,
