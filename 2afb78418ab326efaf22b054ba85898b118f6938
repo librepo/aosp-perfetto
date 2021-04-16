@@ -16,6 +16,29 @@
       "message": "PTAL, my plan is to submit this, and see if copybara\u0027d outcome passes presubmits.",
       "revId": "2afb78418ab326efaf22b054ba85898b118f6938",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2181c71b_62d48e3f",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-16T16:53:20Z",
+      "side": 1,
+      "message": "Note to reviewers: this might fail layering checks, not certain if this needs to be moved to hdrs[] at this point.",
+      "range": {
+        "startLine": 793,
+        "startChar": 8,
+        "endLine": 793,
+        "endChar": 51
+      },
+      "revId": "2afb78418ab326efaf22b054ba85898b118f6938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
