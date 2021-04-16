@@ -16,6 +16,184 @@
       "message": "lgtm pending Sami\u0027s final review",
       "revId": "c2de814630c29881c799080ae86d513543f939e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25434e1a_f261ce53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "Nice, I like how concise the trace points become with this.",
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cb0436_33b31c85",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think we should talk about Chrome here specifically -- maybe something like MyTrackEvent::kFieldName. We can (now or later) add a section on here how to define your own track event argument types.",
+      "range": {
+        "startLine": 331,
+        "startChar": 36,
+        "endLine": 331,
+        "endChar": 52
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7062d372_1f2f3950",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "nit: perfetto::protos::pbzero:[...] (below too)",
+      "range": {
+        "startLine": 373,
+        "startChar": 36,
+        "endLine": 373,
+        "endChar": 42
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d094c21_1a6bb526",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "Do we have an idea how interning will work here? I don\u0027t think we need to implement it yet, but let\u0027s avoid painting ourselves into a corner.",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb6273c_50c31bfb",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "TypedProtoWriter?",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bd9778_1b4b08d0",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure what \"function\" refers to here. Should this comment be somewhere else?",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef03b8ae_f5867a36",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "minor nit: To reduce repetition, could we call into the above Write() in this loop (as well as the one on line 124)?",
+      "range": {
+        "startLine": 155,
+        "startChar": 11,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eb5fa7_5e029637",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T09:52:02Z",
+      "side": 1,
+      "message": "The tests are only meant to use public API, so I don\u0027t think we should bake in the assumption that this constant is a function in here -- especially since it seems like we\u0027re planning to change this later.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 33,
+        "endLine": 2046,
+        "endChar": 58
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
