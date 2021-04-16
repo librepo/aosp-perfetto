@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f86be0_4188f7b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-16T17:09:27Z",
+      "side": 1,
+      "message": "sigh, cobbled together what will result from copybara conversion (I think), and layering is indeed violated.",
+      "revId": "2afb78418ab326efaf22b054ba85898b118f6938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2181c71b_62d48e3f",
