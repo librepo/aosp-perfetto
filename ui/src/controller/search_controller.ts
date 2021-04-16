@@ -107,8 +107,20 @@ export class SearchController extends Controller<'main'> {
       return;
     }
 
-    const startNs = Math.round(newSpan.start * 1e9);
-    const endNs = Math.round(newSpan.end * 1e9);
+    let startNs = Math.round(newSpan.start * 1e9);
+    let endNs = Math.round(newSpan.end * 1e9);
+
+    // TODO(hjd): We shouldn't need to be so defensive here:
+    if (!startNs.isFinite()) {
+      startNs = 0;
+    }
+    if (!endNs.isFinite()) {
+      endNs = 1;
+    }
+    if (!newResolution.isFinite()) {
+      resolution = 1;
+    }
+
     this.updateInProgress = true;
     const computeSummary =
         this.update(newSearch, startNs, endNs, newResolution).then(summary => {
