@@ -1190,6 +1190,10 @@ message SysStatsConfig {
     STAT_FORK_COUNT = 4;
   }
   repeated StatCounters stat_counters = 6;
+
+  // Polls the initial values of /sys/devfreq/*/curfreq at the start
+  // of a tracing session. Updates come from ftrace/set_clock_rate.
+  optional bool poll_devfreq_at_start = 7;
 }
 
 // End of protos/perfetto/config/sys_stats/sys_stats_config.proto
