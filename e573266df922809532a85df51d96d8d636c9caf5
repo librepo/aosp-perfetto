@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953b67a3_b2ffdb95",
+        "filename": "protos/perfetto/config/sys_stats/sys_stats_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "It only needs to be polled once at the start. Updates should come from ftrace. I updated the config option to a bool from a period.",
+      "parentUuid": "6976a14b_be650b71",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 68
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb66e244_81f8b53a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-15T09:52:02Z",
       "side": 1,
       "message": "can you just mention where they come from (i.e. /sys/class/devfreq) so somebody stumbling on this code can tell what\u0027s it\u0027s about. frequency is always a bit vague as it could be either CPUfreq or system board frequencies (or timer frequencies even)",
+      "range": {
+        "startLine": 98,
+        "startChar": 30,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b770b7d_e495a98d",
+        "filename": "protos/perfetto/trace/sys_stats/sys_stats.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Added the path the values come from",
+      "parentUuid": "eb66e244_81f8b53a",
       "range": {
         "startLine": 98,
         "startChar": 30,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c17621_fe2eb27d",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Removed ToStdString()",
+      "parentUuid": "86cc60bc_7023ee6a",
+      "range": {
+        "startLine": 124,
+        "startChar": 54,
+        "endLine": 124,
+        "endChar": 67
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efcbcc04_85a3a7fa",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-15T09:52:02Z",
       "side": 1,
       "message": "very minor stylistic thing, but for single-line statements I tend to avoid braces as, in a larger scale, reduces #lines of files and make them easy to scroll around.\n(but the styleguide is really fine with both for single-line ifs)",
+      "range": {
+        "startLine": 224,
+        "startChar": 36,
+        "endLine": 224,
+        "endChar": 38
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f243daf_492e2f3f",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Removed braces",
+      "parentUuid": "efcbcc04_85a3a7fa",
       "range": {
         "startLine": 224,
         "startChar": 36,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82f6e534_e32761c2",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Did you mean devfreq on the line below? I updated that to auto*",
+      "parentUuid": "cf967a07_30ecf5ec",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 10
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e673f82_3e078709",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 3
@@ -146,6 +266,30 @@
       "writtenOn": "2021-04-15T09:52:02Z",
       "side": 1,
       "message": "should we PLOG something (once) if we failed to open this?\nsomething like:\n\nif (!fd \u0026\u0026 !cpufreq_error_logged_) {\n  cpufreq_error_logged_ \u003d true;\n  PERFETTO_PLOG(\"Failed to read %s\"...)\n}",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 52
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25caa48_c6e3522a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Added a log message. Left out the error_logged bool, because this will only be called once for each file.",
+      "parentUuid": "0e673f82_3e078709",
       "range": {
         "startLine": 252,
         "startChar": 0,
@@ -169,6 +313,30 @@
       "writtenOn": "2021-04-15T09:52:02Z",
       "side": 1,
       "message": "nit: just return static_Cast..... ? the assignment seems unnecessary here.",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 13
+      },
+      "revId": "e573266df922809532a85df51d96d8d636c9caf5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3143435d_28ab21cd",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "Removed the assignment",
+      "parentUuid": "c12756b2_96a67353",
       "range": {
         "startLine": 256,
         "startChar": 2,

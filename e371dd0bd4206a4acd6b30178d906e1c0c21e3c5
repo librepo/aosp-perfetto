@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617c392a_fee0aafd",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-16T08:23:53Z",
+      "side": 1,
+      "message": "This can\u0027t be 0 if poll_devfreq_at_start_ is set, because it would lead to a modulo 0 operation in Tick().",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
