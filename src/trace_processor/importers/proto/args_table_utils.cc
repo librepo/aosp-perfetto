@@ -113,12 +113,8 @@ util::Status ProtoToArgsTable::InternFieldIntoArgsTable(
 
   // If we have an override parser then use that instead and move onto the
   // next loop.
-  auto it = FindOverride(key_prefix_);
-  if (it != overrides_.end()) {
-    if (it->second(state, field, inserter)) {
-      return util::OkStatus();
-    }
-  }
+  if (InvokeFieldOverride(key_prefix_, state, field, inserter))
+    return util::OkStatus();
 
   // If this is not a message we can just immediately add the column name and
   // get the value out of |field|. However if it is a message we need to
@@ -144,6 +140,8 @@ util::Status ProtoToArgsTable::InternProtoIntoArgsTableInternal(
     const std::string& type,
     ArgsTracker::BoundInserter* inserter,
     ParsingOverrideState state) {
+  if (InvokeTypeOverride(type, state, cb, inserter))
+    return util::OkStatus();
   // Given |type| field the proto descriptor for this proto message.
   auto opt_proto_descriptor_idx = pool_.FindDescriptorIdx(type);
   if (!opt_proto_descriptor_idx) {
@@ -176,18 +174,46 @@ util::Status ProtoToArgsTable::InternProtoIntoArgsTableInternal(
   return util::OkStatus();
 }
 
-void ProtoToArgsTable::AddParsingOverride(std::string field,
-                                          ParsingOverride func) {
-  overrides_.emplace_back(std::move(field), func);
+void ProtoToArgsTable::AddParsingOverrideForField(
+    std::string field,
+    ParsingOverrideForField func) {
+  overrides_for_field_.emplace_back(std::move(field), func);
 }
 
-ProtoToArgsTable::OverrideIterator ProtoToArgsTable::FindOverride(
-    const std::string& field) {
-  return std::find_if(
-      overrides_.begin(), overrides_.end(),
-      [&field](const std::pair<std::string, ParsingOverride>& overrides) {
-        return overrides.first == field;
+bool ProtoToArgsTable::InvokeFieldOverride(
+    const std::string& field_path,
+    const ParsingOverrideState& state,
+    const protozero::Field& field,
+    ArgsTracker::BoundInserter* inserter) {
+  auto it = std::find_if(
+      overrides_for_field_.begin(), overrides_for_field_.end(),
+      [&field_path](
+          const std::pair<std::string, ParsingOverrideForField>& overrides) {
+        return overrides.first == field_path;
       });
+  if (it == overrides_for_field_.end())
+    return false;
+  return it->second(state, field, inserter);
+}
+
+void ProtoToArgsTable::AddParsingOverrideForType(std::string type,
+                                                 ParsingOverrideForType func) {
+  overrides_for_type_.emplace_back(std::move(type), func);
+}
+
+bool ProtoToArgsTable::InvokeTypeOverride(
+    const std::string& type,
+    const ParsingOverrideState& state,
+    const protozero::ConstBytes& data,
+    ArgsTracker::BoundInserter* inserter) {
+  auto it = std::find_if(
+      overrides_for_type_.begin(), overrides_for_type_.end(),
+      [&type](const std::pair<std::string, ParsingOverrideForType>& overrides) {
+        return overrides.first == type;
+      });
+  if (it == overrides_for_type_.end())
+    return false;
+  return it->second(state, flat_key_prefix_, data, inserter);
 }
 
 Variadic ProtoToArgsTable::ConvertProtoTypeToVariadic(

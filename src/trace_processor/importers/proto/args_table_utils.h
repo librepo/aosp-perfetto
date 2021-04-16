@@ -73,9 +73,14 @@ class ProtoToArgsTable {
     TraceProcessorContext* context;
     PacketSequenceStateGeneration* sequence_state;
   };
-  using ParsingOverride = bool (*)(const ParsingOverrideState& state,
-                                   const protozero::Field&,
-                                   ArgsTracker::BoundInserter* inserter);
+  using ParsingOverrideForField =
+      bool (*)(const ParsingOverrideState& state,
+               const protozero::Field&,
+               ArgsTracker::BoundInserter* inserter);
+  using ParsingOverrideForType = bool (*)(const ParsingOverrideState& state,
+                                          const std::string& flat_key,
+                                          const protozero::ConstBytes&,
+                                          ArgsTracker::BoundInserter* inserter);
 
   // ScopedStringAppender will add |append| to |dest| when constructed and
   // erases the appended suffix from |dest| when it goes out of scope. Thus
@@ -160,8 +165,32 @@ class ProtoToArgsTable {
   // To override the handling of both SubMessage fields you must add two parsing
   // overrides. One with a |field_path| == "field1.field" and another with
   // "field2.field".
-  void AddParsingOverride(std::string field_path,
-                          ParsingOverride parsing_override);
+  void AddParsingOverrideForField(std::string field_path,
+                                  ParsingOverrideForField parsing_override);
+
+  // Installs an override for the field at the specified path. We will invoke
+  // |parsing_override| when the field is encountered.
+  //
+  // If |parsing_override| returns false we will continue and fallback on
+  // default behaviour. However if it returns true we will assume that it added
+  // all required messages to the args_tracker.
+  //
+  // message SubMessage {
+  //   optional int32 field = 1;
+  // }
+  // message MainMessage1 {
+  //   optional SubMessage field1 = 1;
+  //   optional SubMessage field2 = 2;
+  // }
+  //
+  // message MainMessage2 {
+  //   optional SubMessage field3 = 1;
+  // }
+  //
+  // By defining an type-based override for SubMessage, all three fields will
+  // be parsed using this override.
+  void AddParsingOverrideForType(std::string message_type,
+                                 ParsingOverrideForType parsing_override);
 
  private:
   util::Status InternProtoIntoArgsTableInternal(
@@ -176,15 +205,25 @@ class ProtoToArgsTable {
                                         ArgsTracker::BoundInserter* inserter,
                                         protozero::Field field);
 
-  using OverrideIterator =
-      std::vector<std::pair<std::string, ParsingOverride>>::iterator;
-  OverrideIterator FindOverride(const std::string& field);
+  // Returns true if the override was found and has parsed the field.
+  bool InvokeFieldOverride(const std::string& key_prefix,
+                           const ParsingOverrideState& state,
+                           const protozero::Field&,
+                           ArgsTracker::BoundInserter* inserter);
+  // Returns true if the override was found and has parsed the type.
+  bool InvokeTypeOverride(const std::string& message_type,
+                          const ParsingOverrideState& state,
+                          const protozero::ConstBytes&,
+                          ArgsTracker::BoundInserter* inserter);
 
   Variadic ConvertProtoTypeToVariadic(const FieldDescriptor& descriptor,
                                       const protozero::Field& field,
                                       ParsingOverrideState state);
 
-  std::vector<std::pair<std::string, ParsingOverride>> overrides_;
+  std::vector<std::pair<std::string, ParsingOverrideForField>>
+      overrides_for_field_;
+  std::vector<std::pair<std::string, ParsingOverrideForType>>
+      overrides_for_type_;
   DescriptorPool pool_;
   std::string key_prefix_;
   std::string flat_key_prefix_;

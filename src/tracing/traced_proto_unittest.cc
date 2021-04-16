@@ -91,6 +91,9 @@ namespace {
 struct Foo {
   void WriteIntoTrace(TracedProto<TestPayload> message) const {
     message->set_single_int(42);
+
+    auto dict = std::move(message).WriteDebugAnnotations();
+    dict.Add("arg", "value");
   }
 };
 

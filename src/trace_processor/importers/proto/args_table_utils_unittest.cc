@@ -254,7 +254,7 @@ TEST_F(ArgsTableUtilsTest, CamelCaseFieldsProto) {
       HasArg(ArgSetId(arg_set_id_), "__bigBang", Variadic::Boolean(true)));
 }
 
-TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideHandled) {
+TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideForFieldHandled) {
   using namespace protozero::test::protos::pbzero;
   protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
   msg->set_super_nested()->set_value_c(3);
@@ -268,7 +268,7 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideHandled) {
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
-  helper.AddParsingOverride(
+  helper.AddParsingOverrideForField(
       "super_nested.value_c",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, ArgsTracker::BoundInserter* inserter) {
@@ -296,7 +296,7 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideHandled) {
                      Variadic::Integer(4)));
 }
 
-TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideSkipped) {
+TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideForFieldSkipped) {
   using namespace protozero::test::protos::pbzero;
   protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
   msg->set_super_nested()->set_value_c(3);
@@ -310,7 +310,7 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideSkipped) {
   ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
                            << status.message();
 
-  helper.AddParsingOverride(
+  helper.AddParsingOverrideForField(
       "super_nested.value_c",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, ArgsTracker::BoundInserter*) {
@@ -337,7 +337,7 @@ TEST_F(ArgsTableUtilsTest, NestedProtoParsingOverrideSkipped) {
                      Variadic::Integer(3)));
 }
 
-TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
+TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverrideForField) {
   using namespace protozero::test::protos::pbzero;
   // The test proto, we will use |value_c| as the source_location iid.
   protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
@@ -363,7 +363,7 @@ TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
   ProtoToArgsTable helper(&context_);
   // Now we override the behaviour of |value_c| so we can expand the iid into
   // multiple args rows.
-  helper.AddParsingOverride(
+  helper.AddParsingOverrideForField(
       "super_nested.value_c",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, ArgsTracker::BoundInserter* inserter) {
@@ -405,6 +405,42 @@ TEST_F(ArgsTableUtilsTest, LookingUpInternedStateParsingOverride) {
                      Variadic::String(*file_name_id)));
   EXPECT_TRUE(
       HasArg(ArgSetId(arg_set_id_), "line_number", Variadic::Integer(2)));
+}
+
+TEST_F(ArgsTableUtilsTest, OverrideForType) {
+  using namespace protozero::test::protos::pbzero;
+  protozero::HeapBuffered<NestedA> msg{kChunkSize, kChunkSize};
+  msg->set_super_nested()->set_value_c(3);
+
+  auto binary_proto = msg.SerializeAsArray();
+
+  storage_->mutable_track_table()->Insert({});
+  ProtoToArgsTable helper(&context_);
+  auto status = helper.AddProtoFileDescriptor(kTestMessagesDescriptor.data(),
+                                              kTestMessagesDescriptor.size());
+  ASSERT_TRUE(status.ok()) << "Failed to parse kTestMessagesDescriptor: "
+                           << status.message();
+
+  helper.AddParsingOverrideForType(
+      ".protozero.test.protos.NestedA.NestedB.NestedC",
+      [](const ProtoToArgsTable::ParsingOverrideState& state,
+         const std::string&, const protozero::ConstBytes&,
+         ArgsTracker::BoundInserter* inserter) {
+        inserter->AddArg(state.context->storage->InternString("arg"),
+                         Variadic::Integer(42));
+        return true;
+      });
+
+  auto inserter = context_.args_tracker->AddArgsTo(TrackId(0));
+  status = helper.InternProtoFieldsIntoArgsTable(
+      protozero::ConstBytes{binary_proto.data(), binary_proto.size()},
+      ".protozero.test.protos.NestedA", nullptr, &inserter,
+      sequence_state_->current_generation().get());
+  EXPECT_TRUE(status.ok())
+      << "InternProtoFieldsIntoArgsTable failed with error: "
+      << status.message();
+  context_.args_tracker->Flush();
+  EXPECT_TRUE(HasArg(ArgSetId(arg_set_id_), "arg", Variadic::Integer(42)));
 }
 
 }  // namespace
