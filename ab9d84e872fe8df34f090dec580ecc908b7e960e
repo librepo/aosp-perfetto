@@ -16,6 +16,23 @@
       "message": "PTAL — this aligns on T::WriteIntoTrace / TraceFormatTraits::WriteIntoTrace as the universal way to specialise serialisation of C++ classes into trace.\n\nI don\u0027t think that there are any issues with this name, but naming improvements are welcome!",
       "revId": "ab9d84e872fe8df34f090dec580ecc908b7e960e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68980f7d_764b0ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-16T11:08:30Z",
+      "side": 1,
+      "message": "Is the intention to replace WriteIntoTracedProto() with WriteIntoTrace() as well?\n\nI\u0027m OK with this if we\u0027re all aligned that we prefer this. There might be an argument for distinguishing between TracedProto and TracedValue on the method name level (clearer distinction between typed / untyped data), but it might be enough to leave it to the method params. I\u0027m not opposed either way.",
+      "revId": "ab9d84e872fe8df34f090dec580ecc908b7e960e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
