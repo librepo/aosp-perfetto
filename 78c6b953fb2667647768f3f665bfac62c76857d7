@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8c5c56_32340477",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-04-16T08:33:47Z",
+      "side": 1,
+      "message": "Please use single quotes like the rest of this file",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "78c6b953fb2667647768f3f665bfac62c76857d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb2dfb6_eeb496a5",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-04-16T08:33:47Z",
+      "side": 1,
+      "message": "These are not used anywhere?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "78c6b953fb2667647768f3f665bfac62c76857d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e084ba_93f16d52",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-04-16T08:33:47Z",
+      "side": 1,
+      "message": "Should we similarly use span join for this? Otherwise the boundary conditions will not necessarily work",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 38
+      },
+      "revId": "78c6b953fb2667647768f3f665bfac62c76857d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
