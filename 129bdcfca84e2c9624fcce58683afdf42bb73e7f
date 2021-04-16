@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bd1652_32dabd16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T11:37:49Z",
+      "side": 1,
+      "message": "FYI: I\u0027ve renamed the method to get the underlying protozero class from TracedProto::event to TracedProto::message (as event was specific to TrackEvent).",
+      "revId": "129bdcfca84e2c9624fcce58683afdf42bb73e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
