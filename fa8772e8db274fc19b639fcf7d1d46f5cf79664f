@@ -22,6 +22,30 @@
       },
       "revId": "fa8772e8db274fc19b639fcf7d1d46f5cf79664f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0bd46a_2a525da1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-16T14:35:43Z",
+      "side": 1,
+      "message": "added a TODO and improved the commit message",
+      "parentUuid": "0ef552c5_6019e3cb",
+      "range": {
+        "startLine": 1467,
+        "startChar": 0,
+        "endLine": 1471,
+        "endChar": 1
+      },
+      "revId": "fa8772e8db274fc19b639fcf7d1d46f5cf79664f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
