@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37eb7534_509a26fe",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "Thanks for spotting! Used TrackEvent::kFieldName for now. I\"m planning to rewrite the section which talks about arguments and I\u0027ll talk about extensions to TrackEvent then.",
+      "parentUuid": "21cb0436_33b31c85",
+      "range": {
+        "startLine": 331,
+        "startChar": 36,
+        "endLine": 331,
+        "endChar": 52
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7062d372_1f2f3950",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-16T09:52:02Z",
       "side": 1,
       "message": "nit: perfetto::protos::pbzero:[...] (below too)",
+      "range": {
+        "startLine": 373,
+        "startChar": 36,
+        "endLine": 373,
+        "endChar": 42
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9073e0_99927e76",
+        "filename": "docs/instrumentation/track-events.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7062d372_1f2f3950",
       "range": {
         "startLine": 373,
         "startChar": 36,
@@ -127,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8853c4ba_f62b3e3a",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb6273c_50c31bfb",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5bd9778_1b4b08d0",
@@ -140,6 +212,30 @@
       "writtenOn": "2021-04-16T09:52:02Z",
       "side": 1,
       "message": "I\u0027m not sure what \"function\" refers to here. Should this comment be somewhere else?",
+      "range": {
+        "startLine": 88,
+        "startChar": 46,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0913ba15_c457439c",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "\"function\" here refers to any C++ function — this is an answer to the question \"why TypedProtoWriter is a struct and not a function\" (which Eric had earlier).\n\nTweaked the wording here a bit to make this clearer.",
+      "parentUuid": "c5bd9778_1b4b08d0",
       "range": {
         "startLine": 88,
         "startChar": 46,
@@ -175,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a36b715_c077a5d0",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "Hm, not easily (without constructing an extra iterable).\n\nI\u0027ll clean this up a bit in a follow-up together with adding TraceFormatTraits support (which would require a helper function).",
+      "parentUuid": "ef03b8ae_f5867a36",
+      "range": {
+        "startLine": 155,
+        "startChar": 11,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12eb5fa7_5e029637",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 8
@@ -186,6 +306,30 @@
       "writtenOn": "2021-04-16T09:52:02Z",
       "side": 1,
       "message": "The tests are only meant to use public API, so I don\u0027t think we should bake in the assumption that this constant is a function in here -- especially since it seems like we\u0027re planning to change this later.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 33,
+        "endLine": 2046,
+        "endChar": 58
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3510fc_1a74db06",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12eb5fa7_5e029637",
       "range": {
         "startLine": 2046,
         "startChar": 33,
