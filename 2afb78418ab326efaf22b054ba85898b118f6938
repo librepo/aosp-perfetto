@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e48a43_50328966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-16T16:50:33Z",
+      "side": 1,
+      "message": "PTAL, my plan is to submit this, and see if copybara\u0027d outcome passes presubmits.",
+      "revId": "2afb78418ab326efaf22b054ba85898b118f6938",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
