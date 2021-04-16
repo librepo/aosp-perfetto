@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30df63b0_deafe7de",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-04-16T09:06:14Z",
+      "side": 1,
+      "message": "I am not sure there is a substantial benefit here, let\u0027s avoid trying to compress in an adhoc way",
+      "parentUuid": "193bffb2_c74e9371",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 51
+      },
+      "revId": "78c6b953fb2667647768f3f665bfac62c76857d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60e084ba_93f16d52",
         "filename": "src/trace_processor/metrics/android/android_startup.sql",
         "patchSetId": 1
