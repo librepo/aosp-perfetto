@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26deaeb6_71bf5eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:50:12Z",
+      "side": 1,
+      "message": "PTAL — this aligns on T::WriteIntoTrace / TraceFormatTraits::WriteIntoTrace as the universal way to specialise serialisation of C++ classes into trace.\n\nI don\u0027t think that there are any issues with this name, but naming improvements are welcome!",
+      "revId": "ab9d84e872fe8df34f090dec580ecc908b7e960e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
