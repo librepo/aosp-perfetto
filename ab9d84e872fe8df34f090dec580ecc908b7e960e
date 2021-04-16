@@ -33,6 +33,24 @@
       "message": "Is the intention to replace WriteIntoTracedProto() with WriteIntoTrace() as well?\n\nI\u0027m OK with this if we\u0027re all aligned that we prefer this. There might be an argument for distinguishing between TracedProto and TracedValue on the method name level (clearer distinction between typed / untyped data), but it might be enough to leave it to the method params. I\u0027m not opposed either way.",
       "revId": "ab9d84e872fe8df34f090dec580ecc908b7e960e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac364453_47750de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T11:13:48Z",
+      "side": 1,
+      "message": "r.android.com/1671633 actually uses T::WriteIntoTrace as well to serialise the data.\n\nThere is WriteIntoTracedProto, but this is a helper method to explicitly invoke serialisation, similar to perfetto::WriteIntoTracedValue method which is preserved in this patch, however users should only care about WriteIntoTrace.\n\nI want to have a single method as WriteIntoTrace(TracedProto\u003cT\u003e) is going to be a strictly more powerful method than WriteIntoTrace(TracedValue) (after the appropriate code lands) — perfetto will implicitly convert TracedValue to TracedProto as needed, so if a class has WriteIntoTrace(TracedProto\u003cT\u003e) method defined, class would get the same powers as if it had WriteIntoTrace(TracedValue) (and then some additional ones as well).",
+      "parentUuid": "68980f7d_764b0ffc",
+      "revId": "ab9d84e872fe8df34f090dec580ecc908b7e960e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
