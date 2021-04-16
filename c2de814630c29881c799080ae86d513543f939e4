@@ -176,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c6d47e_fe1c3132",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T10:44:22Z",
+      "side": 1,
+      "message": "I think that should enough, and we can always extend EventContext with something more later without changing any signatures here.",
+      "parentUuid": "15222ff4_7b8a7179",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb6273c_50c31bfb",
@@ -307,6 +331,30 @@
       "side": 1,
       "message": "Hm, not easily (without constructing an extra iterable).\n\nI\u0027ll clean this up a bit in a follow-up together with adding TraceFormatTraits support (which would require a helper function).",
       "parentUuid": "ef03b8ae_f5867a36",
+      "range": {
+        "startLine": 155,
+        "startChar": 11,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486a9338_7978d266",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-16T10:44:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a36b715_c077a5d0",
       "range": {
         "startLine": 155,
         "startChar": 11,
