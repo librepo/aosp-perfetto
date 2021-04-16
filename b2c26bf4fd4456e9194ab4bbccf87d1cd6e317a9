@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "b2c26bf4fd4456e9194ab4bbccf87d1cd6e317a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c02306a_9a61a055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-16T09:35:35Z",
+      "side": 1,
+      "message": "+ssid FYI\n\nThis seems fine. In the future we should probably expose memory dump configuration in the Chrome probe somehow, maybe we can make some of these params configurable there. WDYT? 😊",
+      "revId": "b2c26bf4fd4456e9194ab4bbccf87d1cd6e317a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ce73ba_d3e9e016",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-16T09:35:35Z",
+      "side": 1,
+      "message": "nit: left over? 😊",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 30
+      },
+      "revId": "b2c26bf4fd4456e9194ab4bbccf87d1cd6e317a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
