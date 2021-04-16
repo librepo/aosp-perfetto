@@ -111,6 +111,192 @@ std::string SanitizeDebugAnnotationName(const std::string& raw_name) {
   std::replace(result.begin(), result.end(), ']', '_');
   return result;
 }
+
+struct DebugAnnotationParser {
+ public:
+  DebugAnnotationParser(TraceProcessorContext& context,
+                        PacketSequenceStateGeneration& sequence_state,
+                        BoundInserter& inserter)
+      : context_(context),
+        sequence_state_(sequence_state),
+        inserter_(inserter) {}
+
+  util::Status ParseDebugAnnotation(const ConstBytes& data,
+                                    std::string prefix = "debug.") {
+    protos::pbzero::DebugAnnotation::Decoder annotation(data);
+
+    std::string name;
+    util::Status name_parse_result = ParseDebugAnnotationName(annotation, name);
+    if (!name_parse_result.ok())
+      return name_parse_result;
+
+    return ParseDebugAnnotationValue(annotation, prefix + name);
+  }
+
+ private:
+  util::Status ParseDebugAnnotationName(
+      protos::pbzero::DebugAnnotation::Decoder& annotation,
+      std::string& result) {
+    uint64_t name_iid = annotation.name_iid();
+    if (PERFETTO_LIKELY(name_iid)) {
+      auto* decoder = sequence_state_.LookupInternedMessage<
+          protos::pbzero::InternedData::kDebugAnnotationNamesFieldNumber,
+          protos::pbzero::DebugAnnotationName>(name_iid);
+      if (!decoder)
+        return util::ErrStatus("Debug annotation with invalid name_iid");
+
+      result = SanitizeDebugAnnotationName(decoder->name().ToStdString());
+    } else if (annotation.has_name()) {
+      result = SanitizeDebugAnnotationName(annotation.name().ToStdString());
+    } else {
+      return util::ErrStatus("Debug annotation without name");
+    }
+    return util::OkStatus();
+  }
+
+  util::Status ParseDebugAnnotationValue(
+      protos::pbzero::DebugAnnotation::Decoder& annotation,
+      const std::string& context_name) {
+    StringId name_id =
+        context_.storage->InternString(base::StringView(context_name));
+
+    if (annotation.has_bool_value()) {
+      inserter_.AddArg(name_id, Variadic::Boolean(annotation.bool_value()));
+    } else if (annotation.has_uint_value()) {
+      inserter_.AddArg(name_id,
+                       Variadic::UnsignedInteger(annotation.uint_value()));
+    } else if (annotation.has_int_value()) {
+      inserter_.AddArg(name_id, Variadic::Integer(annotation.int_value()));
+    } else if (annotation.has_double_value()) {
+      inserter_.AddArg(name_id, Variadic::Real(annotation.double_value()));
+    } else if (annotation.has_string_value()) {
+      inserter_.AddArg(name_id, Variadic::String(context_.storage->InternString(
+                                    annotation.string_value())));
+    } else if (annotation.has_pointer_value()) {
+      inserter_.AddArg(name_id, Variadic::Pointer(annotation.pointer_value()));
+    } else if (annotation.has_dict_entries()) {
+      for (auto it = annotation.dict_entries(); it; ++it) {
+        protos::pbzero::DebugAnnotation::Decoder key_value(*it);
+        std::string key;
+        util::Status key_parse_result =
+            ParseDebugAnnotationName(key_value, key);
+        if (!key_parse_result.ok())
+          return key_parse_result;
+
+        std::string child_flat_key = context_name + "." + key;
+        util::Status value_parse_result =
+            ParseDebugAnnotationValue(key_value, child_flat_key);
+        if (!value_parse_result.ok())
+          return value_parse_result;
+      }
+    } else if (annotation.has_array_values()) {
+      size_t index = 0;
+      for (auto it = annotation.array_values(); it; ++it) {
+        protos::pbzero::DebugAnnotation::Decoder value(*it);
+
+        std::string child_flat_key =
+            context_name + "[" + std::to_string(index) + "]";
+        util::Status value_parse_result =
+            ParseDebugAnnotationValue(value, child_flat_key);
+        if (!value_parse_result.ok())
+          return value_parse_result;
+        ++index;
+      }
+    } else if (annotation.has_legacy_json_value()) {
+      if (!json::IsJsonSupported())
+        return util::ErrStatus("Ignoring legacy_json_value (no json support)");
+
+      auto value = json::ParseJsonString(annotation.legacy_json_value());
+      auto name = context_.storage->GetString(name_id);
+      json::AddJsonValueToArgs(*value, name, name, context_.storage.get(),
+                               &inserter_);
+    } else if (annotation.has_nested_value()) {
+      auto name = context_.storage->GetString(name_id);
+      ParseNestedValueArgs(annotation.nested_value(), name, name);
+    }
+
+    return util::OkStatus();
+  }
+
+  bool ParseNestedValueArgs(ConstBytes nested_value,
+                            base::StringView flat_key,
+                            base::StringView key) {
+    protos::pbzero::DebugAnnotation::NestedValue::Decoder value(nested_value);
+    switch (value.nested_type()) {
+      case protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED: {
+        auto flat_key_id = context_.storage->InternString(flat_key);
+        auto key_id = context_.storage->InternString(key);
+        // Leaf value.
+        if (value.has_bool_value()) {
+          inserter_.AddArg(flat_key_id, key_id,
+                           Variadic::Boolean(value.bool_value()));
+          return true;
+        }
+        if (value.has_int_value()) {
+          inserter_.AddArg(flat_key_id, key_id,
+                           Variadic::Integer(value.int_value()));
+          return true;
+        }
+        if (value.has_double_value()) {
+          inserter_.AddArg(flat_key_id, key_id,
+                           Variadic::Real(value.double_value()));
+          return true;
+        }
+        if (value.has_string_value()) {
+          inserter_.AddArg(flat_key_id, key_id,
+                           Variadic::String(context_.storage->InternString(
+                               value.string_value())));
+          return true;
+        }
+        return false;
+      }
+      case protos::pbzero::DebugAnnotation::NestedValue::DICT: {
+        auto key_it = value.dict_keys();
+        auto value_it = value.dict_values();
+        bool inserted = false;
+        for (; key_it && value_it; ++key_it, ++value_it) {
+          std::string child_name =
+              SanitizeDebugAnnotationName((*key_it).ToStdString());
+          std::string child_flat_key =
+              flat_key.ToStdString() + "." + child_name;
+          std::string child_key = key.ToStdString() + "." + child_name;
+          inserted |=
+              ParseNestedValueArgs(*value_it, base::StringView(child_flat_key),
+                                   base::StringView(child_key));
+        }
+        return inserted;
+      }
+      case protos::pbzero::DebugAnnotation::NestedValue::ARRAY: {
+        bool inserted_any = false;
+        std::string array_key = key.ToStdString();
+        StringId array_key_id = context_.storage->InternString(key);
+        for (auto value_it = value.array_values(); value_it; ++value_it) {
+          size_t array_index = inserter_.GetNextArrayEntryIndex(array_key_id);
+          std::string child_key =
+              array_key + "[" + std::to_string(array_index) + "]";
+          bool inserted = ParseNestedValueArgs(*value_it, flat_key,
+                                               base::StringView(child_key));
+          if (inserted)
+            inserter_.IncrementArrayEntryIndex(array_key_id);
+          inserted_any |= inserted;
+        }
+        return inserted_any;
+      }
+    }
+    return false;
+  }
+
+  TraceProcessorContext& context_;
+  PacketSequenceStateGeneration& sequence_state_;
+  BoundInserter& inserter_;
+};
+
+void OnTrackEventArgsParsingFailed(TraceStorage& storage,
+                                   const char* error_message) {
+  storage.IncrementStats(stats::track_event_parser_errors);
+  PERFETTO_DLOG("ParseTrackEventArgs error: %s", error_message);
+}
+
 }  // namespace
 
 class TrackEventParser::EventImporter {
@@ -1037,12 +1223,12 @@ class TrackEventParser::EventImporter {
       if (status.ok())
         return;
       // Log error but continue parsing the other args.
-      storage_->IncrementStats(stats::track_event_parser_errors);
-      PERFETTO_DLOG("ParseTrackEventArgs error: %s", status.c_message());
+      OnTrackEventArgsParsingFailed(*storage_, status.c_message());
     };
 
     for (auto it = event_.debug_annotations(); it; ++it) {
-      log_errors(ParseDebugAnnotation(*it, inserter));
+      log_errors(DebugAnnotationParser(*context_, *sequence_state_, *inserter)
+                     .ParseDebugAnnotation(*it));
     }
 
     if (event_.has_source_location_iid()) {
@@ -1070,170 +1256,6 @@ class TrackEventParser::EventImporter {
                        Variadic::UnsignedInteger(*legacy_passthrough_utid_),
                        ArgsTracker::UpdatePolicy::kSkipIfExists);
     }
-  }
-
-  util::Status ParseDebugAnnotation(ConstBytes data, BoundInserter* inserter) {
-    protos::pbzero::DebugAnnotation::Decoder annotation(data);
-
-    std::string name;
-    util::Status name_parse_result = ParseDebugAnnotationName(annotation, name);
-    if (!name_parse_result.ok())
-      return name_parse_result;
-
-    return ParseDebugAnnotationValue(annotation, inserter, "debug." + name);
-  }
-
-  util::Status ParseDebugAnnotationName(
-      protos::pbzero::DebugAnnotation::Decoder& annotation,
-      std::string& result) {
-    uint64_t name_iid = annotation.name_iid();
-    if (PERFETTO_LIKELY(name_iid)) {
-      auto* decoder = sequence_state_->LookupInternedMessage<
-          protos::pbzero::InternedData::kDebugAnnotationNamesFieldNumber,
-          protos::pbzero::DebugAnnotationName>(name_iid);
-      if (!decoder)
-        return util::ErrStatus("Debug annotation with invalid name_iid");
-
-      result = SanitizeDebugAnnotationName(decoder->name().ToStdString());
-    } else if (annotation.has_name()) {
-      result = SanitizeDebugAnnotationName(annotation.name().ToStdString());
-    } else {
-      return util::ErrStatus("Debug annotation without name");
-    }
-    return util::OkStatus();
-  }
-
-  util::Status ParseDebugAnnotationValue(
-      protos::pbzero::DebugAnnotation::Decoder& annotation,
-      BoundInserter* inserter,
-      const std::string& context_name) {
-    StringId name_id = storage_->InternString(base::StringView(context_name));
-
-    if (annotation.has_bool_value()) {
-      inserter->AddArg(name_id, Variadic::Boolean(annotation.bool_value()));
-    } else if (annotation.has_uint_value()) {
-      inserter->AddArg(name_id,
-                       Variadic::UnsignedInteger(annotation.uint_value()));
-    } else if (annotation.has_int_value()) {
-      inserter->AddArg(name_id, Variadic::Integer(annotation.int_value()));
-    } else if (annotation.has_double_value()) {
-      inserter->AddArg(name_id, Variadic::Real(annotation.double_value()));
-    } else if (annotation.has_string_value()) {
-      inserter->AddArg(
-          name_id,
-          Variadic::String(storage_->InternString(annotation.string_value())));
-    } else if (annotation.has_pointer_value()) {
-      inserter->AddArg(name_id, Variadic::Pointer(annotation.pointer_value()));
-    } else if (annotation.has_dict_entries()) {
-      for (auto it = annotation.dict_entries(); it; ++it) {
-        protos::pbzero::DebugAnnotation::Decoder key_value(*it);
-        std::string key;
-        util::Status key_parse_result =
-            ParseDebugAnnotationName(key_value, key);
-        if (!key_parse_result.ok())
-          return key_parse_result;
-
-        std::string child_flat_key = context_name + "." + key;
-        util::Status value_parse_result =
-            ParseDebugAnnotationValue(key_value, inserter, child_flat_key);
-        if (!value_parse_result.ok())
-          return value_parse_result;
-      }
-    } else if (annotation.has_array_values()) {
-      size_t index = 0;
-      for (auto it = annotation.array_values(); it; ++it) {
-        protos::pbzero::DebugAnnotation::Decoder value(*it);
-
-        std::string child_flat_key =
-            context_name + "[" + std::to_string(index) + "]";
-        util::Status value_parse_result =
-            ParseDebugAnnotationValue(value, inserter, child_flat_key);
-        if (!value_parse_result.ok())
-          return value_parse_result;
-        ++index;
-      }
-    } else if (annotation.has_legacy_json_value()) {
-      if (!json::IsJsonSupported())
-        return util::ErrStatus("Ignoring legacy_json_value (no json support)");
-
-      auto value = json::ParseJsonString(annotation.legacy_json_value());
-      auto name = storage_->GetString(name_id);
-      json::AddJsonValueToArgs(*value, name, name, storage_, inserter);
-    } else if (annotation.has_nested_value()) {
-      auto name = storage_->GetString(name_id);
-      ParseNestedValueArgs(annotation.nested_value(), name, name, inserter);
-    }
-
-    return util::OkStatus();
-  }
-
-  bool ParseNestedValueArgs(ConstBytes nested_value,
-                            base::StringView flat_key,
-                            base::StringView key,
-                            BoundInserter* inserter) {
-    protos::pbzero::DebugAnnotation::NestedValue::Decoder value(nested_value);
-    switch (value.nested_type()) {
-      case protos::pbzero::DebugAnnotation::NestedValue::UNSPECIFIED: {
-        auto flat_key_id = storage_->InternString(flat_key);
-        auto key_id = storage_->InternString(key);
-        // Leaf value.
-        if (value.has_bool_value()) {
-          inserter->AddArg(flat_key_id, key_id,
-                           Variadic::Boolean(value.bool_value()));
-          return true;
-        }
-        if (value.has_int_value()) {
-          inserter->AddArg(flat_key_id, key_id,
-                           Variadic::Integer(value.int_value()));
-          return true;
-        }
-        if (value.has_double_value()) {
-          inserter->AddArg(flat_key_id, key_id,
-                           Variadic::Real(value.double_value()));
-          return true;
-        }
-        if (value.has_string_value()) {
-          inserter->AddArg(
-              flat_key_id, key_id,
-              Variadic::String(storage_->InternString(value.string_value())));
-          return true;
-        }
-        return false;
-      }
-      case protos::pbzero::DebugAnnotation::NestedValue::DICT: {
-        auto key_it = value.dict_keys();
-        auto value_it = value.dict_values();
-        bool inserted = false;
-        for (; key_it && value_it; ++key_it, ++value_it) {
-          std::string child_name =
-              SanitizeDebugAnnotationName((*key_it).ToStdString());
-          std::string child_flat_key =
-              flat_key.ToStdString() + "." + child_name;
-          std::string child_key = key.ToStdString() + "." + child_name;
-          inserted |=
-              ParseNestedValueArgs(*value_it, base::StringView(child_flat_key),
-                                   base::StringView(child_key), inserter);
-        }
-        return inserted;
-      }
-      case protos::pbzero::DebugAnnotation::NestedValue::ARRAY: {
-        bool inserted_any = false;
-        std::string array_key = key.ToStdString();
-        StringId array_key_id = storage_->InternString(key);
-        for (auto value_it = value.array_values(); value_it; ++value_it) {
-          size_t array_index = inserter->GetNextArrayEntryIndex(array_key_id);
-          std::string child_key =
-              array_key + "[" + std::to_string(array_index) + "]";
-          bool inserted = ParseNestedValueArgs(
-              *value_it, flat_key, base::StringView(child_key), inserter);
-          if (inserted)
-            inserter->IncrementArrayEntryIndex(array_key_id);
-          inserted_any |= inserted;
-        }
-        return inserted_any;
-      }
-    }
-    return false;
   }
 
   util::Status ParseTaskExecutionArgs(ConstBytes task_execution,
@@ -1473,21 +1495,21 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
   PERFETTO_DCHECK(status.ok());
 
   // Switch |source_location_iid| into its interned data variant.
-  context_->proto_to_args_table_->AddParsingOverride(
+  context_->proto_to_args_table_->AddParsingOverrideForField(
       "begin_impl_frame_args.current_args.source_location_iid",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, BoundInserter* inserter) {
         return MaybeParseSourceLocation("begin_impl_frame_args.current_args",
                                         state, field, inserter);
       });
-  context_->proto_to_args_table_->AddParsingOverride(
+  context_->proto_to_args_table_->AddParsingOverrideForField(
       "begin_impl_frame_args.last_args.source_location_iid",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, BoundInserter* inserter) {
         return MaybeParseSourceLocation("begin_impl_frame_args.last_args",
                                         state, field, inserter);
       });
-  context_->proto_to_args_table_->AddParsingOverride(
+  context_->proto_to_args_table_->AddParsingOverrideForField(
       "begin_frame_observer_state.last_begin_frame_args.source_location_iid",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, BoundInserter* inserter) {
@@ -1495,12 +1517,54 @@ TrackEventParser::TrackEventParser(TraceProcessorContext* context,
             "begin_frame_observer_state.last_begin_frame_args", state, field,
             inserter);
       });
-  context_->proto_to_args_table_->AddParsingOverride(
+  context_->proto_to_args_table_->AddParsingOverrideForField(
       "chrome_memory_pressure_notification.creation_location_iid",
       [](const ProtoToArgsTable::ParsingOverrideState& state,
          const protozero::Field& field, BoundInserter* inserter) {
         return MaybeParseSourceLocation("chrome_memory_pressure_notification",
                                         state, field, inserter);
+      });
+
+  // Parse DebugAnnotations.
+  context_->proto_to_args_table_->AddParsingOverrideForType(
+      ".perfetto.protos.DebugAnnotation",
+      [](const ProtoToArgsTable::ParsingOverrideState& state,
+         const std::string& flat_key_prefix, const protozero::ConstBytes& data,
+         BoundInserter* inserter) {
+        fprintf(stderr, "### flat_key_prefix = %s\n", flat_key_prefix.c_str());
+        auto it = flat_key_prefix.find_last_of('.');
+        if (it == std::string::npos) {
+          OnTrackEventArgsParsingFailed(
+              *state.context->storage,
+              "DebugAnnotation in a top-level context");
+          return false;
+        }
+
+        std::string parent_message_name = flat_key_prefix.substr(0, it);
+        std::string field_name = flat_key_prefix.substr(it + 1);
+
+        fprintf(stderr, "### parent_message_name = %s, field_name = %s\n",
+                parent_message_name.c_str(), field_name.c_str());
+
+        if (field_name != "debug_annotations") {
+          OnTrackEventArgsParsingFailed(
+              *state.context->storage,
+              "nested DebugAnnotation message and the key name isn't "
+              "'debug_annotations'");
+          return false;
+        }
+
+        // DebugAnnotations contain additional keys to be added to the parent
+        // message.
+        auto parse_status =
+            DebugAnnotationParser(*state.context, *state.sequence_state,
+                                  *inserter)
+                .ParseDebugAnnotation(data, parent_message_name + ".");
+        if (parse_status.ok())
+          return true;
+        OnTrackEventArgsParsingFailed(*state.context->storage,
+                                      parse_status.c_message());
+        return true;
       });
 
   for (uint16_t index : kReflectFields) {
