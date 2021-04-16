@@ -12,9 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("../../../gn/perfetto_component.gni")
 import("../../../gn/test.gni")
 
-source_set("containers") {
+# This is a |perfetto_component| to convert to a cc_library in bazel builds.
+# This target ends up compiled into separate top-level static libs,
+# "trace_processor" and "libpprofbuilder", and therefore needs to be a shared
+# dependency. Otherwise each top-level library compiles its own version of the
+# cc files into distinct object files. Alternatively, we could make this a
+# static library in GN as well, but we don't want to actually produce an
+# intermediate static library.
+perfetto_component("containers") {
   sources = [
     "bit_vector.cc",
     "bit_vector.h",
