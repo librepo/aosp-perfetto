@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15222ff4_7b8a7179",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-16T10:28:10Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with event interning, but having access to EventContext should be enough IIUC?",
+      "parentUuid": "0d094c21_1a6bb526",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "c2de814630c29881c799080ae86d513543f939e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cb6273c_50c31bfb",
         "filename": "include/perfetto/tracing/traced_proto.h",
         "patchSetId": 8
