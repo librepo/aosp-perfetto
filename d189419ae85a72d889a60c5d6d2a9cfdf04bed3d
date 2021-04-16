@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ec40c1_3cd70890",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-04-16T11:27:07Z",
+      "side": 1,
+      "message": "On a more general note, do we care more about gc in a running state vs gc in general? Are these GCs not going to block the process in any case (running or in other states)?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 39
+      },
+      "revId": "d189419ae85a72d889a60c5d6d2a9cfdf04bed3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
