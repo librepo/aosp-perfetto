@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef552c5_6019e3cb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-16T12:44:46Z",
+      "side": 1,
+      "message": "Is this missing code? Or are we intentionally not doing anything? It\u0027s unclear as posted.",
+      "range": {
+        "startLine": 1467,
+        "startChar": 0,
+        "endLine": 1471,
+        "endChar": 1
+      },
+      "revId": "fa8772e8db274fc19b639fcf7d1d46f5cf79664f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
