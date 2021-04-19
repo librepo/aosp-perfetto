@@ -39,8 +39,9 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     const tableName = this.namespaceTable('slice');
 
     if (this.maxDurNs === 0) {
-      const query = `SELECT max(dur) FROM ${tableName} WHERE track_id = ${
-          this.config.trackId}`;
+      const query = `
+          SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
+          FROM ${tableName} WHERE track_id = ${this.config.trackId}`;
       const rawResult = await this.query(query);
       if (slowlyCountRows(rawResult) === 1) {
         this.maxDurNs = rawResult.columns[0].longValues![0];
@@ -51,12 +52,13 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       SELECT
         (ts + ${bucketNs / 2}) / ${bucketNs} * ${bucketNs} as tsq,
         ts,
-        max(dur),
+        max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur)),
         depth,
         id as slice_id,
         name,
         dur = 0 as is_instant,
         dur = -1 as is_incomplete
+        ${this.parentCheck(tableName)}
       FROM ${tableName}
       WHERE track_id = ${this.config.trackId} AND
         ts >= (${startNs - this.maxDurNs}) AND
@@ -78,6 +80,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       titles: new Uint16Array(numRows),
       isInstant: new Uint16Array(numRows),
       isIncomplete: new Uint16Array(numRows),
+      parentId: new Float64Array(numRows)
     };
 
     const stringIndexes = new Map<string, number>();
@@ -117,8 +120,14 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       slices.titles[row] = internString(cols[5].stringValues![row]);
       slices.isInstant[row] = isInstant;
       slices.isIncomplete[row] = isIncomplete;
+      slices.parentId![row] = +cols[8]?.longValues![row];
     }
     return slices;
+  }
+
+  parentCheck(tableName: string): string {
+    if (tableName === 'internal_slice') return ', parent_id';
+    return '';
   }
 }
 
