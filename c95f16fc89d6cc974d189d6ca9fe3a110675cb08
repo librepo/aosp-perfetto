@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc96be0_53487f55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:26:06Z",
+      "side": 1,
+      "message": "Would be good to explain how you went about this since it\u0027s not trivial. Also would be good to mention the eventual plan for all the other slice types (particularly those that use chrome_slices/frontend.ts)",
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6beaf2d_d37448f8",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:26:06Z",
+      "side": 1,
+      "message": "Looks like this is only used one place, if that\u0027s the case I would rather inline it:\n\nlet maybeSelectParentId \u003d \"\";\nif (tableName \u003d\u003d\u003d \u0027internal_slice\u0027) {\n maybeSelectParentId \u003d \", parent_id\";\n}\n// ...\n\n`select x,y,z ${maybeSelectParentId}`\n\nSee\nhttp://number-none.com/blow/blog/programming/2014/09/26/carmack-on-inlined-code.html",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5459f523_8f372e4f",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:26:06Z",
+      "side": 1,
+      "message": "Not sure I follow this. If I understood correctly parentId is a (parent) id from the `internal_slice` table, data.ends are the end times for the various buckets that happen to be in view at the moment so I\u0027m not sure you can index them like this.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 42
+      },
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
