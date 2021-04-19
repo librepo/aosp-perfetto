@@ -143,7 +143,8 @@ WHERE slice.name IN (
   'activityRestart',
   'activityResume',
   'inflate',
-  'ResourcesManager#getResources')
+  'ResourcesManager#getResources',
+  'binder transaction')
   OR slice.name LIKE 'performResume:%'
   OR slice.name LIKE 'performCreate:%'
   OR slice.name LIKE 'location=% status=% filter=% reason=%'
@@ -259,6 +260,19 @@ SELECT
       FROM main_process_slice_unaggregated s
       WHERE s.launch_id = launches.id
       AND (slice_name LIKE 'performResume:%' OR slice_name LIKE 'performCreate:%')
+    ),
+    'long_binder_transactions', (
+      SELECT RepeatedField(AndroidStartupMetric_BinderTransaction(
+        'duration', AndroidStartupMetric_Slice(
+          'dur_ns', s.slice_dur,
+          'dur_ms', s.slice_dur / 1e6
+        ),
+        'thread', s.thread_name
+      ))
+      FROM main_process_slice_unaggregated s
+      WHERE s.launch_id = launches.id
+        AND s.slice_dur >= 1e8
+        AND s.slice_name = 'binder transaction'
     ),
     'zygote_new_process', EXISTS(SELECT TRUE FROM zygote_forks_by_id WHERE id = launches.id),
     'activity_hosting_process_count', (
