@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be1fe05f_0a5ff207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-19T13:30:12Z",
+      "side": 1,
+      "message": "Moved to the internal namespace.",
+      "parentUuid": "e1a9c939_9fb5b4cf",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29936009_33228289",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 1
@@ -102,6 +120,30 @@
       "writtenOn": "2021-04-19T12:09:40Z",
       "side": 1,
       "message": "nit: s/and then they can/which can then/",
+      "range": {
+        "startLine": 284,
+        "startChar": 71,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8425b585_66c480e9",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-19T13:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29936009_33228289",
       "range": {
         "startLine": 284,
         "startChar": 71,
@@ -148,6 +190,30 @@
       "writtenOn": "2021-04-19T12:09:40Z",
       "side": 1,
       "message": "Should we move this comment to the top of the generated class (or perhaps the file)? Otherwise this could add a ton of tokens to all pbzero headers.\n\nMaybe add a TODO here too to eventually sort this out?",
+      "range": {
+        "startLine": 843,
+        "startChar": 0,
+        "endLine": 843,
+        "endChar": 27
+      },
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41b4fad_cc4d074a",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-19T13:30:12Z",
+      "side": 1,
+      "message": "Added a TODO.\n\nChecked that the comments do not count against token limit, so I would prefer to keep the comment next to the function definition for discoverability (as the main purpose of the comment is to help explain what\u0027s going on and the class comment won\u0027t help a lot with it).",
+      "parentUuid": "63b3e384_78256787",
       "range": {
         "startLine": 843,
         "startChar": 0,
