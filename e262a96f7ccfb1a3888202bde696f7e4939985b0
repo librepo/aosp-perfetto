@@ -16,6 +16,24 @@
       "message": "I think this as is will work with mingw but fail with MSVC/CLang-cl.\nCan we #ifdef based on the fact that pid_d is defined or not instead (we do something similar elsewhere IIRC)?",
       "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b77f9eb_8148cc97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-19T23:55:44Z",
+      "side": 1,
+      "message": "Is there a way we can test building perfetto with MSVC/CLang-cl ? Can we compile the standalone perfetto in windows? or is there a way to force gn to use one or the other?",
+      "parentUuid": "f208a6cd_bad04c40",
+      "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
