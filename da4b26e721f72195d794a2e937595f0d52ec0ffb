@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "527ca487_134c27b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-19T12:05:32Z",
+      "side": 1,
+      "message": "Calling out so much that this is \"variable\" when you can\u0027t actually change its value was confusing to me. It\u0027s a compile-time constant, right?",
+      "parentUuid": "d88a2d39_d904d108",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baa2ac1d_0b7f23a5",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 1
