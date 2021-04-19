@@ -46,8 +46,6 @@
 #endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-using uid_t = unsigned int;
-using pid_t = unsigned int;
 #if defined(_WIN64)
 using ssize_t = int64_t;
 #else
