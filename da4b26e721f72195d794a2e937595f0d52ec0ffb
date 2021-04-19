@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d88a2d39_d904d108",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-19T12:02:28Z",
+      "side": 1,
+      "message": "Hm, could you elaborate a bit?\nI\u0027m not too happy with the \"variable\" name, but I wanted to use \"variable\" to highlight the difference between variables and types — not quite sure whether \"constant\" would be helpful here.",
+      "parentUuid": "5d5730c0_888fe549",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baa2ac1d_0b7f23a5",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 1
