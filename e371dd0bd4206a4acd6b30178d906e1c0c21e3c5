@@ -18,6 +18,69 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7149e45_8f937104",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-19T10:24:51Z",
+      "side": 1,
+      "message": "Why did the argment become a bool? the previous period-based one was more useful (See comment below)",
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec4f29a_580d775f",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-19T10:24:51Z",
+      "side": 1,
+      "message": "TBH I preferred a bit more the previous patchset where this was periodic (you can always enforce a minimum period to avoid div0 errors).\nThe problem with this is that if you do tracing in ring buffer mode, eventually you will lose the \"value at start\". So it would be beneficial to emit it periodically (especially given it\u0027s quite cheap)",
+      "range": {
+        "startLine": 1196,
+        "startChar": 16,
+        "endLine": 1196,
+        "endChar": 37
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556e64b9_b51db013",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-19T10:24:51Z",
+      "side": 1,
+      "message": "nit: the cast pattern is a bit weird, how about just\nbase::StringView dev_freq_subtitle(\"Frequency\")\n\nalso nit on variable name, as per coding style should be either lower_with_under or kConstantCamelCase. In this case either would do",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 70
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "617c392a_fee0aafd",
