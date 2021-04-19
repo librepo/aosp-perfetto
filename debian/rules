@@ -3,11 +3,12 @@
 	dh $@
 
 override_dh_auto_configure:
-	tools/install-build-deps
-	tools/gn gen out/release --args="is_debug=false"
+	tools/install-build-deps --no-toolchain
+	gn gen out/release --args="is_debug=false use_custom_libcxx=false
+is_hermetic_clang=false is_clang=false is_system_compiler=true"
 
 override_dh_auto_build:
-	tools/ninja -C out/release
+	ninja -C out/release
 
 override_dh_auto_clean:
-	tools/gn clean out/release
+	gn clean out/release
