@@ -54,6 +54,64 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df35643_2ce4f79f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-19T12:09:40Z",
+      "side": 1,
+      "message": "lgtm % nits, thanks!",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a9c939_9fb5b4cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-19T12:09:40Z",
+      "side": 1,
+      "message": "I\u0027m not too fussed about its name, but should we move it into an internal namespace to make it clearer it\u0027s nothing to rely on?",
+      "parentUuid": "d88a2d39_d904d108",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29936009_33228289",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-19T12:09:40Z",
+      "side": 1,
+      "message": "nit: s/and then they can/which can then/",
+      "range": {
+        "startLine": 284,
+        "startChar": 71,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa2ac1d_0b7f23a5",
@@ -71,6 +129,29 @@
         "startLine": 289,
         "startChar": 6,
         "endLine": 289,
+        "endChar": 27
+      },
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b3e384_78256787",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-19T12:09:40Z",
+      "side": 1,
+      "message": "Should we move this comment to the top of the generated class (or perhaps the file)? Otherwise this could add a ton of tokens to all pbzero headers.\n\nMaybe add a TODO here too to eventually sort this out?",
+      "range": {
+        "startLine": 843,
+        "startChar": 0,
+        "endLine": 843,
         "endChar": 27
       },
       "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
