@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5730c0_888fe549",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-19T11:51:16Z",
+      "side": 1,
+      "message": "Should we s/variable/constant/ everywhere?",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa2ac1d_0b7f23a5",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-19T11:51:16Z",
+      "side": 1,
+      "message": "nit: ..Constant?",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 27
+      },
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
