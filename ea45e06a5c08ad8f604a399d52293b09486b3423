@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf322ca_923b3f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-19T16:22:22Z",
+      "side": 1,
+      "message": "lgtm, thanks! Normally we\u0027d bump the version in debian/changelog too, but I don\u0027t think it matters hugely since we\u0027re no publishing this package yet.",
+      "revId": "ea45e06a5c08ad8f604a399d52293b09486b3423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
