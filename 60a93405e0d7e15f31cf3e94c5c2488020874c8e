@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7361ed69_f90ce412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-19T17:20:44Z",
+      "side": 1,
+      "message": "+Oksana and Dan FYI since this adds (a) power and (b) disabled-by-default-mojom categories to the list of categories selectable in the perfetto UI.",
+      "revId": "60a93405e0d7e15f31cf3e94c5c2488020874c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
