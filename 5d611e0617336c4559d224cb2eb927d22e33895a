@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0cf392_019b1ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "left some comments :) At a high level I think there are two main issues a) would be good to remove this.swappedEnds if possible, after being moved into the superclass it makes the whole situation quite confusing. b) We should avoid ! where possible, each use of ! undermines a usefulness of the type checking a bit. See go/tsstyle#type-and-non-nullability-assertions",
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5970af4c_8a5dbbcd",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "nit: Ideally this would not be optional.",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3712737_88f01a3f",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "Ideally we would avoid this optional parameter in the superclass given there is a bunch of logic that uses it, can this just be passed in by the last remaining user? That would let us avoid having the ! everywhere.",
+      "range": {
+        "startLine": 23,
+        "startChar": 36,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0869b08_be81cec4",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "It\u0027s quite complicated that we set/mutate this.pixelBounds here only when   swappedEnds is set. It seems like we could do:\n\nthis.pixelBounds \u003d [\n  Math.min(this.timeScale.timeToPx(tStart))\n  Math.max(this.timeScale.timeToPx(tEnd))\n];\n\nin all cases rather than this.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a383b6f1_ebb56162",
+        "filename": "ui/src/frontend/drag/outer_drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "Is it possible to always do something like:\n  \n  const dragBeginTime \u003d this.timeScale.pxToTime(this.dragStartPx);\n  const dragEndTime \u003d this.timeScale.pxToTime(x);\n  const tStart \u003d Math.min(dragBeginTime, dragEndTime);\n  const tEnd \u003d Math.max(dragBeginTime, dragEndTime);\n  super.updateGlobals(tStart, tEnd);\n\nnow that the swappedEnds is also part of the superclass this is getting a bit confusing.",
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba1132b_1aaf292d",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "nit: maybe HANDLE_SIZE_PX/BRUSH_SIZE_PX or something now this is also used to draw them.",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba661bb_a196aa48",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "Is this.timeScale set here always? I think extractBounds relies on it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50f9c22_ccc32356",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "I think you might need to floor this/the whole expression. It seems like the handles aren\u0027t quite centered on the lines: https://screenshot.googleplex.com/4UAoUsQVTpC27dm\n\nAlso when you drag one handle over the other they seem to jump a bit? I\u0027m not sure it that is related",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932ab4c3_66b85ce2",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "nit: if you pass in timeScale here then it would be clear in extractBounds() (both to TypeScript and readers) that timeScale was defined (avoiding needed to use !)",
+      "range": {
+        "startLine": 150,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396e427e_14057393",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-19T16:12:48Z",
+      "side": 1,
+      "message": "What is the -1 for? It seems to cause the left hand handle jump by one pixel to the left each time you drag the right hand handle a bit.",
+      "range": {
+        "startLine": 169,
+        "startChar": 54,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
