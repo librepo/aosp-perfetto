@@ -82,6 +82,16 @@ export class TimeSpan {
   readonly end: number;
 
   constructor(start: number, end: number) {
+    // Sometimes people construct TimeSpans where |start| or |end| is NaN or
+    // +/-Infinity. Perhaps we should throw an error in that case, for now
+    // though the UI crashes too much already so we'll force these numbers
+    // to be a valid range instead.
+    if (!Number.isFinite(start)) {
+      start = 0;
+    }
+    if (!Number.isFinite(end)) {
+      end = 1;
+    }
     assertTrue(start <= end);
     this.start = start;
     this.end = end;
