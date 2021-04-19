@@ -26,6 +26,7 @@ export interface Data extends TrackData {
   // Slices are stored in a columnar fashion.
   strings: string[];
   sliceIds: Float64Array;
+  parentId?: Float64Array;
   starts: Float64Array;
   ends: Float64Array;
   depths: Uint16Array;

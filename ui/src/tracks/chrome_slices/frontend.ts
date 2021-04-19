@@ -27,7 +27,6 @@ import {Config, Data, SLICE_TRACK_KIND} from './common';
 
 const SLICE_HEIGHT = 18;
 const TRACK_PADDING = 4;
-const INCOMPLETE_SLICE_TIME_S = 0.00003;
 const CHEVRON_WIDTH_PX = 10;
 const HALF_CHEVRON_WIDTH_PX = CHEVRON_WIDTH_PX / 2;
 const INNER_CHEVRON_OFFSET = -3;
@@ -86,7 +85,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const title = data.strings[titleId];
       const colorOverride = data.colors && data.strings[data.colors[i]];
       if (isIncomplete) {  // incomplete slice
-        tEnd = tStart + INCOMPLETE_SLICE_TIME_S;
+        tEnd = this.computeEndOfUnterminated(data, i);
       }
 
       const rect = this.getSliceRect(tStart, tEnd, depth);
@@ -209,7 +208,7 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       } else {
         let tEnd = data.ends[i];
         if (data.isIncomplete[i]) {
-          tEnd = tStart + INCOMPLETE_SLICE_TIME_S;
+          tEnd = this.computeEndOfUnterminated(data, i);
         }
         if (tStart <= t && t <= tEnd) {
           return i;
@@ -269,6 +268,17 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       visible:
           !(tEnd <= visibleWindowTime.start || tStart >= visibleWindowTime.end)
     };
+  }
+
+  computeEndOfUnterminated(data: Data, index: number): number {
+    const tEnd = data.ends[index];
+    if (data.parentId === undefined || Number.isNaN(data.parentId[index]) ||
+        Number.isNaN(data.ends[data.parentId[index]])) {
+      return tEnd;
+    }
+    const parentId = data.parentId[index];
+    const parentEnd = data.ends[parentId];
+    return Math.min(tEnd, parentEnd);
   }
 }
 
