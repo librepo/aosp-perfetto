@@ -117,6 +117,9 @@ void MaybeReleaseAllocatorMemToOS();
 // geteuid() on POSIX OSes, returns 0 on Windows (See comment in utils.cc).
 uid_t GetCurrentUserId();
 
+// A helper to daemonize commands.
+void Daemonize();
+
 }  // namespace base
 }  // namespace perfetto
 
