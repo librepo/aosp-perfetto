@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "742fb887_289eb308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-19T15:25:51Z",
+      "side": 1,
+      "message": "I\u0027ve thought about this more and realised that I actually don\u0027t like both Variable and Constant names (as it\u0027s the type which actually bears the name).\n\nRenamed to FieldMetadataHelper, which seems less confusing and more appropriate.",
+      "parentUuid": "be1fe05f_0a5ff207",
+      "revId": "da4b26e721f72195d794a2e937595f0d52ec0ffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29936009_33228289",
         "filename": "include/perfetto/protozero/proto_utils.h",
         "patchSetId": 1
