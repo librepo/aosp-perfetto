@@ -47,7 +47,9 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using uid_t = unsigned int;
+#ifndef __GNUC__
 using pid_t = unsigned int;
+#endif
 #if defined(_WIN64)
 using ssize_t = int64_t;
 #else
