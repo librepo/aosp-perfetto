@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4b1695_c1fdcfa6",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1196,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-19T12:18:37Z",
+      "side": 1,
+      "message": "I thought I could save some work by only polling it once. But considering the ring buffer concern I changed it to be periodic. I\u0027m not sure how to measure the costs of reading the files.",
+      "parentUuid": "8ec4f29a_580d775f",
+      "range": {
+        "startLine": 1196,
+        "startChar": 16,
+        "endLine": 1196,
+        "endChar": 37
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "556e64b9_b51db013",
         "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
         "patchSetId": 5
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-19T10:24:51Z",
       "side": 1,
       "message": "nit: the cast pattern is a bit weird, how about just\nbase::StringView dev_freq_subtitle(\"Frequency\")\n\nalso nit on variable name, as per coding style should be either lower_with_under or kConstantCamelCase. In this case either would do",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 70
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3a773f_a99b058a",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-19T12:18:37Z",
+      "side": 1,
+      "message": "updated the name and declaration",
+      "parentUuid": "556e64b9_b51db013",
       "range": {
         "startLine": 126,
         "startChar": 4,
@@ -94,6 +142,30 @@
       "writtenOn": "2021-04-16T08:23:53Z",
       "side": 1,
       "message": "This can\u0027t be 0 if poll_devfreq_at_start_ is set, because it would lead to a modulo 0 operation in Tick().",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 28
+      },
+      "revId": "e371dd0bd4206a4acd6b30178d906e1c0c21e3c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44524d79_4e7cdbfb",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-19T12:18:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "617c392a_fee0aafd",
       "range": {
         "startLine": 158,
         "startChar": 24,
