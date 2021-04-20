@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3d81ce_84eb8dc6",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "I\u0027ll put it in the subclasses.",
+      "parentUuid": "5970af4c_8a5dbbcd",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3712737_88f01a3f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-19T16:12:48Z",
       "side": 1,
       "message": "Ideally we would avoid this optional parameter in the superclass given there is a bunch of logic that uses it, can this just be passed in by the last remaining user? That would let us avoid having the ! everywhere.",
+      "range": {
+        "startLine": 23,
+        "startChar": 36,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee518001_dc62ffa1",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by \"can this just be passed in by the last remaining user\". I will move this in the subclasses.",
+      "parentUuid": "e3712737_88f01a3f",
       "range": {
         "startLine": 23,
         "startChar": 36,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bdaf2e_60b8d49b",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Agreed. This makes things too complicated. I\u0027ll remove this part from the superclass.",
+      "parentUuid": "d0869b08_be81cec4",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a383b6f1_ebb56162",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1ec1ad_136ab836",
+        "filename": "ui/src/frontend/drag/outer_drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a383b6f1_ebb56162",
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ba1132b_1aaf292d",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-04-19T16:12:48Z",
       "side": 1,
       "message": "nit: maybe HANDLE_SIZE_PX/BRUSH_SIZE_PX or something now this is also used to draw them.",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a73b82_be779fde",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ba1132b_1aaf292d",
       "range": {
         "startLine": 32,
         "startChar": 17,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aaf61bc7_1f0640f6",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "I will pass `this.timeScale` as a parameter.",
+      "parentUuid": "dba661bb_a196aa48",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b50f9c22_ccc32356",
         "filename": "ui/src/frontend/overview_timeline_panel.ts",
         "patchSetId": 3
@@ -163,6 +301,30 @@
       "writtenOn": "2021-04-19T16:12:48Z",
       "side": 1,
       "message": "I think you might need to floor this/the whole expression. It seems like the handles aren\u0027t quite centered on the lines: https://screenshot.googleplex.com/4UAoUsQVTpC27dm\n\nAlso when you drag one handle over the other they seem to jump a bit? I\u0027m not sure it that is related",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad553a3_46db4f98",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Yes, I needed to floor the division. Thank you.",
+      "parentUuid": "b50f9c22_ccc32356",
       "range": {
         "startLine": 132,
         "startChar": 21,
@@ -196,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e093f79_f6c35f71",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932ab4c3_66b85ce2",
+      "range": {
+        "startLine": 150,
+        "startChar": 43,
+        "endLine": 150,
+        "endChar": 44
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396e427e_14057393",
@@ -209,6 +395,30 @@
       "writtenOn": "2021-04-19T16:12:48Z",
       "side": 1,
       "message": "What is the -1 for? It seems to cause the left hand handle jump by one pixel to the left each time you drag the right hand handle a bit.",
+      "range": {
+        "startLine": 169,
+        "startChar": 54,
+        "endLine": 169,
+        "endChar": 58
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fb9484_e52dd714",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-20T16:46:46Z",
+      "side": 1,
+      "message": "Ah yes. Thanks for noticing.",
+      "parentUuid": "396e427e_14057393",
       "range": {
         "startLine": 169,
         "startChar": 54,
