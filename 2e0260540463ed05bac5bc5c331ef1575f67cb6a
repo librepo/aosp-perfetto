@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e2d6b4f_d810514f",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-20T23:07:57Z",
+      "side": 1,
+      "message": "can we make this #if !PERFETTO_BUILDFLAG(COMPILER_GCC) ?\nI am trying very carefully to avoid direct dependencies on things like __GNUC__ .\nIf you open build_config.h you can realize why: compilers for compat reasons lie a lot (e.g., clang pretends to be GCC on linux and pretends to be MSVC on windows).\nthese defines are misleading if you don\u0027t know all these subtleties.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "2e0260540463ed05bac5bc5c331ef1575f67cb6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
