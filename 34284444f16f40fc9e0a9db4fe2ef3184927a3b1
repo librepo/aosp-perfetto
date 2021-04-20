@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "34284444f16f40fc9e0a9db4fe2ef3184927a3b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7030cb83_bf81e201",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-20T10:25:13Z",
+      "side": 1,
+      "message": "optional nit: when passing by value this isn\u0027t really necessary.",
+      "range": {
+        "startLine": 101,
+        "startChar": 43,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "34284444f16f40fc9e0a9db4fe2ef3184927a3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
