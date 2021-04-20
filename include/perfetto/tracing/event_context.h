@@ -19,6 +19,7 @@
 
 #include "perfetto/protozero/message_handle.h"
 #include "perfetto/tracing/internal/track_event_internal.h"
+#include "perfetto/tracing/traced_proto.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto {
@@ -62,6 +63,11 @@ class PERFETTO_EXPORT EventContext {
         sizeof(EventType) == sizeof(protos::pbzero::TrackEvent),
         "Event type must be binary-compatible with protos::pbzero::TrackEvent");
     return static_cast<EventType*>(event_);
+  }
+
+  template <typename MessageType>
+  TracedProto<MessageType> wrap(MessageType* message) {
+    return TracedProto<MessageType>::FromProto(message, *this);
   }
 
  private:
