@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1098a954_b2a3a4ae",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2021-04-20T00:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1305376_ec821d48",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "d3e5eb22a3767e3d95c3861e16944361fe0a3e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa35dee_b4a7c2ee",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72655325_c815ec4e",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2021-04-20T00:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa35dee_b4a7c2ee",
+      "range": {
+        "startLine": 45,
+        "startChar": 43,
+        "endLine": 45,
+        "endChar": 46
+      },
+      "revId": "d3e5eb22a3767e3d95c3861e16944361fe0a3e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb9a23c_593ace60",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-19T23:55:28Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 108,
+        "startChar": 43,
+        "endLine": 108,
+        "endChar": 46
+      },
+      "revId": "d3e5eb22a3767e3d95c3861e16944361fe0a3e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00876c64_e506d90e",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1344433
+      },
+      "writtenOn": "2021-04-20T00:39:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb9a23c_593ace60",
       "range": {
         "startLine": 108,
         "startChar": 43,
