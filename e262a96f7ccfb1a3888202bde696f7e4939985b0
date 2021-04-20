@@ -34,6 +34,24 @@
       "parentUuid": "f208a6cd_bad04c40",
       "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd67174f_012aa9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-20T00:03:09Z",
+      "side": 1,
+      "message": "You can check for OS_WIN \u0026\u0026 !BUILDFLAG(COMPILER_MSVC) but seems a bit fragile.\nDoesn\u0027t that header really not #define something to feature_detect (something like HAS_PID).\nFine if there are no other options",
+      "parentUuid": "5b77f9eb_8148cc97",
+      "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
