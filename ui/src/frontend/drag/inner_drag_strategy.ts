@@ -31,6 +31,8 @@ export class InnerDragStrategy extends DragStrategy {
   }
 
   onDragStart(x: number) {
+    console.log(
+        'dragStartPx looks like the following: ', this.dragStartPx, 'x: ', x);
     this.dragStartPx = x;
   }
 }
