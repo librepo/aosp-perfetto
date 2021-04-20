@@ -18,6 +18,7 @@ export class DragGestureHandler {
   private readonly boundOnMouseUp = this.onMouseUp.bind(this);
   private clientRect?: DOMRect;
   private pendingMouseDownEvent?: MouseEvent;
+  private _listensToMouseMoves = false;
 
   constructor(
       private element: HTMLElement,
@@ -29,6 +30,7 @@ export class DragGestureHandler {
 
   private onMouseDown(e: MouseEvent) {
     document.body.addEventListener('mousemove', this.boundOnMouseMove);
+    this._listensToMouseMoves = true;
     document.body.addEventListener('mouseup', this.boundOnMouseUp);
     this.pendingMouseDownEvent = e;
     // Prevent interactions with other DragGestureHandlers and event listeners
@@ -63,10 +65,15 @@ export class DragGestureHandler {
 
   private onMouseUp(e: MouseEvent) {
     document.body.removeEventListener('mousemove', this.boundOnMouseMove);
+    this._listensToMouseMoves = false;
     document.body.removeEventListener('mouseup', this.boundOnMouseUp);
     if (!this.pendingMouseDownEvent) {
       this.onDragFinished();
     }
     e.stopPropagation();
+  }
+
+  get listensToMouseMoves() {
+    return this._listensToMouseMoves;
   }
 }
