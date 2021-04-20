@@ -185,7 +185,7 @@ base::Optional<FrameId> SequenceStackProfileTracker::AddFrame(
       cur_id = frames->Insert(row).id;
       context_->global_stack_profile_tracker->InsertFrameRow(
           mapping_id, static_cast<uint64_t>(row.rel_pc), *cur_id);
-      if (name.find('.') != std::string::npos) {
+      if (base::Contains(name, '.')) {
         // Java frames always contain a '.'
         base::Optional<std::string> package =
             PackageFromLocation(context_->storage.get(), mapping_name);
@@ -194,7 +194,7 @@ base::Optional<FrameId> SequenceStackProfileTracker::AddFrame(
                                         base::StringView(*package))};
           context_->global_stack_profile_tracker->InsertJavaFrameForName(
               nip, *cur_id);
-        } else if (mapping_name.find("/memfd:") == 0) {
+        } else if (base::StartsWith(mapping_name, "/memfd:")) {
           NameInPackage nip{str_id, context_->storage->InternString("memfd")};
           context_->global_stack_profile_tracker->InsertJavaFrameForName(
               nip, *cur_id);
