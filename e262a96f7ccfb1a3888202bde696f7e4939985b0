@@ -52,6 +52,24 @@
       "parentUuid": "5b77f9eb_8148cc97",
       "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4f580f_d2082613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-20T22:44:18Z",
+      "side": 1,
+      "message": "John from the AGI team verified that this works. And this also addresses the case for non gnuc compilers.",
+      "parentUuid": "cd67174f_012aa9da",
+      "revId": "e262a96f7ccfb1a3888202bde696f7e4939985b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
