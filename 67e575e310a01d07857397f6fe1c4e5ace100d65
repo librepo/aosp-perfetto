@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68513d8c_a286c705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-20T17:01:15Z",
+      "side": 1,
+      "message": "PTAL, this is just the generator tool. but it\u0027s quite nice on its own as it can be used to diff the google3 and the AOSP protos by running it without the -o argument.",
+      "revId": "67e575e310a01d07857397f6fe1c4e5ace100d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
