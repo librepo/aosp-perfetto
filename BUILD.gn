@@ -296,3 +296,12 @@ if (build_with_chromium) {
     deps = [ "src/tracing/test:test_support" ]
   }
 }
+
+executable("ryan") {
+  deps = [
+    "gn:default_deps",
+    "tools/trace_to_text:libpprofbuilder",
+    "src/trace_processor:trace_processor",
+  ]
+  sources = ["ryan.cc"]
+}

@@ -79,7 +79,7 @@ source_set("pprofbuilder") {
 # Exposed in bazel builds.
 static_library("libpprofbuilder") {
   complete_static_lib = true
-  deps = [ ":pprofbuilder" ]
+  public_deps = [ ":pprofbuilder" ]
 }
 
 # The core source files that are used both by the "full" version (the host
@@ -96,7 +96,7 @@ source_set("common") {
     "../../src/profiling:deobfuscator",
     "../../src/profiling/symbolizer",
     "../../src/profiling/symbolizer:symbolize_database",
-    "../../src/trace_processor:lib",
+    "../../src/trace_processor",
   ]
   sources = [
     "deobfuscate_profile.cc",

@@ -13,8 +13,13 @@
 # limitations under the License.
 
 import("../../../gn/test.gni")
+import("../../../gn/perfetto_component.gni")
 
-source_set("containers") {
+# This is a component because libpprofbuilder also depends on this target.
+# The problem is that in google2 the telemetry pipelines depend, from the same
+# target, both onto trace_processor and libpprofbuilder, so we need to extract
+# the common target the both depend on to avoid ODR.
+perfetto_component("containers") {
   sources = [
     "bit_vector.cc",
     "bit_vector.h",
