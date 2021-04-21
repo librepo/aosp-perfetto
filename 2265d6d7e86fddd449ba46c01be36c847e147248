@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "91896078_95bc0e6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-21T07:24:59Z",
+      "side": 1,
+      "message": "nit: wrap to 72",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c7d133a0_f5072a0d",
@@ -14,6 +37,69 @@
       "writtenOn": "2021-04-20T21:07:08Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e82288_926fcc6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-21T07:24:59Z",
+      "side": 1,
+      "message": "Thanks, I like it! 😊",
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ec9cf2_3d654a08",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-21T07:24:59Z",
+      "side": 1,
+      "message": "I like \"wrap(..)\", but I wonder if the style guide would prefer \"Wrap(..)\". WDYT?",
+      "range": {
+        "startLine": 71,
+        "startChar": 27,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276708db_4af967cf",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-21T07:24:59Z",
+      "side": 1,
+      "message": "Should we just call the constructor directly at the callsites?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 3
+      },
       "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
