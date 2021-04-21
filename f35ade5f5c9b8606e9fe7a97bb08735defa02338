@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cecf34_230c1a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T16:00:02Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fece77d_881bc330",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T16:00:02Z",
+      "side": 1,
+      "message": "nit: maybe a name something like isDragging could be better? The fact that we only listen to the mousemoves during the drag is a bit of a performance optimization/implementation detail.",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2caf16b_864796f8",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T16:00:02Z",
+      "side": 1,
+      "message": "We should avoid hanging on to the dom element here if possible. It\u0027s a bit error prone since it\u0027s not valid to access it in many of the lifecycle methods and it becomes quite easy to leak the element.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700c4660_127e1343",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T16:00:02Z",
+      "side": 1,
+      "message": "Ideally we would detach the mousemove handler from the element when the element is destroyed. We can do that using the onremove() lifecycle method.",
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c47d01fb_ffc5896c",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T16:00:02Z",
+      "side": 1,
+      "message": "I think you can use e.target here rather than this.element.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
