@@ -16,6 +16,24 @@
       "message": "Do we have documentation for TracedValueV2 somewhere in markdown? It\u0027d be great to update it with examples as we add things like this. Also, the SDK could use a sample program showing how this stuff is meant to be used.",
       "revId": "fe5bc2857884b3670dd0e83038eb3637959a9631",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab6f43b_57645eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-21T14:38:54Z",
+      "side": 1,
+      "message": "Not yet — my plan is to finish landing the renaming TracedValue / TracedProto integration patches and write a single comprehensive doc for it (as I don\u0027t like both incremental updates and documenting the stuff which is not ready yet), so stay tuned!",
+      "parentUuid": "01c61852_b317e629",
+      "revId": "fe5bc2857884b3670dd0e83038eb3637959a9631",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
