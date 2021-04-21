@@ -48,5 +48,8 @@ template("gen_perfetto_version_header") {
       ]
       outputs += [ invoker.ts_out ]
     }
+    if (!perfetto_enable_git_rev_version_header) {
+      args += [ "--no_git" ]
+    }
   }
 }
