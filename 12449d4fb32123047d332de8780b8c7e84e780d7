@@ -68,6 +68,24 @@
       "message": "is this a compatible change, or does it not matter since the only current users (Studio/Macrobench) will update proto?",
       "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65bc325_2842b0fe",
+        "filename": "protos/perfetto/trace/ui_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-21T17:11:47Z",
+      "side": 1,
+      "message": "This is backward compatible. From [1]:\n\n\u003e However, you can safely move a single field into a new oneof and may be able to move multiple fields if it is known that only one is ever set.\n\n[1] https://developers.google.com/protocol-buffers/docs/proto3#oneof",
+      "parentUuid": "9b71030c_1f0f0793",
+      "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
