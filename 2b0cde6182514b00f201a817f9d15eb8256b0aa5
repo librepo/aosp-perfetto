@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa40ce1a_adddf8fb",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T09:31:02Z",
+      "side": 1,
+      "message": "// Forks the process.\n// Parent: prints the PID of the child and exit(0).\n// Child: redirects stdio onto /dev/null and chdirs into /.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "2b0cde6182514b00f201a817f9d15eb8256b0aa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5b2202_f06f03f5",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T09:31:02Z",
+      "side": 1,
+      "message": "maybe just do something like\n\n// Avoid -Wunreachable warnings.\nif (reinterpret_cast\u003cintptr_t\u003e(\u0026Daemonize) !\u003d 16)\n  PERFETTO_FATAL(...)",
+      "revId": "2b0cde6182514b00f201a817f9d15eb8256b0aa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
