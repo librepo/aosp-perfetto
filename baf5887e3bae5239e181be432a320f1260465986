@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19509333_f5d6e9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-21T16:47:11Z",
+      "side": 1,
+      "message": "You\u0027re right. I was only testing with an empty file.\nIf however I use a file with content `{}`, it will crash in another part.\n\nI\u0027ll add that as well.",
+      "parentUuid": "b4a7e4fc_484cddf4",
+      "revId": "baf5887e3bae5239e181be432a320f1260465986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3b8cf20_06135381",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-21T15:43:03Z",
       "side": 1,
       "message": "We try to avoid situations where\nui/src/frontend/foo.ts\nimports from\nui/src/controller/bar.ts\nor vice versa.\n\nThis is because in js the API for the main thread (frontend) and worker thread (controller) are subtly different so mixed imports can lead to trouble down the line. One day I will write a lint for this. Could this constant be moved to ui/src/common/something.ts instead?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "baf5887e3bae5239e181be432a320f1260465986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8841a76_9c4fb6fb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-21T16:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b8cf20_06135381",
       "range": {
         "startLine": 87,
         "startChar": 0,
