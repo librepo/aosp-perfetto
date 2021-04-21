@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35b7c9c_50455f84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239bac25_8b10f20b",
+        "filename": "src/protozero/filtering/proto_filter.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 21,
+        "startChar": 54,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930b1146_8690f539",
+        "filename": "src/protozero/filtering/proto_filter.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 45,
+        "startChar": 27,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f6628d_588e5a9e",
+        "filename": "tools/proto_filter/proto_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nit: nested_type",
+      "range": {
+        "startLine": 81,
+        "startChar": 50,
+        "endLine": 81,
+        "endChar": 60
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac2b7fb_9f4819cb",
+        "filename": "tools/proto_filter/proto_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "Maybe this doesn\u0027t make much difference (since I imagine the majority of duplication is at the leaves) but it seems about the same amount of work to dedupe the whole tree if we do it recursively from the leaves up. I\u0027m imagining something like:\n\n  Dedupe() {\n    std::map\u003cstring, Message*\u003e key_to_msg;\n    std::set\u003cMessage*\u003e unused;\n  \n    for (msg : descriptors_) {\n      DoDedupe(msg, \u0026key_to_msg, \u0026unused);\n    }\n  \n    // Finally remove all unused from descriptors_\n  }\n  \n  Message* DoDedupe(Message* msg,\n        std::map\u003cstring, Message*\u003e key_to_msg,\n        std::set\u003cMessage*\u003e unused) {\n    // Recursively dedupe all children:\n    for (field : msg.fields()) {\n      if (field.nested_type) {\n        field.nested_type \u003d DoDedupe(field.nested_type, key_to_msg);\n      }\n    }\n  \n    // Compute an identity for this message:\n    const identity \u003d \u0027\u0027.join([\n        id + \"_\" + field.nested_type for id, field in msg.fields()\n     ])\n    // The identity string is \"\u003cfield id\u003e_\u003cnestedtype ptr\u003e\" or\n    // \"\u003cfield id\u003e_nullptr\" for each field separated by commas.\n    // Since we include the nested_type ptr\u0027s we can use this even on\n    // non-leaf nodes and since all our children have been deduped above\n    // there is only one possible representation for each node.\n    if (identity in key_to_msg) {\n      // We\u0027re a dupe and therefore unused:\n      unused.insert(msg);\n      return key_to_msg[identity];\n    }\n    key_to_msg[identity] \u003d msg;\n    return msg;\n  }",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1055183_d73d3531",
+        "filename": "tools/proto_filter/proto_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nit: rather",
+      "range": {
+        "startLine": 170,
+        "startChar": 17,
+        "endLine": 170,
+        "endChar": 24
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4b3ff2_1399d602",
+        "filename": "tools/proto_filter/proto_filter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-21T15:33:31Z",
+      "side": 1,
+      "message": "nit: field",
+      "range": {
+        "startLine": 241,
+        "startChar": 35,
+        "endLine": 241,
+        "endChar": 54
+      },
+      "revId": "41f1f084857e9396b99ef0d4ff62bca87bf2940b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
