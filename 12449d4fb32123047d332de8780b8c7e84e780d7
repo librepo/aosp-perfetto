@@ -53,6 +53,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3262169c_7f2ad7c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T18:59:22Z",
+      "side": 1,
+      "message": "LG with one comment",
+      "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9990f6_15d394da",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 8756,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T18:59:22Z",
+      "side": 1,
+      "message": "can we call it cmdline. Effectively it\u0027s the same, but:\n1. It\u0027s more correct (because ultimately that\u0027s what we\u0027d use)\n2. It still makes sense for native binaries. package_name is weird for a /data/local/tmp/mytest  thing\n\nIt\u0027s still fine to mention that that would be the package name for most cases for apps (note it\u0027s not if you have com.google.search:interactor, where the cmdline is the full string with the :interactor)",
+      "range": {
+        "startLine": 8756,
+        "startChar": 13,
+        "endLine": 8756,
+        "endChar": 25
+      },
+      "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b71030c_1f0f0793",
