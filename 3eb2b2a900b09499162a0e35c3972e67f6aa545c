@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9425c8ea_bde22361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-04-21T13:24:00Z",
+      "side": 1,
+      "message": "I\u0027m still not quite finished yet but have some questions about this CL I would like to discuss at the moment:\n\n1. I remember when we have discussed this feature a long time ago Lalit suggested an SQLite function for getting a JSON object with all the arguments. This CL currently parses the list of keys instead, can you remind me why SQLite function would be preferrable?\n\n2. If parsing into JSON is an OK approach - are there any suggestions about how to assign a type for the arguments tree in order to make the code typed? I\u0027m currently trying to use this type definition: \"type ArgsTree \u003d Map\u003cstring, ArgsTree\u003e | ArgsTree[] | string\", but I\u0027m not sure whether there are better or at least more standard ways to assign a type to that kind of data structure.",
+      "revId": "3eb2b2a900b09499162a0e35c3972e67f6aa545c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
