@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab860342_63c2787c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T08:36:23Z",
+      "side": 1,
+      "message": "Nice. LGTM % some final minor comments addressed.",
+      "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbfcd8b_b4427f2c",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T08:36:23Z",
+      "side": 1,
+      "message": "oh one minor request: can these be all prefixed with the same key?\nWe called other counters \"mem.rss....\" \"mem.gpu\".\nCould this be freq.%s ..., so they all start with freq? or clk....",
+      "range": {
+        "startLine": 128,
+        "startChar": 50,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8001169_9e8fef1a",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-21T08:36:23Z",
+      "side": 1,
+      "message": "return \"\", even though the ReadFile below would do the same (but then would error for every read, invalidating your error_logged_ thing)",
+      "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
