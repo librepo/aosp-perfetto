@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5496b814_88d80c4e",
+        "filename": "ui/src/frontend/drag/drag_strategy.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-21T08:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee518001_dc62ffa1",
+      "range": {
+        "startLine": 23,
+        "startChar": 36,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0869b08_be81cec4",
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "I will pass `this.timeScale` as a parameter.",
       "parentUuid": "dba661bb_a196aa48",
+      "range": {
+        "startLine": 113,
+        "startChar": 35,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "5d611e0617336c4559d224cb2eb927d22e33895a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502c681a_0cc1d530",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-21T08:43:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf61bc7_1f0640f6",
       "range": {
         "startLine": 113,
         "startChar": 35,
