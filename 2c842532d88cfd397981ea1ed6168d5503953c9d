@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21460b55_68417164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-21T16:01:56Z",
+      "side": 1,
+      "message": "PTAL. I noticed this was causing some test failures in Chrome, since there were instances where the name given to TRACE_EVENT_BEGIN0 didn\u0027t match TRACE_EVENT_END0, so trace processor was rightfully refusing to close the slice, resulting in a bad trace.",
+      "revId": "2c842532d88cfd397981ea1ed6168d5503953c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
