@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d27268db_59be200b",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-21T11:42:12Z",
+      "side": 1,
+      "message": "If I add a prefix here, would I also need to add a condition in FtraceParser::ParseClockSetRate to identify devfreq events and do the same? Otherwise I think the polled and ftrace values will not get stored on the same track.",
+      "parentUuid": "dbbfcd8b_b4427f2c",
+      "range": {
+        "startLine": 128,
+        "startChar": 50,
+        "endLine": 128,
+        "endChar": 51
+      },
+      "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8001169_9e8fef1a",
         "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2021-04-21T08:36:23Z",
       "side": 1,
       "message": "return \"\", even though the ReadFile below would do the same (but then would error for every read, invalidating your error_logged_ thing)",
+      "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f058e7_84913228",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1857655
+      },
+      "writtenOn": "2021-04-21T11:42:12Z",
+      "side": 1,
+      "message": "Added a return statement",
+      "parentUuid": "a8001169_9e8fef1a",
       "revId": "66cb8499d5f3fe1f99847139c46f6406b34220df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
