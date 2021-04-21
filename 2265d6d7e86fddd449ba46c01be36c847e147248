@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "60619c4d_e1cb3dfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-21T09:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91896078_95bc0e6c",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7d133a0_f5072a0d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b26742_068fd75b",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-21T09:30:28Z",
+      "side": 1,
+      "message": "Yeah, I think Wrap is what style guide wants (I like wrap() more here, but it doesn\u0027t seem like a strong enough argument).",
+      "parentUuid": "31ec9cf2_3d654a08",
+      "range": {
+        "startLine": 71,
+        "startChar": 27,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "276708db_4af967cf",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-04-21T07:24:59Z",
       "side": 1,
       "message": "Should we just call the constructor directly at the callsites?",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "2265d6d7e86fddd449ba46c01be36c847e147248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b58db1_7bf446e5",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-21T09:30:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "276708db_4af967cf",
       "range": {
         "startLine": 73,
         "startChar": 2,
