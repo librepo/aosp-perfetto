@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd56b1f_ed50d3a1",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20eb0152_1aee61eb",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a98653_0fb77cc3",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-20T16:26:39Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 22,
+        "startChar": 52,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a990cb_584c79c8",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a98653_0fb77cc3",
       "range": {
         "startLine": 22,
         "startChar": 52,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9ab8d2_0f25f752",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe4ce84_1ac4f6f5",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 34
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bebc1b5_99fad1e4",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-20T16:26:39Z",
       "side": 1,
       "message": "nit: for",
+      "range": {
+        "startLine": 52,
+        "startChar": 60,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5400a5_ef038565",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bebc1b5_99fad1e4",
       "range": {
         "startLine": 52,
         "startChar": 60,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1597737a_673023b7",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "The sample isn\u0027t the size, the allocation is. Simplified wording a bit.",
+      "parentUuid": "b5ec738a_da22c700",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8096abc4_b327b2a2",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfc419b_cd18b59d",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8096abc4_b327b2a2",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 12
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73eeaf60_689dfa51",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-04-20T16:26:39Z",
       "side": 1,
       "message": "nit: on purpose?",
+      "range": {
+        "startLine": 77,
+        "startChar": 76,
+        "endLine": 77,
+        "endChar": 77
+      },
+      "revId": "bde6b64e721bcdad21770320447fa5c15bd2f641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468ab78a_128fb84d",
+        "filename": "docs/design-docs/heapprofd-sampling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-21T10:00:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73eeaf60_689dfa51",
       "range": {
         "startLine": 77,
         "startChar": 76,
