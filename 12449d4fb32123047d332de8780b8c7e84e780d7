@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf3928d_9e569700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388990
+      },
+      "writtenOn": "2021-04-21T16:01:18Z",
+      "side": 1,
+      "message": "Assuming I was added for a CrystalBall review, but I don\u0027t really have the right state for this, so passing to Gopi.",
+      "revId": "12449d4fb32123047d332de8780b8c7e84e780d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
