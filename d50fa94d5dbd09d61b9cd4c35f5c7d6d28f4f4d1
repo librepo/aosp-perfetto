@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a64212_8eb2aec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-22T12:26:30Z",
+      "side": 1,
+      "message": "can we just:\n1. pass the --check-only argument as --check-only\u003dfoo rather than [--check-only, foo]\n2. Adjust that single line with a startswith?\n\nIMHO this CL adds too much code to deal with a relatively niche problem.",
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3bfb583_464543dd",
