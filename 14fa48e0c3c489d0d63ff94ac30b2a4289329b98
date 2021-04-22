@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd076f12_e4aaf72c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T15:43:58Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "14fa48e0c3c489d0d63ff94ac30b2a4289329b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefc05ff_537cfb04",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T15:43:58Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "14fa48e0c3c489d0d63ff94ac30b2a4289329b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be36efde_c0069116",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T15:43:58Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "14fa48e0c3c489d0d63ff94ac30b2a4289329b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8e5997_d5a8e06d",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T15:43:58Z",
+      "side": 1,
+      "message": "nit: it might be better to not print usage and write:\n\n  Ignoring unknown arguments. See --help for usage.\n\nor something. When I see:\n\n  $ ./foo\n  Some error message.\n  Usage: ./foo --foo --bar BAZ\n\nI normally expect the program exited without doing anything (in fact the expectation was so strong I initially misread a return here and thought there was a bug) but in this case we definitely do want to do something.",
+      "revId": "14fa48e0c3c489d0d63ff94ac30b2a4289329b98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
