@@ -16,6 +16,46 @@
       "message": "Tested with copybara (cl/369872318)",
       "revId": "7ad6b7d4a9db0e9ed7ac340a20ca56df3692f627",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cc4e2a_97bc2d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-22T18:19:41Z",
+      "side": 1,
+      "message": "LG after long offline discussions. will try to sort out the gen_bazel tomorrow so we can avoid all those container_headers deps.",
+      "revId": "7ad6b7d4a9db0e9ed7ac340a20ca56df3692f627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41104a9_8beac357",
+        "filename": "src/trace_processor/containers/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-22T18:19:41Z",
+      "side": 1,
+      "message": "it is really, no?",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "7ad6b7d4a9db0e9ed7ac340a20ca56df3692f627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
