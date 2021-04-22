@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd425b12_760d26e6",
+        "filename": "ui/src/frontend/drag_gesture_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T10:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fece77d_881bc330",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2caf16b_864796f8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-21T16:00:02Z",
       "side": 1,
       "message": "We should avoid hanging on to the dom element here if possible. It\u0027s a bit error prone since it\u0027s not valid to access it in many of the lifecycle methods and it becomes quite easy to leak the element.",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90468a87_1c6f94c6",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T10:31:01Z",
+      "side": 1,
+      "message": "Will stop storing the element. I have a question:\n-By lifecycle methods, are you referring to Mithril ones? Which of these can not access the dom?",
+      "parentUuid": "e2caf16b_864796f8",
       "range": {
         "startLine": 60,
         "startChar": 6,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20bd70b_d17c7308",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T10:31:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700c4660_127e1343",
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c47d01fb_ffc5896c",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-04-21T16:00:02Z",
       "side": 1,
       "message": "I think you can use e.target here rather than this.element.",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d526cee1_a371a00d",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T10:31:01Z",
+      "side": 1,
+      "message": "This works with a typecast. I\u0027m not sure if it\u0027 what you meant.",
+      "parentUuid": "c47d01fb_ffc5896c",
       "range": {
         "startLine": 152,
         "startChar": 8,
