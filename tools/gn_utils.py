@@ -311,6 +311,7 @@ class GnParser(object):
       self.proto_paths = set()
 
       self.sources = set()
+      self.public_headers = set()
 
       # These are valid only for type == 'action'
       self.inputs = set()
@@ -392,6 +393,8 @@ class GnParser(object):
       return target
 
     proto_target_type, proto_desc = self.get_proto_target_type_(target)
+    public_headers = [x for x in desc.get('public', []) if x != '*']
+    target.public_headers.update(public_headers)
     if proto_target_type is not None:
       self.proto_libs[target.name] = target
       target.type = 'proto_library'
