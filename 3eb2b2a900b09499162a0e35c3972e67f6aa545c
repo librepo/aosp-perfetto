@@ -34,6 +34,24 @@
       "parentUuid": "9425c8ea_bde22361",
       "revId": "3eb2b2a900b09499162a0e35c3972e67f6aa545c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11142a6_ea04feef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-04-22T15:36:43Z",
+      "side": 1,
+      "message": "ftr: we discussed this elsewhere and decided that it makes sense to keep the parsing in UI",
+      "parentUuid": "f9394d02_745d75b6",
+      "revId": "3eb2b2a900b09499162a0e35c3972e67f6aa545c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
