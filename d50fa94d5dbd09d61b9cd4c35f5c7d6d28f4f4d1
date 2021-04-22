@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bfb583_464543dd",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-22T11:44:27Z",
+      "side": 1,
+      "message": "I think the loop is overkill. We know that --check-only gets exactly one argument (if we pass 0 we get: `install-build-deps: error: argument --check-only: expected one argument`.\n\nSo what we really want is to pop it and the next item.",
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5b066a_8bdf1bc1",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-22T11:44:27Z",
+      "side": 1,
+      "message": "I think we still try best effort Python 2.x support, so I\u0027d leave this out.",
+      "range": {
+        "startLine": 584,
+        "startChar": 10,
+        "endLine": 584,
+        "endChar": 21
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0089bcb3_1bdacaf2",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-22T11:44:27Z",
+      "side": 1,
+      "message": "check_only_index: https://google.github.io/styleguide/pyguide.html#316-naming",
+      "range": {
+        "startLine": 585,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 18
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee080884_89fc4c81",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-22T11:44:27Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary anymore after you pop.",
+      "range": {
+        "startLine": 592,
+        "startChar": 4,
+        "endLine": 592,
+        "endChar": 67
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
