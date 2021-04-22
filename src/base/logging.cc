@@ -23,6 +23,7 @@
 #include <unistd.h>  // For isatty()
 #endif
 
+#include <condition_variable>
 #include <memory>
 
 #include "perfetto/base/time.h"
@@ -38,7 +39,25 @@ const char kRed[] = "\x1b[31m";
 const char kBoldGreen[] = "\x1b[1m\x1b[32m";
 const char kLightGray[] = "\x1b[90m";
 
+struct LogMessageCallback {
+  LogMessageCb callback = nullptr;
+  void* arg = nullptr;
+};
+
+std::mutex g_log_callback_lock;
+LogMessageCallback g_log_callback;
+
 }  // namespace
+
+void SetLogMessageCallback(LogMessageCb callback, void* arg) {
+  LogMessageCallback cb;
+  cb.callback = callback;
+  cb.arg = arg;
+  {
+    std::unique_lock<std::mutex> lock(g_log_callback_lock);
+    g_log_callback = cb;
+  }
+}
 
 void LogMessage(LogLev level,
                 const char* fname,
@@ -73,6 +92,16 @@ void LogMessage(LogLev level,
     max_len *= 4;
     large_buf.reset(new char[max_len]);
     log_msg = &large_buf[0];
+  }
+
+  LogMessageCallback cb;
+  {
+    std::unique_lock<std::mutex> lock(g_log_callback_lock);
+    cb = g_log_callback;
+  }
+  if (cb.callback) {
+    cb.callback(cb.arg, level, fname, line, log_msg);
+    return;
   }
 
   const char* color = kDefault;

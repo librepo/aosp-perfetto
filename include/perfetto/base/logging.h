@@ -80,6 +80,10 @@ constexpr const char* Basename(const char* str) {
 
 enum LogLev { kLogDebug = 0, kLogInfo, kLogImportant, kLogError };
 
+using LogMessageCb = void (*)(void*, LogLev, const char*, int, const char*);
+
+PERFETTO_EXPORT void SetLogMessageCallback(LogMessageCb callback, void* arg);
+
 PERFETTO_EXPORT void LogMessage(LogLev,
                                 const char* fname,
                                 int line,
