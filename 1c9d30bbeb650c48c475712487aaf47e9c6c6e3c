@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "1c9d30bbeb650c48c475712487aaf47e9c6c6e3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12be5e66_ed701b31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-22T17:38:49Z",
+      "side": 1,
+      "message": "mind also updating the CHANGELOG?",
+      "revId": "1c9d30bbeb650c48c475712487aaf47e9c6c6e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b7c529_3e805e24",
+        "filename": "src/perfetto_cmd/trigger_perfetto.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-22T17:38:49Z",
+      "side": 1,
+      "message": "Android S, to make it a bit clearer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 37,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "1c9d30bbeb650c48c475712487aaf47e9c6c6e3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
