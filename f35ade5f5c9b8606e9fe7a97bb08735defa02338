@@ -192,6 +192,30 @@
       },
       "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050d86fc_ad33e28b",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T11:48:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "d526cee1_a371a00d",
+      "range": {
+        "startLine": 152,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

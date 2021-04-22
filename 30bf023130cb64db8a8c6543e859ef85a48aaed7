@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc957b1e_9c1a7dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T11:48:05Z",
+      "side": 1,
+      "message": "nice! lgtm with one small comment",
+      "revId": "30bf023130cb64db8a8c6543e859ef85a48aaed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1109da9b_db5ec85b",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-22T11:48:05Z",
+      "side": 1,
+      "message": "Sorry should have mentioned this before. Could we make sure this only happens once? Either by moving this into oncreate or next to where gesture   is set.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 78
+      },
+      "revId": "30bf023130cb64db8a8c6543e859ef85a48aaed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
