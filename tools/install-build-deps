@@ -580,7 +580,16 @@ def Main():
       with open(args.check_only, 'w') as f:
         f.write('OK')  # The content is irrelevant, just keep GN happy.
       return 0
-    argz = ' '.join([x for x in sys.argv[1:] if '--check-only' not in x])
+
+    params: list[str] = sys.argv[1:]
+    checkOnlyIndex: int = params.index('--check-only')
+    if checkOnlyIndex < len(params):
+        params.pop(checkOnlyIndex)
+        if checkOnlyIndex < len(params) \
+                and not params[checkOnlyIndex].startswith('--'):
+            params.pop(checkOnlyIndex)
+
+    argz = ' '.join([x for x in params if '--check-only' not in x])
     print('\033[91mBuild deps are stale. ' +
           'Please run tools/install-build-deps %s\033[0m' % argz)
     return 1
