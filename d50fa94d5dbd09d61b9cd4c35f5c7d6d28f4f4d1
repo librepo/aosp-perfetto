@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb386a6_1d004a63",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T13:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3bfb583_464543dd",
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5b066a_8bdf1bc1",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-22T11:44:27Z",
       "side": 1,
       "message": "I think we still try best effort Python 2.x support, so I\u0027d leave this out.",
+      "range": {
+        "startLine": 584,
+        "startChar": 10,
+        "endLine": 584,
+        "endChar": 21
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94070988_c6ba7f25",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T13:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5b066a_8bdf1bc1",
       "range": {
         "startLine": 584,
         "startChar": 10,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58e536e_23c3af2d",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T13:09:25Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll try to follow the style guide from now.\n\nI followed Primiano\u0027s later suggestion and removed this code block.",
+      "parentUuid": "0089bcb3_1bdacaf2",
+      "range": {
+        "startLine": 585,
+        "startChar": 4,
+        "endLine": 585,
+        "endChar": 18
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee080884_89fc4c81",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-04-22T11:44:27Z",
       "side": 1,
       "message": "This shouldn\u0027t be necessary anymore after you pop.",
+      "range": {
+        "startLine": 592,
+        "startChar": 4,
+        "endLine": 592,
+        "endChar": 67
+      },
+      "revId": "d50fa94d5dbd09d61b9cd4c35f5c7d6d28f4f4d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308ea285_15e0f652",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-22T13:09:25Z",
+      "side": 1,
+      "message": "Ah, I had forgotten this. Thanks.",
+      "parentUuid": "ee080884_89fc4c81",
       "range": {
         "startLine": 592,
         "startChar": 4,
