@@ -32,6 +32,7 @@ type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
 export type Arg = string|{kind: 'SLICE', trackId: string, sliceId: number};
 export type Args = Map<string, Arg>;
+export type ArgsTree = Map<string, ArgsTree>|ArgsTree[]|string;
 export interface SliceDetails {
   ts?: number;
   dur?: number;
@@ -47,6 +48,7 @@ export interface SliceDetails {
   category?: string;
   name?: string;
   args?: Args;
+  argsTree?: ArgsTree;
   description?: Description;
 }
 
