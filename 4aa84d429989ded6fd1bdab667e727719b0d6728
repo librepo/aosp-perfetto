@@ -16,6 +16,46 @@
       "message": "PTAL!",
       "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50c105d_6fd6ab2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-23T11:57:06Z",
+      "side": 1,
+      "message": "lg % comment.",
+      "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe587195_d96d8f7a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-23T11:57:06Z",
+      "side": 1,
+      "message": "We probably shouldn\u0027t allow passing the global Track() as parent if you\u0027re using a pointer (only a process, thread, or some other process-scoped track parent make sense for pointer IDs).",
+      "range": {
+        "startLine": 2134,
+        "startChar": 56,
+        "endLine": 2134,
+        "endChar": 73
+      },
+      "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
