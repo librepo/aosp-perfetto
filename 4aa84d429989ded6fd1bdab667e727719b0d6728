@@ -80,6 +80,30 @@
       },
       "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b4cf5e_01af1207",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-23T12:20:46Z",
+      "side": 1,
+      "message": "I remember situations where passing a pointer + thread track would be useful [1], so just taking it away entirely might not be the best solution.\n\nMaybe we can just add a (parent !\u003d Track()) DCHECK to prevent the most common mistake of making it a global track without parent. Although I now also wonder whether in some crazy forked-process situations that would actually be \"ok\"...\n\n[1] https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1126197",
+      "parentUuid": "d6845ecd_3f0b12c3",
+      "range": {
+        "startLine": 2134,
+        "startChar": 56,
+        "endLine": 2134,
+        "endChar": 73
+      },
+      "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
