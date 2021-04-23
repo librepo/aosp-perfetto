@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63e7da4c_c2d630e0",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-23T09:59:50Z",
+      "side": 1,
+      "message": "Yes exactly: https://mithril.js.org/lifecycle-methods.html#the-dom-element-lifecycle \nThe main one is view() which technically isn\u0027t a life cycle method but it\u0027s a pretty common bug to end up assuming e.g. that oninit/oncreate is called before view() when actually it\u0027s after. You also have to be a bit careful in oninit since the element is not attached to the dom.",
+      "parentUuid": "865ec356_d391378e",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "f35ade5f5c9b8606e9fe7a97bb08735defa02338",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "700c4660_127e1343",
         "filename": "ui/src/frontend/overview_timeline_panel.ts",
         "patchSetId": 7
