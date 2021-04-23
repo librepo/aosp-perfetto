@@ -56,6 +56,30 @@
       },
       "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6845ecd_3f0b12c3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-23T12:06:44Z",
+      "side": 1,
+      "message": "Hm, do you think it would make sense to just limit it to process and disallow passing the second argument?\n\nIf not, what\u0027s the best way to ensure that the parent track is process-scoped?",
+      "parentUuid": "fe587195_d96d8f7a",
+      "range": {
+        "startLine": 2134,
+        "startChar": 56,
+        "endLine": 2134,
+        "endChar": 73
+      },
+      "revId": "4aa84d429989ded6fd1bdab667e727719b0d6728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
