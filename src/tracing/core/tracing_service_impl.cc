@@ -17,6 +17,7 @@
 #include "src/tracing/core/tracing_service_impl.h"
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/tracing/core/forward_decls.h"
 
 #include <errno.h>
 #include <inttypes.h>
@@ -2381,6 +2382,12 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
       tracing_session->config.enable_extra_guardrails());
   ds_config.set_tracing_session_id(tracing_session->id);
   BufferID global_id = tracing_session->buffers_index[relative_buffer_id];
+  if (tracing_session->consumer_uid == 1066 /* AID_STATSD */) {
+    ds_config.set_consumer_user(DataSourceConfig::CONSUMER_USER_STATSD);
+  } else {
+    // Unset in case the consumer set it by accident.
+    ds_config.set_consumer_user(DataSourceConfig::CONSUMER_USER_UNKNOWN);
+  }
   PERFETTO_DCHECK(global_id);
   ds_config.set_target_buffer(global_id);
 
