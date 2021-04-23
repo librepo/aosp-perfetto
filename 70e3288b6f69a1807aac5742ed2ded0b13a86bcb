@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfe6731_72ea7151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-04-23T13:47:31Z",
+      "side": 1,
+      "message": "PTAL. My attempt at getting the \u0027public\u0027 to work. I\u0027m still unsure about a couple of points (e.g. bubbling up of public headers, though that seems irrelevant outside of gn/bazel?), so leaving some TODOs. But otherwise - seems to work.",
+      "revId": "70e3288b6f69a1807aac5742ed2ded0b13a86bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
