@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e23648_c33116c0",
+        "filename": "ui/src/frontend/drag/border_drag_strategy.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-23T09:44:25Z",
+      "side": 1,
+      "message": "Moved this around after going through the style guide: go/tsstyle#parameter-properties",
+      "revId": "804a11bd06bd7fc36032751b4f8573ac5bc780b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
