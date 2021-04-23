@@ -26,6 +26,7 @@ import {
 } from '../frontend/globals';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 
+import {parseArgs} from './args_parser';
 import {Controller} from './controller';
 import {globals} from './globals';
 
@@ -113,6 +114,7 @@ export class SelectionController extends Controller<'main'> {
       const descriptionAsync = this.describeSlice(describeId);
       const [args, description] =
           await Promise.all([argsAsync, descriptionAsync]);
+      const argsTree = parseArgs(args);
       const selected: SliceDetails = {
         ts: timeFromStart,
         dur,
@@ -120,6 +122,7 @@ export class SelectionController extends Controller<'main'> {
         name,
         id: selectedId,
         args,
+        argsTree,
         description,
       };
       globals.publish('SliceDetails', selected);
