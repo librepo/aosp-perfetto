@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f4ca87_78204fc5",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "SessionInitiator.",
+      "range": {
+        "startLine": 1308,
+        "startChar": 7,
+        "endLine": 1308,
+        "endChar": 19
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d786a3_6d99e015",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "_UNSPECIFIED",
+      "range": {
+        "startLine": 1309,
+        "startChar": 4,
+        "endLine": 1309,
+        "endChar": 25
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3f05c1_dd6b3195",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "don\u0027t we need one for SHELL as well?\nHow do you otherwise do the \"profileable by shell\"?",
+      "range": {
+        "startLine": 1310,
+        "startChar": 4,
+        "endLine": 1310,
+        "endChar": 24
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5260b5f_e7dda228",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "session_initiator",
+      "range": {
+        "startLine": 1340,
+        "startChar": 24,
+        "endLine": 1340,
+        "endChar": 37
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb06db1d_b063cc2d",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "maybe just add. \"Initiator: {stastd, shell}\" ...\n\n\"statsd data source\" is very ambiguous",
+      "range": {
+        "startLine": 378,
+        "startChar": 29,
+        "endLine": 378,
+        "endChar": 35
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbad45ad_9f49e7d7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-23T12:40:50Z",
+      "side": 1,
+      "message": "I\u0027d make this stronger: we really don\u0027t want the consumer to tamper this",
+      "range": {
+        "startLine": 2388,
+        "startChar": 7,
+        "endLine": 2388,
+        "endChar": 53
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
