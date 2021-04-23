@@ -2124,6 +2124,21 @@ TEST_P(PerfettoApiTest, TrackEventDefaultGlobalTrack) {
               ElementsAre("I:test.ThreadEvent", "[track=0]I:test.GlobalEvent"));
 }
 
+TEST_P(PerfettoApiTest, TrackEventTrackFromPointer) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"test"});
+  tracing_session->get()->StartBlocking();
+
+  int* ptr = reinterpret_cast<int*>(1);
+  TRACE_EVENT_INSTANT("test", "Event",
+                      perfetto::Track::FromPointer(ptr, perfetto::Track()));
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+  auto slices = ReadSlicesFromTrace(tracing_session->get());
+  EXPECT_THAT(slices, ElementsAre("[track=1]I:test.Event"));
+}
+
 TEST_P(PerfettoApiTest, TrackEventDebugAnnotations) {
   // Create a new trace session.
   auto* tracing_session = NewTraceWithCategories({"test"});
