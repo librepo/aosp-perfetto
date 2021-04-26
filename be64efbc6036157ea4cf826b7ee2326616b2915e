@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b01fec_d9fd7540",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T11:52:46Z",
+      "side": 1,
+      "message": "if this is exported here, move it to the root perfetto namespace, so we don\u0027t expose base? Or re-export here doing\nusing LogMessageCb \u003d ::perfetto::base:LogMessageCb.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 6
+      },
+      "revId": "be64efbc6036157ea4cf826b7ee2326616b2915e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e940145_00844ccd",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T11:52:46Z",
+      "side": 1,
+      "message": "the naming here is odd (LogMessageCb vs LogMessageCallback).\nJust keep them as separate globals (also due to the atomic suggestion below)",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "be64efbc6036157ea4cf826b7ee2326616b2915e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d31bb31_5a656329",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T11:52:46Z",
+      "side": 1,
+      "message": "this might create a global constructor and also I don\u0027t think we need it.\n\nCan we simply have:\n\n- a std::atomic\u003cLogMessageCallback\u003e (atomic is really to keep sanitizers happy)\n- relaxed load/store when setting/reading it.\n\nIn other words: \n- Setting a pointer is atomic.\n- Assume the setter will be called before threads are initialized / used\n(Add this to the docs)",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "be64efbc6036157ea4cf826b7ee2326616b2915e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
