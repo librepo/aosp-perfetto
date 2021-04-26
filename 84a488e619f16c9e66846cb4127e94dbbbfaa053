@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13a7daf_b4ddfe9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-26T19:29:13Z",
+      "side": 1,
+      "message": "Okay, this ended up being slightly larger than I anticipated, but should be mostly straightforward, PTAL!",
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f3a044_0f47fe04",
+        "filename": "src/util/track_event/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-26T19:29:13Z",
+      "side": 1,
+      "message": "Question to the reviewers: should it live in util/descriptors?",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1342ad94_4abdba34",
+        "filename": "src/util/track_event/track_event_args_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-26T19:29:13Z",
+      "side": 1,
+      "message": "note to self: update year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
