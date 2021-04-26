@@ -27,6 +27,7 @@ import {
   isAndroidTarget,
   isChromeTarget,
   isCrOSTarget,
+  noActiveProbes,
   RecordingTarget
 } from '../common/state';
 import {MAX_TIME, RecordMode} from '../common/state';
@@ -1045,6 +1046,15 @@ function RecordingNotes() {
       m('a',
         {href: cmdlineUrl, target: '_blank'},
         `collect the trace using ADB.`));
+
+  const noProbes =
+      m('.note',
+        'It looks like you didn\'t add any probes. ' +
+            'Please add at least one to get a non-empty trace.');
+
+  if (noActiveProbes(globals.state.recordConfig)) {
+    notes.push(noProbes);
+  }
 
   if (isAdbTarget(globals.state.recordingTarget)) {
     notes.push(msgRecordingNotSupported);

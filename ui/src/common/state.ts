@@ -366,6 +366,14 @@ export function isAdbTarget(target: RecordingTarget):
   return false;
 }
 
+export function noActiveProbes(config: RecordConfig) {
+  const fieldsNotGeneratingTrace = new Set<string>(['hpBlockClient']);
+  return Object.keys(config).every(key => {
+    return typeof (config[key]) !== 'boolean' || config[key] === false ||
+        fieldsNotGeneratingTrace.has(key);
+  });
+}
+
 export interface RecordConfig {
   [key: string]: null|number|boolean|string|string[];
 
