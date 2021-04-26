@@ -34,7 +34,7 @@
 #include "src/trace_processor/trace_processor_storage_impl.h"
 
 #include "src/trace_processor/metrics/metrics.h"
-#include "src/trace_processor/util/descriptors.h"
+#include "src/util/track_event/descriptors.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -102,7 +102,7 @@ class TraceProcessorImpl : public TraceProcessor,
   ScopedDb db_;
   std::unique_ptr<QueryCache> query_cache_;
 
-  DescriptorPool pool_;
+  ::perfetto::util::DescriptorPool pool_;
   std::vector<metrics::SqlMetricFile> sql_metrics_;
 
   // This is atomic because it is set by the CTRL-C signal handler and we need

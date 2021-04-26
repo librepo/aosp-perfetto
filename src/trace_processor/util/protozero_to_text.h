@@ -22,9 +22,11 @@
 #include "perfetto/protozero/field.h"
 
 namespace perfetto {
-namespace trace_processor {
-
+namespace util {
 class DescriptorPool;
+}
+
+namespace trace_processor {
 
 namespace protozero_to_text {
 
@@ -50,12 +52,12 @@ std::string ShortDebugTrackEventProtozeroToText(
 // message definition of |type| must be available in |pool|. If
 // |new_lines_modes| == kIncludeNewLines, new lines will be used between fields,
 // otherwise only a space will be used.
-std::string ProtozeroToText(const DescriptorPool& pool,
+std::string ProtozeroToText(const ::perfetto::util::DescriptorPool& pool,
                             const std::string& type,
                             protozero::ConstBytes protobytes,
                             NewLinesMode new_lines_mode);
 
-std::string ProtozeroToText(const DescriptorPool& pool,
+std::string ProtozeroToText(const ::perfetto::util::DescriptorPool& pool,
                             const std::string& type,
                             const std::vector<uint8_t>& protobytes,
                             NewLinesMode new_lines_mode);
