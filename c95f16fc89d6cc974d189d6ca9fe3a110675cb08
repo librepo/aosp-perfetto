@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d6f978_4309bc05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-26T12:00:19Z",
+      "side": 1,
+      "message": "Will add more context.",
+      "parentUuid": "4bc96be0_53487f55",
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6beaf2d_d37448f8",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19441715_e6650907",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-26T12:00:19Z",
+      "side": 1,
+      "message": "Sure, and I\u0027ll use the ternary operator.",
+      "parentUuid": "d6beaf2d_d37448f8",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 3
+      },
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5459f523_8f372e4f",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-19T16:26:06Z",
       "side": 1,
       "message": "Not sure I follow this. If I understood correctly parentId is a (parent) id from the `internal_slice` table, data.ends are the end times for the various buckets that happen to be in view at the moment so I\u0027m not sure you can index them like this.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 42
+      },
+      "revId": "c95f16fc89d6cc974d189d6ca9fe3a110675cb08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67dc9ad_ffa720ec",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-26T12:00:19Z",
+      "side": 1,
+      "message": "I removed the whole parent checking code, because this is done in the backend: http://shortn/_uItichKfCk.",
+      "parentUuid": "5459f523_8f372e4f",
       "range": {
         "startLine": 280,
         "startChar": 0,
