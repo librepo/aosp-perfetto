@@ -16,6 +16,275 @@
       "message": "Given this is pure UI (TS) code, I\u0027ll let Hector review this - this is really not my area of expertise 😄",
       "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bfcdbb_93937306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "Thanks! left some comments",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17c77c3_56423c56",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "Please add copyright header",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501b70fc_5e7e971b",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "We try to avoid importing from ui/src/frontend from files in ui/src/controller (or vice versa). The main thread (frontend/*) and web workers (controler/*) have subtly different APIs so we can end up with issues if code from one ends up running in the context of the other (I need to write a presubmit for this). For now could the code that needs to be used by both be moved under ui/src/common? thanks!",
+      "range": {
+        "startLine": 1,
+        "startChar": 30,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a223bc_125d83ae",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "nit: This could maybe do with a comment, I think I get it but you have to be quite familiar with how the trace_processer args work. I\u0027m imagining  something along the lines of:\n\n  // Converts a flat sequence of key, value pairs to hierarchical\n  // json object. The keys have the format \"foo.bar[42].baz\" and \n  // the values are x y or z.",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ac063a_e30a3f17",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "Under what situations could this occur? (Might be worth putting the answer as a comment also). Naively I imagine that assuming there\u0027s no bug in the trace processor we should always be able to convert from the flat representation to the nested one. IF so maybe it would be better to error or log here than silently failing to convert.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7b8e08_64bd7bfc",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "It\u0027s a bit unfortunate we have to have both getOrCreateSubmap and getOrCreateMap given that very similar. Maybe if we changed the code below to something more like:\n\n  const path: Array\u003cstring|number\u003e \u003d parsePath(rawPath);\n  const suffix \u003d path.pop();\n  let current \u003d object;\n  for (const pathComponent of path) {\n    if (typeof pathComponent \u003d\u003d\u003d \u0027string\u0027) {\n      current \u003d getOrCreateMap(current, pathComponent);\n    } else {\n      current \u003d getOrCreateArray(current, pathComponent);\n    } \n  }\n  if (typeof suffix \u003d\u003d\u003d \u0027string\u0027) {\n    current.set(suffix, value);\n  } else {\n    current[suffix] \u003d value;\n  }\n\nwe could avoid needing both functions.",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71edcc2_234c1b8e",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "nit: since you have both sides of this if it\u0027s a tiny bit nicer to write the cases the other way round since:\n\n  if (foo \u003d\u003d\u003d bar) {\n    // a\n  } else {\n    // b\n  }\n\ncompared to:\n\n  if (foo !\u003d\u003d bar) {\n    // b\n  } else {\n    // a\n  }\n\nis one less conditional people have to flip in their heads while reading the code.",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331cf96c_eeabda7b",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "I think this implicitly means we can\u0027t have multidimensional arrays?\nNot a huge deal as I imagine we don\u0027t have multidimensional arrays at the moment (or perhaps ever). However I think something like what I suggested above to avoid having both getOrCreateSubmap \u0026 getOrCreateMap would also allow for multidimensional arrays.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e30efb_10c00973",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "nit: dito here",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcffd8d_42ea3a65",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "nit: could do with a comment, something like:\n\n  // Segment is either a simple key (\"foo\") or a key plus index\n  // (\"bar[42]\"). We return a pair of key and index (if present).",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df692316_20b54cac",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "nit: sp: column",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e94b821_06f9f2b1",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "You can add a type guard function like:\n\n  function isTableHeader(contents: RowContents): contents is TableHeader {\n    return contents.kind \u003d\u003d\u003d \u0027TableHeader\u0027;\n  }\n\nwhich can make this kind of code a bit more explict.",
+      "range": {
+        "startLine": 188,
+        "startChar": 10,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51de51c7_f8290fc2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-26T16:35:06Z",
+      "side": 1,
+      "message": "Using Map vs. an object here causes some pain in the parsing because the access methods for Maps and arrays are not uniform in javascript (compare C++/Python where maps/dicts and lists/vectors are accessed the same). Unless there is a compelling need for Map it might be easier to use javascript objects either like: \n\n  type ArgTreeItem \u003d ArgTreeMap|ArgTreeArray|string;\n  type ArgTreeArray \u003d ArgTreeItem[];\n  interface ArgTreeMap {\n    [key: string]: ArgTreeItem;\n  }\n\n\nor like:\n\n  type ArgTreeItem \u003d ArgTreeMap|string;\n  interface ArgTreeMap {\n    [key: string]: ArgTreeItem;\n    [key: number]: ArgTreeItem;\n  }\n\nSee demos:\n\n- https://www.typescriptlang.org/play?#code/PTAEFUGcEsDsHNQCtKgPYCMkFMDGAXVAJwEN8ALbI0Ck2UAWRIAdUSAbdtAd1QDM01AK6xoAogFtQJXLmyRIwSNnz448AHQAoEKAAU0Ddg2gBaANoAWAEwBdUADJQGEkXMAiEu-ukKVGuR0pmgWNvZ0ACbOrhrK+Hqe7gA0oAAeAJTALkQa8CoJXunpOmAAEjzYAG7+ACoAnszyuETQzPigRNgAjkLQnaiBsBHkaOwR6jRoHdgc0MoBc6DsM+MIk6ARQszs0Lhk2FG4aBHGWvgN2KAAgkTwNZ3YAJL42FIAvNe399jYTMwAPjc7g8bqQ6v9IPgWggANxnC6fYE-UEkOqgD5A75PF4Scy2OFwF5EPgyS6Yh5-UAAby0oFA5gA1tg6gAuUCQ6HwWxs8k-Z6vOEAXy08MaoAACmRyOjPmCADwc9T-WBCCQYKgAPjhWj4IgI0DQ9DmvOwKLqBhxPK+D35EnSbOgONAixNZuptOm+CERHo50aaD4zqdbxDoAA5JgcAQw44nI7XhplggKKAAIShkQnPhwA5CkW62D6w3OyAmv4W15WpHY172oOvEuIrGUml0zpen00C4B+vvUMRrB4fAxhxxnGJ7DJ6Uhj6Z7DZ2C5rTCnV6tTFuDKIjxZhStmSigpSocITYGpoR6wLf4NmKhB1k22910o5X9pEEI3ps24PUwVwullnaXBvU6WAv0fX8PzQfAANAV9IXZIQ+GzVIZV3CgNGYNBmD0dI4PEfQEPaZh0EDDDyHSZ86WdQMDFLa1kSIME9BA5jJ3wKjRy7f1yPRfsVTVKgwyo1saJfUCOJlNiwPwcxmHxD06WFcSxH0Y1GN+FhWMk8CuKcP1sB7UiZ3DO94BE6jxJkqSPhs8D5MU8SVJo3QAGUSAidg0XqRo3OaVp2kWWAYPZCRXHaSc0CEeBpXwKY5yISFIgCMgAkuAROB4CZFkgEg+GwFklNAXQ1L0ejXWY1EdPYvTYx4oy+NMsNBPVIhLP+f51IY6ty3szj6sM4z+I+MNzJE0Tit0frpN0uSFLguldBclyyo06szRq2T9IantIGQ1CRvDVrhMm6y5vMfaUOgVJ7A+Y92FPc9L2vODVro9bm20-qdqGwMrsO5rxrOmj+sug6bru0AHqei8ryoWCPRc9tvXoaDEcFIA\n\n\n- https://www.typescriptlang.org/play?#code/PTAEFUGcEsDsHNQENQwQGwKagPYCMArTAYwBdRSBPAB2wDMcAnUPHUgC2UcaUslWKNodYdGKZ+SAFAhUAWyTp0yOTgCuscjjqokdTFRZryjTABM14-h2zEcZ7LEznzyUOjYAuKVVqgAgozwACqmmACSpJhyoAC8AUGhzgCySNQAPpCkQggA3FJwUYx0SOIJIWGp1KAA3lKgoADaANaYlJ6o2XDwALodgRXOkdH5DS1tHbBqcniYjH3lSRFRcvkAvlI+NNgACkgccQk8lAA8WTnw6VMzcwB8+VJ0GmTQOLCgcJBzpAAU1PvsDp7DgAGlAADdFGpMMEcOFYF9GKQOudugBKfqJMLDGJ1Bp2BEmHBeRbYlaHGprUbuAygYhqbiYTSYwbLaKHRjE0jUglZVBqOgiAAeh3+HAAdNQcNQfmjqQxmD9eeRqtpQGL2GjavUGh8dD9fJg1fTGZpQABCWLxADkqIQ1q1eN1+IZpjN8RNbtIjWoPWpDQ2AZ1wlAP0gAuFoAAZFGKNtja6meRLTa7fAHdrnZ6k41w4LoEKeodIehobD4YjuTrA6BTKQGe9OWx1kA\n\nHowever I leave it up to you.",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
