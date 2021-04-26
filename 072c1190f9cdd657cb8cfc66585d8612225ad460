@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff330f00_a635e194",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac98f950_cceddec1",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44d5324a_9e5a1454",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-26T16:10:00Z",
       "side": 1,
       "message": "s/condition_variable/atomic/",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5dee20_dfdbcef9",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44d5324a_9e5a1454",
       "range": {
         "startLine": 26,
         "startChar": 10,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "175be74a_8658411f",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "I think this might actually be a result of including condition_variable rather than atomic. Checking.",
+      "parentUuid": "b13ef077_73105cac",
+      "range": {
+        "startLine": 42,
+        "startChar": 40,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c8a169c_627b5a67",
         "filename": "src/base/logging_unittest.cc",
         "patchSetId": 3
@@ -83,6 +155,24 @@
       "writtenOn": "2021-04-26T16:10:00Z",
       "side": 1,
       "message": "g_last_line[0] \u003d 0 so you don\u0027t depend on any previous state and the test is more repeatable if something goes wrong.",
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d211a94_3550b47c",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c8a169c_627b5a67",
       "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40465d76_3ea59f8d",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa5fa88_cea09578",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4873bd_43bc3537",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-04-26T16:10:00Z",
       "side": 1,
       "message": "ditto STREQ",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd68f78_b91887ca",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4873bd_43bc3537",
       "range": {
         "startLine": 44,
         "startChar": 2,
