@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87f6cff_75bc6d1a",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f4ca87_78204fc5",
+      "range": {
+        "startLine": 1308,
+        "startChar": 7,
+        "endLine": 1308,
+        "endChar": 19
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50d786a3_6d99e015",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T12:40:50Z",
       "side": 1,
       "message": "_UNSPECIFIED",
+      "range": {
+        "startLine": 1309,
+        "startChar": 4,
+        "endLine": 1309,
+        "endChar": 25
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71693d9_8cc94ad6",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d786a3_6d99e015",
       "range": {
         "startLine": 1309,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00055c06_24341840",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "6a3f05c1_dd6b3195",
+      "range": {
+        "startLine": 1310,
+        "startChar": 4,
+        "endLine": 1310,
+        "endChar": 24
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5260b5f_e7dda228",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-23T12:40:50Z",
       "side": 1,
       "message": "session_initiator",
+      "range": {
+        "startLine": 1340,
+        "startChar": 24,
+        "endLine": 1340,
+        "endChar": 37
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57986459_644a0940",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5260b5f_e7dda228",
       "range": {
         "startLine": 1340,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af493923_6b587760",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb06db1d_b063cc2d",
+      "range": {
+        "startLine": 378,
+        "startChar": 29,
+        "endLine": 378,
+        "endChar": 35
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbad45ad_9f49e7d7",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-04-23T12:40:50Z",
       "side": 1,
       "message": "I\u0027d make this stronger: we really don\u0027t want the consumer to tamper this",
+      "range": {
+        "startLine": 2388,
+        "startChar": 7,
+        "endLine": 2388,
+        "endChar": 53
+      },
+      "revId": "48c297840048ed80fa695ecee796435d4764117d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fcf570_ec252545",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2388,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-26T11:37:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbad45ad_9f49e7d7",
       "range": {
         "startLine": 2388,
         "startChar": 7,
