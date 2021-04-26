@@ -21,6 +21,7 @@ perfetto_unittests_targets = [
   "src/protozero:unittests",
   "src/tracing/core:unittests",
   "src/tracing:unittests",
+  "src/util:unittests",
   "src/profiling:unittests",
   "src/profiling/symbolizer:unittests",
 ]

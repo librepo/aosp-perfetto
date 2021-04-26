@@ -5,16 +5,19 @@
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
-#include "src/trace_processor/util/descriptors.h"
+#include "src/util/track_event/descriptors.h"
 
 // This is the highest level that this protozero to text supports.
-#include "src/trace_processor/importers/track_event.descriptor.h"
+#include "src/util/track_event/track_event.descriptor.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace protozero_to_text {
 
 namespace {
+
+using ::perfetto::util::DescriptorPool;
+using ::perfetto::util::FieldDescriptor;
 
 std::string BytesToHexEncodedString(const std::string& bytes) {
   // Each byte becomes four chars 'A' -> "\x41" + 1 for trailing null.

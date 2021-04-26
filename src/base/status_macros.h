@@ -14,18 +14,18 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_UTIL_STATUS_MACROS_H_
-#define SRC_TRACE_PROCESSOR_UTIL_STATUS_MACROS_H_
+#ifndef SRC_BASE_STATUS_MACROS_H_
+#define SRC_BASE_STATUS_MACROS_H_
 
-#include "perfetto/trace_processor/status.h"
+#include "perfetto/base/status.h"
 
-// Evaluates |expr|, which should return a util::Status. If the status is an
+// Evaluates |expr|, which should return a base::Status. If the status is an
 // error status, returns the status from the current function.
-#define RETURN_IF_ERROR(expr)                           \
-  do {                                                  \
-    util::Status status_macro_internal_status = (expr); \
-    if (!status_macro_internal_status.ok())             \
-      return status_macro_internal_status;              \
+#define RETURN_IF_ERROR(expr)                                       \
+  do {                                                              \
+    ::perfetto::base::Status status_macro_internal_status = (expr); \
+    if (!status_macro_internal_status.ok())                         \
+      return status_macro_internal_status;                          \
   } while (0)
 
-#endif  // SRC_TRACE_PROCESSOR_UTIL_STATUS_MACROS_H_
+#endif  // SRC_BASE_STATUS_MACROS_H_

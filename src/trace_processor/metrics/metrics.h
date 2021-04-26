@@ -27,7 +27,7 @@
 #include "perfetto/protozero/message.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
-#include "src/trace_processor/util/descriptors.h"
+#include "src/util/track_event/descriptors.h"
 
 #include "protos/perfetto/trace_processor/metrics_impl.pbzero.h"
 
@@ -61,7 +61,7 @@ struct SqlMetricFile {
 // Visible for testing.
 class ProtoBuilder {
  public:
-  ProtoBuilder(const ProtoDescriptor*);
+  ProtoBuilder(const ::perfetto::util::ProtoDescriptor*);
 
   util::Status AppendSqlValue(const std::string& field_name,
                               const SqlValue& value);
@@ -98,15 +98,16 @@ class ProtoBuilder {
   std::vector<uint8_t> SerializeRaw();
 
  private:
-  util::Status AppendSingleMessage(const FieldDescriptor& field,
-                                   const uint8_t* ptr,
-                                   size_t size);
+  util::Status AppendSingleMessage(
+      const ::perfetto::util::FieldDescriptor& field,
+      const uint8_t* ptr,
+      size_t size);
 
-  util::Status AppendRepeated(const FieldDescriptor& field,
+  util::Status AppendRepeated(const ::perfetto::util::FieldDescriptor& field,
                               const uint8_t* ptr,
                               size_t size);
 
-  const ProtoDescriptor* descriptor_ = nullptr;
+  const ::perfetto::util::ProtoDescriptor* descriptor_ = nullptr;
   protozero::HeapBuffered<protozero::Message> message_;
 };
 
@@ -157,8 +158,8 @@ void RepeatedFieldFinal(sqlite3_context* ctx);
 // Context struct for the below function.
 struct BuildProtoContext {
   TraceProcessor* tp;
-  const DescriptorPool* pool;
-  const ProtoDescriptor* desc;
+  const ::perfetto::util::DescriptorPool* pool;
+  const ::perfetto::util::ProtoDescriptor* desc;
 };
 
 // This function implements all the proto creation functions.
@@ -173,11 +174,12 @@ struct RunMetricContext {
 // This function implements the RUN_METRIC SQL function.
 void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv);
 
-util::Status ComputeMetrics(TraceProcessor* impl,
-                            const std::vector<std::string> metrics_to_compute,
-                            const std::vector<SqlMetricFile>& metrics,
-                            const ProtoDescriptor& root_descriptor,
-                            std::vector<uint8_t>* metrics_proto);
+util::Status ComputeMetrics(
+    TraceProcessor* impl,
+    const std::vector<std::string> metrics_to_compute,
+    const std::vector<SqlMetricFile>& metrics,
+    const ::perfetto::util::ProtoDescriptor& root_descriptor,
+    std::vector<uint8_t>* metrics_proto);
 
 }  // namespace metrics
 }  // namespace trace_processor

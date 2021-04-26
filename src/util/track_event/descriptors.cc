@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/util/descriptors.h"
+#include "src/util/track_event/descriptors.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
-#include "src/trace_processor/util/status_macros.h"
+#include "src/base/status_macros.h"
 
 namespace perfetto {
-namespace trace_processor {
+namespace util {
 
 FieldDescriptor CreateFieldFromDecoder(
     const protos::pbzero::FieldDescriptorProto::Decoder& f_decoder,
@@ -66,7 +66,7 @@ base::Optional<uint32_t> DescriptorPool::ResolveShortType(
   return ResolveShortType(parent_substr, short_type);
 }
 
-util::Status DescriptorPool::AddExtensionField(
+base::Status DescriptorPool::AddExtensionField(
     const std::string& package_name,
     protozero::ConstBytes field_desc_proto) {
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
@@ -81,13 +81,13 @@ util::Status DescriptorPool::AddExtensionField(
   }
   auto extendee = FindDescriptorIdx(extendee_name);
   if (!extendee.has_value()) {
-    return util::ErrStatus("Extendee does not exist %s", extendee_name.c_str());
+    return base::ErrStatus("Extendee does not exist %s", extendee_name.c_str());
   }
   descriptors_[extendee.value()].AddField(field);
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
-util::Status DescriptorPool::AddNestedProtoDescriptors(
+base::Status DescriptorPool::AddNestedProtoDescriptors(
     const std::string& file_name,
     const std::string& package_name,
     base::Optional<uint32_t> parent_idx,
@@ -104,7 +104,7 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
   auto prev_idx = FindDescriptorIdx(full_name);
   if (prev_idx.has_value() && !merge_existing_messages) {
     const auto& existing_descriptor = descriptors_[*prev_idx];
-    return util::ErrStatus("%s: %s was already defined in file %s",
+    return base::ErrStatus("%s: %s was already defined in file %s",
                            file_name.c_str(), full_name.c_str(),
                            existing_descriptor.file_name().c_str());
   }
@@ -117,7 +117,7 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
   }
   ProtoDescriptor& proto_descriptor = descriptors_[*prev_idx];
   if (proto_descriptor.type() != ProtoDescriptor::Type::kMessage) {
-    return util::ErrStatus("%s was enum, redefined as message",
+    return base::ErrStatus("%s was enum, redefined as message",
                            full_name.c_str());
   }
 
@@ -130,12 +130,12 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
       proto_descriptor.AddField(std::move(field));
     } else {
       if (field.type() != existing_field->type()) {
-        return util::ErrStatus("Field %s is re-introduced with different type",
+        return base::ErrStatus("Field %s is re-introduced with different type",
                                field.name().c_str());
       }
       if (field.type() == FieldDescriptorProto::TYPE_MESSAGE &&
           field.resolved_type_name() != existing_field->resolved_type_name()) {
-        return util::ErrStatus(
+        return base::ErrStatus(
             "Field %s is re-introduced with different type %s (was %s)",
             field.name().c_str(), field.resolved_type_name().c_str(),
             existing_field->resolved_type_name().c_str());
@@ -156,10 +156,10 @@ util::Status DescriptorPool::AddNestedProtoDescriptors(
   for (auto ext_it = decoder.extension(); ext_it; ++ext_it) {
     extensions->emplace_back(package_name, *ext_it);
   }
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
-util::Status DescriptorPool::AddEnumProtoDescriptors(
+base::Status DescriptorPool::AddEnumProtoDescriptors(
     const std::string& file_name,
     const std::string& package_name,
     base::Optional<uint32_t> parent_idx,
@@ -175,7 +175,7 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
   auto prev_idx = FindDescriptorIdx(full_name);
   if (prev_idx.has_value() && !merge_existing_messages) {
     const auto& existing_descriptor = descriptors_[*prev_idx];
-    return util::ErrStatus("%s: %s was already defined in file %s",
+    return base::ErrStatus("%s: %s was already defined in file %s",
                            file_name.c_str(), full_name.c_str(),
                            existing_descriptor.file_name().c_str());
   }
@@ -188,7 +188,7 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
   }
   ProtoDescriptor& proto_descriptor = descriptors_[*prev_idx];
   if (proto_descriptor.type() != ProtoDescriptor::Type::kEnum) {
-    return util::ErrStatus("%s was message, redefined as enum",
+    return base::ErrStatus("%s was message, redefined as enum",
                            full_name.c_str());
   }
 
@@ -199,10 +199,10 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
                                   enum_value.name().ToStdString());
   }
 
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
-util::Status DescriptorPool::AddFromFileDescriptorSet(
+base::Status DescriptorPool::AddFromFileDescriptorSet(
     const uint8_t* file_descriptor_set_proto,
     size_t size,
     bool merge_existing_messages) {
@@ -254,7 +254,7 @@ util::Status DescriptorPool::AddFromFileDescriptorSet(
         auto opt_desc =
             ResolveShortType(descriptor.full_name(), field.raw_type_name());
         if (!opt_desc.has_value()) {
-          return util::ErrStatus(
+          return base::ErrStatus(
               "Unable to find short type %s in field inside message %s",
               field.raw_type_name().c_str(), descriptor.full_name().c_str());
         }
@@ -263,7 +263,7 @@ util::Status DescriptorPool::AddFromFileDescriptorSet(
       }
     }
   }
-  return util::OkStatus();
+  return base::OkStatus();
 }
 
 base::Optional<uint32_t> DescriptorPool::FindDescriptorIdx(
@@ -327,5 +327,5 @@ FieldDescriptor::FieldDescriptor(std::string name,
       is_repeated_(is_repeated),
       is_extension_(is_extension) {}
 
-}  // namespace trace_processor
+}  // namespace util
 }  // namespace perfetto

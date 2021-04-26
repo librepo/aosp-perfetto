@@ -27,6 +27,9 @@ namespace metrics {
 
 namespace {
 
+using ::perfetto::util::FieldDescriptor;
+using ::perfetto::util::ProtoDescriptor;
+
 std::string RunTemplateReplace(
     const std::string& str,
     std::unordered_map<std::string, std::string> subs) {
