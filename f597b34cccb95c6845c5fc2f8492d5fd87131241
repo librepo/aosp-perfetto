@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9240663_956340cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-26T10:43:11Z",
+      "side": 1,
+      "message": "Given this is pure UI (TS) code, I\u0027ll let Hector review this - this is really not my area of expertise 😄",
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
