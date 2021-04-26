@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e418249_b41370dc",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-26T16:45:45Z",
+      "side": 1,
+      "message": "Yep. Looks like that was it.",
+      "parentUuid": "175be74a_8658411f",
+      "range": {
+        "startLine": 42,
+        "startChar": 40,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c8a169c_627b5a67",
