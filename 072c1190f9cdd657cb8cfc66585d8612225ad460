@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac98f950_cceddec1",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "as discussed in our chat, make this a struct so if we add a void* argument( or anything else) in future we don\u0027t break the API",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d5324a_9e5a1454",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "s/condition_variable/atomic/",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13ef077_73105cac",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "By  the look of  [1] I think GCC might want a {} rather then nullptr here (not sure but check if that makes the problem go away on ci.perfetto.dev)\n\n [1] https://ci.perfetto.dev/#!/logs/20210426151556--cls-1684873-3--linux-gcc7-x86_64-release",
+      "range": {
+        "startLine": 42,
+        "startChar": 40,
+        "endLine": 42,
+        "endChar": 49
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8a169c_627b5a67",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "g_last_line[0] \u003d 0 so you don\u0027t depend on any previous state and the test is more repeatable if something goes wrong.",
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa5fa88_cea09578",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "use ASSERT_STREQ. std::string_view is available only in c++17 , we target c++11 still (because of various chromium subprojects being behind).\nI am surprised this did build in the CI.",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4873bd_43bc3537",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:10:00Z",
+      "side": 1,
+      "message": "ditto STREQ",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "072c1190f9cdd657cb8cfc66585d8612225ad460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
