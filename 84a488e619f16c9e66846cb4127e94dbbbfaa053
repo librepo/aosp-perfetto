@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b666c60f_dd65dcc0",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-26T19:37:43Z",
+      "side": 1,
+      "message": "Note to reviewers: I think I have a plan to eliminate this static_cast, but it would require refactoring of TrackEventStateTracker, so I think that it\u0027s fine for now.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f3a044_0f47fe04",
         "filename": "src/util/track_event/BUILD.gn",
         "patchSetId": 2
