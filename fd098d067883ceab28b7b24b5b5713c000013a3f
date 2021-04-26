@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cda1861_122086c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:29:41Z",
+      "side": 1,
+      "message": "Thanks, LG with a nit",
+      "revId": "fd098d067883ceab28b7b24b5b5713c000013a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59cf3c5_dd1f5aef",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-26T16:29:41Z",
+      "side": 1,
+      "message": "micro nit: for readability i\u0027d just pull all this up 2 lines and move after extra_guardrails, rather than in the middle of the target_buffer_id logic.",
+      "range": {
+        "startLine": 2385,
+        "startChar": 0,
+        "endLine": 2392,
+        "endChar": 3
+      },
+      "revId": "fd098d067883ceab28b7b24b5b5713c000013a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
