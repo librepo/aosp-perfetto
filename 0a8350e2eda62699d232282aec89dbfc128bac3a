@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea71353_41e8e4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T11:10:48Z",
+      "side": 1,
+      "message": "lgtm % small comments",
+      "revId": "0a8350e2eda62699d232282aec89dbfc128bac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a143cd_c10a7b56",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T11:10:48Z",
+      "side": 1,
+      "message": "Maybe base::nullopt here otherwise it\u0027s a bit subtle whether this is returning a optional containing a zero-initialized struct or a zero-initialized base::Optional.",
+      "range": {
+        "startLine": 199,
+        "startChar": 11,
+        "endLine": 199,
+        "endChar": 13
+      },
+      "revId": "0a8350e2eda62699d232282aec89dbfc128bac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e656709c_ab30a917",
+        "filename": "src/profiling/common/proc_utils_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T11:10:48Z",
+      "side": 1,
+      "message": "nit: Maybe a test for the failing case also",
+      "revId": "0a8350e2eda62699d232282aec89dbfc128bac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
