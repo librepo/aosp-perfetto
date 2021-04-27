@@ -14,10 +14,34 @@
 
 import("../../../gn/perfetto_host_executable.gni")
 import("../../../gn/proto_library.gni")
+import("../../../gn/test.gni")
+
+source_set("filtering") {
+  sources = [ "proto_filter.cc" ]
+  deps = [
+    "../../../gn:default_deps",
+    # "../../../gn:protoc_lib",
+    "../../../src/base",
+    ":zero",
+  ]
+}
 
 # Generates proto_filter.pbzero.h.
 perfetto_proto_library("@TYPE@") {
   proto_generators = [ "zero" ]
   sources = [ "proto_filter.proto" ]
   proto_path = perfetto_root_path
+}
+
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    ":filtering",
+    "../../../gn:default_deps",
+    "../../../gn:gtest_and_gmock",
+  ]
+  sources = [
+    "proto_filter_unittest.cc",
+  ]
 }

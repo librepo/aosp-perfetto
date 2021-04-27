@@ -46,5 +46,7 @@ message ProtoFilter {
     repeated uint32 nested_fields = 2 [packed = true];
   }
 
-  repeated MessageFilter messages = 1;
+  repeated MessageFilter messages = 2;
+
+  repeated uint32 bitstream = 1 [packed = true];
 }

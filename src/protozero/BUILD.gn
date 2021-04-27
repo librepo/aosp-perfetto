@@ -51,6 +51,7 @@ perfetto_unittest_source_set("unittests") {
     ":testing_messages_cpp",
     ":testing_messages_lite",
     ":testing_messages_zero",
+    "filtering:unittests",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
     "../base",
