@@ -2721,6 +2721,12 @@ message OneofOptions {
   extensions 1000 to max;
 }
 
+// Convenience wrapper for multiple descriptors, similar to FileDescriptorSet
+// in descriptor.proto.
+message DescriptorSet {
+  repeated DescriptorProto descriptors = 1;
+}
+
 // End of protos/perfetto/common/descriptor.proto
 
 // Begin of protos/perfetto/trace/extension_descriptor.proto

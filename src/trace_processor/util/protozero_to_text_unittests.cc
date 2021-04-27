@@ -19,8 +19,8 @@
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.pbzero.h"
 #include "protos/perfetto/trace/track_event/track_event.pbzero.h"
-#include "src/trace_processor/importers/track_event.descriptor.h"
-#include "src/trace_processor/util/descriptors.h"
+#include "src/util/track_event/descriptors.h"
+#include "src/util/track_event/track_event.descriptor.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -31,6 +31,7 @@ namespace {
 
 constexpr size_t kChunkSize = 42;
 
+using ::perfetto::util::DescriptorPool;
 using ::testing::_;
 using ::testing::Eq;
 

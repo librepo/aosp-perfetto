@@ -184,12 +184,6 @@ message DisableAndReadMetatraceResult {
   optional string error = 2;
 }
 
-// Convenience wrapper for multiple descriptors, similar to FileDescriptorSet
-// in descriptor.proto.
-message DescriptorSet {
-  repeated DescriptorProto descriptors = 1;
-}
-
 // Input for the /get_metric_descriptors endpoint.
 message GetMetricDescriptorsArgs {}
 

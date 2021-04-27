@@ -196,3 +196,9 @@ message OneofOptions {
   // Clients can define custom options in extensions of this message. See above.
   extensions 1000 to max;
 }
+
+// Convenience wrapper for multiple descriptors, similar to FileDescriptorSet
+// in descriptor.proto.
+message DescriptorSet {
+  repeated DescriptorProto descriptors = 1;
+}

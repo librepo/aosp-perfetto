@@ -868,32 +868,12 @@ filegroup(
 )
 
 perfetto_cc_proto_descriptor(
-    name = "src_trace_processor_importers_gen_cc_chrome_track_event_descriptor",
-    deps = [
-        ":protos_third_party_chromium_chrome_track_event_descriptor",
-    ],
-    outs = [
-        "src/trace_processor/importers/chrome_track_event.descriptor.h",
-    ],
-)
-
-perfetto_cc_proto_descriptor(
     name = "src_trace_processor_importers_gen_cc_config_descriptor",
     deps = [
         ":protos_perfetto_config_descriptor",
     ],
     outs = [
         "src/trace_processor/importers/config.descriptor.h",
-    ],
-)
-
-perfetto_cc_proto_descriptor(
-    name = "src_trace_processor_importers_gen_cc_track_event_descriptor",
-    deps = [
-        ":protos_perfetto_trace_track_event_track_event_descriptor",
-    ],
-    outs = [
-        "src/trace_processor/importers/track_event.descriptor.h",
     ],
 )
 
@@ -1109,29 +1089,12 @@ filegroup(
     ],
 )
 
-# GN target: //src/trace_processor/util:descriptors
-filegroup(
-    name = "src_trace_processor_util_descriptors",
-    srcs = [
-        "src/trace_processor/util/descriptors.cc",
-        "src/trace_processor/util/descriptors.h",
-    ],
-)
-
 # GN target: //src/trace_processor/util:protozero_to_text
 filegroup(
     name = "src_trace_processor_util_protozero_to_text",
     srcs = [
         "src/trace_processor/util/protozero_to_text.cc",
         "src/trace_processor/util/protozero_to_text.h",
-    ],
-)
-
-# GN target: //src/trace_processor/util:util
-filegroup(
-    name = "src_trace_processor_util_util",
-    srcs = [
-        "src/trace_processor/util/status_macros.h",
     ],
 )
 
@@ -1286,8 +1249,6 @@ filegroup(
         "src/trace_processor/importers/json/json_utils.h",
         "src/trace_processor/importers/ninja/ninja_log_parser.cc",
         "src/trace_processor/importers/ninja/ninja_log_parser.h",
-        "src/trace_processor/importers/proto/args_table_utils.cc",
-        "src/trace_processor/importers/proto/args_table_utils.h",
         "src/trace_processor/importers/proto/async_track_set_tracker.cc",
         "src/trace_processor/importers/proto/async_track_set_tracker.h",
         "src/trace_processor/importers/proto/chrome_string_lookup.cc",
@@ -1694,6 +1655,44 @@ filegroup(
     name = "src_tracing_system_backend",
     srcs = [
         "src/tracing/internal/system_tracing_backend.cc",
+    ],
+)
+
+# GN target: //src/util/track_event:descriptors
+filegroup(
+    name = "src_util_track_event_descriptors",
+    srcs = [
+        "src/util/track_event/descriptors.cc",
+        "src/util/track_event/descriptors.h",
+    ],
+)
+
+perfetto_cc_proto_descriptor(
+    name = "src_util_track_event_gen_cc_chrome_track_event_descriptor",
+    deps = [
+        ":protos_third_party_chromium_chrome_track_event_descriptor",
+    ],
+    outs = [
+        "src/util/track_event/chrome_track_event.descriptor.h",
+    ],
+)
+
+perfetto_cc_proto_descriptor(
+    name = "src_util_track_event_gen_cc_track_event_descriptor",
+    deps = [
+        ":protos_perfetto_trace_track_event_track_event_descriptor",
+    ],
+    outs = [
+        "src/util/track_event/track_event.descriptor.h",
+    ],
+)
+
+# GN target: //src/util/track_event:track_event
+filegroup(
+    name = "src_util_track_event_track_event",
+    srcs = [
+        "src/util/track_event/track_event_args_parser.cc",
+        "src/util/track_event/track_event_args_parser.h",
     ],
 )
 
@@ -3450,9 +3449,9 @@ perfetto_cc_library(
         ":src_trace_processor_storage_storage",
         ":src_trace_processor_tables_tables",
         ":src_trace_processor_types_types",
-        ":src_trace_processor_util_descriptors",
         ":src_trace_processor_util_protozero_to_text",
-        ":src_trace_processor_util_util",
+        ":src_util_track_event_descriptors",
+        ":src_util_track_event_track_event",
     ],
     hdrs = [
         ":include_perfetto_base_base",
@@ -3491,7 +3490,6 @@ perfetto_cc_library(
                ":protos_perfetto_trace_perfetto_zero",
                ":protos_perfetto_trace_power_zero",
                ":protos_perfetto_trace_processor_metrics_impl_zero",
-               ":protos_perfetto_trace_processor_zero",
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_sys_stats_zero",
@@ -3500,11 +3498,11 @@ perfetto_cc_library(
                ":protozero",
                ":src_base_base",
                ":src_trace_processor_containers_containers",
-               ":src_trace_processor_importers_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_gen_cc_config_descriptor",
-               ":src_trace_processor_importers_gen_cc_track_event_descriptor",
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
+               ":src_util_track_event_gen_cc_chrome_track_event_descriptor",
+               ":src_util_track_event_gen_cc_track_event_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.sqlite +
            PERFETTO_CONFIG.deps.sqlite_ext_percentile +
@@ -3548,9 +3546,9 @@ perfetto_cc_binary(
         ":src_trace_processor_storage_storage",
         ":src_trace_processor_tables_tables",
         ":src_trace_processor_types_types",
-        ":src_trace_processor_util_descriptors",
         ":src_trace_processor_util_protozero_to_text",
-        ":src_trace_processor_util_util",
+        ":src_util_track_event_descriptors",
+        ":src_util_track_event_track_event",
         "src/trace_processor/trace_processor_shell.cc",
         "src/trace_processor/util/proto_to_json.cc",
         "src/trace_processor/util/proto_to_json.h",
@@ -3592,11 +3590,11 @@ perfetto_cc_binary(
                ":src_base_base",
                ":src_base_unix_socket",
                ":src_trace_processor_containers_containers",
-               ":src_trace_processor_importers_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_gen_cc_config_descriptor",
-               ":src_trace_processor_importers_gen_cc_track_event_descriptor",
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
+               ":src_util_track_event_gen_cc_chrome_track_event_descriptor",
+               ":src_util_track_event_gen_cc_track_event_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.linenoise +
            PERFETTO_CONFIG.deps.protobuf_full +
@@ -3728,9 +3726,9 @@ perfetto_cc_binary(
         ":src_trace_processor_storage_storage",
         ":src_trace_processor_tables_tables",
         ":src_trace_processor_types_types",
-        ":src_trace_processor_util_descriptors",
         ":src_trace_processor_util_protozero_to_text",
-        ":src_trace_processor_util_util",
+        ":src_util_track_event_descriptors",
+        ":src_util_track_event_track_event",
         ":tools_trace_to_text_common",
         ":tools_trace_to_text_full",
         ":tools_trace_to_text_pprofbuilder",
@@ -3763,7 +3761,6 @@ perfetto_cc_binary(
                ":protos_perfetto_trace_perfetto_zero",
                ":protos_perfetto_trace_power_zero",
                ":protos_perfetto_trace_processor_metrics_impl_zero",
-               ":protos_perfetto_trace_processor_zero",
                ":protos_perfetto_trace_profiling_zero",
                ":protos_perfetto_trace_ps_zero",
                ":protos_perfetto_trace_sys_stats_zero",
@@ -3773,11 +3770,11 @@ perfetto_cc_binary(
                ":protozero",
                ":src_base_base",
                ":src_trace_processor_containers_containers",
-               ":src_trace_processor_importers_gen_cc_chrome_track_event_descriptor",
                ":src_trace_processor_importers_gen_cc_config_descriptor",
-               ":src_trace_processor_importers_gen_cc_track_event_descriptor",
                ":src_trace_processor_metrics_gen_cc_all_chrome_metrics_descriptor",
                ":src_trace_processor_metrics_gen_cc_metrics_descriptor",
+               ":src_util_track_event_gen_cc_chrome_track_event_descriptor",
+               ":src_util_track_event_gen_cc_track_event_descriptor",
            ] + PERFETTO_CONFIG.deps.jsoncpp +
            PERFETTO_CONFIG.deps.protobuf_full +
            PERFETTO_CONFIG.deps.sqlite +
