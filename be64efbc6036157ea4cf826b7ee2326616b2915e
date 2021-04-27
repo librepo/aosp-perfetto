@@ -140,6 +140,30 @@
       },
       "revId": "be64efbc6036157ea4cf826b7ee2326616b2915e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08627184_52f01c85",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1101490
+      },
+      "writtenOn": "2021-04-27T09:32:24Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "d589d5a0_a76cbf15",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "be64efbc6036157ea4cf826b7ee2326616b2915e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
