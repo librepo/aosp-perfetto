@@ -154,6 +154,7 @@ bool ConvertThreadId(const MyThreadId& thread,
     *track_uuid_out = perfetto::ThreadTrack::ForThread(
                           static_cast<base::PlatformThreadId>(thread.tid))
                           .uuid;
+    *tid_override_out = thread.tid;
   } else {
     // Thread in another process.
     *pid_override_out = thread.pid;
@@ -1485,6 +1486,48 @@ TEST_P(PerfettoApiTest, TrackEventCustomTrack) {
   }
   EXPECT_TRUE(found_descriptor);
   EXPECT_EQ(4, event_count);
+  perfetto::TrackEvent::EraseTrackDescriptor(track);
+}
+
+TEST_P(PerfettoApiTest, LegacyEventWithThreadOverride) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"cat"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN_WITH_ID_TID_AND_TIMESTAMP0(
+      "cat", "Name", 1, MyThreadId(0, 456), MyTimestamp{0});
+  perfetto::TrackEvent::Flush();
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+
+  // Check that the track uuids match on the begin and end events.
+  const auto track = perfetto::ThreadTrack::ForThread(456);
+  bool found_descriptor = false;
+  bool found_event = false;
+  for (const auto& packet : trace.packet()) {
+    if (packet.has_track_descriptor() &&
+        packet.track_descriptor().has_thread()) {
+      auto td = packet.track_descriptor().thread();
+      if (td.tid() == 456) {
+        EXPECT_EQ(track.uuid, packet.track_descriptor().uuid());
+        found_descriptor = true;
+      }
+    }
+
+    if (!packet.has_track_event())
+      continue;
+    auto track_event = packet.track_event();
+    if (track_event.legacy_event().phase() == TRACE_EVENT_PHASE_ASYNC_BEGIN) {
+      EXPECT_EQ(456, track_event.legacy_event().tid_override());
+      EXPECT_EQ(track.uuid, track_event.track_uuid());
+      found_event = true;
+    }
+  }
+  EXPECT_TRUE(found_descriptor);
+  EXPECT_TRUE(found_event);
   perfetto::TrackEvent::EraseTrackDescriptor(track);
 }
 
