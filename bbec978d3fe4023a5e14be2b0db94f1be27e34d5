@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a77a4f7_16dc9488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T11:41:44Z",
+      "side": 1,
+      "message": "lgtm w/ 1 nit! Thanks for adding tests!",
+      "revId": "bbec978d3fe4023a5e14be2b0db94f1be27e34d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7b9397_f925306a",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T11:41:44Z",
+      "side": 1,
+      "message": "nit: I think might be time to add the {} for this if statement\n\nEven though it\u0027s still only one statement per clause I think once it gets to adding the `else if` we normally change it to be\n\n  if () {\n  } else if () {\n  } else {\n  }\n\nstyle",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 0
+      },
+      "revId": "bbec978d3fe4023a5e14be2b0db94f1be27e34d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
