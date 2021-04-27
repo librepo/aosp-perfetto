@@ -526,19 +526,46 @@ class PERFETTO_EXPORT TrackEventLegacy {
                                            ##__VA_ARGS__);                   \
       })
 
-#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                  \
-    phase, category, name, id, thread_id, timestamp, flags, ...)             \
-  PERFETTO_INTERNAL_TRACK_EVENT(                                             \
-      category,                                                              \
-      ::perfetto::internal::GetStaticString(::perfetto::StaticString{name}), \
-      ::perfetto::internal::TrackEventLegacy::PhaseToType(phase), timestamp, \
-      [&](perfetto::EventContext ctx) PERFETTO_NO_THREAD_SAFETY_ANALYSIS {   \
-        using ::perfetto::internal::TrackEventLegacy;                        \
-        ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){id};      \
-        TrackEventLegacy::WriteLegacyEventWithIdAndTid(                      \
-            std::move(ctx), phase, flags, PERFETTO_UID(trace_id), thread_id, \
-            ##__VA_ARGS__);                                                  \
-      })
+#define INTERNAL_TRACE_EVENT_ADD_WITH_ID_TID_AND_TIMESTAMP(                    \
+    phase, category, name, id, thread_id, timestamp, flags, ...)               \
+  do {                                                                         \
+    int32_t PERFETTO_UID(pid_override) = 0;                                    \
+    int32_t PERFETTO_UID(tid_override) = 0;                                    \
+    uint64_t PERFETTO_UID(track_uuid) = 0;                                     \
+    if (::perfetto::legacy::ConvertThreadId(                                   \
+            thread_id, &PERFETTO_UID(track_uuid), &PERFETTO_UID(pid_override), \
+            &PERFETTO_UID(tid_override)) &&                                    \
+        PERFETTO_UID(tid_override)) {                                          \
+      PERFETTO_INTERNAL_TRACK_EVENT(                                           \
+          category,                                                            \
+          ::perfetto::internal::GetStaticString(                               \
+              ::perfetto::StaticString{name}),                                 \
+          ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),          \
+          perfetto::ThreadTrack::ForThread(PERFETTO_UID(tid_override)),        \
+          timestamp,                                                           \
+          [&](perfetto::EventContext ctx) PERFETTO_NO_THREAD_SAFETY_ANALYSIS { \
+            using ::perfetto::internal::TrackEventLegacy;                      \
+            ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){id};    \
+            TrackEventLegacy::WriteLegacyEventWithIdAndTid(                    \
+                std::move(ctx), phase, flags, PERFETTO_UID(trace_id),          \
+                thread_id, ##__VA_ARGS__);                                     \
+          });                                                                  \
+    } else {                                                                   \
+      PERFETTO_INTERNAL_TRACK_EVENT(                                           \
+          category,                                                            \
+          ::perfetto::internal::GetStaticString(                               \
+              ::perfetto::StaticString{name}),                                 \
+          ::perfetto::internal::TrackEventLegacy::PhaseToType(phase),          \
+          timestamp,                                                           \
+          [&](perfetto::EventContext ctx) PERFETTO_NO_THREAD_SAFETY_ANALYSIS { \
+            using ::perfetto::internal::TrackEventLegacy;                      \
+            ::perfetto::internal::LegacyTraceId PERFETTO_UID(trace_id){id};    \
+            TrackEventLegacy::WriteLegacyEventWithIdAndTid(                    \
+                std::move(ctx), phase, flags, PERFETTO_UID(trace_id),          \
+                thread_id, ##__VA_ARGS__);                                     \
+          });                                                                  \
+    }                                                                          \
+  } while (false)
 
 #define INTERNAL_TRACE_EVENT_ADD_WITH_ID(phase, category, name, id, flags,   \
                                          ...)                                \
