@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14964bdd_bf57bf26",
+        "filename": "src/util/track_event/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-27T11:26:49Z",
+      "side": 1,
+      "message": "probably. They aren\u0027t track-event specific 😊",
+      "parentUuid": "e1f3a044_0f47fe04",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1342ad94_4abdba34",
         "filename": "src/util/track_event/track_event_args_parser.cc",
         "patchSetId": 2
@@ -82,6 +106,52 @@
         "startChar": 21,
         "endLine": 2,
         "endChar": 22
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34904a7_95c7fee9",
+        "filename": "src/util/track_event/track_event_args_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-27T11:26:49Z",
+      "side": 1,
+      "message": "Is this TrackEvent specific now? If not, maybe ProtoAsArgsParser, or something similarly generic, and we can put it under e.g. utils/proto together with the descriptor code?\n\nIIUC subsequently you intend to move debug annotation parsing into utils/track_event. Can we make that the only TrackEvent specific part, and keep the generic proto reflection parsing a separate utility, in case we want to reuse this for other non-TrackEvent messages later?",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abd5666_8f59a9f2",
+        "filename": "src/util/track_event/track_event_args_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-27T11:26:49Z",
+      "side": 1,
+      "message": "can this be a const ref?",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 46
       },
       "revId": "84a488e619f16c9e66846cb4127e94dbbbfaa053",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

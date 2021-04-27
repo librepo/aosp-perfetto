@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d7e01f_5149c6c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-27T11:26:49Z",
+      "side": 1,
+      "message": "Only a high-level pass.\n\nCould I make a cheeky request to split out some of this into separate patches (e.g. move the files in a first patch, then making logic changes in a subsequent one)? It\u0027s a bit tricky to follow what has changed in the moved files.",
+      "revId": "9086c22e9e5fa0278487b2da44a63bab251b7ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
