@@ -19,6 +19,7 @@ import {
   createEmptyState,
   SCROLLING_TRACK_GROUP,
   State,
+  ThreadType,
   TraceUrlSource,
   TrackState,
 } from './state';
@@ -29,7 +30,7 @@ function fakeTrack(state: State, id: string): TrackState {
     engineId: '1',
     kind: 'SOME_TRACK_KIND',
     name: 'A track',
-    isMainThread: false,
+    threadType: ThreadType.ORDINARY,
     trackGroup: SCROLLING_TRACK_GROUP,
     config: {},
   };
@@ -50,7 +51,7 @@ test('add scrolling tracks', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       trackGroup: SCROLLING_TRACK_GROUP,
       config: {},
     });
@@ -60,7 +61,7 @@ test('add scrolling tracks', () => {
       engineId: '2',
       kind: 'cpu',
       name: 'Cpu 2',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       trackGroup: SCROLLING_TRACK_GROUP,
       config: {},
     });
@@ -90,7 +91,7 @@ test('add track to track group', () => {
       engineId: '1',
       kind: 'slices',
       name: 'renderer 1',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       trackGroup: '123-123-123',
       config: {},
     });
@@ -106,14 +107,14 @@ test('reorder tracks', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       config: {},
     });
     StateActions.addTrack(draft, {
       engineId: '2',
       kind: 'cpu',
       name: 'Cpu 2',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       config: {},
     });
   });
@@ -274,7 +275,7 @@ test('open second trace from file', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      threadType: ThreadType.ORDINARY,
       config: {},
     });
   });
