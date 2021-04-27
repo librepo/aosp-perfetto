@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c120e334_b6326bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-27T18:01:10Z",
+      "side": 1,
+      "message": "Some initial thoughts.",
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac11e84_d45efd5c",
+        "filename": "protos/perfetto/metrics/android/panel.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-27T18:01:10Z",
+      "side": 1,
+      "message": "IMO \"panel\" as a metric name is just not descriptive enough. It really feels like only a name which experts would understand easily what it means.\n\nCan we choose a clearer name + also prefix with Android because the implementation of this metric will be quite Android specific I think.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721cc0c4_e5e06a6c",
+        "filename": "protos/perfetto/metrics/android/panel.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-27T18:01:10Z",
+      "side": 1,
+      "message": "Can we add some comments here and below about what each of the fields are representing.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc63564_34bc01ba",
+        "filename": "src/trace_processor/metrics/android/panel.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-27T18:01:10Z",
+      "side": 1,
+      "message": "nit: all strings should use single quotes.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
