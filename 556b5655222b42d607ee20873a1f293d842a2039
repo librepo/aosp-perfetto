@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e650a31f_e0126f25",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-27T10:42:46Z",
+      "side": 1,
+      "message": "either call this Callback, or call the args CbArgs",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "556b5655222b42d607ee20873a1f293d842a2039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
