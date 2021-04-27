@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e4ab7e_815eaa2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "nit: missing one line newline separated summary \"ui: Improve track sorting\" or similar",
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59f5f54_c38a88af",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "nit: these constants could be moved out of the function",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f610ff8_3582fefe",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "I\u0027m bit lost here, is the aim to have\n\n  \u0027MAIN_THREAD\u0027 -\u003e 2\n  \u0027RENDER_THREAD\u0027 -\u003e 1\n  \u0027GPU_COMPLETION\u0027-\u003e 0\n  \u0027ORDINARY\u0027 -\u003e -1\n\n?\n\nIf so it might be better to give the enums specific values (see https://www.typescriptlang.org/docs/handbook/enums.html#numeric-enums) representing their rank here.",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 74
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832251d6_94ef3670",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "It seems possible for this to go wrong in future (if we add a few more ThreadTypes or low priority tracks for example). It might be better to make a rank vector that could then be sorted lexicographically:\n\n  return [hpRank, threadRank, lpRank];\n\nOne nice side effect of that is that you could easily handle string ranks (like the thread name) the same way (e.g. if the rank vector is [1, 2, 3, \"MyThreadName\"] the thread name will naturally break ties. This would avoid the special name logic in sortThreadTracks.",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73e9761_9edd9312",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "nit: This might be a good moment to add a test for track sorting, I thought we had an example already but apparently not...",
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d40ab8_b127424f",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-27T15:52:25Z",
+      "side": 1,
+      "message": "Is GPU completion the name of a thread, I thought it was just one specific counter track that was named that?",
+      "range": {
+        "startLine": 1038,
+        "startChar": 8,
+        "endLine": 1038,
+        "endChar": 41
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
