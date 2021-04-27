@@ -16,6 +16,24 @@
       "message": "Only a high-level pass.\n\nCould I make a cheeky request to split out some of this into separate patches (e.g. move the files in a first patch, then making logic changes in a subsequent one)? It\u0027s a bit tricky to follow what has changed in the moved files.",
       "revId": "9086c22e9e5fa0278487b2da44a63bab251b7ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760eab76_58b5025b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-27T11:41:43Z",
+      "side": 1,
+      "message": "Yeah, I thought about this (sorry about the patch size) — unfortunately, due to dependencies it\u0027s not possible to move it first.\n\nI can try to untangle the dependencies in place and then move things later, but I\u0027m not sure how much it would help, TBH.",
+      "parentUuid": "67d7e01f_5149c6c2",
+      "revId": "9086c22e9e5fa0278487b2da44a63bab251b7ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
