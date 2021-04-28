@@ -22,12 +22,9 @@ namespace perfetto {
 namespace legacy {
 
 template <>
-bool ConvertThreadId(const PerfettoLegacyCurrentThreadId&,
-                     uint64_t*,
-                     int32_t*,
-                     int32_t*) {
-  // No need to override anything for events on to the current thread.
-  return false;
+ThreadTrack ConvertThreadId(const PerfettoLegacyCurrentThreadId&) {
+  // No need to override anything for events on the current thread.
+  return ThreadTrack::None();
 }
 
 }  // namespace legacy

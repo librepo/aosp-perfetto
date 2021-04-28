@@ -146,6 +146,7 @@ struct PERFETTO_EXPORT ThreadTrack : public Track {
   const base::PlatformThreadId tid;
 
   static ThreadTrack Current() { return ThreadTrack(base::GetThreadId()); }
+  static ThreadTrack None() { return ThreadTrack(0); }
 
   // Represents a thread in the current process.
   static ThreadTrack ForThread(base::PlatformThreadId tid_) {
