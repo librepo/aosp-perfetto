@@ -38,8 +38,13 @@
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 #include "src/android_internal/lazy_library_loader.h"    // nogncheck
 #include "src/android_internal/tracing_service_proxy.h"  // nogncheck
-#endif // PERFETTO_ANDROID_BUILD
-#endif // PERFETTO_OS_ANDROID
+#endif  // PERFETTO_ANDROID_BUILD
+#endif  // PERFETTO_OS_ANDROID
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+#include <sys/timerfd.h>
+#endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -1042,7 +1047,7 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
   //      snapshots that showed significant new drift between different clocks.
   //      The latter clock snapshots are sampled periodically and at lifecycle
   //      events.
-  PeriodicSnapshotTask(tracing_session);
+  StartPeriodicSnapshotTask(tracing_session);
 
   // Trigger delayed task if the trace is time limited.
   const uint32_t trace_duration_ms = tracing_session->config.duration_ms();
@@ -1188,6 +1193,10 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
     StopDataSourceInstance(producer, tracing_session, &instance,
                            disable_immediately);
   }
+
+  // If the timerfd task is running, make sure to stop it before we delete
+  // the tracing session object.
+  MaybeStopTimerFdSnapshotTask(tracing_session);
 
   // Either this request is flagged with |disable_immediately| or there are no
   // data sources that are requesting a final handshake. In both cases just mark
@@ -2175,8 +2184,9 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
     buffers_.erase(buffer_id);
   }
   bool notify_traceur = tracing_session->config.notify_traceur();
-  bool is_long_trace = (tracing_session->config.write_into_file() &&
-          tracing_session->config.file_write_period_ms() < kMillisPerDay);
+  bool is_long_trace =
+      (tracing_session->config.write_into_file() &&
+       tracing_session->config.file_write_period_ms() < kMillisPerDay);
   bool seized_for_bugreport = tracing_session->seized_for_bugreport;
   tracing_sessions_.erase(tsid);
   tracing_session = nullptr;
@@ -2650,31 +2660,114 @@ void TracingServiceImpl::UpdateMemoryGuardrail() {
 #endif
 }
 
-void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
-  tracing_session->should_emit_sync_marker = true;
-  tracing_session->should_emit_stats = true;
-  MaybeSnapshotClocksIntoRingBuffer(tracing_session);
-
+void TracingServiceImpl::StartPeriodicSnapshotTask(
+    TracingSession* tracing_session) {
   uint32_t interval_ms =
       tracing_session->config.builtin_data_sources().snapshot_interval_ms();
   if (!interval_ms)
     interval_ms = kDefaultSnapshotsIntervalMs;
 
-  TracingSessionID tsid = tracing_session->id;
+  switch (tracing_session->config.builtin_data_sources().snapshot_clock()) {
+    case TraceConfig::BuiltinDataSource::SNAPSHOT_CLOCK_UNSPECIFIED:
+    case TraceConfig::BuiltinDataSource::SNAPSHOT_CLOCK_NON_SUSPEND_AWARE:
+      PostDelayedSnapshotTask(tracing_session, interval_ms);
+      break;
+    case TraceConfig::BuiltinDataSource::SNAPSHOT_CLOCK_PREFER_SUSPEND_AWARE:
+      TimerFdSnapshotTaskOrFallback(tracing_session, interval_ms);
+      break;
+  }
+}
+
+void TracingServiceImpl::TimerFdSnapshotTaskOrFallback(TracingSession* ts,
+                                                       uint32_t interval_ms) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  base::ScopedFile fd(
+      timerfd_create(CLOCK_BOOTTIME, TFD_CLOEXEC | TFD_NONBLOCK));
+  if (!fd) {
+    PostDelayedSnapshotTask(ts, interval_ms);
+    return;
+  }
+
+  struct itimerspec its;
+  its.it_value.tv_sec = interval_ms / 1000;
+  its.it_value.tv_nsec = (interval_ms % 1000) * 1000 * 1000;
+  its.it_interval.tv_sec = its.it_value.tv_sec;
+  its.it_interval.tv_nsec = its.it_value.tv_nsec;
+
+  int ret = timerfd_settime(fd.get(), 0, &its, nullptr);
+  if (ret == -1) {
+    PostDelayedSnapshotTask(ts, interval_ms);
+    return;
+  }
+  ts->snapshot_timerfd_fd = std::move(fd);
+
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
-  task_runner_->PostDelayedTask(
-      [weak_this, tsid] {
+  TracingSessionID tsid = ts->id;
+  task_runner_->AddFileDescriptorWatch(
+      ts->snapshot_timerfd_fd.get(), [weak_this, tsid, interval_ms]() {
         if (!weak_this)
           return;
-        auto* tracing_session_ptr = weak_this->GetTracingSession(tsid);
-        if (!tracing_session_ptr)
+        auto* tracing_session = weak_this->GetTracingSession(tsid);
+        if (!tracing_session || !tracing_session->snapshot_timerfd_fd)
           return;
-        if (tracing_session_ptr->state != TracingSession::STARTED)
+
+        if (tracing_session->state != TracingSession::STARTED) {
+          weak_this->MaybeStopTimerFdSnapshotTask(tracing_session);
           return;
-        weak_this->PeriodicSnapshotTask(tracing_session_ptr);
+        }
+
+        uint64_t buffer = 0;
+        int snapshot_fd = tracing_session->snapshot_timerfd_fd.get();
+
+        ssize_t err =
+            PERFETTO_EINTR(read(snapshot_fd, &buffer, sizeof(buffer)));
+        if (err != sizeof(buffer) || buffer == 0) {
+          weak_this->MaybeStopTimerFdSnapshotTask(tracing_session);
+          weak_this->PostDelayedSnapshotTask(tracing_session, interval_ms);
+          return;
+        }
+
+        weak_this->PeriodicSnapshotTask(tracing_session);
+      });
+#else
+  PostDelayedSnapshotTask(tracing_session, interval_ms);
+#endif
+}
+
+void TracingServiceImpl::MaybeStopTimerFdSnapshotTask(
+    TracingSession* tracing_session) {
+  base::ScopedFile fd = std::move(tracing_session->snapshot_timerfd_fd);
+  if (!fd)
+    return;
+  task_runner_->RemoveFileDescriptorWatch(fd.get());
+}
+
+void TracingServiceImpl::PostDelayedSnapshotTask(TracingSession* ts,
+                                                 uint32_t interval_ms) {
+  PeriodicSnapshotTask(ts);
+
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  TracingSessionID tsid = ts->id;
+  task_runner_->PostDelayedTask(
+      [weak_this, tsid, interval_ms] {
+        if (!weak_this)
+          return;
+        auto* tracing_session = weak_this->GetTracingSession(tsid);
+        if (!tracing_session)
+          return;
+        if (tracing_session->state != TracingSession::STARTED)
+          return;
+        weak_this->PostDelayedSnapshotTask(tracing_session, interval_ms);
       },
       interval_ms -
           static_cast<uint32_t>(base::GetWallTimeMs().count() % interval_ms));
+}
+
+void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
+  tracing_session->should_emit_sync_marker = true;
+  tracing_session->should_emit_stats = true;
+  MaybeSnapshotClocksIntoRingBuffer(tracing_session);
 }
 
 void TracingServiceImpl::SnapshotLifecyleEvent(TracingSession* tracing_session,
@@ -3743,6 +3836,14 @@ TracingServiceImpl::TracingSession::TracingSession(
   lifecycle_events.emplace_back(
       protos::pbzero::TracingServiceEvent::kAllDataSourcesFlushedFieldNumber,
       64 /* max_size */);
+}
+
+TracingServiceImpl::TracingSession::~TracingSession() {
+  // Make sure that when we delete the TracingSession, we don't have a timer
+  // fd which is active. Because we call AddFileDescriptorWatch with this fd
+  // we need to call RemoveFileDescriptorWatch as well; this is done by
+  // |MaybeStopTimerFdSnapshotTask|.
+  PERFETTO_DCHECK(!snapshot_timerfd_fd);
 }
 
 }  // namespace perfetto
