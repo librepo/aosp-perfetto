@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea95077_0098ac33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T12:34:13Z",
+      "side": 1,
+      "message": "lgtm w/ one question regarding what should happen if we can\u0027t parse installer from package_list but installed_by is specified. ",
+      "revId": "577f16565faf795f5205babc44f95589feb74478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e45d0b_ea0c6c0d",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T12:34:13Z",
+      "side": 1,
+      "message": "what if pkg.installed_by is empty? (Possible being run on a version of Android without the package_list change for example.",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 34
+      },
+      "revId": "577f16565faf795f5205babc44f95589feb74478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

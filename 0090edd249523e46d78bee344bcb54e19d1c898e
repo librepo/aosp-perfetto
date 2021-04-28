@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629a6721_a407825f",
+        "filename": "protos/perfetto/config/profiling/java_hprof_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T12:34:13Z",
+      "side": 1,
+      "message": "only supported on Android \u003e\u003d something + same for all the other places",
+      "revId": "0090edd249523e46d78bee344bcb54e19d1c898e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41117b8c_50f6ee33",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T12:34:13Z",
+      "side": 1,
+      "message": "nit: comment",
+      "revId": "0090edd249523e46d78bee344bcb54e19d1c898e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
