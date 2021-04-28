@@ -53,6 +53,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec09b3a2_5e686bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-28T07:19:06Z",
+      "side": 1,
+      "message": "Folks, before we go too deep into folders and naming... what\u0027s the design goal here?\nI have a rollercoaster of reactions when I look at this CL.\n\nThe main thing that worries me is not related to code at all, but is rather this: where do we draw the line between what happens at tracing time vs offline?\nSo far there has been a quite clear distinction between complexity at trace record time (which we try to keep limited, even though things creep in anyways) and complexity at offline parsing time in trace processor (Where we accepted to take on more complexity).\n\nThis seems to be blurring the line between the two. What\u0027s the next step? What will come after? where do we stop? Do we have a clear plan?\nWhat really worries me is that we are getting to a point where in order to do something quite simple from the end-user viewpoint (print some events into the console) we ended up in a state where we ended up having a super complex machinery to do so:\nFirst do all sort of clever things (interning, mataining maps to intern strings, avoid repeating tids and such) and then we do some even more complicated to undo all that (load descriptor pools in memory to re-stringify everything, un-intern strings, un-dupe common fields).\n\nPeople are scrutinizing the codebase and asking all these questions, which can be summarized as \"why something conceptually simple is so complex and so slow in this project\" (if you are not aware, you should join and follow our discord channel).\n\nThis CL feels to move much more into that direction.\nWe are literally pulling pieces of trace processor in-process, which come with their non-trivial complexity (and binary size) which so far we mainly accepted for offline use cases.\nI would like to see us taking a conscious and well thought decision on what\u0027s the plan here, before reshuffling the codebase.\n\nThis is not just a refactoring, this is a non-significant shift in the way we think about tracing and what happens when. And IMHO we should have a clear view on this before proceeding.\n\n\nP.S: I am not a fan of src/util (what\u0027s the difference with src/base/ , tools/ or src/tracing?). But this is the very last of the problems here. No matter how you name it or where else you move the files, the overall problem holds.",
+      "revId": "9086c22e9e5fa0278487b2da44a63bab251b7ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746367f5_e07e1b68",
