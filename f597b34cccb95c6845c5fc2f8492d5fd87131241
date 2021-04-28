@@ -223,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "205ee8a7_d557c9f3",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-04-28T17:53:00Z",
+      "side": 1,
+      "message": "Sounds good, I went with letting it crash.",
+      "parentUuid": "96659b9f_d7937d90",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7b8e08_64bd7bfc",
