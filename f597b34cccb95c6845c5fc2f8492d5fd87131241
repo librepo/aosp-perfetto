@@ -201,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96659b9f_d7937d90",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T16:20:25Z",
+      "side": 1,
+      "message": "It might be better to not handle the exception and let it crash. Then we can fix the issue in the code (either here or in trace_processor). We forward the crashes via google analytics so we\u0027ll know if its a problem, the issue with console.log is that you\u0027ll only see it if someone else opens devtools for some other reason and bothers to report it. Alternatively if you think there will be a long tail of crashes we could surface the error in the details pane (\"New args display missing due to parser error, please file a bug.\" kind of thing)",
+      "parentUuid": "e10765a8_8f85c427",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "f597b34cccb95c6845c5fc2f8492d5fd87131241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b7b8e08_64bd7bfc",
         "filename": "ui/src/controller/args_parser.ts",
         "patchSetId": 11

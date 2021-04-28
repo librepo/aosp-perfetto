@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5274168d_6ede258f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T16:20:25Z",
+      "side": 1,
+      "message": "lgtm w/ comment about the crashing",
+      "revId": "dc331d005e1bc86357f59b6b2821ec354a90ac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5345d888_6c8f7c07",
+        "filename": "ui/src/controller/args_parser.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-28T16:20:25Z",
+      "side": 1,
+      "message": "nit: sequence",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "dc331d005e1bc86357f59b6b2821ec354a90ac5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
