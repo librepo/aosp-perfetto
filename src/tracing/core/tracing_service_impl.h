@@ -374,6 +374,8 @@ class TracingServiceImpl : public TracingService {
     };
 
     TracingSession(TracingSessionID, ConsumerEndpointImpl*, const TraceConfig&);
+    TracingSession(TracingSession&&);
+    ~TracingSession();
 
     size_t num_buffers() const { return buffers_index.size(); }
 
@@ -564,6 +566,10 @@ class TracingServiceImpl : public TracingService {
     // when the tracing session ends and the data has been saved into the file.
     std::function<void()> on_disable_callback_for_bugreport;
     bool seized_for_bugreport = false;
+
+    // Set when a timerfd is used for periodic snapshots of service-events. Must
+    // be cleared using |MaybeStopTimerFdSnapshotTask| before it is destroyed.
+    base::ScopedFile snapshot_timerfd_fd;
   };
 
   TracingServiceImpl(const TracingServiceImpl&) = delete;
@@ -596,6 +602,10 @@ class TracingServiceImpl : public TracingService {
                               TracingSession*,
                               DataSourceInstance*,
                               bool disable_immediately);
+  void StartPeriodicSnapshotTask(TracingSession*);
+  void TimerFdSnapshotTaskOrFallback(TracingSession*, uint32_t interval_ms);
+  void MaybeStopTimerFdSnapshotTask(TracingSession*);
+  void PostDelayedSnapshotTask(TracingSession*, uint32_t interval_ms);
   void PeriodicSnapshotTask(TracingSession*);
   void MaybeSnapshotClocksIntoRingBuffer(TracingSession*);
   bool SnapshotClocks(TracingSession::ClockSnapshotData*);
@@ -661,7 +671,7 @@ class TracingServiceImpl : public TracingService {
 
   bool smb_scraping_enabled_ = false;
   bool lockdown_mode_ = false;
-  uint32_t min_write_period_ms_ = 100;  // Overridable for testing.
+  uint32_t min_write_period_ms_ = 100;       // Overridable for testing.
   int64_t trigger_window_ns_ = kOneDayInNs;  // Overridable for testing.
 
   std::minstd_rand trigger_probability_rand_;

@@ -1505,6 +1505,33 @@ message TraceConfig {
     // only keeps track of the first and the most recent snapshot until
     // ReadBuffers() is called.
     optional uint32 snapshot_interval_ms = 6;
+
+    enum SnapshotClock {
+      // Chooses the clock to snapshot events in an implementation specific
+      // manner.
+      // In Android S, the clock used was the same as if
+      // |SNAPSHOT_CLOCK_NON_SUSPEND_AWARE| was chosen.
+      SNAPSHOT_CLOCK_UNSPECIFIED = 0;
+
+      // Chooses a clock to snapshot events which does |not| count time in
+      // suspend. This means the any time spent in suspend will be excluded
+      // for the sake of snapshotting.
+      SNAPSHOT_CLOCK_NON_SUSPEND_AWARE = 1;
+
+      // Preferably chooses a clock snapshots events counting time in suspend.
+      // This means, if a snapshot *should* have happened during suspend, it
+      // will happen immediately after the device resumes.
+      //
+      // Choosing a clock like this is done on best-effort basis; not all
+      // platforms (e.g. Windows) expose a clock which can be used for periodic
+      // tasks counting suspend. If such a clock is not available, the service
+      // falls back to the best-available alternative.
+      SNAPSHOT_CLOCK_PREFER_SUSPEND_AWARE = 2;
+    }
+    // Enum which specifies the clock type which will be used to periodically
+    // snapshot service-emitted events.
+    // This field was introduced in Android S.
+    optional SnapshotClock snapshot_clock = 7;
   }
   optional BuiltinDataSource builtin_data_sources = 20;
 
