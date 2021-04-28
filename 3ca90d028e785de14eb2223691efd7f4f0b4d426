@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8146851a_2375086d",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-28T08:36:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "09445502_e36b1fc6",
+      "range": {
+        "startLine": 369,
+        "startChar": 16,
+        "endLine": 369,
+        "endChar": 30
+      },
+      "revId": "3ca90d028e785de14eb2223691efd7f4f0b4d426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61c391a_5e00c830",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-27T11:34:56Z",
       "side": 1,
       "message": "nit: Nice 😊 However we tend to try to stick with the more basic for loops where possible, e.g something like:\n\n for (const key in config) { // or: for (const key of Object.keys(config))\n    if (typeof (config[key]) !\u003d\u003d \u0027boolean\u0027 || config[key] \u003d\u003d\u003d false ||\n          fieldsNotGeneratingTrace.has(key)) {\n      return false;\n    }\n  }\n  return true;\n\nit\u0027s more familiar to read for the people coming from C++ and easier for v8 to optimise (not that that matters a huge deal in this case)",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 5
+      },
+      "revId": "3ca90d028e785de14eb2223691efd7f4f0b4d426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa0cbb1_1720a9a3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-28T08:36:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61c391a_5e00c830",
       "range": {
         "startLine": 371,
         "startChar": 0,
