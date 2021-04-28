@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d11b7c9_4584a16e",
+        "filename": "protos/perfetto/metrics/android/panel.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-04-28T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2e03928_1c7dc623",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "721cc0c4_e5e06a6c",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "559a3c2b_bc8a255b",
+        "filename": "protos/perfetto/metrics/android/panel.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-04-28T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "721cc0c4_e5e06a6c",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccc63564_34bc01ba",
@@ -125,6 +173,30 @@
       "writtenOn": "2021-04-27T18:01:10Z",
       "side": 1,
       "message": "nit: all strings should use single quotes.",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd730921_98365e3b",
+        "filename": "src/trace_processor/metrics/android/panel.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-04-28T12:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccc63564_34bc01ba",
       "range": {
         "startLine": 26,
         "startChar": 16,
