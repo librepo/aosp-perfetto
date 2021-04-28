@@ -16,6 +16,23 @@
       "message": "ptal thanks!",
       "revId": "954576f49ea8c48c5d8e09345725e8961ef8cc19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8153cc_c7457f8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-28T15:20:36Z",
+      "side": 1,
+      "message": "This is fine for now given the timeline, but overall I feel the right thing to do (later) is: Make uuid_ a base::Uuid object.\n\nRight now we seem to start form UUID, then converting into a string, then converting back to a UUID (both here and in LogUploadEvent). \nAlso note that UUID(const string\u0026) will check if the string is empty  (or has any length !\u003d 16).\nSo maybe conservatively here this should be wrapped in a \"if uuid_.size() \u003d\u003d 16\" or at least !empty()?\nOTherwise this will crash if we ever end up in a situation where the uuid is not set.",
+      "revId": "954576f49ea8c48c5d8e09345725e8961ef8cc19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
