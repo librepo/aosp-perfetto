@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd22c65_ce57057a",
+        "filename": "protos/perfetto/config/profiling/java_hprof_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-28T12:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "629a6721_a407825f",
+      "revId": "0090edd249523e46d78bee344bcb54e19d1c898e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41117b8c_50f6ee33",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-28T12:34:13Z",
       "side": 1,
       "message": "nit: comment",
+      "revId": "0090edd249523e46d78bee344bcb54e19d1c898e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a20d6212_fa5830b1",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-28T12:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41117b8c_50f6ee33",
       "revId": "0090edd249523e46d78bee344bcb54e19d1c898e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
