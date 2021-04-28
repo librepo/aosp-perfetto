@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "063e83b9_834e2063",
+        "filename": "protos/perfetto/metrics/android/panel.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1359706
+      },
+      "writtenOn": "2021-04-28T12:23:44Z",
+      "side": 1,
+      "message": "maybe we could move it to display metric?",
+      "parentUuid": "3ac11e84_d45efd5c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "4d4a3e782ec358341dfd9d2cce99a40cce079030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "721cc0c4_e5e06a6c",
         "filename": "protos/perfetto/metrics/android/panel.proto",
         "patchSetId": 1
