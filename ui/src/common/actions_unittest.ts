@@ -14,27 +14,57 @@
 
 import {produce} from 'immer';
 
+import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
+import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
+import {
+  PROCESS_SCHEDULING_TRACK_KIND
+} from '../tracks/process_scheduling/common';
+
 import {StateActions} from './actions';
 import {
   createEmptyState,
   SCROLLING_TRACK_GROUP,
   State,
   TraceUrlSource,
+  TrackGroupState,
+  TrackKindPriority,
   TrackState,
 } from './state';
 
-function fakeTrack(state: State, id: string): TrackState {
+function fakeTrack(state: State, args: {
+  id: string,
+  kind?: string,
+  trackGroup?: string,
+  trackKindPriority?: TrackKindPriority,
+  name?: string
+}): TrackState {
   const track: TrackState = {
-    id,
+    id: args.id,
     engineId: '1',
-    kind: 'SOME_TRACK_KIND',
-    name: 'A track',
-    isMainThread: false,
-    trackGroup: SCROLLING_TRACK_GROUP,
+    kind: args.kind !== undefined ? args.kind : 'SOME_TRACK_KIND',
+    name: args.name !== undefined ? args.name : 'A track',
+    trackKindPriority: args.trackKindPriority !== undefined ?
+        args.trackKindPriority :
+        TrackKindPriority.ORDINARY,
+    trackGroup: args.trackGroup !== undefined ? args.trackGroup :
+                                                SCROLLING_TRACK_GROUP,
     config: {},
   };
-  state.tracks[id] = track;
+  state.tracks[args.id] = track;
   return track;
+}
+
+function fakeTrackGroup(
+    state: State, args: {id: string, tracks?: string[]}): TrackGroupState {
+  const trackGroup: TrackGroupState = {
+    name: 'A group',
+    id: args.id,
+    engineId: '0',
+    collapsed: false,
+    tracks: args.tracks !== undefined ? args.tracks : []
+  };
+  state.trackGroups[args.id] = trackGroup;
+  return trackGroup;
 }
 
 test('navigate', () => {
@@ -50,7 +80,7 @@ test('add scrolling tracks', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       trackGroup: SCROLLING_TRACK_GROUP,
       config: {},
     });
@@ -60,7 +90,7 @@ test('add scrolling tracks', () => {
       engineId: '2',
       kind: 'cpu',
       name: 'Cpu 2',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       trackGroup: SCROLLING_TRACK_GROUP,
       config: {},
     });
@@ -72,7 +102,7 @@ test('add scrolling tracks', () => {
 
 test('add track to track group', () => {
   const state = createEmptyState();
-  fakeTrack(state, 's');
+  fakeTrack(state, {id: 's'});
 
   const afterGroup = produce(state, draft => {
     StateActions.addTrackGroup(draft, {
@@ -90,7 +120,7 @@ test('add track to track group', () => {
       engineId: '1',
       kind: 'slices',
       name: 'renderer 1',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       trackGroup: '123-123-123',
       config: {},
     });
@@ -106,14 +136,14 @@ test('reorder tracks', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       config: {},
     });
     StateActions.addTrack(draft, {
       engineId: '2',
       kind: 'cpu',
       name: 'Cpu 2',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       config: {},
     });
   });
@@ -135,9 +165,9 @@ test('reorder tracks', () => {
 
 test('reorder pinned to scrolling', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a', 'b'];
   state.scrollingTracks = ['c'];
 
@@ -155,9 +185,9 @@ test('reorder pinned to scrolling', () => {
 
 test('reorder scrolling to pinned', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a'];
   state.scrollingTracks = ['b', 'c'];
 
@@ -175,9 +205,9 @@ test('reorder scrolling to pinned', () => {
 
 test('reorder clamp bottom', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a', 'b'];
   state.scrollingTracks = ['c'];
 
@@ -193,9 +223,9 @@ test('reorder clamp bottom', () => {
 
 test('reorder clamp top', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a'];
   state.scrollingTracks = ['b', 'c'];
 
@@ -211,9 +241,9 @@ test('reorder clamp top', () => {
 
 test('pin', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a'];
   state.scrollingTracks = ['b', 'c'];
 
@@ -228,9 +258,9 @@ test('pin', () => {
 
 test('unpin', () => {
   const state = createEmptyState();
-  fakeTrack(state, 'a');
-  fakeTrack(state, 'b');
-  fakeTrack(state, 'c');
+  fakeTrack(state, {id: 'a'});
+  fakeTrack(state, {id: 'b'});
+  fakeTrack(state, {id: 'c'});
   state.pinnedTracks = ['a', 'b'];
   state.scrollingTracks = ['c'];
 
@@ -274,7 +304,7 @@ test('open second trace from file', () => {
       engineId: '1',
       kind: 'cpu',
       name: 'Cpu 1',
-      isMainThread: false,
+      trackKindPriority: TrackKindPriority.ORDINARY,
       config: {},
     });
   });
@@ -313,4 +343,59 @@ test('setEngineReady', () => {
         draft, {engineId: '100', ready: true, mode: 'WASM'});
   });
   expect(after.engines['100'].ready).toBe(true);
+});
+
+test('sortTracksByPriority', () => {
+  const state = createEmptyState();
+  fakeTrackGroup(state, {id: 'g', tracks: ['b', 'a']});
+  fakeTrack(state, {id: 'b', kind: HEAP_PROFILE_TRACK_KIND, trackGroup: 'g'});
+  fakeTrack(
+      state, {id: 'a', kind: PROCESS_SCHEDULING_TRACK_KIND, trackGroup: 'g'});
+  const after = produce(state, draft => {
+    StateActions.sortThreadTracks(draft, {});
+  });
+  // High Priority tracks should be sorted before Low Priority tracks:
+  expect(after.trackGroups['g'].tracks).toEqual(['a', 'b']);
+});
+
+
+test('sortTracksByPriorityAndKindAndName', () => {
+  const state = createEmptyState();
+  fakeTrackGroup(state, {id: 'g', tracks: ['g', 'f', 'b', 'e', 'a', 'd', 'c']});
+  fakeTrack(
+      state, {id: 'a', kind: PROCESS_SCHEDULING_TRACK_KIND, trackGroup: 'g'});
+  fakeTrack(state, {
+    id: 'b',
+    kind: SLICE_TRACK_KIND,
+    trackGroup: 'g',
+    trackKindPriority: TrackKindPriority.MAIN_THREAD
+  });
+  fakeTrack(state, {
+    id: 'c',
+    kind: SLICE_TRACK_KIND,
+    trackGroup: 'g',
+    trackKindPriority: TrackKindPriority.RENDER_THREAD
+  });
+  fakeTrack(state, {
+    id: 'd',
+    kind: SLICE_TRACK_KIND,
+    trackGroup: 'g',
+    trackKindPriority: TrackKindPriority.GPU_COMPLETION
+  });
+  fakeTrack(state, {id: 'e', kind: HEAP_PROFILE_TRACK_KIND, trackGroup: 'g'});
+  fakeTrack(
+      state, {id: 'f', kind: SLICE_TRACK_KIND, trackGroup: 'g', name: 'T2'});
+  fakeTrack(
+      state, {id: 'g', kind: SLICE_TRACK_KIND, trackGroup: 'g', name: 'T10'});
+
+  const after = produce(state, draft => {
+    StateActions.sortThreadTracks(draft, {});
+  });
+  // The order should be determined by:
+  // 1.High priority
+  // 2.Non ordinary track kinds
+  // 3.Low priority
+  // 4.Collated name string (ie. 'T2' will be before 'T10')
+  expect(after.trackGroups['g'].tracks)
+      .toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g']);
 });
