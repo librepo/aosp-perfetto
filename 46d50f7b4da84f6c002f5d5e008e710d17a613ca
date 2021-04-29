@@ -232,6 +232,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "979d9fce_173e0835",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-29T09:20:42Z",
+      "side": 1,
+      "message": "I saw this for the first time only now. Does this mean that for every trackevent packet in the trace you first stringify every field using the descriptor and then run N string comparisons (for each packet / field)?",
+      "range": {
+        "startLine": 1530,
+        "startChar": 7,
+        "endLine": 1530,
+        "endChar": 39
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c287084_16e3bd7d",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
