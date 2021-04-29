@@ -74,6 +74,7 @@ class Generator {
       std::string name;
       std::string type;                // "uint32", "string", "message"
       Message* nested_type = nullptr;  // Only when type == "message".
+      bool is_simple() const { return nested_type == nullptr; }
     };
     std::string full_name;  // e.g., "perfetto.protos.Foo.Bar";
     std::map<uint32_t /*field_id*/, Field> fields;
@@ -185,6 +186,7 @@ void Generator::Dedupe() {
 
 // Generate the proto-encoded bytes for the filter.
 std::string Generator::Serialize() {
+  using ProtoFilter = protozero::pbzero::ProtoFilter;
   protozero::HeapBuffered<protozero::pbzero::ProtoFilter> filter;
 
   // Assign indexes to descriptors, simply by counting them in order;
@@ -192,38 +194,43 @@ std::string Generator::Serialize() {
   for (auto& descr : descriptors_)
     descr_to_idx[&descr] = static_cast<uint32_t>(descr_to_idx.size());
 
+  protozero::PackedVarInt words;
   for (auto& descr : descriptors_) {
-    auto* msg = filter->add_messages();
-
-    // Translate the (ordered) list of fields into ranges.
-    protozero::PackedVarInt ranges;
     for (auto it = descr.fields.begin(); it != descr.fields.end();) {
-      uint32_t range_start = it->first;
-      ranges.Append(range_start);
-      for (uint32_t range_end = range_start;; range_end = it->first) {
+      uint32_t field_id = it->first;
+      const Message::Field& field = it->second;
+      if (field.nested_type) {
+        words.Append(field_id << 3 | ProtoFilter::FILTER_OPCODE_NESTED_FIELD);
+        // Append the index of the target submessage.
+        PERFETTO_CHECK(descr_to_idx.count(field.nested_type));
+        words.Append(descr_to_idx[field.nested_type]);
         ++it;
-        if (it == descr.fields.end() || it->first != range_end + 1) {
-          ranges.Append(1 + range_end - range_start);
-          break;
-        }
-      }
-    }
-    msg->set_field_ranges(ranges);
-
-    // Write the map of field id -> target index in the root proto array.
-    protozero::PackedVarInt nested_indexes;
-    for (const auto& kv : descr.fields) {
-      const uint32_t field_id = kv.first;
-      Message* target = kv.second.nested_type;
-      if (!target)
         continue;
-      nested_indexes.Append(field_id);
-      PERFETTO_CHECK(descr_to_idx.count(target));
-      nested_indexes.Append(descr_to_idx[target]);
-    }
-    msg->set_nested_fields(nested_indexes);
-  }
-
+      }
+      // Simple field. Lookahead to see if we have a range of contiguous simple
+      // fields.
+      for (uint32_t range_len = 1;; ++range_len) {
+        ++it;
+        if (it != descr.fields.end() && it->first == field_id + range_len &&
+            it->second.is_simple()) {
+          continue;
+        }
+        // At this point it points to either the end() of the vector or a
+        // non-contiguous or non-simple field (which will be picked up by the
+        // next iteration).
+        if (range_len == 1) {
+          words.Append(field_id << 3 | ProtoFilter::FILTER_OPCODE_SIMPLE_FIELD);
+        } else {
+          words.Append(field_id << 3 |
+                       ProtoFilter::FILTER_OPCODE_SIMPLE_FIELD_RANGE);
+          words.Append(range_len);
+        }
+        break;
+      }  // for (range_len)
+    }    // for (descr.fields)
+    words.Append(ProtoFilter::FILTER_OPCODE_END_OF_MESSAGE);
+  }  // for (descriptors)
+  filter->set_bitstream(words);
   return filter.SerializeAsString();
 }
 
