@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "77cbfaea5ed5581dde2277f98234108844e74043",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555f42ac_725cb80a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-04-29T12:52:33Z",
+      "side": 1,
+      "message": "i think you forgot the decl + def of this",
+      "range": {
+        "startLine": 930,
+        "startChar": 9,
+        "endLine": 930,
+        "endChar": 30
+      },
+      "revId": "77cbfaea5ed5581dde2277f98234108844e74043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
