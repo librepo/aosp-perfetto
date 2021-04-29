@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759d9f65_5fb1be4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-29T18:33:14Z",
+      "side": 1,
+      "message": "Passing to Hector to reduce the number of CLs Primiano has to review (I\u0027ve sent a lot to him :D)",
+      "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
