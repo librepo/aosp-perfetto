@@ -634,6 +634,10 @@ class TracingServiceImpl : public TracingService {
                             const std::string& trigger_name);
   size_t PurgeExpiredAndCountTriggerInWindow(int64_t now_ns,
                                              uint64_t trigger_name_hash);
+  base::Optional<PerfettoTriggerAtom> CheckIfTriggerHitsLimits(
+      const TraceConfig::TriggerConfig::Trigger&,
+      size_t trigger_count_in_window);
+  bool CheckIfCanActivateSessionWithTrigger(TracingSession*);
 
   base::TaskRunner* const task_runner_;
   std::unique_ptr<SharedMemory::Factory> shm_factory_;
