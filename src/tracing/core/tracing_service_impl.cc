@@ -1195,6 +1195,10 @@ void TracingServiceImpl::DisableTracing(TracingSessionID tsid,
                            disable_immediately);
   }
 
+  // If the timerfd task is running, we can release the task here instead of
+  // waiting until FreeBuffers.
+  tracing_session->snapshot_scoped_timerfd.reset();
+
   // Either this request is flagged with |disable_immediately| or there are no
   // data sources that are requesting a final handshake. In both cases just mark
   // the session as disabled immediately, notify the consumer and flush the
@@ -2663,7 +2667,71 @@ void TracingServiceImpl::StartPeriodicSnapshotTask(
       tracing_session->config.builtin_data_sources().snapshot_interval_ms();
   if (!interval_ms)
     interval_ms = kDefaultSnapshotsIntervalMs;
+
+  if (tracing_session->config.builtin_data_sources()
+          .prefer_suspend_clock_for_snapshot()) {
+    TimerFdSnapshotTaskOrFallback(tracing_session, interval_ms);
+  } else {
+    PostDelayedSnapshotTask(tracing_session, interval_ms);
+  }
+}
+
+void TracingServiceImpl::TimerFdSnapshotTaskOrFallback(TracingSession* ts,
+                                                       uint32_t interval_ms) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  base::ScopedFile fd(
+      timerfd_create(CLOCK_BOOTTIME, TFD_CLOEXEC | TFD_NONBLOCK));
+  if (!fd) {
+    PostDelayedSnapshotTask(ts, interval_ms);
+    return;
+  }
+
+  struct itimerspec its;
+  its.it_value.tv_sec = interval_ms / 1000;
+  its.it_value.tv_nsec = (interval_ms % 1000) * 1000 * 1000;
+  its.it_interval.tv_sec = its.it_value.tv_sec;
+  its.it_interval.tv_nsec = its.it_value.tv_nsec;
+
+  int ret = timerfd_settime(fd.get(), 0, &its, nullptr);
+  if (ret == -1) {
+    PostDelayedSnapshotTask(ts, interval_ms);
+    return;
+  }
+
+  auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  TracingSessionID tsid = ts->id;
+  ts->snapshot_scoped_timerfd = ScopedTimerFd(weak_this, std::move(fd));
+
+  task_runner_->AddFileDescriptorWatch(
+      ts->snapshot_scoped_timerfd.fd.get(), [weak_this, tsid, interval_ms]() {
+        if (!weak_this)
+          return;
+        auto* tracing_session = weak_this->GetTracingSession(tsid);
+        if (!tracing_session || !tracing_session->snapshot_scoped_timerfd.fd)
+          return;
+
+        if (tracing_session->state != TracingSession::STARTED) {
+          tracing_session->snapshot_scoped_timerfd.reset();
+          return;
+        }
+
+        uint64_t buffer = 0;
+        int snapshot_fd = tracing_session->snapshot_scoped_timerfd.fd.get();
+
+        ssize_t err =
+            PERFETTO_EINTR(read(snapshot_fd, &buffer, sizeof(buffer)));
+        if (err != sizeof(buffer) || buffer == 0) {
+          tracing_session->snapshot_scoped_timerfd.reset();
+          weak_this->PostDelayedSnapshotTask(tracing_session, interval_ms);
+          return;
+        }
+
+        weak_this->PeriodicSnapshotTask(tracing_session);
+      });
+#else
   PostDelayedSnapshotTask(tracing_session, interval_ms);
+#endif
 }
 
 void TracingServiceImpl::PostDelayedSnapshotTask(TracingSession* ts,
@@ -3759,6 +3827,30 @@ TracingServiceImpl::TracingSession::TracingSession(
   lifecycle_events.emplace_back(
       protos::pbzero::TracingServiceEvent::kAllDataSourcesFlushedFieldNumber,
       64 /* max_size */);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+// TracingServiceImpl::ScopedTimerFd implementation
+////////////////////////////////////////////////////////////////////////////////
+
+TracingServiceImpl::ScopedTimerFd::ScopedTimerFd() = default;
+TracingServiceImpl::ScopedTimerFd::ScopedTimerFd(
+    base::WeakPtr<TracingServiceImpl> _ts,
+    base::ScopedFile _fd)
+    : weak_tracing_service(std::move(_ts)), fd(std::move(_fd)) {}
+TracingServiceImpl::ScopedTimerFd::~ScopedTimerFd() {
+  if (weak_tracing_service && fd) {
+    weak_tracing_service->task_runner_->RemoveFileDescriptorWatch(fd.get());
+  }
+}
+
+TracingServiceImpl::ScopedTimerFd::ScopedTimerFd(ScopedTimerFd&& other) =
+    default;
+TracingServiceImpl::ScopedTimerFd& TracingServiceImpl::ScopedTimerFd::operator=(
+    ScopedTimerFd&&) = default;
+
+void TracingServiceImpl::ScopedTimerFd::reset() {
+  *this = ScopedTimerFd();
 }
 
 }  // namespace perfetto

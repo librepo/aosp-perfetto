@@ -363,6 +363,20 @@ class TracingServiceImpl : public TracingService {
     explicit PendingFlush(decltype(callback) cb) : callback(std::move(cb)) {}
   };
 
+  struct ScopedTimerFd {
+    ScopedTimerFd();
+    ScopedTimerFd(base::WeakPtr<TracingServiceImpl>, base::ScopedFile);
+    ~ScopedTimerFd();
+
+    ScopedTimerFd(ScopedTimerFd&&);
+    ScopedTimerFd& operator=(ScopedTimerFd&&);
+
+    void reset();
+
+    base::WeakPtr<TracingServiceImpl> weak_tracing_service;
+    base::ScopedFile fd;
+  };
+
   // Holds the state of a tracing session. A tracing session is uniquely bound
   // a specific Consumer. Each Consumer can own one or more sessions.
   struct TracingSession {
@@ -564,6 +578,9 @@ class TracingServiceImpl : public TracingService {
     // when the tracing session ends and the data has been saved into the file.
     std::function<void()> on_disable_callback_for_bugreport;
     bool seized_for_bugreport = false;
+
+    // Set when a timerfd is used for periodic snapshots of service-events.
+    ScopedTimerFd snapshot_scoped_timerfd;
   };
 
   TracingServiceImpl(const TracingServiceImpl&) = delete;
@@ -597,6 +614,7 @@ class TracingServiceImpl : public TracingService {
                               DataSourceInstance*,
                               bool disable_immediately);
   void StartPeriodicSnapshotTask(TracingSession*);
+  void TimerFdSnapshotTaskOrFallback(TracingSession*, uint32_t interval_ms);
   void PostDelayedSnapshotTask(TracingSession*, uint32_t interval_ms);
   void PeriodicSnapshotTask(TracingSession*);
   void MaybeSnapshotClocksIntoRingBuffer(TracingSession*);
