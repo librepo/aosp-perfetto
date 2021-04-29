@@ -1352,7 +1352,7 @@ void TracingServiceImpl::ActivateTriggers(
     size_t count_in_window =
         PurgeExpiredAndCountTriggerInWindow(now_ns, trigger_name_hash);
 
-    bool trigger_applied = false;
+    bool trigger_activated_some_session = false;
     for (auto& id_and_tracing_session : tracing_sessions_) {
       auto& tracing_session = id_and_tracing_session.second;
       TracingSessionID tsid = id_and_tracing_session.first;
@@ -1376,45 +1376,40 @@ void TracingServiceImpl::ActivateTriggers(
         continue;
       }
 
-      // Use a random number between 0 and 1 to check if we should allow this
-      // trigger through or not.
-      double trigger_rnd =
-          trigger_rnd_override_for_testing_ > 0
-              ? trigger_rnd_override_for_testing_
-              : trigger_probability_dist_(trigger_probability_rand_);
-      PERFETTO_DCHECK(trigger_rnd >= 0 && trigger_rnd < 1);
-      if (trigger_rnd < iter->skip_probability()) {
-        MaybeLogTriggerEvent(tracing_session.config,
-                             PerfettoTriggerAtom::kTracedLimitProbability,
+      auto hit_trigger_limit = CheckIfTriggerHitsLimits(*iter, count_in_window);
+      bool can_activate_session =
+          CheckIfCanActivateSessionWithTrigger(&tracing_session);
+
+      // If we didn't hit a limit, add the trigger to the list of received ones
+      // regardless of whether we can activate this session or not.
+      if (!hit_trigger_limit) {
+        tracing_session.received_triggers.push_back(
+            {static_cast<uint64_t>(now_ns), iter->name(), producer->name_,
+             producer->uid_});
+      }
+
+      // If we cannot activate this session, exit before we log anything about
+      // hitting limits.
+      if (!can_activate_session)
+        continue;
+
+      // If we hit a limit, we know at this point this session could have been
+      // activated by this trigger but isn't purely because of the limit; log
+      // this fact.
+      if (hit_trigger_limit) {
+        PERFETTO_DCHECK(can_activate_session);
+        MaybeLogTriggerEvent(tracing_session.config, *hit_trigger_limit,
                              trigger_name);
         continue;
       }
 
-      // If we already triggered more times than the limit, silently ignore
-      // this trigger.
-      if (iter->max_per_24_h() > 0 && count_in_window >= iter->max_per_24_h()) {
-        MaybeLogTriggerEvent(tracing_session.config,
-                             PerfettoTriggerAtom::kTracedLimitMaxPer24h,
-                             trigger_name);
-        continue;
-      }
-      trigger_applied = true;
+      // At this point, we know this trigger will activate this session so keep
+      // a record of this so this trigger is added to the global history.
+      trigger_activated_some_session = true;
 
-      const bool triggers_already_received =
-          !tracing_session.received_triggers.empty();
-      tracing_session.received_triggers.push_back(
-          {static_cast<uint64_t>(now_ns), iter->name(), producer->name_,
-           producer->uid_});
       auto weak_this = weak_ptr_factory_.GetWeakPtr();
       switch (tracing_session.config.trigger_config().trigger_mode()) {
         case TraceConfig::TriggerConfig::START_TRACING:
-          // If the session has already been triggered and moved past
-          // CONFIGURED then we don't need to repeat StartTracing. This would
-          // work fine (StartTracing would return false) but would add error
-          // logs.
-          if (tracing_session.state != TracingSession::CONFIGURED)
-            break;
-
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
                         " with duration of %" PRIu32 "ms.",
                         iter->name().c_str(), tsid, iter->stop_delay_ms());
@@ -1429,13 +1424,6 @@ void TracingServiceImpl::ActivateTriggers(
           StartTracing(tsid);
           break;
         case TraceConfig::TriggerConfig::STOP_TRACING:
-          // Only stop the trace once to avoid confusing log messages. I.E.
-          // when we've already hit the first trigger we've already Posted the
-          // task to FlushAndDisable. So all future triggers will just break
-          // out.
-          if (triggers_already_received)
-            break;
-
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
                         " with duration of %" PRIu32 "ms.",
                         iter->name().c_str(), tsid, iter->stop_delay_ms());
@@ -1458,15 +1446,56 @@ void TracingServiceImpl::ActivateTriggers(
               iter->stop_delay_ms());
           break;
         case TraceConfig::TriggerConfig::UNSPECIFIED:
-          PERFETTO_ELOG("Trigger activated but trigger mode unspecified.");
           break;
       }
     }  // for (.. : tracing_sessions_)
 
-    if (trigger_applied) {
+    if (trigger_activated_some_session) {
       trigger_history_.emplace_back(TriggerHistory{now_ns, trigger_name_hash});
     }
   }
+}
+
+base::Optional<PerfettoTriggerAtom>
+TracingServiceImpl::CheckIfTriggerHitsLimits(
+    const TraceConfig::TriggerConfig::Trigger& config,
+    size_t trigger_count_in_window) {
+  // Use a random number between 0 and 1 to check if we should allow this
+  // trigger through or not.
+  double trigger_rnd =
+      trigger_rnd_override_for_testing_ > 0
+          ? trigger_rnd_override_for_testing_
+          : trigger_probability_dist_(trigger_probability_rand_);
+  PERFETTO_DCHECK(trigger_rnd >= 0 && trigger_rnd < 1);
+  if (trigger_rnd < config.skip_probability()) {
+    return base::make_optional(PerfettoTriggerAtom::kTracedLimitProbability);
+  }
+
+  // If we already triggered more times than the limit, silently ignore
+  // this trigger.
+  if (config.max_per_24_h() > 0 &&
+      trigger_count_in_window >= config.max_per_24_h()) {
+    return base::make_optional(PerfettoTriggerAtom::kTracedLimitMaxPer24h);
+  }
+  return base::nullopt;
+}
+
+bool TracingServiceImpl::CheckIfCanActivateSessionWithTrigger(
+    TracingSession* tracing_session) {
+  switch (tracing_session->config.trigger_config().trigger_mode()) {
+    case TraceConfig::TriggerConfig::START_TRACING:
+      // If the session has already been triggered and moved past
+      // CONFIGURED then we don't need to repeat activation.
+      return tracing_session->state == TracingSession::CONFIGURED;
+    case TraceConfig::TriggerConfig::STOP_TRACING:
+      // If the session received a trigger in the past, it would have
+      // already been told to stop so don't stop again.
+      return tracing_session->received_triggers.empty();
+    case TraceConfig::TriggerConfig::UNSPECIFIED:
+      PERFETTO_ELOG("Trigger activated but trigger mode unspecified.");
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
 }
 
 // Always invoked kDataSourceStopTimeoutMs after DisableTracing(). In nominal
