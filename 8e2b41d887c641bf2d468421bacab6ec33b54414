@@ -22,6 +22,30 @@
       },
       "revId": "8e2b41d887c641bf2d468421bacab6ec33b54414",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d6ca92_2dcfc5d7",
+        "filename": "ui/src/frontend/topbar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T10:53:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53c337b9_f394649c",
+      "range": {
+        "startLine": 253,
+        "startChar": 3,
+        "endLine": 256,
+        "endChar": 79
+      },
+      "revId": "8e2b41d887c641bf2d468421bacab6ec33b54414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
