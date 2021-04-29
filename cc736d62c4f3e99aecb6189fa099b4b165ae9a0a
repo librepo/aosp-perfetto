@@ -16,6 +16,46 @@
       "message": "+Sami FYI",
       "revId": "cc736d62c4f3e99aecb6189fa099b4b165ae9a0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bfa659_17cebcde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-29T15:07:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cc736d62c4f3e99aecb6189fa099b4b165ae9a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba87616_b24626b7",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-29T15:07:13Z",
+      "side": 1,
+      "message": "Do we also need a second cast to uint64_t for 32-bit? I think this might work thanks to automatic widening, but it might be good to be explicit.",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 33
+      },
+      "revId": "cc736d62c4f3e99aecb6189fa099b4b165ae9a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
