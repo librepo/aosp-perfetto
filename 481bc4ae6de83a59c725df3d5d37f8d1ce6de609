@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9845d8_5464d1e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T09:09:24Z",
+      "side": 1,
+      "message": "Btw, in chrome we only write a \"minimal\" descriptor for these threads (i.e. we only set pid/tid/parent_uuid, no thread name/type fields) [1].\n\nI guess writing the full descriptor won\u0027t hurt too badly, since this should happen relatively rarely. Just wanted to mention it 😊\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;l\u003d347?q\u003dset_track_descriptor%20-f:out%2F",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "481bc4ae6de83a59c725df3d5d37f8d1ce6de609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f9204517_2cc247ab",
