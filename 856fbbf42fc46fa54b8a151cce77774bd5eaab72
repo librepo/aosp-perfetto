@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31086cfb_579d5305",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52cf7619_c8004157",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767b6f83_f477d319",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-29T12:21:24Z",
       "side": 1,
       "message": "nit: Is this the same as the predicted time mentioned above? If I understand correctly it\u0027s not quite the same (the predicted time also includes time for sf etc) but I think that might not be clear as a new person reading this. Maybe something like:\n\n  Each slice represents the allotted time given to the app for rendering\n  a single frame. In order for the system as a whole to avoid jank the\n  app is expected to finish it\u0027s work on a frame before the end\n  of this slice. This is necessary in order to get a good frame pacing.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8270f1d5_7f412218",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767b6f83_f477d319",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a15f4f4_6f821a14",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be55deb_54c4f8d5",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66970c4_8a05bd2c",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-29T12:21:24Z",
       "side": 1,
       "message": "nit: used instead",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "494b13a3_36b02c7d",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66970c4_8a05bd2c",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b514007_46b417d7",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4abd8b8_038a8643",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0032d4a_cb09c1fa",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-04-29T12:21:24Z",
       "side": 1,
       "message": "teh -\u003e the",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46bd083_11660909",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0032d4a_cb09c1fa",
       "range": {
         "startLine": 35,
         "startChar": 19,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4434f3_55ac2808",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea15d8b_d4fe9eab",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6aa5026_a1c6d6c9",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-04-29T12:21:24Z",
       "side": 1,
       "message": "jank -\u003e janky (or maybe \"if the app was at fault or if SurfaceFlinger was at fault\")",
+      "range": {
+        "startLine": 110,
+        "startChar": 66,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcb2fe4_65dc9467",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6aa5026_a1c6d6c9",
       "range": {
         "startLine": 110,
         "startChar": 66,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94573e7_efafa831",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21ef24d_69aaa7c9",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbea6eb_dd1ed1bd",
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25537a12_1c6d3f8e",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Skipping this.",
+      "parentUuid": "7cbea6eb_dd1ed1bd",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 48
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3edf23b_b6248d4d",
@@ -261,6 +501,24 @@
       "writtenOn": "2021-04-29T12:21:24Z",
       "side": 1,
       "message": "extra newline",
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b4e00a_5e4084aa",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1562821
+      },
+      "writtenOn": "2021-04-29T19:46:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3edf23b_b6248d4d",
       "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
