@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9243ed4_e0da2145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-29T16:14:11Z",
+      "side": 1,
+      "message": "Changed this CL to a refactoring one on advice of Primiano - will actually introduce timerfd in a followup CL.",
+      "revId": "f34988846b39430165c519844615289a076aa24a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
