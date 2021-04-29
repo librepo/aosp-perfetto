@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98918261_10a2d690",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-29T12:58:36Z",
+      "side": 1,
+      "message": "Generally yes, but it\u0027s not something that this patch added: we already to have a string map lookup to find the right descriptor for each message. [1]\n\n(also we do a bunch of string comparisons for each field to check for per-field parsing overrides, which are probably more expensive). [2]\n\nUPD: the former actually appears to be a linear search instead of a map lookup — something that we can probably optimise if we care about TP parsing speed.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/args_table_utils.cc;l\u003d148;drc\u003d221e331b49dfefadbc6fa40b0c68e6f97606d0b3\n\n[2] https://source.chromium.org/chromium/chromium/src/+/master:third_party/perfetto/src/trace_processor/importers/proto/args_table_utils.cc;l\u003d116;drc\u003d221e331b49dfefadbc6fa40b0c68e6f97606d0b3",
+      "parentUuid": "979d9fce_173e0835",
+      "range": {
+        "startLine": 1530,
+        "startChar": 7,
+        "endLine": 1530,
+        "endChar": 39
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c287084_16e3bd7d",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
