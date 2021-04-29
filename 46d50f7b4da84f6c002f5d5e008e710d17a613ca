@@ -16,6 +16,298 @@
       "message": "I think that you\u0027ve reviewed all of my outstanding patches and I feel compelled to fix that!\n\n(joking aside, this is the first of the two last major pieces I want to land. The second is allowing embedding typed stuff in untyped contexts. After that it\u0027s going to be just a minor collection of fixes). ",
       "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d1c3a3_4b1bc9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "Just various nits 😊. Assuming we\u0027re fine with the explicit field in each message, this lgtm.",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8c60db_093a234e",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: missing word - given C++ \"class\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8602bfa_582424be",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: can only",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aaccf0d_2b08f9ae",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: an",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3163e46c_58f64c11",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "maybe: This requires a .. field in MessageType.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be073e06_a95f0ed4",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9377f5b2_cd20d158",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "debug_annotations",
+      "range": {
+        "startLine": 86,
+        "startChar": 61,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0781c84e_7b5e59b0",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: a",
+      "range": {
+        "startLine": 86,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdaff69_074d891c",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "Lets add a comment which one takes precedence if both a path and type override match. Should probably be the path override?",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ec0a58_63771680",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "should we have a test with both per-field and per-type override for a field, verifying which one takes precedence?",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c287084_16e3bd7d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "let\u0027s remove these fprintfs 😊",
+      "range": {
+        "startLine": 1534,
+        "startChar": 8,
+        "endLine": 1534,
+        "endChar": 15
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006d4b3f_14844e9f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "mind adding a comment describing the purpose of this? e.g.\n\n  // This assumes a nested \"repeated DebugAnnotations debug_annotations\" field\n  // (e.g. flat_key: \"my_message.debug_annotations\").\n  // We don\u0027t want to store these annotations as an array with [key, value]\n  // entries in the args model, but instead add each key directly into the\n  // embedding message\u0027s args (e.g. \"my_message.key\").",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c54fbf_3beef323",
+        "filename": "src/tracing/traced_proto_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "should there be any test expectations for this?",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e119d67_61d2e64a",
+        "filename": "test/trace_processor/track_event/track_event_typed_args.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T08:50:06Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
