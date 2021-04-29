@@ -16,6 +16,24 @@
       "message": "PTAL!\n\nThe biggest question I have is whether it should be in:\na) ext/\nb) perfetto::internal namespace\nc) perfetto:: namespace\n\nc) is needed if we want to support the case where folks serialise debug annotation iids directly in lambdas – not sure if it\u0027s the case or not.",
       "revId": "66d66df40da8d3a4a0900910e2b7516c1e237ea0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17996e7b_f9a60a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-04-29T12:57:19Z",
+      "side": 1,
+      "message": "perfetto::internal sgtm. I\u0027ll let Sami decide if internal/ or ext/ is more preferable.\n\n\u003e c) is needed if we want to support the case where folks serialise debug annotation iids directly in lambdas – not sure if it\u0027s the case or not.\n\nLet\u0027s not allow that 😊 This isn\u0027t currently possible in chromium or the client lib.",
+      "parentUuid": "a9bed3e0_1d662cbb",
+      "revId": "66d66df40da8d3a4a0900910e2b7516c1e237ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
