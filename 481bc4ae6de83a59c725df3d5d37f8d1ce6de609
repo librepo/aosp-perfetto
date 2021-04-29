@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "72584a6e_d8e42a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-29T09:40:20Z",
+      "side": 1,
+      "message": "Ah, good to know. I\u0027m guessing it shouldn\u0027t hurt to write more uniform descriptors for these too.",
+      "parentUuid": "2e9845d8_5464d1e8",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "481bc4ae6de83a59c725df3d5d37f8d1ce6de609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9204517_2cc247ab",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -37,6 +61,23 @@
       "writtenOn": "2021-04-29T08:55:37Z",
       "side": 1,
       "message": "I thought I was fixing a simple bug with track descriptors not getting written for some legacy events, but ended up having to rework the way we manage tracks for legacy events to begin with :) PTAL!",
+      "revId": "481bc4ae6de83a59c725df3d5d37f8d1ce6de609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad8b0e9_279af3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-04-29T09:40:20Z",
+      "side": 1,
+      "message": "Thanks!",
       "revId": "481bc4ae6de83a59c725df3d5d37f8d1ce6de609",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
