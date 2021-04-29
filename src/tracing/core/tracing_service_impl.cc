@@ -1355,29 +1355,35 @@ void TracingServiceImpl::ActivateTriggers(
         continue;
       }
 
-      // Use a random number between 0 and 1 to check if we should allow this
-      // trigger through or not.
-      double trigger_rnd =
-          trigger_rnd_override_for_testing_ > 0
-              ? trigger_rnd_override_for_testing_
-              : trigger_probability_dist_(trigger_probability_rand_);
-      PERFETTO_DCHECK(trigger_rnd >= 0 && trigger_rnd < 1);
-      if (trigger_rnd < iter->skip_probability()) {
-        MaybeLogTriggerEvent(tracing_session.config,
-                             PerfettoTriggerAtom::kTracedLimitProbability,
-                             trigger_name);
-        continue;
-      }
+      auto trigger_hits_limit = [this, &count_in_window, &iter,
+                                 &tracing_session, &trigger_name,
+                                 &trigger_applied]() {
+        // Use a random number between 0 and 1 to check if we should allow this
+        // trigger through or not.
+        double trigger_rnd =
+            trigger_rnd_override_for_testing_ > 0
+                ? trigger_rnd_override_for_testing_
+                : trigger_probability_dist_(trigger_probability_rand_);
+        PERFETTO_DCHECK(trigger_rnd >= 0 && trigger_rnd < 1);
+        if (trigger_rnd < iter->skip_probability()) {
+          MaybeLogTriggerEvent(tracing_session.config,
+                               PerfettoTriggerAtom::kTracedLimitProbability,
+                               trigger_name);
+          return true;
+        }
 
-      // If we already triggered more times than the limit, silently ignore
-      // this trigger.
-      if (iter->max_per_24_h() > 0 && count_in_window >= iter->max_per_24_h()) {
-        MaybeLogTriggerEvent(tracing_session.config,
-                             PerfettoTriggerAtom::kTracedLimitMaxPer24h,
-                             trigger_name);
-        continue;
-      }
-      trigger_applied = true;
+        // If we already triggered more times than the limit, silently ignore
+        // this trigger.
+        if (iter->max_per_24_h() > 0 &&
+            count_in_window >= iter->max_per_24_h()) {
+          MaybeLogTriggerEvent(tracing_session.config,
+                               PerfettoTriggerAtom::kTracedLimitMaxPer24h,
+                               trigger_name);
+          return true;
+        }
+        trigger_applied = true;
+        return false;
+      };
 
       const bool triggers_already_received =
           !tracing_session.received_triggers.empty();
@@ -1392,6 +1398,9 @@ void TracingServiceImpl::ActivateTriggers(
           // work fine (StartTracing would return false) but would add error
           // logs.
           if (tracing_session.state != TracingSession::CONFIGURED)
+            break;
+
+          if (trigger_hits_limit())
             break;
 
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
@@ -1413,6 +1422,9 @@ void TracingServiceImpl::ActivateTriggers(
           // task to FlushAndDisable. So all future triggers will just break
           // out.
           if (triggers_already_received)
+            break;
+
+          if (trigger_hits_limit())
             break;
 
           PERFETTO_DLOG("Triggering '%s' on tracing session %" PRIu64
