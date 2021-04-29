@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa64d4b7_06a93607",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8e4ab7e_815eaa2c",
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59f5f54_c38a88af",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6e6144_fca93874",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59f5f54_c38a88af",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 76
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f610ff8_3582fefe",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-27T15:52:25Z",
       "side": 1,
       "message": "I\u0027m bit lost here, is the aim to have\n\n  \u0027MAIN_THREAD\u0027 -\u003e 2\n  \u0027RENDER_THREAD\u0027 -\u003e 1\n  \u0027GPU_COMPLETION\u0027-\u003e 0\n  \u0027ORDINARY\u0027 -\u003e -1\n\n?\n\nIf so it might be better to give the enums specific values (see https://www.typescriptlang.org/docs/handbook/enums.html#numeric-enums) representing their rank here.",
+      "range": {
+        "startLine": 110,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 74
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e5819e_81e0d94f",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f610ff8_3582fefe",
       "range": {
         "startLine": 110,
         "startChar": 21,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1352574_60e22b6c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "Thanks! This will simplify the code.\n\nOne caveat is that I don\u0027t think I can add the name to the rank vector because it will be sorted lexicographically, not with the Collator:\nhttp://shortn/_xG8d7ETFA4",
+      "parentUuid": "832251d6_94ef3670",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f73e9761_9edd9312",
         "filename": "ui/src/common/actions_unittest.ts",
         "patchSetId": 2
@@ -100,6 +190,24 @@
       "writtenOn": "2021-04-27T15:52:25Z",
       "side": 1,
       "message": "nit: This might be a good moment to add a test for track sorting, I thought we had an example already but apparently not...",
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e3de1d_f26ecf36",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73e9761_9edd9312",
       "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -117,6 +225,30 @@
       "writtenOn": "2021-04-27T15:52:25Z",
       "side": 1,
       "message": "Is GPU completion the name of a thread, I thought it was just one specific counter track that was named that?",
+      "range": {
+        "startLine": 1038,
+        "startChar": 8,
+        "endLine": 1038,
+        "endChar": 41
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e25a5c_fe1e2eeb",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:22:50Z",
+      "side": 1,
+      "message": "There are two tracks(listed below). I think your comment highlights that I should not use `ThreadType` as a name for the enum because not everything listed on these tracks is a thread.\n\nI\u0027ll change the enum name to `trackKindPriority`, as suggested here http://shortn/_UMlLXSRFcB\n\n```\n    {\n        \"engineId\": \"0\",\n        \"kind\": \"CounterTrack\",\n        \"name\": \"GPU completion\",\n        \"threadType\": 2,\n        \"trackGroup\": \"dc67e2d7-7410-4608-8f01-c1b8a5d02c80\",\n        \"config\": {\n            \"name\": \"GPU completion\",\n            \"trackId\": 75\n        }\n    },\n    {\n        \"engineId\": \"0\",\n        \"kind\": \"ThreadStateTrack\",\n        \"name\": \"GPU completion 4087\",\n        \"trackGroup\": \"dc67e2d7-7410-4608-8f01-c1b8a5d02c80\",\n        \"threadType\": 2,\n        \"config\": {\n            \"utid\": 4617\n        }\n    }\n```",
+      "parentUuid": "50d40ab8_b127424f",
       "range": {
         "startLine": 1038,
         "startChar": 8,
