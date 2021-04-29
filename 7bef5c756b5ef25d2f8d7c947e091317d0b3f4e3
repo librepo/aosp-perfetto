@@ -22,6 +22,30 @@
       },
       "revId": "7bef5c756b5ef25d2f8d7c947e091317d0b3f4e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29620b0_b403cb2b",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T15:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d76957_dd08e938",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "7bef5c756b5ef25d2f8d7c947e091317d0b3f4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
