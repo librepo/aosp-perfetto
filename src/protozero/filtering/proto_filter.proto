@@ -1,0 +1,50 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package protozero;
+
+// This proto describes how to filter proto messages. if this was iptables for
+// protobuf, this would be the schema for defining filter chains.
+// The filter is organized as a graph: message types are stored in one flat
+// array. The 0th entry is the root proto message where the filtering will start
+// at (in most cases, TracePacket). Each message defines:
+// - A list of field ids that are allowed to pass through. These are stored as
+//   (start, length) ranges to minimize their size.
+// - For nested field, a list of edges to other messages in the array (e.g.
+//   field id 3 should be processed using the Nth message filter).
+message ProtoFilter {
+  message MessageFilter {
+    // This array stores the (ranges of) field ids that are allowed, both
+    // for primitive fields (ints, strings) types and (message) nested fields.
+    // This array has a length that is always a multiple of 2. The entries in
+    // the array are really pairs of [field id start, length]. For instance:
+    // [5, 1, 9, 2, 100, 5] indicates that the he following field are allowed:
+    // 5, 9, 10, 100, 101, 102, 103, 104.
+    repeated uint32 field_ranges = 1 [packed = true];
+
+    // For nested fields, this array contains a map of field_id -> descriptor in
+    // the root ProtoFilter.messages array. For instance:
+    // [10, 1, 11, 2, 14, 5] means:
+    // Field ID 10 is a nested field and should be filtered using the 1st entry
+    // in |messages|; Field ID 11 should be filtered using the 2nd and so on.
+    // Entries start at 0 (theroot message) and must be < messages.size().
+    repeated uint32 nested_fields = 2 [packed = true];
+  }
+
+  repeated MessageFilter messages = 1;
+}
