@@ -106,6 +106,7 @@ source_set("client_api_without_backends") {
     "interceptor.cc",
     "internal/checked_scope.cc",
     "internal/interceptor_trace_writer.cc",
+    "internal/interned_data_helpers.cc",
     "internal/tracing_backend_fake.cc",
     "internal/tracing_muxer_fake.cc",
     "internal/tracing_muxer_fake.h",
