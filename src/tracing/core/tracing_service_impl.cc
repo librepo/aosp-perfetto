@@ -38,8 +38,13 @@
 #if PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
 #include "src/android_internal/lazy_library_loader.h"    // nogncheck
 #include "src/android_internal/tracing_service_proxy.h"  // nogncheck
-#endif // PERFETTO_ANDROID_BUILD
-#endif // PERFETTO_OS_ANDROID
+#endif  // PERFETTO_ANDROID_BUILD
+#endif  // PERFETTO_OS_ANDROID
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+#include <sys/timerfd.h>
+#endif
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -719,7 +724,8 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
 
   const TracingSessionID tsid = ++last_tracing_session_id_;
   TracingSession* tracing_session =
-      &tracing_sessions_.emplace(tsid, TracingSession(tsid, consumer, cfg))
+      &tracing_sessions_
+           .emplace(std::make_pair(tsid, TracingSession(tsid, consumer, cfg)))
            .first->second;
 
   if (cfg.write_into_file()) {
@@ -1042,7 +1048,7 @@ base::Status TracingServiceImpl::StartTracing(TracingSessionID tsid) {
   //      snapshots that showed significant new drift between different clocks.
   //      The latter clock snapshots are sampled periodically and at lifecycle
   //      events.
-  PeriodicSnapshotTask(tracing_session);
+  StartPeriodicSnapshotTask(tracing_session);
 
   // Trigger delayed task if the trace is time limited.
   const uint32_t trace_duration_ms = tracing_session->config.duration_ms();
@@ -2175,8 +2181,9 @@ void TracingServiceImpl::FreeBuffers(TracingSessionID tsid) {
     buffers_.erase(buffer_id);
   }
   bool notify_traceur = tracing_session->config.notify_traceur();
-  bool is_long_trace = (tracing_session->config.write_into_file() &&
-          tracing_session->config.file_write_period_ms() < kMillisPerDay);
+  bool is_long_trace =
+      (tracing_session->config.write_into_file() &&
+       tracing_session->config.file_write_period_ms() < kMillisPerDay);
   bool seized_for_bugreport = tracing_session->seized_for_bugreport;
   tracing_sessions_.erase(tsid);
   tracing_session = nullptr;
@@ -2650,31 +2657,40 @@ void TracingServiceImpl::UpdateMemoryGuardrail() {
 #endif
 }
 
-void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
-  tracing_session->should_emit_sync_marker = true;
-  tracing_session->should_emit_stats = true;
-  MaybeSnapshotClocksIntoRingBuffer(tracing_session);
-
+void TracingServiceImpl::StartPeriodicSnapshotTask(
+    TracingSession* tracing_session) {
   uint32_t interval_ms =
       tracing_session->config.builtin_data_sources().snapshot_interval_ms();
   if (!interval_ms)
     interval_ms = kDefaultSnapshotsIntervalMs;
+  PostDelayedSnapshotTask(tracing_session, interval_ms);
+}
 
-  TracingSessionID tsid = tracing_session->id;
+void TracingServiceImpl::PostDelayedSnapshotTask(TracingSession* ts,
+                                                 uint32_t interval_ms) {
+  PeriodicSnapshotTask(ts);
+
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
+  TracingSessionID tsid = ts->id;
   task_runner_->PostDelayedTask(
-      [weak_this, tsid] {
+      [weak_this, tsid, interval_ms] {
         if (!weak_this)
           return;
-        auto* tracing_session_ptr = weak_this->GetTracingSession(tsid);
-        if (!tracing_session_ptr)
+        auto* tracing_session = weak_this->GetTracingSession(tsid);
+        if (!tracing_session)
           return;
-        if (tracing_session_ptr->state != TracingSession::STARTED)
+        if (tracing_session->state != TracingSession::STARTED)
           return;
-        weak_this->PeriodicSnapshotTask(tracing_session_ptr);
+        weak_this->PostDelayedSnapshotTask(tracing_session, interval_ms);
       },
       interval_ms -
           static_cast<uint32_t>(base::GetWallTimeMs().count() % interval_ms));
+}
+
+void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
+  tracing_session->should_emit_sync_marker = true;
+  tracing_session->should_emit_stats = true;
+  MaybeSnapshotClocksIntoRingBuffer(tracing_session);
 }
 
 void TracingServiceImpl::SnapshotLifecyleEvent(TracingSession* tracing_session,
