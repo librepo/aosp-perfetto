@@ -191,12 +191,6 @@ class Progress implements m.ClassComponent {
 
 class NewVersionNotification implements m.ClassComponent {
   view() {
-    const engine: EngineConfig = globals.state.engines['0'];
-    // Don't show the new version toast if a trace is loading (engine exists).
-    if (!globals.frontendLocalState.newVersionAvailable ||
-        engine !== undefined) {
-      return;
-    }
     return m(
         '.new-version-toast',
         `Updated to ${version.VERSION} and ready for offline use!`,
@@ -256,14 +250,16 @@ class TraceErrorIcon implements m.ClassComponent {
 
 export class Topbar implements m.ClassComponent {
   view() {
+    const engine: EngineConfig = globals.state.engines['0'];
+    // Don't show the new version toast if a trace is loading (engine exists).
+    const displayNewVersion =
+        globals.frontendLocalState.newVersionAvailable && engine !== undefined;
     return m(
         '.topbar',
         {
           class: globals.frontendLocalState.sidebarVisible ? '' : 'hide-sidebar'
         },
-        globals.frontendLocalState.newVersionAvailable ?
-            m(NewVersionNotification) :
-            m(Omnibox),
+        displayNewVersion ? m(NewVersionNotification) : m(Omnibox),
         m(Progress),
         m(HelpPanningNotification),
         m(TraceErrorIcon));
