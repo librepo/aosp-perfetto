@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc007616_80090294",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T09:07:32Z",
+      "side": 1,
+      "message": "Ah yes. Thanks.",
+      "parentUuid": "19985901_f8b45d8d",
+      "range": {
+        "startLine": 377,
+        "startChar": 9,
+        "endLine": 377,
+        "endChar": 13
+      },
+      "revId": "6d25fa270bc218df2e26c5135ee1d2aaa8595ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95546e52_522c7ce4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-28T12:13:17Z",
       "side": 1,
       "message": "!hasActiveProbes",
+      "range": {
+        "startLine": 1055,
+        "startChar": 6,
+        "endLine": 1055,
+        "endChar": 21
+      },
+      "revId": "6d25fa270bc218df2e26c5135ee1d2aaa8595ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd8100d_f67c14e9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-29T09:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95546e52_522c7ce4",
       "range": {
         "startLine": 1055,
         "startChar": 6,
