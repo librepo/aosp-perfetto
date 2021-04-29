@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef67196c_18df5178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "Nice! Thanks for this 👍\nFeel free to take or leave the nits as you prefer, english was never my strongest subject :P",
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cf7619_c8004157",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: Android\n\nAlso might be nice to move the line about \"This data source has been introduced in Android 12 (S).\" right to the top here and and a bit more context. Many people reading the docs are coming from non-Android so don\u0027t want to get them too excited about something they can\u0027t use XD\n\nNative heap profiling might be a good model in this regard: https://screenshot.googleplex.com/8mX7nQLPEjqNsxR",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767b6f83_f477d319",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: Is this the same as the predicted time mentioned above? If I understand correctly it\u0027s not quite the same (the predicted time also includes time for sf etc) but I think that might not be clear as a new person reading this. Maybe something like:\n\n  Each slice represents the allotted time given to the app for rendering\n  a single frame. In order for the system as a whole to avoid jank the\n  app is expected to finish it\u0027s work on a frame before the end\n  of this slice. This is necessary in order to get a good frame pacing.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be55deb_54c4f8d5",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: actual frame start",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 11
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66970c4_8a05bd2c",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: used instead",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4abd8b8_038a8643",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: Is this a service/class maybe we could link to the android docs about it here.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0032d4a_cb09c1fa",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "teh -\u003e the",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea15d8b_d4fe9eab",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit: these",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6aa5026_a1c6d6c9",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "jank -\u003e janky (or maybe \"if the app was at fault or if SurfaceFlinger was at fault\")",
+      "range": {
+        "startLine": 110,
+        "startChar": 66,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21ef24d_69aaa7c9",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "SF -\u003e SurfaceFlinger here and elsewhere\n\nOr alternatively you could write \"SurfaceFlinger (hereafter SF)\" the first time then SF the after that.",
+      "range": {
+        "startLine": 144,
+        "startChar": 19,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbea6eb_dd1ed1bd",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "nit:\n  using dedicated hardware\n  using the GPU to composite",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 48
+      },
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3edf23b_b6248d4d",
+        "filename": "docs/data-sources/frametimeline.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-04-29T12:21:24Z",
+      "side": 1,
+      "message": "extra newline",
+      "revId": "856fbbf42fc46fa54b8a151cce77774bd5eaab72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
