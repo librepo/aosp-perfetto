@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8349efa4_44050a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T16:50:38Z",
+      "side": 1,
+      "message": "Nice, way cleaner now.\n+Eric FYI just in case ends up causing some problems in chrome (we aren\u0027t changing the default behavior)",
+      "revId": "3a84b9bcb1714c2f4174977c7f7c0b34b0d37584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
