@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99ed76a_6ad5875f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-04-30T12:48:48Z",
+      "side": 1,
+      "message": "PTAL\n\n(this is a follow from your comment in the previous patch)",
+      "revId": "8f933a0c3b1aa66890439a96e61d9e18d5a7b193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
