@@ -19,10 +19,9 @@ perfetto_host_executable("proto_filter") {
   deps = [
     "../../gn:default_deps",
     "../../gn:protobuf_full",
-    "../../protos/third_party/pprof:zero",
     "../../src/base",
     "../../src/protozero",
-    "../../src/protozero/filtering:zero",
+    "../../src/protozero/filtering:bytecode_generator",
   ]
   sources = [ "proto_filter.cc" ]
 }
