@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afae3f2f_61663d7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "nit: boottime",
+      "range": {
+        "startLine": 15,
+        "startChar": 47,
+        "endLine": 15,
+        "endChar": 61
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a2f5f9_1dccb116",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "Overall design LGTM - some nits as I went through the code.",
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e167a87c_a4dcd955",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "This should probably be GetBootTimeNs to be consistent with everything else.",
+      "range": {
+        "startLine": 44,
+        "startChar": 34,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e13e4be_4f9a9fda",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "Nit: would add a condition to make phase_ms \u003e 0 here. on the random chance that the time is aligned to the period, the timer wouldn\u0027t be set at all (setting tv_sec and tv_nsec \u003d\u003d 0 means the timer is disabled according to timerfd docs).",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9288f4b7_b7bb42e3",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "I would check that ignored \u003e 0 also just as a sanity check.",
+      "range": {
+        "startLine": 123,
+        "startChar": 74,
+        "endLine": 124,
+        "endChar": 36
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec80d553_e7d9507f",
+        "filename": "src/base/periodic_task_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "nit: I\u0027m not sure that this check is doing given the triple false here. Can we change this to be a bit clearer?",
+      "range": {
+        "startLine": 121,
+        "startChar": 31,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72521be_a0773161",
+        "filename": "src/base/periodic_task_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:30:00Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 145,
+        "endChar": 21
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
