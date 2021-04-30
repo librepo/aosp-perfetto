@@ -2382,6 +2382,8 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
       tracing_session->config.enable_extra_guardrails());
   if (tracing_session->consumer_uid == 1066 /* AID_STATSD */) {
     ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_STATSD);
+    ds_config.set_statsd_triggering_config_uid(
+        tracing_session->config.statsd_metadata().triggering_config_uid());
   } else {
     // Unset in case the consumer set it.
     // We need to be able to trust this field.

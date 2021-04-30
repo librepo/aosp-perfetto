@@ -1363,6 +1363,10 @@ message DataSourceConfig {
   // DO NOT SET in consumer as this will be overridden by the service.
   optional SessionInitiator session_initiator = 8;
 
+  // UID that triggered the statsd session. Only set when session_initiator is
+  // SESSION_INITIATOR_STATSD.
+  optional int32 statsd_triggering_config_uid = 9;
+
   // Set by the service to indicate which tracing session the data source
   // belongs to. The intended use case for this is checking if two data sources,
   // one of which produces metadata for the other one, belong to the same trace

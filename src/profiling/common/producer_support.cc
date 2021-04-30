@@ -61,6 +61,7 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
   constexpr auto kAidAppStart = 10000;     // AID_APP_START
   constexpr auto kAidAppEnd = 19999;       // AID_APP_END
   constexpr auto kAidUserOffset = 100000;  // AID_USER_OFFSET
+  constexpr auto kAidShell = 2000;         // AID_SHELL
 
   if (build_type != "user") {
     return true;
@@ -101,6 +102,13 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
       case DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED:
         return pkg.profileable_from_shell || pkg.debuggable;
       case DataSourceConfig::SESSION_INITIATOR_STATSD:
+        // This is either SHELL, ROOT or an app with DUMP + USAGE_STATS
+        // permission.
+        // See:
+        // * https://cs.android.com/android/platform/superproject/+/master:packages/modules/StatsD/service/java/com/android/server/stats/StatsManagerService.java?q=symbol:addConfiguration
+        // * https://cs.android.com/android/platform/superproject/+/master:packages/modules/StatsD/statsd/src/StatsService.cpp?q=symbol:handleShellCommand
+        if (ds_config.statsd_triggering_config_uid() == kAidShell)
+          return false;
         return pkg.profileable || pkg.debuggable;
     }
   }
