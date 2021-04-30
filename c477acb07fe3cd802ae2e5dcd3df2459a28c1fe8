@@ -73,6 +73,30 @@
       },
       "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba64c61_b837d7a9",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T11:08:07Z",
+      "side": 1,
+      "message": "I agree this is super unlikely but it\u0027s worth instrumenting here even if it\u0027s just for consistency with the other triggering code (i.e. we also do this in perfetto_cmd where the chance of failure is also v small).",
+      "parentUuid": "e532fad4_1f1ebf3a",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 5
+      },
+      "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
