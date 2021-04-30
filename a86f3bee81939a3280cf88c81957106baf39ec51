@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f820046e_8fa5c7e5",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:52:52Z",
+      "side": 1,
+      "message": "Now there\u0027s another subtlety - according to https://www.gnu.org/software/libc/manual/html_node/Time-Types.html, you need to have this value \"less than 1,000,000,000\". Improbable that +1 pushes it over but possible and not sure what bad things will happen if this happens.",
+      "parentUuid": "106be790_220ace02",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9288f4b7_b7bb42e3",
         "filename": "src/base/periodic_task.cc",
         "patchSetId": 3
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "TBH i don\u0027t really want to check / assume too much. If the FD wakes up and the read succeeds, that should be enough. I am not 100% sure if there isn\u0027t a legit case where we could get a 0.",
       "parentUuid": "9288f4b7_b7bb42e3",
+      "range": {
+        "startLine": 123,
+        "startChar": 74,
+        "endLine": 124,
+        "endChar": 36
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ee9e0_567c8908",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-04-30T14:52:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "743d67f4_f93d6349",
       "range": {
         "startLine": 123,
         "startChar": 74,
