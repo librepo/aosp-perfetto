@@ -33,6 +33,46 @@
       "message": "Passing to Hector to reduce the number of CLs Primiano has to review (I\u0027ve sent a lot to him :D)",
       "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2509efb_abd9f0e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T10:57:59Z",
+      "side": 1,
+      "message": "LGTM instrumenting this, but I doubt the kFail is useful at all.",
+      "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e532fad4_1f1ebf3a",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T10:57:59Z",
+      "side": 1,
+      "message": "do we really need to instrument this? the likeliness that endpoint_ is null at this point is nearly 0. THis is really to avoid a tiny race (Which would cause a crash) where probesproducer reconnects by the time we hit this posted task",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 550,
+        "endChar": 5
+      },
+      "revId": "c477acb07fe3cd802ae2e5dcd3df2459a28c1fe8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
