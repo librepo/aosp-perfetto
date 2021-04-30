@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8fd53d_2b9e64bb",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72850c13_1f256822",
+      "range": {
+        "startLine": 44,
+        "startChar": 11,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27520e96_175bf4c5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-29T16:04:31Z",
       "side": 1,
       "message": "nit: if you flip this it\u0027s a bit easier to read: \n\n   args.trackKindPriority \u003d\u003d\u003d undefined ?\n    TrackKindPriority.ORDINARY :\n    args.trackKindPriority;",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3580a01b_ea9100f8",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27520e96_175bf4c5",
       "range": {
         "startLine": 46,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e47e3_338415f4",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Thanks for the tip. I\u0027ll use this where the value compared is not falsy.",
+      "parentUuid": "b7ce432d_20287d23",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2124d6a7_a63bcbd0",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-04-29T16:04:31Z",
       "side": 1,
       "message": "nit: For tests it can help readability to leave a newline between each of the arrange-act-assert[1] phases, however I leave it up to you, as you can see above the style is not followed very rigorously.\n\n[1]: http://wiki.c2.com/?ArrangeActAssert",
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05fdb259_bef06b3e",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2124d6a7_a63bcbd0",
       "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a45e605c_ed0ba058",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "I\u0027ll attempt solution 1.\nIf you think it\u0027s too cumbersome, I can split the review.",
+      "parentUuid": "404d4619_51f85304",
+      "range": {
+        "startLine": 350,
+        "startChar": 34,
+        "endLine": 350,
+        "endChar": 52
+      },
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8265b01c_2aa15e1a",
         "filename": "ui/src/common/actions_unittest.ts",
         "patchSetId": 5
@@ -140,6 +254,24 @@
       "writtenOn": "2021-04-29T16:04:31Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a656e3_c0222795",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8265b01c_2aa15e1a",
       "revId": "1d48f11a8e3061d7ed42679a4e907a7a023400a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

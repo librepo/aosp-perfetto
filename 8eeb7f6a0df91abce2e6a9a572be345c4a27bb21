@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1708d1f0_6e6d6345",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1352574_60e22b6c",
+      "range": {
+        "startLine": 112,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 1
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f73e9761_9edd9312",
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "There are two tracks(listed below). I think your comment highlights that I should not use `ThreadType` as a name for the enum because not everything listed on these tracks is a thread.\n\nI\u0027ll change the enum name to `trackKindPriority`, as suggested here http://shortn/_UMlLXSRFcB\n\n```\n    {\n        \"engineId\": \"0\",\n        \"kind\": \"CounterTrack\",\n        \"name\": \"GPU completion\",\n        \"threadType\": 2,\n        \"trackGroup\": \"dc67e2d7-7410-4608-8f01-c1b8a5d02c80\",\n        \"config\": {\n            \"name\": \"GPU completion\",\n            \"trackId\": 75\n        }\n    },\n    {\n        \"engineId\": \"0\",\n        \"kind\": \"ThreadStateTrack\",\n        \"name\": \"GPU completion 4087\",\n        \"trackGroup\": \"dc67e2d7-7410-4608-8f01-c1b8a5d02c80\",\n        \"threadType\": 2,\n        \"config\": {\n            \"utid\": 4617\n        }\n    }\n```",
       "parentUuid": "50d40ab8_b127424f",
+      "range": {
+        "startLine": 1038,
+        "startChar": 8,
+        "endLine": 1038,
+        "endChar": 41
+      },
+      "revId": "8eeb7f6a0df91abce2e6a9a572be345c4a27bb21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05dcf181_08964160",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e25a5c_fe1e2eeb",
       "range": {
         "startLine": 1038,
         "startChar": 8,

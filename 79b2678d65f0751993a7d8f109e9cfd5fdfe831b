@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327fffa1_8c366d8f",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "Making `state` isn\u0027t great, but I couldn\u0027t think of a different way.",
+      "revId": "79b2678d65f0751993a7d8f109e9cfd5fdfe831b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f40881_6d955432",
+        "filename": "ui/src/common/actions_unittest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-04-30T11:58:30Z",
+      "side": 1,
+      "message": "It\u0027s not great that the track id is repeated, but couldn\u0027t find a better solution. The track id is added here: http://shortn/_rnkeqPPss6.",
+      "revId": "79b2678d65f0751993a7d8f109e9cfd5fdfe831b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
