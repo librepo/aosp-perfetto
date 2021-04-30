@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da3439b6_2c7567d2",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T14:54:23Z",
+      "side": 1,
+      "message": "Yeah but doesn\u0027t (phase_ms % 1000u) * 1M guarantee that\u0027s always \u003c 1B?\nphase_ms % 1000u will be [0, 999] * 1M",
+      "parentUuid": "f820046e_8fa5c7e5",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "a86f3bee81939a3280cf88c81957106baf39ec51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9288f4b7_b7bb42e3",
         "filename": "src/base/periodic_task.cc",
         "patchSetId": 3
