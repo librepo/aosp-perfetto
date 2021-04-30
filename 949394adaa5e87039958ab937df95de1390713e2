@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791fa572_f2d9be1c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T15:46:35Z",
+      "side": 1,
+      "message": "We can stop the periodic snapshot timer here instead...\n\n\"release the task\" makes me thing of release() semantic",
+      "range": {
+        "startLine": 1194,
+        "startChar": 5,
+        "endLine": 1194,
+        "endChar": 61
+      },
+      "revId": "949394adaa5e87039958ab937df95de1390713e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a376d383_62d58488",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2669,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T15:46:35Z",
+      "side": 1,
+      "message": "given this (PeriodicSnapshotTask) is called  only in one place (StartTracing) can we:\n\n1. Move all the \"prep work\" directly in StartTracing.\n2. Keep this as the function invoked by the timer, changing the signature to PeriodicSnapshotTask(TracingSessionID)",
+      "range": {
+        "startLine": 2661,
+        "startChar": 0,
+        "endLine": 2669,
+        "endChar": 0
+      },
+      "revId": "949394adaa5e87039958ab937df95de1390713e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
