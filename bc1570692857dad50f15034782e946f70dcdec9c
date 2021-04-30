@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d881e8f1_8e04a6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T15:47:57Z",
+      "side": 1,
+      "message": "LG with a small comment",
+      "revId": "bc1570692857dad50f15034782e946f70dcdec9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c75c2f_d776967e",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-04-30T15:47:57Z",
+      "side": 1,
+      "message": "add a TODO: make the default post-S if nothing crashes. There is no reason to be wanting the old behavior really.",
+      "range": {
+        "startLine": 1543,
+        "startChar": 0,
+        "endLine": 1545,
+        "endChar": 0
+      },
+      "revId": "bc1570692857dad50f15034782e946f70dcdec9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
