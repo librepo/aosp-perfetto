@@ -2665,6 +2665,8 @@ void TracingServiceImpl::PeriodicSnapshotTask(TracingSession* tracing_session) {
 
   base::PeriodicTask::Args args;
   args.start_first_task_immediately = true;
+  args.use_suspend_aware_timer = tracing_session->config.builtin_data_sources()
+                                     .prefer_suspend_clock_for_snapshot();
   args.period_ms = interval_ms;
 
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
