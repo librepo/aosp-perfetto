@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "77667571535ac2b0e346cf1ce4d0577f57493dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2afbef2a_816e8435",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-04T20:48:37Z",
+      "side": 1,
+      "message": "I think this is a leftover from your previous testing",
+      "range": {
+        "startLine": 226,
+        "startChar": 20,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "77667571535ac2b0e346cf1ce4d0577f57493dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
