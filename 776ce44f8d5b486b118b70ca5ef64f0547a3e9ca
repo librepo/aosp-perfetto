@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "566e62af_03d01188",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-04T15:26:18Z",
+      "side": 1,
+      "message": "Thanks for spotting.",
+      "parentUuid": "2f7bf084_96365b0f",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "776ce44f8d5b486b118b70ca5ef64f0547a3e9ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34cce81c_3ab07ac7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
