@@ -75,6 +75,11 @@ ScatteredHeapBuffer::GetSlices() {
   return slices_;
 }
 
+std::vector<ScatteredHeapBuffer::Slice> ScatteredHeapBuffer::TakeSlices() && {
+  AdjustUsedSizeOfCurrentSlice();
+  return std::move(slices_);
+}
+
 std::vector<uint8_t> ScatteredHeapBuffer::StitchSlices() {
   size_t stitched_size = 0u;
   const auto& slices = GetSlices();

@@ -46,11 +46,12 @@ class PERFETTO_EXPORT ScatteredHeapBuffer
     }
 
     inline protozero::ContiguousMemoryRange GetUsedRange() const {
-      return {buffer_.get(), buffer_.get() + size_ - unused_bytes_};
+      return {buffer_.get(), buffer_.get() + used_bytes()};
     }
 
     uint8_t* start() const { return buffer_.get(); }
     size_t size() const { return size_; }
+    size_t used_bytes() const { return size_ - unused_bytes_; }
     size_t unused_bytes() const { return unused_bytes_; }
     void set_unused_bytes(size_t unused_bytes) {
       PERFETTO_DCHECK(unused_bytes_ <= size_);
@@ -58,6 +59,8 @@ class PERFETTO_EXPORT ScatteredHeapBuffer
     }
 
     void Clear();
+
+    std::unique_ptr<uint8_t[]> TakeBuffer() && { return std::move(buffer_); }
 
    private:
     std::unique_ptr<uint8_t[]> buffer_;
@@ -75,6 +78,7 @@ class PERFETTO_EXPORT ScatteredHeapBuffer
   // Return the slices backing this buffer, adjusted for the number of bytes the
   // writer has written.
   const std::vector<Slice>& GetSlices();
+  std::vector<Slice> TakeSlices() &&;
 
   // Stitch all the slices into a single contiguous buffer.
   std::vector<uint8_t> StitchSlices();
