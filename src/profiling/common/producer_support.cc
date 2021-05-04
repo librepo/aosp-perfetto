@@ -98,10 +98,12 @@ bool CanProfileAndroid(const DataSourceConfig& ds_config,
       }
     }
     switch (ds_config.session_initiator()) {
-      case DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED:
+      case DataSourceConfig::SESSION_INITIATOR_SHELL:
         return pkg.profileable_from_shell || pkg.debuggable;
       case DataSourceConfig::SESSION_INITIATOR_STATSD:
         return pkg.profileable || pkg.debuggable;
+      case DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED:
+        return false;
     }
   }
   // Did not find package.

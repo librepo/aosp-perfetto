@@ -2401,8 +2401,15 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
   ds_config.set_stop_timeout_ms(tracing_session->data_source_stop_timeout_ms());
   ds_config.set_enable_extra_guardrails(
       tracing_session->config.enable_extra_guardrails());
-  if (tracing_session->consumer_uid == 1066 /* AID_STATSD */) {
+  if (tracing_session->consumer_uid == 1066 /* AID_STATSD */ &&
+      tracing_session->config.statsd_metadata().triggering_config_uid() !=
+          2000 /* AID_SHELL */
+      && tracing_session->config.statsd_metadata().triggering_config_uid() !=
+             0 /* AID_ROOT */) {
     ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_STATSD);
+  } else if (tracing_session->consumer_uid == 2000 /* AID_SHELL */ ||
+             tracing_session->consumer_uid == 0 /* AID_ROOT */) {
+    ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   } else {
     // Unset in case the consumer set it.
     // We need to be able to trust this field.
