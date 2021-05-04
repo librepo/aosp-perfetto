@@ -256,7 +256,7 @@ export class ChromeTracingController extends RpcConsumerPort {
       if (browserSupportsPerfettoConfig()) {
         const configEncoded = base64Encode(traceConfigProto);
         await this.api.Tracing.start(
-            {perfettoConfig: configEncoded, ...requestParams});
+            {perfettoConfig: configEncoded, ...requestParams} as Protocol.Tracing.StartRequest);
       } else {
         console.log(
             'Used Chrome version is too old to support ' +

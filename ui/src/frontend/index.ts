@@ -254,7 +254,7 @@ class FrontendApi {
   private redraw(): void {
     if (globals.state.route &&
         globals.state.route !== this.router.getRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route);
+      this.router.setRouteOnHash(globals.state.route, {foo: 'bar'});
     }
 
     globals.rafScheduler.scheduleFullRedraw();

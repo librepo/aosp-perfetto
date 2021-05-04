@@ -53,8 +53,14 @@ export class Router {
    * Sets |route| on |window.location.hash|. If |route| if not defined in
    * |this.routes|, dispatches a navigation to |this.defaultRoute|.
    */
-  setRouteOnHash(route: string) {
-    history.pushState(undefined, "", ROUTE_PREFIX + route);
+  setRouteOnHash(route: string, args ?: {}) {
+    let argsString = '';
+    for (const [key, value] of Object.entries(args || {})) {
+      argsString += argsString === '' ? '?' : '&';
+      argsString += `${key}=${value}`;
+    }
+
+    history.pushState(undefined, "", ROUTE_PREFIX + route + argsString);
     this.logging.updatePath(route);
 
     if (!(route in this.routes)) {
