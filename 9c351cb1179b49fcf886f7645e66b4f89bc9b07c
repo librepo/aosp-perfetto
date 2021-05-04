@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76c18e7_db54ad53",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-04T17:27:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d61efa1e_a244cc95",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e53a6f1_290d5772",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-04T17:03:10Z",
       "side": 1,
       "message": "return [\u0027127.0.0.1\u0027, \u0027localhost\u0027].indexOf((new Url(url)).host) \u003e\u003d 0 ?\n\none less regex, one less problem in our lives :D",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0acb83_de501fcf",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-04T17:27:29Z",
+      "side": 1,
+      "message": "Thanks! Done",
+      "parentUuid": "1e53a6f1_290d5772",
       "range": {
         "startLine": 65,
         "startChar": 2,
