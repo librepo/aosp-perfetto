@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e07a2af_e00722ae",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Ack discussed offline - it\u0027s cronet which is failing (compiles for API 16)",
+      "parentUuid": "b740a0f5_484c4f72",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aff72513_be617cd2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-04T14:13:25Z",
       "side": 1,
       "message": "this needs to be a ScopedPlatformHandle as well then",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a70db0a_a5eac42f",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff72513_be617cd2",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "408dd399_9950649f",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c547843_33a8b10b",
+      "range": {
+        "startLine": 54,
+        "startChar": 17,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "458e7e97_39f81bba",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-04T14:13:25Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58df419_2a0f829e",
+        "filename": "src/base/periodic_task.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "458e7e97_39f81bba",
       "range": {
         "startLine": 58,
         "startChar": 15,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b8a3a9_5f8ade24",
+        "filename": "src/base/periodic_task_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe1dd9a_dc5a69b2",
+      "range": {
+        "startLine": 24,
+        "startChar": 44,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a58370_ce33ec3d",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-04T14:13:25Z",
       "side": 1,
       "message": "not needed, if not supported timer_fd_for_testing will be -1",
+      "range": {
+        "startLine": 87,
+        "startChar": 45,
+        "endLine": 87,
+        "endChar": 70
+      },
+      "revId": "8726db6b438f31ba8d71a36ca7b206e891101923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd15c867_3053a272",
+        "filename": "src/base/periodic_task_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-04T14:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a58370_ce33ec3d",
       "range": {
         "startLine": 87,
         "startChar": 45,
