@@ -61,6 +61,11 @@ import {ViewerPage} from './viewer_page';
 
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
+function isRecordAndroidTraceUrl(url: string): boolean {
+  const r = new RegExp('^https?:\/\/(localhost)|(127\.0\.0\.1)');
+  return !!url.match(r);
+}
+
 /**
  * The API the main thread exposes to the controller.
  */
@@ -442,9 +447,21 @@ function onCssLoaded(router: Router) {
       hash: stateHash,
     }));
   } else if (typeof urlHash === 'string' && urlHash) {
-    globals.dispatch(Actions.openTraceFromUrl({
-      url: urlHash,
-    }));
+    if (isRecordAndroidTraceUrl(urlHash)) {
+      const request = fetch(urlHash)
+                          .then(response => response.blob())
+                          .then(blob => {
+                            globals.dispatch(Actions.openTraceFromFile({
+                              file: new File([blob], 'Local trace'),
+                            }));
+                          })
+                          .catch(e => alert(`Could not load local trace ${e}`));
+      taskTracker.trackPromise(request, 'Downloading local trace');
+    } else {
+      globals.dispatch(Actions.openTraceFromUrl({
+        url: urlHash,
+      }));
+    }
   } else if (androidBugTool) {
     // TODO(hjd): Unify updateStatus and TaskTracker
     globals.dispatch(Actions.updateStatus({
