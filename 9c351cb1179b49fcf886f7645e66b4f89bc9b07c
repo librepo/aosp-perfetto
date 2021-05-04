@@ -16,6 +16,69 @@
       "message": "ptal, thanks!",
       "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3ec06a_6f292fdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-04T17:03:10Z",
+      "side": 1,
+      "message": "Brilliant, I like the way you solved it (% the regex :P).",
+      "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61efa1e_a244cc95",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-04T17:03:10Z",
+      "side": 1,
+      "message": "imho isLocalhostTraceUrl makes it more obvious at the callsite.\nYou shouldn\u0027t be thinking too much about Android here and also we might expand that to other OSes in future (e.g. cros)",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e53a6f1_290d5772",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-04T17:03:10Z",
+      "side": 1,
+      "message": "return [\u0027127.0.0.1\u0027, \u0027localhost\u0027].indexOf((new Url(url)).host) \u003e\u003d 0 ?\n\none less regex, one less problem in our lives :D",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "9c351cb1179b49fcf886f7645e66b4f89bc9b07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
