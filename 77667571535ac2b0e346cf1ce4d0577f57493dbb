@@ -39,6 +39,30 @@
       },
       "revId": "77667571535ac2b0e346cf1ce4d0577f57493dbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61017d2b_4ac6c685",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-04T21:04:13Z",
+      "side": 1,
+      "message": "sending a fix in aosp/1696108",
+      "parentUuid": "2afbef2a_816e8435",
+      "range": {
+        "startLine": 226,
+        "startChar": 20,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "77667571535ac2b0e346cf1ce4d0577f57493dbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
