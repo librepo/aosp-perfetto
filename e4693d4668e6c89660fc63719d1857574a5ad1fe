@@ -16,6 +16,24 @@
       "message": "hmm don\u0027t know I feel this will just hide problems and we\u0027ll accumulate way more and this will become unsolvable.\nHow many bugs we have from this? don\u0027t they all come from one place (search controller?)",
       "revId": "e4693d4668e6c89660fc63719d1857574a5ad1fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1021c3_ec0bf6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-05T09:20:25Z",
+      "side": 1,
+      "message": "I suspect this is part of the cause of many bugs (e.g. b/187175900 where the issue is the resolution is not a power of two). For now I\u0027ve reverted the time.ts change so we can at least fix the search crash.",
+      "parentUuid": "c79c5a50_6039e338",
+      "revId": "e4693d4668e6c89660fc63719d1857574a5ad1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
