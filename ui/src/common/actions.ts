@@ -94,6 +94,11 @@ function clearTraceState(state: StateDraft) {
   state.newEngineMode = newEngineMode;
 }
 
+function assignRoute(state: StateDraft, newRoute: string): void {
+  state.traceIdentifier = Math.random().toString(36).substring(7);
+  state.route = newRoute;
+}
+
 export const StateActions = {
 
   navigate(state: StateDraft, args: {route: string}): void {
@@ -108,7 +113,7 @@ export const StateActions = {
       ready: false,
       source: {type: 'FILE', file: args.file},
     };
-    state.route = `/viewer`;
+    assignRoute(state, '/viewer');
   },
 
   openTraceFromBuffer(state: StateDraft, args: PostedTrace): void {
@@ -119,7 +124,7 @@ export const StateActions = {
       ready: false,
       source: {type: 'ARRAY_BUFFER', ...args},
     };
-    state.route = `/viewer`;
+    assignRoute(state, '/viewer');
   },
 
   openTraceFromUrl(state: StateDraft, args: {url: string}): void {
@@ -130,7 +135,7 @@ export const StateActions = {
       ready: false,
       source: {type: 'URL', url: args.url},
     };
-    state.route = `/viewer`;
+    assignRoute(state, '/viewer');
   },
 
   openTraceFromHttpRpc(state: StateDraft, _args: {}): void {
@@ -141,7 +146,7 @@ export const StateActions = {
       ready: false,
       source: {type: 'HTTP_RPC'},
     };
-    state.route = `/viewer`;
+    assignRoute(state, '/viewer');
   },
 
   openVideoFromFile(state: StateDraft, args: {file: File}): void {

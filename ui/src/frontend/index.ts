@@ -30,6 +30,7 @@ import {
 } from '../common/logs';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {argsToString} from '../common/url_utils';
 
 import {AnalyzePage} from './analyze_page';
 import {loadAndroidBugToolInfo} from './android_bug_tool';
@@ -252,12 +253,19 @@ class FrontendApi {
   }
 
   private redraw(): void {
+    const params = {'trace_id': globals.state.traceIdentifier};
     if (globals.state.route &&
-        globals.state.route !== this.router.getRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route);
+        !FrontendApi.urlsEquals(
+            globals.state.route, params, this.router.getRouteFromHash())) {
+      this.router.setRouteOnHash(globals.state.route, params);
     }
 
     globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  private static urlsEquals(route: string, params: {}, routeFromHash: string):
+      boolean {
+    return (route + argsToString(params)) === routeFromHash;
   }
 }
 

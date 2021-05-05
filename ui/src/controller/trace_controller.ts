@@ -209,6 +209,8 @@ export class TraceController extends Controller<States> {
   }
 
   private async loadTrace(): Promise<EngineMode> {
+    const cache = await caches.open('ui-perfetto-dev');
+
     this.updateStatus('Creating trace processor');
     // Check if there is any instance of the trace_processor_shell running in
     // HTTP RPC mode (i.e. trace_processor_shell -D).
