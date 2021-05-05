@@ -123,7 +123,11 @@ void PeriodicTask::RunTaskAndPostNext(base::WeakPtr<PeriodicTask> thiz,
     // just need to read() it.
     uint64_t ignored = 0;
     errno = 0;
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    PERFETTO_FATAL("timerfd for periodic tasks unsupported on Windows");
+#else
     auto rsize = base::Read(*thiz->timer_fd_, &ignored, sizeof(&ignored));
+#endif
     if (rsize != sizeof(uint64_t)) {
       if (errno == EAGAIN)
         return;  // A spurious wakeup. Rare, but can happen, just ignore.
