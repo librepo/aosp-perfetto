@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "442d3ef52602a9851e845fea1639b68b0ce33e64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a14dcd_afcd3bd3",
+        "filename": "src/base/periodic_task_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T15:10:35Z",
+      "side": 1,
+      "message": "I would have just created a temporary handle and checked it was invalid (from its operator bool)",
+      "range": {
+        "startLine": 93,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "442d3ef52602a9851e845fea1639b68b0ce33e64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
