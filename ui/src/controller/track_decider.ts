@@ -763,6 +763,10 @@ class TrackDecider {
         config: {
           trackId,
           maxDepth,
+          tid,
+          pid,
+          upid,
+          utid,
         }
       });
     }
