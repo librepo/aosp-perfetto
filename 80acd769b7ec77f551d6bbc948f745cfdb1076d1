@@ -16,6 +16,23 @@
       "message": "Follows up on the discussion we had yesterday and this doc: http://shortn/_Iglnf7Den3",
       "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4e5574_e2432912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T11:48:50Z",
+      "side": 1,
+      "message": "before I look at the code, where should the ID come from?\nShould we use the UUID from trace processor (which comes from the UUID in the trace)?\nThat seems easier to reason about, one less ID to think about.\nIt has one downside: not all traces have a UUID. we need to:\n\n1) [low prio] fix that eventually in traced. Low prio because we cannot fix (older versions of android) so we always need to deal with traces that won\u0027t have a uuid in the trace.\n2) IMHO trace processor needs to synthesize a UUID when its absent. IMHO a hash(first 4KB of the trace) is unique enough (or maybe could hash just the clocks). Remember that the trace header contains a snapshot of all the clocks. The chance that a trace has been recorded at the same CLOCK_REALTIME \u0026\u0026 CLOCK_BOOTTIME is extremely rare. Hash(first 4kb) it\u0027s quite nice because works with any sort of trace (Even JSON, fuchsia, etc)\n\nBut I\u0027d probably build this around the UUID that we have rather than creating a new ID? hjd@ thoughts?",
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
