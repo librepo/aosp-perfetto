@@ -16,6 +16,24 @@
       "message": "Hi Eric, I noticed this when renaming all of taylori\u0027s TODOs. It seems both the linked bug (crbug.com/978093) and the follow up bug (crbug.com/1006713) are closed. Do you know if it is possible to remove this work around now? Cheers!",
       "revId": "c617e97e1b169c7edbcfe8195812e5d9db603c86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa19671d_0d3c30d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-05T10:38:31Z",
+      "side": 1,
+      "message": "Let\u0027s try it :) In theory, the track-descriptor based disambiguation should detect pid reuse now.",
+      "parentUuid": "641370ef_723c7094",
+      "revId": "c617e97e1b169c7edbcfe8195812e5d9db603c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
