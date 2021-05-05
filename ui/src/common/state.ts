@@ -327,6 +327,7 @@ export interface State {
   updateChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
+  traceIdentifier?: string;
 }
 
 export const defaultTraceTime = {
