@@ -53,8 +53,10 @@ template <typename T,
           class Checker = internal::DefaultValidityChecker<T, InvalidValue>>
 class PERFETTO_EXPORT ScopedResource {
  public:
-  explicit ScopedResource(T t = InvalidValue) : t_(t) {}
   static constexpr T kInvalid = InvalidValue;
+  using ValidityChecker = Checker;
+
+  explicit ScopedResource(T t = InvalidValue) : t_(t) {}
   ScopedResource(ScopedResource&& other) noexcept {
     t_ = other.t_;
     other.t_ = InvalidValue;
