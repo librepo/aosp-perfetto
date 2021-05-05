@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e582150_13059115",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T16:38:06Z",
+      "side": 1,
+      "message": "thanks and sry for the delay. a couple of questions",
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e32b57_8bcc6f99",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T16:38:06Z",
+      "side": 1,
+      "message": "should this (and all the rest) be called ConversionJob*.\nJob is a bit too generic and I fear will tempt people to use it for any random bg stuff. Conversion makes it easier to search for and reason about imho.\nSame to the other variables/types/interfaces below",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121e5866_cd2db96b",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T16:38:06Z",
+      "side": 1,
+      "message": "out of curiosity why not the usual: export type JobStatus \u003d \u0027IN_PROGRESS\u0027, \u0027NOT_RUNNING\u0027 ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb25ff48_b1d824bb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T16:38:06Z",
+      "side": 1,
+      "message": "out of curiosity, why this is not just in the state (is a boolean no?)",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 46
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b08ab0a_7ea192f2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-05T16:38:06Z",
+      "side": 1,
+      "message": "why these are not in the state ? I understand why the published job result  isn\u0027t (but that realistically causes a download all the times so doesn\u0027t need to be persistet anywhere) but hwhy this ends up in globals?",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 403,
+        "endChar": 3
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
