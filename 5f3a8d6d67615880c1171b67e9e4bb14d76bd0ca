@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d7558b_f87935eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-05T18:39:54Z",
+      "side": 1,
+      "message": "PTAL, I tried a few variants of this and ended up deciding it\u0027s best if the muxer automatically prevents re-entrancy in all cases instead of relying on complicated plumbing on the embedder side. The downside of this is that you can no longer nest calls to DataSource::Trace() for different data sources, but that doesn\u0027t seem like a good idea to begin with.",
+      "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
