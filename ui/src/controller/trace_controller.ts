@@ -298,11 +298,21 @@ export class TraceController extends Controller<States> {
       Actions.navigate({route: '/viewer'}),
     ];
 
+    const mdTime = await this.engine.getTracingMetadataTimeBounds();
+
+    const visibleStartSec =
+        Math.max(traceTime.start, mdTime.start) - TRACE_MARGIN_TIME_S;
+    const visibleEndSec =
+        Math.min(traceTime.end, mdTime.end) + TRACE_MARGIN_TIME_S;
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
-    const resolution = (traceTime.end - traceTime.start) / 1000;
-    actions.push(Actions.setVisibleTraceTime(
-        {...traceTimeState, lastUpdate: Date.now() / 1000, resolution}));
+    const resolution = (visibleStartSec - visibleEndSec) / 1000;
+    actions.push(Actions.setVisibleTraceTime({
+      startSec: visibleStartSec,
+      endSec: visibleEndSec,
+      lastUpdate: Date.now() / 1000,
+      resolution
+    }));
 
     globals.dispatchMultiple(actions);
 
