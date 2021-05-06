@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7113cf81_e3ab633b",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-06T17:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5119012_a927b017",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "6f60e8b3773c7d5d6db7d747da0b1f6f14250678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3443d99_edb9d556",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-06T16:02:44Z",
       "side": 1,
       "message": "is this used in a mainline (or other api) boundary?\nIf so this switch will break subtly if we introduce a new enum value at some point but this code doesn\u0027t get recompiled.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 44
+      },
+      "revId": "6f60e8b3773c7d5d6db7d747da0b1f6f14250678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d0386f_e765db71",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-06T17:15:50Z",
+      "side": 1,
+      "message": "this is only used in the in-tree build of our binaries.\n\nSee CanProfile above\n\n#if !PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD) || \\\n    !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)\nCanProfileAndroid(...);",
+      "parentUuid": "c3443d99_edb9d556",
       "range": {
         "startLine": 100,
         "startChar": 0,
