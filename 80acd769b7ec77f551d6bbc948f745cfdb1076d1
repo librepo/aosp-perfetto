@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ec50bbd_9d392ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T15:16:14Z",
+      "side": 1,
+      "message": "\u003e Yes it would be nice to reuse the UUID from the trace processor if possible.\n\u003e It has another advantage byond being one less ID to worry about, if you open the same trace twice it will have the same UUID and so we won\u0027t end up with two copies in the local cache of traces.\n\u003e \n\u003e Currently we set the UUID in the metadata table here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;l\u003d648?q\u003duuid%20f:trace_\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:external%2Fperfetto%2F\n\u003e \n\u003e Would be nice if the trace processor was deterministic (ruling out using the normal   code we have for generating UUIDs: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/base/uuid.cc;l\u003d33;bpv\u003d1;bpt\u003d1 and arguing in favour of using the hash). I can see potential niche situations where this would get us into problems (e.g. someone manually generating a trace which always has the same prefix because \n\nIf somebody generates a trace that has the same UUID they are asking for problems and I don\u0027t feel bad breaking them. The clue is in the name (\"unique\")\n\nthere is bunch of symbols/interned data etc) but probably worth it over all. I had an old patch to hash the whole trace on import which might be useful reference: https://android-review.googlesource.com/c/platform/external/perfetto/+/1159806 but best to chat to lalitm before embarking on anything of that nature.\n\nI though to that and I am not a fan of hashing the full trace, for two reasons:\n1. Performance, yet another thing in the import path\n2. It breaks badly the day that we do streaming / continuous trace piping. At that point the trace doesn\u0027t have an end.\n\nIMHO hashing the first 4KB is pragmatic enough breakpad used to do that to identify .so(s) for chrome crashes until we eventually switched to .gnu.note-id and turned out to be fine even at the chrome scale (until I discovered it was not :P).\n\n\u003e For now we could try to query the UUID from the trace and if it doesn\u0027t exist we could generate one in the UI?\n\nFine but I\u0027d do the hashing soon after (or we won\u0027t do ever again)",
+      "parentUuid": "ac759e85_01f80248",
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dbe8429_7957bee6",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 3
