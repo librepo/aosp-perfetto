@@ -177,4 +177,24 @@ export abstract class Engine {
     const res = (await this.queryOneRow(query));
     return new TimeSpan(res[0] / 1e9, res[1] / 1e9);
   }
+
+  async getTracingMetadataTimeBounds(): Promise<TimeSpan> {
+    const query = `select name, int_value from metadata
+         where name = 'tracing_started_ns' or name = 'tracing_disabled_ns' 
+         or name = 'all_data_source_started_ns'`;
+    const rawResult = (await this.query(query));
+    const numRows = slowlyCountRows(rawResult);
+    const cols = rawResult.columns;
+    let startBound = -Infinity;
+    let endBound = Infinity;
+    for (let row = 0; row < numRows; row++) {
+      if (isNaN(cols[1].longValues[row])) continue;
+      if (cols[0].longValues[row] === 'tracing_disabled_ns') {
+        endBound = Math.max(endBound, cols[1].longValues[row] / 1e9);
+      } else {
+        startBound = Math.max(startBound, cols[1].longValues[row] / 1e9);
+      }
+    }
+    return new TimeSpan(startBound, endBound);
+  }
 }
