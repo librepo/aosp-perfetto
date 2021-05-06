@@ -41,7 +41,7 @@ import "protos/perfetto/config/track_event/track_event_config.proto";
 message DataSourceConfig {
   enum SessionInitiator {
     SESSION_INITIATOR_UNSPECIFIED = 0;
-    SESSION_INITIATOR_STATSD = 1;
+    SESSION_INITIATOR_TRUSTED_SYSTEM = 1;
   };
   // Data source unique name, e.g., "linux.ftrace". This must match
   // the name passed by the data source when it registers (see
