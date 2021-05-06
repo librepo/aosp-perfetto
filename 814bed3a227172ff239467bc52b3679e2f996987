@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939f902b_0c5cbe8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T10:29:03Z",
+      "side": 1,
+      "message": "Okay — keeping this in trace_processor/util per recent discussions now, PTAL!",
+      "revId": "814bed3a227172ff239467bc52b3679e2f996987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
