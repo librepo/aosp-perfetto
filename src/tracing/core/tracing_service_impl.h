@@ -60,6 +60,10 @@ class SharedMemoryArbiterImpl;
 class TraceBuffer;
 class TracePacket;
 
+perfetto::protos::gen::DataSourceConfig::SessionInitiator GetSessionInitiator(
+    uid_t consumer_uid,
+    int32_t statsd_triggering_config_uid);
+
 // The tracing service business logic.
 class TracingServiceImpl : public TracingService {
  private:
