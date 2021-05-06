@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "b220c3b73c936b679bda8f63e7825d03cfb0fe5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e307ef6_232abb26",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-06T09:27:57Z",
+      "side": 1,
+      "message": "What do you think about moving the TODOs from code into buganizer?\n\nAn advantage would be that we have a single source of truth for issues and a disadvantage having to do the extra work.",
+      "revId": "b220c3b73c936b679bda8f63e7825d03cfb0fe5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
