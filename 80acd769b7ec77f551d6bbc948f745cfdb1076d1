@@ -33,6 +33,64 @@
       "message": "before I look at the code, where should the ID come from?\nShould we use the UUID from trace processor (which comes from the UUID in the trace)?\nThat seems easier to reason about, one less ID to think about.\nIt has one downside: not all traces have a UUID. we need to:\n\n1) [low prio] fix that eventually in traced. Low prio because we cannot fix (older versions of android) so we always need to deal with traces that won\u0027t have a uuid in the trace.\n2) IMHO trace processor needs to synthesize a UUID when its absent. IMHO a hash(first 4KB of the trace) is unique enough (or maybe could hash just the clocks). Remember that the trace header contains a snapshot of all the clocks. The chance that a trace has been recorded at the same CLOCK_REALTIME \u0026\u0026 CLOCK_BOOTTIME is extremely rare. Hash(first 4kb) it\u0027s quite nice because works with any sort of trace (Even JSON, fuchsia, etc)\n\nBut I\u0027d probably build this around the UUID that we have rather than creating a new ID? hjd@ thoughts?",
       "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac759e85_01f80248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:44:46Z",
+      "side": 1,
+      "message": "Yes it would be nice to reuse the UUID from the trace processor if possible.\nIt has another advantage byond being one less ID to worry about, if you open the same trace twice it will have the same UUID and so we won\u0027t end up with two copies in the local cache of traces.\n\nCurrently we set the UUID in the metadata table here: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;l\u003d648?q\u003duuid%20f:trace_\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:external%2Fperfetto%2F\n\nWould be nice if the trace processor was deterministic (ruling out using the normal   code we have for generating UUIDs: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/base/uuid.cc;l\u003d33;bpv\u003d1;bpt\u003d1 and arguing in favour of using the hash). I can see potential niche situations where this would get us into problems (e.g. someone manually generating a trace which always has the same prefix because there is bunch of symbols/interned data etc) but probably worth it over all. I had an old patch to hash the whole trace on import which might be useful reference: https://android-review.googlesource.com/c/platform/external/perfetto/+/1159806 but best to chat to lalitm before embarking on anything of that nature.\n\nFor now we could try to query the UUID from the trace and if it doesn\u0027t exist we could generate one in the UI?",
+      "parentUuid": "3a4e5574_e2432912",
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbe8429_7957bee6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:44:46Z",
+      "side": 1,
+      "message": "We import a library already for generating uuids: https://source.corp.google.com/android/external/perfetto/ui/src/controller/track_decider.ts;l\u003d965?q\u003duuid%20f:ts\u0026sq\u003dpackage:android%20f:external%2Fperfetto it might be better to use that base64 encoded or something.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff559a0_5cb5f306",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:44:46Z",
+      "side": 1,
+      "message": "Rather than here (which makes it quite easy to forget to clear this/set this at the right moments) could we put this on EngineConfig? Or better yet if it\u0027s coming from the trace make it a published bit of information.",
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
