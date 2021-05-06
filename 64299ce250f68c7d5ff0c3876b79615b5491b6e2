@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228a72c1_f3e199c9",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 0,
+      "message": "I don\u0027t think we want to remove this part since we only just added it? :)",
+      "range": {
+        "startLine": 770,
+        "startChar": 10,
+        "endLine": 770,
+        "endChar": 15
+      },
+      "revId": "64299ce250f68c7d5ff0c3876b79615b5491b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

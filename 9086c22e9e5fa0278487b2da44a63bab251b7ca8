@@ -117,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b5982c_1d59b330",
+        "filename": "src/util/track_event/track_event_args_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "Sgtm!",
+      "parentUuid": "f8527c97_c2330b46",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "9086c22e9e5fa0278487b2da44a63bab251b7ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8840f03f_95195e91",

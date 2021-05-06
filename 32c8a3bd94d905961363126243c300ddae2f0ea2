@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4babdde5_969ac2f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "I agree that we should figure out the overall direction here separately. Meanwhile, here\u0027s a few things that stood out from the patch.",
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2481d2cf_dfe08334",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "nit: why the extra scope?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58b611a_8d836a92",
+        "filename": "src/trace_processor/util/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "I don\u0027t think we quite settled on this plan yet based on the discussion, so we probably shouldn\u0027t codify it in this comment.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c5129b_02e1eb65",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "Not public anymore?",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38983ff8_bc569205",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "nit: calling this |dest_| would be a little clearer.",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05de9a14_0dfdf8c7",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "nit: ParseField?",
+      "range": {
+        "startLine": 168,
+        "startChar": 24,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07242a0_e4cf169c",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "Unsigned?",
+      "range": {
+        "startLine": 190,
+        "startChar": 15,
+        "endLine": 190,
+        "endChar": 25
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4940ac50_9212e2d8",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "This can create a lot of temporary allocations. Could we pass strings as ConstBytes instead?",
+      "range": {
+        "startLine": 205,
+        "startChar": 56,
+        "endLine": 205,
+        "endChar": 67
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7de138_53d134ab",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "Can we make this a runtime error instead? I don\u0027t think we should crash the trace processor no matter what kind of data is thrown at it.",
+      "range": {
+        "startLine": 226,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fa1b34_091189a4",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "nit: I think you mean e.g. :)",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3828ec_26b9ea40",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T15:05:24Z",
+      "side": 1,
+      "message": "Would |allowed_fields| make this more obvious?",
+      "range": {
+        "startLine": 127,
+        "startChar": 57,
+        "endLine": 127,
+        "endChar": 63
+      },
+      "revId": "32c8a3bd94d905961363126243c300ddae2f0ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
