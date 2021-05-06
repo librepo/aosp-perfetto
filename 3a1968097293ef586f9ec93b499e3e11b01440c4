@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac61635_51fa6d75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:28:14Z",
+      "side": 1,
+      "message": "nice! Two small nits otherwise looks good",
+      "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04864ede_1332907e",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:28:14Z",
+      "side": 1,
+      "message": "nit: You can use the new query API to make this a bit nicer, should be something approximately like this:\n\n  import {iter, STR, NUM_NULL} from \u0027./query_iterator\u0027;\n\n  const query \u003d await engine.query(`\n     select name, int_value as intValue from metadata [...]\n  `);\n  const it \u003d iter({\"name\": STR, \"intValue\": NUM_NULL}, query);\n  for (; it.valid(); it.next()) {\n     const name \u003d it.row.name;\n     const intValue \u003d it.row.intValue;\n     // ...\n  }",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 71
+      },
+      "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51e4b3e_354320af",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T14:28:14Z",
+      "side": 1,
+      "message": "nit: Small thing, let\u0027s ensure that visibleStartSec \u003c\u003d visibleEndSec even in the event the metadata timebounds is super messed up.",
+      "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
