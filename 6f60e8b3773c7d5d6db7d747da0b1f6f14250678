@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95482c8f_4fed7dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T16:02:44Z",
+      "side": 1,
+      "message": "can you plz update the doc and link it here?",
+      "revId": "6f60e8b3773c7d5d6db7d747da0b1f6f14250678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5119012_a927b017",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T16:02:44Z",
+      "side": 1,
+      "message": "can you add some comment about the fact that:\n\n- This is based on identity checking the UID of the consumer.\n- We expect the consuemer to be a privileged system app.\n- We expect the consumer to not allow control of tracing from the local device.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "6f60e8b3773c7d5d6db7d747da0b1f6f14250678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3443d99_edb9d556",
+        "filename": "src/profiling/common/producer_support.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T16:02:44Z",
+      "side": 1,
+      "message": "is this used in a mainline (or other api) boundary?\nIf so this switch will break subtly if we introduce a new enum value at some point but this code doesn\u0027t get recompiled.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 44
+      },
+      "revId": "6f60e8b3773c7d5d6db7d747da0b1f6f14250678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
