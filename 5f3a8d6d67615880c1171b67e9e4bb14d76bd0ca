@@ -50,6 +50,42 @@
       "message": "LGTM but out of curiosity could you add an example of renetrancy on the cl description.\nI understand the part where we make the reentrancy check more global, because reentering from a different data source is still problematic.\nI am not fully sure I understand why we need a wrapped task runner though, isn\u0027t the general re-entrancy protection mechanism enough? ",
       "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141bc8de_8f273a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T12:28:39Z",
+      "side": 1,
+      "message": "Sure thing, added the case I was hitting on the Chrome side. The basic per-trace-event re-entrancy protection isn\u0027t enough because we\u0027re not actually recursing through trace points, but instead through calls to PostTask.",
+      "parentUuid": "43e71837_6ccbff3c",
+      "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b78fab6_0840af0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-06T12:28:39Z",
+      "side": 1,
+      "message": "That\u0027s my working assumption, especially for the mojo backend. We could decide to revisit that at some point, but even if we\u0027re only using Perfetto\u0027s own task runners there\u0027s still a non-zero chance some callback into the platform will end up triggering an unexpected trace event. We might want to guard for that for every platform entrypoint, but I\u0027m just starting with the task runner for now since that\u0027s the most critical one.",
+      "parentUuid": "86865488_6bcca810",
+      "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
