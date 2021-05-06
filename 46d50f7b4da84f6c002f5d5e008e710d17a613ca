@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4ca7ff_5916a47f",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca8c60db_093a234e",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8602bfa_582424be",
@@ -104,6 +128,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "721249d5_53b7f08c",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aaccf0d_2b08f9ae",
+      "range": {
+        "startLine": 74,
+        "startChar": 43,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb6b91c_bfdd3f4b",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8602bfa_582424be",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3163e46c_58f64c11",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcd5f36_bf735138",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3163e46c_58f64c11",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be073e06_a95f0ed4",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-04-29T08:50:06Z",
       "side": 1,
       "message": "nit: a",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24900c67_c2da02a3",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be073e06_a95f0ed4",
       "range": {
         "startLine": 85,
         "startChar": 45,
@@ -196,6 +316,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fb6fd0_cec5798a",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9377f5b2_cd20d158",
+      "range": {
+        "startLine": 86,
+        "startChar": 61,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941b715b_c4cf1fd8",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0781c84e_7b5e59b0",
+      "range": {
+        "startLine": 86,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 20
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cdaff69_074d891c",
@@ -213,6 +381,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb08d97_2c14f39f",
+        "filename": "src/trace_processor/importers/proto/args_table_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdaff69_074d891c",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21ec0a58_63771680",
@@ -226,6 +412,24 @@
       "writtenOn": "2021-04-29T08:50:06Z",
       "side": 1,
       "message": "should we have a test with both per-field and per-type override for a field, verifying which one takes precedence?",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1df653_1a38e255",
+        "filename": "src/trace_processor/importers/proto/args_table_utils_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21ec0a58_63771680",
       "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -300,6 +504,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b4d957_dcc7b0a6",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c287084_16e3bd7d",
+      "range": {
+        "startLine": 1534,
+        "startChar": 8,
+        "endLine": 1534,
+        "endChar": 15
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "006d4b3f_14844e9f",
@@ -313,6 +541,24 @@
       "writtenOn": "2021-04-29T08:50:06Z",
       "side": 1,
       "message": "mind adding a comment describing the purpose of this? e.g.\n\n  // This assumes a nested \"repeated DebugAnnotations debug_annotations\" field\n  // (e.g. flat_key: \"my_message.debug_annotations\").\n  // We don\u0027t want to store these annotations as an array with [key, value]\n  // entries in the args model, but instead add each key directly into the\n  // embedding message\u0027s args (e.g. \"my_message.key\").",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b939c0_cac88a9f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Refactored this — now it looks much less ugly.",
+      "parentUuid": "006d4b3f_14844e9f",
       "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -334,6 +580,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc367bf_02a55157",
+        "filename": "src/tracing/traced_proto_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46c54fbf_3beef323",
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e119d67_61d2e64a",
@@ -347,6 +611,30 @@
       "writtenOn": "2021-04-29T08:50:06Z",
       "side": 1,
       "message": "nit: remove extra whitespace",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5909cbb3_d04f2534",
+        "filename": "test/trace_processor/track_event/track_event_typed_args.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-06T22:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e119d67_61d2e64a",
       "range": {
         "startLine": 137,
         "startChar": 30,
