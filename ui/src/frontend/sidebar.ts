@@ -504,8 +504,8 @@ function shareTrace(e: Event) {
   if (!isShareable() || !isTraceLoaded()) return;
 
   const result = confirm(
-      `Upload the trace and generate a permalink. ` +
-      `The trace will be accessible by anybody with the permalink.`);
+      `Sharing will upload the trace and generate a permalink. ` +
+      `The trace will be accessible to anybody with the permalink.`);
   if (result) {
     globals.logging.logEvent('Trace Actions', 'Create permalink');
     globals.dispatch(Actions.createPermalink({isRecordingConfig: false}));
@@ -718,8 +718,10 @@ export class Sidebar implements m.ClassComponent {
           target: typeof item.a === 'string' ? '_blank' : null,
           disabled: false,
         };
-        if (item.a === openCurrentTraceWithOldUI &&
-            globals.state.traceConversionInProgress) {
+        if ((item.a === openCurrentTraceWithOldUI &&
+             globals.state.traceConversionInProgress) ||
+            (item.a === shareTrace &&
+             globals.state.permalinkCreationInProgress)) {
           attrs.onclick = e => e.preventDefault();
           css = '.pending';
         }

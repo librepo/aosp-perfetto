@@ -428,6 +428,7 @@ export const StateActions = {
       hash: undefined,
       isRecordingConfig: args.isRecordingConfig
     };
+    state.permalinkCreationInProgress = true;
   },
 
   setPermalink(state: StateDraft, args: {requestId: string; hash: string}):
@@ -435,6 +436,7 @@ export const StateActions = {
         // Drop any links for old requests.
         if (state.permalink.requestId !== args.requestId) return;
         state.permalink = args;
+        state.permalinkCreationInProgress = false;
       },
 
   loadPermalink(state: StateDraft, args: {hash: string}): void {

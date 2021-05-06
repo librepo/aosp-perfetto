@@ -124,6 +124,7 @@ export class PermalinkController extends Controller<'main'> {
         uploadState = produce(globals.state, draft => {
           draft.engines[engine.id].source = {type: 'URL', url};
           draft.permalink = {};
+          draft.permalinkCreationInProgress = false;
         });
       }
     }
