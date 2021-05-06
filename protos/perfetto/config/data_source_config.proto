@@ -42,6 +42,7 @@ message DataSourceConfig {
   enum SessionInitiator {
     SESSION_INITIATOR_UNSPECIFIED = 0;
     SESSION_INITIATOR_STATSD = 1;
+    SESSION_INITIATOR_SHELL = 2;
   };
   // Data source unique name, e.g., "linux.ftrace". This must match
   // the name passed by the data source when it registers (see
