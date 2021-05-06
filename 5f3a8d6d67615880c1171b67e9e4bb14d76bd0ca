@@ -33,6 +33,23 @@
       "message": "Are we still going to use chrome task runners for the client lib?",
       "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e71837_6ccbff3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T11:15:12Z",
+      "side": 1,
+      "message": "LGTM but out of curiosity could you add an example of renetrancy on the cl description.\nI understand the part where we make the reentrancy check more global, because reentering from a different data source is still problematic.\nI am not fully sure I understand why we need a wrapped task runner though, isn\u0027t the general re-entrancy protection mechanism enough? ",
+      "revId": "5f3a8d6d67615880c1171b67e9e4bb14d76bd0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
