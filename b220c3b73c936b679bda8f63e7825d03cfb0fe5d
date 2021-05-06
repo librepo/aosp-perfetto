@@ -33,6 +33,24 @@
       "message": "What do you think about moving the TODOs from code into buganizer?\n\nAn advantage would be that we have a single source of truth for issues and a disadvantage having to do the extra work.",
       "revId": "b220c3b73c936b679bda8f63e7825d03cfb0fe5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6410795f_2fec6067",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T15:19:44Z",
+      "side": 1,
+      "message": "Yes it\u0027s best practice to link the TODOs to bugs when they are added https://engdoc.corp.google.com/eng/doc/tott/episodes/486.md?cl\u003dhead\nBut it does tend to be be some busy work for some things. At some point we should inventory the TODOs in the UI.",
+      "parentUuid": "4e307ef6_232abb26",
+      "revId": "b220c3b73c936b679bda8f63e7825d03cfb0fe5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
