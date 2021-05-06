@@ -39,6 +39,30 @@
       },
       "revId": "736ed8e516bff1cabf12379882b959f04bbd42cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b7e00f_7248496f",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-06T15:17:14Z",
+      "side": 1,
+      "message": "Yes, after we figure out what\u0027s causing this we can remove this. I\u0027ve added a TODO linked to the bug so I don\u0027t forget.",
+      "parentUuid": "bad10475_80d1dbc0",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 15
+      },
+      "revId": "736ed8e516bff1cabf12379882b959f04bbd42cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
