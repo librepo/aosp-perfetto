@@ -74,8 +74,8 @@ source_set("service") {
   ]
   if (is_android && perfetto_build_with_android) {
     deps += [
-      "../../android_internal:lazy_library_loader",
       "../../android_internal:headers",
+      "../../android_internal:lazy_library_loader",
     ]
   }
 }
@@ -87,6 +87,7 @@ perfetto_unittest_source_set("unittests") {
     ":service",
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
+    "../../../protos/perfetto/config:zero",
     "../../../protos/perfetto/trace:cpp",
     "../../../protos/perfetto/trace:zero",
     "../../../protos/perfetto/trace/ftrace:cpp",

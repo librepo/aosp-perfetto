@@ -298,6 +298,20 @@ constexpr size_t TracingServiceImpl::kMaxShmSize;
 constexpr uint32_t TracingServiceImpl::kDataSourceStopTimeoutMs;
 constexpr uint8_t TracingServiceImpl::kSyncMarker[];
 
+DataSourceConfig::SessionInitiator GetSessionInitiator(
+    uid_t consumer_uid,
+    int32_t statsd_triggering_config_uid) {
+  if (consumer_uid == 1066 /* AID_STATSD */) {
+    if (statsd_triggering_config_uid != 2000 /* AID_SHELL */
+        && statsd_triggering_config_uid != 0 /* AID_ROOT */) {
+      return DataSourceConfig::SESSION_INITIATOR_STATSD;
+    } else {
+      return DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED;
+    }
+  } else {
+    return DataSourceConfig::SESSION_INITIATOR_SHELL;
+  }
+}
 // static
 std::unique_ptr<TracingService> TracingService::CreateInstance(
     std::unique_ptr<SharedMemory::Factory> shm_factory,
@@ -2401,14 +2415,9 @@ TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
   ds_config.set_stop_timeout_ms(tracing_session->data_source_stop_timeout_ms());
   ds_config.set_enable_extra_guardrails(
       tracing_session->config.enable_extra_guardrails());
-  if (tracing_session->consumer_uid == 1066 /* AID_STATSD */) {
-    ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_STATSD);
-  } else {
-    // Unset in case the consumer set it.
-    // We need to be able to trust this field.
-    ds_config.set_session_initiator(
-        DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
-  }
+  ds_config.set_session_initiator(GetSessionInitiator(
+      tracing_session->consumer_uid,
+      tracing_session->config.statsd_metadata().triggering_config_uid()));
   ds_config.set_tracing_session_id(tracing_session->id);
   BufferID global_id = tracing_session->buffers_index[relative_buffer_id];
   PERFETTO_DCHECK(global_id);
