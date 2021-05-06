@@ -59,6 +59,7 @@ TEST(CanProfileAndroidTest, NonUserNonProfileableAppExtraGuardrails) {
 TEST(CanProfileAndroidTest, UserProfileableApp) {
   DataSourceConfig ds_config;
   ds_config.set_enable_extra_guardrails(false);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example.profileable 10001 0 "
@@ -71,6 +72,7 @@ TEST(CanProfileAndroidTest, UserProfileableApp) {
 TEST(CanProfileAndroidTest, UserProfileableAppMultiuser) {
   DataSourceConfig ds_config;
   ds_config.set_enable_extra_guardrails(false);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example.profileable 10001 0 "
@@ -95,6 +97,7 @@ TEST(CanProfileAndroidTest, UserNonProfileableApp) {
 TEST(CanProfileAndroidTest, UserDebuggableApp) {
   DataSourceConfig ds_config;
   ds_config.set_enable_extra_guardrails(false);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example.profileable 10001 1 "
@@ -118,8 +121,7 @@ TEST(CanProfileAndroidTest, UserProfileableMatchingInstallerStatsd) {
 
 TEST(CanProfileAndroidTest, UserProfileableMatchingInstallerShell) {
   DataSourceConfig ds_config;
-  ds_config.set_session_initiator(
-      DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example 10001 0 /data/user/0/invalid.example "
@@ -143,8 +145,7 @@ TEST(CanProfileAndroidTest, UserProfileableNonMatchingInstallerStatsd) {
 
 TEST(CanProfileAndroidTest, UserProfileableNonMatchingInstallerShell) {
   DataSourceConfig ds_config;
-  ds_config.set_session_initiator(
-      DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example 10001 0 /data/user/0/invalid.example "
@@ -156,8 +157,7 @@ TEST(CanProfileAndroidTest, UserProfileableNonMatchingInstallerShell) {
 
 TEST(CanProfileAndroidTest, UserProfileableFromShellWithInstallerOldPackages) {
   DataSourceConfig ds_config;
-  ds_config.set_session_initiator(
-      DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  ds_config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_SHELL);
   auto tmp = base::TempFile::Create();
   constexpr char content[] =
       "invalid.example 10001 0 /data/user/0/invalid.example "

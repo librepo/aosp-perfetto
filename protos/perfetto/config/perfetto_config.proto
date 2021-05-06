@@ -1331,7 +1331,14 @@ message TrackEventConfig {
 message DataSourceConfig {
   enum SessionInitiator {
     SESSION_INITIATOR_UNSPECIFIED = 0;
+    // Trace initiated by a trusted app (USAGE_STATS and DUMP permission) via
+    // statsd.
     SESSION_INITIATOR_STATSD = 1;
+    // Trace initiated by the device user, e.g. via shell, Android Studio, or
+    // Traceur.
+    // This is called SHELL to mirror the <profileable android:shell="true"/>
+    // flag that has the same semantic.
+    SESSION_INITIATOR_SHELL = 2;
   };
   // Data source unique name, e.g., "linux.ftrace". This must match
   // the name passed by the data source when it registers (see
@@ -1360,6 +1367,7 @@ message DataSourceConfig {
   optional bool enable_extra_guardrails = 6;
 
   // Set by the service to indicate which user initiated this trace.
+  // This field was introduced in Android 12.
   // DO NOT SET in consumer as this will be overridden by the service.
   optional SessionInitiator session_initiator = 8;
 

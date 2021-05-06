@@ -37,6 +37,7 @@
 #include "src/tracing/test/test_shared_memory.h"
 #include "test/gtest_and_gmock.h"
 
+#include "protos/perfetto/config/data_source_config.gen.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.gen.h"
 #include "protos/perfetto/trace/test_event.gen.h"
 #include "protos/perfetto/trace/test_event.pbzero.h"
@@ -3688,6 +3689,44 @@ TEST_F(TracingServiceImplTest, ProducerProvidedSMBInvalidSizes) {
                     std::move(shm));
   EXPECT_FALSE(producer->endpoint()->IsShmemProvidedByProducer());
   EXPECT_EQ(producer->endpoint()->shared_memory(), nullptr);
+}
+
+TEST(GetSessionInitiatorTest, StatsdFromApp) {
+  EXPECT_EQ(
+      GetSessionInitiator(1066 /* AID_STATSD */, 10003 /* some app */),
+      protos::gen::DataSourceConfig_SessionInitiator_SESSION_INITIATOR_STATSD);
+}
+
+TEST(GetSessionInitiatorTest, StatsdFromShell) {
+  EXPECT_EQ(
+      GetSessionInitiator(1066 /* AID_STATSD */, 2000 /* AID_SHELL */),
+      protos::gen::
+          DataSourceConfig_SessionInitiator_SESSION_INITIATOR_UNSPECIFIED);
+}
+
+TEST(GetSessionInitiatorTest, StatsdFromRoot) {
+  EXPECT_EQ(
+      GetSessionInitiator(1066 /* AID_STATSD */, 0 /* AID_ROOT */),
+      protos::gen::
+          DataSourceConfig_SessionInitiator_SESSION_INITIATOR_UNSPECIFIED);
+}
+
+TEST(GetSessionInitiatorTest, Shell) {
+  EXPECT_EQ(
+      GetSessionInitiator(2000 /* AID_SHELL */, 0),
+      protos::gen::DataSourceConfig_SessionInitiator_SESSION_INITIATOR_SHELL);
+}
+
+TEST(GetSessionInitiatorTest, Root) {
+  EXPECT_EQ(
+      GetSessionInitiator(0 /* AID_ROOT */, 0),
+      protos::gen::DataSourceConfig_SessionInitiator_SESSION_INITIATOR_SHELL);
+}
+
+TEST(GetSessionInitiatorTest, Traceur) {
+  EXPECT_EQ(
+      GetSessionInitiator(10003 /* some app */, 0),
+      protos::gen::DataSourceConfig_SessionInitiator_SESSION_INITIATOR_SHELL);
 }
 
 }  // namespace perfetto
