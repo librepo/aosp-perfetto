@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "736ed8e516bff1cabf12379882b959f04bbd42cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad10475_80d1dbc0",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-06T11:19:17Z",
+      "side": 1,
+      "message": "do we plan to remove this at some point?\nThis is a fastpath and might slow down significantly the track code I think (it\u0027s not the extra branch, I think the problem is that if you have something that throws in a function v8 starts being a bit more conservative around what it can assume (I think)",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 15
+      },
+      "revId": "736ed8e516bff1cabf12379882b959f04bbd42cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
