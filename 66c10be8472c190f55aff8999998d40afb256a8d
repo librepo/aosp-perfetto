@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdcf6d1c_6c891b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-07T10:38:15Z",
+      "side": 1,
+      "message": "PTAL. In theory I think we should use a release/acquire fence pair here, but since DataSource::Trace will end up doing an acquire load for the instances bitmask before it does anything non-trivial with the muxer that part should be safe. DataSource::GetOrCreateDataSource() can still end up accessing the muxer without a release/acquire fence, but that race has been there since the dawn of time and I don\u0027t think we\u0027ve seen any issues with it.",
+      "revId": "66c10be8472c190f55aff8999998d40afb256a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
