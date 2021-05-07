@@ -133,6 +133,8 @@ class PERFETTO_EXPORT TracedValue {
   void WriteString(const char*, size_t len) &&;
   void WriteString(const std::string&) &&;
   void WritePointer(const void* value) &&;
+  template <typename MessageType>
+  TracedProto<MessageType> WriteProto() &&;
 
   // Rules for writing nested dictionaries and arrays:
   // - Only one scope (TracedArray, TracedDictionary or TracedValue) can be
@@ -173,6 +175,16 @@ class PERFETTO_EXPORT TracedValue {
 
   internal::CheckedScope checked_scope_;
 };
+
+template <typename MessageType>
+TracedProto<MessageType> TracedValue::WriteProto() && {
+  // TODO(altimin): Support interning here.
+  context_->set_proto_type_name(MessageType::GetName());
+  return TracedProto<MessageType>(
+      context_->template BeginNestedMessage<MessageType>(
+          protos::pbzero::DebugAnnotation::kProtoValueFieldNumber),
+      nullptr);
+}
 
 class PERFETTO_EXPORT TracedArray {
  public:

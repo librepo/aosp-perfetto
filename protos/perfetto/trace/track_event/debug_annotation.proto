@@ -57,7 +57,7 @@ package perfetto.protos;
 //     }
 //   }
 //
-// Next ID: 13.
+// Next ID: 16.
 message DebugAnnotation {
   // Name fields are set only for dictionary entries.
   oneof name_field {
@@ -84,6 +84,11 @@ message DebugAnnotation {
     // NestedValue yet.
     string legacy_json_value = 9;
   }
+
+  // Used to embed arbitrary protos.
+  optional string proto_type_name = 13;
+  optional uint32 proto_type_iid = 14;
+  optional bytes proto_value = 15;
 
   repeated DebugAnnotation dict_entries = 11;
   repeated DebugAnnotation array_values = 12;
