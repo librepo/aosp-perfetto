@@ -101,7 +101,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, SingleRow) {
   Insert(&slice_table, 1 /*ts*/, 5 /*dur*/, 1 /*track_id*/, name,
          base::nullopt /*parent*/);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
@@ -119,7 +119,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, DoubleRow) {
                    base::nullopt);
   Insert(&slice_table, 1 /*ts*/, 5 /*dur*/, 1 /*track_id*/, name, id);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
@@ -142,7 +142,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleRows) {
   auto e = Insert(&slice_table, 1 /*ts*/, 1 /*dur*/, 1 /*track_id*/, name, d);
   base::ignore_result(e);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1")}}, {});
@@ -172,7 +172,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleTracks) {
   base::ignore_result(b);
   base::ignore_result(y);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
@@ -207,7 +207,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, MultipleTracksWithGap) {
   base::ignore_result(q);
   base::ignore_result(y);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
 
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
@@ -240,7 +240,7 @@ TEST(ExperimentalSliceLayoutGeneratorTest, FilterOutTracks) {
   base::ignore_result(b);
   base::ignore_result(q);
 
-  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table);
+  ExperimentalSliceLayoutGenerator gen(&pool, &slice_table, nullptr);
   std::unique_ptr<Table> table = gen.ComputeTable(
       {Constraint{kColumn, FilterOp::kEq, SqlValue::String("1,2")}}, {});
   ExpectOutput(*table, R"(
