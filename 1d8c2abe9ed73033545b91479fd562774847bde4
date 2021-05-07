@@ -16,6 +16,29 @@
       "message": "Turns out we still need to make the muxer instance atomic since there\u0027s one test which overrides the muxer after construction. PTAL.",
       "revId": "1d8c2abe9ed73033545b91479fd562774847bde4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2f747f_bd971289",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-07T14:17:39Z",
+      "side": 1,
+      "message": "This creates a somewhat false sense of security. IIUC, you can still read this new instance pointer from different threads before the muxer was \"really\" initialized. \n\nAFAIU that\u0027s something we \"accept\"? Should we comment somewhere why we think that\u0027s ok?",
+      "range": {
+        "startLine": 699,
+        "startChar": 5,
+        "endLine": 699,
+        "endChar": 64
+      },
+      "revId": "1d8c2abe9ed73033545b91479fd562774847bde4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
