@@ -63,6 +63,30 @@
       },
       "revId": "66c10be8472c190f55aff8999998d40afb256a8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bca618e_b688db71",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-07T12:08:55Z",
+      "side": 1,
+      "message": "Chatted offline, looks like TSAN complains about a race between a task posted during Muxer initialization and InitializeInstance(), which we can probably address by posting after InitializeInstance().",
+      "parentUuid": "a81ff771_da2e9719",
+      "range": {
+        "startLine": 1618,
+        "startChar": 51,
+        "endLine": 1618,
+        "endChar": 71
+      },
+      "revId": "66c10be8472c190f55aff8999998d40afb256a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
