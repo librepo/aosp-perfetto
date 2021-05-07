@@ -16,6 +16,57 @@
       "message": "ptal, thanks!",
       "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9cfbb5_1cc45170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-07T07:59:59Z",
+      "side": 1,
+      "message": "Thanks for sending over.",
+      "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4e4c19_0fdab4d2",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-07T07:59:59Z",
+      "side": 1,
+      "message": "Does the generated link work for you? In the CI, if I click on the link, it redirects to a page:\n\n```\nThis XML file does not appear to have any style information associated with it. The document tree is shown below.\n\u003cError\u003e\n\u003cCode\u003eMissingSecurityHeader\u003c/Code\u003e\n\u003cMessage\u003eYour request was missing a required header.\u003c/Message\u003e\n\u003cDetails\u003eAuthorization\u003c/Details\u003e\n\u003c/Error\u003e\n```",
+      "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b95b036_bd984882",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-07T07:59:59Z",
+      "side": 1,
+      "message": "If it doesn\u0027t increase scope too much, could you change the pop up message as well? It seems related with the rest of the change.",
+      "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
