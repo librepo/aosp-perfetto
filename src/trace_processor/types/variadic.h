@@ -130,6 +130,8 @@ struct Variadic {
   };
 };
 
+std::ostream& operator<<(std::ostream&, Variadic);
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
