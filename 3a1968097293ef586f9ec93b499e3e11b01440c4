@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5ba67f_55ff59c4",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-07T10:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04864ede_1332907e",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 71
+      },
+      "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f51e4b3e_354320af",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-05-06T14:28:14Z",
       "side": 1,
       "message": "nit: Small thing, let\u0027s ensure that visibleStartSec \u003c\u003d visibleEndSec even in the event the metadata timebounds is super messed up.",
+      "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e5e12c_7b6cb032",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-07T10:04:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51e4b3e_354320af",
       "revId": "3a1968097293ef586f9ec93b499e3e11b01440c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
