@@ -22,6 +22,30 @@
       },
       "revId": "64299ce250f68c7d5ff0c3876b79615b5491b6e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4ac7b5_9272ce90",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-07T10:54:44Z",
+      "side": 0,
+      "message": "Oops, bad merge — thanks for spotting!",
+      "parentUuid": "228a72c1_f3e199c9",
+      "range": {
+        "startLine": 770,
+        "startChar": 10,
+        "endLine": 770,
+        "endChar": 15
+      },
+      "revId": "64299ce250f68c7d5ff0c3876b79615b5491b6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
