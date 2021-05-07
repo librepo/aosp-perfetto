@@ -14,10 +14,85 @@
 
 import("../../../gn/perfetto_host_executable.gni")
 import("../../../gn/proto_library.gni")
+import("../../../gn/test.gni")
+
+source_set("message_filter") {
+  sources = [ "message_filter.cc" ]
+  deps = [
+    ":bytecode_parser",
+    "../../../gn:default_deps",
+    "../../base",
+  ]
+}
+
+source_set("bytecode_parser") {
+  sources = [
+    "filter_bytecode_parser.cc",
+    "filter_bytecode_parser.h",
+  ]
+  deps = [
+    ":zero",
+    "..:protozero",
+    "../../../gn:default_deps",
+    "../../base",
+  ]
+}
+
+source_set("bytecode_generator") {
+  sources = [
+    "filter_bytecode_generator.cc",
+    "filter_bytecode_generator.h",
+  ]
+  deps = [
+    ":zero",
+    "..:protozero",
+    "../../../gn:default_deps",
+    "../../base",
+  ]
+}
+
+source_set("schema_parser") {
+  testonly = true
+  sources = [
+    "schema_parser.cc",
+    "schema_parser.h",
+  ]
+  deps = [
+    ":bytecode_generator",
+    "..:protozero",
+    "../../../gn:default_deps",
+    "../../../gn:protobuf_full",
+    "../../base",
+  ]
+}
 
 # Generates proto_filter.pbzero.h.
 perfetto_proto_library("@TYPE@") {
   proto_generators = [ "zero" ]
   sources = [ "proto_filter.proto" ]
   proto_path = perfetto_root_path
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    ":bytecode_generator",
+    ":bytecode_parser",
+    ":message_filter",
+    ":zero",
+    ":schema_parser",
+    "..:protozero",
+    "../../base",
+    "../../base:test_support",
+    "../../../gn:default_deps",
+    "../../../gn:gtest_and_gmock",
+    "../../../protos/perfetto/trace:lite",
+  ]
+  sources = [
+    "filter_bytecode_generator_unittest.cc",
+    "filter_bytecode_parser_unittest.cc",
+    "message_filter_unittest.cc",
+    "schema_parser_unittest.cc",
+    "message_tokenizer_unittest.cc",
+  ]
 }
