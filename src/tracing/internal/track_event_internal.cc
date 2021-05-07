@@ -201,6 +201,7 @@ bool TrackEventInternal::IsCategoryEnabled(
   // enabled. If so, then this one is enabled too.
   if (category.IsGroup()) {
     bool result = false;
+    bool found = false;
     category.ForEachGroupMember([&](const char* member_name, size_t name_size) {
       for (size_t i = 0; i < registry.category_count(); i++) {
         const auto ref_category = registry.GetCategory(i);
@@ -213,11 +214,23 @@ bool TrackEventInternal::IsCategoryEnabled(
           continue;
         }
         if (IsCategoryEnabled(registry, config, *ref_category)) {
+          found = true;
           result = true;
           // Break ForEachGroupMember() loop.
           return false;
         }
         break;
+      }
+      // No match? Must be a dynamic category.
+      if (!found) {
+        DynamicCategory dyn_category(std::string(member_name, name_size));
+        Category ref_category{Category::FromDynamicCategory(dyn_category)};
+        if (IsCategoryEnabled(registry, config, ref_category)) {
+          found = true;
+          result = true;
+          // Break ForEachGroupMember() loop.
+          return false;
+        }
       }
       // No match found => keep iterating.
       return true;
