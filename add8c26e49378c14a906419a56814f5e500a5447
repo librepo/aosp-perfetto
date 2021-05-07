@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8214b9_5f8cd0e3",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-07T17:00:19Z",
+      "side": 1,
+      "message": "Good catch, removed.",
+      "parentUuid": "05e9169b_77078d4c",
+      "revId": "add8c26e49378c14a906419a56814f5e500a5447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a746ca1_f43ff573",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-07T15:27:21Z",
       "side": 1,
       "message": "nit: If I\u0027m reading the code correctly, \u0027found\u0027 can\u0027t be true here, so the check is unnecessary.",
+      "revId": "add8c26e49378c14a906419a56814f5e500a5447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e59cb4a_9b00d571",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-07T17:00:19Z",
+      "side": 1,
+      "message": "Likewise, thanks for pointing this out.",
+      "parentUuid": "8a746ca1_f43ff573",
       "revId": "add8c26e49378c14a906419a56814f5e500a5447",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +125,30 @@
       "side": 1,
       "message": "From what I understood so far, the problem with this category is that none of the \"red\", \"green\", \"blue\", \"yellow\" categories are registered individually. So no member of this group matches with anything in TrackEventCategoryRegistry.\n\nI don\u0027t know what the expected behavior in this case is. Can\u0027t we just treat all group categories as dynamic and remove the code that matches them to TrackEventCategoryRegistry (lines 206-223 in track_event_internal.cc)?",
       "parentUuid": "360cc505_0dffb19d",
+      "range": {
+        "startLine": 2460,
+        "startChar": 21,
+        "endLine": 2460,
+        "endChar": 54
+      },
+      "revId": "add8c26e49378c14a906419a56814f5e500a5447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf15261_50d6880a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2460,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-07T17:00:19Z",
+      "side": 1,
+      "message": "Right, the bug was that \"red,green,blue,yellow\" wasn\u0027t enabled because none of those individual categories are registered in the main list of categories. And yes, that behavior was wrong but we only noticed it now.\n\nThe reason we can\u0027t treat all individual categories dynamic is that categories can have additional properties (e.g., tags) which would be lost if we just looked at the string name of the category. That\u0027s why we first look up entries in the individual category list, falling back to purely dynamic categories which won\u0027t have tags to begin with.",
+      "parentUuid": "c6dff067_039423a7",
       "range": {
         "startLine": 2460,
         "startChar": 21,
