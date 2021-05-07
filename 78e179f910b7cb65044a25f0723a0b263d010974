@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600638e3_20470c79",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-07T14:39:26Z",
+      "side": 1,
+      "message": "This means we\u0027re now executing this even if we\u0027re already in a trace point, I assume that is OK?",
+      "range": {
+        "startLine": 100,
+        "startChar": 29,
+        "endLine": 100,
+        "endChar": 50
+      },
+      "revId": "78e179f910b7cb65044a25f0723a0b263d010974",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
