@@ -686,7 +686,7 @@ void TracingMuxerImpl::TracingSessionImpl::QueryServiceState(
 // ----- End of TracingMuxerImpl::TracingSessionImpl
 
 // static
-TracingMuxer* TracingMuxer::instance_ = TracingMuxerFake::Get();
+std::atomic<TracingMuxer*> TracingMuxer::instance_{TracingMuxerFake::Get()};
 
 // This is called by perfetto::Tracing::Initialize().
 // Can be called on any thread. Typically, but not necessarily, that will be
@@ -1613,9 +1613,9 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
-  if (instance_ != TracingMuxerFake::Get())
+  if (instance_.load(std::memory_order_relaxed) != TracingMuxerFake::Get())
     PERFETTO_FATAL("Tracing already initialized");
-  instance_ = new TracingMuxerImpl(args);
+  instance_.store(new TracingMuxerImpl(args), std::memory_order_relaxed);
 }
 
 TracingMuxer::~TracingMuxer() = default;
