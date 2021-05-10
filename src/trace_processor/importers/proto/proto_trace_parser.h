@@ -76,6 +76,9 @@ class ProtoTraceParser : public TraceParser {
   void ParseModuleSymbols(ConstBytes);
   void ParseSmapsPacket(int64_t ts, ConstBytes);
 
+ protected:
+  base::Hash trace_hash_;
+
  private:
   TraceProcessorContext* context_;
 
