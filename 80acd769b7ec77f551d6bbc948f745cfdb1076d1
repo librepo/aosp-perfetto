@@ -94,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2877d2_d1d9a10b",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-10T09:41:16Z",
+      "side": 1,
+      "message": "Thanks for showing this. I\u0027ll generate the UUIDs in the C++ code though to converge to the final solution.",
+      "parentUuid": "8dbe8429_7957bee6",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 49
+      },
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eff559a0_5cb5f306",
@@ -107,6 +131,24 @@
       "writtenOn": "2021-05-06T14:44:46Z",
       "side": 1,
       "message": "Rather than here (which makes it quite easy to forget to clear this/set this at the right moments) could we put this on EngineConfig? Or better yet if it\u0027s coming from the trace make it a published bit of information.",
+      "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c876720_cc2078ab",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-10T09:41:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff559a0_5cb5f306",
       "revId": "80acd769b7ec77f551d6bbc948f745cfdb1076d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
