@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ee06c0_ce5304e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:35:48Z",
+      "side": 1,
+      "message": "Couple of comments.",
+      "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0678b07e_5db45aef",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:35:48Z",
+      "side": 1,
+      "message": "nit: final for consistency?",
+      "range": {
+        "startLine": 117,
+        "startChar": 60,
+        "endLine": 117,
+        "endChar": 68
+      },
+      "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8aefd2_6db1b41e",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:35:48Z",
+      "side": 1,
+      "message": "Not sure I understand this type. Why is this not just an uint32? Isn\u0027t a field number being passed here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 77
+      },
+      "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
