@@ -209,6 +209,7 @@ class TrackDecider {
       GROUP BY name
     ) AS t CROSS JOIN experimental_slice_layout
     WHERE t.track_ids = experimental_slice_layout.filter_track_ids
+    AND t.name != 'mem.ion_buffer'
     GROUP BY t.track_ids;
   `);
     for (let i = 0; i < slowlyCountRows(rawGlobalAsyncTracks); i++) {
