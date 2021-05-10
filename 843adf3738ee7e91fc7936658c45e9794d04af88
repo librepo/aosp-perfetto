@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23df87b7_ad2c2adc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-10T12:06:58Z",
+      "side": 1,
+      "message": "should we just call parser.AddString/AddInt() instead of going via the inserter directly?",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959df968_0c853d1f",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-10T12:06:58Z",
+      "side": 1,
+      "message": "maybe instead: The return value of |parsing_override| indicates whether the override parsed the sub-message and ProtoToArgsParser should skip it (true) or the sub-message should continue to be parsed by ProtoToArgsParser using the descriptor (false).",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1df6a9_169e065f",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-10T12:06:58Z",
+      "side": 1,
+      "message": "parsed and forwarded to the delegate",
+      "range": {
+        "startLine": 112,
+        "startChar": 56,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
