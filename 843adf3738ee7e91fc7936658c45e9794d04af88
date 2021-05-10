@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd35d21_792239ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:30:09Z",
+      "side": 1,
+      "message": "Some small nits but overall seems reasonable.",
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23df87b7_ad2c2adc",
@@ -49,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3462dc4e_1a3ee1fd",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:30:09Z",
+      "side": 1,
+      "message": "I\u0027m a tad confused about true/false as the terminolog here - does it not return a base::Optional\u003cbase::Status\u003e? If so, then not sure where true/false comes into the equation.",
+      "parentUuid": "959df968_0c853d1f",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b1df6a9_169e065f",
         "filename": "src/trace_processor/util/proto_to_args_parser.h",
         "patchSetId": 9
@@ -65,6 +106,29 @@
         "startChar": 56,
         "endLine": 113,
         "endChar": 17
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49eeda59_5a74f33d",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T12:30:09Z",
+      "side": 1,
+      "message": "nit: allowed_fields",
+      "range": {
+        "startLine": 116,
+        "startChar": 60,
+        "endLine": 116,
+        "endChar": 66
       },
       "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
