@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "cf766a5d26de071fc18560ef97cc5896b2ad65db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49cf26a2_522c058c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T18:42:27Z",
+      "side": 1,
+      "message": "LG % nit",
+      "revId": "cf766a5d26de071fc18560ef97cc5896b2ad65db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa9279a_8fb81876",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-10T18:42:27Z",
+      "side": 1,
+      "message": "Can we add a TODO + a bug to reenable this once we\u0027ve fixed the UX?",
+      "range": {
+        "startLine": 211,
+        "startChar": 66,
+        "endLine": 212,
+        "endChar": 34
+      },
+      "revId": "cf766a5d26de071fc18560ef97cc5896b2ad65db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
