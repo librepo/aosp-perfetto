@@ -62,6 +62,30 @@
       },
       "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ee69a0_8d1b91aa",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-10T13:29:13Z",
+      "side": 1,
+      "message": "It\u0027s an FieldMetadata\u003c...\u003e object, which gives us both field_id and the actual protozero type (FieldMetadata::cpp_field_type), so get a guarantee that the underlying message type and field id match.",
+      "parentUuid": "1a8aefd2_6db1b41e",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 77
+      },
+      "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
