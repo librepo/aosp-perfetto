@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06531aa_4a6aa219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-10T20:56:38Z",
+      "side": 1,
+      "message": "ptal (I\u0027m still waiting for the fix to hit auto-push in order to test this)",
+      "revId": "441fd9bb2503748e5f904f81b728d5b61fd1f997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
