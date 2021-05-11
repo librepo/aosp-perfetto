@@ -75,7 +75,8 @@ class CounterTrackController extends TrackController<Config, Data> {
       const maxDurResult = await this.query(`
           select
             max(
-              iif(dur != -1, dur, (select end_ts from trace_bounds) - ts)
+              iif(dur != -1, dur, max((select end_ts from trace_bounds), ${
+          endNs}) - ts)
             )
           from ${this.tableName('counter_view')}
       `);

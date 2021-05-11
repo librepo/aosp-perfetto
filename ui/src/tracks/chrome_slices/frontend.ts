@@ -86,6 +86,8 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const title = data.strings[titleId];
       const colorOverride = data.colors && data.strings[data.colors[i]];
       if (isIncomplete) {  // incomplete slice
+        // console.log("tStart: ", tStart, ", tEnd: ", tEnd, ", title: ",
+        // title);
         tEnd = visibleWindowTime.end;
       }
 
