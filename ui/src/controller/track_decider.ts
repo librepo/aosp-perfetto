@@ -197,7 +197,6 @@ class TrackDecider {
   }
 
   async addGlobalAsyncTracks(): Promise<void> {
-    // TODO(b/187546438): Re-enable mem.ion_buffer once we can collapse it
     const rawGlobalAsyncTracks = await this.engine.query(`
     SELECT
       t.name,
@@ -210,7 +209,6 @@ class TrackDecider {
       GROUP BY name
     ) AS t CROSS JOIN experimental_slice_layout
     WHERE t.track_ids = experimental_slice_layout.filter_track_ids
-    AND t.name != 'mem.ion_buffer'
     GROUP BY t.track_ids;
   `);
     for (let i = 0; i < slowlyCountRows(rawGlobalAsyncTracks); i++) {
@@ -296,6 +294,42 @@ class TrackDecider {
         }
       });
     }
+  }
+
+  async groupGlobalIonTracks(): Promise<void> {
+    const ionTracks: AddTrackArgs[] = [];
+    for (const track of this.tracksToAdd) {
+      if (track.name.startsWith('mem.ion')) {
+        ionTracks.push(track);
+      }
+    }
+
+    if (ionTracks.length === 0) {
+      return;
+    }
+
+    const id = uuidv4();
+    const summaryTrackId = uuidv4();
+    let foundSummary = false;
+
+    for (const track of ionTracks) {
+      if (!foundSummary && track.name === 'mem.ion') {
+        foundSummary = true;
+        track.id = summaryTrackId;
+        track.trackGroup = undefined;
+      } else {
+        track.trackGroup = id;
+      }
+    }
+
+    const addGroup = Actions.addTrackGroup({
+      engineId: this.engineId,
+      summaryTrackId,
+      name: 'mem.ion',
+      id,
+      collapsed: true,
+    });
+    this.addTrackGroupActions.push(addGroup);
   }
 
   async addLogsTrack(): Promise<void> {
@@ -1001,11 +1035,12 @@ class TrackDecider {
     await this.addGlobalAsyncTracks();
     await this.addGpuFreqTracks();
     await this.addGlobalCounterTracks();
+    await this.groupGlobalIonTracks();
 
     // Create the per-process track groups. Note that this won't necessarily
     // create a track per process. If a process has been completely idle and has
     // no sched events, no track group will be emitted.
-    // Will populate this.addTrackGroupActions().
+    // Will populate this.addTrackGroupActions
     await this.addProcessTrackGroups();
 
     await this.addProcessHeapProfileTracks();
