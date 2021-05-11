@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c12f46ac_6c1a48cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-11T17:36:34Z",
+      "side": 1,
+      "message": "let me add add chrome tracing folks here.\nI am personally all up for fwd declaring and including at the usage point.\nEspecially when it comes for generated file (like the pbzero in this case) cause they are easier to get wrong at the build system level (public_deps vs deps) \n\nI just don\u0027t know which implications this will have in chrome. does it require rewriting thousand files? Or does this CL JustWork (TM)? If the latter, this seems a no-brainer\n\nI am just very confused/surprised when you say \"removes 650MB binary size\". How can a header that contains only inline functions affect any build size?",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
