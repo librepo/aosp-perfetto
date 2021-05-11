@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5730066a_5068265b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373834
+      },
+      "writtenOn": "2021-05-11T17:43:09Z",
+      "side": 1,
+      "message": "\u003e I just don\u0027t know which implications this will have in chrome. does it require rewriting thousand files? Or does this CL JustWork (TM)? If the latter, this seems a no-brainer\n\nIt almost Just Works; with https://chromium-review.googlesource.com/c/chromium/src/+/2888325 it passes a full build on Linux.\n\n\u003e I am just very confused/surprised when you say \"removes 650MB binary size\". How can a header that contains only inline functions affect any build size?\n\nSorry, that was badly formulated. By build size I mean how many source bytes the compiler needs to consume. This change doesn\u0027t affect the generated code at all, but it does reduce the size of the header file -- and the many headers it is part of.\n\nYou can see some stats for traced_value.h here: https://commondatastorage.googleapis.com/chromium-browser-clang/include-analysis.html#filter\u003d%5Ethird_party%2Fperfetto%2Finclude%2Fperfetto%2Ftracing%2Ftraced_value%5C.h%24\u0026sort\u003dasize",
+      "parentUuid": "c12f46ac_6c1a48cf",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
