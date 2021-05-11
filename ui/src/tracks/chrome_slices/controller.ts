@@ -40,7 +40,8 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
 
     if (this.maxDurNs === 0) {
       const query = `
-          SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
+          SELECT max(iif(dur = -1, max((SELECT end_ts FROM trace_bounds), ${
+          endNs}) - ts, dur))
           FROM ${tableName} WHERE track_id = ${this.config.trackId}`;
       const rawResult = await this.query(query);
       if (slowlyCountRows(rawResult) === 1) {
