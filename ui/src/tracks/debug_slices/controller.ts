@@ -39,7 +39,8 @@ class DebugSliceTrackController extends TrackController<Config, Data> {
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
     const rawResult = await this.query(`select id, name, ts,
-        iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur),
+        iif(dur = -1, max((SELECT end_ts FROM trace_bounds), ${
+        toNs(end)}) - ts, dur),
         depth from debug_slices where
         (ts + dur) >= ${toNs(start)} and ts <= ${toNs(end)}`);
 
