@@ -178,6 +178,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f3c20e9d_7f54474c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T18:23:15Z",
+      "side": 1,
+      "message": "\u003e 1. Is this code performance critical enough that have the Write* methods inline would pay for the added compile time? And even if it is, wouldn\u0027t it make sense to still construct the proto \"behind the scenes\". I\u0027m not familiar enough with this code to know if that\u0027s possible, but it seems unfortunate to pull the proto header, which seems to me like it should be an implementation detail, into such a large part of chrome\u0027s translation units.\n\nRe: Primiano: this should lead to less code being generated. In particular,\n\nperfetto::TracedArray array;\narray.Append(42);\n\nnow generates code to create a temporary TracedValue, while if TracedValue::WriteInteger was included, the compiler should be able to optimise this block to a simple protozero write operation.\n\nRe: Hans: it\u0027s more about binary size rather than performance. The lack of this optimisation prevents me from landing crrev.com/c/269046, so I\u0027m planning to get to it reasonably soon.\n \n\u003e 2. The numbers are real, see my other reply.\n\u003e \n\u003e 3. 12,918 translation units are using traced_value.h directly or indirectly. If you think they should be using traced_value_forward.h that seems like a separate change (and probably a lot of work).\n\nI think that most of these includes come from https://source.chromium.org/chromium/chromium/src/+/main:mojo/public/cpp/bindings/struct_ptr.h;l\u003d18?q\u003dmojo::StructPtr\u0026ss\u003dchromium (and 12k is definitely bigger than I expected). Let me see if I can turn this into forward-declaration (C++ templates make this hard).\n \n\u003e Re primiano\u0027s reply:\n\u003e \u003e We clarified offline, this is the debug section (which contains the include expansion) of the binary that gets quite larger.\n\u003e \n\u003e This doesn\u0027t affect the binary at all, debug section or otherwise, it\u0027s only about the number of bytes that the compiler needs to process.",
+      "parentUuid": "352bb7ee_72b13c7b",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
