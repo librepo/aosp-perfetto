@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b396e2_f28d02d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-11T15:43:11Z",
+      "side": 1,
+      "message": "This is related to Philip\u0027s email. Please take a look 😊",
+      "revId": "08d82f4f01c23addb877b47e45091e76c77e3419",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
