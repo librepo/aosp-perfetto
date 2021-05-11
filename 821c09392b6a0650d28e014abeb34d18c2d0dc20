@@ -16,6 +16,24 @@
       "message": "This works but the ID generated here will not be prettifyed. It will look like `469448668303934322`. \n\nOne solution to prettify it would be to create a uuid:\n```\n    base::Uuid uuid(oss.str());\n    str \u003d uuid.ToPrettyString();\n```\n\nHowever, the `uuid` can not simply be instantiate with a string. It needs a `_data` object: http://shortn/_akpZ3XshxI\n\nTherefore, the solution to prettify this seemed convoluted so I wanted to check with you if there is a simpler approach before I attempt it.",
       "revId": "821c09392b6a0650d28e014abeb34d18c2d0dc20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecb2513_13f1ae9a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-11T08:32:20Z",
+      "side": 1,
+      "message": "uh hold on.\nUUID has two constructors:\n1. one that takes two int64 (lsb and msb)\n2. one that take a std::string which contains exactly 16 bytes.\n\nGiven that base::Hash returns a 64-bit digest, you probably want just to use the ctor 1, and use some constant for the MSB",
+      "parentUuid": "19fb69f9_24edcdc8",
+      "revId": "821c09392b6a0650d28e014abeb34d18c2d0dc20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
