@@ -125,6 +125,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a671e07e_75c0db15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373834
+      },
+      "writtenOn": "2021-05-11T18:12:57Z",
+      "side": 1,
+      "message": "It doesn\u0027t actually say that the header is big, just ca 2 MB which is typically what you get from including a few of the std headers. But traced_value.h is included in almost 13,000 translation units for the chrome target -- and while many of them do include vector and string, enough of them do not that the added size from this include is indeed ca 650 MB.\n\nThe 6-minute speed-up is also not a guesstimate, it was measured by building locally before and after this patch.",
+      "parentUuid": "8e75ff97_9de10baa",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352bb7ee_72b13c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373834
+      },
+      "writtenOn": "2021-05-11T18:12:57Z",
+      "side": 1,
+      "message": "1. Is this code performance critical enough that have the Write* methods inline would pay for the added compile time? And even if it is, wouldn\u0027t it make sense to still construct the proto \"behind the scenes\". I\u0027m not familiar enough with this code to know if that\u0027s possible, but it seems unfortunate to pull the proto header, which seems to me like it should be an implementation detail, into such a large part of chrome\u0027s translation units.\n\n2. The numbers are real, see my other reply.\n\n3. 12,918 translation units are using traced_value.h directly or indirectly. If you think they should be using traced_value_forward.h that seems like a separate change (and probably a lot of work).\n\n\nRe primiano\u0027s reply:\n\u003e We clarified offline, this is the debug section (which contains the include expansion) of the binary that gets quite larger.\n\nThis doesn\u0027t affect the binary at all, debug section or otherwise, it\u0027s only about the number of bytes that the compiler needs to process.",
+      "parentUuid": "0b1ae9dc_55a6ae79",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Note: perfetto::DebugAnnotation is a separate class from perfetto::protos::pbzero::DebugAnnotation.\n\nWe declare perfetto::DebugAnnotation as a friend down below, but I\u0027m actually not sure whether it requires forward-declaration or not.",
       "parentUuid": "d70efbd1_77d2390e",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79521d6_a362803b",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1373834
+      },
+      "writtenOn": "2021-05-11T18:12:57Z",
+      "side": 1,
+      "message": "Ah, I see. No, the forward declaration is not needed for the friend declaration -- a friend declaration is a declaration in itself.",
+      "parentUuid": "5e05eda7_f075ac33",
       "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
