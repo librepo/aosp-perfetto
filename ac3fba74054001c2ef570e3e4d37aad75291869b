@@ -250,6 +250,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c6a65b7_46daec1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-11T19:05:22Z",
+      "side": 1,
+      "message": "\u003e now generates code to create a temporary TracedValue, while if TracedValue::WriteInteger was included, the compiler should be able to optimise this block to a simple protozero write operation.\n\nThe \"simple protozero write operation\" still has a bunch of branches and calls for the slowpath case (When you cross a page boundary). So I\u0027d not just assume that\u0027s the right thing to do for a large number of headers and wonder whether proxying through a function call \u0026 temp object is really the right thing to do here.\n\nCan you really prove doing so reduces binary size? \n\n\u003eI think that most of these includes come from https://source.chromium.org/chromium/chromium/src/+/main:mojo/public/cpp/bindings/struct_ptr.h;l\u003d18?q\u003dmojo::StructPtr\u0026ss\u003dchromium (and 12k is definitely bigger than I expected). Let me see if I can turn this into forward-declaration (C++ templates make this hard).\n\nWhich brings me to my old argument of not being a fan of autogenerating trace code for mojo bindings, precisely for reasons like this (build time).\n\nAnyhow, I\u0027d say for now given there isn\u0027t a good reason let\u0027 remove this and re-evaluate when this is needed again. I am not a huge fan of having this pbzero header trickling all the way up into thousands of translation units in chrome by default (just because they use mojo).",
+      "parentUuid": "ad9af7fc_95777dd3",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2

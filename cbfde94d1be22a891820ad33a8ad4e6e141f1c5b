@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a4db4e_50f7dfd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-11T19:05:22Z",
+      "side": 1,
+      "message": "btw can you add a  #include \u003cmemory\u003e to traced_value.cc?\nI think this unvealed a missing IWYU there in the gcc build (anecdotal experience tells me gcc headers are less leaky than clang/libcxx)\n\nFrom https://ci.perfetto.dev/#!/logs/20210511181756--cls-1703685-2--linux-gcc7-x86_64-release\n[00:00:19] FAILED: obj/src/tracing/client_api_without_backends.traced_value.o \n[00:00:19] ccache g++-7 -MMD -MF obj/src/tracing/client_api_without_backends.traced_value.o.d -DNDEBUG -DPERFETTO_IMPLEMENTATION -DGOOGLE_PROTOBUF_NO_RTTI -DGOOGLE_PROTOBUF_NO_STATIC_INITIALIZER -I../.. -I../../src/profiling/memory/include -I../../include -Igen/build_config -Igen -Igen -Igen -Igen -Igen -Igen -Igen -Igen -Igen -Igen -Igen -fstrict-aliasing -Wformat -g -fPIC -fstack-protector-strong -Werror -Wall -Wextra -Wpedantic -Wno-redundant-move -fvisibility\u003dhidden -O3 -fdata-sections -ffunction-sections -Wno-unknown-warning-option -Wno-deprecated -Wno-undef -Wno-zero-as-null-pointer-constant -isystem ../../buildtools/protobuf/src -std\u003dc++11 -fno-exceptions -fno-rtti      -c ../../src/tracing/traced_value.cc -o obj/src/tracing/client_api_without_backends.traced_value.o\n[00:00:19] In file included from ../../src/tracing/traced_value.cc:17:0:\n[00:00:19] ../../include/perfetto/tracing/traced_value.h:565:31: error: \u0027unique_ptr\u0027 is not a member of \u0027std\u0027\n[00:00:19]  struct TraceFormatTraits\u003cstd::unique_ptr\u003cT\u003e, check_traced_value_support_t\u003cT\u003e\u003e {\n[00:00:19]                                ^~~~~~~~~~\n[00:00:19] ../../include/perfetto/tracing/traced_value.h:565:31: error: \u0027unique_ptr\u0027 is not a member of \u0027std\u0027\n[00:00:19] ../../include/perfetto/tracing/traced_value.h:565:43: error: template argument 1 is invalid\n[00:00:19]  struct TraceFormatTraits\u003cstd::unique_ptr\u003cT\u003e, check_traced_value_support_t\u003cT\u003e\u003e {\n[00:00:19]                                            ^\n[00:00:19] ../../include/perfetto/tracing/traced_value.h:570:2: error: extra \u0027;\u0027 [-Werror\u003dpedantic]\n[00:00:19]  };\n[00:00:19]   ^",
+      "revId": "cbfde94d1be22a891820ad33a8ad4e6e141f1c5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
