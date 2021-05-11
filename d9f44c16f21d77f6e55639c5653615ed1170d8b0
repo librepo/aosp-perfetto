@@ -56,6 +56,30 @@
       },
       "revId": "d9f44c16f21d77f6e55639c5653615ed1170d8b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a460be75_b5561acf",
+        "filename": "project.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-11T10:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb305195_ba00b88b",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "d9f44c16f21d77f6e55639c5653615ed1170d8b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
