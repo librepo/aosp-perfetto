@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76c5edd_57fe5298",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-11T20:52:44Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "b8057442_d3043f2e",
+      "range": {
+        "startLine": 302,
+        "startChar": 33,
+        "endLine": 302,
+        "endChar": 40
+      },
+      "revId": "982e63536fa4e665f020486fa2758d6da6a56c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b53778_10ada394",
