@@ -72,6 +72,41 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b1ae9dc_55a6ae79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T17:57:13Z",
+      "side": 1,
+      "message": "Thanks for the patch! Overall I have mixed feelings here:\n\n1. I\u0027m planning to inline the TracedValue::Write* methods in a follow-up patch, which should allow the compiler to inline bunch of stuff more effectively without creating TracedValue object at all and this requires access to debug_annotation.pbzero.h header.\n\n2. As mentioned below, I\u0027m not sure where the actual decreases are coming from, given that protozero headers are lightweight (% string / vector, which shouldn\u0027t matter in practice).\n\n3. We already have traced_value_forward.h, so folks (\u003d\u003d almost all headers) who don\u0027t need access to TracedValue definition can use it instead.\n ",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e75ff97_9de10baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T17:57:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I fully trust this data, to be honest: it says that protozero headers are quite big, but the vast majority of this seems to come from #include \u003cvector\u003e and #include \u003cstring\u003e [1] – and it seems that almost every translation unit in Chromium requires \u003cstring\u003e and \u003cvector\u003e anyway.\n\n[1] https://commondatastorage.googleapis.com/chromium-browser-clang/include-analysis.html#filter\u003dincludedby%3Athird_party%2Fperfetto%2Finclude%2Fperfetto%2Fprotozero%2Ffield.h\u0026sort\u003dasize",
+      "parentUuid": "5730066a_5068265b",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
@@ -83,6 +118,24 @@
       "writtenOn": "2021-05-11T17:02:51Z",
       "side": 1,
       "message": "the forward decl was even here already, just needed to go into the right namespace :)",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e05eda7_f075ac33",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T17:57:13Z",
+      "side": 1,
+      "message": "Note: perfetto::DebugAnnotation is a separate class from perfetto::protos::pbzero::DebugAnnotation.\n\nWe declare perfetto::DebugAnnotation as a friend down below, but I\u0027m actually not sure whether it requires forward-declaration or not.",
+      "parentUuid": "d70efbd1_77d2390e",
       "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
