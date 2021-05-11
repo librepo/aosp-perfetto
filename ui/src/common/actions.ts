@@ -110,7 +110,7 @@ function rank(ts: TrackState): number[] {
   const lpRank = rankIndex(ts.kind, lowPriorityTrackOrder);
   // TODO(hjd): Create sortBy object on TrackState to avoid this cast.
   const tid = (ts.config as {tid?: number}).tid || 0;
-  return [hpRank, ts.trackKindPriority.valueOf(), lpRank, tid];
+  return [hpRank, ts.trackKindPriority.valueOf(), lpRank, -tid];
 }
 
 function rankIndex<T>(element: T, array: T[]): number {
