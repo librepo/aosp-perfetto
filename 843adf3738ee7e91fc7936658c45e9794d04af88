@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fa2840_78b1075f",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T22:48:58Z",
+      "side": 1,
+      "message": "Already done in a follow-up: r.android.com/1697551.\n\n(will keep it there because it depends on changes to Key struct)",
+      "parentUuid": "23df87b7_ad2c2adc",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "959df968_0c853d1f",
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0816b742_5b2fc1ca",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T22:48:58Z",
+      "side": 1,
+      "message": "Done, also updated to base::nullopt and base::Status as true/false are leftovers from the original code – thanks for spotting!",
+      "parentUuid": "3462dc4e_1a3ee1fd",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1df6a9_169e065f",
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e252c8c_58a02276",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T22:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1df6a9_169e065f",
+      "range": {
+        "startLine": 112,
+        "startChar": 56,
+        "endLine": 113,
+        "endChar": 17
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49eeda59_5a74f33d",
@@ -124,6 +196,30 @@
       "writtenOn": "2021-05-10T12:30:09Z",
       "side": 1,
       "message": "nit: allowed_fields",
+      "range": {
+        "startLine": 116,
+        "startChar": 60,
+        "endLine": 116,
+        "endChar": 66
+      },
+      "revId": "843adf3738ee7e91fc7936658c45e9794d04af88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71957ff5_8fa93718",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T22:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49eeda59_5a74f33d",
       "range": {
         "startLine": 116,
         "startChar": 60,
