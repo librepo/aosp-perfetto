@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97906788_1f7fc0a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-11T20:32:31Z",
+      "side": 1,
+      "message": "lgtm to land this now, but I\u0027m somewhat likely to start including this again in not-so-distant future (hans@ mentioned that crrev.com/c/2888286 eliminates ~800 MB from the compile size, so hopefully it wouldn\u0027t be an issue).\n\nAlso it might be a good idea to add a presubmit preventing traced_value.h to be included from headers.",
+      "revId": "e1b328fe80d452b2c9926d7fc614ab60afbd34d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
