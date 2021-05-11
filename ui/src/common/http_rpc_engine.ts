@@ -38,6 +38,7 @@ interface QueuedRequest {
 export class HttpRpcEngine extends Engine {
   readonly id: string;
   private nextReqId = 0;
+  private sessionId?: string = undefined;
   private requestQueue = new Array<QueuedRequest>();
   private pendingRequest?: QueuedRequest = undefined;
   errorHandler: (err: string) => void = () => {};
@@ -57,6 +58,10 @@ export class HttpRpcEngine extends Engine {
 
   async restoreInitialTables(): Promise<void> {
     await this.enqueueRequest('restore_initial_tables');
+
+    // restore_initial_tables resets the trace processor session id
+    // so make sure to also reset on our end for future queries.
+    this.sessionId = undefined;
   }
 
   rawQuery(rawQueryArgs: Uint8Array): Promise<Uint8Array> {
@@ -118,6 +123,15 @@ export class HttpRpcEngine extends Engine {
       req.resp.reject(`HTTP ${resp.status} - ${resp.statusText}`);
       return;
     }
+
+    const sessionId = resp.headers.get('X-TP-Session-ID') || undefined;
+    if (this.sessionId !== undefined && sessionId !== this.sessionId) {
+      req.resp.reject(
+          `TP session id mismatch (exp: ${this.sessionId}, act: ${sessionId})`);
+      return;
+    }
+    this.sessionId = sessionId;
+
     resp.arrayBuffer().then(arrBuf => {
       // Note: another request can sneak in via enqueueRequest() between the
       // arrayBuffer() call and this continuation. At this point

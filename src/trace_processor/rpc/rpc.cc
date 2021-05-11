@@ -347,5 +347,11 @@ std::vector<uint8_t> Rpc::DisableAndReadMetatrace() {
   return result.SerializeAsArray();
 }
 
+std::string Rpc::GetSessionId() {
+  if (!trace_processor_)
+    return "";
+  return trace_processor_->GetSessionId();
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto

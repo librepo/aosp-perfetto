@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/uuid.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor.h"
@@ -74,6 +75,8 @@ class TraceProcessorImpl : public TraceProcessor,
 
   size_t RestoreInitialTables() override;
 
+  std::string GetSessionId() override;
+
   std::string GetCurrentTraceName() override;
   void SetCurrentTraceName(const std::string&) override;
 
@@ -114,6 +117,7 @@ class TraceProcessorImpl : public TraceProcessor,
   // created after that point.
   std::vector<std::string> initial_tables_;
 
+  base::Uuid session_id_;
   std::string current_trace_name_;
   uint64_t bytes_parsed_ = 0;
 };

@@ -81,10 +81,33 @@ class PERFETTO_EXPORT TraceProcessor : public TraceProcessorStorage {
   // Interrupts the current query. Typically used by Ctrl-C handler.
   virtual void InterruptQuery() = 0;
 
-  // Deletes all tables and views that have been created (by the UI or user)
-  // after the trace was loaded. It preserves the built-in tables/view created
-  // by the ingestion process. Returns the number of table/views deleted.
+  // Creates a new session of trace processor by:
+  // a) deleting all tables and views that have been created (by the UI or user)
+  //    after the trace was loaded; built-in tables/view created
+  //    by the ingestion process are preserved.
+  // b) creates a new session id (see |GetSessionId| for more information).
+  //
+  // Returns the number of table/views deleted.
+  //
+  // Historical note: the name of this function is |RestoreInitialTables|
+  // because it was created before the concept of a trace processor session was
+  // defined when this function only reset the views. The scope was expanded
+  // rather than just creating a new function to preserve backward compatibility
+  // for clients.
   virtual size_t RestoreInitialTables() = 0;
+
+  // Returns the id of the trace processor session. This id is an opaque string
+  // which can be used to globally and uniquely identify a particular session of
+  // trace processor.
+  //
+  // A new session is started (and thus a new session id is generated) when
+  // either:
+  // a) a new trace processor instance is created
+  // b) |RestoreInitialTables| is called on an existing instance
+  //
+  // This can be used by HTTP clients to determine whether they are talking to
+  // instance they previously used to create tables/views.
+  virtual std::string GetSessionId() = 0;
 
   // Sets/returns the name of the currently loaded trace or an empty string if
   // no trace is fully loaded yet. This has no effect on the Trace Processor
