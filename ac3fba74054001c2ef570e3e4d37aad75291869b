@@ -107,6 +107,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0ae003b7_1e59e06c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-11T18:06:35Z",
+      "side": 1,
+      "message": "\u003e 1. I\u0027m planning to inline the TracedValue::Write* methods in a follow-up patch, which should allow the compiler to inline bunch of stuff more effectively without creating TracedValue object at all and this requires access to debug_annotation.pbzero.h header.\n\nThat will spew a lot of code (this time for real) around all the various mojo wrappers though. are we sure we want to go there?\n\n\u003e 2. As mentioned below, I\u0027m not sure where the actual decreases are coming from, given that protozero headers are lightweight (% string / vector, which shouldn\u0027t matter in practice).\n\nWe clarified offline, this is the debug section (which contains the include expansion) of the binary that gets quite larger.\n\n\n\u003e 3. We already have traced_value_forward.h, so folks (\u003d\u003d almost all headers) who don\u0027t need access to TracedValue definition can use it instead.\n\nIf we cause so much compiler time it means that this traced_value.h ends up included in many places?\n\nOTOH it seems that removing the include doesn\u0027t break anything in chrome, so would be quite in favour of doing so. Right now there doesn\u0027t seem any need for this so we should stick to the usual \"fwd declare if possible\" rule.",
+      "parentUuid": "0b1ae9dc_55a6ae79",
+      "revId": "ac3fba74054001c2ef570e3e4d37aad75291869b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d70efbd1_77d2390e",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 2
