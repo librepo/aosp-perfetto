@@ -39,6 +39,30 @@
       },
       "revId": "d5bd8fee016b74f07f5b60d9929eea195ab5d8e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945bfff3_5565e5c6",
+        "filename": "src/trace_processor/dynamic/experimental_slice_layout_generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-11T16:17:15Z",
+      "side": 1,
+      "message": "This makes sense. I\u0027ll remove the C++ changes.",
+      "parentUuid": "998a063a_da6b4121",
+      "range": {
+        "startLine": 204,
+        "startChar": 20,
+        "endLine": 204,
+        "endChar": 64
+      },
+      "revId": "d5bd8fee016b74f07f5b60d9929eea195ab5d8e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
