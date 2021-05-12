@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060ee2f8_0ebb4f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T08:31:20Z",
+      "side": 1,
+      "message": "lgtm % nits, as long as Lalit is happy too 😊",
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2a254b_f1b0fdcf",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Hm, are you worried about the binary size here?\n\nHere I\u0027m adding operator\u003c\u003c support because debugging failures around Variadic expectations without it is quite hard, but it shouldn\u0027t affect the binary size as it\u0027s only used in test code.",
       "parentUuid": "9d2a254b_f1b0fdcf",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1937d7_b4e70b55",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T08:31:20Z",
+      "side": 1,
+      "message": "Maybe we could put that operator\u003c\u003c support into a test-only header?",
+      "parentUuid": "e2c3aefe_60e8130c",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -107,6 +148,29 @@
         "startChar": 0,
         "endLine": 42,
         "endChar": 1
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da3efc0_7395b073",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T08:31:20Z",
+      "side": 1,
+      "message": "when",
+      "range": {
+        "startLine": 187,
+        "startChar": 37,
+        "endLine": 187,
+        "endChar": 41
       },
       "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
