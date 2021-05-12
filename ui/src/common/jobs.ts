@@ -17,8 +17,8 @@ export enum JobStatus {
   NotRunning = 'NotRunning',
 }
 
-export type JobName =
-    'convert_systrace'|'convert_json'|'open_in_legacy'|'convert_pprof';
+export type JobName = 'convert_systrace'|'convert_json'|'open_in_legacy'|
+    'convert_pprof'|'create_permalink';
 
 export interface JobStatusUpdate {
   jobName: JobName;

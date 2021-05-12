@@ -177,6 +177,8 @@ const SECTIONS: Section[] = [
         a: shareTrace,
         i: 'share',
         internalUserOnly: true,
+        isPending: () =>
+            globals.getJobStatus('create_permalink') === JobStatus.InProgress,
       },
       {
         t: 'Download',
