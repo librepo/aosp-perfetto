@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e155a38e_3e450fb6",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T15:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0b009c_2c5aee60",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "de0f394e30eba9eb4d7c645c1373c6bfbdcc23d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e16b83a3_26fa9751",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4557a541_4f9f02e7",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T15:25:34Z",
+      "side": 1,
+      "message": "Good spot - fixed.",
+      "parentUuid": "e16b83a3_26fa9751",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "de0f394e30eba9eb4d7c645c1373c6bfbdcc23d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46200328_0f89c0f7",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-05-12T11:18:56Z",
       "side": 1,
       "message": "well this should be turned into a better message",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 77
+      },
+      "revId": "de0f394e30eba9eb4d7c645c1373c6bfbdcc23d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edda25e_070ad0e6",
+        "filename": "ui/src/common/http_rpc_engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T15:25:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46200328_0f89c0f7",
       "range": {
         "startLine": 130,
         "startChar": 11,
