@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cfb88a_f4ba45b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T14:24:48Z",
+      "side": 1,
+      "message": "LGTM but a follow-up question",
+      "revId": "4da424a846174237a68da5096f40dff9f27f84a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d26e65_3ea67c09",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "It should not be *by cpu* because it still represents data for core type. In other words, all time_in_state_cpu, cluster and core_type (if known) represent the same thing.\nI am inclined to not rename the proto, so the import to google3 is easier.",
       "parentUuid": "05d26e65_3ea67c09",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "4da424a846174237a68da5096f40dff9f27f84a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c57037_b0acf974",
+        "filename": "protos/perfetto/metrics/android/thread_time_in_state_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T14:24:48Z",
+      "side": 1,
+      "message": "Oh does that mean for a core type, a single cpu is picked for reporting time in state?",
+      "parentUuid": "feaa6341_e2ffbdd5",
       "range": {
         "startLine": 24,
         "startChar": 10,
