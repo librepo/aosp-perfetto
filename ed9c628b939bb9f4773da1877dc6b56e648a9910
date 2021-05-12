@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94aa2ad4_aabe63f5",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T11:11:01Z",
+      "side": 1,
+      "message": "I\u0027m not too keen to putting it inside test-only header as it will mean that it will not be available to your average test which compares Variadics. \n \nI don\u0027t think that using operator\u003c\u003c itself is problematic from the binary size perspective — IIUC, the problem comes from the fact that it\u0027s really bad for writing complex stuff.\n\nE.g. cout \u003c\u003c 42; and fprintf(stderr, \"%d\\n\", 42) both end up with one function call and similar binary size (cout is actually smaller!), while cout \u003c\u003c 1 \u003c\u003c 2 \u003c\u003c 3 \u003c\u003c 4 ends up with four function calls instead of fprintf(stderr, \"%d%d%d%d\\n\", 1, 2, 3, 4); requiring only one.\n\nGodbolt example here: https://godbolt.org/z/bMasq4zr3\n\n(in any case, just including the header should be a no-op from binary size perspective).",
+      "parentUuid": "e73c784c_0c56d707",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b71258f_89e11189",
         "filename": "src/trace_processor/util/debug_annotation_parser.cc",
         "patchSetId": 2
