@@ -39,6 +39,30 @@
       },
       "revId": "492234385d5b3d540cbfe36f05eee2dec1473b8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012988be_83a8c8dd",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-12T09:57:44Z",
+      "side": 1,
+      "message": "thanks! I found a trace with the dma names in and updated the logic here to work with the names as they are",
+      "parentUuid": "4f6e8cec_682f9d2c",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 72
+      },
+      "revId": "492234385d5b3d540cbfe36f05eee2dec1473b8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
