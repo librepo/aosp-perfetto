@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e73c784c_0c56d707",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T10:52:27Z",
+      "side": 1,
+      "message": "Yes binary size is the concern. +1 to the test-only header.",
+      "parentUuid": "bb1937d7_b4e70b55",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b71258f_89e11189",
         "filename": "src/trace_processor/util/debug_annotation_parser.cc",
         "patchSetId": 2
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "I wanted to avoid adding a dependency on importers/json/json_utils and copying this snippet seemed much simpler than adding another dependency.",
       "parentUuid": "1b71258f_89e11189",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13273661_bc9d3125",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T10:52:27Z",
+      "side": 1,
+      "message": "Ack fair enough.",
+      "parentUuid": "90e27a49_a349a77d",
       "range": {
         "startLine": 35,
         "startChar": 0,
