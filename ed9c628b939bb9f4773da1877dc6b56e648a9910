@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0903bf96_501b0f6e",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T11:17:48Z",
+      "side": 1,
+      "message": "Not sure what the best course of action here is. Is there no way to avoid this?",
+      "parentUuid": "5c8f80a7_496ca9f5",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b71258f_89e11189",
         "filename": "src/trace_processor/util/debug_annotation_parser.cc",
         "patchSetId": 2
