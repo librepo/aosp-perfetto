@@ -106,35 +106,6 @@ class ProtoToArgsParser {
                                                         uint64_t iid) = 0;
   };
 
-  using ParsingOverride =
-      std::function<base::Optional<base::Status>(const protozero::Field&,
-                                                 Delegate& delegate)>;
-
-  // Installs an override for the field at the specified path. We will invoke
-  // |parsing_override| when the field is encountered.
-  //
-  // The return value of |parsing_override| indicates whether the override
-  // parsed the sub-message and ProtoToArgsParser should skip it (base::nullopt)
-  // or the sub-message should continue to be parsed by ProtoToArgsParser using
-  // the descriptor (base::Status).
-  //
-  // Note |field_path| must be the full path separated by periods. I.E. in the
-  // proto
-  //
-  // message SubMessage {
-  //   optional int32 field = 1;
-  // }
-  // message MainMessage {
-  //   optional SubMessage field1 = 1;
-  //   optional SubMessage field2 = 2;
-  // }
-  //
-  // To override the handling of both SubMessage fields you must add two parsing
-  // overrides. One with a |field_path| == "field1.field" and another with
-  // "field2.field".
-  void AddParsingOverride(std::string field_path,
-                          ParsingOverride parsing_override);
-
   // Given a view of bytes that represent a serialized protozero message of
   // |type| we will parse each field.
   //
@@ -159,6 +130,8 @@ class ProtoToArgsParser {
                             const std::vector<uint16_t>* allowed_fields,
                             Delegate& delegate);
 
+  // This class is responsible for resetting the current key prefix to the old
+  // value when deleted or reset.
   struct ScopedNestedKeyContext {
    public:
     ~ScopedNestedKeyContext();
@@ -190,20 +163,95 @@ class ProtoToArgsParser {
   ScopedNestedKeyContext EnterDictionary(const std::string& key);
   ScopedNestedKeyContext EnterArray(size_t index);
 
+  using ParsingOverrideForField =
+      std::function<base::Optional<base::Status>(const protozero::Field&,
+                                                 Delegate& delegate)>;
+
+  // Installs an override for the field at the specified path. We will invoke
+  // |parsing_override| when the field is encountered.
+  //
+  // The return value of |parsing_override| indicates whether the override
+  // parsed the sub-message and ProtoToArgsParser should skip it (base::nullopt)
+  // or the sub-message should continue to be parsed by ProtoToArgsParser using
+  // the descriptor (base::Status).
+  //
+  // Note |field_path| must be the full path separated by periods. I.E. in the
+  // proto
+  //
+  // message SubMessage {
+  //   optional int32 field = 1;
+  // }
+  // message MainMessage {
+  //   optional SubMessage field1 = 1;
+  //   optional SubMessage field2 = 2;
+  // }
+  //
+  // To override the handling of both SubMessage fields you must add two parsing
+  // overrides. One with a |field_path| == "field1.field" and another with
+  // "field2.field".
+  void AddParsingOverrideForField(const std::string& field_path,
+                                  ParsingOverrideForField parsing_override);
+
+  using ParsingOverrideForType = std::function<base::Optional<base::Status>(
+      ScopedNestedKeyContext& key,
+      const protozero::ConstBytes& data,
+      Delegate& delegate)>;
+
+  // Installs an override for all fields with the given type. We will invoke
+  // |parsing_override| when the field is encountered. Note that the field
+  // overrides take precedence over type overrides.
+  //
+  // If |parsing_override| returns false we will continue and fallback on
+  // default behaviour. However if it returns true we will assume that it added
+  // all required messages to |delegate|.
+  //
+  // message SubMessage {
+  //   optional int32 field = 1;
+  // }
+  // message MainMessage1 {
+  //   optional SubMessage field1 = 1;
+  //   optional SubMessage field2 = 2;
+  // }
+  //
+  // message MainMessage2 {
+  //   optional SubMessage field3 = 1;
+  // }
+  //
+  // By defining an type-based override for SubMessage, all three fields will
+  // be parsed using this override.
+  void AddParsingOverrideForType(const std::string& message_type,
+                                 ParsingOverrideForType parsing_override);
+
  private:
   base::Status ParseField(const FieldDescriptor& field_descriptor,
                           int repeated_field_number,
                           protozero::Field field,
                           Delegate& delegate);
 
-  base::Optional<base::Status> MaybeApplyOverride(const protozero::Field&,
-                                                  Delegate& delegate);
+  base::Optional<base::Status> MaybeApplyOverrideForField(
+      const protozero::Field&,
+      Delegate& delegate);
+
+  base::Optional<base::Status> MaybeApplyOverrideForType(
+      const std::string& message_type,
+      ScopedNestedKeyContext& key,
+      const protozero::ConstBytes& data,
+      Delegate& delegate);
+
+  // Same as ParseMessage, but also gets |key| which type overrides can reset if
+  // they want to exclude field name.
+  base::Status ParseMessageInternal(ScopedNestedKeyContext& key,
+                                    const protozero::ConstBytes& cb,
+                                    const std::string& type,
+                                    const std::vector<uint16_t>* fields,
+                                    Delegate& delegate);
 
   base::Status ParseSimpleField(const FieldDescriptor& desciptor,
                                 const protozero::Field& field,
                                 Delegate& delegate);
 
-  std::unordered_map<std::string, ParsingOverride> overrides_;
+  std::unordered_map<std::string, ParsingOverrideForField> field_overrides_;
+  std::unordered_map<std::string, ParsingOverrideForType> type_overrides_;
   const DescriptorPool& pool_;
   Key key_prefix_;
 };
