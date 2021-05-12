@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471a32b2_96b43907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-12T10:00:30Z",
+      "side": 1,
+      "message": "LG from my side but wait for ilkos to confirm",
+      "revId": "d7d3af958ee144cc7c8176e44556a0e17fcfcbfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
