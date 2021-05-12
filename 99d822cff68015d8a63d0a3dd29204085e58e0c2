@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726309d5_96eebe54",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-12T18:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e32b57_8bcc6f99",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "121e5866_cd2db96b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-05T16:38:06Z",
       "side": 1,
       "message": "out of curiosity why not the usual: export type JobStatus \u003d \u0027IN_PROGRESS\u0027, \u0027NOT_RUNNING\u0027 ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d71d93_81a3b2bc",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-12T18:39:24Z",
+      "side": 1,
+      "message": "no specific reason I guess, it just felt more like a enum than a union",
+      "parentUuid": "121e5866_cd2db96b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe37a4e0_0408dd37",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-12T18:39:24Z",
+      "side": 1,
+      "message": "It\u0027s derived from the trace data so it felt odd to put it in the state. If (say) we fix some tp bug (or add a new ftrace event) and load a permalink you want that to be reflected in this boolean. On a more practical level I\u0027m trying to remove everything in the controller/ worker that dispatches an action to make it easier to merge the threads soon.",
+      "parentUuid": "fb25ff48_b1d824bb",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 46
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b08ab0a_7ea192f2",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 4
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-05T16:38:06Z",
       "side": 1,
       "message": "why these are not in the state ? I understand why the published job result  isn\u0027t (but that realistically causes a download all the times so doesn\u0027t need to be persistet anywhere) but hwhy this ends up in globals?",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 403,
+        "endChar": 3
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4d4f74_2bb995d4",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-12T18:39:24Z",
+      "side": 1,
+      "message": "It you take a permalink while the job is in progress and someone else loads the permalink the job won\u0027t be running and so we\u0027ll never clear the job status.\nI think once this is all in one thread I think we can kill all the publish and make part of the state persisted and some non persisted. Also as above trying to remove all action dispatch from the controller thread",
+      "parentUuid": "1b08ab0a_7ea192f2",
       "range": {
         "startLine": 377,
         "startChar": 3,
