@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdc26c3_7e040290",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-12T17:33:57Z",
+      "side": 1,
+      "message": "Odd that this got reordered. We should fix the order somehow.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 64
+      },
+      "revId": "f368b1cd26275f22a2f131e2b51843de2b5347df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
