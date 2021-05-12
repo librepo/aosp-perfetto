@@ -15,6 +15,7 @@
 import {defer} from '../base/deferred';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
+import {JobStatus} from '../common/jobs';
 import {TraceSource} from '../common/state';
 import * as trace_to_text from '../gen/trace_to_text';
 
@@ -24,23 +25,68 @@ type Format = 'json'|'systrace';
 
 export function ConvertTrace(
     trace: Blob, format: Format, truncate?: 'start'|'end') {
+  const jobName = 'open_in_legacy';
+  globals.publish('JobStatusUpdate', {
+    jobName,
+    jobStatus: JobStatus.InProgress,
+  });
   const outPath = '/trace.json';
   const args: string[] = [format];
   if (truncate !== undefined) {
     args.push('--truncate', truncate);
   }
   args.push('/fs/trace.proto', outPath);
-  runTraceconv(trace, args).then(module => {
-    const fsNode = module.FS.lookupPath(outPath).node;
-    const data = fsNode.contents.buffer;
-    const size = fsNode.usedBytes;
-    globals.publish('LegacyTrace', {data, size}, /*transfer=*/[data]);
-    module.FS.unlink(outPath);
+  runTraceconv(trace, args)
+      .then(module => {
+        const fsNode = module.FS.lookupPath(outPath).node;
+        const data = fsNode.contents.buffer;
+        const size = fsNode.usedBytes;
+        globals.publish('LegacyTrace', {data, size}, /*transfer=*/[data]);
+        module.FS.unlink(outPath);
+      })
+      .finally(() => {
+        globals.publish('JobStatusUpdate', {
+          jobName,
+          jobStatus: JobStatus.NotRunning,
+        });
+      });
+}
+
+export function ConvertTraceAndDownload(
+    trace: Blob, format: Format, truncate?: 'start'|'end') {
+  const jobName = `convert_${format}`;
+  globals.publish('JobStatusUpdate', {
+    jobName,
+    jobStatus: JobStatus.InProgress,
   });
+  const outPath = '/trace.json';
+  const args: string[] = [format];
+  if (truncate !== undefined) {
+    args.push('--truncate', truncate);
+  }
+  args.push('/fs/trace.proto', outPath);
+  runTraceconv(trace, args)
+      .then(module => {
+        const fsNode = module.FS.lookupPath(outPath).node;
+        const blob = new Blob([fsNode.contents.buffer]);
+        downloadFile(blob, `trace.${format}`);
+        module.FS.unlink(outPath);
+      })
+      .finally(() => {
+        globals.publish('JobStatusUpdate', {
+          jobName,
+          jobStatus: JobStatus.NotRunning,
+        });
+      });
 }
 
 export function ConvertTraceToPprof(
     pid: number, src: TraceSource, ts1: number, ts2?: number) {
+  const jobName = 'convert_pprof';
+  globals.publish('JobStatusUpdate', {
+    jobName,
+    jobStatus: JobStatus.InProgress,
+  });
   const timestamps = `${ts1}${ts2 === undefined ? '' : `,${ts2}`}`;
   const args = [
     'profile',
@@ -50,24 +96,31 @@ export function ConvertTraceToPprof(
     timestamps,
     '/fs/trace.proto'
   ];
-  generateBlob(src).then(traceBlob => {
-    runTraceconv(traceBlob, args).then(module => {
-      const heapDirName =
-          Object.keys(module.FS.lookupPath('/tmp/').node.contents)[0];
-      const heapDirContents =
-          module.FS.lookupPath(`/tmp/${heapDirName}`).node.contents;
-      const heapDumpFiles = Object.keys(heapDirContents);
-      let fileNum = 0;
-      heapDumpFiles.forEach(heapDump => {
-        const fileContents =
-            module.FS.lookupPath(`/tmp/${heapDirName}/${heapDump}`)
-                .node.contents;
-        fileNum++;
-        const fileName = `/heap_dump.${fileNum}.${pid}.pb`;
-        downloadFile(new Blob([fileContents]), fileName);
+  generateBlob(src)
+      .then(traceBlob => {
+        runTraceconv(traceBlob, args).then(module => {
+          const heapDirName =
+              Object.keys(module.FS.lookupPath('/tmp/').node.contents)[0];
+          const heapDirContents =
+              module.FS.lookupPath(`/tmp/${heapDirName}`).node.contents;
+          const heapDumpFiles = Object.keys(heapDirContents);
+          let fileNum = 0;
+          heapDumpFiles.forEach(heapDump => {
+            const fileContents =
+                module.FS.lookupPath(`/tmp/${heapDirName}/${heapDump}`)
+                    .node.contents;
+            fileNum++;
+            const fileName = `/heap_dump.${fileNum}.${pid}.pb`;
+            downloadFile(new Blob([fileContents]), fileName);
+          });
+        });
+      })
+      .finally(() => {
+        globals.publish('JobStatusUpdate', {
+          jobName,
+          jobStatus: JobStatus.NotRunning,
+        });
       });
-    });
-  });
 }
 
 async function runTraceconv(trace: Blob, args: string[]) {
