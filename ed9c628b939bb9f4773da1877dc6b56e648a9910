@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b447b02b_a5c76f75",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T11:42:37Z",
+      "side": 1,
+      "message": "A test-only header seems like the easiest compromise. I don\u0027t think we should change trace processor\u0027s no-streams policy just for debugging/test support.",
+      "parentUuid": "0903bf96_501b0f6e",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b71258f_89e11189",
         "filename": "src/trace_processor/util/debug_annotation_parser.cc",
         "patchSetId": 2
