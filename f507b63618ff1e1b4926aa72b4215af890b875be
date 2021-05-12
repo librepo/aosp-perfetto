@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe88384_a3d280d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-12T14:45:14Z",
+      "side": 1,
+      "message": "After offline discussion, we think this CL is necessary but we\u0027ve decided to punt this to post-S timeframe because we don\u0027t want to touch such a critical piece of the service at this stage.\n\nWill revisit after S is complete.",
+      "revId": "f507b63618ff1e1b4926aa72b4215af890b875be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
