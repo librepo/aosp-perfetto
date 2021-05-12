@@ -134,6 +134,30 @@
       },
       "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d978553_6f98e364",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T11:02:38Z",
+      "side": 1,
+      "message": "This follows the same pattern that is used to implement inline typed arg (i.e. TRACE_EVENT(..., ChromeTrackEvent::kMyField, foo); [1]\n\nThe meaning of the \"internal\" here is \"perfetto-internal\" (as it\u0027s defined in include/perfetto) rather than \"protozero-internal\".\n+eseckler@ in case you have suggestions how we can make this distinction clearer.\n\n(but my preference would be to do this in a follow-up anyway)\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/tracing/internal/write_track_event_args.h;l\u003d103;drc\u003d598b299fc91777a585e8dbe8903050909822c1e0",
+      "parentUuid": "beb4235d_a01f74d3",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 77
+      },
+      "revId": "b7dee94f51ef8d378dcf318a6d1c0084c0defbe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
