@@ -228,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "031d5244_546802ad",
+        "filename": "src/trace_processor/types/variadic.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T12:11:06Z",
+      "side": 1,
+      "message": "That depends on what we want to prioritise :) \n\nMy patch doesn\u0027t depend on operator\u003c\u003c support here, I added it because it was a pain to debug a failing test with Variadic expectations without it and if we want the debugging to be less painful, I don\u0027t think we have any workarounds.\n\nOverall I think that potential misuse of cout\u003c\u003c is a good reason to avoid making tests nice, but, let me take this bit out of this patch and move into a standalone patch so we can discuss this without blocking the other patches here.",
+      "parentUuid": "0903bf96_501b0f6e",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b71258f_89e11189",
         "filename": "src/trace_processor/util/debug_annotation_parser.cc",
         "patchSetId": 2
@@ -310,6 +334,30 @@
       "writtenOn": "2021-05-12T08:31:20Z",
       "side": 1,
       "message": "when",
+      "range": {
+        "startLine": 187,
+        "startChar": 37,
+        "endLine": 187,
+        "endChar": 41
+      },
+      "revId": "ed9c628b939bb9f4773da1877dc6b56e648a9910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01097420_08abea8a",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T12:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da3efc0_7395b073",
       "range": {
         "startLine": 187,
         "startChar": 37,
