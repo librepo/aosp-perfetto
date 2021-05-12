@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67520f8d_a3e43221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T08:50:27Z",
+      "side": 1,
+      "message": "lgtm % nit and rebasing .. will take another quick look then 😊",
+      "revId": "3605942118d6d6377280a085528124e248152a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f22a8b_ba4b4375",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-12T08:50:27Z",
+      "side": 1,
+      "message": "nit: reflow",
+      "range": {
+        "startLine": 81,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "3605942118d6d6377280a085528124e248152a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
