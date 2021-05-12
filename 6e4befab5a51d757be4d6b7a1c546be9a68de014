@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d567b5_34d05425",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T12:35:53Z",
+      "side": 1,
+      "message": "Done (we need to plumb EventContext to get access to the interning state).",
+      "parentUuid": "bf3b1dc5_5c389452",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 43
+      },
+      "revId": "6e4befab5a51d757be4d6b7a1c546be9a68de014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a19af63d_593deb83",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3e402f_d98a646d",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T12:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19af63d_593deb83",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "6e4befab5a51d757be4d6b7a1c546be9a68de014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e2a4dbf_cf261197",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-12T09:08:43Z",
       "side": 1,
       "message": "Please add a oneof for these similar to \"oneof name_field\". Let\u0027s also use a field ID \u003e15 for proto_type_name and reserve the 15 for future use for a frequent field (IDs \u003c\u003d15 require only one byte in proto varint encoding).\n\nWill we need a corresponding InternedData entry for proto_type_names as well?\nEDIT: Ah, you\u0027re reusing the DebugAnnotationName field from InternedData. Maybe that is ok, but if you do so please add a \"// interned DebugAnnotationName.\" above proto_type_name_iid (and rename it to proto_type_name_iid, to keep the \"name\" in the field).",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "6e4befab5a51d757be4d6b7a1c546be9a68de014",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a4c419_0a622c14",
+        "filename": "protos/perfetto/trace/track_event/debug_annotation.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T12:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2a4dbf_cf261197",
       "range": {
         "startLine": 89,
         "startChar": 2,
