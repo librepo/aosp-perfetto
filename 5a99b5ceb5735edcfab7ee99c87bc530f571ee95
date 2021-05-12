@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4342e5_90aa8470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-12T11:14:13Z",
+      "side": 1,
+      "message": "Okay, going to submit this now — Sami, PLMK if you want to iterate on the comment in util/BUILD.gn more.",
+      "revId": "5a99b5ceb5735edcfab7ee99c87bc530f571ee95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
