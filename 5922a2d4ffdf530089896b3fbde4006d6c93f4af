@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01498454_20e4bcab",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-12T16:44:39Z",
+      "side": 1,
+      "message": "This is for building the library we LD_PRELOAD, and traced (the daemon).",
+      "parentUuid": "bf2d7fa6_5034d47e",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 3
+      },
+      "revId": "5922a2d4ffdf530089896b3fbde4006d6c93f4af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7db72c_58842a25",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-12T16:42:12Z",
       "side": 1,
       "message": "same? or is this a daemon?",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 30
+      },
+      "revId": "5922a2d4ffdf530089896b3fbde4006d6c93f4af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6d5fbb_04848a60",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-12T16:44:39Z",
+      "side": 1,
+      "message": "Yeah this a daemon.",
+      "parentUuid": "1f7db72c_58842a25",
       "range": {
         "startLine": 406,
         "startChar": 0,
