@@ -35,7 +35,8 @@ using ColumnDesc = protos::pbzero::RawQueryResult::ColumnDesc;
 constexpr size_t kProgressUpdateBytes = 50 * 1000 * 1000;
 
 Rpc::Rpc(std::unique_ptr<TraceProcessor> preloaded_instance)
-    : trace_processor_(std::move(preloaded_instance)) {}
+    : trace_processor_(std::move(preloaded_instance)),
+      session_id_(base::Uuidv4()) {}
 
 Rpc::Rpc() : Rpc(nullptr) {}
 
@@ -345,6 +346,10 @@ std::vector<uint8_t> Rpc::DisableAndReadMetatrace() {
     result->set_error(status.message());
   }
   return result.SerializeAsArray();
+}
+
+std::string Rpc::GetSessionId() {
+  return session_id_.ToPrettyString();
 }
 
 }  // namespace trace_processor
