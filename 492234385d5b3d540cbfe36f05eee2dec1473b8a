@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "492234385d5b3d540cbfe36f05eee2dec1473b8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6e8cec_682f9d2c",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-05-12T07:54:25Z",
+      "side": 1,
+      "message": "I think for this logic (startsWith for grouping + exact match on summary name) to work we might need to rename the dma buffer things (https://source.corp.google.com/android/external/perfetto/src/trace_processor/importers/ftrace/ftrace_parser.cc;rcl\u003dbec5c99e59a3f8f1cad218d540bbe1d4a032f3bb;l\u003d111) as they do not share a prefix right now",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 72
+      },
+      "revId": "492234385d5b3d540cbfe36f05eee2dec1473b8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
