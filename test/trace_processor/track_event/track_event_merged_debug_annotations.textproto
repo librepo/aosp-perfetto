@@ -103,17 +103,6 @@ packet {
           nested_type: 0  # leaf
           int_value: 30
         }
-        dict_values {
-          nested_type: 2  # ARRAY
-          array_values {
-            nested_type: 0  # leaf
-            int_value: 22
-          }
-          array_values {
-            nested_type: 0  # leaf
-            int_value: 23
-          }
-        }
       }
     }
     debug_annotations {
