@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4a673d_12343025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "Some comments on a first pass.",
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cbd9de_862471dc",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "nit: should",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed5a5db_eaaee4b1",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 42
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3421b3_d764be50",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "If we use this in traced, will this mean the trace will be stopped here because a producer sent invalid data in one of its submessages? seems a bit dangerous if so.",
+      "range": {
+        "startLine": 175,
+        "startChar": 66,
+        "endLine": 178,
+        "endChar": 48
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6af4d3_d58ee451",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "nit: message",
+      "range": {
+        "startLine": 182,
+        "startChar": 57,
+        "endLine": 182,
+        "endChar": 65
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93c8351_0d57af73",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "nit: Fil",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ac69af_e9a3917d",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "passthrough_eaten_bytes would be clearer I think.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 31
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

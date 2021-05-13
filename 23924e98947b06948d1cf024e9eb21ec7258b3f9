@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8acd1fe_1e43e586",
+        "filename": "include/perfetto/protozero/proto_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "I\u0027d edit this comment to reflect the change in args.",
+      "range": {
+        "startLine": 203,
+        "startChar": 54,
+        "endLine": 206,
+        "endChar": 73
+      },
+      "revId": "23924e98947b06948d1cf024e9eb21ec7258b3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90400417_e285b7dc",
+        "filename": "src/protozero/filtering/filter_util.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:15:38Z",
+      "side": 1,
+      "message": "nit: not sure what this means.",
+      "range": {
+        "startLine": 71,
+        "startChar": 36,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "23924e98947b06948d1cf024e9eb21ec7258b3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
