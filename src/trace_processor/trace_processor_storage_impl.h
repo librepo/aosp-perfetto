@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_TRACE_PROCESSOR_STORAGE_IMPL_H_
 #define SRC_TRACE_PROCESSOR_TRACE_PROCESSOR_STORAGE_IMPL_H_
 
+#include <include/perfetto/ext/base/hash.h>
 #include <memory>
 
 #include "perfetto/trace_processor/basic_types.h"
@@ -38,6 +39,8 @@ class TraceProcessorStorageImpl : public TraceProcessorStorage {
   TraceProcessorContext* context() { return &context_; }
 
  protected:
+  static const int64_t default_lsb = 0;
+  base::Hash trace_hash_;
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
 };

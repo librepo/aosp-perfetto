@@ -96,3 +96,13 @@ export function binaryDecode(str: string): Uint8Array {
   }
   return buf;
 }
+
+export function argsToString(args?: {}): string {
+  let argsString = '';
+  for (const [key, value] of Object.entries(args || {})) {
+    if (value === undefined) continue;
+    argsString += argsString === '' ? '?' : '&';
+    argsString += `${key}=${value}`;
+  }
+  return argsString;
+}

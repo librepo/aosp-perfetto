@@ -639,16 +639,6 @@ void ProtoTraceParser::ParseTraceConfig(ConstBytes blob) {
     module->ParseTraceConfig(trace_config);
   }
 
-  int64_t uuid_msb = trace_config.trace_uuid_msb();
-  int64_t uuid_lsb = trace_config.trace_uuid_lsb();
-  if (uuid_msb != 0 || uuid_lsb != 0) {
-    base::Uuid uuid(uuid_lsb, uuid_msb);
-    std::string str = uuid.ToPrettyString();
-    StringId id = context_->storage->InternString(base::StringView(str));
-    context_->metadata_tracker->SetMetadata(metadata::trace_uuid,
-                                            Variadic::String(id));
-  }
-
   if (trace_config.has_unique_session_name()) {
     StringId id = context_->storage->InternString(
         base::StringView(trace_config.unique_session_name()));
