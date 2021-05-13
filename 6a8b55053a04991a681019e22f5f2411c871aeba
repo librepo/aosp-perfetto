@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "770560d0_df120122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "LGTM % some small comments",
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8083935_6ed33a32",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "assertExists() just to make sure we don\u0027t accidentally get undefined and proapgate it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a4fbf5d_d87abb77",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "just return here rather than assign |blob| and return the |blob| var?",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 15
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf03ffa_85e66377",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "+ \u0027Switch to\u0027 ?",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 200,
+        "endChar": 18
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfd032f_4a47ce65",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "assertTrue ?",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 16
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4bdc9b_012b982c",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "assertExists?",
+      "range": {
+        "startLine": 369,
+        "startChar": 17,
+        "endLine": 369,
+        "endChar": 56
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da8c3645_6aa080fa",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T15:03:21Z",
+      "side": 1,
+      "message": "just checking, does this work with localhost traces from record_android_trace?",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 41
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
