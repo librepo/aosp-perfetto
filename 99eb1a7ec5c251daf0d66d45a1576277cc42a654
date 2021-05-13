@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cdff3a_654b9cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T16:03:19Z",
+      "side": 1,
+      "message": "Thanks for the cleanup, make sense to me.",
+      "revId": "99eb1a7ec5c251daf0d66d45a1576277cc42a654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
