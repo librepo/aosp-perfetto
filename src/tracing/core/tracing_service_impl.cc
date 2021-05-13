@@ -72,6 +72,7 @@
 #include "perfetto/tracing/core/tracing_service_capabilities.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
 #include "src/android_stats/statsd_logging_helper.h"
+#include "src/protozero/filtering/message_filter.h"
 #include "src/tracing/core/packet_stream_validator.h"
 #include "src/tracing/core/shared_memory_arbiter_impl.h"
 #include "src/tracing/core/trace_buffer.h"
@@ -718,12 +719,27 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
                             tracing_sessions_.size());
   }
 
+  std::unique_ptr<protozero::MessageFilter> trace_filter;
+  if (cfg.has_trace_filter()) {
+    const auto& filt = cfg.trace_filter();
+    const std::string& bytecode = filt.bytecode();
+    trace_filter.reset(new protozero::MessageFilter());
+    if (!trace_filter->LoadFilterBytecode(bytecode.data(), bytecode.size())) {
+      MaybeLogUploadEvent(
+          cfg, PerfettoStatsdAtom::kTracedEnableTracingInvalidFilter);
+      return PERFETTO_SVC_ERR("Trace filter bytecode invalid, aborting");
+    }
+  }
+
   const TracingSessionID tsid = ++last_tracing_session_id_;
   TracingSession* tracing_session =
       &tracing_sessions_
            .emplace(std::piecewise_construct, std::forward_as_tuple(tsid),
                     std::forward_as_tuple(tsid, consumer, cfg, task_runner_))
            .first->second;
+
+  if (trace_filter)
+    tracing_session->trace_filter = std::move(trace_filter);
 
   if (cfg.write_into_file()) {
     if (!fd ^ !cfg.output_path().empty()) {
@@ -2073,6 +2089,40 @@ bool TracingServiceImpl::ReadBuffers(TracingSessionID tsid,
     total_slices += packets[i].slices().size();
   }
 
+  if (tracing_session->trace_filter) {
+    PERFETTO_LOG("filtering");  // DNS
+    std::vector<protozero::MessageFilter::InputSlice> slices;
+    auto& trace_filter = *tracing_session->trace_filter;
+    for (auto it = packets.begin(); it != packets.end();) {
+      const auto& packet_slices = it->slices();
+      slices.clear();
+      slices.resize(packet_slices.size());
+      ++tracing_session->filter_input_packets;
+      for (size_t i = 0; i < packet_slices.size(); ++i) {
+        slices[i] = {packet_slices[i].start, packet_slices[i].size};
+        tracing_session->filter_input_bytes += packet_slices[i].size;
+      }
+      auto filtered_packet =
+          trace_filter.FilterMessageFragments(slices.data(), slices.size());
+      if (filtered_packet.error) {
+        ++tracing_session->filter_errors;
+        PERFETTO_DLOG("Trace packet filtering failed @ packet %" PRIu64,
+                      tracing_session->filter_input_packets);
+        it = packets.erase(it);
+        continue;
+      }
+      // Replace the packet in-place with the filtered one.
+      ++tracing_session->filter_output_packets;
+      tracing_session->filter_output_bytes += filtered_packet.size;
+      auto& packet = *it;
+      packet = TracePacket();
+      packet.AddSlice(Slice::TakeOwnership(std::move(filtered_packet.data),
+                                           filtered_packet.size));
+      ++it;
+    }                      // for (packet)
+    PERFETTO_LOG("done");  // DNS
+  }
+
   // If the caller asked us to write into a file by setting
   // |write_into_file| == true in the trace config, drain the packets read
   // (if any) into the given file descriptor.
@@ -2923,6 +2973,15 @@ TraceStats TracingServiceImpl::GetTraceStats(TracingSession* tracing_session) {
   trace_stats.set_chunks_discarded(chunks_discarded_);
   trace_stats.set_patches_discarded(patches_discarded_);
   trace_stats.set_invalid_packets(tracing_session->invalid_packets);
+
+  if (tracing_session->trace_filter) {
+    auto* filt_stats = trace_stats.mutable_filter_stats();
+    filt_stats->set_input_bytes(tracing_session->filter_input_bytes);
+    filt_stats->set_input_packets(tracing_session->filter_input_packets);
+    filt_stats->set_output_bytes(tracing_session->filter_output_bytes);
+    filt_stats->set_output_packets(tracing_session->filter_output_packets);
+    filt_stats->set_errors(tracing_session->filter_errors);
+  }
 
   for (BufferID buf_id : tracing_session->buffers_index) {
     TraceBuffer* buf = GetBufferByID(buf_id);
