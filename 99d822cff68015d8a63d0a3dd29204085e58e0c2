@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1469c66b_25e78389",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T11:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe37a4e0_0408dd37",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 46
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b08ab0a_7ea192f2",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "It you take a permalink while the job is in progress and someone else loads the permalink the job won\u0027t be running and so we\u0027ll never clear the job status.\nI think once this is all in one thread I think we can kill all the publish and make part of the state persisted and some non persisted. Also as above trying to remove all action dispatch from the controller thread",
       "parentUuid": "1b08ab0a_7ea192f2",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 403,
+        "endChar": 3
+      },
+      "revId": "99d822cff68015d8a63d0a3dd29204085e58e0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefad0ab_e3960868",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T11:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac4d4f74_2bb995d4",
       "range": {
         "startLine": 377,
         "startChar": 3,

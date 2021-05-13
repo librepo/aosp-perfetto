@@ -16,6 +16,75 @@
       "message": "Thanks! ptal",
       "revId": "6ed7d7375078e44205da03f30cf509b0ebddf64f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6d4d48_8144e95b",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T11:55:47Z",
+      "side": 1,
+      "message": "discusswed offline, this needs to be\n\n        const fsNode \u003d module.FS.lookupPath(outPath).node;\n        const fileSize \u003d assertExists(fsNode.usedBytes);\n        const bufView \u003d new Uint8Array(fsNode.contents.buffer, 0, fileSize);\n        const blob \u003d new Blob([bufView]);\n\nas the buffer is  \u003e\u003e the actual file size, otherwise you get 0-padded files",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "6ed7d7375078e44205da03f30cf509b0ebddf64f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f119174_76ab9999",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T11:55:47Z",
+      "side": 1,
+      "message": "same here.\nMaybe extract a FsToBlob function?",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 47
+      },
+      "revId": "6ed7d7375078e44205da03f30cf509b0ebddf64f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74405ed9_2eff4084",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T11:55:47Z",
+      "side": 1,
+      "message": "move this under the new \"Convert trace\" section and call it \"Open with Legacy UI\" or \"Switch to Legacy UI\"?",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 193,
+        "endChar": 8
+      },
+      "revId": "6ed7d7375078e44205da03f30cf509b0ebddf64f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
