@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41595a1_14495812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "Some comment son the C++ side.\nMaybe we should split the c++ side and the TS side so we can reason about that in isolation.",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879939ab_9707cdcc",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "couple of things here.\n1. all our includes use quotes. we use \u003c\u003e only for sysroot / exteternal libraries (e.g. \u003cstdlib.h\u003e)\n\n2. include/ is already include path. This should be just #include \"perfetto/ext/base/uuid.h\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9186f6d_293a9c08",
@@ -31,6 +71,116 @@
       "writtenOn": "2021-05-13T14:00:22Z",
       "side": 1,
       "message": "This way of calculating `lsb` and `msb` is verbose and doesn\u0027t seem safe, but I couldn\u0027t find a better way.",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f11500_026164cc",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "I am not sure what you are trying to do here. Why do you copy the data into the msb/lsb?\nthis should come from the result of the hashing.",
+      "parentUuid": "f9186f6d_293a9c08",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e9f7e3_c2dba494",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "not sure about this, what are you trying to achieve?\nthe hash is 64 bit, you should only set one (say the lsb) and leave the msb to 0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8369a3b_cc4bf3d7",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "you can\u0027t just do this because the trace can be pushed in various fragments, eventually 1 byte per time (it\u0027s rare).\nHere what you are doing is hasing the first fragment only, which means that if you push the same trace twice, once in 4KB block, the 2nd time in 2KB blocks you get a different hash. This is not good.\nThe hash should be independent of the chunking.\nThe way you need to do this is by keeping track of how many bytes you hashed already, and only pushing the remaining bits, up to 4k.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0bde455_8a6fbe8f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "here you need a way to tell if the UUID has already been set, if so you want to skip here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192d89a9_38d97604",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 1,
+      "message": "imho this one here adds very little also because has no context (lsb of what, when is it used?). just hardcode a 0 where you need it.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 39
+      },
       "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

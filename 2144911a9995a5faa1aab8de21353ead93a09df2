@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4494aa60_5d7b4ccd",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T14:54:18Z",
+      "side": 0,
+      "message": "hmm what happened to this logic? we still need it.\nIf a trace has a UUID we should give precedence to that.\nThe hash should only be a fallback. not a replacement to this.\n\nTo be clear the overall logic should be:\n- If no UUID is specified in the trace, use the UUID computed through the has.\n- Otherwise use the UUID in the trace.\n\nThe tricky part is the ordering. Depending on where the trace config is, you might get the config before or after you are done with the hashing. You need a way when you get to the hash part to tell if the UUID has already been set or not.\n\np.s. if not test broke because of this, we should add something to the diff test to make sure that we propagate the right id.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 3
+      },
+      "revId": "2144911a9995a5faa1aab8de21353ead93a09df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
