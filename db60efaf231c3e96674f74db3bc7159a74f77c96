@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddb6120_ee452f48",
+        "filename": "debian/rules",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-13T17:17:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d move the host_cpu\u003d part to the below file and leave just the actual CPU here to be consistent with the other env variables.",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "db60efaf231c3e96674f74db3bc7159a74f77c96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
