@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7303af03_685375a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Could only find a pretty awful way of calculating `lsb` and `msb` in `trace_processor_storage_impl.cc`, lines 87-93. I\u0027m publishing this revision to get your guidance on how to do this better. Thank you!",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9186f6d_293a9c08",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "This way of calculating `lsb` and `msb` is verbose and doesn\u0027t seem safe, but I couldn\u0027t find a better way.",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e57271_0d5d2591",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3880eb1_7f95f90b",
+      "range": {
+        "startLine": 651,
+        "startChar": 4,
+        "endLine": 651,
+        "endChar": 27
+      },
+      "revId": "c623c69ffac45796eb2f14487ee37e6ad5018b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5efbeb4_e3fba2c0",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-11T08:32:20Z",
       "side": 1,
       "message": "instead of hashing here in ProtoTraceParser (which means that we only hash proto traces, but not the other ones), can be hash earlier when bytes are pushed in (i.e. without caring which trace format it is?)\nIt works more consistently with all other trace files.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "c623c69ffac45796eb2f14487ee37e6ad5018b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78620c97_87ac945c",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5efbeb4_e3fba2c0",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2e0888_1ff94d34",
+        "filename": "ui/src/common/url_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22446b1c_8a39c563",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "c623c69ffac45796eb2f14487ee37e6ad5018b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b36f4a17_4081816b",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-05-11T08:32:20Z",
       "side": 1,
       "message": "I don\u0027t think you need this, in sql you can just select str_value and filter (have a WHERE clause on a column you don\u0027t return in output)",
+      "range": {
+        "startLine": 447,
+        "startChar": 45,
+        "endLine": 447,
+        "endChar": 49
+      },
+      "revId": "c623c69ffac45796eb2f14487ee37e6ad5018b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b562c244_c1935e6e",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36f4a17_4081816b",
       "range": {
         "startLine": 447,
         "startChar": 45,

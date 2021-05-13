@@ -34,6 +34,24 @@
       "parentUuid": "19fb69f9_24edcdc8",
       "revId": "821c09392b6a0650d28e014abeb34d18c2d0dc20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92614022_432ad021",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-13T14:00:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ecb2513_13f1ae9a",
+      "revId": "821c09392b6a0650d28e014abeb34d18c2d0dc20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
