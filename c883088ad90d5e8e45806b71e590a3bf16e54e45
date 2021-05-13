@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f3c585_e3abda96",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-05-13T12:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d60e0b3_4733c59d",
+      "range": {
+        "startLine": 169,
+        "startChar": 65,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "c883088ad90d5e8e45806b71e590a3bf16e54e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dbcd7ea_3c8c7dfa",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-12T12:58:27Z",
       "side": 1,
       "message": "I\u0027d materialize the slice_dur and thread_name similar to the tables I created in aosp/1701945 to avoid perf regressions",
+      "range": {
+        "startLine": 297,
+        "startChar": 33,
+        "endLine": 308,
+        "endChar": 47
+      },
+      "revId": "c883088ad90d5e8e45806b71e590a3bf16e54e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a816853_70a6da80",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-05-13T12:34:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dbcd7ea_3c8c7dfa",
       "range": {
         "startLine": 297,
         "startChar": 33,
