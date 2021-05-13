@@ -379,7 +379,58 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
                         clk.is_incremental());
   }
   context_->clock_tracker->AddSnapshot(clocks);
+
+  // Add the all the clock values to the clock snapshot table.
+  base::Optional<int64_t> trace_ts_for_check;
+  for (const auto& clock : clocks) {
+    auto opt_trace_ts = context_->clock_tracker->ToTraceTime(
+        clock.clock_id, clock.absolute_timestamp);
+    if (!opt_trace_ts) {
+      // This can happen if |AddSnapshot| failed to resolve this clock. Just
+      // ignore this and move on.
+      continue;
+    }
+
+    // Double check that all the clocks in this snapshot resolve to the same
+    // trace timestamp value.
+    PERFETTO_DCHECK(!trace_ts_for_check || opt_trace_ts == trace_ts_for_check);
+    trace_ts_for_check = *opt_trace_ts;
+
+    tables::ClockSnapshotTable::Row row;
+    row.ts = *opt_trace_ts;
+    row.clock_id = static_cast<int64_t>(clock.clock_id);
+    row.clock_value = clock.absolute_timestamp;
+    row.clock_name = GetBuiltinClockName(clock.clock_id);
+
+    auto* snapshot_table = context_->storage->mutable_clock_snapshot_table();
+    uint32_t row_idx = snapshot_table->Insert(row).row;
+
+    // Double check that the trace timestamps in the table are monotonic (this
+    // should be ensured by ClockTracker).
+    PERFETTO_DCHECK(row_idx == 0 ||
+                    snapshot_table->ts()[row_idx - 1] <= row.ts);
+  }
   return util::OkStatus();
+}
+
+base::Optional<StringId> ProtoTraceReader::GetBuiltinClockName(
+    uint64_t clock_id) {
+  switch (clock_id) {
+    case protos::pbzero::ClockSnapshot::Clock::REALTIME:
+      return context_->storage->InternString("REALTIME");
+    case protos::pbzero::ClockSnapshot::Clock::REALTIME_COARSE:
+      return context_->storage->InternString("REALTIME_COARSE");
+    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC:
+      return context_->storage->InternString("MONOTONIC");
+    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC_COARSE:
+      return context_->storage->InternString("MONOTONIC_COARSE");
+    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC_RAW:
+      return context_->storage->InternString("MONOTONIC_RAW");
+    case protos::pbzero::ClockSnapshot::Clock::BOOTTIME:
+      return context_->storage->InternString("BOOTTIME");
+    default:
+      return base::nullopt;
+  }
 }
 
 util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
