@@ -16,6 +16,69 @@
       "message": "PTAL thanks!",
       "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bab247_8e1b26ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T17:48:22Z",
+      "side": 1,
+      "message": "awesome, thanks a lot. lgtm with a minor comment",
+      "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d71d9b1_20202014",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T17:48:22Z",
+      "side": 1,
+      "message": "could we expose also the cur_snapshot_id() (which is really a per-snapshot monotonic counter) as a columns?\nMight help debugging if something does something terribly silly.",
+      "range": {
+        "startLine": 401,
+        "startChar": 8,
+        "endLine": 401,
+        "endChar": 16
+      },
+      "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b839616_ecf09ffd",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-13T17:48:22Z",
+      "side": 1,
+      "message": "OrNull (in the name) to make it evident it creates NULL for the non builtin ones",
+      "range": {
+        "startLine": 403,
+        "startChar": 21,
+        "endLine": 403,
+        "endChar": 40
+      },
+      "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
