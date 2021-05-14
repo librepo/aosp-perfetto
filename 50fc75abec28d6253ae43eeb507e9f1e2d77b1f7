@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1c3ab6_f9c338f7",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-14T13:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d71d9b1_20202014",
+      "range": {
+        "startLine": 401,
+        "startChar": 8,
+        "endLine": 401,
+        "endChar": 16
+      },
+      "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b839616_ecf09ffd",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-13T17:48:22Z",
       "side": 1,
       "message": "OrNull (in the name) to make it evident it creates NULL for the non builtin ones",
+      "range": {
+        "startLine": 403,
+        "startChar": 21,
+        "endLine": 403,
+        "endChar": 40
+      },
+      "revId": "50fc75abec28d6253ae43eeb507e9f1e2d77b1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad0d587_797c61d8",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-14T13:52:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b839616_ecf09ffd",
       "range": {
         "startLine": 403,
         "startChar": 21,
