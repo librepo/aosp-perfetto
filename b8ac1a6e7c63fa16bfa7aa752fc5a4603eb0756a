@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df01969_d6945a6c",
+        "filename": "src/protozero/filtering/filter_bytecode_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:23:16Z",
+      "side": 1,
+      "message": "Unfortunately enum class has a big disadvantage: its values are typed (even if you mark the enum as : uint32\").\nSo if I use an enum class I cannot do\n word \u003d (id \u003c\u003c3) | enum_value\nand instead have to do\n word \u003d (id \u003c\u003c3) | static_cast\u003cuint32_t\u003e(enum_value)\n\nwhich is too annoying.",
+      "parentUuid": "e6c43f43_3379eddf",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "b8ac1a6e7c63fa16bfa7aa752fc5a4603eb0756a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83ec6744_f3579a50",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-14T12:59:44Z",
       "side": 1,
       "message": "nit: would move this blow where you actually use this.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "b8ac1a6e7c63fa16bfa7aa752fc5a4603eb0756a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c725683f_3516d916",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:23:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ec6744_f3579a50",
       "range": {
         "startLine": 47,
         "startChar": 0,
