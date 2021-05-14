@@ -19,6 +19,7 @@
 
 #include <memory>
 
+#include "perfetto/ext/base/hash.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "perfetto/trace_processor/trace_processor_storage.h"
@@ -38,6 +39,9 @@ class TraceProcessorStorageImpl : public TraceProcessorStorage {
   TraceProcessorContext* context() { return &context_; }
 
  protected:
+  std::string hash_input_buffer;
+  bool hash_uuid_set;
+  base::Hash trace_hash_;
   TraceProcessorContext context_;
   bool unrecoverable_parse_error_ = false;
 };

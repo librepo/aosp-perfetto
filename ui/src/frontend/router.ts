@@ -14,6 +14,7 @@
 
 import * as m from 'mithril';
 
+import {argsToString} from '../base/string_utils';
 import {Actions, DeferredAction} from '../common/actions';
 import {Analytics} from '../frontend/analytics';
 
@@ -53,8 +54,9 @@ export class Router {
    * Sets |route| on |window.location.hash|. If |route| if not defined in
    * |this.routes|, dispatches a navigation to |this.defaultRoute|.
    */
-  setRouteOnHash(route: string) {
-    history.pushState(undefined, "", ROUTE_PREFIX + route);
+  setRouteOnHash(route: string, args?: {}) {
+    const argsString = argsToString(args);
+    history.pushState(undefined, '', ROUTE_PREFIX + route + argsString);
     this.logging.updatePath(route);
 
     if (!(route in this.routes)) {

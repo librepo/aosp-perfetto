@@ -15,8 +15,10 @@
  */
 
 #include "src/trace_processor/trace_processor_storage_impl.h"
+#include "perfetto/ext/base/uuid.h"
 
 #include "perfetto/base/logging.h"
+#include "protos/perfetto/config/trace_config.pbzero.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/importers/chrome_track_event.descriptor.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -25,7 +27,6 @@
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
-#include "src/trace_processor/importers/common/trace_blob_view.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/default_modules.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
@@ -94,6 +95,29 @@ util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
 
   auto scoped_trace = context_.storage->TraceExecutionTimeIntoStats(
       stats::parse_trace_duration_ns);
+
+  if (!hash_uuid_set) {
+    uint8_t* blob = data.get();
+    const size_t size_needed =
+        static_cast<size_t>(4096) - hash_input_buffer.length();
+    const size_t upperBound = std::min(size_needed, size);
+
+    std::string blob_needed(reinterpret_cast<const char*>(blob), upperBound);
+    hash_input_buffer.append(blob_needed);
+
+    if (hash_input_buffer.length() == 4096) {
+      trace_hash_.Update(hash_input_buffer.c_str(), 4096);
+      const auto hash_lsb = static_cast<int64_t>(trace_hash_.digest());
+      auto unique_identifier = static_cast<base::Uuid>(base::Uuid(hash_lsb, 0));
+      std::string prettyStr = unique_identifier.ToPrettyString();
+      StringId id_for_uuid =
+          context_.storage->InternString(base::StringView(prettyStr));
+      context_.metadata_tracker->SetMetadata(metadata::trace_uuid,
+                                             Variadic::String(id_for_uuid));
+      hash_uuid_set = true;
+    }
+  }
+
   util::Status status = context_.chunk_reader->Parse(std::move(data), size);
   unrecoverable_parse_error_ |= !status.ok();
   return status;
