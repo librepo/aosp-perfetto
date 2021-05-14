@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e30020_9a2088c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-14T18:03:13Z",
+      "side": 1,
+      "message": "Okay, fixed merging of the arrays — PTAL!",
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
