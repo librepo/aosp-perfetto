@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c43f43_3379eddf",
+        "filename": "src/protozero/filtering/filter_bytecode_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-14T12:59:44Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be easier to just make this an enum class and then remove all the kFilterOpcode_ prefix below?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "b8ac1a6e7c63fa16bfa7aa752fc5a4603eb0756a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ec6744_f3579a50",
+        "filename": "src/protozero/filtering/filter_bytecode_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-14T12:59:44Z",
+      "side": 1,
+      "message": "nit: would move this blow where you actually use this.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "b8ac1a6e7c63fa16bfa7aa752fc5a4603eb0756a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
