@@ -16,6 +16,52 @@
       "message": "Please take a look :).",
       "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceeb29ac_a3b9a6a2",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:17:28Z",
+      "side": 1,
+      "message": "there is no need to re-buffer the data. You can just keep hashing the fragments you got until you hashed precisely 4096 bytes.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89496137_41bae06f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:17:28Z",
+      "side": 1,
+      "message": "this is bytes not bits (at least, I mean 4KB not 4Kb :D)",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

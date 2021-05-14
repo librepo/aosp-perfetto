@@ -46,6 +46,30 @@
       },
       "revId": "2144911a9995a5faa1aab8de21353ead93a09df2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc6a284_80bca2ee",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:17:28Z",
+      "side": 0,
+      "message": "aaaaah no, now i understand where the confusion comes from 😊\nMSB and LSB are not first/last bytes in the trace.\nThe trace config is a 128-bit UUID. In order to make it easier to pass around, we just split it into two 64-bit words, lsb and msb. but they are lsb/msb of the UUID not of the trace.",
+      "parentUuid": "cf85cd08_1e2a37bf",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 3
+      },
+      "revId": "2144911a9995a5faa1aab8de21353ead93a09df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

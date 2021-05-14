@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412000e7_04160f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:17:28Z",
+      "side": 1,
+      "message": "But if you split them you then force yourself to get use on juggling two CLs that depend on each other :) (that\u0027s really why I was suggesting).\nFor this CL might be fine, but it\u0027s a good opportunity to get yourself used to the workflow.\n\nSetup two branches that track each other, something like:\n\nbranch cppchange -\u003e tracks origin/master\nbranch uichange -\u003e tracks cppchange\n\nsomething like\ngit checkout -b cppchange -t origin/master\ngit checkout -b uichange -t cppchange\n\nand then get used to rebase the two  (happy to show you over vc at some point) ;)",
+      "parentUuid": "0f577fbf_230fa097",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879939ab_9707cdcc",
@@ -237,6 +255,30 @@
       "side": 1,
       "message": "I\u0027ll store the first 4KB and then hash. The disadvantages are:\n-extra memory\n-no uuid generated for hashes under 4KB",
       "parentUuid": "f8369a3b_cc4bf3d7",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb53e50f_eb27fe5f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T13:17:28Z",
+      "side": 1,
+      "message": "No you don\u0027t need to store 4KB of data. You need only to:\n1. keep updating the state of the hasher\n2. remember how many bytes you have hashed already",
+      "parentUuid": "e8a24410_5bba7231",
       "range": {
         "startLine": 98,
         "startChar": 1,
