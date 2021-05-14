@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2673ae45_fea5cff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T11:59:40Z",
+      "side": 1,
+      "message": "PTAL. Should\u0027t affect too many production cases as we use pbtx only for testing (and traceur)",
+      "revId": "c6daf96dd938103e389cf940348682d9dc239292",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
