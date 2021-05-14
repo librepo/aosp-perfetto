@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaca93c_d34f1f14",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-14T16:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccdabf6_19c4baed",
+      "range": {
+        "startLine": 625,
+        "startChar": 32,
+        "endLine": 627,
+        "endChar": 0
+      },
+      "revId": "fceadefb98c7af20a942a9464ba2564bab1a7f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42564fd5_f02ab186",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-14T16:11:34Z",
       "side": 1,
       "message": "I don\u0027t understand this logic at all. Can you explain what\u0027s going on here and what heaps and heap_intervals represent? Maybe add a comment.",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "fceadefb98c7af20a942a9464ba2564bab1a7f04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95da077_2fe2d186",
+        "filename": "src/profiling/memory/heapprofd_producer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-14T16:20:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42564fd5_f02ab186",
       "range": {
         "startLine": 172,
         "startChar": 3,
