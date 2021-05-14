@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2f048d_ec258280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:31:48Z",
+      "side": 1,
+      "message": "Heya sry for the double round, made a little change I realized was necessary  when plumbing everything together.\nTurns out that having the bytecode expressed as packed varint array at the proto schema level is a pain because:\n1. our pbtx parser doen\u0027t support packed arrays\n2. even if we did, our configs would look suuuuuuper verbose like:\n\nfilter_bytecode: 10\nfilter_bytecode: 20\nfilter_bytecode: 40\n.... one for each word\n\nSo I kept the encoding but made it a bytes field.\n",
+      "revId": "a84cf418b4198aaadb292f3aa741f4404b365f91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
