@@ -150,6 +150,7 @@ bool HeapprofdConfigToClientConfiguration(
       heapprofd_config.adaptive_sampling_max_sampling_interval_bytes();
   size_t n = 0;
   std::vector<std::string> heaps = heapprofd_config.heaps();
+  const std::vector<std::string>& exclude_heaps = heapprofd_config.exclude_heaps();
   std::vector<uint64_t> heap_intervals =
       heapprofd_config.heap_sampling_intervals();
   if (heaps.empty() && !cli_config->all_heaps) {
@@ -168,6 +169,10 @@ bool HeapprofdConfigToClientConfiguration(
       heap_intervals.end()) {
     PERFETTO_ELOG("zero sampling interval.");
     return false;
+  }
+  if (!exclude_heaps.empty()) {
+    heaps.insert(heaps.end(), exclude_heaps.cbegin(), exclude_heaps.cend());
+    heap_intervals.insert(heap_intervals.end(), exclude_heaps.size(), 0u);
   }
   if (heaps.size() > base::ArraySize(cli_config->heaps)) {
     heaps.resize(base::ArraySize(cli_config->heaps));
