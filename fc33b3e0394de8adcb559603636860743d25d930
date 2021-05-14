@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5184f2_30d57b89",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87cbd9de_862471dc",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 9
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed5a5db_eaaee4b1",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-13T17:15:38Z",
       "side": 1,
       "message": "nit: static",
+      "range": {
+        "startLine": 109,
+        "startChar": 26,
+        "endLine": 109,
+        "endChar": 42
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f9dcbe_5346f2ec",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed5a5db_eaaee4b1",
       "range": {
         "startLine": 109,
         "startChar": 26,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf51e4dc_2e3022e5",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "hmm let met think more about this.\nInitially I was thinking to do the filtering on a per-packet level, so if something fails, we drop that packet but not the rest.\nLet me try that on the next cl and come back here and see if it works.\nIf not, the alternative is to eat input data until the upper nested submessage.",
+      "parentUuid": "db3421b3_d764be50",
+      "range": {
+        "startLine": 175,
+        "startChar": 66,
+        "endLine": 178,
+        "endChar": 48
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d6af4d3_d58ee451",
         "filename": "src/protozero/filtering/message_filter.cc",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-13T17:15:38Z",
       "side": 1,
       "message": "nit: message",
+      "range": {
+        "startLine": 182,
+        "startChar": 57,
+        "endLine": 182,
+        "endChar": 65
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cc2135_3bc89851",
+        "filename": "src/protozero/filtering/message_filter.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6af4d3_d58ee451",
       "range": {
         "startLine": 182,
         "startChar": 57,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47742ed4_8ef2b95d",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93c8351_0d57af73",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71ac69af_e9a3917d",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-13T17:15:38Z",
       "side": 1,
       "message": "passthrough_eaten_bytes would be clearer I think.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 31
+      },
+      "revId": "fc33b3e0394de8adcb559603636860743d25d930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb4148d_34c4653b",
+        "filename": "src/protozero/filtering/message_filter.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ac69af_e9a3917d",
       "range": {
         "startLine": 171,
         "startChar": 9,

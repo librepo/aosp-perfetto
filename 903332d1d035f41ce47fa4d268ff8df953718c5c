@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee5862e_97aa17ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T12:32:36Z",
+      "side": 1,
+      "message": "Yeah confirmed, this is going to be used once per packet, so swallowing the entire packet in the case of a parsing error is fine (a broken producer can only break its own packets).\n\nSee last cl in the chain",
+      "revId": "903332d1d035f41ce47fa4d268ff8df953718c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
