@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c19a175_6dd4a555",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Makes sense, I\u0027ll use this approach.",
+      "parentUuid": "412000e7_04160f21",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879939ab_9707cdcc",
@@ -279,6 +297,54 @@
       "side": 1,
       "message": "No you don\u0027t need to store 4KB of data. You need only to:\n1. keep updating the state of the hasher\n2. remember how many bytes you have hashed already",
       "parentUuid": "e8a24410_5bba7231",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8da6a3_acd31222",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb53e50f_eb27fe5f",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a33e01_cc614d38",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Ohh, I see, the hash can be updated iteratively.",
+      "parentUuid": "fb53e50f_eb27fe5f",
       "range": {
         "startLine": 98,
         "startChar": 1,

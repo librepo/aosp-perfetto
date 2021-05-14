@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16a66592_8ce3f70f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "I was thinking to wrap 104-112 in a conditional `if(hash_input_size_remaining \u003d\u003d 0)`. That would avoid extra computations in case of streaming.\n\nHowever, traces \u003c 4KB will be left without an ID, and the rest of the TP code will be executed anyway, so it wouldn\u0027t make much difference.",
+      "revId": "70948a5dfe3ec9c3b8dac0f95ce5c1f4f0475bb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

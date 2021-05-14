@@ -41,6 +41,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed2b178_2dc8f3b3",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceeb29ac_a3b9a6a2",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e237ee_4ddffa79",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceeb29ac_a3b9a6a2",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 64
+      },
+      "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89496137_41bae06f",
@@ -54,6 +102,30 @@
       "writtenOn": "2021-05-14T13:17:28Z",
       "side": 1,
       "message": "this is bytes not bits (at least, I mean 4KB not 4Kb :D)",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "d3af24b454a1c355e92b0b6b603fb78086b81ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9e4367_1554b7d3",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T15:02:19Z",
+      "side": 1,
+      "message": "Thanks :). I wasn\u0027t entirely sure which one it will be.",
+      "parentUuid": "89496137_41bae06f",
       "range": {
         "startLine": 47,
         "startChar": 23,
