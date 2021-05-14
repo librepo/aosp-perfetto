@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7faa58_72330f43",
+        "filename": "src/protozero/filtering/filter_util.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T18:44:18Z",
+      "side": 1,
+      "message": "tbh at this point descriptors_by_full_name_ is useless.\ndescriptors_by_full_name_ is only used to resolve the root.\nI removed that from a field and turned the map into an argument we pass to ParseProtoDescriptor, so avoids ambiguities.",
+      "parentUuid": "abd6ea51_f685f762",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "903332d1d035f41ce47fa4d268ff8df953718c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a60752_2931d129",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-14T13:10:09Z",
       "side": 1,
       "message": "I think it might be useful to change this name. After deduplication, this is not really the nested_type of the field anymore - instead it\u0027s the canonical message which matches the allowlist of the fields.",
+      "range": {
+        "startLine": 84,
+        "startChar": 15,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "903332d1d035f41ce47fa4d268ff8df953718c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c8c37d_75a9aaf3",
+        "filename": "src/protozero/filtering/filter_util.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-14T18:44:18Z",
+      "side": 1,
+      "message": "well yeah I know, but couldn\u0027t get a better name.\naddedd a comment, not sure how to call it otherwise (at least nested_type helps reasoning)",
+      "parentUuid": "41a60752_2931d129",
       "range": {
         "startLine": 84,
         "startChar": 15,
