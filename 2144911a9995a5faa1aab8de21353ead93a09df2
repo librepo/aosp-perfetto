@@ -22,6 +22,30 @@
       },
       "revId": "2144911a9995a5faa1aab8de21353ead93a09df2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf85cd08_1e2a37bf",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 0,
+      "message": "Ok, so the `msb` and `lsb` are specifically set in the proto as fields. I thought they will be the first and last byte of the binary. That\u0027s why I moved this logic to the other file entirely.\n\nA diff test did break here. I wasn\u0027t going to push this revision.",
+      "parentUuid": "4494aa60_5d7b4ccd",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 3
+      },
+      "revId": "2144911a9995a5faa1aab8de21353ead93a09df2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

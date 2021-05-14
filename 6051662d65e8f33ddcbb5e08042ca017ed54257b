@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f577fbf_230fa097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "Thank you!\nCan we keep it whole? It\u0027s easier to test E2E.",
+      "parentUuid": "d41595a1_14495812",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879939ab_9707cdcc",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-13T14:54:18Z",
       "side": 1,
       "message": "couple of things here.\n1. all our includes use quotes. we use \u003c\u003e only for sysroot / exteternal libraries (e.g. \u003cstdlib.h\u003e)\n\n2. include/ is already include path. This should be just #include \"perfetto/ext/base/uuid.h\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a4166c_97bb07c7",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "Ah, this was an autoimport that I forgot to fix.",
+      "parentUuid": "879939ab_9707cdcc",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -93,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32068d74_b7088101",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "This was to replace the code in `proto_trace_parser`. Now I understand the `msb` and `lsb` are fields in the proto, not the first and last byte.",
+      "parentUuid": "94f11500_026164cc",
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76e9f7e3_c2dba494",
@@ -106,6 +166,30 @@
       "writtenOn": "2021-05-13T14:54:18Z",
       "side": 1,
       "message": "not sure about this, what are you trying to achieve?\nthe hash is 64 bit, you should only set one (say the lsb) and leave the msb to 0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aac7aee_ef63c01e",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "I was trying to cover the `proto_trace_parser` logic as well, but that doesn\u0027t make sense.",
+      "parentUuid": "76e9f7e3_c2dba494",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -141,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8a24410_5bba7231",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "I\u0027ll store the first 4KB and then hash. The disadvantages are:\n-extra memory\n-no uuid generated for hashes under 4KB",
+      "parentUuid": "f8369a3b_cc4bf3d7",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 72
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0bde455_8a6fbe8f",
         "filename": "src/trace_processor/trace_processor_storage_impl.cc",
         "patchSetId": 6
@@ -152,6 +260,30 @@
       "writtenOn": "2021-05-13T14:54:18Z",
       "side": 1,
       "message": "here you need a way to tell if the UUID has already been set, if so you want to skip here.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a479a2_b127a87b",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "I\u0027ll add a boolean `hash_uuid_set`.",
+      "parentUuid": "e0bde455_8a6fbe8f",
       "range": {
         "startLine": 106,
         "startChar": 2,
@@ -175,6 +307,30 @@
       "writtenOn": "2021-05-13T14:54:18Z",
       "side": 1,
       "message": "imho this one here adds very little also because has no context (lsb of what, when is it used?). just hardcode a 0 where you need it.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "6051662d65e8f33ddcbb5e08042ca017ed54257b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65659f92_4be59fa6",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-14T12:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "192d89a9_38d97604",
       "range": {
         "startLine": 42,
         "startChar": 0,
