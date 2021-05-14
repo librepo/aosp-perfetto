@@ -15,8 +15,10 @@
  */
 
 #include "src/trace_processor/trace_processor_storage_impl.h"
+#include "perfetto/ext/base/uuid.h"
 
 #include "perfetto/base/logging.h"
+#include "protos/perfetto/config/trace_config.pbzero.h"
 #include "src/trace_processor/forwarding_trace_parser.h"
 #include "src/trace_processor/importers/chrome_track_event.descriptor.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -25,7 +27,6 @@
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
-#include "src/trace_processor/importers/common/trace_blob_view.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/default_modules.h"
 #include "src/trace_processor/importers/proto/async_track_set_tracker.h"
@@ -94,6 +95,23 @@ util::Status TraceProcessorStorageImpl::Parse(std::unique_ptr<uint8_t[]> data,
 
   auto scoped_trace = context_.storage->TraceExecutionTimeIntoStats(
       stats::parse_trace_duration_ns);
+
+  if (hash_input_size_remaining > 0) {
+    const uint8_t* blob = data.get();
+    const size_t upperBound = std::min(hash_input_size_remaining, size);
+    hash_input_size_remaining -= upperBound;
+
+    trace_hash_.Update(reinterpret_cast<const char*>(blob), upperBound);
+    const auto hash_lsb = static_cast<int64_t>(trace_hash_.digest());
+    const auto unique_identifier =
+        static_cast<base::Uuid>(base::Uuid(hash_lsb, 0));
+    const std::string prettyStr = unique_identifier.ToPrettyString();
+    const StringId id_for_uuid =
+        context_.storage->InternString(base::StringView(prettyStr));
+    context_.metadata_tracker->SetMetadata(metadata::trace_uuid,
+                                           Variadic::String(id_for_uuid));
+  }
+
   util::Status status = context_.chunk_reader->Parse(std::move(data), size);
   unrecoverable_parse_error_ |= !status.ok();
   return status;

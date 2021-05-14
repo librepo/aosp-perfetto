@@ -20,6 +20,7 @@ import * as m from 'mithril';
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
+import {argsToString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {
@@ -255,13 +256,26 @@ class FrontendApi {
     this.redraw();
   }
 
+  publishTraceUuid(traceUuid: string) {
+    globals.setTraceUuid(traceUuid);
+  }
+
   private redraw(): void {
+    const fragmentParams = {'trace_id': globals.getTraceUuid()};
     if (globals.state.route &&
-        globals.state.route !== this.router.getRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route);
+        !FrontendApi.urlsEquals(
+            globals.state.route,
+            fragmentParams,
+            this.router.getRouteFromHash())) {
+      this.router.setRouteOnHash(globals.state.route, fragmentParams);
     }
 
     globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  private static urlsEquals(
+      route: string, fragmentParams: {}, routeFromHash: string): boolean {
+    return (route + argsToString(fragmentParams)) === routeFromHash;
   }
 }
 
