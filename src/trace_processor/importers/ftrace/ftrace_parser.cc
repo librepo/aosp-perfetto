@@ -1416,7 +1416,7 @@ void FtraceParser::ParseSchedBlockedReason(
   uint32_t pid = static_cast<uint32_t>(evt.pid());
   auto utid = context_->process_tracker->GetOrCreateThread(pid);
   InstantId id = context_->event_tracker->PushInstant(
-      timestamp, sched_blocked_reason_id_, utid, RefType::kRefUtid, false);
+      timestamp, sched_blocked_reason_id_, utid, RefType::kRefUtid);
 
   auto inserter = context_->args_tracker->AddArgsTo(id);
   inserter.AddArg(io_wait_id_, Variadic::Boolean(evt.io_wait()));

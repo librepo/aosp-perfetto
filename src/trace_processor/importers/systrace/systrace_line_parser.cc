@@ -230,8 +230,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     auto wakee_utid = context_->process_tracker->GetOrCreateThread(*wakee_pid);
 
     InstantId id = context_->event_tracker->PushInstant(
-        line.ts, sched_blocked_reason_id_, wakee_utid, RefType::kRefUtid,
-        false);
+        line.ts, sched_blocked_reason_id_, wakee_utid, RefType::kRefUtid);
 
     auto inserter = context_->args_tracker->AddArgsTo(id);
     auto io_wait = base::StringToInt32(args["iowait"]);
