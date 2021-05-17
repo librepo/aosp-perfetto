@@ -16,6 +16,109 @@
       "message": "Okay, fixed merging of the arrays — PTAL!",
       "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29068d44_c505d094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:20:00Z",
+      "side": 1,
+      "message": "lgtm % nits 😊 Thanks!",
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c34b4ac_1958cb65",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:20:00Z",
+      "side": 1,
+      "message": "should we make this return the new index?",
+      "range": {
+        "startLine": 119,
+        "startChar": 17,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01031f51_afe1a521",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:20:00Z",
+      "side": 1,
+      "message": "nit: /*added_entry\u003d*/ (also below)",
+      "range": {
+        "startLine": 138,
+        "startChar": 30,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f751122_bec2fcb5",
+        "filename": "src/trace_processor/util/debug_annotation_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:20:00Z",
+      "side": 1,
+      "message": "Does this deserve a class comment? 😊",
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171a7d5e_6010bbe9",
+        "filename": "src/trace_processor/util/debug_annotation_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:20:00Z",
+      "side": 1,
+      "message": "// True if the parsing the annotation added at least one entry to the Delegate.\n\n(or similar?)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
