@@ -23,6 +23,7 @@
 
 #include <google/protobuf/compiler/importer.h>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -68,13 +69,26 @@ FilterUtil::~FilterUtil() = default;
 bool FilterUtil::LoadMessageDefinition(const std::string& proto_file,
                                        const std::string& root_message,
                                        const std::string& proto_dir_path) {
+  // The protobuf compiler doesn't like backslashes and prints an error like:
+  // Error C:\it7mjanpw3\perfetto-a16500 -1:0: Backslashes, consecutive slashes,
+  // ".", or ".." are not allowed in the virtual path.
+  // Given that C:\foo\bar is a legit path on windows, fix it at this level
+  // because the problem is really the protobuf compiler being too picky.
+  static auto normalize_for_win = [](const std::string& path) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    return perfetto::base::ReplaceAll(path, "\\", "/");
+#else
+    return path;
+#endif
+  };
+
   google::protobuf::compiler::DiskSourceTree dst;
   dst.MapPath("/", "/");
-  dst.MapPath("", proto_dir_path);
+  dst.MapPath("", normalize_for_win(proto_dir_path));
   MultiFileErrorCollectorImpl mfe;
   google::protobuf::compiler::Importer importer(&dst, &mfe);
   const google::protobuf::FileDescriptor* root_file =
-      importer.Import(proto_file);
+      importer.Import(normalize_for_win(proto_file));
   const google::protobuf::Descriptor* root_msg = nullptr;
   if (!root_message.empty()) {
     root_msg = importer.pool()->FindMessageTypeByName(root_message);
