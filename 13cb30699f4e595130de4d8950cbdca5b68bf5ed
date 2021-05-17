@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1994fb8b_65121537",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:46:09Z",
+      "side": 1,
+      "message": "nit: oh no, this line is 73 chars :P",
+      "revId": "13cb30699f4e595130de4d8950cbdca5b68bf5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2677f5_8ce644b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:46:09Z",
+      "side": 1,
+      "message": "nit: );",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "13cb30699f4e595130de4d8950cbdca5b68bf5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a2a95b60_5bfd75dd",
@@ -14,6 +54,46 @@
       "writtenOn": "2021-05-14T18:34:10Z",
       "side": 1,
       "message": "PTAL!",
+      "revId": "13cb30699f4e595130de4d8950cbdca5b68bf5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8959ec6a_c649755b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:46:09Z",
+      "side": 1,
+      "message": "few nits otherwise lgtm",
+      "revId": "13cb30699f4e595130de4d8950cbdca5b68bf5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "166edf1c_68e116a4",
+        "filename": "src/tracing/traced_value_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-17T14:46:09Z",
+      "side": 1,
+      "message": "was this formatted with \"git cl format\"? 😊",
+      "range": {
+        "startLine": 665,
+        "startChar": 14,
+        "endLine": 666,
+        "endChar": 16
+      },
       "revId": "13cb30699f4e595130de4d8950cbdca5b68bf5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
