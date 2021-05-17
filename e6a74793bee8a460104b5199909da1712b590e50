@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eabc2a7_c1c2b592",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-17T17:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ae2690_5da9d0a2",
+      "range": {
+        "startLine": 280,
+        "startChar": 14,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44c08983_d8b48696",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-17T11:04:40Z",
       "side": 1,
       "message": "dito here",
+      "range": {
+        "startLine": 285,
+        "startChar": 14,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bad061_5fc83ba4",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-17T17:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44c08983_d8b48696",
       "range": {
         "startLine": 285,
         "startChar": 14,
