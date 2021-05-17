@@ -6,6 +6,7 @@ HEAPPROFD_API_S { # introduced=S
     AHeapProfile_reportAllocation; # apex
     AHeapProfile_registerHeap; # apex
     AHeapInfo_setEnabledCallback; # apex
+    AHeapInfo_setExplicit; #apex
     AHeapInfo_setDisabledCallback; # apex
     AHeapInfo_create; # apex
 };

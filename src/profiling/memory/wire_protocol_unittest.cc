@@ -135,7 +135,7 @@ TEST(GetHeapSamplingInterval, Default) {
   cli_config.all_heaps = true;
   cli_config.num_heaps = 0;
   cli_config.default_interval = 4096u;
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something"), 4096u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", false), 4096u);
 }
 
 TEST(GetHeapSamplingInterval, Selected) {
@@ -145,8 +145,8 @@ TEST(GetHeapSamplingInterval, Selected) {
   cli_config.default_interval = 1;
   memcpy(cli_config.heaps[0].name, "something", sizeof("something"));
   cli_config.heaps[0].interval = 4096u;
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something"), 4096u);
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else"), 0u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", false), 4096u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else", false), 0u);
 }
 
 TEST(GetHeapSamplingInterval, SelectedAndDefault) {
@@ -156,8 +156,8 @@ TEST(GetHeapSamplingInterval, SelectedAndDefault) {
   cli_config.default_interval = 1;
   memcpy(cli_config.heaps[0].name, "something", sizeof("something"));
   cli_config.heaps[0].interval = 4096u;
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something"), 4096u);
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else"), 1u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", false), 4096u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else", false), 1u);
 }
 
 TEST(GetHeapSamplingInterval, DisabledAndDefault) {
@@ -167,8 +167,27 @@ TEST(GetHeapSamplingInterval, DisabledAndDefault) {
   cli_config.default_interval = 1;
   memcpy(cli_config.heaps[0].name, "something", sizeof("something"));
   cli_config.heaps[0].interval = 0u;
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something"), 0u);
-  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else"), 1u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", false), 0u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else", false), 1u);
+}
+
+TEST(GetHeapSamplingInterval, DefaultExplicit) {
+  ClientConfiguration cli_config{};
+  cli_config.all_heaps = true;
+  cli_config.num_heaps = 0;
+  cli_config.default_interval = 4096u;
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", true), 0u);
+}
+
+TEST(GetHeapSamplingInterval, ExplicitAndDefault) {
+  ClientConfiguration cli_config{};
+  cli_config.all_heaps = true;
+  cli_config.num_heaps = 1;
+  cli_config.default_interval = 1;
+  memcpy(cli_config.heaps[0].name, "something", sizeof("something"));
+  cli_config.heaps[0].interval = 4096u;
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "something", true), 4096u);
+  EXPECT_EQ(GetHeapSamplingInterval(cli_config, "else", true), 0u);
 }
 
 }  // namespace

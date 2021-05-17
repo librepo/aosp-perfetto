@@ -51,6 +51,7 @@ struct AHeapInfo {
   void (*disabled_callback)(void*, const AHeapProfileDisableCallbackInfo*);
   void* enabled_callback_data;
   void* disabled_callback_data;
+  bool explicit_heap;
 
   // Internal fields.
   perfetto::profiling::Sampler sampler;
@@ -183,8 +184,8 @@ uint64_t MaybeToggleHeap(uint32_t heap_id,
   AHeapInfo& heap = GetHeap(heap_id);
   if (!heap.ready.load(std::memory_order_acquire))
     return 0;
-  auto interval =
-      GetHeapSamplingInterval(client->client_config(), heap.heap_name);
+  auto interval = GetHeapSamplingInterval(client->client_config(),
+                                          heap.heap_name, heap.explicit_heap);
   // The callbacks must be called while NOT LOCKED. Because they run
   // arbitrary code, it would be very easy to build a deadlock.
   if (interval) {
@@ -323,6 +324,14 @@ __attribute__((visibility("default"))) AHeapInfo* AHeapInfo_setDisabledCallback(
   }
   info->disabled_callback = callback;
   info->disabled_callback_data = data;
+  return info;
+}
+
+AHeapInfo* AHeapInfo_setExplicit(AHeapInfo* info, bool explicit_heap) {
+  if (info == nullptr) {
+    return info;
+  }
+  info->explicit_heap = explicit_heap;
   return info;
 }
 

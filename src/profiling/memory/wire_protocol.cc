@@ -164,7 +164,8 @@ bool ReceiveWireMessage(char* buf, size_t size, WireMessage* out) {
 }
 
 uint64_t GetHeapSamplingInterval(const ClientConfiguration& cli_config,
-                                 const char* heap_name) {
+                                 const char* heap_name,
+                                 bool explicit_heap) {
   for (uint32_t i = 0; i < cli_config.num_heaps; ++i) {
     const ClientConfigurationHeap& heap = cli_config.heaps[i];
     static_assert(sizeof(heap.name) == HEAPPROFD_HEAP_NAME_SZ,
@@ -173,7 +174,7 @@ uint64_t GetHeapSamplingInterval(const ClientConfiguration& cli_config,
       return heap.interval;
     }
   }
-  if (cli_config.all_heaps) {
+  if (cli_config.all_heaps && !explicit_heap) {
     return cli_config.default_interval;
   }
   return 0;
