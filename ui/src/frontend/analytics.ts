@@ -98,6 +98,7 @@ class AnalyticsImpl implements Analytics {
       dimension1: globals.isInternalUser ? '1' : '0',
       dimension2: version.VERSION,
       dimension3: globals.channel,
+      dimension4: globals.timeReference
     });
     this.updatePath(route);
   }
