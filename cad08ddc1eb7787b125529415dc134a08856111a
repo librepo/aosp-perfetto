@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1b1bab_c22a82d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-17T16:07:48Z",
+      "side": 1,
+      "message": "Made a prototype for varying timestamps only in TimeAxisPanel. This can be extended to multiple strategies which factor out the timestamp rendering code from components.\n\nPlease give your feedback. I\u0027ll incorporate this into the design doc for the entire feature.",
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
