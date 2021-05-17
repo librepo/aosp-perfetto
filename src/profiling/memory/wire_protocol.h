@@ -171,7 +171,8 @@ int64_t SendWireMessage(SharedRingBuffer* buf, const WireMessage& msg);
 bool ReceiveWireMessage(char* buf, size_t size, WireMessage* out);
 
 uint64_t GetHeapSamplingInterval(const ClientConfiguration& cli_config,
-                                 const char* heap_name);
+                                 const char* heap_name,
+                                 bool explicit_heap);
 
 constexpr const char* kHeapprofdSocketEnvVar = "ANDROID_SOCKET_heapprofd";
 constexpr const char* kHeapprofdSocketFile = "/dev/socket/heapprofd";

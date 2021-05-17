@@ -127,6 +127,16 @@ AHeapInfo* _Nullable AHeapInfo_setDisabledCallback(
         const AHeapProfileDisableCallbackInfo* _Nonnull session_info),
     void* _Nullable data);
 
+// Set whether the heap is explicit.
+//
+// An explicit heap has to be explicitely named in the trace config to be
+// included in the profile, and does not get enabled when `all_heaps: true` is
+// given.
+//
+// This is useful if a heap has non-standard semantics.
+AHeapInfo* _Nullable AHeapInfo_setExplicit(AHeapInfo* _Nullable info,
+                                           bool explicit_heap);
+
 // Register heap described in AHeapInfo.
 //
 // If info is NULL, return a no-op heap_id.
