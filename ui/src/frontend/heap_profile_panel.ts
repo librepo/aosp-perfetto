@@ -50,6 +50,13 @@ function toProfileType(s: string): ProfileType {
   return s;
 }
 
+function toSelectedCallsite(c: CallsiteInfo?): string {
+  if (c !== undefined && c.name !== undefined) {
+    return c.name;
+  }
+  return '(none)';
+}
+
 const RENDER_SELF_AND_TOTAL: NodeRendering = {
   selfSize: 'Self',
   totalSize: 'Total',
@@ -116,6 +123,9 @@ export class HeapProfileDetailsPanel extends
                 ]),
               m('div.details',
                 [
+                  m('div.selected',
+                    `Selected function: ${
+                        toSelectedCallsite(heapDumpInfo.expandedCallsite)}`),
                   m('div.time',
                     `Snapshot time: ${timeToCode(heapDumpInfo.ts)}`),
                   m('input[type=text][placeholder=Focus]', {
