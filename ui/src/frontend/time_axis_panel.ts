@@ -14,8 +14,6 @@
 
 import * as m from 'mithril';
 
-import {timeToString} from '../common/time';
-
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {gridlines} from './gridline_helper';
@@ -27,6 +25,7 @@ export class TimeAxisPanel extends Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+    const timeStrategy = globals.timeStrategy;
     const timeScale = globals.frontendLocalState.timeScale;
     const range = globals.frontendLocalState.visibleWindowTime;
     ctx.fillStyle = '#999';
@@ -35,19 +34,16 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '12px Roboto Condensed';
 
     ctx.textAlign = 'right';
-    const offsetTime =
-        timeToString(range.start - globals.state.traceTime.startSec);
-    ctx.fillText(offsetTime, TRACK_SHELL_WIDTH - 6, 11);
+    timeStrategy.fillOffsetTime(ctx);
 
     ctx.textAlign = 'left';
-    const startTime = timeToString(globals.state.traceTime.startSec);
-    ctx.fillText(startTime + ' +', 6, 11);
+    timeStrategy.fillTraceStartTime(ctx);
 
     // Draw time axis.
     ctx.font = '10px Roboto Condensed';
     for (const [x, time] of gridlines(size.width, range, timeScale)) {
       ctx.fillRect(x, 0, 1, size.height);
-      ctx.fillText('+' + timeToString(time - range.start), x + 5, 10);
+      timeStrategy.fillAxisTime(time, ctx, x);
     }
 
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
