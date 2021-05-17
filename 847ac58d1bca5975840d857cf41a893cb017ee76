@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a3331d_04741bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-17T15:59:02Z",
+      "side": 1,
+      "message": "Btw, am I remembering correctly that everything to do with kChild can be removed now?",
+      "revId": "847ac58d1bca5975840d857cf41a893cb017ee76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
