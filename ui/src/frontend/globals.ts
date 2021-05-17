@@ -25,6 +25,9 @@ import {Analytics, initAnalytics} from '../frontend/analytics';
 import {FrontendLocalState} from './frontend_local_state';
 import {RafScheduler} from './raf_scheduler';
 import {ServiceWorkerController} from './service_worker_controller';
+import {AbsoluteFormattedStrategy} from './time/absolute_formatted_strategy';
+import {RelativeToStartStrategy} from './time/relative_to_start_strategy';
+import {TimeStrategy} from './time/time_strategy';
 
 type Dispatch = (action: DeferredAction) => void;
 type TrackDataStore = Map<string, {}>;
@@ -170,6 +173,7 @@ class Globals {
   private _traceErrors?: number = undefined;
   private _metricError?: string = undefined;
   private _metricResult?: MetricResult = undefined;
+  private _timeStrategy?: TimeStrategy = undefined;
 
   private _currentSearchResults: CurrentSearchResults = {
     sliceIds: [],
@@ -193,6 +197,7 @@ class Globals {
     this._rafScheduler = new RafScheduler();
     this._serviceWorkerController = new ServiceWorkerController();
     this._logging = initAnalytics();
+    this._timeStrategy = this.initTimeStrategy();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
     this._trackDataStore = new Map<string, {}>();
@@ -367,6 +372,10 @@ class Globals {
     return this._currentSearchResults;
   }
 
+  get timeStrategy() {
+    return assertExists(this._timeStrategy);
+  }
+
   set currentSearchResults(results: CurrentSearchResults) {
     this._currentSearchResults = results;
   }
@@ -478,6 +487,14 @@ class Globals {
     return this._channel;
   }
 
+  get timeReference() {
+    if (this._channel === undefined) {
+      this._channel =
+          localStorage.getItem('timeReference') || 'relativeToStart';
+    }
+    return this._channel;
+  }
+
   // Used when switching to the legacy TraceViewer UI.
   // Most resources are cleaned up by replacing the current |window| object,
   // however pending RAFs and workers seem to outlive the |window| and need to
@@ -485,6 +502,16 @@ class Globals {
   shutdown() {
     this._controllerWorker!.terminate();
     this._rafScheduler!.shutdown();
+  }
+
+  private initTimeStrategy(): TimeStrategy {
+    const timeReference = this.timeReference;
+    switch (timeReference) {
+      case 'absoluteFormatted':
+        return new AbsoluteFormattedStrategy();
+      default:
+        return new RelativeToStartStrategy();
+    }
   }
 }
 
