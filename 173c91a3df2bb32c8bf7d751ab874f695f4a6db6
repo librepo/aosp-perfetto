@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7784c483_6e12e087",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-17T18:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c34b4ac_1958cb65",
+      "range": {
+        "startLine": 119,
+        "startChar": 17,
+        "endLine": 119,
+        "endChar": 41
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01031f51_afe1a521",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-17T14:20:00Z",
       "side": 1,
       "message": "nit: /*added_entry\u003d*/ (also below)",
+      "range": {
+        "startLine": 138,
+        "startChar": 30,
+        "endLine": 138,
+        "endChar": 35
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f73f12_8c8375ba",
+        "filename": "src/trace_processor/util/debug_annotation_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-17T18:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01031f51_afe1a521",
       "range": {
         "startLine": 138,
         "startChar": 30,
@@ -98,6 +146,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f77de46_95770778",
+        "filename": "src/trace_processor/util/debug_annotation_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-17T18:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f751122_bec2fcb5",
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "171a7d5e_6010bbe9",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-05-17T14:20:00Z",
       "side": 1,
       "message": "// True if the parsing the annotation added at least one entry to the Delegate.\n\n(or similar?)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "173c91a3df2bb32c8bf7d751ab874f695f4a6db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73df728_047619b1",
+        "filename": "src/trace_processor/util/debug_annotation_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-17T18:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171a7d5e_6010bbe9",
       "range": {
         "startLine": 37,
         "startChar": 0,
