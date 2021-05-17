@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715e0667_5f0c8363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-17T21:45:50Z",
+      "side": 1,
+      "message": "This alone won\u0027t be enough, you need an atomic topic change on these files:\n\ngo/cs_for_aosp_1709448",
+      "revId": "59a17c772f6dc9937ac91c3a632a557e59b48adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
