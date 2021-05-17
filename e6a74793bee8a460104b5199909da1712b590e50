@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18107c5_13a95efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-17T11:04:40Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ae2690_5da9d0a2",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-17T11:04:40Z",
+      "side": 1,
+      "message": "We shouldn\u0027t crash here and instead do AddError as below (otherwise it\u0027s super frustrating when the pbtxt is broken somehow and the parser won\u0027t tell you where)",
+      "range": {
+        "startLine": 280,
+        "startChar": 14,
+        "endLine": 280,
+        "endChar": 28
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c08983_d8b48696",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-17T11:04:40Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 285,
+        "startChar": 14,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a06cfb_3c943726",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-17T11:04:40Z",
+      "side": 1,
+      "message": "nit: IsDigit",
+      "range": {
+        "startLine": 586,
+        "startChar": 24,
+        "endLine": 586,
+        "endChar": 31
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb14964c_2fb70507",
+        "filename": "src/perfetto_cmd/pbtxt_to_pb.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-17T11:04:40Z",
+      "side": 1,
+      "message": "nit: IsDigit",
+      "range": {
+        "startLine": 613,
+        "startChar": 12,
+        "endLine": 613,
+        "endChar": 19
+      },
+      "revId": "e6a74793bee8a460104b5199909da1712b590e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
