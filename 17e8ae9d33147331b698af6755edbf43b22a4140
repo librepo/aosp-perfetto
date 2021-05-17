@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a264f8a9_2c90821d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-17T20:09:12Z",
+      "side": 1,
+      "message": "standalone change only. Doesn\u0027t affect the Android build (Android.bp has 0 diffs)",
+      "revId": "17e8ae9d33147331b698af6755edbf43b22a4140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
