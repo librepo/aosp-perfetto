@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e9d7e7_1217909e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-18T13:11:03Z",
+      "side": 1,
+      "message": "Okay, this patch is the next in line to land :) \n\nEric: thanks for the previous round of comments, ptal.\nSami: please let me know if you are interested in reviewing this.",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
