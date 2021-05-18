@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "faa0ee5e1224b6ede9ea51947c6b1e5af04da7b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4ca654_3748ad13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T12:27:27Z",
+      "side": 1,
+      "message": "Hmm can we pin the SHA1 here rather than referring to the branch?\nTwo reasons:\n1. Makes auditing a bit easier (otherwise yo need to cross ref two sources of truth)\n2. the cloud build thing won\u0027t autokick because then you don\u0027t touch this file ever again",
+      "revId": "faa0ee5e1224b6ede9ea51947c6b1e5af04da7b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
