@@ -16,6 +16,23 @@
       "message": "PTAL small change, implicit dedupe was a mistake, I just had to re-do the analysis on the trace corpuses I screwed up because of forgetting to pass --no_dedupe 😄\nmaybe better to keep it off by default.",
       "revId": "7274f1c2cb71be42223355b21a4337da2efdc420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d957076_9bd2c67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-18T10:04:37Z",
+      "side": 1,
+      "message": "Haha ok :) Maybe add a warning when generating something without --dedupe?",
+      "revId": "7274f1c2cb71be42223355b21a4337da2efdc420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
