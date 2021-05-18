@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2d09f9_09cf2504",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-18T13:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd04c984_1c64b131",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "748e3685b1b760dcdc15829b0e11c06fb21e39fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64516bdd_c70c291e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-18T13:20:46Z",
       "side": 1,
       "message": "Is this needed?",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "748e3685b1b760dcdc15829b0e11c06fb21e39fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06291d4d_06b6d35d",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-18T13:35:53Z",
+      "side": 1,
+      "message": "when you make the window smaller, otherwise the \"space\", \"alloc space\" etc buttons wrap earlier.",
+      "parentUuid": "64516bdd_c70c291e",
       "range": {
         "startLine": 229,
         "startChar": 8,
