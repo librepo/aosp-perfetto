@@ -1415,9 +1415,9 @@ TEST_F(TracingServiceImplTest, LockdownMode) {
   producer->WaitForDataSourceStart("data_source");
 
   std::unique_ptr<MockProducer> producer_otheruid = CreateMockProducer();
-  auto x =
-      svc->ConnectProducer(producer_otheruid.get(),
-                           base::GetCurrentUserId() + 1, "mock_producer_ouid");
+  auto x = svc->ConnectProducer(producer_otheruid.get(),
+                                base::GetCurrentUserId() + 1,
+                                base::GetProcessId(), "mock_producer_ouid");
   EXPECT_CALL(*producer_otheruid, OnConnect()).Times(0);
   task_runner.RunUntilIdle();
   Mock::VerifyAndClearExpectations(producer_otheruid.get());
@@ -1785,7 +1785,7 @@ TEST_F(TracingServiceImplTest, ProducerShmAndPageSizeOverriddenByTraceConfig) {
     auto name = "mock_producer_" + std::to_string(i);
     producer[i] = CreateMockProducer();
     producer[i]->Connect(svc.get(), name, base::GetCurrentUserId(),
-                         kSizes[i].hint_size_kb * 1024,
+                         base::GetProcessId(), kSizes[i].hint_size_kb * 1024,
                          kSizes[i].hint_page_size_kb * 1024);
     producer[i]->RegisterDataSource("data_source");
   }
@@ -3628,7 +3628,7 @@ TEST_F(TracingServiceImplTest, ProducerProvidedSMB) {
   SharedMemory* shm_raw = shm.get();
 
   // Service should adopt the SMB provided by the producer.
-  producer->Connect(svc.get(), "mock_producer", /*uid=*/42,
+  producer->Connect(svc.get(), "mock_producer", /*uid=*/42, /*pid=*/1025,
                     /*shared_memory_size_hint_bytes=*/0, kShmPageSizeBytes,
                     std::move(shm));
   EXPECT_TRUE(producer->endpoint()->IsShmemProvidedByProducer());
@@ -3683,7 +3683,7 @@ TEST_F(TracingServiceImplTest, ProducerProvidedSMBInvalidSizes) {
 
   // Service should not adopt the SMB provided by the producer, because the SMB
   // size isn't a multiple of the page size.
-  producer->Connect(svc.get(), "mock_producer", /*uid=*/42,
+  producer->Connect(svc.get(), "mock_producer", /*uid=*/42, /*pid=*/1025,
                     /*shared_memory_size_hint_bytes=*/0, kShmPageSizeBytes,
                     std::move(shm));
   EXPECT_FALSE(producer->endpoint()->IsShmemProvidedByProducer());

@@ -91,7 +91,7 @@ std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
     PERFETTO_FATAL("InProcessTracingBackend initialized twice");
 
   return GetOrCreateService(args.task_runner)
-      ->ConnectProducer(args.producer, /*uid=*/0, args.producer_name,
+      ->ConnectProducer(args.producer, /*uid=*/0, /*pid=*/0, args.producer_name,
                         args.shmem_size_hint_bytes,
                         /*in_process=*/true,
                         TracingService::ProducerSMBScrapingMode::kEnabled,
