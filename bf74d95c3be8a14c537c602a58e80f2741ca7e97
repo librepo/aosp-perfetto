@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681e7552_97ff74c1",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "nit: move this after the \\n.\n\nThe convention we use for includes (which we inherited from chromium style is)\n\n1. #include \"header that corresponds to the .cc file\" (e.g. if this is foo.cc, include foo.h)\n\n2. \\n newline. This really acts as a \"barrier\" for clang-format (which sorts adjacent include groups alphabetically) to ensure that the corresponding header stays on the top\n\n3. #include \u003cc-library-includes.h\u003e  (e.g. stdio.h, unistd.h, stdlib.h, stdint.h)\n\n4. \\n\n\n5. #include \u003ccpp_includes\u003e  (e.g. \u003cvector\u003e, \u003cmap\u003e, \u003cfunctional\u003e, \u003calgoritm\u003e)\n\n6. \\n\n\n7. #include \"perfetto/codebase/includes.h\"  both from perfetto/ (i.e. include) and src/\n\n8. \\n\n\n9. #include \"protos/generated_headers.pb.h\" (any .pb.h, pbzero.h, .gen.h)\n   we keep these at the end so it\u0027s easiert to spot dependencies on generated headers.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ab6c91_12a73766",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "unneeded include (probably a leftover from your previous patchset)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e3785f_3fcbb3ac",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "imho this adds very little and just makes the code harder to read, given that you use this constant only in one place. I\u0027d just do (below)\n\ntrace_hash_.Update(reinterpret_cast\u003cconst char*\u003e(data.get()), hash_size);",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09492e2_26a3fd5f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "naming nit: \"hash_size\"? \n(TBH not a big deal here because the declaration is very close to the place where it\u0027s used, but I am more forcing the discussion)\n\nThe problem with upper_bound is just reflects what you are doing here rather than giving a clue on what this is (upper bound... of what?)\ne.g. it\u0027s the same issue I have with calling a variable \"sum\" (bad) vs \"num_pidgeons\" (way better)",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4afc32_1f9f004a",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "why this cast?\n\nThis entire statement should be just:\n\nbase::Uuid uuid(hash_lsb, /*msb\u003d*/0);",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0b3bf4_c2611995",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "same here, not a huge fan of extra declarations if they are used only in one place.\nMy main exceptions to this rule is if:\n1. They turn a long statement that would wrap around 80cols into 2 shorter statements that fit 80 cols.\n\n2. They make the code easier to read and reason about because the variable name gives more of a clue of what the argument is (some sort of live comment)",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95552d26_7e89019a",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "here we need to make sure that we didn\u0027t set already the UUID by reading the config.\n\nImagine the following sequence of actions happens:\n1. You receive the first 2048 bytes, and hash them (partially, without getting into this block yet)\n2. Those 2048 bytes contain the TraceConfig packet with the TraceConfig.UUID\n   So the other code (NOT this one) sets the UUID from the config.\n3. Then you receive the other bytes, you hash here. \n\nNow the problem is that you are clobbering the existing uuid with the hash-computed one.\nInestead we want this to be a fallback (i.e. the precedence should be the opposite).\n\nMaybe we should expose a bool HasMetadata method in MetadataTracker?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 74
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bdda85_f5c1127d",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T09:23:06Z",
+      "side": 1,
+      "message": "Minor nit, private member variables (unless it\u0027s a struct) should be followed by an underscore. \nSee https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 45,
+        "startChar": 37,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
