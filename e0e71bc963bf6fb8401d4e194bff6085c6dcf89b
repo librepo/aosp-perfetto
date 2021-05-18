@@ -16,6 +16,75 @@
       "message": "PTAL thanks!",
       "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cea0048_4060577c",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T21:05:25Z",
+      "side": 1,
+      "message": "PERFETTO_UNLIKELY",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 36
+      },
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d227384b_7292f9a2",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T21:05:25Z",
+      "side": 1,
+      "message": "PERFETTO_UNLIKELY?",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 48
+      },
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80028f15_471a1092",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-18T21:05:25Z",
+      "side": 1,
+      "message": "+PERFETTO_ALWAYS_INLINE\n\na function call for this small function makes little sense.",
+      "range": {
+        "startLine": 258,
+        "startChar": 66,
+        "endLine": 258,
+        "endChar": 67
+      },
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
