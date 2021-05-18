@@ -172,9 +172,23 @@ export class FrontendLocalState {
   }
 
   toggleSidebar() {
-    this.sidebarVisible = !this.sidebarVisible;
+    if (this.sidebarVisible) {
+      this.hideSidebar();
+    } else {
+      this.showSidebar();
+    }
+  }
+
+  hideSidebar() {
+    this.sidebarVisible = false;
     globals.rafScheduler.scheduleFullRedraw();
   }
+
+  showSidebar() {
+    this.sidebarVisible = true;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
 
   setHttpRpcState(httpRpcState: HttpRpcState) {
     this.httpRpcState = httpRpcState;
