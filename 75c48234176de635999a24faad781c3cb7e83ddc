@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d6b9b8_a4d8bd9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-05-18T04:45:15Z",
+      "side": 1,
+      "message": "It\u0027s not going to break anything, but structured args will look quite ugly as a result. I think it\u0027s OK to submit this though - I\u0027ll follow up with a fix for structured args",
+      "revId": "75c48234176de635999a24faad781c3cb7e83ddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
