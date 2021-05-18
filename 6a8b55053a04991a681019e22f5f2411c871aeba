@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b131544b_51460f55",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8083935_6ed33a32",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4fbf5d_d87abb77",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-13T15:03:21Z",
       "side": 1,
       "message": "just return here rather than assign |blob| and return the |blob| var?",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 15
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a364e3_8f7ec553",
+        "filename": "ui/src/controller/trace_converter.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4fbf5d_d87abb77",
       "range": {
         "startLine": 166,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dd45f5_c7eeb150",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf03ffa_85e66377",
+      "range": {
+        "startLine": 200,
+        "startChar": 12,
+        "endLine": 200,
+        "endChar": 18
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcfd032f_4a47ce65",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-13T15:03:21Z",
       "side": 1,
       "message": "assertTrue ?",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 16
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057fdc19_a9783827",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "Removed since we use assertExists below.",
+      "parentUuid": "bcfd032f_4a47ce65",
       "range": {
         "startLine": 368,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1262b2ea_9eb69ce8",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4bdc9b_012b982c",
+      "range": {
+        "startLine": 369,
+        "startChar": 17,
+        "endLine": 369,
+        "endChar": 56
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da8c3645_6aa080fa",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-13T15:03:21Z",
       "side": 1,
       "message": "just checking, does this work with localhost traces from record_android_trace?",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 41
+      },
+      "revId": "6a8b55053a04991a681019e22f5f2411c871aeba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731fb195_2d8c34ff",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-18T13:51:07Z",
+      "side": 1,
+      "message": "localhost traces aren\u0027t URL trace as of https://android-review.googlesource.com/c/platform/external/perfetto/+/1695662 so we won\u0027t hit this code path for them. (But if we did, it wouldn\u0027t work since the script would have exited by then)",
+      "parentUuid": "da8c3645_6aa080fa",
       "range": {
         "startLine": 376,
         "startChar": 0,
