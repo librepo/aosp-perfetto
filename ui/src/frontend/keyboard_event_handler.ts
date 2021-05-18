@@ -85,6 +85,12 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
       moveByFocusedFlow('Backward');
     }
   }
+  if (down && '<' === key) {
+    globals.frontendLocalState.hideSidebar();
+  }
+  if (down && '>' === key) {
+    globals.frontendLocalState.showSidebar();
+  }
 }
 
 // Search |boundFlows| for |flowId| and return the id following it.
