@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609da814_d5f657fe",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-18T21:58:51Z",
+      "side": 1,
+      "message": "driveby nit: -tt",
+      "range": {
+        "startLine": 758,
+        "startChar": 13,
+        "endLine": 758,
+        "endChar": 15
+      },
+      "revId": "f91b296131ecaf842a1e7d6f2008c4b82c4c1603",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
