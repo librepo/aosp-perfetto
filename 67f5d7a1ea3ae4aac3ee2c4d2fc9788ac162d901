@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3ea98c_57e0c5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T15:32:38Z",
+      "side": 1,
+      "message": "Thanks! lgtm % nits",
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f451d48_c6fd658d",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T15:32:38Z",
+      "side": 1,
+      "message": "nit: unknown",
+      "range": {
+        "startLine": 143,
+        "startChar": 64,
+        "endLine": 143,
+        "endChar": 70
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab015055_313f1e04",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T15:32:38Z",
+      "side": 1,
+      "message": "nit: Slice",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3db58ff_79379c3b",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T15:32:38Z",
+      "side": 1,
+      "message": "nit: unknown",
+      "range": {
+        "startLine": 74,
+        "startChar": 66,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
