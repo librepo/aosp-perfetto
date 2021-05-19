@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a74b8311_20fdd195",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T09:55:55Z",
+      "side": 1,
+      "message": "Hmm not sure, does that happen for you if you generate a link with ui.perfetto.dev?",
+      "parentUuid": "7d4e4c19_0fdab4d2",
+      "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b95b036_bd984882",
         "filename": "ui/src/common/jobs.ts",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-07T07:59:59Z",
       "side": 1,
       "message": "If it doesn\u0027t increase scope too much, could you change the pop up message as well? It seems related with the rest of the change.",
+      "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40c3808_68ebbc64",
+        "filename": "ui/src/common/jobs.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T09:55:55Z",
+      "side": 1,
+      "message": "Since CI and everything passed I\u0027ll do in a follow up CL so as not to block this on workshopping the wording",
+      "parentUuid": "9b95b036_bd984882",
       "revId": "1d141b2538c71f1967e724715a6af5015f19e6e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
