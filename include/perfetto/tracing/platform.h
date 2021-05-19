@@ -47,6 +47,7 @@ class PERFETTO_EXPORT PlatformThreadLocalObject {
   // implementing GetOrCreateThreadLocalObject() to create an instance for the
   // first time on each thread.
   static std::unique_ptr<PlatformThreadLocalObject> CreateInstance();
+  static PlatformThreadLocalObject* GetFakeInstanceForTlsDtor();
   virtual ~PlatformThreadLocalObject();
 };
 
