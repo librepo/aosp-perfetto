@@ -23,7 +23,12 @@
 #include "perfetto/ext/tracing/core/basic_types.h"
 
 #include <stdlib.h>
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <unistd.h>
+#endif
 
 namespace perfetto {
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -50,6 +55,7 @@ bool UseRunPerfettoBaseDir() {
   }
   return false;
 #else
+  base::ignore_result(kRunPerfettoBaseDir);
   return false;
 #endif
 }
@@ -74,6 +80,7 @@ const char* GetProducerSocket() {
     name = producer_socket;
 #endif
   }
+  base::ignore_result(UseRunPerfettoBaseDir);  // Silence unused func warnings.
   return name;
 }
 
