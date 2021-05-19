@@ -67,6 +67,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0b9832b_13136f39",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1095503
+      },
+      "writtenOn": "2021-05-19T11:38:03Z",
+      "side": 1,
+      "message": "clang-tidy\u0027s bugprone-use-after-move diagnostic complains about this line and line #194 as well, due to unsequenced |std::move(ttp)| and |ttp.timestamp|.\n\nI think technically we\u0027re OK here, since |timestamp| is of a primitive unmovable type, but OTOH it might be worth fixing from the perspective of code style or potential future type changes.",
+      "range": {
+        "startLine": 190,
+        "startChar": 30,
+        "endLine": 190,
+        "endChar": 59
+      },
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca8e333_b6bccd16",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1095503
+      },
+      "writtenOn": "2021-05-19T11:38:03Z",
+      "side": 1,
+      "message": "clang-tidy\u0027s bugprone-use-after-move diagnostic thinks it\u0027s a bug: if |std::move(systrace_line)| gets sequenced before |systrace_line-\u003ets|, then this can be undefined behavior.\n\n(The reason I saw this is that this change got rolled into the Chromium repository, which I monitor regularly using clang-tidy.)",
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d227384b_7292f9a2",
         "filename": "src/trace_processor/trace_sorter.h",
         "patchSetId": 1
