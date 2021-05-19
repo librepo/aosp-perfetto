@@ -208,6 +208,11 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   return utid;
 }
 
+void ProcessTracker::UpdateProcessWithNs(PidWithNs root, PidWithNs child) {
+  // TODO implement.
+  pidns_id_reverse_map_[child] = root;
+}
+
 UniquePid ProcessTracker::StartNewProcess(base::Optional<int64_t> timestamp,
                                           base::Optional<uint32_t> parent_tid,
                                           uint32_t pid,

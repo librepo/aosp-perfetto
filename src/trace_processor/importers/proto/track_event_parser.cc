@@ -322,6 +322,9 @@ class TrackEventParser::EventImporter {
     TrackTracker* track_tracker = context_->track_tracker.get();
     ProcessTracker* procs = context_->process_tracker.get();
 
+    // TODO disambiguate a track observed by traced_probes and the track itself
+    // within a pid namespace.
+
     // Consider track_uuid from the packet and TrackEventDefaults, fall back to
     // the default descriptor track (uuid 0).
     track_uuid_ = event_.has_track_uuid()

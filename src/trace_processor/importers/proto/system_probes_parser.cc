@@ -281,6 +281,17 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
           tid, thread_name_id, ThreadNamePriority::kProcessTree);
     }
   }
+
+  using PidWithNs = ProcessTracker::PidWithNs;
+  if (ps.has_pidns_id_root()) {
+    auto pidns_id_root = ps.pidns_id_root();
+    for (auto it = ps.pidns_id_map(); it; ++it) {
+      protos::pbzero::ProcessTree::PidNsIdMap::Decoder map(*it);
+      PidWithNs root = std::make_tuple(map.tid_root(), pidns_id_root);
+      PidWithNs child = std::make_tuple(map.tid_child(), map.pidns_id_child());
+      context_->process_tracker->UpdateProcessWithNs(root, child);
+    }
+  }
 }
 
 void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {

@@ -58,6 +58,7 @@ class ProcessTracker {
   using UniqueThreadIterator = std::vector<UniqueTid>::const_iterator;
   using UniqueThreadBounds =
       std::pair<UniqueThreadIterator, UniqueThreadIterator>;
+  using PidWithNs = std::tuple<int, uint64_t>;
 
   // TODO(b/110409911): Invalidation of process and threads is yet to be
   // implemented. This will include passing timestamps into the below methods
@@ -96,6 +97,8 @@ class ProcessTracker {
   // for the tid and the matching upid for the tgid and stores both.
   // Virtual for testing.
   virtual UniqueTid UpdateThread(uint32_t tid, uint32_t tgid);
+
+  void UpdateProcessWithNs(PidWithNs root, PidWithNs child);
 
   // Called when a task_newtask without the CLONE_THREAD flag is observed.
   // This force the tracker to start both a new UTID and a new UPID.
@@ -205,6 +208,9 @@ class ProcessTracker {
 
   // A mapping from utid to the priority of a thread name source.
   std::vector<ThreadNamePriority> thread_name_priorities_;
+
+  // A mapping from child pid in the namespace to pid in the root namespace.
+  std::map<PidWithNs, PidWithNs> pidns_id_reverse_map_;
 };
 
 }  // namespace trace_processor
