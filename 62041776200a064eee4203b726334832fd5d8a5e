@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b672fdd3_4b820ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-19T11:43:01Z",
+      "side": 1,
+      "message": "PTAL. PS1 is the original patchset you already reviewed, so you might want to look at the delta PS1..latest",
+      "revId": "62041776200a064eee4203b726334832fd5d8a5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
