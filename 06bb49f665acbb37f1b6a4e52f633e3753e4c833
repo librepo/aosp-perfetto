@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "06bb49f665acbb37f1b6a4e52f633e3753e4c833",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da4961e_a737696a",
+        "filename": "ui/src/tracks/actual_frames/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-19T15:10:59Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be this.maxDurNs \u003d assertExists(row.maxDur); ?\nOr is there a legitimate case where maxDur can be null (but in that case should be NUM_NULL) no?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "06bb49f665acbb37f1b6a4e52f633e3753e4c833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
