@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80257811_996ab81a",
+        "filename": "src/trace_processor/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-19T17:09:23Z",
+      "side": 1,
+      "message": "Fixed in aosp/1712370 - thanks for letting us know!",
+      "parentUuid": "f0b9832b_13136f39",
+      "range": {
+        "startLine": 190,
+        "startChar": 30,
+        "endLine": 190,
+        "endChar": 59
+      },
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca8e333_b6bccd16",
@@ -101,6 +125,24 @@
       "writtenOn": "2021-05-19T11:38:03Z",
       "side": 1,
       "message": "clang-tidy\u0027s bugprone-use-after-move diagnostic thinks it\u0027s a bug: if |std::move(systrace_line)| gets sequenced before |systrace_line-\u003ets|, then this can be undefined behavior.\n\n(The reason I saw this is that this change got rolled into the Chromium repository, which I monitor regularly using clang-tidy.)",
+      "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa162a3d_a25b02f2",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-19T17:09:23Z",
+      "side": 1,
+      "message": "Fixed in aosp/1712370 - thanks for letting us know!",
+      "parentUuid": "9ca8e333_b6bccd16",
       "revId": "e0e71bc963bf6fb8401d4e194bff6085c6dcf89b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
