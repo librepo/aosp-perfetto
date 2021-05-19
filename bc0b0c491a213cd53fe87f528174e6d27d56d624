@@ -50,6 +50,29 @@
       "message": "I am not sure about the UI. I think this should go in the mouseover.",
       "revId": "bc0b0c491a213cd53fe87f528174e6d27d56d624",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a860f30_f423cb6f",
+        "filename": "src/trace_processor/importers/proto/heap_profile_tracker.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-19T15:05:57Z",
+      "side": 1,
+      "message": "This is a problem, because we now aggregate per line, not per function anymore. I think we want to aggregate by function, and show the line number if all of them are the same. This is what pprof does currently.\n\nLong term it would be amazing if we could then interactively expand into a per-line view.",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 54
+      },
+      "revId": "bc0b0c491a213cd53fe87f528174e6d27d56d624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
