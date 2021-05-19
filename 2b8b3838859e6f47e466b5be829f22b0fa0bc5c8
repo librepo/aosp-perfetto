@@ -16,6 +16,75 @@
       "message": "PTAL thanks!",
       "revId": "2b8b3838859e6f47e466b5be829f22b0fa0bc5c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4925f465_c0b46e20",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T07:47:07Z",
+      "side": 1,
+      "message": "nit: maybe we should increment an error counter here",
+      "range": {
+        "startLine": 185,
+        "startChar": 10,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "2b8b3838859e6f47e466b5be829f22b0fa0bc5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153e7ae8_20b32a40",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T07:47:07Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 192,
+        "startChar": 10,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "2b8b3838859e6f47e466b5be829f22b0fa0bc5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b3c80f_a3164b15",
+        "filename": "src/trace_processor/importers/json/json_trace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-19T07:47:07Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 13
+      },
+      "revId": "2b8b3838859e6f47e466b5be829f22b0fa0bc5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
