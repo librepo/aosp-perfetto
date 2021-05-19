@@ -33,12 +33,15 @@ namespace perfetto {
 
 namespace {
 
+char g_in_tls_dtor_sentinel;  // Type is irrelevant, just need a ptr.
+
 class PlatformPosix : public Platform {
  public:
   PlatformPosix();
   ~PlatformPosix() override;
 
   ThreadLocalObject* GetOrCreateThreadLocalObject() override;
+
   std::unique_ptr<base::TaskRunner> CreateTaskRunner(
       const CreateTaskRunnerArgs&) override;
   std::string GetCurrentProcessName() override;
@@ -47,22 +50,38 @@ class PlatformPosix : public Platform {
   pthread_key_t tls_key_{};
 };
 
+PlatformPosix* g_instance = nullptr;
+
 using ThreadLocalObject = Platform::ThreadLocalObject;
 
 PlatformPosix::PlatformPosix() {
+  PERFETTO_CHECK(!g_instance);
+  g_instance = this;
   auto tls_dtor = [](void* obj) {
+    if (static_cast<char*>(obj) == &g_in_tls_dtor_sentinel)
+      return;
+    pthread_setspecific(g_instance->tls_key_, &g_in_tls_dtor_sentinel);
     delete static_cast<ThreadLocalObject*>(obj);
+    pthread_setspecific(g_instance->tls_key_, nullptr);
   };
   PERFETTO_CHECK(pthread_key_create(&tls_key_, tls_dtor) == 0);
 }
 
 PlatformPosix::~PlatformPosix() {
   pthread_key_delete(tls_key_);
+  g_instance = nullptr;
 }
 
 ThreadLocalObject* PlatformPosix::GetOrCreateThreadLocalObject() {
   // In chromium this should be implemented using base::ThreadLocalStorage.
-  auto tls = static_cast<ThreadLocalObject*>(pthread_getspecific(tls_key_));
+  void* tls_ptr = pthread_getspecific(tls_key_);
+
+  // If this check fires, somethign is trying to re-create the TLS while we are
+  // in the ThreadLocalObject dtor.
+  if (static_cast<char*>(tls_ptr) == &g_in_tls_dtor_sentinel)
+    return ThreadLocalObject::GetFakeInstanceForTlsDtor();
+
+  ThreadLocalObject* tls = static_cast<ThreadLocalObject*>(tls_ptr);
   if (!tls) {
     tls = ThreadLocalObject::CreateInstance().release();
     pthread_setspecific(tls_key_, tls);
