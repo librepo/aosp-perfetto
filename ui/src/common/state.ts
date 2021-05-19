@@ -80,6 +80,7 @@ export interface CallsiteInfo {
   mapping: string;
   merged: boolean;
   highlighted: boolean;
+  lineNumber?: number;
 }
 
 export interface TraceFileSource {
