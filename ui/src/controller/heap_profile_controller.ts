@@ -269,8 +269,8 @@ export class HeapProfileController extends Controller<'main'> {
     const callsites = await this.args.engine.query(
         `SELECT id, IFNULL(DEMANGLE(name), name), IFNULL(parent_id, -1), depth,
         cumulative_size, cumulative_alloc_size, cumulative_count,
-        cumulative_alloc_count, map_name, size, count from ${tableName} ${
-            orderBy}`);
+        cumulative_alloc_count, map_name, size, count, IFNULL(line_number, -1)
+        from ${tableName} ${orderBy}`);
 
     const flamegraphData: CallsiteInfo[] = new Array();
     const hashToindex: Map<number, number> = new Map();
@@ -286,6 +286,13 @@ export class HeapProfileController extends Controller<'main'> {
           name.toLocaleLowerCase().includes(focusRegex.toLocaleLowerCase());
       const parentId =
           hashToindex.has(+parentHash) ? hashToindex.get(+parentHash)! : -1;
+
+      let lineNumber: number|undefined;
+      if (callsites.columns[11].longValues != null &&
+          callsites.columns[11].longValues[i] !== -1) {
+        lineNumber = callsites.columns[11].longValues[i];
+      }
+
       if (depth === maxDepth - 1) {
         name += ' [tree truncated]';
       }
@@ -302,7 +309,8 @@ export class HeapProfileController extends Controller<'main'> {
         selfSize,
         mapping,
         merged: false,
-        highlighted
+        highlighted,
+        lineNumber
       });
     }
     return flamegraphData;
@@ -321,7 +329,7 @@ export class HeapProfileController extends Controller<'main'> {
     return this.cache.getTableName(
         `select id, name, map_name, parent_id, depth, cumulative_size,
           cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count
+          size, alloc_size, count, alloc_count, line_number
           from experimental_flamegraph(${ts}, ${upid}, '${type}') ${
             whereClause}`);
   }

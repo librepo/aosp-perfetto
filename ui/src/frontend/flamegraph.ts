@@ -345,8 +345,15 @@ export class Flamegraph {
   }
 
   private getCallsiteName(value: CallsiteInfo): string {
-    return value.name === undefined || value.name === '' ? 'unknown' :
-                                                           value.name;
+    if (value.name === undefined || value.name === '') {
+      return 'unknown';
+    }
+    const components = [];
+    if (value.lineNumber != null) {
+      components.push(`line ${value.lineNumber}: `);
+    }
+    components.push(value.name);
+    return components.join('');
   }
 
   private displaySize(totalSize: number, unit: string, step = 1024): string {
