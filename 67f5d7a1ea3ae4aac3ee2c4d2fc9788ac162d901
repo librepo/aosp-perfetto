@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9e52a0_b588e9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-05-19T16:05:27Z",
+      "side": 1,
+      "message": "I can\u0027t believe I made 3 typos in a 6 line change. Thank you and I\u0027ll go make my coffee now.",
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f451d48_c6fd658d",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-05-19T15:32:38Z",
       "side": 1,
       "message": "nit: unknown",
+      "range": {
+        "startLine": 143,
+        "startChar": 64,
+        "endLine": 143,
+        "endChar": 70
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575b1bd4_84455c40",
+        "filename": "ui/src/frontend/chrome_slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-05-19T16:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f451d48_c6fd658d",
       "range": {
         "startLine": 143,
         "startChar": 64,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5eb4360_608c0fc5",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-05-19T16:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab015055_313f1e04",
+      "range": {
+        "startLine": 73,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3db58ff_79379c3b",
@@ -77,6 +142,30 @@
       "writtenOn": "2021-05-19T15:32:38Z",
       "side": 1,
       "message": "nit: unknown",
+      "range": {
+        "startLine": 74,
+        "startChar": 66,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "67f5d7a1ea3ae4aac3ee2c4d2fc9788ac162d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459c9f6b_6b22d3d9",
+        "filename": "ui/src/frontend/slice_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-05-19T16:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3db58ff_79379c3b",
       "range": {
         "startLine": 74,
         "startChar": 66,
