@@ -26,6 +26,7 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/thread_checker.h"
+#include "perfetto/ext/base/version.h"
 #include "perfetto/ext/base/waitable_event.h"
 #include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
