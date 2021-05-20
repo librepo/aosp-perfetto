@@ -124,6 +124,9 @@ uid_t GetCurrentUserId();
 // Child: redirects stdio onto /dev/null and chdirs into .
 void Daemonize();
 
+std::string GetCurExecutablePath();
+std::string GetCurExecutableDir();
+
 }  // namespace base
 }  // namespace perfetto
 
