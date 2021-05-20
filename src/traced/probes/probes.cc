@@ -82,7 +82,7 @@ int PERFETTO_EXPORT_ENTRYPOINT ProbesMain(int argc, char** argv) {
   }
 
   if (reset_ftrace && !HardResetFtraceState()) {
-    PERFETTO_FATAL(
+    PERFETTO_ELOG(
         "Failed to reset ftrace. Either run this as root or run "
         "`sudo chown -R $USER /sys/kernel/tracing`");
   }
