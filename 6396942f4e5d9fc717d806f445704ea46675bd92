@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f88c79a_7c6a0fa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "nit: add reference to fixit?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6dd65d55_6df14706",
@@ -14,6 +37,115 @@
       "writtenOn": "2021-05-20T13:01:09Z",
       "side": 1,
       "message": "ptal, thanks!",
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3257c981_0dd42bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "LGTM % some nits.",
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50646513_9d8bf537",
+        "filename": "docs/data-sources/cpu-scheduling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 158,
+        "startChar": 57,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f98932_a31d4c30",
+        "filename": "docs/data-sources/cpu-scheduling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "nit: whitespace",
+      "range": {
+        "startLine": 162,
+        "startChar": 66,
+        "endLine": 162,
+        "endChar": 67
+      },
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670f374f_32a119e8",
+        "filename": "docs/data-sources/cpu-scheduling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "nit: brackets",
+      "range": {
+        "startLine": 163,
+        "startChar": 29,
+        "endLine": 163,
+        "endChar": 38
+      },
+      "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f4f765_454f078e",
+        "filename": "docs/data-sources/cpu-scheduling.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T14:16:16Z",
+      "side": 1,
+      "message": "nit: space?",
+      "range": {
+        "startLine": 173,
+        "startChar": 37,
+        "endLine": 173,
+        "endChar": 38
+      },
       "revId": "6396942f4e5d9fc717d806f445704ea46675bd92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
