@@ -157,6 +157,16 @@ message InitializeConnectionRequest {
   // SHM region and passes the name (an unguessable token) back to the service.
   // Introduced in v13.
   optional string shm_key_windows = 7;
+
+  // ---------------------------------------------------
+  // All fields below have been introduced in Android S.
+  // ---------------------------------------------------
+
+  // The version of the client library used by the producer.
+  // This is a human readable string with and its format varies depending on
+  // the build system that is used to build the code and the repo (standalone
+  // vs AOSP). This is intended for human debugging only.
+  optional string sdk_version = 7;
 }
 
 message InitializeConnectionResponse {
