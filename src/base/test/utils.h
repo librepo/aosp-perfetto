@@ -21,6 +21,8 @@
 
 #include "perfetto/base/logging.h"
 
+#include "perfetto/ext/base/utils.h"
+
 #if PERFETTO_DCHECK_IS_ON()
 
 #define EXPECT_DCHECK_DEATH(statement) \
@@ -50,7 +52,6 @@
 namespace perfetto {
 namespace base {
 
-std::string GetCurExecutableDir();
 std::string GetTestDataPath(const std::string& path);
 
 // Returns a xxd-style hex dump (hex + ascii chars) of the input data.
