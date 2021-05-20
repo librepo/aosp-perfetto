@@ -1752,11 +1752,19 @@ TEST_P(HeapprofdEndToEnd, NativeProfilingActiveAtProcessExit) {
 #error "Need to start daemons for Linux test."
 #endif
 
+#if defined(NDEBUG)
 INSTANTIATE_TEST_CASE_P(DISABLED_Run,
                         HeapprofdEndToEnd,
                         Values(std::make_tuple(TestMode::kStatic,
                                                AllocatorMode::kCustom)),
                         TestSuffix);
+#else
+INSTANTIATE_TEST_CASE_P(Run,
+                        HeapprofdEndToEnd,
+                        Values(std::make_tuple(TestMode::kStatic,
+                                               AllocatorMode::kCustom)),
+                        TestSuffix);
+#endif  // NDEBUG
 #elif !PERFETTO_BUILDFLAG(PERFETTO_START_DAEMONS)
 INSTANTIATE_TEST_CASE_P(
     Run,
