@@ -16,6 +16,218 @@
       "message": "Okay, this patch is the next in line to land :) \n\nEric: thanks for the previous round of comments, ptal.\nSami: please let me know if you are interested in reviewing this.",
       "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639a4b56_15710954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "lgtm! Should we ask Lalit for a pass as well? 😊",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e0ca26_6e523a09",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "Should we also need to check for the field being a \"repeated\" one?",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c603cc5_aeb93456",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "This looks like a duplicate.. Is this intentional or accident? 😊",
+      "range": {
+        "startLine": 1393,
+        "startChar": 2,
+        "endLine": 1399,
+        "endChar": 9
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c269bda_c7d5277f",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "nit: a field of this type",
+      "range": {
+        "startLine": 205,
+        "startChar": 29,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc1d564_e6c08d32",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "nit: path-based",
+      "range": {
+        "startLine": 205,
+        "startChar": 68,
+        "endLine": 205,
+        "endChar": 69
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a9c5eb_b3a3f190",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "Let\u0027s align this with the comment from above:\n\n  // The return value of |parsing_override| indicates whether the override\n  // parsed the sub-message and ProtoToArgsParser should skip it (base::nullopt)\n  // or the sub-message should continue to be parsed by ProtoToArgsParser using\n  // the descriptor (base::Status).",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 41
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55d386b_20bb6b0d",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "nit: move this above the message definitions with something like this:\n\n// For example, given the following protos and a type override for SubMessage, \n// all three fields .. :\n//\n// message ..",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c88713d_11c4c1fb",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "nit: receives",
+      "range": {
+        "startLine": 245,
+        "startChar": 36,
+        "endLine": 245,
+        "endChar": 40
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97eaf43d_6d28881a",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "nit: a type override can Reset() if it wants to exclude the overridden field\u0027s name from the parsed args\u0027 keys.",
+      "range": {
+        "startLine": 245,
+        "startChar": 53,
+        "endLine": 246,
+        "endChar": 36
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9fb0b1_a7cfb383",
+        "filename": "src/trace_processor/util/proto_to_args_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-20T14:51:22Z",
+      "side": 1,
+      "message": "don\u0027t think we need this assert twice (also test below)",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 0
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
