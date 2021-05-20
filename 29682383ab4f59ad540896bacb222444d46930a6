@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2976356_ca95a0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-20T22:34:28Z",
+      "side": 1,
+      "message": "didn\u0027t look in details but looks sensible to me. any other thoughts from folks here?",
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48e0768_cf676da0",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-20T22:34:28Z",
+      "side": 1,
+      "message": "not sure \"metadata\" is the right name. We keep abusing the term. metadata means \"data that describe the data\" (e.g. when you have a table in a DBMS that can tell you the type of the columns of the other tables) .This is not the case here, this is extra debugging data, not data that describe the data.\n\nQ: out of curiosity, why this is nested and the repeated field is not just part of the various protos where you need this? It\u0027s not really a problem for me (it\u0027s an extra thing anyways, not common) but mainly curious",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
