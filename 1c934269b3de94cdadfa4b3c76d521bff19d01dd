@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea84f8a5_4e3a2a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T14:55:47Z",
+      "side": 1,
+      "message": "SG! Lalit, would you mind taking a look?",
+      "parentUuid": "639a4b56_15710954",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2e0ca26_6e523a09",
