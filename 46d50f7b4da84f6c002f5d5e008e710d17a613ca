@@ -483,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49bfa5f2_23ef538d",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-20T15:13:28Z",
+      "side": 1,
+      "message": "This grew very organically over time to the current state. Initially it was restricted to only certain fields (i.e. it wouldn\u0027t happen on every field) but its scope grew to today.\n\nIf we wanted to optimize this, the best way would be to use some sort of \"trie\" structure where we store field ids at every message level to find the override. However, not sure we want to go there right now.",
+      "parentUuid": "98918261_10a2d690",
+      "range": {
+        "startLine": 1530,
+        "startChar": 7,
+        "endLine": 1530,
+        "endChar": 39
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c287084_16e3bd7d",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 2
