@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4255d2_c6a2f7f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-20T12:25:08Z",
+      "side": 1,
+      "message": "maybe in future we should print here something like:\n\n$ git log origin/master..origin/ui-stable --no-merges --oneline --format\u003d\u0027%cs %h %al %s\u0027\n\n2021-05-20 85ad7248c primiano Fix tools/record_android_trace to point to ui.perfetto.dev\n2021-05-20 e7cf4c931 hjd ui: Immediately download trace from tools/record_android_trace",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "d1f0606f8ec3abce8ab447ecc21505942e414290",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8e72103f_6504ce93",
