@@ -104,6 +104,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9764b4d4_b0382e0c",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e0ca26_6e523a09",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c603cc5_aeb93456",
@@ -117,6 +135,30 @@
       "writtenOn": "2021-05-20T14:51:22Z",
       "side": 1,
       "message": "This looks like a duplicate.. Is this intentional or accident? 😊",
+      "range": {
+        "startLine": 1393,
+        "startChar": 2,
+        "endLine": 1399,
+        "endChar": 9
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f6e76b_2238adcc",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "In case of an emergency, blame a bad merge :)",
+      "parentUuid": "4c603cc5_aeb93456",
       "range": {
         "startLine": 1393,
         "startChar": 2,
@@ -150,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08f2137_d36a74b6",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1897c711_03443aeb",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce0628f_b78db07f",
@@ -173,6 +239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac244892_7e41384a",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce0628f_b78db07f",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a352d3c9_7a603bf3",
@@ -186,6 +276,30 @@
       "writtenOn": "2021-05-20T16:49:51Z",
       "side": 1,
       "message": "nit: Not really useful to move from a const ref (here and below).",
+      "range": {
+        "startLine": 181,
+        "startChar": 19,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea1072b_8de2b2af",
+        "filename": "src/trace_processor/util/proto_to_args_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a352d3c9_7a603bf3",
       "range": {
         "startLine": 181,
         "startChar": 19,
@@ -242,6 +356,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8554c631_42dcddc8",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc1d564_e6c08d32",
+      "range": {
+        "startLine": 205,
+        "startChar": 68,
+        "endLine": 205,
+        "endChar": 69
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f1c8e1_27d090e8",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c269bda_c7d5277f",
+      "range": {
+        "startLine": 205,
+        "startChar": 29,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a9c5eb_b3a3f190",
@@ -255,6 +417,30 @@
       "writtenOn": "2021-05-20T14:51:22Z",
       "side": 1,
       "message": "Let\u0027s align this with the comment from above:\n\n  // The return value of |parsing_override| indicates whether the override\n  // parsed the sub-message and ProtoToArgsParser should skip it (base::nullopt)\n  // or the sub-message should continue to be parsed by ProtoToArgsParser using\n  // the descriptor (base::Status).",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 210,
+        "endChar": 41
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47d060d_360d628b",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a9c5eb_b3a3f190",
       "range": {
         "startLine": 208,
         "startChar": 5,
@@ -282,6 +468,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cad9225_fe48a47f",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c55d386b_20bb6b0d",
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c88713d_11c4c1fb",
@@ -295,6 +499,30 @@
       "writtenOn": "2021-05-20T14:51:22Z",
       "side": 1,
       "message": "nit: receives",
+      "range": {
+        "startLine": 245,
+        "startChar": 36,
+        "endLine": 245,
+        "endChar": 40
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c8597d_7b0cfcc8",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c88713d_11c4c1fb",
       "range": {
         "startLine": 245,
         "startChar": 36,
@@ -328,6 +556,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd6dfbd_ada201bc",
+        "filename": "src/trace_processor/util/proto_to_args_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97eaf43d_6d28881a",
+      "range": {
+        "startLine": 245,
+        "startChar": 53,
+        "endLine": 246,
+        "endChar": 36
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9fb0b1_a7cfb383",
@@ -341,6 +593,30 @@
       "writtenOn": "2021-05-20T14:51:22Z",
       "side": 1,
       "message": "don\u0027t think we need this assert twice (also test below)",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 0
+      },
+      "revId": "1c934269b3de94cdadfa4b3c76d521bff19d01dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963a95ca_50fecee7",
+        "filename": "src/trace_processor/util/proto_to_args_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd9fb0b1_a7cfb383",
       "range": {
         "startLine": 383,
         "startChar": 0,

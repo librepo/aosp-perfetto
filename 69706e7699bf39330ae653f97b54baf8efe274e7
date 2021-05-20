@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dc36cb_1bbb4762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Thanks for the comments!\n\nPTAL — I\u0027ve slightly updated the patch to use \"optional TracedProtoMetadata traced_proto_metadata\" instead of \"repeated DebugAnnotation debug_annotations\" as it\u0027s going to be extensible (e.g. I\u0027m planning to add \"is_null\" to it in the near future to support writing base::Optional\u003cT\u003e / T* into TracedProto).",
+      "revId": "69706e7699bf39330ae653f97b54baf8efe274e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

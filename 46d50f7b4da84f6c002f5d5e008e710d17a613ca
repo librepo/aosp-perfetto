@@ -269,6 +269,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eecfacfe_6a473df9",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec8f3f5_0a6ede8c",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0216d0_80f70647",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Great catch! Added a comment and added \u0026\u0026 to enforce using std::move() for this.",
+      "parentUuid": "86747458_f9f0baf6",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be073e06_a95f0ed4",
@@ -423,6 +471,30 @@
       "writtenOn": "2021-05-20T16:49:51Z",
       "side": 1,
       "message": "Maybe add a comment here as hint about what this constructor is for?",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 11
+      },
+      "revId": "46d50f7b4da84f6c002f5d5e008e710d17a613ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87313c41_8dd0e9fd",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-20T21:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab231061_f94f69d0",
       "range": {
         "startLine": 246,
         "startChar": 10,
