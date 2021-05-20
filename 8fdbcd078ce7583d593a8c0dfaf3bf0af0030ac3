@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced8b205_917a3f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-20T12:13:21Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "8fdbcd078ce7583d593a8c0dfaf3bf0af0030ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd6bd09_7be2811d",
+        "filename": "src/tracing/platform_windows.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-20T12:13:21Z",
+      "side": 1,
+      "message": "Isn\u0027t this redundant with the \"if\" above?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "8fdbcd078ce7583d593a8c0dfaf3bf0af0030ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
