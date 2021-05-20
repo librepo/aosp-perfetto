@@ -110,8 +110,10 @@ bool HardResetFtraceState() {
     bool res = true;
     res &= WriteToFile((prefix + "tracing_on").c_str(), "0");
     res &= WriteToFile((prefix + "buffer_size_kb").c_str(), "4");
-    res &= WriteToFile((prefix + "events/enable").c_str(), "0");
     res &= ClearFile((prefix + "trace").c_str());
+    // We deliberately don't check for this as on some older versions of Android
+    // events/enable was not writable by the shell user.
+    WriteToFile((prefix + "events/enable").c_str(), "0");
     if (res)
       return true;
   }
