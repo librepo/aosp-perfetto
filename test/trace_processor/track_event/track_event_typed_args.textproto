@@ -78,6 +78,19 @@ packet {
         "should be absent from result"
     [perfetto.protos.TestExtension.nested_message_extension_for_testing] {
       child_field_for_testing: "nesting test"
+      traced_proto_metadata {
+        debug_annotations {
+          name: "arg1"
+          string_value: "value"
+        }
+        debug_annotations {
+          name: "arg2"
+          dict_entries {
+            name: "key"
+            string_value: "value"
+          }
+        }
+      }
     }
   }
 }
@@ -119,6 +132,22 @@ packet {
             number: 1
             type: TYPE_STRING
             label: LABEL_OPTIONAL
+          }
+          field {
+            name: "traced_proto_metadata"
+            number: 99
+            type: TYPE_MESSAGE
+            label: LABEL_OPTIONAL
+            type_name: ".perfetto.protos.TracedProtoMetadata"
+          }
+        }
+        message_type {
+          name: "TracedProtoMetadata"
+          field {
+            name: "debug_annotations"
+            number: 1
+            type_name: ".perfetto.protos.DebugAnnotation" 
+            label: LABEL_REPEATED
           }
         }
       }

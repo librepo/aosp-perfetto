@@ -8352,6 +8352,23 @@ message CpuInfo {
 
 // End of protos/perfetto/trace/system_info/cpu_info.proto
 
+// Begin of protos/perfetto/trace/track_event/traced_proto_metadata.proto
+
+// A message which contains additional metadata needed to support advanced
+// optional perfetto::TracedProto features. Basic TracedProto functionality
+// can be used with all protozero messages, but some methods will fail to
+// compile if the message doesn't have
+// "optional perfetto.protos.TracedProtoMetadata traced_proto_metadata" field.
+//
+// Next ID: 2.
+message TracedProtoMetadata {
+  // A dictionary written via TracedProto::AddDebugAnnotations. As this is a
+  // dictionary, each DebugAnnotation should have a name.
+  repeated DebugAnnotation debug_annotations = 1;
+}
+
+// End of protos/perfetto/trace/track_event/traced_proto_metadata.proto
+
 // Begin of protos/perfetto/trace/test_event.proto
 
 // Event used by testing code.
@@ -8379,6 +8396,8 @@ message TestEvent {
 
     // When 0 this is the bottom-most nested message.
     optional uint32 remaining_nesting_depth = 3;
+
+    optional TracedProtoMetadata traced_proto_metadata = 7;
   }
   optional TestPayload payload = 5;
 }
