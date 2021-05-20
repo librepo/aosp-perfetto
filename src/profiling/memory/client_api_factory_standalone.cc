@@ -45,6 +45,10 @@
 //   service. This happens in CreateClient.
 
 namespace perfetto {
+void EnableStacktraceOnCrashForDebug();
+
+__attribute__((weak)) void EnableStacktraceOnCrashForDebug() {}
+
 namespace profiling {
 namespace {
 
@@ -106,6 +110,10 @@ void StartHeapprofdIfStatic() {
   }
 
   daemon(/* nochdir= */ 0, /* noclose= */ 1);
+
+  // On debug builds, we want to turn on crash reporting for heapprofd.
+  // On release builds, we link against the no-op weak symbol above.
+  EnableStacktraceOnCrashForDebug();
 
   cli_sock.ReleaseFd();
 
