@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "5f2c2bc2da1525a1571fbaeee8056232e813decb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e27018_90985451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-20T11:20:43Z",
+      "side": 1,
+      "message": "This CL is sans stain.",
+      "revId": "5f2c2bc2da1525a1571fbaeee8056232e813decb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
