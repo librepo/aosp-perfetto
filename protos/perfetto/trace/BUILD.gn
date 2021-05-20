@@ -109,12 +109,10 @@ perfetto_proto_library("merged_trace") {
   sources = [ "perfetto_trace.proto" ]
 }
 
-if (perfetto_build_standalone) {
-  perfetto_proto_library("descriptor") {
-    proto_generators = [ "descriptor" ]
-    generate_descriptor = "trace.descriptor"
-    sources = [ "trace.proto" ]
-  }
+perfetto_proto_library("descriptor") {
+  proto_generators = [ "descriptor" ]
+  generate_descriptor = "trace.descriptor"
+  sources = [ "trace.proto" ]
 }
 
 # This target exports perfetto trace protos allowing both host and device
