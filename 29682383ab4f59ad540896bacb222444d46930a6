@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da665663_0d636671",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T12:10:27Z",
+      "side": 1,
+      "message": "\u003e In TP, you can check for event-\u003ehas_foo() (or generically parse these such empty fields as null arg rows).\n\nThe problem with the former is that it requires additional explicit checks in TraceProcessor and the latter is a huge change which is going to affect all protos (in particular, backwards-compatibility perspectives of treating every empty proto differently do not feel great).\n\n\u003e In TP, you can check for event-\u003ehas_foo() (or generically parse these such empty fields as null arg rows).\n\nMy take is that the end users of the perfetto shouldn\u0027t know anything at all about DebugAnnotation proto: they should work only with TracedValue / TracedDictionary / TracedProto APIs and how they map to proto is an implementation detail. This both hides the complexity of the DebugAnnotation proto from the users and allows us to iterate more freely.",
+      "parentUuid": "e14ca0a5_2aa3ad91",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
