@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3478c7cc_e4882757",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-21T09:49:50Z",
+      "side": 1,
+      "message": "I think this is confusing, if we print this even when using the argv0 of one of the applets.\n\nIf I run ./traced_probes I want the help of traced_probes, not of tracebox.\n\nSo this should come below the applet detection below.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5b0cc3_210a6f83",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-21T09:49:50Z",
+      "side": 1,
+      "message": "Maybe we should just make this another applet? Call it something like tracebox?\n\nI think the more streamlined a CLI, the better. Otherwise e.g. a typo will call this, which is confusing.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d9c114_832a184f",
+        "filename": "tools/update_tracebox",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-21T09:49:50Z",
+      "side": 1,
+      "message": "Any reason we don\u0027t build this for x86?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
