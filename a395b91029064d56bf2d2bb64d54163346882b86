@@ -16,6 +16,23 @@
       "message": "This is just an idea to allow bindings to be created using only the public API of the C++ SDK.\n\nIt enables a binding to mirror the internal category states using TRACE_EVENT_CATEGORY_ENABLED.  When there is no active session, the binding can be as efficient as the C++ SDK.  When there are active sessions, the binding requires one or two more if-checks because the binding checks against its mirrored category states before using SDK macros such as TRACE_EVENT.",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc52a890_9c1eb39b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-21T17:08:17Z",
+      "side": 1,
+      "message": "Thanks for the patch (and tests!)\n\nCould you explain your use case in a bit more detail? I\u0027m wondering why the existing OnStart/OnStop callbacks aren\u0027t suitable for it?",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
