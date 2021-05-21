@@ -3,12 +3,14 @@
 import atexit
 import argparse
 import datetime
+import hashlib
 import http.server
 import os
 import shutil
 import socketserver
 import subprocess
 import sys
+import tempfile
 import time
 import webbrowser
 
@@ -17,6 +19,14 @@ ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # This is not required. It's only used as a fallback if no adb is found on the
 # PATH. It's fine if it doesn't exist so this script can be copied elsewhere.
 HERMETIC_ADB_PATH = ROOT_DIR + '/buildtools/android_sdk/platform-tools/adb'
+
+# For downloading and sideloading tracebox on older devices, or when the
+# --sideload argument is passed.
+TRACEBOX_BASE_URL = 'https://storage.googleapis.com/perfetto/'
+TRACEBOX_SHA1S = {
+    'arm': '533a91758c620e4211321ee5ef43725705cc829b',
+    'arm64': 'a14e0eba05f2da0abc3cca48c959ea9a838e5ee3',
+}
 
 devnull = open(os.devnull, 'rb')
 adb_path = None
@@ -71,6 +81,9 @@ def main():
   help = 'Don\'t open in the browser'
   parser.add_argument('-n', '--no-open', action='store_true', help=help)
 
+  help = 'Force the use of the sideloaded binaries rather than system daemons'
+  parser.add_argument('--sideload', action='store_true', help=help)
+
   grp = parser.add_argument_group(
       'Short options: (only when not using -c/--config)')
 
@@ -108,10 +121,6 @@ def main():
   grp.add_argument('-c', '--config', default=None, help=help)
   args = parser.parse_args()
 
-  tstamp = datetime.datetime.now().strftime('%Y-%m-%d_%H-%M')
-  fname = '%s.pftrace' % tstamp
-  device_file = '/data/misc/perfetto-traces/' + fname
-
   find_adb()
 
   if args.list:
@@ -137,7 +146,34 @@ def main():
          'Did you mean to pass -c / --config ?'), ANSI.RED)
     sys.exit(1)
 
-  cmd = ['perfetto', '--background', '--txt', '-o', device_file]
+  perfetto_cmd = 'perfetto'
+  device_dir = '/data/misc/perfetto-traces/'
+
+  # Check the version of android. If too old (< Q) sideload tracebox. Also use
+  # use /data/local/tmp as /data/misc/perfetto-traces was introduced only later.
+  probe_cmd = 'getprop ro.build.version.sdk; getprop ro.product.cpu.abi; whoami'
+  probe = adb('shell', probe_cmd, stdout=subprocess.PIPE)
+  lines = probe.communicate()[0].decode().strip().split('\n')
+  api_level = int(lines[0])
+  arch = 'arm64' if lines[1].startswith('arm64') else 'arm'
+  shell_user = lines[2]
+  if api_level < 29 or args.sideload:  # 29: Android Q.
+    tracebox_bin = download_tracebox_if_needed(arch)
+    perfetto_cmd = '/data/local/tmp/tracebox'
+    adb('push', '--sync', tracebox_bin, perfetto_cmd).wait()
+    adb('shell', 'chmod 755 ' + perfetto_cmd).wait()
+    device_dir = '/data/local/tmp/'
+    if shell_user != 'root':
+      # Run as root if possible as that will give access to more tracing
+      # capabilities. Non-root still works, but some ftrace events might not be
+      # available.
+      adb('root').wait()
+
+  tstamp = datetime.datetime.now().strftime('%Y-%m-%d_%H-%M')
+  fname = '%s.pftrace' % tstamp
+  device_file = device_dir + fname
+
+  cmd = [perfetto_cmd, '--background', '--txt', '-o', device_file]
   if args.config is not None:
     cmd += ['-c', '-']
   else:
@@ -235,7 +271,7 @@ def open_trace_in_browser(path):
   socketserver.TCPServer.allow_reuse_address = True
   with socketserver.TCPServer(('127.0.0.1', PORT), HttpHandler) as httpd:
     webbrowser.open_new_tab(
-            'https://ui.perfetto.dev/#!/?url=http://127.0.0.1:%d/%s' %
+        'https://ui.perfetto.dev/#!/?url=http://127.0.0.1:%d/%s' %
         (PORT, fname))
     while httpd.__dict__.get('last_request') != '/' + fname:
       httpd.handle_request()
@@ -256,6 +292,30 @@ def adb(*args, stdin=devnull, stdout=None):
 def kill_all_subprocs_on_exit():
   for p in [p for p in procs if p.poll() is None]:
     p.kill()
+
+
+def check_hash(file_name, sha_value):
+  with open(file_name, 'rb') as fd:
+    file_hash = hashlib.sha1(fd.read()).hexdigest()
+    return file_hash == sha_value
+
+
+def download_tracebox_if_needed(arch):
+  sha_value = TRACEBOX_SHA1S.get(arch, 'UNSUPPORTED_ARCHITECTURE')
+  file_name = 'tracebox-android-' + arch + '-' + sha_value
+  local_file = os.path.join(tempfile.gettempdir(), file_name)
+  if os.path.exists(local_file):
+    if not check_hash(local_file, sha_value):
+      os.remove(local_file)
+    else:
+      return local_file
+  url = TRACEBOX_BASE_URL + file_name
+  prt('Downloading %s' % url)
+  subprocess.check_call(['curl', '-L', '-#', '-o', local_file, url])
+  if not check_hash(local_file, sha_value):
+    os.remove(local_file)
+    raise ValueError('Invalid SHA1 for %s' % local_file)
+  return local_file
 
 
 if __name__ == '__main__':
