@@ -424,6 +424,15 @@ void UnwindingWorker::HandleDisconnectSocket(pid_t pid) {
   client_data.sock->Shutdown(/* notify= */ true);
 }
 
+UnwindingWorker::~UnwindingWorker() {
+  for (auto& p : client_data_) {
+    ClientData& client_data = p.second;
+    // Shut down client without notify, as notifying uses the task runner
+    // we are going to destroy after this.
+    client_data.sock->Shutdown(/* notify= */ false);
+  }
+}
+
 std::unique_ptr<AllocRecord> AllocRecordArena::BorrowAllocRecord() {
   std::lock_guard<std::mutex> l(*alloc_records_mutex_);
   if (!alloc_records_.empty()) {

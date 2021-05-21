@@ -101,6 +101,14 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
   }
   void OnDataAvailable(base::UnixSocket* self) override;
 
+  UnwindingWorker(UnwindingWorker&&) = default;
+  UnwindingWorker(UnwindingWorker&) = delete;
+
+  UnwindingWorker& operator=(const UnwindingWorker& other) = delete;
+  UnwindingWorker& operator=(UnwindingWorker&&) noexcept = default;
+
+  ~UnwindingWorker() override;
+
  public:
   // public for testing/fuzzer
   struct ClientData {
