@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25676226_8961d707",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-21T11:41:24Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not convinced about the extra TracedProtoMetadata/Support message. Do we really need this?\n\nCan you expand on the is_null problem? Can we solve it with a debug annotation with name \"is_null\" and value true? Or can we just not write the field in the first place?",
+      "parentUuid": "0e73d297_16682889",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
