@@ -3791,9 +3791,34 @@ TEST_P(PerfettoApiTest, TrackEventObserver) {
       perfetto::TrackEvent::Flush();
     }
 
+    void OnCategoryStateChange(bool enable) {
+      if (enable) {
+        if (category_state_enable_called)
+          return;
+        category_state_enable_called = true;
+        // This event is not recorded.
+        TRACE_EVENT_INSTANT("foo", "OnCategoryStateChange");
+        // The data source has been set up.
+        EXPECT_TRUE(perfetto::TrackEvent::IsEnabled());
+        EXPECT_TRUE(TRACE_EVENT_CATEGORY_ENABLED("foo"));
+      } else {
+        if (category_state_disable_called)
+          return;
+        category_state_disable_called = true;
+        // This event is not recorded.
+        TRACE_EVENT_INSTANT("foo", "OnCategoryStateChange");
+        // Only the category state has changed.
+        EXPECT_TRUE(perfetto::TrackEvent::IsEnabled());
+        EXPECT_FALSE(TRACE_EVENT_CATEGORY_ENABLED("foo"));
+        perfetto::TrackEvent::Flush();
+      }
+    }
+
     bool setup_called{};
     bool start_called{};
     bool stop_called{};
+    bool category_state_enable_called{};
+    bool category_state_disable_called{};
     bool unsubscribe_at_setup{};
   };
 
@@ -3804,10 +3829,12 @@ TEST_P(PerfettoApiTest, TrackEventObserver) {
 
     auto* tracing_session = NewTraceWithCategories({"foo"});
     tracing_session->get()->StartBlocking();
+    EXPECT_TRUE(observer.category_state_enable_called);
     EXPECT_TRUE(observer.setup_called);
     EXPECT_TRUE(observer.start_called);
     tracing_session->get()->StopBlocking();
     EXPECT_TRUE(observer.stop_called);
+    EXPECT_TRUE(observer.category_state_disable_called);
     perfetto::TrackEvent::RemoveSessionObserver(&observer);
     auto slices = ReadSlicesFromTrace(tracing_session->get());
     EXPECT_THAT(slices, ElementsAre("I:foo.OnStart", "I:foo.OnStop"));
@@ -3820,10 +3847,12 @@ TEST_P(PerfettoApiTest, TrackEventObserver) {
     perfetto::TrackEvent::RemoveSessionObserver(&observer);
     auto* tracing_session = NewTraceWithCategories({"foo"});
     tracing_session->get()->StartBlocking();
+    EXPECT_FALSE(observer.category_state_enable_called);
     EXPECT_FALSE(observer.setup_called);
     EXPECT_FALSE(observer.start_called);
     tracing_session->get()->StopBlocking();
     EXPECT_FALSE(observer.stop_called);
+    EXPECT_FALSE(observer.category_state_disable_called);
   }
 
   // Removing observer in a callback.
@@ -3833,10 +3862,12 @@ TEST_P(PerfettoApiTest, TrackEventObserver) {
     perfetto::TrackEvent::AddSessionObserver(&observer);
     auto* tracing_session = NewTraceWithCategories({"foo"});
     tracing_session->get()->StartBlocking();
+    EXPECT_TRUE(observer.category_state_enable_called);
     EXPECT_TRUE(observer.setup_called);
     EXPECT_FALSE(observer.start_called);
     tracing_session->get()->StopBlocking();
     EXPECT_FALSE(observer.stop_called);
+    EXPECT_FALSE(observer.category_state_disable_called);
     perfetto::TrackEvent::RemoveSessionObserver(&observer);
   }
 

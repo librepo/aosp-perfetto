@@ -37,6 +37,7 @@ TrackEventSessionObserver::~TrackEventSessionObserver() = default;
 void TrackEventSessionObserver::OnSetup(const DataSourceBase::SetupArgs&) {}
 void TrackEventSessionObserver::OnStart(const DataSourceBase::StartArgs&) {}
 void TrackEventSessionObserver::OnStop(const DataSourceBase::StopArgs&) {}
+void TrackEventSessionObserver::OnCategoryStateChange(bool) {}
 
 namespace internal {
 
@@ -167,8 +168,10 @@ void TrackEventInternal::EnableTracing(
       registry.EnableCategoryForInstance(i, args.internal_instance_index);
   }
   ForEachObserver([&](TrackEventSessionObserver*& o) {
-    if (o)
+    if (o) {
+      o->OnCategoryStateChange(true);
       o->OnSetup(args);
+    }
     return true;
   });
 }
@@ -194,6 +197,11 @@ void TrackEventInternal::DisableTracing(
   });
   for (size_t i = 0; i < registry.category_count(); i++)
     registry.DisableCategoryForInstance(i, args.internal_instance_index);
+  ForEachObserver([&](TrackEventSessionObserver*& o) {
+    if (o)
+      o->OnCategoryStateChange(false);
+    return true;
+  });
 }
 
 // static
