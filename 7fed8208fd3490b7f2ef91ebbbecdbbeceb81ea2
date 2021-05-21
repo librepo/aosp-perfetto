@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d7a5b7_f6782c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T17:33:10Z",
+      "side": 1,
+      "message": "This is actually the last functional bits for TracedProto V2 in perfetto.\n\n\\o/",
+      "revId": "7fed8208fd3490b7f2ef91ebbbecdbbeceb81ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
