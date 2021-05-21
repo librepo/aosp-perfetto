@@ -187,6 +187,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20da251a_68d5afbc",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-21T12:30:03Z",
+      "side": 1,
+      "message": "\u003e The problem with the former is that it requires additional explicit checks in TraceProcessor and the latter is a huge change which is going to affect all protos (in particular, backwards-compatibility perspectives of treating every empty proto differently do not feel great).\n\nYou\u0027ll need those explicit checks for is_null too. FWIW I think we should treat every message the same in this regard, otherwise it\u0027s confusing to users when a null argument would appear or not appear in the trace model / UI. For example, it\u0027s not clear that a message without TracedProtoSupport wouldn\u0027t appear when null, but one with would.\n\nI wouldn\u0027t be too worried about backwards-compat. All you\u0027d be changing is that you will add some null arg rows where we previously didn\u0027t have any, for those writers that actually emit empty objects (there will be very few). Note also that we currently don\u0027t have a way to express null arg rows in TP, so that\u0027ll have to be a new feature in the trace model anyway.\n\n\u003e My take is that the end users of the perfetto shouldn\u0027t know anything at all about DebugAnnotation proto: they should work only with TracedValue / TracedDictionary / TracedProto APIs and how they map to proto is an implementation detail. This both hides the complexity of the DebugAnnotation proto from the users and allows us to iterate more freely.\n\nIteration: Yup, I could buy that if we really think there\u0027s going to be more fields down the line. If it\u0027s just is_null, I\u0027m not so sure about it.\n\nHiding: I\u0027m not sure about making this all opaque to the user. It\u0027s not clear to me when you would need to add a TracedProtoSupport to a message. But it\u0027s pretty clear to me when you need DebugAnnotation fields (\u003d\u003d when you call AddDebugAnnotation or alike).",
+      "parentUuid": "da665663_0d636671",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
