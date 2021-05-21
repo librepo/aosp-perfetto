@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b77c7cd_7db09b6a",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T11:52:38Z",
+      "side": 1,
+      "message": "The problem is writing nullable values (T*, unique_ptr\u003cT\u003e, optional\u003cT\u003e, etc):\n\nstd::unique_ptr\u003cFoo\u003e foo;\nTRACE_EVENT(..., \"foo\", foo);\n(or TracedDictionary dict; dict.Add(\"foo\", foo)).\n\nIn this case we want to ensure that the argument \"foo\" is shown to the user. With TracedValue, we are solving this by explicitly calling WritePointer(nullptr) [1].\n\nWith protos we have a few situations which are similar on the proto level, but we should display them differently:\n\n- \"foo\" wasn\u0027t written at all (show nothing in the UI).\n- nullptr was written into Foo (show nothing in the UI)\n- Empty proto was written (e.g. empty repeated field) (ideally show an empty array in the UI).\n\nThe simplest way to distinguish between these three is to add additional data into the proto (TracedProtoSupport::is_null) and parse it in the TraceProcessor. Writing magical DebugAnnotations is an option, but, well, it\u0027s magical :).\n\n(Also I think that keeping DebugAnnotation proto as an implementation detail is a nice thing that the end users should never interact with will make our lives easier in the future).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/tracing/traced_value.h;l\u003d581;drc\u003de1b328fe80d452b2c9926d7fc614ab60afbd34d9.",
+      "parentUuid": "25676226_8961d707",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
