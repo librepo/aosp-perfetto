@@ -33,6 +33,24 @@
       "message": "Thanks for the patch (and tests!)\n\nCould you explain your use case in a bit more detail? I\u0027m wondering why the existing OnStart/OnStop callbacks aren\u0027t suitable for it?",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9fe0246_29a5e775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2021-05-21T17:40:37Z",
+      "side": 1,
+      "message": "The reason is that, in OnStop, the internal category states haven\u0027t been updated.  I can\u0027t use the callback to update my mirrored category states\n\n  https://gitlab.freedesktop.org/olv/mesa/-/blob/venus-perfetto/src/util/u_perfetto.cc#L55\n\nI have to call util_perfetto_state_cache_update repeatedly elsewhere to update the mirrored category states.\n\nThis is also just an idea.  Whether it has any value depends on the timeline of an official C SDK and if unofficial C SDKs (i.e., perCetto) is interested in adopting this.",
+      "parentUuid": "dc52a890_9c1eb39b",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
