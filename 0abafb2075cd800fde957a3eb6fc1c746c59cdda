@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f4ca0b_2e557194",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T11:36:18Z",
+      "side": 1,
+      "message": "oh you are totally right. Done.",
+      "parentUuid": "3478c7cc_e4882757",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc5b0cc3_210a6f83",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bfd8efe_91c9b933",
+        "filename": "src/tracebox/tracebox.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T11:36:18Z",
+      "side": 1,
+      "message": "if I create another applet named \"tracebox\" this will have really the same effect.\n\nThe thing is, I really want people to use it consistently in the same way the use the cmdline client, just in this mode I want the daemons to also be spawned automagically.\n\nIn essence, I expect nearly 0 people to use the applets alone (This is really just for us and maybe studio), most people don\u0027t need to know about the applets and only care about this.",
+      "parentUuid": "dc5b0cc3_210a6f83",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 67
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7d9c114_832a184f",
         "filename": "tools/update_tracebox",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-21T09:49:50Z",
       "side": 1,
       "message": "Any reason we don\u0027t build this for x86?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "0abafb2075cd800fde957a3eb6fc1c746c59cdda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c784d78b_53308a5e",
+        "filename": "tools/update_tracebox",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T11:36:18Z",
+      "side": 1,
+      "message": "I just can\u0027t be bothered to test it (can\u0027t remember where my nexus player is) :D\nAlthough I didn\u0027t think about cuttlefish, hmmmm, fair.",
+      "parentUuid": "b7d9c114_832a184f",
       "range": {
         "startLine": 37,
         "startChar": 13,
