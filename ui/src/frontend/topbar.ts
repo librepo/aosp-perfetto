@@ -28,7 +28,8 @@ type Mode = typeof SEARCH|typeof COMMAND;
 
 const PLACEHOLDER = {
   [SEARCH]: 'Search',
-  [COMMAND]: 'e.g. select * from sched left join thread using(utid) limit 10'
+  [COMMAND]:
+      'e.g. select * from sched_slice left join thread using(utid) limit 10'
 };
 
 export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';

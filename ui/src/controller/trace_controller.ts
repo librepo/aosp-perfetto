@@ -410,9 +410,9 @@ export class TraceController extends Controller<States> {
 
       // Sched overview.
       const schedRows = await engine.query(
-          `select sum(dur)/${stepSec}/1e9, cpu from sched ` +
+          `select sum(dur)/${stepSec}/1e9, cpu from sched_slice ` +
           `where ts >= ${startNs} and ts < ${endNs} and utid != 0 ` +
-          'group by cpu order by cpu');
+          'and dur != -1 group by cpu order by cpu');
       const schedData: {[key: string]: QuantizedLoad} = {};
       for (let i = 0; i < slowlyCountRows(schedRows); i++) {
         const load = schedRows.columns[0].doubleValues![i];

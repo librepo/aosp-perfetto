@@ -145,8 +145,8 @@ export abstract class Engine {
   // TODO(hjd): When streaming must invalidate this somehow.
   async getCpus(): Promise<number[]> {
     if (!this._cpus) {
-      const result =
-          await this.query('select distinct(cpu) from sched order by cpu;');
+      const result = await this.query(
+          'select distinct(cpu) from sched_slice order by cpu;');
       if (slowlyCountRows(result) === 0) return [];
       this._cpus = result.columns[0].longValues!.map(n => +n);
     }

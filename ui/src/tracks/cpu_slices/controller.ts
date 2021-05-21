@@ -36,7 +36,7 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
         dur,
         utid,
         id
-      from sched
+      from sched_slice
       where cpu = ${this.config.cpu} and utid != 0
     `);
 
