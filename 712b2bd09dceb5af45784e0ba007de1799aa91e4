@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba37a111_02c59136",
+        "filename": "src/trace_processor/importers/proto/heap_profile_tracker.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-21T15:42:46Z",
+      "side": 1,
+      "message": "Copying out of the map, erasing and then putting back is complicated. However, it\u0027s the only functional solution I could find.\n\nAlternatively, I tried:\n```\nelse {\nauto itc \u003d callsites_to_rowid.find(merged_callsite);\nif(itc !\u003d callsites_to_rowid.end()) {\n    if(itc-\u003efirst.source_file !\u003d merged_callsite.source_file) {\n        itc-\u003efirst.source_file \u003d base::nullopt;\n    }\n    if(itc-\u003efirst.line_number !\u003d merged_callsite.line_number) {\n        itc-\u003efirst.line_number \u003d base::nullopt;\n    }\n}\n}\n```\n\nHowever, assigning to the pointer like `itc-\u003efirst.source_file \u003d base::nullopt` would not work because `itc-\u003efirst` is `const`.",
+      "revId": "712b2bd09dceb5af45784e0ba007de1799aa91e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
