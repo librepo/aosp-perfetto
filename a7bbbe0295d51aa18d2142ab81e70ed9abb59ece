@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "941a03dc_ab4c3056",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T16:22:09Z",
+      "side": 1,
+      "message": "it will fail below anyways and this will print an error, so no need imho",
+      "parentUuid": "019074e3_9dc01a5b",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 52
+      },
+      "revId": "a7bbbe0295d51aa18d2142ab81e70ed9abb59ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e15c7d_f171c144",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-21T12:51:28Z",
       "side": 1,
       "message": "As above. Also I am not sure about this, if the user has any other ADB sessions running this will kill them. It\u0027s one of the things that would annoy me about `atest`.\n\nAt least add a flag to disable this.",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "a7bbbe0295d51aa18d2142ab81e70ed9abb59ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabd2345_a2ec8b9a",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T16:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e15c7d_f171c144",
       "range": {
         "startLine": 188,
         "startChar": 6,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09e4d74a_c0d6f454",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T16:22:09Z",
+      "side": 1,
+      "message": "nah I\u0027d rather keep file names compact.\nworst case will overwrite the same trace on device if you take two too quickly back to back. it will still download the right one though.",
+      "parentUuid": "4bdbc1bf_3a0af8f4",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 61
+      },
+      "revId": "a7bbbe0295d51aa18d2142ab81e70ed9abb59ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "677bc066_74983097",
         "filename": "tools/record_android_trace",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-21T12:51:28Z",
       "side": 1,
       "message": "Why don\u0027t we just let this fail?",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 79
+      },
+      "revId": "a7bbbe0295d51aa18d2142ab81e70ed9abb59ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a99282_bee03e13",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T16:22:09Z",
+      "side": 1,
+      "message": "changed to be an explicit error. was trying to make it evident",
+      "parentUuid": "677bc066_74983097",
       "range": {
         "startLine": 322,
         "startChar": 0,
