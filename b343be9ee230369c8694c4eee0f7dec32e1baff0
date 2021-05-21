@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "b343be9ee230369c8694c4eee0f7dec32e1baff0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c98327_c3cb904c",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T13:21:25Z",
+      "side": 1,
+      "message": "uh why this is needed?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "b343be9ee230369c8694c4eee0f7dec32e1baff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afd78fe_a5ddbac4",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T13:21:25Z",
+      "side": 1,
+      "message": "Why can\u0027t you just do #if defined(NDEBUG) ?\nNot a fun of weak symbols, yet another thing to worry about for various platforms.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "b343be9ee230369c8694c4eee0f7dec32e1baff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
