@@ -235,6 +235,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da0073b2_f9300f60",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-21T12:56:46Z",
+      "side": 1,
+      "message": "\u003e Unfortunately, that\u0027s not quite the case – anybody can try to write base::Optional\u003cT\u003e into any field of any protozero message using TracedProto (e.g. (Chrome)TrackEvent fields), so the parsing logic has to be universal.   \n\nWe can make it universal though, no? I mean, can\u0027t it just be a check for empty messages in ProtoToArgsParser?",
+      "parentUuid": "4261970a_bbe28894",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
