@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31ded656_9dbaebbf",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-21T11:58:37Z",
+      "side": 1,
+      "message": "I think we could just write an empty submessage in this case, no need for an extra field, i.e. in the example:\n\n  std::unique_ptr\u003cFoo\u003e foo;\n  TRACE_EVENT(..., kFoo, foo);\n\nYou can translate this into pbzero:\n\n  event()-\u003eset_foo(); // Set the field without contents.\n\nIn TP, you can check for event-\u003ehas_foo() (or generically parse these such empty fields as null arg rows).\n\nThis doesn\u0027t work for \"empty\" repeated fields (you can\u0027t distinguish between an array that doesn\u0027t exist and an array that is empty). But neither does an is_null field.",
+      "parentUuid": "8b77c7cd_7db09b6a",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
