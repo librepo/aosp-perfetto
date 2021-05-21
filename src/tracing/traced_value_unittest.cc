@@ -661,7 +661,7 @@ TEST(TracedValueTest, WriteTypedProto_Implicit) {
 }
 
 TEST(TracedValueTest, ImplicitTracedDictionary) {
-  EXPECT_EQ("{key: value}", TracedValueToString([&](TracedDictionary dict) {
+  EXPECT_EQ("{key:value}", TracedValueToString([&](TracedDictionary dict) {
               dict.Add("key", "value");
             }));
 }
@@ -669,6 +669,52 @@ TEST(TracedValueTest, ImplicitTracedDictionary) {
 TEST(TracedValueTest, ImplicitTracedArray) {
   EXPECT_EQ("[1]",
             TracedValueToString([&](TracedArray array) { array.Append(1); }));
+}
+
+TEST(TracedValueTest, TracedProtoInDict) {
+  struct Foo {
+    void WriteIntoTrace(
+        perfetto::TracedProto<protos::pbzero::TestEvent::TestPayload> message) {
+      message->set_single_int(42);
+    }
+  };
+  Foo foo;
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  WriteIntoTracedValue(internal::CreateTracedValueFromProto(message.get()),
+                       [&](TracedDictionary dict) { dict.Add("foo", foo); });
+  protos::DebugAnnotation annotation;
+  annotation.ParseFromString(message.SerializeAsString());
+  EXPECT_EQ(annotation.dict_entries_size(), 1);
+  EXPECT_EQ(annotation.dict_entries(0).name(), "foo");
+  EXPECT_EQ(annotation.dict_entries(0).proto_type_name(),
+            ".perfetto.protos.TestEvent.TestPayload");
+
+  protos::TestEvent::TestPayload payload;
+  payload.ParseFromString(annotation.dict_entries(0).proto_value());
+  EXPECT_EQ(payload.single_int(), 42);
+}
+
+TEST(TracedValueTest, PointerToTracedProtoInDict) {
+  struct Foo {
+    void WriteIntoTrace(
+        perfetto::TracedProto<protos::pbzero::TestEvent::TestPayload> message) {
+      message->set_single_int(42);
+    }
+  };
+  Foo foo;
+  protozero::HeapBuffered<protos::pbzero::DebugAnnotation> message;
+  WriteIntoTracedValue(internal::CreateTracedValueFromProto(message.get()),
+                       [&](TracedDictionary dict) { dict.Add("foo", foo); });
+  protos::DebugAnnotation annotation;
+  annotation.ParseFromString(message.SerializeAsString());
+  EXPECT_EQ(annotation.dict_entries_size(), 1);
+  EXPECT_EQ(annotation.dict_entries(0).name(), "foo");
+  EXPECT_EQ(annotation.dict_entries(0).proto_type_name(),
+            ".perfetto.protos.TestEvent.TestPayload");
+
+  protos::TestEvent::TestPayload payload;
+  payload.ParseFromString(annotation.dict_entries(0).proto_value());
+  EXPECT_EQ(payload.single_int(), 42);
 }
 
 }  // namespace perfetto
