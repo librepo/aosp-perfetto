@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "003b20e662bd4e1eb350efdedc12cc66c933f6b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2797b3_fa83e4b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T19:02:02Z",
+      "side": 1,
+      "message": "Ching-lin: FYI i added a --reset-ftrace argument to traced_probes, in case it\u0027s useful to you for CrOS",
+      "revId": "003b20e662bd4e1eb350efdedc12cc66c933f6b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
