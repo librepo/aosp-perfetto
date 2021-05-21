@@ -101,6 +101,14 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
   }
   void OnDataAvailable(base::UnixSocket* self) override;
 
+  UnwindingWorker(UnwindingWorker&&) = default;
+  UnwindingWorker(UnwindingWorker&) = delete;
+
+  UnwindingWorker& operator=(const UnwindingWorker& other) = delete;
+  UnwindingWorker& operator=(UnwindingWorker&&) noexcept = default;
+
+  ~UnwindingWorker() override;
+
  public:
   // public for testing/fuzzer
   struct ClientData {
@@ -151,7 +159,7 @@ class UnwindingWorker : public base::UnixSocket::EventListener {
   //
   // TODO(rsavitski): make the task thread own the object's lifetime (likely by
   // refactoring base::ThreadTaskRunner).
-  base::ThreadTaskRunner thread_task_runner_;
+  base::Optional<base::ThreadTaskRunner> thread_task_runner_;
 };
 
 }  // namespace profiling
