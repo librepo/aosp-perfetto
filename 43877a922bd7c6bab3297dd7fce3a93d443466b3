@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096c70c5_7b98164f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T14:50:51Z",
+      "side": 1,
+      "message": "Eric, when you h",
+      "revId": "43877a922bd7c6bab3297dd7fce3a93d443466b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f378b2_82cc708d",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-05-21T13:58:31Z",
       "side": 1,
       "message": "How will we eliminate this? 😊\n\nLegacy macros will stick around to some degree for the foreseeable future, I think.",
+      "revId": "43877a922bd7c6bab3297dd7fce3a93d443466b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42aa17b_9d00ea81",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T14:50:51Z",
+      "side": 1,
+      "message": "We still have EventContexts for client lib implementation of legacy macros, right? [1]\n\nSo we just need to eliminate all non-client-lib uses — I hope that it can be done in foreseeable future! \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/tracing/track_event_legacy.h;l\u003d386;drc\u003d51f8f5f555334a66027f316a7b2b17731818e8d9",
+      "parentUuid": "26f378b2_82cc708d",
       "revId": "43877a922bd7c6bab3297dd7fce3a93d443466b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
