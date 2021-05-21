@@ -16,6 +16,29 @@
       "message": "Lalit — could please take a look and check if it makes sense?\n\nI\u0027d also appreciate some advice on testing — textproto doesn\u0027t actually write empty messages, so I wonder if explicitly instantiating TraceProcessor from api_integrationtest is a good option?\n\n(this is hopefully the last trace processor patch for TracedProto V2 support. Thanks for sticking with me so far :) )  ",
       "revId": "f49bd9c0bfced24cb63a2224cd20510dc7858be6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4ab352_ab3cde8d",
+        "filename": "src/trace_processor/types/variadic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-21T16:47:37Z",
+      "side": 1,
+      "message": "Instead of adding this new type, can we just make do with kPointer as the type and the pointer_value \u003d\u003d 0. Would save a bunch of this code by doing that.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "f49bd9c0bfced24cb63a2224cd20510dc7858be6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
