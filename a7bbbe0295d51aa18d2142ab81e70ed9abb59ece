@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eeedcd4_d5f360e9",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-21T19:20:34Z",
+      "side": 1,
+      "message": "ok fair point, added.",
+      "parentUuid": "b5c628d8_3709e1c3",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 61
+      },
+      "revId": "a7bbbe0295d51aa18d2142ab81e70ed9abb59ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "677bc066_74983097",
