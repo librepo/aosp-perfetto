@@ -24,10 +24,15 @@
 #include <algorithm>
 #include <iterator>
 
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/utils.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <sys/system_properties.h>
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 
 namespace perfetto {
 namespace {
@@ -88,6 +93,25 @@ void IntersectInPlace(const std::vector<std::string>& unsorted_a,
   std::set_intersection(a.begin(), a.end(), out->begin(), out->end(),
                         std::back_inserter(v));
   *out = std::move(v);
+}
+
+// When we are sideloaded on an old version of Android (pre P), we cannot use
+// atrace --only_userspace because that option doesn't exist. Instead we:
+// Just use atrace --async_start/stop (which will cause atrace to enable ftrace)
+// Suppress the "somebody else enabled ftrace unexpectedly" checks.
+bool IsOldAtrace() {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
+  // Sideloaded case. We could be sideloaded on a modern device or an older one.
+  char str_value[PROP_VALUE_MAX];
+  if (!__system_property_get("ro.build.version.sdk", str_value))
+    return false;
+  auto opt_value = base::CStringToUInt32(str_value);
+  return opt_value.has_value() && *opt_value < 28;  // 28 == Android P.
+#else
+  // In in-tree builds we know that atrace is current, no runtime checks needed.
+  return false;
+#endif
 }
 
 }  // namespace
@@ -455,7 +479,7 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
     PERFETTO_DCHECK(active_configs_.empty());
 
     // If someone outside of perfetto is using ftrace give up now.
-    if (is_ftrace_enabled) {
+    if (is_ftrace_enabled && !IsOldAtrace()) {
       PERFETTO_ELOG("ftrace in use by non-Perfetto.");
       return 0;
     }
@@ -466,7 +490,7 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
     SetupBufferSize(request);
   } else {
     // Did someone turn ftrace off behind our back? If so give up.
-    if (!active_configs_.empty() && !is_ftrace_enabled) {
+    if (!active_configs_.empty() && !is_ftrace_enabled && !IsOldAtrace()) {
       PERFETTO_ELOG("ftrace disabled by non-Perfetto.");
       return 0;
     }
@@ -486,8 +510,15 @@ FtraceConfigId FtraceConfigMuxer::SetupConfig(const FtraceConfig& request) {
     }
   }
 
-  if (RequiresAtrace(request))
+  if (RequiresAtrace(request)) {
+    if (IsOldAtrace() && !ds_configs_.empty()) {
+      PERFETTO_ELOG(
+          "Concurrent atrace sessions are not supported before Android P, "
+          "bailing out.");
+      return 0;
+    }
     UpdateAtrace(request);
+  }
 
   for (const auto& group_and_name : events) {
     const Event* event = table_->GetOrCreateEvent(group_and_name);
@@ -533,7 +564,7 @@ bool FtraceConfigMuxer::ActivateConfig(FtraceConfigId id) {
   }
 
   if (active_configs_.empty()) {
-    if (ftrace_->IsTracingEnabled()) {
+    if (ftrace_->IsTracingEnabled() && !IsOldAtrace()) {
       // If someone outside of perfetto is using ftrace give up now.
       PERFETTO_ELOG("ftrace in use by non-Perfetto.");
       return false;
@@ -695,7 +726,8 @@ bool FtraceConfigMuxer::StartAtrace(
   std::vector<std::string> args;
   args.push_back("atrace");  // argv0 for exec()
   args.push_back("--async_start");
-  args.push_back("--only_userspace");
+  if (!IsOldAtrace())
+    args.push_back("--only_userspace");
 
   for (const auto& category : categories)
     args.push_back(category);
@@ -721,7 +753,10 @@ void FtraceConfigMuxer::DisableAtrace() {
 
   PERFETTO_DLOG("Stop atrace...");
 
-  if (RunAtrace({"atrace", "--async_stop", "--only_userspace"})) {
+  std::vector<std::string> args{"atrace", "--async_stop"};
+  if (!IsOldAtrace())
+    args.push_back("--only_userspace");
+  if (RunAtrace(args)) {
     current_state_.atrace_categories.clear();
     current_state_.atrace_apps.clear();
     current_state_.atrace_on = false;
