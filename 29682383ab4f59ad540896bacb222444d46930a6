@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e14ca0a5_2aa3ad91",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-05-21T12:02:04Z",
+      "side": 1,
+      "message": "\u003e (Also I think that keeping DebugAnnotation proto as an implementation detail is a nice thing that the end users should never interact with will make our lives easier in the future).\n\nHmm, not sure I buy that. It\u0027s good to be explicit on the proto level. You need DebugAnnotation support for your typed proto? Great, you need to add a DebugAnnotation field. That\u0027s easy to understand 😊",
+      "parentUuid": "31ded656_9dbaebbf",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
