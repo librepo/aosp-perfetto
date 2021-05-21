@@ -87,7 +87,8 @@ class TracedProto {
         "field to your message.");
     return TracedDictionary(
         message_->set_traced_proto_support(),
-        protos::pbzero::TracedProtoSupport::kDebugAnnotations, nullptr);
+        protos::pbzero::TracedProtoSupport::kDebugAnnotations, context_,
+        nullptr);
   }
 
   // Write a nested message into a field according to the provided metadata.
