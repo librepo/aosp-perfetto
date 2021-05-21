@@ -211,6 +211,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4261970a_bbe28894",
+        "filename": "protos/perfetto/trace/track_event/traced_proto_metadata.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-21T12:40:47Z",
+      "side": 1,
+      "message": "\u003e\u003e For example, it\u0027s not clear that a message without TracedProtoSupport wouldn\u0027t appear when null, but one with would.\n\nMy plan is to have all attempts to write std::unique_ptr\u003cT\u003e into TracedProto\u003cMessageType\u003e fail to compile if MessageType doesn\u0027t have traced_proto_support member.\n(similar to how TracedProto::AddDebugAnnotations now will fail to compile if TracedProtoSupport isn\u0027t defined).\n\n\u003e\u003e You\u0027ll need those explicit checks for is_null too.\n\nYes, but I would need to add them only once, in parsing override for TracedProtoSupport message and then all messages will be able to use it without further modifying trace processor.\n\n\u003e\u003e All you\u0027d be changing is that you will add some null arg rows where we previously didn\u0027t have any, for those writers that actually emit empty objects (there will be very few).\n\nUnfortunately, that\u0027s not quite the case – anybody can try to write base::Optional\u003cT\u003e into any field of any protozero message using TracedProto (e.g. (Chrome)TrackEvent fields), so the parsing logic has to be universal.   \n\n\u003e\u003e It\u0027s not clear to me when you would need to add a TracedProtoSupport to a message.\n\nI would expect the most common answer to be \"when a failed static_assert tells you to\" :)",
+      "parentUuid": "20da251a_68d5afbc",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "29682383ab4f59ad540896bacb222444d46930a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa22e19f_4b0ed99c",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 9
