@@ -14,12 +14,21 @@
  * limitations under the License.
  */
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/subprocess.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/traced/traced.h"
 #include "src/perfetto_cmd/perfetto_cmd.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TRACED_PERF)
+#include "src/profiling/perf/traced_perf.h"
+#endif
+
+#if PERFETTO_BUILDFLAG(PERFETTO_HEAPPROFD)
+#include "src/profiling/memory/heapprofd.h"
+#endif
 
 #include <stdio.h>
 
@@ -34,11 +43,17 @@ struct Applet {
   MainFunction entrypoint;
 };
 
-const Applet g_applets[]{
-    {"traced", ServiceMain},
-    {"traced_probes", ProbesMain},
-    {"perfetto", PerfettoCmdMain},
-    {"trigger_perfetto", TriggerPerfettoMain},
+const Applet g_applets[] {
+  {"traced", ServiceMain},                        //
+      {"traced_probes", ProbesMain},              //
+      {"perfetto", PerfettoCmdMain},              //
+      {"trigger_perfetto", TriggerPerfettoMain},  //
+#if PERFETTO_BUILDFLAG(PERFETTO_TRACED_PERF)
+      {"traced_perf", TracedPerfMain},  //
+#endif
+#if PERFETTO_BUILDFLAG(PERFETTO_HEAPPROFD)
+      {"heapprofd", profiling::HeapprofdMain},  //
+#endif
 };
 
 void PrintUsage() {
@@ -162,6 +177,15 @@ int TraceboxMain(int argc, char** argv) {
   // but it's not worth creating a new group.
   traced_probes.args.posix_proc_group_id = traced.pid();
   traced_probes.Start();
+
+#if PERFETTO_BUILDFLAG(PERFETTO_TRACED_PERF)
+  base::Subprocess traced_perf({self_path, "traced_perf"});
+  traced_perf.args.posix_proc_group_id = traced.pid();
+  traced_perf.Start();
+#endif
+
+  // We deliberately don't spawn heapprofd because the LD_PRELOAD logic takes
+  // care of forking it from the profiled process.
 
   perfetto_cmd.ConnectToServiceAndRun();
   return 0;

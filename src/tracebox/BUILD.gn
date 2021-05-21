@@ -25,5 +25,11 @@ executable("tracebox") {
     "../traced/probes",
     "../traced/service",
   ]
+  if (enable_perfetto_traced_perf) {
+    deps += [ "../profiling/perf:traced_perf_main" ]
+  }
+  if (enable_perfetto_heapprofd) {
+    deps += [ "../profiling/memory:heapprofd_main" ]
+  }
   sources = [ "tracebox.cc" ]
 }
