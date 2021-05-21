@@ -131,6 +131,11 @@ message AndroidStartupMetric {
   message BinderTransaction {
     optional Slice duration = 1;
     optional string thread = 2;
+    optional string destination_thread = 3;
+    optional string destination_process = 4;
+    optional string flags = 5;
+    optional string code = 6;
+    optional int64 data_size = 7;
   }
 
   // Metrics with information about the status of odex files and the outcome
