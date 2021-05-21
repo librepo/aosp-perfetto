@@ -626,6 +626,10 @@ class Observer : public perfetto::TrackEventSessionObserver {
     // Called when a tracing session is stopped. It is still possible to emit
     // track events from this callback.
   }
+
+  void OnCategoryStateChange(bool enable) override {
+    // Called after any category state is changed.
+  }
 };
 ```
 

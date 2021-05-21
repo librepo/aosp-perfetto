@@ -60,6 +60,9 @@ class PERFETTO_EXPORT TrackEventSessionObserver {
   // Called when a track event tracing session is stopped. It is still possible
   // to emit track events from this callback.
   virtual void OnStop(const DataSourceBase::StopArgs&);
+
+  // Called after any category state is changed.
+  virtual void OnCategoryStateChange(bool enable);
 };
 
 namespace internal {
