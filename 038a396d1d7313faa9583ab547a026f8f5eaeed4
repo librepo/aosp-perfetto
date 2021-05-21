@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "038a396d1d7313faa9583ab547a026f8f5eaeed4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12f26f9_deff60c9",
+        "filename": "src/trace_processor/importers/proto/heap_profile_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-21T11:05:20Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t work. If you now have three different line numbers, this fails.\n\nYou need to set it in the if branch above, and then unset it here if it doesn\u0027t match.\n\nI would do the same with the source file.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 7
+      },
+      "revId": "038a396d1d7313faa9583ab547a026f8f5eaeed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
