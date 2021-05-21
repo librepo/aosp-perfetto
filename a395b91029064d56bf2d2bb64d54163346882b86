@@ -51,6 +51,24 @@
       "parentUuid": "dc52a890_9c1eb39b",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bcfac4b_f5b7f40f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2021-05-21T17:59:54Z",
+      "side": 1,
+      "message": "This does allow efficient language bindings to be created using the C++ SDK.  It is more than just C bindings.\n\nI guess it really depends on how pefetto wants to support language bindings.",
+      "parentUuid": "b9fe0246_29a5e775",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
