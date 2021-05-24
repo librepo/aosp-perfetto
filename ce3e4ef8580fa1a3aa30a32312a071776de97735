@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdbd993_e817dc6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T09:39:38Z",
+      "side": 1,
+      "message": "I don\u0027t understand why that memory addressing error appeared. It looks like you can access a pointer after erasing: https://godbolt.org/z/K39qxbdPc .",
+      "revId": "ce3e4ef8580fa1a3aa30a32312a071776de97735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
