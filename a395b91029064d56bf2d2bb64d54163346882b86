@@ -123,6 +123,24 @@
       "parentUuid": "f40dca89_5c1547b2",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179d6d63_e525019e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2021-05-24T19:08:11Z",
+      "side": 1,
+      "message": "The state I was looking for seems to be DataSourceState::trace_lambda_enabled.  For a trace event to be recorded, it must pass three state checks (category is enabled, data source is enabled, and trace lambda is enabled).\n\nMy use case is for language bindings, but I know there might already be plans for the use case.  I wonder if there can be use cases for OnTeardown.",
+      "parentUuid": "a6a3bb33_03b27e6d",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
