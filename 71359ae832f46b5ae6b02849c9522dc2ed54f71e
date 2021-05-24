@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1835fc45_73c09e5f",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T12:55:43Z",
+      "side": 1,
+      "message": "nit: drop ENABLE_ (just for consistency with what we have done with the others above)",
+      "range": {
+        "startLine": 84,
+        "startChar": 14,
+        "endLine": 84,
+        "endChar": 21
+      },
+      "revId": "71359ae832f46b5ae6b02849c9522dc2ed54f71e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
