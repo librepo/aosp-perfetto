@@ -69,6 +69,24 @@
       "parentUuid": "b9fe0246_29a5e775",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373ad309_2258b6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-24T12:01:37Z",
+      "side": 1,
+      "message": "Thanks for the background! I think could definitely expose something like this. One issue with OnCategoryStateChange, however, is that it doesn\u0027t work well for multiple parallel sessions: a category can be enabled for a any subset of the active tracing sessions, and the single boolean parameter doesn\u0027t quite capture that.\n\nI think we have a couple of options here:\n\n1) Add another callback after OnStop so that embedders can check what the latest category states are.\n\n2) Expose the internal category state pointer from the category registry:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/tracing/track_event_category_registry.h;drc\u003d0b4c01de4879deb0e3b288e3732641d1d9e343c9;l\u003d222\n\nI think longer term we want to do (2) for the C bindings, but for now I think it\u0027s better to add a new callback to avoid exposing too many implementation details.\n\nSo, here\u0027s my suggestion: let\u0027s add a new callback called OnTeardown(const TeardownArgs\u0026) (to mirror OnSetup) that gets called after the categories have been disabled in DisableTracing and clearly document the difference between that and OnStop. I don\u0027t think we need any args in TeardownArgs, but let\u0027s add that struct for future expansion now.",
+      "parentUuid": "3bcfac4b_f5b7f40f",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
