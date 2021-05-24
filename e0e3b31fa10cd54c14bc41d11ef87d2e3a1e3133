@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c65ebdc_f1b503ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T17:35:09Z",
+      "side": 1,
+      "message": "LG. Maybe we should force is_cross_compiling on some (all?) our CI bots, so if we regress this (e.g. plumbing some direct dependency on is_asan) we spot it early?",
+      "revId": "e0e3b31fa10cd54c14bc41d11ef87d2e3a1e3133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
