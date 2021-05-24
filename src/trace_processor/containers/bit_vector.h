@@ -491,7 +491,7 @@ class BitVector {
       // mask: 00000000001111111
       uint64_t mask = MaskAllBitsSetUntil(idx);
 
-      // Finish up by anding the the atom with the computed msk.
+      // Finish up by anding the atom with the computed msk.
       return word_ & mask;
     }
 
