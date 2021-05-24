@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0107fd0d_057f6e1d",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T16:37:24Z",
+      "side": 1,
+      "message": "No, this CL changes the using_sanitizer to also check whether we are building for target.",
+      "parentUuid": "d1bdbda0_d336086a",
+      "range": {
+        "startLine": 727,
+        "startChar": 35,
+        "endLine": 728,
+        "endChar": 39
+      },
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a2a6e8c_d3e9418b",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-05-24T16:17:17Z",
       "side": 1,
       "message": "add a comment saying: the ossfuzz sanitizer overrides this to true. In that config the host/target cpu and arch are identical, but we want to build only the targets with the sanitizer/fuzzer flags",
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e8b0de_44a898eb",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T16:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a2a6e8c_d3e9418b",
       "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +134,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff826346_e6258b0d",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T16:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842ff474_01a5c420",
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11580ac4_417a1c32",
@@ -105,6 +165,30 @@
       "writtenOn": "2021-05-24T16:17:17Z",
       "side": 1,
       "message": "I think that you can achieve the same if you do:\n\ncurrent_toolchain \u003d\u003d default_toolchain (so you can avoid the !is_cross_compiling)",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec838b9_9a872c77",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T16:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11580ac4_417a1c32",
       "range": {
         "startLine": 52,
         "startChar": 7,
