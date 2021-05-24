@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8143e5b7_feb1f921",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T11:41:27Z",
+      "side": 1,
+      "message": "the way of doing this is to propagate in response_file_contents in gn/BUILD.gn\nlike PERFETTO_LOCAL_SYMBOLIZER\u003d$perfetto_local_symbolizer and all the others.\nSee what I did recently in aosp/1714370 (you reviewed it even:P)\nPassing defines on the cmdline is too fragile because it breaks in headers build by translation units that don\u0027t inherit this.\nPlz use the same pattern we used elsewhere as gen_buildflags is way more robust.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 3
+      },
+      "revId": "780d4bea16b796211e1f9ba061e0cbeb8735bc0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
