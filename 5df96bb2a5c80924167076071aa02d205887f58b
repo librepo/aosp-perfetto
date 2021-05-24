@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "5df96bb2a5c80924167076071aa02d205887f58b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd97abfd_42eb1a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-24T14:30:22Z",
+      "side": 1,
+      "message": "Few requests/questions:\n1. Can we add this to the changelog so that people are aware when they update that they need to account for this?\n2. Can we add a comment on the sched table to mention that the current behaviour and the behjaviour post CL\n3. We should send out an email to perfetto-dev telling people about this change so that AGI etc are nt blindsided by this change.\n4. There is some code in thread_state_generator which can be removed post this change?\n5. Will the UI correctly handle -1 slices in the sched table?",
+      "revId": "5df96bb2a5c80924167076071aa02d205887f58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab95436_dd57e3b3",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-24T14:30:22Z",
+      "side": 1,
+      "message": "Here and below: I\u0027d use sched rather than sched_slice - it\u0027s what we use in all our docs and will minimize confusion if someone looks at this.",
+      "range": {
+        "startLine": 149,
+        "startChar": 37,
+        "endLine": 149,
+        "endChar": 48
+      },
+      "revId": "5df96bb2a5c80924167076071aa02d205887f58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
