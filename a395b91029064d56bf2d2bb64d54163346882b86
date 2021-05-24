@@ -87,6 +87,24 @@
       "parentUuid": "3bcfac4b_f5b7f40f",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40dca89_5c1547b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096171
+      },
+      "writtenOn": "2021-05-24T17:37:47Z",
+      "side": 1,
+      "message": "Yeah, the bool is not needed for my use case.  I just call `TRACE_EVENT_CATEGORY_ENABLED` on all categories on any state change.\n\nOnTeardown sounds good.  I had PostStop at first actually.  But can you help me understand better what states are used to decide if an event is recorded?  For example, from the test, three calls are made in OnSetup observer\n\n - EXPECT_TRUE(perfetto::TrackEvent::IsEnabled());\n   - this uses DataSourceStaticState::valid_instances\n - EXPECT_TRUE(TRACE_EVENT_CATEGORY_ENABLED(\"foo\"));\n   - this uses TrackEventCategoryRegistry::state_storage_\n - TRACE_EVENT_INSTANT(\"foo\", \"OnSetup\");\n   - this uses ???\n\nI would hope that I could claim \"EXPECT_FALSE(perfetto::TrackEvent::IsEnabled());\" in onTeardown, but that would fail if onTeardown was made from DisableTracing.",
+      "parentUuid": "373ad309_2258b6b1",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
