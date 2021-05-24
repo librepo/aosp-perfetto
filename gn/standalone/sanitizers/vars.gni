@@ -48,7 +48,8 @@ declare_args() {
 
 declare_args() {
   using_sanitizer =
-      is_asan || is_lsan || is_tsan || is_msan || is_ubsan || use_libfuzzer
+      (is_asan || is_lsan || is_tsan || is_msan || is_ubsan || use_libfuzzer) &&
+      (!is_cross_compiling || current_toolchain != host_toolchain)
 }
 
 assert(!using_sanitizer || is_clang || is_system_compiler,
