@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d75b2c_d0e18116",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T10:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c98327_c3cb904c",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 63
+      },
+      "revId": "b343be9ee230369c8694c4eee0f7dec32e1baff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0afd78fe_a5ddbac4",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "I don\u0027t think we want to require that all debug builds have the debug crash reporter compiled in.\n\nIn fact, we even have a gn flag to separately change this: enable_perfetto_stderr_crash_dump",
       "parentUuid": "0afd78fe_a5ddbac4",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "b343be9ee230369c8694c4eee0f7dec32e1baff0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7a9d44_86adaba6",
+        "filename": "src/profiling/memory/client_api_factory_standalone.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T10:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9e5c44_b6dd45d2",
       "range": {
         "startLine": 114,
         "startChar": 0,
