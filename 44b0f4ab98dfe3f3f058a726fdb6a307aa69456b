@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "44b0f4ab98dfe3f3f058a726fdb6a307aa69456b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4efb34_68693013",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T09:30:22Z",
+      "side": 1,
+      "message": "nit:  maybe driveby fix this too",
+      "range": {
+        "startLine": 494,
+        "startChar": 22,
+        "endLine": 494,
+        "endChar": 28
+      },
+      "revId": "44b0f4ab98dfe3f3f058a726fdb6a307aa69456b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
