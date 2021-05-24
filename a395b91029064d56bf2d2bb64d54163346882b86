@@ -105,6 +105,24 @@
       "parentUuid": "373ad309_2258b6b1",
       "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a3bb33_03b27e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-24T17:46:19Z",
+      "side": 1,
+      "message": "TRACE_EVENT_INSTANT uses the same state as TRACE_EVENT_CATEGORY_ENABLED, so the two shuold be equivalent. You\u0027re right that TrackEvent::IsEnabled() would still return true at that point. For consistency we might want to call OnTeardown from TracingMuxerImpl::StopDataSource_AsyncEnd().\n\nPrimiano, any thoughts on adding a new DataSource::OnTeardown() event for this?",
+      "parentUuid": "f40dca89_5c1547b2",
+      "revId": "a395b91029064d56bf2d2bb64d54163346882b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
