@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2533b78c_4f9192cc",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681e7552_97ff74c1",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ab6c91_12a73766",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-18T09:23:06Z",
       "side": 1,
       "message": "unneeded include (probably a leftover from your previous patchset)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26dcb74_911b1695",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ab6c91_12a73766",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d387a4d1_8b9c684f",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e3785f_3fcbb3ac",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09492e2_26a3fd5f",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-18T09:23:06Z",
       "side": 1,
       "message": "naming nit: \"hash_size\"? \n(TBH not a big deal here because the declaration is very close to the place where it\u0027s used, but I am more forcing the discussion)\n\nThe problem with upper_bound is just reflects what you are doing here rather than giving a clue on what this is (upper bound... of what?)\ne.g. it\u0027s the same issue I have with calling a variable \"sum\" (bad) vs \"num_pidgeons\" (way better)",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72af1b35_076a519e",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09492e2_26a3fd5f",
       "range": {
         "startLine": 101,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca071f1c_e578e435",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4afc32_1f9f004a",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 32
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e0b3bf4_c2611995",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-18T09:23:06Z",
       "side": 1,
       "message": "same here, not a huge fan of extra declarations if they are used only in one place.\nMy main exceptions to this rule is if:\n1. They turn a long statement that would wrap around 80cols into 2 shorter statements that fit 80 cols.\n\n2. They make the code easier to read and reason about because the variable name gives more of a clue of what the argument is (some sort of live comment)",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 31
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0943433_3080cac2",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0b3bf4_c2611995",
       "range": {
         "startLine": 108,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce97314_8ce3d864",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95552d26_7e89019a",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 74
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5bdda85_f5c1127d",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-05-18T09:23:06Z",
       "side": 1,
       "message": "Minor nit, private member variables (unless it\u0027s a struct) should be followed by an underscore. \nSee https://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 45,
+        "startChar": 37,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "bf74d95c3be8a14c537c602a58e80f2741ca7e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9dbd662_9d189b21",
+        "filename": "src/trace_processor/trace_processor_storage_impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T13:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bdda85_f5c1127d",
       "range": {
         "startLine": 45,
         "startChar": 37,
