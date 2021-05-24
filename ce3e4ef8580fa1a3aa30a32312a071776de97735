@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand why that memory addressing error appeared. It looks like you can access a pointer after erasing: https://godbolt.org/z/K39qxbdPc .",
       "revId": "ce3e4ef8580fa1a3aa30a32312a071776de97735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f70e305d_99c54791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-05-24T09:46:06Z",
+      "side": 1,
+      "message": "an iterator, not a pointer",
+      "parentUuid": "3cdbd993_e817dc6a",
+      "revId": "ce3e4ef8580fa1a3aa30a32312a071776de97735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
