@@ -16,6 +16,24 @@
       "message": "LG. Maybe we should force is_cross_compiling on some (all?) our CI bots, so if we regress this (e.g. plumbing some direct dependency on is_asan) we spot it early?",
       "revId": "e0e3b31fa10cd54c14bc41d11ef87d2e3a1e3133",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7091b07a_8540b180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-24T17:37:15Z",
+      "side": 1,
+      "message": "We have an ASAN cross-compilation bot, the x86 (not 64) ASAN build.",
+      "parentUuid": "2c65ebdc_f1b503ec",
+      "revId": "e0e3b31fa10cd54c14bc41d11ef87d2e3a1e3133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
