@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82472ef_ab3c549e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-05-24T22:19:05Z",
+      "side": 1,
+      "message": "PTAL — I believe that this should fix MSVC compilation. \nI don\u0027t have access to a Windows machine to check this, but I\u0027m fairly confident in the fix (and it continues to work on Linux, which is a good sign!)",
+      "revId": "bcd253f8498f689930949dab989bf4f9bb835ee2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
