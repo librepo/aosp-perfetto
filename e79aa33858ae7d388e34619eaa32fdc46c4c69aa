@@ -16,6 +16,103 @@
       "message": "PTAL",
       "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84780262_d8d7e75e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T16:17:17Z",
+      "side": 1,
+      "message": "nice, some minor comments but LG overall",
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1bdbda0_d336086a",
+        "filename": "buildtools/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T16:17:17Z",
+      "side": 1,
+      "message": "either one or the other? the \u0026\u0026 makes little sense to me\n\n\nusing_sanitizer is defined as:\nis_asan || is_lsan || is_tsan || is_msan || is_ubsan || use_libfuzzer \n\nso either you say: I want this in all sanitizer configs, and drop the is_asan ....\nor  you say:\nI want this only in asan/msan/tsan, but then it\u0027s fine as it was, because using_sanitizer is necessarily true when one of its OR-ed components are true.",
+      "range": {
+        "startLine": 727,
+        "startChar": 35,
+        "endLine": 728,
+        "endChar": 39
+      },
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2a6e8c_d3e9418b",
+        "filename": "gn/standalone/BUILDCONFIG.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T16:17:17Z",
+      "side": 1,
+      "message": "add a comment saying: the ossfuzz sanitizer overrides this to true. In that config the host/target cpu and arch are identical, but we want to build only the targets with the sanitizer/fuzzer flags",
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842ff474_01a5c420",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T16:17:17Z",
+      "side": 1,
+      "message": "add a comment saying something like\n\n#don\u0027t build host artifacts with sanitizers/fuzzers, only target toolchain",
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11580ac4_417a1c32",
+        "filename": "gn/standalone/sanitizers/vars.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-24T16:17:17Z",
+      "side": 1,
+      "message": "I think that you can achieve the same if you do:\n\ncurrent_toolchain \u003d\u003d default_toolchain (so you can avoid the !is_cross_compiling)",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "e79aa33858ae7d388e34619eaa32fdc46c4c69aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
