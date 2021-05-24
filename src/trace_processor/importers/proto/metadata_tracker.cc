@@ -55,6 +55,17 @@ MetadataId MetadataTracker::SetMetadata(metadata::KeyId key, Variadic value) {
   return id_and_row.id;
 }
 
+bool MetadataTracker::HasMetadata(metadata::KeyId key) {
+  PERFETTO_CHECK(metadata::kKeyTypes[key] == metadata::KeyType::kSingle);
+
+  auto* metadata_table = context_->storage->mutable_metadata_table();
+  uint32_t key_idx = static_cast<uint32_t>(key);
+  base::Optional<uint32_t> opt_row =
+      metadata_table->name().IndexOf(metadata::kNames[key_idx]);
+
+  return opt_row != base::nullopt;
+}
+
 SqlValue MetadataTracker::GetMetadataForTesting(metadata::KeyId key) {
   // KeyType::kMulti not yet supported by this method:
   PERFETTO_CHECK(metadata::kKeyTypes[key] == metadata::KeyType::kSingle);

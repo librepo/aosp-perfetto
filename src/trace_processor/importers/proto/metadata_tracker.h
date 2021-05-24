@@ -45,6 +45,9 @@ class MetadataTracker {
   // Returns the id of the new entry.
   MetadataId SetDynamicMetadata(StringId key, Variadic value);
 
+  // Checks if the metadata field exists
+  bool HasMetadata(metadata::KeyId key);
+
   // Reads back a set metadata value.
   // For use in tests only.
   SqlValue GetMetadataForTesting(metadata::KeyId key);
