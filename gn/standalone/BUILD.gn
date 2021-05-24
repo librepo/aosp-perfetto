@@ -311,6 +311,9 @@ config("default") {
       libs += [ "android_support" ]
     }
   }
+  if (enable_perfetto_stderr_crash_dump) {
+    defines = [ "PERFETTO_ENABLE_STDERR_CRASH_DUMP" ]
+  }
 }
 
 config("debug_symbols") {
