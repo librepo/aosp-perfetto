@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c521f90_bed88bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T11:32:55Z",
+      "side": 1,
+      "message": "I completely agree. We should let half broken configs go through.",
+      "range": {
+        "startLine": 15,
+        "startChar": 64,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951109e7_6dc65f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T11:32:55Z",
+      "side": 1,
+      "message": "LG with small comments. thanks!",
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7384478e_53b34934",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T11:32:55Z",
+      "side": 1,
+      "message": "needs rebase after I did the same in aosp/1716716",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef83ee3_9bd4d244",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T11:32:55Z",
+      "side": 1,
+      "message": "since you are here you can add a \"%s\" with cfg_data_source.name().c_str() ?",
+      "range": {
+        "startLine": 658,
+        "startChar": 22,
+        "endLine": 658,
+        "endChar": 23
+      },
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
