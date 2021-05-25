@@ -86,11 +86,13 @@ TEST(HeapprofdConfigToClientConfigurationTest, Smoke) {
   HeapprofdConfig cfg;
   cfg.add_heaps("foo");
   cfg.set_sampling_interval_bytes(4096);
+  cfg.set_max_callstack_size_bytes(1024u);
   ClientConfiguration cli_config;
   ASSERT_TRUE(HeapprofdConfigToClientConfiguration(cfg, &cli_config));
   EXPECT_EQ(cli_config.num_heaps, 1u);
   EXPECT_STREQ(cli_config.heaps[0].name, "foo");
   EXPECT_EQ(cli_config.heaps[0].interval, 4096u);
+  EXPECT_EQ(cli_config.max_callstack_size_bytes, 1024u);
 }
 
 TEST(HeapprofdConfigToClientConfigurationTest, DefaultHeap) {

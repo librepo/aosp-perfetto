@@ -571,7 +571,7 @@ message ProcessStatsConfig {
 // Begin of protos/perfetto/config/profiling/heapprofd_config.proto
 
 // Configuration for go/heapprofd.
-// Next id: 27
+// Next id: 29
 message HeapprofdConfig {
   message ContinuousDumpConfig {
     // ms to wait before first dump.
@@ -731,6 +731,9 @@ message HeapprofdConfig {
   // self_allocated and self_freed to not be set.
   // Introduced in Android 11.
   optional bool dump_at_max = 13;
+
+  // Truncate callstacks of samples if they are larger than this size.
+  optional uint64 max_callstack_size_bytes = 28;
 
   // FEATURE FLAGS. THERE BE DRAGONS.
 

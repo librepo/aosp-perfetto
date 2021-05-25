@@ -146,6 +146,8 @@ bool HeapprofdConfigToClientConfiguration(
       heapprofd_config.adaptive_sampling_shmem_threshold();
   cli_config->adaptive_sampling_max_sampling_interval_bytes =
       heapprofd_config.adaptive_sampling_max_sampling_interval_bytes();
+  cli_config->max_callstack_size_bytes =
+      heapprofd_config.max_callstack_size_bytes();
   size_t n = 0;
   const std::vector<std::string>& exclude_heaps = heapprofd_config.exclude_heaps();
   // heaps[i] and heaps_interval[i] represent that the heap named in heaps[i]

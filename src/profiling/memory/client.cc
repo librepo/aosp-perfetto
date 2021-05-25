@@ -375,6 +375,10 @@ bool Client::RecordMalloc(uint32_t heap_id,
     return false;
   }
   uint64_t stack_size = static_cast<uint64_t>(stackend - stackptr);
+  if (client_config_.max_callstack_size_bytes &&
+      stack_size > client_config_.max_callstack_size_bytes) {
+    stack_size = client_config_.max_callstack_size_bytes;
+  }
   metadata.sample_size = sample_size;
   metadata.alloc_size = alloc_size;
   metadata.alloc_address = alloc_address;
