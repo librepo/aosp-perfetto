@@ -5,7 +5,8 @@ Unreleased:
     * Added tracebox, a monolithic binary to capture traces with one command
       on Linux and older versions of Android (tested on Android Oreo).
   Trace Processor:
-    *
+    * Added warning dialog when trying to use a trace_processor_shell --httpd
+      which is too old.
   UI:
     *
   SDK:
