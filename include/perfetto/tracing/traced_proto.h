@@ -119,66 +119,70 @@ struct TypedProtoWriter {
                     RepetitionType::kRepeatedPacked,
                 "writing packed fields isn't supported yet");
 
- public:
-  // Implementation note: typename Check=void is used to ensure that SFINAE
-  // kicks in and the methods which do not match FieldMetadata do not fail
-  // to compile. std::is_same<Check,void> prevents early evaluation of the
-  // first enable_if_t argument.
+  template <bool is_message, RepetitionType repetition_type>
+  struct Writer;
 
   // Simple non-repeated field.
-  template <typename Proto, typename ValueType, typename Check = void>
-  static typename base::enable_if_t<
-      FieldMetadata::kProtoFieldType != ProtoSchemaType::kMessage &&
-      FieldMetadata::kRepetitionType == RepetitionType::kNotRepeated &&
-      std::is_same<Check, void>::value>
-  Write(TracedProto<Proto> context, ValueType&& value) {
-    protozero::internal::FieldWriter<FieldMetadata::kProtoFieldType>::Append(
-        *context.message(), FieldMetadata::kFieldId, value);
-  }
+  template <>
+  struct Writer<false, RepetitionType::kNotRepeated> {
+    template <typename Proto, typename ValueType>
+    static void Write(TracedProto<Proto> context, ValueType&& value) {
+      protozero::internal::FieldWriter<FieldMetadata::kProtoFieldType>::Append(
+          *context.message(), FieldMetadata::kFieldId, value);
+    }
+  };
 
   // Simple repeated non-packed field.
-  template <typename Proto, typename ValueType, typename Check = void>
-  static typename base::enable_if_t<
-      FieldMetadata::kProtoFieldType != ProtoSchemaType::kMessage &&
-      FieldMetadata::kRepetitionType == RepetitionType::kRepeatedNotPacked &&
-      std::is_same<Check, void>::value>
-  Write(TracedProto<Proto> context, ValueType&& value) {
-    for (auto&& item : value) {
-      protozero::internal::FieldWriter<FieldMetadata::kProtoFieldType>::Append(
-          *context.message(), FieldMetadata::kFieldId, item);
+  template <>
+  struct Writer<false, RepetitionType::kRepeatedNotPacked> {
+    template <typename Proto, typename ValueType>
+    static void Write(TracedProto<Proto> context, ValueType&& value) {
+      for (auto&& item : value) {
+        protozero::internal::FieldWriter<
+            FieldMetadata::kProtoFieldType>::Append(*context.message(),
+                                                    FieldMetadata::kFieldId,
+                                                    item);
+      }
     }
-  }
-
-  // Nested non-repeated field.
-  template <typename Proto, typename ValueType, typename Check = void>
-  static typename base::enable_if_t<
-      FieldMetadata::kProtoFieldType == ProtoSchemaType::kMessage &&
-      FieldMetadata::kRepetitionType == RepetitionType::kNotRepeated &&
-      std::is_same<Check, void>::value>
-  Write(TracedProto<Proto> context, ValueType&& value) {
-    // TODO(altimin): support TraceFormatTraits here.
-    value.WriteIntoTrace(
-        context.context().Wrap(context.message()
-                                   ->template BeginNestedMessage<
-                                       typename FieldMetadata::cpp_field_type>(
-                                       FieldMetadata::kFieldId)));
-  }
+  };
 
   // Nested repeated non-packed field.
-  template <typename Proto, typename ValueType, typename Check = void>
-  static typename base::enable_if_t<
-      FieldMetadata::kProtoFieldType == ProtoSchemaType::kMessage &&
-      FieldMetadata::kRepetitionType == RepetitionType::kRepeatedNotPacked &&
-      std::is_same<Check, void>::value>
-  Write(TracedProto<Proto> context, ValueType&& value) {
-    // TODO(altimin): support TraceFormatTraits here.
-    for (auto&& item : value) {
-      item.WriteIntoTrace(context.context().Wrap(
+  template <>
+  struct Writer<true, RepetitionType::kNotRepeated> {
+    template <typename Proto, typename ValueType>
+    static void Write(TracedProto<Proto> context, ValueType&& value) {
+      // TODO(altimin): support TraceFormatTraits here.
+      value.WriteIntoTrace(context.context().Wrap(
           context.message()
               ->template BeginNestedMessage<
                   typename FieldMetadata::cpp_field_type>(
                   FieldMetadata::kFieldId)));
     }
+  };
+
+  // Nested repeated non-packed field.
+  template <>
+  struct Writer<true, RepetitionType::kRepeatedNotPacked> {
+    template <typename Proto, typename ValueType>
+    static void Write(TracedProto<Proto> context, ValueType&& value) {
+      // TODO(altimin): support TraceFormatTraits here.
+      for (auto&& item : value) {
+        item.WriteIntoTrace(context.context().Wrap(
+            context.message()
+                ->template BeginNestedMessage<
+                    typename FieldMetadata::cpp_field_type>(
+                    FieldMetadata::kFieldId)));
+      }
+    }
+  };
+
+ public:
+  template <typename Proto, typename ValueType>
+  static void Write(TracedProto<Proto> context, ValueType&& value) {
+    Writer<FieldMetadata::kProtoFieldType == ProtoSchemaType::kMessage,
+           FieldMetadata::kRepetitionType>::Write(std::move(context),
+                                                  std::forward<ValueType>(
+                                                      value));
   }
 };
 
