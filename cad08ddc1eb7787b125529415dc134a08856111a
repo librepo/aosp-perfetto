@@ -16,6 +16,138 @@
       "message": "Made a prototype for varying timestamps only in TimeAxisPanel. This can be extended to multiple strategies which factor out the timestamp rendering code from components.\n\nPlease give your feedback. I\u0027ll incorporate this into the design doc for the entire feature.",
       "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833a8017_ab2fc34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "nice start :) lets chat about it on the doc you have for this?",
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cdc5a42_7424ef3c",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "Did you want to report this for some specific reason? I think we need to file a ticket when we add something here.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cd1894_293e16de",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "_timeStrategy?",
+      "range": {
+        "startLine": 492,
+        "startChar": 11,
+        "endLine": 492,
+        "endChar": 19
+      },
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d231bcdd_174404fe",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "It would be nice if we could pass the start time here to minimize the amount the new code depends on globals. Of course that would mean we have to work out how to reset it at the right moments.",
+      "range": {
+        "startLine": 513,
+        "startChar": 19,
+        "endLine": 513,
+        "endChar": 42
+      },
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c48d79d_9bd21fc4",
+        "filename": "ui/src/frontend/time/absolute_formatted_strategy.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "Might be nice to avoid handing the actual rendering here if possible. Especially as I\u0027m not sure we\u0027ll ever do anything but `fillText()`. That way we can split the concerns. One part can handle just the conversion from number -\u003e string and another the actual rendering of the string (which will sometimes be via canvas and sometimes by dom element).\n\nThis will also make it easier to test these format classes.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe294ab3_1999c3ae",
+        "filename": "ui/src/frontend/time/time_strategy.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-05-25T11:39:46Z",
+      "side": 1,
+      "message": "We end up with quite a lot of small files putting all the subclasses in their own file. It might be more readable to put them in one file.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "cad08ddc1eb7787b125529415dc134a08856111a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
