@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8528befb_77fa886c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T12:02:29Z",
+      "side": 1,
+      "message": "Verified that PS2 builds on MSVC.\nALso plz remove the TODO(primiano/altimin) in the GN files\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/tracing/BUILD.gn;l\u003d163?q\u003dTODO%5C(primiano%2Faltimin\u0026sq\u003d\n\nI tested that it builds with that removed.\n\n+1 from my side Now get a review from somebody who understands those templates.",
+      "revId": "8c28e8580ca9b59cd7624a96b5557a9fc2653333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
