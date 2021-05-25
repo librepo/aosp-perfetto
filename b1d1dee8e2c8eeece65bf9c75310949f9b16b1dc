@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4108a2d0_7e6a34b0",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-25T12:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7384478e_53b34934",
+      "range": {
+        "startLine": 71,
+        "startChar": 38,
+        "endLine": 71,
+        "endChar": 40
+      },
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aef83ee3_9bd4d244",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-05-25T11:32:55Z",
       "side": 1,
       "message": "since you are here you can add a \"%s\" with cfg_data_source.name().c_str() ?",
+      "range": {
+        "startLine": 658,
+        "startChar": 22,
+        "endLine": 658,
+        "endChar": 23
+      },
+      "revId": "b1d1dee8e2c8eeece65bf9c75310949f9b16b1dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a2259f_e16b5cab",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-25T12:49:34Z",
+      "side": 1,
+      "message": "I thought it to be unnecessary given that we report just the first offender, and searching by target_buffer should be straightforward.\n\nBut sure, done.",
+      "parentUuid": "aef83ee3_9bd4d244",
       "range": {
         "startLine": 658,
         "startChar": 22,
