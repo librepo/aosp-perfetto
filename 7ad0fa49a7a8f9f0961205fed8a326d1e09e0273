@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985de3ff_107661c8",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T15:10:24Z",
+      "side": 1,
+      "message": "expanded. it\u0027s because this is an (implicit) method like any other in reality (to re-load a new trace)",
+      "parentUuid": "ea661c3d_2a3d38b4",
+      "range": {
+        "startLine": 102,
+        "startChar": 51,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "038e1f91_3a94eea3",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb4c027_92365f89",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T15:10:24Z",
+      "side": 1,
+      "message": "Oh good point. Funny thing: it was exported both in REST and Wasm bridge, but neither the UI nor the python API seem to use it.\nAnyhow, added as it seem it might be useful .",
+      "parentUuid": "038e1f91_3a94eea3",
+      "range": {
+        "startLine": 490,
+        "startChar": 26,
+        "endLine": 490,
+        "endChar": 46
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f009dea_fb669504",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-21T14:14:50Z",
       "side": 1,
       "message": "Will a function pointer be enough or will we need an std::function here? I can\u0027t see how a client would manage with just a function ptr given there\u0027s no context passed from the caller to this function",
+      "range": {
+        "startLine": 85,
+        "startChar": 59,
+        "endLine": 86,
+        "endChar": 79
+      },
+      "revId": "7ad0fa49a7a8f9f0961205fed8a326d1e09e0273",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db0f63d_4c5fd571",
+        "filename": "src/trace_processor/rpc/rpc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T15:10:24Z",
+      "side": 1,
+      "message": "a fptr seems fine, mainly because the pipe is single-client only in any case:\n1. For Wasm, we just write into a fixed memoory location and postMessage (no context)\n2. For httpd, see httpd.cc (I forgot to add in the previous PS): we lookup the active client and reply to that. \n\nFor 2 there are really no alternatives, a std::function won\u0027t help too much:\n- The httpd is single threaded and can only serve a request per time, so there is no ambiguity.\n- Even if it could handle multiple reqs in parallel, it would be too ambiguous: the pipe is a single byte stream, if two client are simultaneoously connected to that, and we need to send a message, there is not way to tell which.\n\nNote: this is *not* ruling out concurrent queries in future. But even if we do that, the this command channel remains still *one* byte pipe. What will happen there is that we will still read commands in sequence, run them in parallel, and reply in somoe sequence, possibly out-of-order depending on the completion order (which means, when we do that, we\u0027ll have to attach some uuid to each query).\n\nThe only case where a std::functiono is needed is if we ever have \u003e 1 instance of this RPC class, which means \u003e1 instance of trace proocessor loaded in the same process, and hence serving on N different ports (but that\u0027s not in the plans)",
+      "parentUuid": "3f009dea_fb669504",
       "range": {
         "startLine": 85,
         "startChar": 59,
