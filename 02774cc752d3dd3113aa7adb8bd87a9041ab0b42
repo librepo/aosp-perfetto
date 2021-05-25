@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1a9448_5de5e3d1",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T19:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a41a0df0_ae490a38",
+      "range": {
+        "startLine": 64,
+        "startChar": 52,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "02774cc752d3dd3113aa7adb8bd87a9041ab0b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff086a0b_95b39ea0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-22T14:38:10Z",
       "side": 1,
       "message": "This hands out views on the underlying array buffer which can be invalidated when we do the shuffling in Append. I guess the idea is that users must make their own copy before they call Append if they want to hang on to the data (which makes perfect sense). However I remember from https://b.corp.google.com/issues/170256902#comment21 that there is one potential edge case when this is combined with protobufjs. When protobufjs decodes \u0027bytes\u0027 fields it *also* only takes a view of the underlying array. This can lead to unexpected results. For example if you do something like this:\n\n  let foos \u003d [];\n\n  const buf \u003d new ProtoRingBuffer();\n  for (...) {\n    buf.Append(myBytes);\n    for (...) {\n       const msg \u003d buf.ReadMessge();\n       const foo \u003d Foo.decode(msg);\n       foos.push(foo);\n    } \n  }\n\n  // This may be invalidated:\n  console.log(foos[0].myByteField)\n\nIt seems like everything should be fine since we don\u0027t use |msg| past the next call to Append but since |foo| also takes a view (via msg) of the underlying array we can run into some subtle issues. (I didn\u0027t actually test this but I think that\u0027s how it would work out).\n\nNot sure what the best option is for this, I didn\u0027t look at the other patches above this to see how exactly this is integrated with protobufjs  yet",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 144,
+        "endChar": 24
+      },
+      "revId": "02774cc752d3dd3113aa7adb8bd87a9041ab0b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ff4e14_d8228e09",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T19:31:22Z",
+      "side": 1,
+      "message": "my original plan was to carefully keep this problem into account downstream where this is used. but by thinking twice it\u0027s more reliable to do it here and remove the copy downstream. the number of copies in total doesn\u0027t change but this stays less error-prone.\nwell spotted. Done.",
+      "parentUuid": "ff086a0b_95b39ea0",
       "range": {
         "startLine": 144,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9289a72_f8a68132",
+        "filename": "ui/src/common/proto_ring_buffer_unittest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T19:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9751445b_8ea5cdee",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "02774cc752d3dd3113aa7adb8bd87a9041ab0b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0bfdc66_15301cd7",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-22T14:38:10Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "02774cc752d3dd3113aa7adb8bd87a9041ab0b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642d9da0_239e4293",
+        "filename": "ui/src/common/proto_ring_buffer_unittest.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-25T19:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bfdc66_15301cd7",
       "range": {
         "startLine": 39,
         "startChar": 25,
