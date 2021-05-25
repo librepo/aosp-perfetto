@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88ad1cc0_5fa4d053",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-25T16:55:21Z",
+      "side": 1,
+      "message": "Fair enough -- maybe a TODO then?",
+      "parentUuid": "d74ea445_9b561c65",
+      "range": {
+        "startLine": 122,
+        "startChar": 43,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "e3cbd0598f03b5a1a70ebd82921a4b2c581a495c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569262a4_3943f6fd",
         "filename": "include/perfetto/tracing/traced_value.h",
         "patchSetId": 1
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "Yep — I\u0027ve also removed it from the public interface of TracedProto in r.android.com/1699225. \n\nWe might want to expose specific interface for interning in the future, but it would probably need to wait until non-client-lib path is gone.",
       "parentUuid": "569262a4_3943f6fd",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 36
+      },
+      "revId": "e3cbd0598f03b5a1a70ebd82921a4b2c581a495c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681f3ac4_cffafb92",
+        "filename": "include/perfetto/tracing/traced_value.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-05-25T16:55:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6bad1ef3_29b7810d",
       "range": {
         "startLine": 192,
         "startChar": 22,
