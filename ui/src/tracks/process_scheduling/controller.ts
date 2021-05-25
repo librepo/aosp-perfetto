@@ -14,7 +14,7 @@
 
 import {assertTrue} from '../../base/logging';
 import {RawQueryResult} from '../../common/protos';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {NUM, singleRow, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -46,16 +46,12 @@ class ProcessSchedulingTrackController extends TrackController<Config, Data> {
     this.maxCpu = Math.max(...cpus) + 1;
 
     const result = await this.query(`
-      select max(dur), count(1)
+      select max(dur) as maxDur, count(1) as rowCount
       from ${this.tableName('process_sched')}
     `);
-    this.maxDurNs = result.columns[0].longValues![0];
-
-    const rowCount = result.columns[1].longValues![0];
-    const bucketNs = this.cachedBucketSizeNs(rowCount);
-    if (bucketNs === undefined) {
-      return;
-    }
+    const row = assertExists(singleRow({maxDur: NUM, rowCount: NUM}, result));
+    this.maxDurNs = row.maxDur;
+    const bucketNs = this.cachedBucketSizeNs(row.rowCount);
     await this.query(`
       create table ${this.tableName('process_sched_cached')} as
       select

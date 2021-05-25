@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../../base/logging';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {NUM, singleRow, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -40,17 +40,13 @@ class CpuSliceTrackController extends TrackController<Config, Data> {
       where cpu = ${this.config.cpu} and utid != 0
     `);
 
-    const rawResult = await this.query(`
-      select max(dur), count(1)
+    const result = await this.query(`
+      select max(dur) as maxDur, count(1) as rowCount
       from ${this.tableName('sched')}
     `);
-    this.maxDurNs = rawResult.columns[0].longValues![0];
-
-    const rowCount = rawResult.columns[1].longValues![0];
-    const bucketNs = this.cachedBucketSizeNs(rowCount);
-    if (bucketNs === undefined) {
-      return;
-    }
+    const row = assertExists(singleRow({maxDur: NUM, rowCount: NUM}, result));
+    this.maxDurNs = row.maxDur;
+    const bucketNs = this.cachedBucketSizeNs(row.rowCount);
     await this.query(`
       create table ${this.tableName('sched_cached')} as
       select

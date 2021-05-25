@@ -12,7 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
+import {assertExists} from '../../base/logging';
+import {
+  iter,
+  NUM,
+  singleRow,
+  slowlyCountRows
+} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -76,12 +82,11 @@ class CounterTrackController extends TrackController<Config, Data> {
           select
             max(
               iif(dur != -1, dur, (select end_ts from trace_bounds) - ts)
-            )
+            ) as maxDur
           from ${this.tableName('counter_view')}
       `);
-      if (slowlyCountRows(maxDurResult) === 1) {
-        this.maxDurNs = maxDurResult.columns[0].longValues![0];
-      }
+      const row = assertExists({maxDur: NUM}, singleRow(maxDurResult));
+      this.maxDurNs = row.maxDur;
 
       const result = await this.query(`
         select
