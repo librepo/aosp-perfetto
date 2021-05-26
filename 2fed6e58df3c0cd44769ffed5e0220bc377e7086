@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2085cfc_5efd650e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T14:47:08Z",
+      "side": 1,
+      "message": "does pandoc actually support MD or we are hacking up trying to retrofit onto md?\nIMHO a way cleaner approach is to:\n1. Have these in the actual man-page format\n2. generate md from that (And render it), a bit like we do for the sql tables",
+      "revId": "2fed6e58df3c0cd44769ffed5e0220bc377e7086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
