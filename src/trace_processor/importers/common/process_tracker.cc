@@ -24,6 +24,13 @@
 namespace perfetto {
 namespace trace_processor {
 
+ProcessTracker::NamespacedTid::NamespacedTid(uint32_t root_tid,
+                                             uint32_t child_tid,
+                                             uint64_t child_pidns_id)
+    : root_tid_(root_tid),
+      child_tid_(child_tid),
+      child_pidns_id_(child_pidns_id) {}
+
 ProcessTracker::ProcessTracker(TraceProcessorContext* context)
     : context_(context), args_tracker_(context) {
   // Reserve utid/upid 0. These are special as embedders (e.g. Perfetto UI)
@@ -206,6 +213,69 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   ResolvePendingAssociations(utid, *thread_table->upid()[utid]);
 
   return utid;
+}
+
+void ProcessTracker::UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid) {
+  printf("%s trusted_pid: %d, uuid: %llu\n", __PRETTY_FUNCTION__, trusted_pid,
+         static_cast<unsigned long long>(uuid));
+  track_trusted_pids_.emplace_back(trusted_pid, uuid);
+}
+void ProcessTracker::UpdateNamespacedTid(uint32_t root_tid,
+                                         uint32_t child_tid,
+                                         uint64_t child_pidns_id) {
+  namespaced_pids_.emplace_back(root_tid, child_tid, child_pidns_id);
+  printf("%s: root pid: %d, child pid: %d, child pid ns: %llu\n",
+         __PRETTY_FUNCTION__, root_tid, child_tid,
+         static_cast<unsigned long long>(child_pidns_id));
+}
+uint32_t ProcessTracker::GetTrustedPid(uint64_t uuid) {
+  auto it = find_if(
+      track_trusted_pids_.cbegin(), track_trusted_pids_.cend(),
+      [&](const std::pair<int, uint64_t>& e) { return e.second == uuid; });
+  if (it != track_trusted_pids_.cend())
+    return it->first;
+  return 0;
+}
+
+uint32_t ProcessTracker::GetRootTid(uint32_t root_tgid, uint32_t tid) {
+  auto it = std::find_if(namespaced_pids_.cbegin(), namespaced_pids_.cend(),
+                         [&](const ProcessTracker::NamespacedTid& element) {
+                           return element.root_tid() == root_tgid;
+                         });
+  if (it == namespaced_pids_.cend())
+    return tid;  // |tid| is in the root PID namespace.
+  auto child_pidns_id = it->child_pidns_id();
+  it = std::find_if(namespaced_pids_.cbegin(), namespaced_pids_.cend(),
+                    [&](const ProcessTracker::NamespacedTid& element) {
+                      return element.child_pidns_id() == child_pidns_id &&
+                             element.child_tid() == tid;
+                    });
+  if (it == namespaced_pids_.cend())
+    return tid;  // Failed to resolve.
+  return it->root_tid();
+}
+
+base::Optional<ProcessTracker::NamespacedTid> ProcessTracker::GetNamespacedPid(
+    uint32_t root_pid) {
+  auto it = std::find_if(namespaced_pids_.cbegin(), namespaced_pids_.cend(),
+                         [&](const ProcessTracker::NamespacedTid& element) {
+                           return element.root_tid() == root_pid;
+                         });
+  if (it != namespaced_pids_.cend())
+    return *it;
+  return base::nullopt;
+}
+
+uint32_t ProcessTracker::GetRootTid(uint32_t child_pid,
+                                    uint64_t child_pidns_id) {
+  auto it = std::find_if(namespaced_pids_.cbegin(), namespaced_pids_.cend(),
+                         [&](const ProcessTracker::NamespacedTid& element) {
+                           return element.child_tid() == child_pid &&
+                                  element.child_pidns_id() == child_pidns_id;
+                         });
+  if (it != namespaced_pids_.cend())
+    return it->root_tid();
+  return 0;  // TODO return a constant.
 }
 
 UniquePid ProcessTracker::StartNewProcess(base::Optional<int64_t> timestamp,
