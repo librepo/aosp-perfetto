@@ -510,6 +510,8 @@ class RowIteratorImpl implements RowIteratorBase {
     if (nextBatchIdx >= this.resultObj.batches.length) {
       return false;
     }
+
+    TODO('something broken here when I do a large search');  // DNS
     this.columnNames = this.resultObj.columnNames;
     this.numColumns = this.columnNames.length;
 
