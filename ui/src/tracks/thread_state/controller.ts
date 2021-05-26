@@ -12,11 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertFalse} from '../../base/logging';
+import {assertExists, assertFalse} from '../../base/logging';
 import {
   iter,
   NUM,
   NUM_NULL,
+  singleRow,
   slowlyCountRows,
   STR_NULL
 } from '../../common/query_iterator';
@@ -53,10 +54,10 @@ class ThreadStateTrackController extends TrackController<Config, Data> {
     `);
 
     const rawResult = await this.query(`
-      select max(dur)
+      select max(dur) as maxDur
       from ${this.tableName('thread_state')}
     `);
-    this.maxDurNs = rawResult.columns[0].longValues![0];
+    this.maxDurNs = assertExists(singleRow({maxDur: NUM}, rawResult)).maxDur;
   }
 
   async onBoundsChange(start: number, end: number, resolution: number):

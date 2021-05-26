@@ -12,9 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../../base/logging';
+import {assertExists, assertTrue} from '../../base/logging';
 import {RawQueryResult} from '../../common/protos';
-import {iter, NUM, slowlyCountRows} from '../../common/query_iterator';
+import {
+  iter,
+  NUM,
+  singleRow,
+  slowlyCountRows
+} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -42,13 +47,20 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
     this.maxDurNs = await this.queryMaxSourceDur();
 
     const result = await this.query(`
-      select max(ts), dur, count(1)
+      select max(ts) as maxTs, dur, count(1) as rowCount,
       from ${this.tableName('freq_idle')}
     `);
-    this.maxTsEndNs =
-        result.columns[0].longValues![0] + result.columns[1].longValues![0];
+    const row = assertExists(singleRow(
+        {
+          maxTs: NUM,
+          dur: NUM,
+          rowCount: NUM,
+        },
+        result));
 
-    const rowCount = result.columns[2].longValues![0];
+    this.maxTsEndNs = row.maxTs + row.dur;
+
+    const rowCount = row.rowCount;
     const bucketNs = this.cachedBucketSizeNs(rowCount);
     if (bucketNs === undefined) {
       return;
@@ -180,16 +192,17 @@ class CpuFreqTrackController extends TrackController<Config, Data> {
   }
 
   private async queryMaxSourceDur(): Promise<number> {
-    const maxDurFreqResult =
-        await this.query(`select max(dur) from ${this.tableName('freq')}`);
-    const maxFreqDurNs = maxDurFreqResult.columns[0].longValues![0];
+    const freq = await this.query(
+        `select max(dur) as dur from ${this.tableName('freq')}`);
+    const maxFreqDurNs = assertExists(singleRow({dur: NUM}, freq)).dur;
     if (this.config.idleTrackId === undefined) {
       return maxFreqDurNs;
     }
 
-    const maxDurIdleResult =
-        await this.query(`select max(dur) from ${this.tableName('idle')}`);
-    return Math.max(maxFreqDurNs, maxDurIdleResult.columns[0].longValues![0]);
+    const idle = await this.query(
+        `select max(dur) as dur from ${this.tableName('idle')}`);
+    const maxIdleDurNs = assertExists(singleRow({dur: NUM}, idle)).dur;
+    return Math.max(maxFreqDurNs, maxIdleDurNs);
   }
 
   private async createFreqIdleViews() {
