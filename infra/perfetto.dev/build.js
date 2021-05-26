@@ -184,7 +184,7 @@ function genSqlTableReference() {
 }
 
 function startServer() {
-  const port = 8082;
+  const port = 10000;
   console.log(`Starting HTTP server on http://localhost:${port}`)
   http.createServer(function(req, res) {
         console.debug(req.method, req.url);
