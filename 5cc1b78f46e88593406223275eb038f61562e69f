@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb803d3_a712c3e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T17:52:42Z",
+      "side": 1,
+      "message": "PTAL and sorry for the mess with the naming. I promise it will all go back to normal soon-ish.",
+      "revId": "5cc1b78f46e88593406223275eb038f61562e69f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
