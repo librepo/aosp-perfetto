@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {slowlyCountRows} from '../../common/query_iterator';
+import {assertExists} from '../../base/logging';
+import {NUM, singleRow, slowlyCountRows} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {
   TrackController,
@@ -41,11 +42,11 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     if (this.maxDurNs === 0) {
       const query = `
           SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
+            as maxDur
           FROM ${tableName} WHERE track_id = ${this.config.trackId}`;
       const rawResult = await this.query(query);
-      if (slowlyCountRows(rawResult) === 1) {
-        this.maxDurNs = rawResult.columns[0].longValues![0];
-      }
+      const row = assertExists(singleRow({maxDur: NUM}, rawResult));
+      this.maxDurNs = row.maxDur;
     }
 
     const query = `
