@@ -16,6 +16,24 @@
       "message": "does pandoc actually support MD or we are hacking up trying to retrofit onto md?\nIMHO a way cleaner approach is to:\n1. Have these in the actual man-page format\n2. generate md from that (And render it), a bit like we do for the sql tables",
       "revId": "2fed6e58df3c0cd44769ffed5e0220bc377e7086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d921fd1c_7ea29cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-05-26T14:48:40Z",
+      "side": 1,
+      "message": "What do you mean? pandoc does support markdown. Our markdown renderer does not support the definition lists, so I added a quick \u0026 dirty way to render that.",
+      "parentUuid": "a2085cfc_5efd650e",
+      "revId": "2fed6e58df3c0cd44769ffed5e0220bc377e7086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
