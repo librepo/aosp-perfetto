@@ -16,6 +16,69 @@
       "message": "ptal, thanks!",
       "revId": "cf2c7ee6ca126493c7d0827da9e8f5002d59b923",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfbdedc_556f4bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T13:11:44Z",
+      "side": 1,
+      "message": "two omissions, other than that LGTM",
+      "revId": "cf2c7ee6ca126493c7d0827da9e8f5002d59b923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4761d7d_69aa36ee",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T13:11:44Z",
+      "side": 1,
+      "message": "+ as rowCount",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "cf2c7ee6ca126493c7d0827da9e8f5002d59b923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93529aa1_9e9666d1",
+        "filename": "ui/src/tracks/cpu_freq/controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T13:11:44Z",
+      "side": 1,
+      "message": "+ \u0027as maxTs\u0027 ?",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "cf2c7ee6ca126493c7d0827da9e8f5002d59b923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
