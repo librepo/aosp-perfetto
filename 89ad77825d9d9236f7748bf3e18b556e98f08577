@@ -56,6 +56,30 @@
       },
       "revId": "89ad77825d9d9236f7748bf3e18b556e98f08577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf98bfd1_0af8d34d",
+        "filename": "src/trace_processor/rpc/wasm_bridge.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-26T13:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a17da10_212350b2",
+      "range": {
+        "startLine": 47,
+        "startChar": 31,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "89ad77825d9d9236f7748bf3e18b556e98f08577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
