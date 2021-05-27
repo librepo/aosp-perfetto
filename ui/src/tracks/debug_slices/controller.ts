@@ -12,9 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../../base/logging';
 import {Actions} from '../../common/actions';
-import {slowlyCountRows} from '../../common/query_iterator';
+import {NUM_NULL, STR_NULL} from '../../common/query_iterator';
 import {fromNs, toNs} from '../../common/time';
 import {globals} from '../../controller/globals';
 import {
@@ -28,28 +27,27 @@ class DebugSliceTrackController extends TrackController<Config, Data> {
   static readonly kind = DEBUG_SLICE_TRACK_KIND;
 
   async onReload() {
-    const rawResult = await this.query(`select max(depth) from debug_slices`);
-    const maxDepth = (slowlyCountRows(rawResult) === 0) ?
-        1 :
-        rawResult.columns[0].longValues![0];
+    const rawResult =
+        await this.queryV2(`select max(depth) as maxDepth from debug_slices`);
+    const row = rawResult.firstRow({maxDepth: NUM_NULL});
+    const maxDepth = row.maxDepth || 1;
     globals.dispatch(
         Actions.updateTrackConfig({id: this.trackId, config: {maxDepth}}));
   }
 
   async onBoundsChange(start: number, end: number, resolution: number):
       Promise<Data> {
-    const rawResult = await this.query(`select id, name, ts,
-        iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur),
+    const queryRes = await this.queryV2(`select id, name, ts,
+        iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur) as dur,
         depth from debug_slices where
         (ts + dur) >= ${toNs(start)} and ts <= ${toNs(end)}`);
+    const numRows = queryRes.numRows();
 
-    assertTrue(rawResult.columns.length === 5);
-    const [idCol, nameCol, tsCol, durCol, depthCol] = rawResult.columns;
-    const idValues = idCol.longValues! || idCol.doubleValues!;
-    const tsValues = tsCol.longValues! || tsCol.doubleValues!;
-    const durValues = durCol.longValues! || durCol.doubleValues!;
 
-    const numRows = slowlyCountRows(rawResult);
+    // const [idCol, nameCol, tsCol, durCol, depthCol] = rawResult.columns;
+    // const idValues =  idCol.longValues! || idCol.doubleValues!;
+    // const tsValues = tsCol.longValues! || tsCol.doubleValues!;
+    // const durValues = durCol.longValues! || durCol.doubleValues!;
     const slices: Data = {
       start,
       end,
@@ -75,21 +73,26 @@ class DebugSliceTrackController extends TrackController<Config, Data> {
       return idx;
     }
 
-    for (let i = 0; i < slowlyCountRows(rawResult); i++) {
+    const it = queryRes.iter({
+      id: NUM_NULL,
+      name: STR_NULL,
+      ts: NUM_NULL,
+      dur: NUM_NULL,
+      depth: NUM_NULL
+    });
+    for (let i = 0; it.valid(); it.next(), i++) {
       let sliceStart: number, sliceEnd: number;
-      if (tsCol.isNulls![i] || durCol.isNulls![i]) {
+      if (it.ts === null || it.dur === null) {
         sliceStart = sliceEnd = -1;
       } else {
-        sliceStart = tsValues[i];
-        const sliceDur = durValues[i];
-        sliceEnd = sliceStart + sliceDur;
+        sliceStart = it.ts;
+        sliceEnd = sliceStart + it.dur;
       }
-      slices.sliceIds[i] = idCol.isNulls![i] ? -1 : idValues[i];
+      slices.sliceIds[i] = it.id === null ? -1 : it.id;
       slices.starts[i] = fromNs(sliceStart);
       slices.ends[i] = fromNs(sliceEnd);
-      slices.depths[i] = depthCol.isNulls![i] ? 0 : depthCol.longValues![i];
-      const sliceName =
-          nameCol.isNulls![i] ? '[null]' : nameCol.stringValues![i];
+      slices.depths[i] = it.depth === null ? 0 : it.depth;
+      const sliceName = it.name === null ? '[null]' : it.name;
       slices.titles[i] = internString(sliceName);
       slices.isInstant[i] = 0;
       slices.isIncomplete[i] = 0;
