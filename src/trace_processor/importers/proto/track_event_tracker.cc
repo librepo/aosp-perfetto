@@ -159,6 +159,15 @@ void TrackEventTracker::ReserveDescriptorChildTrack(uint64_t uuid,
 }
 
 base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
+    int32_t root_pid,
+    StringId event_name) {
+  auto it = descriptor_uuids_by_upid_.find(static_cast<uint32_t>(root_pid));
+  if (it != descriptor_uuids_by_upid_.end())
+    return GetDescriptorTrack(it->second, event_name);
+  return base::nullopt;
+}
+
+base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
     uint64_t uuid,
     StringId event_name) {
   base::Optional<TrackId> track_id = GetDescriptorTrackImpl(uuid);
@@ -304,6 +313,22 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
     std::vector<uint64_t>* descendent_uuids) {
   static constexpr size_t kMaxAncestors = 10;
 
+  // TODO find a better way to resolve root PID/TID without const_cast.
+  if (reservation.tid) {
+    auto old_tid = reservation.tid;
+    const_cast<DescriptorTrackReservation&>(reservation).tid =
+        ResolveRootTid(uuid, *reservation.tid);
+    printf("resolve tid: uuid=%llu %u->%u\n",
+           static_cast<unsigned long long>(uuid), *old_tid, *reservation.tid);
+  }
+  if (reservation.pid) {
+    auto old_pid = reservation.pid;
+    const_cast<DescriptorTrackReservation&>(reservation).pid =
+        ResolveRootTid(uuid, *reservation.pid);
+    printf("resolve pid: uuid=%llu %u->%u\n",
+           static_cast<unsigned long long>(uuid), *old_pid, *reservation.pid);
+  }
+
   // Try to resolve any parent tracks recursively, too.
   base::Optional<ResolvedDescriptorTrack> parent_resolved_track;
   if (reservation.parent_uuid) {
@@ -393,7 +418,6 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
 
       upid = context_->process_tracker->StartNewProcess(
           base::nullopt, base::nullopt, *reservation.pid, kNullStringId);
-
       descriptor_uuids_by_upid_[upid] = uuid;
     }
     return ResolvedDescriptorTrack::Process(upid, false /* is_counter */,
@@ -441,6 +465,17 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
   }
   return ResolvedDescriptorTrack::Global(reservation.is_counter,
                                          is_root_in_scope);
+}
+
+UniqueTid TrackEventTracker::ResolveRootTid(uint64_t track_uuid,
+                                            UniqueTid tid) {
+  // 1. Look up the trusted pid of track uuid.
+  auto trusted_pid = context_->process_tracker->GetTrustedPid(track_uuid);
+  if (trusted_pid == 0 || trusted_pid == tid)
+    return tid;
+
+  // 2. If trusted_pid is not PID-namespaced, return tid.
+  return context_->process_tracker->GetRootTid(trusted_pid, tid);
 }
 
 TrackId TrackEventTracker::GetOrCreateDefaultDescriptorTrack() {

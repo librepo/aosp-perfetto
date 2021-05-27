@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "perfetto/base/flat_set.h"
+#include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -106,6 +107,7 @@ class ProcessStatsDataSource : public ProbesDataSource {
   void WriteThread(int32_t tid, int32_t tgid, const char* optional_name);
   void WriteProcessOrThread(int32_t pid);
   std::string ReadProcStatusEntry(const std::string& buf, const char* key);
+  void WritePidNsMap(int32_t tid, int32_t tgid);
 
   // Functions for periodically sampling process stats/counters.
   static void Tick(base::WeakPtr<ProcessStatsDataSource>);
@@ -180,6 +182,8 @@ class ProcessStatsDataSource : public ProbesDataSource {
   // tracing service set this for every first packet (as it does for
   // |previous_packet_dropped|).
   bool did_clear_incremental_state_ = true;
+
+  base::Optional<uint64_t> root_pidns_id_;
 
   base::WeakPtrFactory<ProcessStatsDataSource> weak_factory_;  // Keep last.
 };

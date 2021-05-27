@@ -232,6 +232,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
 }
 
 void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
+  printf("%s\n", __PRETTY_FUNCTION__);
   protos::pbzero::ProcessTree::Decoder ps(blob.data, blob.size);
 
   for (auto it = ps.processes(); it; ++it) {
@@ -279,6 +280,15 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
       StringId thread_name_id = context_->storage->InternString(thd.name());
       context_->process_tracker->UpdateThreadName(
           tid, thread_name_id, ThreadNamePriority::kProcessTree);
+    }
+  }
+
+  if (ps.has_root_pidns_id()) {
+    for (auto it = ps.namespaced_tids(); it; ++it) {
+      protos::pbzero::ProcessTree::NamespacedTid::Decoder tid(*it);
+      context_->process_tracker->UpdateNamespacedTid(
+          static_cast<uint32_t>(tid.root_tid()),
+          static_cast<uint32_t>(tid.child_tid()), tid.child_pidns_id());
     }
   }
 }

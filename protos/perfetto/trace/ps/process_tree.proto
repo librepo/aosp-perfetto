@@ -66,6 +66,21 @@ message ProcessTree {
   repeated Process processes = 1;
   repeated Thread threads = 2;
 
+  // Metadata about pid namespace relationships. Used for bidirectional query of
+  // tid in root pid namespace <--> tid in innermost pid namespace.
+  // Note that we don't build the whole tree of pid namespaces: in case of
+  // nested pid namespace, we only care about the mapping of tid in the
+  // innermost pid namespace (that the data source itself sees) and the tid in
+  // the root pid namespace (that traced_probes sees).
+  message NamespacedTid {
+    optional int32 child_tid = 1;
+    optional uint64 child_pidns_id = 2;
+    optional int32 root_tid = 3;
+  }
+
+  optional uint64 root_pidns_id = 4;
+  repeated NamespacedTid namespaced_tids = 5;
+
   // The time at which we finish collecting this process tree;
   // the top-level packet timestamp is the time at which
   // we begin collection.

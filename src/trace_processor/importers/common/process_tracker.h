@@ -59,6 +59,23 @@ class ProcessTracker {
   using UniqueThreadBounds =
       std::pair<UniqueThreadIterator, UniqueThreadIterator>;
 
+  class NamespacedTid {
+   public:
+    NamespacedTid(uint32_t root_tid,
+                  uint32_t child_tid,
+                  uint64_t child_pidns_id);
+    ~NamespacedTid() = default;
+
+    UniqueTid root_tid() const { return root_tid_; }
+    UniqueTid child_tid() const { return child_tid_; }
+    uint64_t child_pidns_id() const { return child_pidns_id_; }
+
+   private:
+    UniqueTid root_tid_;
+    UniqueTid child_tid_;
+    uint64_t child_pidns_id_;
+  };
+
   // TODO(b/110409911): Invalidation of process and threads is yet to be
   // implemented. This will include passing timestamps into the below methods
   // to ensure the correct upid/utid is found.
@@ -96,6 +113,16 @@ class ProcessTracker {
   // for the tid and the matching upid for the tgid and stores both.
   // Virtual for testing.
   virtual UniqueTid UpdateThread(uint32_t tid, uint32_t tgid);
+
+  void UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid);
+  void UpdateNamespacedTid(uint32_t root_tid,
+                           uint32_t child_tid,
+                           uint64_t child_pidns_id);
+  uint32_t GetTrustedPid(uint64_t uuid);
+  uint32_t GetRootTid(uint32_t root_tgid, uint32_t tid);
+  base::Optional<NamespacedTid> GetNamespacedPid(uint32_t root_pid);
+
+  uint32_t GetRootTid(uint32_t child_pid, uint64_t child_pidns_id);
 
   // Called when a task_newtask without the CLONE_THREAD flag is observed.
   // This force the tracker to start both a new UTID and a new UPID.
@@ -205,6 +232,9 @@ class ProcessTracker {
 
   // A mapping from utid to the priority of a thread name source.
   std::vector<ThreadNamePriority> thread_name_priorities_;
+
+  std::vector<NamespacedTid> namespaced_pids_;
+  std::vector<std::pair<uint32_t, uint64_t>> track_trusted_pids_;
 };
 
 }  // namespace trace_processor
