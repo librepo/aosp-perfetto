@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2585b00f_701aa8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-27T19:50:43Z",
+      "side": 1,
+      "message": "LGTM % a request",
+      "revId": "3aefa73039b570ae1daeee0b4bcfb962276080e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecf8425_c489750c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-05-27T19:50:43Z",
+      "side": 1,
+      "message": "Something else I noticed here when investigating the bug is that the help flag returns error code 1 when it should really return 0\n\nNot really related to this CL but since you\u0027re here would be good to fix :)",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 31
+      },
+      "revId": "3aefa73039b570ae1daeee0b4bcfb962276080e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
