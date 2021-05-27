@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cee9a2_fa6617dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-27T16:51:08Z",
+      "side": 1,
+      "message": "please include one addditional short passage/sentence on which potential deadlock is being fixed. There\u0027s a comment in the diff, but having it also be in the description helps code archaeology.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f940309_6b7e7fbc",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-27T16:51:08Z",
+      "side": 1,
+      "message": "optional: short comment stating that this is normally called under the spinlock, but might also be called without the lock if we\u0027re in the timeout path already. \n\nIt\u0027s an important quirk that can be hard to discover from code alone, and not that hard to document.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2108121_e44060e5",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-05-27T16:51:08Z",
+      "side": 1,
+      "message": "for my sake: generally, are there guarantees on which thread this callback fires?",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 465,
+        "endChar": 24
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
