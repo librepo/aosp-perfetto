@@ -39,6 +39,30 @@
       },
       "revId": "3aefa73039b570ae1daeee0b4bcfb962276080e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40576581_16f2f6f9",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-05-27T20:04:39Z",
+      "side": 1,
+      "message": "no, the error code should be 1. This case here is when you pass an invalid option, which doesn\u0027t match any of the above.\n\nI made it more explicit by making PrintUsage a void, but this should really be 1.",
+      "parentUuid": "5ecf8425_c489750c",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 31
+      },
+      "revId": "3aefa73039b570ae1daeee0b4bcfb962276080e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
