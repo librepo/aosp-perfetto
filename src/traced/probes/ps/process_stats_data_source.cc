@@ -17,9 +17,13 @@
 #include "src/traced/probes/ps/process_stats_data_source.h"
 
 #include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
@@ -73,6 +77,42 @@ inline uint32_t ToU32(const char* str) {
   return static_cast<uint32_t>(strtol(str, nullptr, 10));
 }
 
+std::vector<int32_t> ToIntTuple(const std::string& str) {
+  std::vector<int32_t> result;
+  for (base::StringSplitter ss(str, '\t'); ss.Next();)
+    result.push_back(ToInt(ss.cur_token()));
+  return result;
+}
+
+inline base::Optional<uint64_t> ReadNsId(const std::string& path) {
+  char buf[128];
+  base::Optional<ino_t> result;
+  ssize_t readlink_rc = readlink(path.c_str(), buf, sizeof(buf));
+  if (readlink_rc == -1)
+    return result;
+  // Parse readlink result: e.g. pid:[4026531836]
+
+  base::StringView link_dst(buf, static_cast<size_t>(readlink_rc));
+  // Get the substring in the bracket.
+  size_t begin = link_dst.find(":[") + 2;
+  size_t end = link_dst.find("]");
+  base::StringView number = link_dst.substr(begin, end - begin);
+
+  return base::StringToUInt64(number.ToStdString());
+}
+
+std::string ReadProcTaskFile(int32_t pid,
+                             int32_t tid,
+                             const std::string& file) {
+  std::string contents;
+  contents.reserve(4096);
+  if (!base::ReadFile("/proc/" + std::to_string(pid) + "/task/" +
+                          std::to_string(tid) + "/" + file,
+                      &contents))
+    return "";
+  return contents;
+}
+
 }  // namespace
 
 // static
@@ -122,6 +162,11 @@ ProcessStatsDataSource::ProcessStatsDataSource(
   if (thread_time_in_state_cache_size_ == 0)
     thread_time_in_state_cache_size_ = kThreadTimeInStateCacheSize;
   thread_time_in_state_cache_.resize(thread_time_in_state_cache_size_);
+
+  // The root PID namespace ID can be read from the link:
+  // /proc/self/ns/pid, and the result is in the link content.
+  // We assume that traced_probes runs in the root PID namespace.
+  root_pidns_id_ = ReadNsId("/proc/self/ns/pid");
 }
 
 ProcessStatsDataSource::~ProcessStatsDataSource() = default;
@@ -234,6 +279,40 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
   }
 }
 
+void ProcessStatsDataSource::WriteNamespacedTid(int32_t tid, int32_t tgid) {
+  if (!root_pidns_id_.has_value())
+    return;  // We can't read the root PID namespace.
+
+  // If a process has entered a PID namespace, NSpid shows the mapping in
+  // the status file like: NSpid:  28971   2
+  // NStgid: 28971   2
+  // which denotes that the thread (or process) 28971 in the root PID namespace
+  // has PID = 2 in the child PID namespace. This information can be read from
+  // the NSpid entry in /proc/<tgid>/task/<tid>/status.
+  std::string proc_status_root = ReadProcTaskFile(
+      static_cast<int32_t>(tgid), static_cast<int32_t>(tid), "status");
+  if (proc_status_root.empty())
+    return;
+  std::string nspid = ReadProcStatusEntry(proc_status_root, "NSpid:");
+  if (nspid.empty())
+    return;
+  auto nspid_values = ToIntTuple(nspid);
+  if (nspid_values.size() < 2)
+    return;
+
+  // The child PID namespace ID can be read from the link:
+  // /proc/<tgid>/ns/pid, and the result is in the link content.
+  std::string nspid_child_path = "/proc/" + std::to_string(tgid) + "/ns/pid";
+  auto pidns_id_child = ReadNsId(nspid_child_path);
+  if (!pidns_id_child.has_value())
+    return;
+
+  auto* threads = GetOrCreatePsTree()->add_namespaced_tids();
+  threads->set_root_tid(tid);
+  threads->set_child_tid(nspid_values.back());
+  threads->set_child_pidns_id(*pidns_id_child);
+}
+
 void ProcessStatsDataSource::WriteProcess(int32_t pid,
                                           const std::string& proc_status) {
   PERFETTO_DCHECK(ToInt(ReadProcStatusEntry(proc_status, "Tgid:")) == pid);
@@ -256,6 +335,7 @@ void ProcessStatsDataSource::WriteProcess(int32_t pid,
     // Nothing in cmdline so use the thread name instead (which is == "comm").
     proc->add_cmdline(ReadProcStatusEntry(proc_status, "Name:").c_str());
   }
+  WriteNamespacedTid(pid, pid);
   seen_pids_.insert(pid);
 }
 
@@ -267,6 +347,7 @@ void ProcessStatsDataSource::WriteThread(int32_t tid,
   thread->set_tgid(tgid);
   if (optional_name)
     thread->set_name(optional_name);
+  WriteNamespacedTid(tid, tgid);
   seen_pids_.insert(tid);
 }
 
@@ -351,6 +432,7 @@ void ProcessStatsDataSource::FinalizeCurPacket() {
   uint64_t now = static_cast<uint64_t>(base::GetBootTimeNs().count());
   if (cur_ps_tree_) {
     cur_ps_tree_->set_collection_end_timestamp(now);
+    cur_ps_tree_->set_root_pidns_id(*root_pidns_id_);
     cur_ps_tree_ = nullptr;
   }
   if (cur_ps_stats_) {

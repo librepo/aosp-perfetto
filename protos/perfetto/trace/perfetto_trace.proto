@@ -8213,6 +8213,21 @@ message ProcessTree {
   repeated Process processes = 1;
   repeated Thread threads = 2;
 
+  // Metadata about pid namespace relationships. Used for bidirectional query of
+  // tid in root pid namespace <--> tid in innermost pid namespace.
+  // Note that we don't build the whole tree of pid namespaces: in case of
+  // nested pid namespace, we only care about the mapping of tid in the
+  // innermost pid namespace (that the data source itself sees) and the tid in
+  // the root pid namespace (that traced_probes sees).
+  message NamespacedTid {
+    optional int32 child_tid = 1;
+    optional uint64 child_pidns_id = 2;
+    optional int32 root_tid = 3;
+  }
+
+  optional uint64 root_pidns_id = 4;
+  repeated NamespacedTid namespaced_tids = 5;
+
   // The time at which we finish collecting this process tree;
   // the top-level packet timestamp is the time at which
   // we begin collection.
@@ -8876,7 +8891,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 79.
+// Next id: 80.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -8997,6 +9012,8 @@ message TracePacket {
   oneof optional_trusted_packet_sequence_id {
     uint32 trusted_packet_sequence_id = 10;
   }
+
+  oneof optional_trusted_pid { int32 trusted_pid = 79; }
 
   // Incrementally emitted interned data, valid only on the packet's sequence
   // (packets with the same |trusted_packet_sequence_id|). The writer will
