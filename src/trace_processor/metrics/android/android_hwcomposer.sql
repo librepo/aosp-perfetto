@@ -48,6 +48,23 @@ SELECT RUN_METRIC(
   'output', 'hwc_execution_spans'
 );
 
+
+SELECT RUN_METRIC(
+  'android/counter_span_by_name.sql',
+  'output', 'dpu_vote_clock_span',
+  'counter_name', 'dpu_vote_clock'
+);
+
+SELECT RUN_METRIC('android/counter_span_by_name.sql',
+  'output', 'dpu_vote_avg_bw_span',
+  'counter_name', 'dpu_vote_avg_bw'
+);
+
+SELECT RUN_METRIC('android/counter_span_by_name.sql',
+  'output', 'dpu_vote_peak_bw_span',
+  'counter_name', 'dpu_vote_peak_bw'
+);
+
 DROP VIEW IF EXISTS android_hwcomposer_output;
 CREATE VIEW android_hwcomposer_output AS
 SELECT AndroidHwcomposerMetrics(
@@ -79,5 +96,14 @@ SELECT AndroidHwcomposerMetrics(
       WHERE validation_type = 'unskipped_validation'),
   'avg_separated_execution_time_ms',
       (SELECT AVG(execution_time_ns) / 1e6 FROM hwc_execution_spans
-      WHERE validation_type = 'separated_validation')
+      WHERE validation_type = 'separated_validation'),
+  'avg_dpu_vote_clock',
+      (SELECT SUM(value * dur) / SUM(dur)
+      FROM dpu_vote_clock_span),
+  'avg_dpu_vote_avg_bw',
+      (SELECT SUM(value * dur) / SUM(dur)
+      FROM dpu_vote_avg_bw_span),
+  'avg_dpu_vote_peak_bw',
+      (SELECT SUM(value * dur) / SUM(dur)
+      FROM dpu_vote_peak_bw_span)
 );
