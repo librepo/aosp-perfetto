@@ -294,6 +294,15 @@ message AndroidHwcomposerMetrics {
 
   // the average of hwcomposer execution time for separated validation cases.
   optional double avg_separated_execution_time_ms = 13;
+
+  // the weighted average of DPU Vote Clock
+  optional double avg_dpu_vote_clock = 14;
+
+  // the weighted average of DPU Vote Avg Bandwidth
+  optional double avg_dpu_vote_avg_bw = 15;
+
+  // the weighted average of DPU Vote Peak Bandwidth
+  optional double avg_dpu_vote_peak_bw = 16;
 }
 
 // End of protos/perfetto/metrics/android/hwcomposer.proto
