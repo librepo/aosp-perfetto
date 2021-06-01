@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b43d80_7279d191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-01T10:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cee9a2_fa6617dd",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f940309_6b7e7fbc",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3137eb_96bb3bb1",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-01T10:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f940309_6b7e7fbc",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2108121_e44060e5",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-27T16:51:08Z",
       "side": 1,
       "message": "for my sake: generally, are there guarantees on which thread this callback fires?",
+      "range": {
+        "startLine": 465,
+        "startChar": 7,
+        "endLine": 465,
+        "endChar": 24
+      },
+      "revId": "a663a7677e543dbcc055caee2e987798d16e03e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd224a28_52da97dc",
+        "filename": "src/profiling/memory/heapprofd_end_to_end_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-01T10:18:51Z",
+      "side": 1,
+      "message": "None.",
+      "parentUuid": "a2108121_e44060e5",
       "range": {
         "startLine": 465,
         "startChar": 7,
