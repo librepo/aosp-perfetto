@@ -164,7 +164,7 @@ void SystraceParser::ParseSystracePoint(
     case 'S':
     case 'F': {
       StringId name_id = context_->storage->InternString(point.name);
-      int64_t cookie = static_cast<int64_t>(point.value);
+      int64_t cookie = point.cookie;
       UniquePid upid =
           context_->process_tracker->GetOrCreateProcess(point.tgid);
 
