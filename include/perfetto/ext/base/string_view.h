@@ -119,7 +119,9 @@ class StringView {
   }
 
   std::string ToStdString() const {
-    return data_ == nullptr ? "" : std::string(data_, size_);
+    // If data_ is not null, size_ must be non-zero.
+    PERFETTO_DCHECK(data_ == nullptr || size_ > 0);
+    return size_ == 0 ? "" : std::string(data_, size_);
   }
 
   uint64_t Hash() const {
