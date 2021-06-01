@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac079c9_33eff03d",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T11:53:10Z",
+      "side": 1,
+      "message": "nit: I normally drop these into ui/src/common/protos.ts but up to you, it\u0027s fine either way",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "43978bcad8ef14716c277cabf334c20822983477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5240f24_c4191b82",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T11:53:10Z",
+      "side": 1,
+      "message": "nit: TraceProcessorRpc",
+      "range": {
+        "startLine": 98,
+        "startChar": 57,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "43978bcad8ef14716c277cabf334c20822983477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
