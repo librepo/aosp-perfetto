@@ -16,6 +16,69 @@
       "message": "LGTM to unblock the pipeline and thanks for this.\nUnrealted to this CL, this is the most unpretty code I have seen in a while ^__^",
       "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ff2fce_c2dafaf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T10:26:04Z",
+      "side": 1,
+      "message": "Thanks for sending a fix for this! lgtm % two small comments ",
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c3605e_cb5e456d",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T10:26:04Z",
+      "side": 1,
+      "message": "I think maybe this should be \u003c\u003d 2 which would have caught this (\"B\\n\")\nbut also prevent any issues in future with \"S\\n\", \"F\\n\", etc",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 14
+      },
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb5896b_d0f2c12f",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T10:26:04Z",
+      "side": 1,
+      "message": "Would it be possible to add the same for C, S, \u0026 F? (assuming that they pass without any further code changes) Would would help with avoiding regressing these for the other phases in future.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
