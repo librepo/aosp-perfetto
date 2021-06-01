@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffde864_10337c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T11:34:44Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "a377eea78ad43fad23d422450c2e82ada510a17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db954d5_bb607f19",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T11:34:44Z",
+      "side": 1,
+      "message": "nit: proto_ring_buffer lives at src/protozero/proto_ring_buffer.h now",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "a377eea78ad43fad23d422450c2e82ada510a17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02827aa_96897308",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-01T11:34:44Z",
+      "side": 1,
+      "message": "nit: formatting seems off here, everything has an extra indent",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "a377eea78ad43fad23d422450c2e82ada510a17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
