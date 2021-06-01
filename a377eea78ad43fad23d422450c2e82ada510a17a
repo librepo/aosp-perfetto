@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4874e4ed_463d74c9",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T17:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5db954d5_bb607f19",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "a377eea78ad43fad23d422450c2e82ada510a17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d02827aa_96897308",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-01T11:34:44Z",
       "side": 1,
       "message": "nit: formatting seems off here, everything has an extra indent",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 0
+      },
+      "revId": "a377eea78ad43fad23d422450c2e82ada510a17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d246036f_0dc09a7d",
+        "filename": "ui/src/common/proto_ring_buffer.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T17:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d02827aa_96897308",
       "range": {
         "startLine": 135,
         "startChar": 0,
