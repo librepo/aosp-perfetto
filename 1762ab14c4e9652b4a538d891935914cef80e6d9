@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5373fc_f11456c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T14:38:04Z",
+      "side": 1,
+      "message": "aosp/1722942 for the followup",
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c3605e_cb5e456d",
@@ -88,6 +105,30 @@
       "writtenOn": "2021-06-01T10:26:04Z",
       "side": 1,
       "message": "Would it be possible to add the same for C, S, \u0026 F? (assuming that they pass without any further code changes) Would would help with avoiding regressing these for the other phases in future.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d1a3a1_e2237927",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T14:38:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb5896b_d0f2c12f",
       "range": {
         "startLine": 41,
         "startChar": 0,
