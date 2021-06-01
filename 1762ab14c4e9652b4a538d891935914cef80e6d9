@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a826330e_f43e209f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T10:23:05Z",
+      "side": 1,
+      "message": "LGTM to unblock the pipeline and thanks for this.\nUnrealted to this CL, this is the most unpretty code I have seen in a while ^__^",
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
