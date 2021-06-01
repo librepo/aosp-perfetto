@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e413bb_a452aef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T10:30:44Z",
+      "side": 1,
+      "message": "I can take care of hector\u0027s comment. I am going to rewrite this code .... now",
+      "revId": "1762ab14c4e9652b4a538d891935914cef80e6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c3605e_cb5e456d",
