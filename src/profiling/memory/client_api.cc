@@ -539,12 +539,15 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
     return false;
   }
 
-  uint64_t heap_intervals[perfetto::base::ArraySize(g_heaps)] = {};
   uint32_t max_heap = g_next_heap_id.load();
-  for (uint32_t i = kMinHeapId; i < max_heap; ++i) {
-    heap_intervals[i] = MaybeToggleHeap(i, client.get());
-  }
+  bool heaps_ready[kMinHeapId] = {};
 
+  // We want to run MaybeToggleHeap last to make sure we never enable a heap
+  // but subsequently return `false` from this function, which indicates to the
+  // caller that we did not enable anything.
+  //
+  // For startup profiles, `false` is used by Bionic to signal it can unload
+  // the library again.
   PERFETTO_LOG("%s: heapprofd_client initialized.", getprogname());
   {
     ScopedSpinlock s(&g_client_lock, ScopedSpinlock::Mode::Try);
@@ -557,8 +560,14 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
     // random engine.
     for (uint32_t i = kMinHeapId; i < max_heap; ++i) {
       AHeapInfo& heap = GetHeap(i);
-      if (heap_intervals[i]) {
-        heap.sampler.SetSamplingInterval(heap_intervals[i]);
+      if (!heap.ready.load(std::memory_order_acquire)) {
+        continue;
+      }
+      heaps_ready[i] = true;
+      const uint64_t interval =
+          GetHeapSamplingInterval(client->client_config(), heap.heap_name);
+      if (interval) {
+        heap.sampler.SetSamplingInterval(interval);
       }
     }
 
@@ -567,5 +576,13 @@ __attribute__((visibility("default"))) bool AHeapProfile_initSession(
     PERFETTO_DCHECK(*GetClientLocked() == nullptr);
     *GetClientLocked() = std::move(client);
   }
+
+  for (uint32_t i = kMinHeapId; i < max_heap; ++i) {
+    if (!heaps_ready[i]) {
+      continue;
+    }
+    MaybeToggleHeap(i, client.get());
+  }
+
   return true;
 }
