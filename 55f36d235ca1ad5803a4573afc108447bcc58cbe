@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43426bd_422b327f",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T18:00:02Z",
+      "side": 1,
+      "message": "so the problem is that rpc.rawQueryResult is of type IRawQueryResult.\nIf I want to get rid of the cast to RQS (without the I) I have to do a cascade update to all the other places that call query(), to take a IRQS.\nBut that\u0027s not really the big problem.\nThe big issue is that IRawQueryResult* defines each field as possible null (even numbers), so if we switch query() to return a IRawQueryResult(), then hundreds of places require null checks everywhere. Given that we are in this state already, and this code is going away, I felt it\u0027s better to keep as things work today ( with everything taking a RQS, not IRQS)\n\n\n*         interface IRawQueryResult {\n\n            /** RawQueryResult columnDescriptors */\n            columnDescriptors?: (perfetto.protos.RawQueryResult.IColumnDesc[]|null);\n\n            /** RawQueryResult numRecords */\n            numRecords?: (number|null);\n\n            /** RawQueryResult columns */\n            columns?: (perfetto.protos.RawQueryResult.IColumnValues[]|null);\n\n            /** RawQueryResult error */\n            error?: (string|null);\n\n            /** RawQueryResult executionTimeNs */\n            executionTimeNs?: (number|null);\n        }",
+      "parentUuid": "597fc879_8a0e4ba2",
+      "range": {
+        "startLine": 143,
+        "startChar": 58,
+        "endLine": 143,
+        "endChar": 75
+      },
+      "revId": "55f36d235ca1ad5803a4573afc108447bcc58cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0892de10_476bc319",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-01T11:53:10Z",
       "side": 1,
       "message": "dito",
+      "range": {
+        "startLine": 147,
+        "startChar": 57,
+        "endLine": 147,
+        "endChar": 79
+      },
+      "revId": "55f36d235ca1ad5803a4573afc108447bcc58cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1209151b_83de8ae7",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T18:00:02Z",
+      "side": 1,
+      "message": "ditto :)",
+      "parentUuid": "0892de10_476bc319",
       "range": {
         "startLine": 147,
         "startChar": 57,

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04daa6f_6fa6e46d",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T18:00:02Z",
+      "side": 1,
+      "message": "yeah TBH I am a bit conflicted about that protos.ts, especially for things like this that are needed only in one place. It has become a dumping ground of copy-paste imports. I guess it\u0027s fine for more general ones, but not sure I want every single proto to go through that.",
+      "parentUuid": "dac079c9_33eff03d",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "43978bcad8ef14716c277cabf334c20822983477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5240f24_c4191b82",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-01T11:53:10Z",
       "side": 1,
       "message": "nit: TraceProcessorRpc",
+      "range": {
+        "startLine": 98,
+        "startChar": 57,
+        "endLine": 98,
+        "endChar": 73
+      },
+      "revId": "43978bcad8ef14716c277cabf334c20822983477",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839e7806_e7417b27",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-01T18:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5240f24_c4191b82",
       "range": {
         "startLine": 98,
         "startChar": 57,
