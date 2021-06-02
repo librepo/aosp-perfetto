@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e441d3_190023ba",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-06-02T12:15:41Z",
+      "side": 1,
+      "message": "Honestly, I don\u0027t know very well what they mean either. The best I can do is link to where they come from, but it\u0027s not documented there either, so not sure how helpful it would be.",
+      "parentUuid": "ea16f1ce_ba816ad0",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "92ba373717231f689bc3ae914684b1bfea768f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0bc7b0_dad5da0d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-24T11:07:49Z",
       "side": 1,
       "message": "do we need all these tables for performance reason or could we instead LEFT JOIN directly with args on arg_set_id and args.key in long_binder_transactions_enriched?",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 29
+      },
+      "revId": "92ba373717231f689bc3ae914684b1bfea768f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c4c42b_bed070a8",
+        "filename": "src/trace_processor/metrics/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1866894
+      },
+      "writtenOn": "2021-06-02T12:15:41Z",
+      "side": 1,
+      "message": "I\u0027ve made them separate mainly not for performance, but rather for code clarity.\n\nThe definition of those tables might be complicated when expressed inline, especially for those that require an additional JOIN like destination process.",
+      "parentUuid": "af0bc7b0_dad5da0d",
       "range": {
         "startLine": 281,
         "startChar": 0,
