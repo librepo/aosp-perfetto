@@ -29,11 +29,13 @@ class MetadataTracker {
  public:
   MetadataTracker(TraceProcessorContext* context);
 
+  virtual ~MetadataTracker();
+
   // Example usage:
   // SetMetadata(metadata::benchmark_name,
   //             Variadic::String(storage->InternString("foo"));
   // Returns the id of the new entry.
-  MetadataId SetMetadata(metadata::KeyId key, Variadic value);
+  virtual MetadataId SetMetadata(metadata::KeyId key, Variadic value);
 
   // Example usage:
   // AppendMetadata(metadata::benchmark_story_tags,

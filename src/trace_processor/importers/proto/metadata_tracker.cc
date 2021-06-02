@@ -22,6 +22,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+MetadataTracker::~MetadataTracker() = default;
+
 MetadataTracker::MetadataTracker(TraceProcessorContext* context)
     : context_(context) {
   for (uint32_t i = 0; i < kNumKeys; ++i) {
