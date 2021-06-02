@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e16cb9d3_e443f68a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "Please add a short paragraph on what was wrong, for git history\u0027s sake.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1602e6fa_b14b84c3",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "bug: incorrect array size",
+      "range": {
+        "startLine": 543,
+        "startChar": 19,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ef2d70_5c44ebaf",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "naming nit: heaps_to_enable? Since, afaict, it\u0027s the subset of ready heaps that are specified in the client config.",
+      "range": {
+        "startLine": 543,
+        "startChar": 7,
+        "endLine": 543,
+        "endChar": 18
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1897295d_bf295b41",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "aside: does this still hold? Or can the initSession be called concurrently via the heapprof API nowadays?\n\noptional: in general, might be time to add an updated comment at the top of the function regarding possible concurrent invocations with other functions, as well as whether the hooks are ever active during init.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 76
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb33bfc_284685cd",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "Does it matter that we\u0027re no longer under the spinlock? iirc the toggling must happen outside of a lock due to possible user-specified callbacks, but are there any concurrency issues here? As I mention in a comment avove, I can no longer tell what the possible concurrency scenarios here are (hooks active? concurrent init? etc)",
+      "range": {
+        "startLine": 574,
+        "startChar": 5,
+        "endLine": 574,
+        "endChar": 40
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb346b8_f28597bb",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:10:58Z",
+      "side": 1,
+      "message": "optional: perhaps DCHECK on successful enable? Or whatever is the most sensible assertion here.",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 37
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
