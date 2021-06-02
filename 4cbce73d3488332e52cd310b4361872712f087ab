@@ -284,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de3e805_a167c75b",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T15:43:21Z",
+      "side": 1,
+      "message": "Yes, we do also enable heaps concurrently in AHeapProfile_registerHeap if it matches the configuration.",
+      "parentUuid": "b92124f9_12e55e5d",
+      "range": {
+        "startLine": 574,
+        "startChar": 5,
+        "endLine": 574,
+        "endChar": 40
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb346b8_f28597bb",
@@ -345,6 +369,30 @@
       "side": 1,
       "message": "Can we please split this into a separate assignment to a local, and then the DCHECK on that local.\n\nI really don\u0027t want to ever reason about whether DCHECK still evaluates the expression in release builds, *and* that it has exactly-once semantics.",
       "parentUuid": "5fc70412_91a3652a",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 37
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5272b090_3e407de0",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T15:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcd2e052_d59ad33a",
       "range": {
         "startLine": 584,
         "startChar": 4,
