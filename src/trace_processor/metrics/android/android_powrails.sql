@@ -35,7 +35,8 @@ SELECT
         'timestamp_ms', ts,
         'energy_uws', value
       )
-    )
+    ),
+    'avg_used_power_mw', (MAX(value) - MIN(value)) / (MAX(ts) - MIN(ts))
   ) AS power_rails_proto
 FROM power_rails_counters
 GROUP BY name
