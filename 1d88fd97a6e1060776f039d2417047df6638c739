@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dbb5b4_a29b65d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-02T15:34:28Z",
+      "side": 1,
+      "message": "LGTM % a nit",
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850b8bef_ec00a0c9",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-02T15:34:28Z",
+      "side": 1,
+      "message": "This file basically already exists with the name global_counter_span_view.sql - can you reuse that file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
