@@ -39,6 +39,30 @@
       },
       "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091eac1c_7a500893",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-06-02T16:19:47Z",
+      "side": 1,
+      "message": "It seems that global_counter_span_view.sql is filtered by t.type \u003d \u0027counter_track\u0027 which is not true for this case, and this filter should not be removed based on aosp/1424908.\n\nThe type actually should be \u0027thread_counter_track\u0027, but the span durations should not be bounded by the thread so I use counter_track instead.",
+      "parentUuid": "850b8bef_ec00a0c9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
