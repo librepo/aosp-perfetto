@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a18370_a4c79b12",
+        "filename": "src/trace_processor/importers/proto/metadata_tracker.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-02T15:22:51Z",
+      "side": 1,
+      "message": "I\u0027ll remove this entirely because I don\u0027t see a way of detecting whether this was set by the code which finds the uuid in the trace or by the hashing I\u0027ve added.",
+      "parentUuid": "d56f551d_b2d5c33e",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "560bce3ff7c9720dccf68d3c1db565181f1781ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e11c6169_4c899740",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "321db906_dc6c9983",
+        "filename": "src/trace_processor/importers/proto/metadata_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-02T15:22:51Z",
+      "side": 1,
+      "message": "What is the difference between dynamic and non-dynamic metadata fields?\n(anyway, I removed the method altogether).",
+      "parentUuid": "e11c6169_4c899740",
+      "revId": "560bce3ff7c9720dccf68d3c1db565181f1781ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2706c8c9_225220f4",
         "filename": "src/trace_processor/trace_processor_storage_impl.cc",
         "patchSetId": 18
@@ -54,6 +96,30 @@
       "writtenOn": "2021-05-25T11:46:30Z",
       "side": 1,
       "message": "no this doesn\u0027t work now because of what you did below.\nImagine you receive a trace in chunks of 1024 bytes.\n\nThe first time you enter this loop:\nhash_input_size_remaining_  \u003d 4096\nHasMetadata \u003d false\n\nso you get in. Now hash_input_size_remaining_ \u003d 4096 - 1024 AND you do the SetMetadata call.\n\nOn the next round now\nhash_input_size_remaining_  \u003d 3072\nHasMetadata \u003d TRUE !!!!!!!!!!!!!!!\n\nThat  HasMetadata\u003dtrue is your problem now. \nNow you hashed only 1024 bytes rather than 4096.\n\nP.S. If you added a test that tries to parse a trace in different chunk sizes and checked that the UUID was the same you would have noticed 😊",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "560bce3ff7c9720dccf68d3c1db565181f1781ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170af089_e0a28c69",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-02T15:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2706c8c9_225220f4",
       "range": {
         "startLine": 99,
         "startChar": 6,
