@@ -300,7 +300,9 @@ export class SelectionController extends Controller<'main'> {
         const timeFromStart = fromNs(ts) - globals.state.traceTime.startSec;
         const dur = fromNs(result.columns[1].longValues![0]);
         const priority = result.columns[2].longValues![0];
-        const endState = result.columns[3].stringValues![0];
+        const endState = result.columns[3].isNulls![0] ?
+            null :
+            result.columns[3].stringValues![0];
         const utid = result.columns[4].longValues![0];
         const cpu = result.columns[5].longValues![0];
         const threadStateId = result.columns[6].longValues![0];

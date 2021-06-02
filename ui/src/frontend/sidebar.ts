@@ -39,7 +39,7 @@ const CPU_TIME_FOR_PROCESSES = `
 select
   process.name,
   sum(dur)/1e9 as cpu_sec
-from sched
+from sched_slice
 join thread using(utid)
 join process using(upid)
 group by upid
@@ -69,7 +69,7 @@ select
   thread.name as thread,
   cpu,
   sum(dur) / 1e9 as cpu_sec
-from sched
+from sched_slice
 inner join thread using(utid)
 inner join process using(upid)
 group by utid, cpu

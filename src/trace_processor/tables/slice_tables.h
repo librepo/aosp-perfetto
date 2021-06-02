@@ -57,6 +57,11 @@ PERFETTO_TP_TABLE(PERFETTO_TP_SLICE_TABLE_DEF);
 PERFETTO_TP_TABLE(PERFETTO_TP_INSTANT_TABLE_DEF);
 
 // @tablegroup Events
+// Prior to v16 the last scheduling event (the one with the largest `ts`) for
+// each CPU was 'extended' to the end of the trace. This was done by setting
+// `dur` so that `ts+dur` equaled the timestamp of the last known event in the
+// trace. In versions from v16 onwards `dur` of the last scheduling event is
+// set to `-1` instead.
 // @param utid {@joinable thread.utid}
 #define PERFETTO_TP_SCHED_SLICE_TABLE_DEF(NAME, PARENT, C) \
   NAME(SchedSliceTable, "sched_slice")                     \

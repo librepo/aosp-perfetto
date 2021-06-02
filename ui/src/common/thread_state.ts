@@ -30,8 +30,9 @@ const states: {[key: string]: string} = {
 };
 
 export function translateState(
-    state: string|undefined, ioWait: boolean|undefined = undefined) {
+    state: string|null|undefined, ioWait: boolean|undefined = undefined) {
   if (state === undefined) return '';
+  if (state === null) return 'Did not end';
   if (state === 'Running') {
     return state;
   }

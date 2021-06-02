@@ -39,7 +39,7 @@ export interface SliceDetails {
   ts?: number;
   dur?: number;
   priority?: number;
-  endState?: string;
+  endState?: string|null;
   cpu?: number;
   id?: number;
   threadStateId?: number;
