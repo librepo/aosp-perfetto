@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423cc933_9136c9c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16cb9d3_e443f68a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1602e6fa_b14b84c3",
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b380feb9_c0be6db1",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ef2d70_5c44ebaf",
+      "range": {
+        "startLine": 543,
+        "startChar": 7,
+        "endLine": 543,
+        "endChar": 18
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b439e2_a43aa513",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "Done. Sorry.",
+      "parentUuid": "1602e6fa_b14b84c3",
+      "range": {
+        "startLine": 543,
+        "startChar": 19,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1897295d_bf295b41",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-02T14:10:58Z",
       "side": 1,
       "message": "aside: does this still hold? Or can the initSession be called concurrently via the heapprof API nowadays?\n\noptional: in general, might be time to add an updated comment at the top of the function regarding possible concurrent invocations with other functions, as well as whether the hooks are ever active during init.",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 76
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cc35d2_48abd3e6",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "No, initSession is not exposed as API.",
+      "parentUuid": "1897295d_bf295b41",
       "range": {
         "startLine": 568,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6ec37b_8568cc18",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "We also didn\u0027t hold the Spinlock before this change.",
+      "parentUuid": "8bb33bfc_284685cd",
+      "range": {
+        "startLine": 574,
+        "startChar": 5,
+        "endLine": 574,
+        "endChar": 40
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb346b8_f28597bb",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-06-02T14:10:58Z",
       "side": 1,
       "message": "optional: perhaps DCHECK on successful enable? Or whatever is the most sensible assertion here.",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 37
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc70412_91a3652a",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-02T14:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbb346b8_f28597bb",
       "range": {
         "startLine": 584,
         "startChar": 4,
