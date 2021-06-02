@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82ebec2_32a63f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-06-02T22:53:18Z",
+      "side": 1,
+      "message": "Hey Sami, this still needs your LGTM – could you PTAL?",
+      "revId": "bb0874402a9adab8e5ee3e94f1ed37dfc8cd527c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
