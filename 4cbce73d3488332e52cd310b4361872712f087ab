@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "832fbc54_11bb384b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:36:27Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "423cc933_9136c9c2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1602e6fa_b14b84c3",
@@ -238,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b92124f9_12e55e5d",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:36:27Z",
+      "side": 1,
+      "message": "But previously the toggling was done on a private copy of the client, before it was installed into the global master pointer. If the hooks are active at this point, we might be concurrently using the new client, and enabling the heaps here.\n\nAt a glance, MaybeToggleHeap does look like it handles concurrency, but I wanted to clarify whether the above scenario is WAI/safe.",
+      "parentUuid": "8b6ec37b_8568cc18",
+      "range": {
+        "startLine": 574,
+        "startChar": 5,
+        "endLine": 574,
+        "endChar": 40
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbb346b8_f28597bb",
         "filename": "src/profiling/memory/client_api.cc",
         "patchSetId": 2
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bbb346b8_f28597bb",
+      "range": {
+        "startLine": 584,
+        "startChar": 4,
+        "endLine": 584,
+        "endChar": 37
+      },
+      "revId": "4cbce73d3488332e52cd310b4361872712f087ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd2e052_d59ad33a",
+        "filename": "src/profiling/memory/client_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-02T14:36:27Z",
+      "side": 1,
+      "message": "Can we please split this into a separate assignment to a local, and then the DCHECK on that local.\n\nI really don\u0027t want to ever reason about whether DCHECK still evaluates the expression in release builds, *and* that it has exactly-once semantics.",
+      "parentUuid": "5fc70412_91a3652a",
       "range": {
         "startLine": 584,
         "startChar": 4,
