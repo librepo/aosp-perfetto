@@ -402,6 +402,7 @@ perfetto_unittest_source_set("unittests") {
     "importers/proto/proto_trace_parser_unittest.cc",
     "importers/syscalls/syscall_tracker_unittest.cc",
     "importers/systrace/systrace_parser_unittest.cc",
+    "trace_processor_storage_unittest.cc",
     "trace_sorter_unittest.cc",
   ]
   deps = [
@@ -424,6 +425,7 @@ perfetto_unittest_source_set("unittests") {
     "../../protos/perfetto/trace/sys_stats:zero",
     "../../protos/perfetto/trace/track_event:zero",
     "../base",
+    "../base:test_support",
     "../protozero",
     "../protozero:testing_messages_zero",
     "containers:unittests",
