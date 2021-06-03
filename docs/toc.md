@@ -40,6 +40,7 @@
 * [Trace visualization](#)
   * [Perfetto UI](visualization/perfetto-ui.md)
   * [Visualising large traces](visualization/large-traces.md)
+  * [Perfetto UI release process](visualization/perfetto-ui-release-process.md)
 
 * [Core concepts](#)
   * [Trace configuration](concepts/config.md)
