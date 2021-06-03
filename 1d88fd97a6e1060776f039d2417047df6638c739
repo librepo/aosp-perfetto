@@ -111,6 +111,30 @@
       },
       "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d96894_d80c9b74",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-03T14:50:48Z",
+      "side": 1,
+      "message": "\"I mean the counters can sometimes be from different threads (though very rarely), but the counter spans make more sense if the counters are combined into single track first based on the name only\"\n\nAhhhh I see the problem. So generally atrace counters from userspace are process scoped by default but in kernel space, we thread-scope counters because there is no \"parent process\" we can attach all kernel threads to; every kernel thread acts as its own process.\n\nWhat you\u0027re saying really is that these counters are \"global\" so really should not be scoped per-thread *or* per-process. We should handle this by having a different counter type for DPU events for global counters.\n\nLet\u0027s chat about this offline and we can figure out the plan for this.",
+      "parentUuid": "c916ba5e_945458f9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
