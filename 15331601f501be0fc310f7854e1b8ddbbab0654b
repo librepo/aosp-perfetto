@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd3c9b7_28d76b82",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T09:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ba3521_f92b05fd",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c50082e_e8413366",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee56073_3a86db98",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T09:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c50082e_e8413366",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d04aaece_72ad6ec4",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-03T09:43:28Z",
       "side": 1,
       "message": "nit: \"not see it again.\" might be a tiny bit more natural",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27def4e6_bcb4ea0d",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T09:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04aaece_72ad6ec4",
       "range": {
         "startLine": 92,
         "startChar": 9,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d655d4a3_7375cb25",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T09:54:22Z",
+      "side": 1,
+      "message": "Yes, at least by the renderer we use.",
+      "parentUuid": "da6a83b0_fd43baf8",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f79ea246_3fe51c62",
         "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
         "patchSetId": 3
@@ -123,6 +219,24 @@
       "writtenOn": "2021-06-03T09:43:28Z",
       "side": 1,
       "message": "Might be good to mention that the trace is not uploaded to a server as part of this process since that is a common question, I thought we had a section it the docs we could think but I can\u0027t find it so maybe I imagined it.",
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09cbb5d2_172f343c",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T09:54:22Z",
+      "side": 1,
+      "message": "It\u0027s in the main page:\n\nhttps://perfetto.dev/docs/#trace-visualization\n\nI added a new section here as well though",
+      "parentUuid": "f79ea246_3fe51c62",
       "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
