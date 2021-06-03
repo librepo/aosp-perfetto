@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a7d495_e599bf5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "Great! lgtm % nits",
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ba3521_f92b05fd",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "nit: sp: threshold",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c50082e_e8413366",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 91,
+        "startChar": 47,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04aaece_72ad6ec4",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "nit: \"not see it again.\" might be a tiny bit more natural",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6a83b0_fd43baf8",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "Does this get turned into a link automatically? I forget what markdown does",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 54
+      },
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79ea246_3fe51c62",
+        "filename": "docs/visualization/deep-linking-to-perfetto-ui.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T09:43:28Z",
+      "side": 1,
+      "message": "Might be good to mention that the trace is not uploaded to a server as part of this process since that is a common question, I thought we had a section it the docs we could think but I can\u0027t find it so maybe I imagined it.",
+      "revId": "15331601f501be0fc310f7854e1b8ddbbab0654b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
