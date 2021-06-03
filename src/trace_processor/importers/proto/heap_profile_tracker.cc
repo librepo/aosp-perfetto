@@ -389,7 +389,9 @@ void HeapProfileTracker::AddAllocation(
     context_->storage->mutable_heap_profile_allocation_table()->Insert(
         alloc_delta);
   }
-  if (free_delta.count || free_delta.size) {
+
+  auto art_heap = context_->storage->InternString("com.android.art");
+  if (alloc.heap_name != art_heap && (free_delta.count || free_delta.size)) {
     context_->storage->mutable_heap_profile_allocation_table()->Insert(
         free_delta);
   }
