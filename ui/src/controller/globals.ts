@@ -17,6 +17,7 @@ import {Patch, produce} from 'immer';
 import {assertExists} from '../base/logging';
 import {Remote} from '../base/remote';
 import {DeferredAction, StateActions} from '../common/actions';
+import {initializeImmerJs} from '../common/immer_init';
 import {createEmptyState, State} from '../common/state';
 import {ControllerAny} from './controller';
 
@@ -45,6 +46,7 @@ class Globals implements App {
   private _queuedActions = new Array<DeferredAction>();
 
   initialize(rootController: ControllerAny, frontendProxy: Remote) {
+    initializeImmerJs();
     this._rootController = rootController;
     this._frontend = frontendProxy;
     this._state = createEmptyState();

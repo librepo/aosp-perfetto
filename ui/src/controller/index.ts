@@ -23,6 +23,7 @@ import {globals} from './globals';
 function main() {
   self.addEventListener('error', e => reportError(e));
   self.addEventListener('unhandledrejection', e => reportError(e));
+
   let initialized = false;
   self.onmessage = (e: MessageEvent) => {
     if (initialized) {

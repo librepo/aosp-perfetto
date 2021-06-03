@@ -198,9 +198,14 @@ export class FrontendLocalState {
   }
 
   mergeState(state: FrontendState): void {
-    this._omniboxState = chooseLatest(this._omniboxState, state.omniboxState);
+    // Rationale for ...state.xxx. That performs a deep copy as these objects
+    // are locally mutated by setOmnibox(). When we do so we don't want to
+    // accidentally mutate the globals.state copy as well.
+    this._omniboxState =
+        chooseLatest(this._omniboxState, {...state.omniboxState});
     this._visibleState = chooseLatest(this._visibleState, state.visibleState);
     if (this._visibleState === state.visibleState) {
+      this._visibleState = {...this._visibleState};
       this.updateLocalTime(
           new TimeSpan(this._visibleState.startSec, this._visibleState.endSec));
     }

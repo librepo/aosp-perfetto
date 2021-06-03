@@ -20,6 +20,7 @@ import {
   ConversionJobName,
   ConversionJobStatus
 } from '../common/conversion_jobs';
+import {initializeImmerJs} from '../common/immer_init';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, createEmptyState, State} from '../common/state';
@@ -192,6 +193,7 @@ class Globals {
   };
 
   initialize(dispatch: Dispatch, controllerWorker: Worker) {
+    initializeImmerJs();
     this._dispatch = dispatch;
     this._controllerWorker = controllerWorker;
     this._state = createEmptyState();
