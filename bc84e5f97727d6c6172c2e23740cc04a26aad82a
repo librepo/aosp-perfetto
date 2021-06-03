@@ -33,6 +33,24 @@
       "message": "Do we already have tests verifying the custom clock behaviour mapping in trace processor?\n\nbecause this test doesn\u0027t emit a snapshot to tie the custom clock to the builtin and thus wouldn\u0027t actually import right?\n\nWould be good to have the example be correct for import, since its part of our documentation in a way.",
       "revId": "bc84e5f97727d6c6172c2e23740cc04a26aad82a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c44b805_e79c0ec3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1476,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-06-03T12:04:44Z",
+      "side": 1,
+      "message": "Good point. Unfortunately we don\u0027t currently have an easy way to run trace processor at the level of these tests. Still, it\u0027s worth showing the entire flow here.\n\nAdded code to record the clock snapshot too and manually verified that the result looks correct in the Perfetto UI.",
+      "parentUuid": "85652fc0_4360c725",
+      "revId": "bc84e5f97727d6c6172c2e23740cc04a26aad82a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
