@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ca60e5_03839fa5",
+        "filename": "src/trace_processor/importers/proto/heap_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T12:55:57Z",
+      "side": 1,
+      "message": "It might be good to do this only once if possible, I don\u0027t know if there is a constructor you can put this into.",
+      "range": {
+        "startLine": 393,
+        "startChar": 18,
+        "endLine": 393,
+        "endChar": 69
+      },
+      "revId": "7f209d33faf667d729c4123d78a37547fe20f965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
