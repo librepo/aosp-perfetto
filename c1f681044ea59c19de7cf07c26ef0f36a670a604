@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931246b8_a118f706",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-03T12:52:56Z",
+      "side": 1,
+      "message": "Nit: that extra space",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc21ad5e_0e8f2d4d",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-03T12:52:56Z",
+      "side": 1,
+      "message": "Nit: Should it be \u0027fourth\u0027 instead of \u0027forth\u0027?",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c627bcfd_138dac13",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-03T12:52:56Z",
+      "side": 1,
+      "message": "Nit: \u0027takes you to Github\u0027",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
