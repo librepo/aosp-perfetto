@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189ea936_7b1e16bd",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T13:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931246b8_a118f706",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc21ad5e_0e8f2d4d",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c2074d_d5c8edcf",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T13:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc21ad5e_0e8f2d4d",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c627bcfd_138dac13",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-03T12:52:56Z",
       "side": 1,
       "message": "Nit: \u0027takes you to Github\u0027",
+      "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e712d74c_03d0ce6e",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-03T13:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c627bcfd_138dac13",
       "revId": "c1f681044ea59c19de7cf07c26ef0f36a670a604",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
