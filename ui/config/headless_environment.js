@@ -22,11 +22,22 @@ module.exports = class HeadlessEnvironment extends NodeEnvironment {
 
   async setup() {
     await super.setup();
-    this.global.__BROWSER__ = await puppeteer.launch();
+    this.global.__BROWSER__ = await puppeteer.launch({
+      args: [
+        '--window-size=1920,1080',
+        // "--disable-accelerated-2d-canvas",
+        // "--disable-gpu",
+        '--enable-benchmarking',  // Disable finch and other sources of non
+                                  // determinism.
+      ],
+      headless: false,
+    });
   }
 
   async teardown() {
-    await this.global.__BROWSER__.close();
+    if (this.global.__BROWSER__) {
+      await this.global.__BROWSER__.close();
+    }
     await super.teardown();
   }
 

@@ -15,7 +15,8 @@
 module.exports = {
   transform: {},
   testRegex: '.*_headlesstest.js$',
-  globalSetup: './headless_setup.js',
-  globalTeardown: './headless_teardown.js',
-  testEnvironment: './headless_environment.js'
+  globalSetup: __dirname + '/headless_setup.js',
+  globalTeardown: __dirname + '/headless_teardown.js',
+  testEnvironment: __dirname + '/headless_environment.js',
+  testTimeout: 60000 * 5,
 }

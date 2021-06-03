@@ -12,6 +12,41 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-module.exports = async function() {
-}
+const path = require('path');
+const http = require('http');
+const child_process = require('child_process');
 
+module.exports = async function() {
+  const ROOT_DIR = path.dirname(path.dirname(__dirname));
+  const node = path.join(ROOT_DIR, 'ui', 'node');
+  const args = [path.join(ROOT_DIR, 'ui', 'build.js'), '--serve', '--no-build'];
+  const spwOpts = {stdio: ['ignore', 'inherit', 'inherit']};
+  const srvProc = child_process.spawn(node, args, spwOpts);
+  global.__DEV_SERVER__ = srvProc;
+
+  const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+  let attempts = 10;
+  for (; attempts > 0; attempts--) {
+    await sleep(1000);
+    try {
+      await new Promise((resolve, reject) => {
+        const req = http.request('http://127.0.0.1:10000/frontend_bundle.js');
+        req.end();
+        req.on('error', err => reject(err));
+        req.on('finish', () => resolve());
+      });
+      break;
+    } catch (err) {
+      console.error('Waiting for HTTP server to come up', err.message);
+      continue;
+    }
+  }
+  if (attempts == 0) {
+    throw new Error('HTTP server didn\'t come up');
+  }
+  if (srvProc.exitCode !== null) {
+    throw new Error(
+        `The dev server unexpectedly exited, code=${srvProc.exitCode}`);
+  }
+}

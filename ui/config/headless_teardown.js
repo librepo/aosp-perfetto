@@ -12,6 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 module.exports = async function() {
-  console.log("End!");
+  const proc = global.__DEV_SERVER__;
+  proc.kill();
+  for (;;) {
+    await sleep(1000);
+    if (proc.exitCode !== null || proc.killed) break;
+    console.log('Waiting for build.js termination');
+  }
 }
