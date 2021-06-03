@@ -16,6 +16,92 @@
       "message": "Please take a look.",
       "revId": "91b5dc56c4c01a375c30aba06eeacf78441285dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7383b39b_e5cb60e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T11:01:59Z",
+      "side": 1,
+      "message": "Very nice, few minor comments left. Great work.",
+      "revId": "91b5dc56c4c01a375c30aba06eeacf78441285dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41388d38_1be8369c",
+        "filename": "src/trace_processor/trace_processor_storage_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T11:01:59Z",
+      "side": 1,
+      "message": "can we move these to trace_database_integrationtests.cc ? That file has already some facility to LoadTrace (even allows to specify the chunk size) and run queries.\n\nAlso we try to avoid dependencies on test/data from unittests (that\u0027s why that other file is an integrationtest).",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "91b5dc56c4c01a375c30aba06eeacf78441285dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e4803a_ed3ddbc7",
+        "filename": "src/trace_processor/trace_processor_storage_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T11:01:59Z",
+      "side": 1,
+      "message": "if you move to TraceProcessorIntegrationTest I\u0027d turn this into a query, rather than depending on internals (select str_value from metadata where name \u003d\u003d \u0027trace_uuid\u0027;)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "91b5dc56c4c01a375c30aba06eeacf78441285dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed7be9b_9f365f7a",
+        "filename": "src/trace_processor/trace_processor_storage_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T11:01:59Z",
+      "side": 1,
+      "message": "can we also have a test that loads a trace which has a valid UUID and checks that the UUID is the trace one, not the hash?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 6
+      },
+      "revId": "91b5dc56c4c01a375c30aba06eeacf78441285dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
