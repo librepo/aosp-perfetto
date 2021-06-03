@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec015245_f7e3efe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-06-03T13:09:25Z",
+      "side": 1,
+      "message": "Sounds good, but I\u0027m not familiar with cherry-picks in perfetto repo and the release process. Sami / Primiano — would one of you be able to help me there?",
+      "parentUuid": "0c05e32f_bba525bd",
+      "revId": "de873b3b338f6f425ae4cfcd605c44a0a1ba7db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e085dae_4941c6f4",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-03T11:39:30Z",
       "side": 1,
       "message": "/*is_message\u003d*/false might be helpful here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "de873b3b338f6f425ae4cfcd605c44a0a1ba7db6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef246884_19aea435",
+        "filename": "include/perfetto/tracing/traced_proto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-06-03T13:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e085dae_4941c6f4",
       "range": {
         "startLine": 142,
         "startChar": 4,
