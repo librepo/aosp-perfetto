@@ -87,6 +87,30 @@
       },
       "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c916ba5e_945458f9",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-06-03T14:33:04Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure what you mean by \"span durations should not be bounded by the thread so I use counter_track instead.\"\n\nI mean the counters can sometimes be from different threads (though very rarely), but the counter spans make more sense if the counters are combined into single track first based on the name only.\n\nGot it, I will take the counters from thread_counter_track. But, how can I construct the thread_counter_track in the unit test? When I tried to write the unit test, it always became process_counter_track.",
+      "parentUuid": "ec6d14be_c8700614",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
