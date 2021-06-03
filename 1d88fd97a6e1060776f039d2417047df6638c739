@@ -63,6 +63,30 @@
       },
       "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6d14be_c8700614",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-03T13:52:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean by \"span durations should not be bounded by the thread so I use counter_track instead.\"\n\nI thing if these slices come from thread_counter_track, you should add a constraint to filter to only those tracks.\n\nI\u0027d also rename this file \u0027thread_counter_span_view.sql\u0027 to be consistent with the global and process variants.",
+      "parentUuid": "091eac1c_7a500893",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
