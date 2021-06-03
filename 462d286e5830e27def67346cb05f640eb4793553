@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d493ebab_1cd39040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-03T23:22:24Z",
+      "side": 1,
+      "message": "Not really sure about this, let\u0027s chat offline.\nPart of me feels that at this point we should just fix the state management properly before re-enabling this, maybe.\n",
+      "revId": "462d286e5830e27def67346cb05f640eb4793553",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
