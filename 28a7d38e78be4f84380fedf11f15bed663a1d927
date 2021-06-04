@@ -87,6 +87,23 @@
       "message": "AFAIK last time I checked, anything whcih runs on tradefed server has to be built from the Android tre so I think you won\u0027t be able to use our prebuilts even once they\u0027re ready.\n\nHonestly this change LGTM because we already use the shell built from Android in existing Crystalball tests.",
       "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e93600f_dc3595c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1482115
+      },
+      "writtenOn": "2021-06-04T16:43:03Z",
+      "side": 1,
+      "message": "Can I re-trigger Perfetto CI, or should I just push a new commit message or something?",
+      "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
