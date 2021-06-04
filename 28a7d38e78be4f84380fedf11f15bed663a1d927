@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23bb64d_c276c663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-04T15:22:30Z",
+      "side": 1,
+      "message": "I\u0027ll defer this to lalit.\nTHe CL itself seems fine, but I am a bit wary of using trace_processor from differen build systems.\nThey will never be 100% identical or have 100% the same features.\nIs there a reason why you can\u0027t use the prebuilt we drop in https://perfetto.dev/docs/quickstart/trace-analysis ?",
+      "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
