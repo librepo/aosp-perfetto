@@ -16,6 +16,23 @@
       "message": "friendly ping",
       "revId": "8f3d5c2c7f758ca5ccb1989cf17458130519b1aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1601d6d1_1edee6fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-06-04T10:17:37Z",
+      "side": 1,
+      "message": "Do we need this sort of thing for non-startup use cases?",
+      "revId": "8f3d5c2c7f758ca5ccb1989cf17458130519b1aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
