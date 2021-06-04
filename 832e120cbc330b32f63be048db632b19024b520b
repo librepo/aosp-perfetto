@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfb2227_fd509838",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T13:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d26b0638_fdb8e313",
+      "range": {
+        "startLine": 396,
+        "startChar": 17,
+        "endLine": 396,
+        "endChar": 30
+      },
+      "revId": "832e120cbc330b32f63be048db632b19024b520b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf33bedb_31b2a950",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-04T12:42:29Z",
       "side": 1,
       "message": "this zip seems contain 3 new files\n\nOnly in new: chrome_metadata.sql\nOnly in new: config_metadata.proto\nOnly in new: trace_with_uuid.pftrace\n\nbut you seem to need only the last one. Can you regenerate and avoid adding unneeded files?",
+      "range": {
+        "startLine": 237,
+        "startChar": 68,
+        "endLine": 237,
+        "endChar": 74
+      },
+      "revId": "832e120cbc330b32f63be048db632b19024b520b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802b25b6_f5c8c647",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 26
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T13:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf33bedb_31b2a950",
       "range": {
         "startLine": 237,
         "startChar": 68,
