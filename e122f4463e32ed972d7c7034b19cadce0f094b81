@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c86f15_6fe53da2",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d8114ac_00ec1d95",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c670f21_c726409e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "622b6d8b_acd38fc2",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c670f21_c726409e",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74bd2ad8_a2944341",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-18T09:38:29Z",
       "side": 1,
       "message": "maybe something like \u0027metadata.trace_uuid was unexpectedly NULL\u0027, so the error makes a bit more sense?",
+      "range": {
+        "startLine": 466,
+        "startChar": 23,
+        "endLine": 466,
+        "endChar": 72
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd9c04c_99906abb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bd2ad8_a2944341",
       "range": {
         "startLine": 466,
         "startChar": 23,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c4d8598_967f7bb8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure here either, I\u0027ll have to check with Hector.",
+      "parentUuid": "c9f7de44_ddbd885c",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 51
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dddd9189_fb98c066",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2021-05-18T09:38:29Z",
       "side": 1,
       "message": "hmm how does this work? this should never be equal if I am reading the code correctly.\n\n1. getRouteFromHash() returns hash.split(\u0027?\u0027)[0].substring(prefixLength);\n  so that should never return the part after the ?\n\n2. Here you essentially do\n\nglobals.state.route + toString(fragmentParams) \u003d\u003d\u003d getRouteFromHash.split(\u0027?\u0027)[0].substring(prefixLength)\n\nisn\u0027t that comparison always going to fail?",
+      "range": {
+        "startLine": 266,
+        "startChar": 21,
+        "endLine": 266,
+        "endChar": 31
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea58482_87ab60ae",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "dddd9189_fb98c066",
       "range": {
         "startLine": 266,
         "startChar": 21,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86aa7ecc_6eb9cd3a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d3abf6_b6719cf6",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 68
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d12e957_802781fa",
@@ -152,6 +296,24 @@
       "writtenOn": "2021-05-18T09:38:29Z",
       "side": 1,
       "message": "add a comment to explain how this looks like (e.g. // \u0027?traced_id\u003dxxx\u0027)",
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5438a200_ecd8d9e2",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T15:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d12e957_802781fa",
       "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
