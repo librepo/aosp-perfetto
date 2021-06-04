@@ -16,6 +16,24 @@
       "message": "I\u0027ll defer this to lalit.\nTHe CL itself seems fine, but I am a bit wary of using trace_processor from differen build systems.\nThey will never be 100% identical or have 100% the same features.\nIs there a reason why you can\u0027t use the prebuilt we drop in https://perfetto.dev/docs/quickstart/trace-analysis ?",
       "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14c77b9_afbb8414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1482115
+      },
+      "writtenOn": "2021-06-04T15:33:47Z",
+      "side": 1,
+      "message": "Unfortunately, these binaries don\u0027t run on tradefed servers (glibc version is too new). Building from the Android tree of course must work on tradefed servers, otherwise many other things would break. But I would happily use your prebuilts if we could make that work somehow.",
+      "parentUuid": "b23bb64d_c276c663",
+      "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
