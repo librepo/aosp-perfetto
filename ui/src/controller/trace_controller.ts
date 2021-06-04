@@ -22,10 +22,9 @@ import {
 import {TRACE_MARGIN_TIME_S} from '../common/constants';
 import {Engine, QueryError} from '../common/engine';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
-import {slowlyCountRows} from '../common/query_iterator';
+import {iter, slowlyCountRows, STR_NULL} from '../common/query_iterator';
 import {EngineMode} from '../common/state';
-import {toNs, toNsCeil, toNsFloor} from '../common/time';
-import {TimeSpan} from '../common/time';
+import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
 import {WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 
@@ -331,6 +330,7 @@ export class TraceController extends Controller<States> {
       globals.publish('HasFtrace', hasFtrace);
     }
 
+    await this.loadTraceUuid();
     globals.dispatch(Actions.sortThreadTracks({}));
     await this.selectFirstHeapProfile();
 
@@ -452,6 +452,17 @@ export class TraceController extends Controller<States> {
       loadArray.push({startSec, endSec, load});
     }
     globals.publish('OverviewData', slicesData);
+  }
+
+  private async loadTraceUuid() {
+    const engine = assertExists(this.engine);
+    const query = await engine.query(`select str_value from metadata
+                  where name = 'trace_uuid'`);
+    const it = iter({'str_value': STR_NULL}, query);
+    if (!it.valid() || it.row.str_value == null) {
+      throw new Error('metadata.trace_uuid was unexpectedly NULL.');
+    }
+    globals.publish('TraceUuid', it.row.str_value);
   }
 
   async initialiseHelperViews() {

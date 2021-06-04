@@ -171,6 +171,7 @@ class Globals {
   private _numQueriesQueued = 0;
   private _bufferUsage?: number = undefined;
   private _recordingLog?: string = undefined;
+  private _traceUuid?: string = undefined;
   private _traceErrors?: number = undefined;
   private _metricError?: string = undefined;
   private _metricResult?: MetricResult = undefined;
@@ -369,6 +370,10 @@ class Globals {
     return this._recordingLog;
   }
 
+  getTraceUuid() {
+    return this._traceUuid;
+  }
+
   get currentSearchResults() {
     return this._currentSearchResults;
   }
@@ -419,6 +424,10 @@ class Globals {
 
   setAggregateData(kind: string, data: AggregateData) {
     this.aggregateDataStore.set(kind, data);
+  }
+
+  setTraceUuid(traceUuid: string) {
+    this._traceUuid = traceUuid;
   }
 
   getCurResolution() {
