@@ -20,6 +20,7 @@ import * as m from 'mithril';
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
+import {mapsEqual, urlArgsToString} from '../base/string_utils';
 import {Actions} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {ConversionJobStatusUpdate} from '../common/conversion_jobs';
@@ -272,6 +273,10 @@ class FrontendApi {
     this.redraw();
   }
 
+  publishTraceUuid(traceUuid: string) {
+    globals.setTraceUuid(traceUuid);
+  }
+
   // This method is called by the controller via the Remote<> interface whenver
   // a new trace is loaded. This creates a new worker and passes it the
   // MessagePort received by the controller. This is because on Safari, all
@@ -291,9 +296,14 @@ class FrontendApi {
   }
 
   private redraw(): void {
+    const fragmentParams = new Map<string, string>();
+    if (globals.getTraceUuid() !== undefined) {
+      fragmentParams.set('trace_id', globals.getTraceUuid()!);
+    }
     if (globals.state.route &&
-        globals.state.route !== this.router.getRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route);
+        (globals.state.route !== this.router.getRouteFromHash() ||
+         !mapsEqual(fragmentParams, this.router.getUrlParameters()))) {
+      this.router.setRouteOnHash(globals.state.route, fragmentParams);
     }
 
     globals.rafScheduler.scheduleFullRedraw();
