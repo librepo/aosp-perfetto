@@ -34,6 +34,24 @@
       "parentUuid": "b23bb64d_c276c663",
       "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbda7e4_4a3977b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-04T15:35:14Z",
+      "side": 1,
+      "message": "AH I see.\nLalit is working on this (building them in a security-vetted CI so then can be used elsewhere and also not requiring newer glibc).\nMaybe until then re-build it on a VM that doesn\u0027t have a newer glibc?",
+      "parentUuid": "a14c77b9_afbb8414",
+      "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
