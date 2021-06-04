@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce404af1_6d7ab1fb",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T12:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a336391_42e172f4",
+      "range": {
+        "startLine": 396,
+        "startChar": 20,
+        "endLine": 396,
+        "endChar": 43
+      },
+      "revId": "dc27568405a12d7a5c4cc3c3c9b75f19bdc2f1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7689cf9b_00a02c1b",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-06-03T16:14:54Z",
       "side": 1,
       "message": "1. Move this to test/data (and reupload the test data files)\n2. Call this something like \"trace_with_uuid.pftrace\"\n3. If this file is \u003c 4KB probably you don\u0027t test the interesting case, can you pad it / make it bigger? \n\n\n.proto extesion should be only for text files that define a proto schema, not trace files.",
+      "revId": "dc27568405a12d7a5c4cc3c3c9b75f19bdc2f1bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb5e793_928f8a96",
+        "filename": "test/trace_processor/parsing/config_metadata.proto",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T12:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7689cf9b_00a02c1b",
       "revId": "dc27568405a12d7a5c4cc3c3c9b75f19bdc2f1bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b213a9d7_37432fcf",
+        "filename": "src/trace_processor/importers/proto/metadata_tracker.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-04T12:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321db906_dc6c9983",
+      "revId": "560bce3ff7c9720dccf68d3c1db565181f1781ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2706c8c9_225220f4",
