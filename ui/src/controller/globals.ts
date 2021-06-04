@@ -26,7 +26,7 @@ type PublishKinds = 'OverviewData'|'TrackData'|'Threads'|'QueryResult'|
     'RecordingLog'|'SearchResult'|'AggregateData'|'CpuProfileDetails'|
     'TraceErrors'|'UpdateChromeCategories'|'ConnectedFlows'|'SelectedFlows'|
     'ThreadStateDetails'|'MetricError'|'MetricResult'|'HasFtrace'|
-    'ConversionJobStatusUpdate';
+    'ConversionJobStatusUpdate'|'TraceUuid';
 
 export interface App {
   state: State;
