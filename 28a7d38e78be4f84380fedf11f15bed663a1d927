@@ -52,6 +52,24 @@
       "parentUuid": "a14c77b9_afbb8414",
       "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b724ac_e3db4037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1482115
+      },
+      "writtenOn": "2021-06-04T16:04:32Z",
+      "side": 1,
+      "message": "Yeah that works for me. Happy to abandon this.",
+      "parentUuid": "0bbda7e4_4a3977b1",
+      "revId": "28a7d38e78be4f84380fedf11f15bed663a1d927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
