@@ -17,6 +17,7 @@ import {
   base64Encode,
   binaryDecode,
   binaryEncode,
+  urlArgsToString,
   utf8Decode,
   utf8Encode,
 } from './string_utils';
@@ -72,4 +73,14 @@ test('string_utils.binaryEncodeAndDecode', () => {
   const encodedThroughJson = JSON.parse(JSON.stringify(encodedStr));
   expect(binaryDecode(encodedStr)).toEqual(buf);
   expect(binaryDecode(encodedThroughJson)).toEqual(buf);
+});
+
+test('string_utils.urlArgsToString.emptyMap', () => {
+  expect(urlArgsToString(new Map())).toEqual('');
+});
+
+test('string_utils.urlArgsToString', () => {
+  expect(urlArgsToString(new Map([
+    ['trace_id', '00000000-0000-0000-4715-b4aed7ac4569']
+  ]))).toEqual('?trace_id=00000000-0000-0000-4715-b4aed7ac4569');
 });
