@@ -16,6 +16,23 @@
       "message": "Please take a look :).",
       "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a36b0ef_6932daf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-07T10:26:11Z",
+      "side": 1,
+      "message": "lgtm assuming we end up with seprate .map files after the final bundling.",
+      "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
