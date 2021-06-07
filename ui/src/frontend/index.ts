@@ -19,6 +19,7 @@ import * as m from 'mithril';
 
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
+import {mapsEqual} from '../base/map_utils';
 import {forwardRemoteCalls} from '../base/remote';
 import {Actions} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
@@ -291,9 +292,14 @@ class FrontendApi {
   }
 
   private redraw(): void {
+    const fragmentParams = new Map<string, string>();
+    if (globals.state.traceUuid != null) {
+      fragmentParams.set('trace_id', globals.state.traceUuid);
+    }
     if (globals.state.route &&
-        globals.state.route !== this.router.getRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route);
+        (globals.state.route !== this.router.getRouteFromHash() ||
+         !mapsEqual(fragmentParams, this.router.getUrlParameters()))) {
+      this.router.setRouteOnHash(globals.state.route, fragmentParams);
     }
 
     globals.rafScheduler.scheduleFullRedraw();
