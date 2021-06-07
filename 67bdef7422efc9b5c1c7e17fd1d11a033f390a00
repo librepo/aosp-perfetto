@@ -91,6 +91,30 @@
       },
       "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "889236dd_52ed1f3b",
+        "filename": "ui/tsconfig.base.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-07T11:25:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dfa0b0f_614b44eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 82,
+        "endLine": 11,
+        "endChar": 107
+      },
+      "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
