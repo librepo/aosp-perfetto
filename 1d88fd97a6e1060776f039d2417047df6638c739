@@ -135,6 +135,30 @@
       },
       "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7ae4ff_21a6bd47",
+        "filename": "src/trace_processor/metrics/android/counter_span_by_name.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-06-07T15:51:17Z",
+      "side": 1,
+      "message": "For now, we will still use thread counters, and will fix the tracing events so that they will use the same thread id. So, I update this into thread_counter_span_view.sql which is similar to process_counter_span_view.sql.",
+      "parentUuid": "c8d96894_d80c9b74",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "1d88fd97a6e1060776f039d2417047df6638c739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
