@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f37410_5e8ca12d",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-07T16:43:30Z",
+      "side": 1,
+      "message": "I\u0027ll move this to `state` because elements should only be in `global` if:\n1.They should not be serialized.\n2.Should be updated faster than 10Hz.\n\nNeither of these conditions applies.",
+      "parentUuid": "7c4d8598_967f7bb8",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 468,
+        "endChar": 51
+      },
+      "revId": "e122f4463e32ed972d7c7034b19cadce0f094b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dddd9189_fb98c066",
