@@ -51,6 +51,46 @@
       "parentUuid": "7a36b0ef_6932daf8",
       "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "720e0824_ec7c9c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-07T11:10:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dfa0b0f_614b44eb",
+        "filename": "ui/tsconfig.base.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-07T11:10:10Z",
+      "side": 1,
+      "message": "imho this is unnecessary, you can just google for \"typescript inlineSources\" and you\u0027ll get the same 😊",
+      "range": {
+        "startLine": 11,
+        "startChar": 82,
+        "endLine": 11,
+        "endChar": 107
+      },
+      "revId": "67bdef7422efc9b5c1c7e17fd1d11a033f390a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
