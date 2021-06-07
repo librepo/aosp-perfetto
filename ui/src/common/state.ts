@@ -306,6 +306,7 @@ export interface State {
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
   traceConversionInProgress: boolean;
+  traceUuid: string|null;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -825,6 +826,7 @@ export function createEmptyState(): State {
     currentSelection: null,
     currentHeapProfileFlamegraph: null,
     traceConversionInProgress: false,
+    traceUuid: null,
 
     video: null,
     videoEnabled: false,

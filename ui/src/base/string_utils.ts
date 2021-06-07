@@ -96,3 +96,20 @@ export function binaryDecode(str: string): Uint8Array {
   }
   return buf;
 }
+
+/*
+ * Takes a set of url parameters and their values and converts those to a
+ * string, to be used in a url. Example outputs:
+ * "?param1=value1&param2=value2"
+ * "?trace_id=00000000-0000-0000-4715-b4aed7ac4569"
+ */
+export function urlArgsToString(args: Map<string, string>): string {
+  let argsString = '';
+  for (const [key, value] of args.entries()) {
+    if (value === undefined) continue;
+    argsString += argsString === '' ? '?' : '&';
+    argsString += `${encodeURIComponent(String(key))}=${
+        encodeURIComponent(String(value))}`;
+  }
+  return argsString;
+}
