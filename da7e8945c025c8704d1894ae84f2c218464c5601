@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8c5f80_916f90fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-07T17:26:39Z",
+      "side": 1,
+      "message": "I\u0027m not sure the metric will make sense with the data as-is (as you\u0027ll be averaging across multiple tracks) but LGTM assuming you sort out a consistent tid to emit this from :)",
+      "revId": "da7e8945c025c8704d1894ae84f2c218464c5601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
