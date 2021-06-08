@@ -54,6 +54,24 @@ Otherwise, you can do a full merge:
 git merge <sha1>
 ```
 
+Update the CHANGELOG with a dedicated entry for the new minor version.
+This is important because the
+[write_version_header.py](tools/write_version_header.py) script, which is
+invoked by the build system, looks at the CHANGELOG to work out the latest
+v${maj}.${min} version.
+
+For an example see [r.android.com/1730332](https://r.android.com/1730332)
+
+```txt
+v16.1 - 2021-06-08:
+  Tracing service and probes:
+    * Cherry-pick of r.android.com/1716718 which missed the v16 branch ... .
+
+
+v16.0 - 2021-06-01:
+  ...
+```
+
 ## Building and tagging the release
 
 1. Generate and commit the amalgamated source files.
