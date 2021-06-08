@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3dc03d_147cb205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-08T23:42:09Z",
+      "side": 1,
+      "message": "Andrii: would appreciate if you could give this a quick look just to make sure my configuration makes sense (especially around ACLs)",
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
