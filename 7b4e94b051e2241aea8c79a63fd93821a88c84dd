@@ -16,6 +16,126 @@
       "message": "Andrii: would appreciate if you could give this a quick look just to make sure my configuration makes sense (especially around ACLs)",
       "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e385705e_ad0dc37b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "this looks really good, I\u0027m really impressed with how fast you are grasping how to use us 👍",
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbd54cc_eabd6048",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "TIL you use chrome-style presubmit scripts.",
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c450ac38_fbd0b30e",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "please also enable use of bbagent (yet another slow migration we are in the middle of):\nluci.recipe.defaults.use_bbagent.set(True)",
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1048fa5_56afbbcb",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "unless you want to specifically omit a file, don\u0027t list those you want. Default is to write to disk everything that was generated, which is great in case we split some config file into 2 in the future.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278e07c7_ebcf1acd",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "ing\n\n(yeah, it\u0027s weird 😞 https://chrome-swarming.appspot.com/)",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f79ebd_28112eae",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-08T23:52:20Z",
+      "side": 1,
+      "message": "note: as soon as you land, this will trigger a build per each tag already existing. There won\u0027t be any retries, so it\u0027s probably OK.",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
