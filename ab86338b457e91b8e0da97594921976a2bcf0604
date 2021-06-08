@@ -56,6 +56,30 @@
       },
       "revId": "ab86338b457e91b8e0da97594921976a2bcf0604",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183f1b22_0f417a54",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-08T17:15:21Z",
+      "side": 1,
+      "message": "Yes, will be used by the test later on (spoiler: aosp/1727352)",
+      "parentUuid": "88e3796b_b0e76f2c",
+      "range": {
+        "startLine": 947,
+        "startChar": 17,
+        "endLine": 947,
+        "endChar": 27
+      },
+      "revId": "ab86338b457e91b8e0da97594921976a2bcf0604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
