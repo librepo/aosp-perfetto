@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure the metric will make sense with the data as-is (as you\u0027ll be averaging across multiple tracks) but LGTM assuming you sort out a consistent tid to emit this from :)",
       "revId": "da7e8945c025c8704d1894ae84f2c218464c5601",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd64593_72b501a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833319
+      },
+      "writtenOn": "2021-06-08T08:41:36Z",
+      "side": 1,
+      "message": "Ah, you are right. I think I need to separate the metrics for each track. In the future, we might have a use case that needs multiple tracks and the metrics should be separated for each track. And, it can be useful to check whether we have only one track or not.",
+      "parentUuid": "9e8c5f80_916f90fa",
+      "revId": "da7e8945c025c8704d1894ae84f2c218464c5601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
