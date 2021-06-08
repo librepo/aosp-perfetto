@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0479e6a2_2b457b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-08T12:22:53Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "94f708ebeaa333e803839a35e33e1ee85a8ce071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8700a0_4e1b7970",
+        "filename": "protos/perfetto/metrics/android/hwcomposer.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-08T12:22:53Z",
+      "side": 1,
+      "message": "nit: abbreviations should only have first letter capitalized (i.e. this should be DpuVoteMetrics)",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "94f708ebeaa333e803839a35e33e1ee85a8ce071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
