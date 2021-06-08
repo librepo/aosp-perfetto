@@ -16,6 +16,46 @@
       "message": "hjd@: ping on this (and also the cl on top of it)",
       "revId": "ab86338b457e91b8e0da97594921976a2bcf0604",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86248d1_ef4c2397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-08T10:47:47Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "ab86338b457e91b8e0da97594921976a2bcf0604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e3796b_b0e76f2c",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-08T10:47:47Z",
+      "side": 1,
+      "message": "Was this on purpose? I can\u0027t see where this is used.",
+      "range": {
+        "startLine": 947,
+        "startChar": 17,
+        "endLine": 947,
+        "endChar": 27
+      },
+      "revId": "ab86338b457e91b8e0da97594921976a2bcf0604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
