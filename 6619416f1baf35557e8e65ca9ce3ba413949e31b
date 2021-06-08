@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e677cc3_51dac5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-08T22:21:12Z",
+      "side": 1,
+      "message": "LG with a bunch of comments",
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a9aa72_6a3943fa",
+        "filename": "debian/postinst",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-08T22:21:12Z",
+      "side": 1,
+      "message": "you probably want to add here a \n\nrm -f /run/perfetto/* to unlink the sockets.\nIf somebody messes up with them (e.g. by manually starting traced and then using systemd) I think it will fail to start, failing on bind().\n\n(in general see what CrOS is doing, codesearch for f:chromeos-base/perfetto/files/init/traced.conf)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73df7343_1ff485c6",
+        "filename": "debian/postinst",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-08T22:21:12Z",
+      "side": 1,
+      "message": "this shoudl be traced.traced\n\ntraced-consumer is misleading, because that should only be used to chwon the socket (which you did rightly in /Debian/traced.service with that\nExecStart\u003d/usr/sbin/traced \\\n    --set-socket-permissions traced:0666:traced-consumer:0660\n)",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a087bd4_fcaedf8f",
+        "filename": "debian/postrm",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-08T22:21:12Z",
+      "side": 1,
+      "message": "maybe only /run/perfetto/* but not the dir itself?\n\nremoving the all run file can cause bugs to apps if they assume the directory is there.",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
