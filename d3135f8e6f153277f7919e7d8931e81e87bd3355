@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9323ab0f_8d2a2e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-09T19:55:05Z",
+      "side": 1,
+      "message": "ah thanks for fixing this.\nLG assuming the CI is fine.",
+      "revId": "d3135f8e6f153277f7919e7d8931e81e87bd3355",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
