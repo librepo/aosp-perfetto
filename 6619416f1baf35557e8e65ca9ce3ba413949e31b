@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdfbefb2_646bd62d",
+        "filename": "debian/postinst",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-09T14:40:07Z",
+      "side": 1,
+      "message": "\u003e If somebody messes up with them (e.g. by manually starting traced and then using systemd) I think it will fail to start, failing on bind().\n\nThis won\u0027t help. This script is only run on install.",
+      "parentUuid": "b9a9aa72_6a3943fa",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73df7343_1ff485c6",
         "filename": "debian/postinst",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-08T22:21:12Z",
       "side": 1,
       "message": "this shoudl be traced.traced\n\ntraced-consumer is misleading, because that should only be used to chwon the socket (which you did rightly in /Debian/traced.service with that\nExecStart\u003d/usr/sbin/traced \\\n    --set-socket-permissions traced:0666:traced-consumer:0660\n)",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428ce16f_70553846",
+        "filename": "debian/postinst",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-09T14:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73df7343_1ff485c6",
       "range": {
         "startLine": 7,
         "startChar": 13,
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-08T22:21:12Z",
       "side": 1,
       "message": "maybe only /run/perfetto/* but not the dir itself?\n\nremoving the all run file can cause bugs to apps if they assume the directory is there.",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4df86c_9f938bc3",
+        "filename": "debian/postrm",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-06-09T14:40:07Z",
+      "side": 1,
+      "message": "not sure, i don\u0027t think we should leave an empty directory behind if the package is uninstalled.",
+      "parentUuid": "8a087bd4_fcaedf8f",
       "range": {
         "startLine": 3,
         "startChar": 12,
