@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec8158f0_b9189c2c",
+        "filename": "debian/postinst",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-09T17:05:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bdfbefb2_646bd62d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73df7343_1ff485c6",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "not sure, i don\u0027t think we should leave an empty directory behind if the package is uninstalled.",
       "parentUuid": "8a087bd4_fcaedf8f",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "6619416f1baf35557e8e65ca9ce3ba413949e31b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eef697d_6c36e256",
+        "filename": "debian/postrm",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-09T17:05:52Z",
+      "side": 1,
+      "message": "sorry didn\u0027t realize this on uninstallation, thought was onstop. my bad.",
+      "parentUuid": "9c4df86c_9f938bc3",
       "range": {
         "startLine": 3,
         "startChar": 12,
