@@ -17,6 +17,7 @@ import {Draft} from 'immer';
 import {assertExists, assertTrue} from '../base/logging';
 import {randomColor} from '../common/colorizer';
 import {
+  CacheTrace,
   ConvertTrace,
   ConvertTraceAndDownload,
   ConvertTraceToPprof
@@ -198,8 +199,9 @@ export const StateActions = {
     ConvertTraceToPprof(args.pid, args.src, args.ts1, args.ts2);
   },
 
-  setUuid(state: StateDraft, args: {uuid: string}) {
-    state.traceUuid = args.uuid;
+  setUuid(state: StateDraft, args: {traceUuid: string, file: Blob}) {
+    state.traceUuid = args.traceUuid;
+    CacheTrace(args.file, args.traceUuid);
   },
 
   addTracks(state: StateDraft, args: {tracks: AddTrackArgs[]}) {

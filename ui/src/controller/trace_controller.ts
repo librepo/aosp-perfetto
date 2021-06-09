@@ -25,6 +25,7 @@ import {HttpRpcEngine} from '../common/http_rpc_engine';
 import {iter, slowlyCountRows, STR} from '../common/query_iterator';
 import {EngineMode} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
+import {getCurrentTrace} from '../common/trace_utils';
 import {WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 
@@ -462,7 +463,14 @@ export class TraceController extends Controller<States> {
     if (!it.valid()) {
       throw new Error('metadata.trace_uuid was unexpectedly NULL.');
     }
-    globals.dispatch(Actions.setUuid({uuid: it.row.str_value}));
+    getCurrentTrace()
+        .then(file => {
+          globals.dispatch(
+              Actions.setUuid({traceUuid: it.row.str_value, file}));
+        })
+        .catch(error => {
+          throw new Error(`Failed to get current trace ${error}`);
+        });
   }
 
   async initialiseHelperViews() {

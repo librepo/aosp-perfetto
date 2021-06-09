@@ -488,6 +488,7 @@ function onCssLoaded(router: Router) {
   const stateHash = Router.param('s');
   const urlHash = Router.param('url');
   const androidBugTool = Router.param('openFromAndroidBugTool');
+  const traceUuid = Router.param('trace_uuid');
   if (typeof stateHash === 'string' && stateHash) {
     globals.dispatch(Actions.loadPermalink({
       hash: stateHash,
@@ -526,6 +527,14 @@ function onCssLoaded(router: Router) {
         .catch(e => {
           console.error(e);
         });
+  } else if (traceUuid) {
+    const traceRaw = localStorage.getItem(traceUuid);
+    if (traceRaw) {
+      const trace: File = JSON.parse(traceRaw);
+      globals.dispatch(Actions.openTraceFromFile({
+        file: trace,
+      }));
+    }
   }
 
   // Add support for opening traces from postMessage().

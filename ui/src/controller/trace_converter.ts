@@ -121,6 +121,10 @@ export function ConvertTraceToPprof(
       });
 }
 
+export function CacheTrace(trace: Blob, traceUuid: string) {
+  localStorage.put(traceUuid, JSON.stringify(trace));
+}
+
 async function runTraceconv(trace: Blob, args: string[]) {
   const deferredRuntimeInitialized = defer<void>();
   const module = trace_to_text({

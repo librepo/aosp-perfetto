@@ -20,6 +20,7 @@ import {TRACE_SUFFIX} from '../common/constants';
 import {ConversionJobStatus} from '../common/conversion_jobs';
 import {QueryResponse} from '../common/queries';
 import {EngineMode, TraceArrayBufferSource} from '../common/state';
+import {getCurrentTrace} from '../common/trace_utils';
 import * as version from '../gen/perfetto_version';
 
 import {Animation} from './animation';
@@ -341,43 +342,6 @@ function popupFileSelectionDialogOldUI(e: Event) {
   delete getFileElement().dataset['video'];
   getFileElement().dataset['useCatapultLegacyUi'] = '1';
   getFileElement().click();
-}
-
-function downloadTraceFromUrl(url: string): Promise<File> {
-  return m.request({
-    method: 'GET',
-    url,
-    // TODO(hjd): Once mithril is updated we can use responseType here rather
-    // than using config and remove the extract below.
-    config: xhr => {
-      xhr.responseType = 'blob';
-      xhr.onprogress = progress => {
-        const percent = (100 * progress.loaded / progress.total).toFixed(1);
-        globals.dispatch(Actions.updateStatus({
-          msg: `Downloading trace ${percent}%`,
-          timestamp: Date.now() / 1000,
-        }));
-      };
-    },
-    extract: xhr => {
-      return xhr.response;
-    }
-  });
-}
-
-async function getCurrentTrace(): Promise<Blob> {
-  // Caller must check engine exists.
-  const engine = assertExists(Object.values(globals.state.engines)[0]);
-  const src = engine.source;
-  if (src.type === 'ARRAY_BUFFER') {
-    return new Blob([src.buffer]);
-  } else if (src.type === 'FILE') {
-    return src.file;
-  } else if (src.type === 'URL') {
-    return downloadTraceFromUrl(src.url);
-  } else {
-    throw new Error(`Loading to catapult from source with type ${src.type}`);
-  }
 }
 
 function openCurrentTraceWithOldUI(e: Event) {
