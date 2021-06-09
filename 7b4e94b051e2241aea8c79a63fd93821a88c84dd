@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "02dd97bb_ddc72455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-09T11:28:32Z",
+      "side": 1,
+      "message": "LG with Andrii\u0027s comments addressed (I am mainly stamping and doubling Andrii\u0027s +1 :D) ",
+      "revId": "7b4e94b051e2241aea8c79a63fd93821a88c84dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6dbd54cc_eabd6048",
         "filename": "PRESUBMIT.py",
         "patchSetId": 1
