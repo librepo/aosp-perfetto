@@ -14,6 +14,7 @@
 
 import * as m from 'mithril';
 
+import {urlArgsToString} from '../base/string_utils';
 import {Actions, DeferredAction} from '../common/actions';
 import {Analytics} from '../frontend/analytics';
 
@@ -50,11 +51,35 @@ export class Router {
   }
 
   /**
+   * Returns the url arguments as a string.
+   */
+  getArgs(): string {
+    const hash = window.location.hash;
+    return hash.indexOf('?') === -1 ? '' :
+                                      hash.substring(hash.indexOf('?') + 1);
+  }
+
+  /**
+   * Extracts the parameters from |window.location.hash| and puts them in a map.
+   */
+  getUrlParameters(): Map<string, string> {
+    const params = new Map<string, string>();
+    (new URLSearchParams(this.getArgs())).forEach((value, key) => {
+      params.set(key, value);
+    });
+    return params;
+  }
+
+  /**
    * Sets |route| on |window.location.hash|. If |route| if not defined in
    * |this.routes|, dispatches a navigation to |this.defaultRoute|.
+   *
+   * The route will look like:
+   * "#!/viewer?trace_id=65b6deba-6cf5-7fb4-c24b-96f3e001996e"
    */
-  setRouteOnHash(route: string) {
-    history.pushState(undefined, "", ROUTE_PREFIX + route);
+  setRouteOnHash(route: string, args?: Map<string, string>) {
+    const argsString = args == null ? '' : urlArgsToString(args);
+    history.pushState(undefined, '', ROUTE_PREFIX + route + argsString);
     this.logging.updatePath(route);
 
     if (!(route in this.routes)) {
