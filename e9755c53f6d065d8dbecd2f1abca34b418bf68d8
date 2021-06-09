@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "e9755c53f6d065d8dbecd2f1abca34b418bf68d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c075eb_c7ba710d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-09T13:10:49Z",
+      "side": 1,
+      "message": "actually think I need to do the magic merge first",
+      "revId": "e9755c53f6d065d8dbecd2f1abca34b418bf68d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
