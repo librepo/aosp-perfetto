@@ -129,6 +129,7 @@ async function main() {
   parser.addArgument(['--no-build', '-n'], {action: 'storeTrue'});
   parser.addArgument(['--no-wasm', '-W'], {action: 'storeTrue'});
   parser.addArgument(['--run-unittests', '-t'], {action: 'storeTrue'});
+  parser.addArgument(['--run-integrationtests', '-T'], {action: 'storeTrue'});
   parser.addArgument(['--debug', '-d'], {action: 'storeTrue'});
   parser.addArgument(['--interactive', '-i'], {action: 'storeTrue'});
 
@@ -146,6 +147,7 @@ async function main() {
   cfg.watch = !!args.watch;
   cfg.verbose = !!args.verbose;
   cfg.debug = !!args.debug;
+  cfg.testRegex = args.test_regex;
   cfg.startHttpServer = args.serve;
   if (args.interactive) {
     process.env.PERFETTO_UI_TESTS_INTERACTIVE = '1';
@@ -210,6 +212,9 @@ async function main() {
   }
   if (args.run_unittests) {
     runTests('jest.unittest.config.js');
+  }
+  if (args.run_integrationtests) {
+    runTests('jest.integrationtest.config.js');
   }
 }
 
