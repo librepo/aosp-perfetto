@@ -14,8 +14,6 @@
 
 module.exports = {
   transform: {},
-  testRegex: '.*_headlesstest.js$',
-  globalSetup: './headless_setup.js',
-  globalTeardown: './headless_teardown.js',
-  testEnvironment: './headless_environment.js'
+  testRegex: '_(unittest|jsdomtest)[.]js$',
+  testEnvironment: 'jsdom'
 }
