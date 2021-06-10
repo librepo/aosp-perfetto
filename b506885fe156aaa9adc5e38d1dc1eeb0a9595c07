@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f57d48_6e4f9d70",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749abc8f_b5df0dd9",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2d0a11f_dbbf00e3",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-10T10:31:03Z",
       "side": 1,
       "message": "nit:\n\n  bool has_end_bound \u003d false;\n  bool has_start_bound \u003d false;\n  for (const auto\u0026 c : cs) {\n     has_end_bound |\u003d [...];\n     has_start_bound |\u003d [...];\n  }\n\nmight be a bit clearer but up to you.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1c3ea1_e0526ea7",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d0a11f_dbbf00e3",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0611a53a_865cb8d2",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Removed that comment.",
+      "parentUuid": "744ab016_aa9974df",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4b459e_332cb51d",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-06-10T10:31:03Z",
       "side": 1,
       "message": "I\u0027m a bit confused by this, I think that ValidateConstraints should ensure the constraints exist. Was this meant to check if the constraint \u003d\u003d -1 instead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff98f948_c5061ec4",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4b459e_332cb51d",
       "range": {
         "startLine": 74,
         "startChar": 6,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbb2e5b_ff23a03b",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebb7dcd8_40855c97",
+      "range": {
+        "startLine": 273,
+        "startChar": 9,
+        "endLine": 273,
+        "endChar": 10
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ada058f_2bfe6fdb",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-06-10T10:31:03Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9cec0f_aa84a38b",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ada058f_2bfe6fdb",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -190,6 +334,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "616e80fc_735928ae",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f41a106_bde78f52",
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cb6da0_0899f9c8",
@@ -213,6 +375,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df2dc26_316b8fb0",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Removed this - I wrote this before I implemented everything else - turns out the trace_bounds were not needed.",
+      "parentUuid": "56cb6da0_0899f9c8",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a7602d_a9ebf9a3",
@@ -226,6 +412,30 @@
       "writtenOn": "2021-06-10T10:31:03Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09cc947_86edc15c",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T15:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a7602d_a9ebf9a3",
       "range": {
         "startLine": 2,
         "startChar": 17,
