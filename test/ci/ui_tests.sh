@@ -16,8 +16,19 @@
 INSTALL_BUILD_DEPS_ARGS="--ui"
 source $(dirname ${BASH_SOURCE[0]})/common.sh
 
-tools/node ui/build.js --out ${OUT_PATH}
+UNBUF="stdbuf -i0 -o0 -e0"
+
+$UNBUF ui/build --out ${OUT_PATH}
 
 cp -a ${OUT_PATH}/ui/dist/ /ci/artifacts/ui
 
-tools/node ui/build.js --out ${OUT_PATH} --no-build --run-tests
+$UNBUF ui/run-unittests --out ${OUT_PATH} --no-build
+
+set +e
+$UNBUF ui/run-integrationtests --out ${OUT_PATH} --no-build
+RES=$?
+
+# Copy the screenshots for diff testing, even if the test fails.
+cp -a ${OUT_PATH}/ui-test-artifacts /ci/artifacts/ui-test-artifacts
+
+exit $RES
