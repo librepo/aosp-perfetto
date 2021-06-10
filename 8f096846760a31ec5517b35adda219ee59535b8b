@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "8f096846760a31ec5517b35adda219ee59535b8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca534ca_79d9a30c",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1098293
+      },
+      "writtenOn": "2021-06-10T16:35:54Z",
+      "side": 1,
+      "message": "groups\n(sorry, didn\u0027t notice before)",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "8f096846760a31ec5517b35adda219ee59535b8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
