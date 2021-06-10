@@ -83,7 +83,7 @@ mkdir -m 777 -p $CCACHE_DIR
 export PERFETTO_TEST_GN_ARGS="${PERFETTO_TEST_GN_ARGS} cc_wrapper=\"ccache\""
 
 export PERFETTO_TEST_NINJA_ARGS=""
-$PERFETTO_TEST_SCRIPT
+stdbuf -i0 -e0 -o0 $PERFETTO_TEST_SCRIPT
 
 # The code after this point will NOT run if the test fails (because of set -e).
 

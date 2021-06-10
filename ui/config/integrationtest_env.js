@@ -1,4 +1,4 @@
-// Copyright (C) 2018 The Android Open Source Project
+// Copyright (C) 2021 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,11 +22,29 @@ module.exports = class HeadlessEnvironment extends NodeEnvironment {
 
   async setup() {
     await super.setup();
-    this.global.__BROWSER__ = await puppeteer.launch();
+    this.global.__BROWSER__ = await puppeteer.launch({
+      args: [
+        '--window-size=1920,1080',
+        '--disable-accelerated-2d-canvas',
+        '--disable-gpu',
+        '--enable-benchmarking',  // Disable finch and other sources of non
+                                  // determinism.
+      ],
+
+      // This is so screenshot in --interactive and headles mode match. The
+      // scrollbars are never part of the screenshot, but without this cmdline
+      // switch, in headless mode we don't get any blank space (as if it was
+      // overflow:hidden) and that changes the layout of the page.
+      ignoreDefaultArgs: ['--hide-scrollbars'],
+
+      headless: process.env.PERFETTO_UI_TESTS_INTERACTIVE !== '1',
+    });
   }
 
   async teardown() {
-    await this.global.__BROWSER__.close();
+    if (this.global.__BROWSER__) {
+      await this.global.__BROWSER__.close();
+    }
     await super.teardown();
   }
 
