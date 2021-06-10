@@ -16,6 +16,224 @@
       "message": "PTAL thanks!",
       "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6f2784_05491512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "lgtm with a question about the constraints ",
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749abc8f_b5df0dd9",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d0a11f_dbbf00e3",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "nit:\n\n  bool has_end_bound \u003d false;\n  bool has_start_bound \u003d false;\n  for (const auto\u0026 c : cs) {\n     has_end_bound |\u003d [...];\n     has_start_bound |\u003d [...];\n  }\n\nmight be a bit clearer but up to you.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744ab016_aa9974df",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "I think the comment in the header says you can omit the constraints and it will pick the trace bounds?",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 70
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4b459e_332cb51d",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this, I think that ValidateConstraints should ensure the constraints exist. Was this meant to check if the constraint \u003d\u003d -1 instead?",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb7dcd8_40855c97",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "fyi just in case this was supposed to be something else",
+      "range": {
+        "startLine": 273,
+        "startChar": 9,
+        "endLine": 273,
+        "endChar": 10
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ada058f_2bfe6fdb",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f41a106_bde78f52",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cb6da0_0899f9c8",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "If I understand it correctly the code seems to be a mix of these two with neither of them working quite right at the moment",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a7602d_a9ebf9a3",
+        "filename": "src/trace_processor/dynamic/experimental_flat_slice_generator_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-10T10:31:03Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b506885fe156aaa9adc5e38d1dc1eeb0a9595c07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
