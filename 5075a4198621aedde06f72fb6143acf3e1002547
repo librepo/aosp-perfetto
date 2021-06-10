@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab1fa00_05adf253",
+        "filename": "infra/luci/recipe_modules/macos_sdk/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T21:49:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725a6980_a92be76b",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "570d7890_b3c6172a",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-06-10T21:43:57Z",
       "side": 1,
       "message": "do we need the \"examples\"  file?",
+      "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f191bc99_701c1fe3",
+        "filename": "infra/luci/recipe_modules/macos_sdk/examples/full.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T21:49:33Z",
+      "side": 1,
+      "message": "The recipe scripts complain about insufficient test coverage if I don\u0027t include unfortunately.\n\nChrome\u0027s made their engineering practices too good :D",
+      "parentUuid": "570d7890_b3c6172a",
       "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
