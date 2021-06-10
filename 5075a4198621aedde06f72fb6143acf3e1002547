@@ -16,6 +16,63 @@
       "message": "PTAL thanks!",
       "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5320905_c18bcfe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-10T21:43:57Z",
+      "side": 1,
+      "message": "LG with some comments. can we avoid pulling the examples/ dir?",
+      "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725a6980_a92be76b",
+        "filename": "infra/luci/recipe_modules/macos_sdk/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-10T21:43:57Z",
+      "side": 1,
+      "message": "update copyright headers with AOSP\u0027s\nhere and in other files",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570d7890_b3c6172a",
+        "filename": "infra/luci/recipe_modules/macos_sdk/examples/full.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-10T21:43:57Z",
+      "side": 1,
+      "message": "do we need the \"examples\"  file?",
+      "revId": "5075a4198621aedde06f72fb6143acf3e1002547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
