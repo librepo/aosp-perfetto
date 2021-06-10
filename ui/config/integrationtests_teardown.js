@@ -12,6 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-test('example unit test', () => {
-  expect(1 + 1).toBe(2);
-});
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+module.exports = async function() {
+  const proc = global.__DEV_SERVER__;
+  proc.kill();
+  await sleep(100);
+  for (;;) {
+    if (proc.exitCode !== null || proc.killed) break;
+    console.log('Waiting for build.js termination');
+    await sleep(1000);
+  }
+}

@@ -14,6 +14,6 @@
 
 module.exports = {
   transform: {},
-  testRegex: '_jsdomtest.js$',
+  testRegex: '_(unittest|jsdomtest)[.]js$',
   testEnvironment: 'jsdom'
 }
