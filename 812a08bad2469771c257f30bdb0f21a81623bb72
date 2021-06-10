@@ -22,6 +22,30 @@
       },
       "revId": "812a08bad2469771c257f30bdb0f21a81623bb72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a89c15_093d33f6",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-10T16:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ab62bc_0daecee2",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 61
+      },
+      "revId": "812a08bad2469771c257f30bdb0f21a81623bb72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
