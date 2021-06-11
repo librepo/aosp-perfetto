@@ -55,8 +55,9 @@ RUN set -ex; \
                libpango-1.0-0 libpangocairo-1.0-0 libstdc++6 libx11-6 \
                libx11-xcb1 libxcb1 libxcomposite1 libxcursor1 libxdamage1 \
                libxext6 libxfixes3 libxi6 libxrandr2 libxrender1 libxss1 \
-               libxtst6 ca-certificates fonts-liberation libappindicator1 \
-               libnss3 lsb-release xdg-utils
+               libxtst6 ca-certificates libappindicator1 libnss3 lsb-release \
+               xdg-utils fonts-liberation fonts-ipafont-gothic fonts-wqy-zenhei \
+               fonts-thai-tlwg fonts-kacst fonts-freefont-ttf
 
 COPY testrunner.sh /ci/testrunner.sh
 COPY init.sh /ci/init.sh
