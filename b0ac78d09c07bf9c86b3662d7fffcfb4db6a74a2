@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "63bb0be7_346e6915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-11T13:50:43Z",
+      "side": 1,
+      "message": "As with aosp/1733699 we need it because LUCI tooling complains about lack of test coverage otherwise",
+      "parentUuid": "141deb97_993b612e",
+      "revId": "b0ac78d09c07bf9c86b3662d7fffcfb4db6a74a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a197804c_256cafc7",
         "filename": "infra/luci/recipes/perfetto.expected/ci_win.json",
         "patchSetId": 3
