@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "b0ac78d09c07bf9c86b3662d7fffcfb4db6a74a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141deb97_993b612e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T08:55:50Z",
+      "side": 1,
+      "message": "LGTM. do we need the \"examples\" dir?\nNot a big deal but I can see myself getting fooled by doing codesearches to debug something and realizing only after 20min that I am looking at an example.",
+      "revId": "b0ac78d09c07bf9c86b3662d7fffcfb4db6a74a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a197804c_256cafc7",
+        "filename": "infra/luci/recipes/perfetto.expected/ci_win.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T08:55:50Z",
+      "side": 1,
+      "message": "note to self: if the SDK is installed in another dir, we might have to update win_find_msvc.py to look for VSINSTALLDIR.",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "b0ac78d09c07bf9c86b3662d7fffcfb4db6a74a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
