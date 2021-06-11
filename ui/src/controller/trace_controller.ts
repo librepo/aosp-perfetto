@@ -325,7 +325,17 @@ export class TraceController extends Controller<States> {
     await this.loadTimelineOverview(traceTime);
 
     {
-      const query = 'select to_ftrace(id) from raw limit 1';
+      // A quick heuristic to check if the trace has ftrace events. This is
+      // based on the assumption that most traces that have ftrace either:
+      // - Are proto traces captured via perfetto, in which case traced_probes
+      //   emits ftrace per-cpu stats that end up in the stats table.
+      // - Have a raw event with non-zero cpu or utid.
+      // Note: the "all" in "union all" is load-bearing. Without that, sqlite
+      // will try to remove duplicates and scan the whole sched table.
+      const query = `select '_' as _ from stats
+          where name = "ftrace_cpu_bytes_read_begin"
+          union all select '_' as _ from raw where cpu + 1 > 1 or utid + 1 > 1
+          limit 1`;
       const result = await assertExists(this.engine).query(query);
       const hasFtrace = !!slowlyCountRows(result);
       globals.publish('HasFtrace', hasFtrace);
