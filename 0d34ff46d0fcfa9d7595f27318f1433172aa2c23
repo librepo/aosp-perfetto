@@ -52,6 +52,24 @@
       "parentUuid": "fd4908ba_7faa37aa",
       "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d363bd6_212fd7c4",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T13:00:12Z",
+      "side": 0,
+      "message": "Out of curiosity, how does it know how to compile typescript and which config to use?",
+      "parentUuid": "d83b6021_6f6b8c9c",
+      "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
