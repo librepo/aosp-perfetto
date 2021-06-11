@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "c7154eb3bfc7406af4b9316ca917dc08027b0ea3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2277c816_d04cdb60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2021-06-11T16:37:43Z",
+      "side": 1,
+      "message": "\u003e because we were joiing with a table which was grouped by CPU\n\u003e as well. This meant we got (num of cpus) instead.\n\nI suggest to rephrase this as:\nbecause we joined with a table that was grouped by time_in_state_cpu_id (representing a cluster). This meant we got the same core_type label if the cluster was not known from the power profile mapping.",
+      "revId": "c7154eb3bfc7406af4b9316ca917dc08027b0ea3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21e2eb1_cad3958a",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2021-06-11T16:37:43Z",
+      "side": 1,
+      "message": "We are guaranteed to always have runtime_ms \u003e 0 here because of L62. We should instead mention that we remove the time_in_state_cpu column and sum runtimes.\n\nFor example:\nGroup by utid and core_type only (i.e. excluding time_in_state_cpu) so that the _event output has only one track per core_type label.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 60
+      },
+      "revId": "c7154eb3bfc7406af4b9316ca917dc08027b0ea3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
