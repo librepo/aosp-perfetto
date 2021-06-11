@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989d24f7_30470fe1",
+        "filename": "src/trace_processor/metrics/android/android_powrails.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-11T17:00:32Z",
+      "side": 1,
+      "message": "This assumes that max(value) happens at start and min(value) at end. This may not be true if e.g. the device is charging.\n\nI think we need a bit more subtle logic which computes the value at min and value at max and then does the difference.\n\nSomething like:\nSELECT (value_at_max_ts - value_at_min_ts) / (max_ts - min_ts)\nFROM\n(SELECT min(ts), value from power_rails_counters WHERE name \u003d power_rails_counters.name),\n(SELECT max(ts), value from power_rails_counters WHERE name \u003d power_rails_counters.name)",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "74bc111865a96c63775d3f8041fe2ae2a88043ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
