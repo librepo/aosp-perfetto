@@ -88,6 +88,24 @@
       "parentUuid": "7d363bd6_212fd7c4",
       "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28441468_9737119f",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T14:37:29Z",
+      "side": 0,
+      "message": "hmm sounds very fragile. I think the best thing if you are really attached to that is to keep in .gitignore and having a local copy.",
+      "parentUuid": "8a46c83f_6b353152",
+      "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
