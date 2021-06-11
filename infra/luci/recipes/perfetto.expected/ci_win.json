@@ -64,9 +64,7 @@
   {
     "cmd": [
       "python3",
-      "tools/install-build-deps",
-      "--ui",
-      "--android"
+      "tools/install-build-deps"
     ],
     "cwd": "[CACHE]\\builder\\perfetto",
     "infra_step": true,
