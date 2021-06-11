@@ -63,6 +63,7 @@
   },
   {
     "cmd": [
+      "python3",
       "tools/install-build-deps",
       "--ui",
       "--android"
