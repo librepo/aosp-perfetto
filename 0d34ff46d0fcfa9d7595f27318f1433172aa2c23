@@ -70,6 +70,24 @@
       "parentUuid": "d83b6021_6f6b8c9c",
       "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a46c83f_6b353152",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-11T13:14:38Z",
+      "side": 0,
+      "message": "I think at the moment it doesn\u0027t know which config to use :(. I should have passed the config to it, something like this: http://shortn/_I8Rrhl8m9s.",
+      "parentUuid": "7d363bd6_212fd7c4",
+      "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
