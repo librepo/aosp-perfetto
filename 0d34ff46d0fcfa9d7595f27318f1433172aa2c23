@@ -34,6 +34,24 @@
       "parentUuid": "6213dde9_73736479",
       "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83b6021_6f6b8c9c",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-11T12:54:27Z",
+      "side": 0,
+      "message": "The advantage of this is that you can click a button in the editor and it will run a single test you selected. You don\u0027t need to run the command line, filtering out the test you want. I think it\u0027s convenient: https://screenshot.googleplex.com/7JJwW5YvnuHvuij.\n\nIf I am the only one using this, maybe I can keep it locally and add it to the `.gitignore`.",
+      "parentUuid": "fd4908ba_7faa37aa",
+      "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
