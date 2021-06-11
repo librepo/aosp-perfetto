@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92416e51_ec9a9806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-11T10:00:44Z",
+      "side": 1,
+      "message": "Thanks for sending this over.",
+      "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543d79e7_1343f63e",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-11T10:00:44Z",
+      "side": 1,
+      "message": "Where will `PERFETTO_UI_TESTS_INTERACTIVE` be used?",
+      "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdc32e3_ad64f11a",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-11T10:00:44Z",
+      "side": 1,
+      "message": "Nit: missing semicolon",
+      "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
