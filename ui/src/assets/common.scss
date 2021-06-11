@@ -91,6 +91,10 @@ body>main {
     overscroll-behavior: none;
 }
 
+body.testing {
+  -webkit-font-smoothing: none;
+}
+
 h1,
 h2,
 h3 {

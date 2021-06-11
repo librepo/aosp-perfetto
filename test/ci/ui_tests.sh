@@ -21,3 +21,14 @@ ui/build --out ${OUT_PATH}
 cp -a ${OUT_PATH}/ui/dist/ /ci/artifacts/ui
 
 ui/run-unittests --out ${OUT_PATH} --no-build
+
+set +e
+ui/run-integrationtests --out ${OUT_PATH} --no-build
+RES=$?
+
+# Copy the screenshots for diff testing, even if the test fails.
+if [ -d ${OUT_PATH}/ui-test-artifacts ]; then
+  cp -a ${OUT_PATH}/ui-test-artifacts /ci/artifacts/ui-test-artifacts
+fi
+
+exit $RES
