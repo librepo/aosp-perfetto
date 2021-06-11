@@ -799,7 +799,9 @@ const SidebarFooter: m.Component = {
                 title: `Channel: ${globals.channel}`,
                 target: '_blank',
               },
-              `${version.VERSION}`),
+              // Replace the version string with a fixed label to avoid
+              // screenshot test mismatch.
+              `${globals.testing ? 'v.TESTING' : version.VERSION}`),
             ),
     );
   }
