@@ -16,6 +16,24 @@
       "message": "Do we need to delete this? I am using it for running unit tests from the IDE.\n\nI don\u0027t think `ui/config/jest.unittest.config.js` will work instead, because that one assumes that files have already been converted to `js` and no transformation is neeeded.",
       "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4908ba_7faa37aa",
+        "filename": "ui/config/jest.individual.unit.config.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T12:16:40Z",
+      "side": 0,
+      "message": "Can you just use run-tests --watch?\nmy problem with this is that:\n\n1. It\u0027s something that we won\u0027t ever cover by default, so it\u0027s doomed to bitrot over time.\n2. It realistically builds things in some other way (how does it know which tsconfig to use? controller vs frontend? how to run rollup?\n3. It requires yet another node dependency (js-test) (which BTW I think I accidentally removed in some other recent CL)\n4. It\u0027s undocumented how to use this and even if you documented cannot work with all test types.\n\nI never tries this, what\u0027s the advantage over --watch?",
+      "parentUuid": "6213dde9_73736479",
+      "revId": "0d34ff46d0fcfa9d7595f27318f1433172aa2c23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

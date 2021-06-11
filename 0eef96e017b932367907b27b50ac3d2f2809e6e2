@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd179611_d7ef84bc",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T12:16:40Z",
+      "side": 1,
+      "message": "oh fair Q. IT\u0027s in the next CL, to decide headless vs non-headless:\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1727352/12/ui/config/integrationtest_env.js#45",
+      "parentUuid": "543d79e7_1343f63e",
+      "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efdc32e3_ad64f11a",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-11T10:00:44Z",
       "side": 1,
       "message": "Nit: missing semicolon",
+      "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ddc316_f35435e7",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-11T12:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efdc32e3_ad64f11a",
       "revId": "0eef96e017b932367907b27b50ac3d2f2809e6e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
