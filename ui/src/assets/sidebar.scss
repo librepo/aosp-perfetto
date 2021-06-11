@@ -280,6 +280,10 @@
     }
 }
 
+body.testing .sidebar-footer {
+  visibility: hidden;
+}
+
 .keycap {
   background-color: #fafbfc;
   border: 1px solid #d1d5da;
