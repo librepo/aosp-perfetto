@@ -70,7 +70,12 @@ class PERFETTO_EXPORT Platform {
   // Creates a sequenced task runner. The easiest implementation is to create
   // a new thread (e.g. use base::ThreadTaskRunner) but this can also be
   // implemented in some more clever way (e.g. using chromiums's scheduler).
-  struct CreateTaskRunnerArgs {};
+  struct CreateTaskRunnerArgs {
+    // Optional. Sets the name to the newly created task runner. In the default
+    // Platform implementation this is a pthread_setname_np() call. The name is
+    // not used in production, is only used to make debugging easier.
+    std::string name_for_debugging;
+  };
   virtual std::unique_ptr<base::TaskRunner> CreateTaskRunner(
       const CreateTaskRunnerArgs&) = 0;
 
