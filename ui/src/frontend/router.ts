@@ -36,25 +36,35 @@ export class Router {
   }
 
   /**
-   * Parses and returns the current route string from |window.location.hash|.
-   * May return routes that are not defined in |this.routes|.
+   * Returns the full url from from |window.location.hash|.
    */
-  getRouteFromHash(): string {
+  getFullRouteFromHash(): string {
     const prefixLength = ROUTE_PREFIX.length;
     const hash = window.location.hash;
 
     // Do not try to parse route if prefix doesn't match.
     if (hash.substring(0, prefixLength) !== ROUTE_PREFIX) return '';
 
-    return hash.split('?')[0].substring(prefixLength);
+    return hash.substring(prefixLength);
+  }
+
+  /**
+   * Parses and returns the current route string from |window.location.hash|.
+   * May return routes that are not defined in |this.routes|.
+   */
+  getRouteFromHash(): string {
+    return this.getFullRouteFromHash().split('?')[0];
   }
 
   /**
    * Sets |route| on |window.location.hash|. If |route| if not defined in
    * |this.routes|, dispatches a navigation to |this.defaultRoute|.
+   *
+   * The route will look like:
+   * "#!/viewer?trace_id=65b6deba-6cf5-7fb4-c24b-96f3e001996e"
    */
-  setRouteOnHash(route: string) {
-    history.pushState(undefined, "", ROUTE_PREFIX + route);
+  setRouteOnHash(route: string, argsString = '') {
+    history.pushState(undefined, '', ROUTE_PREFIX + route + argsString);
     this.logging.updatePath(route);
 
     if (!(route in this.routes)) {
@@ -72,6 +82,9 @@ export class Router {
     const hashRoute = this.getRouteFromHash();
     const newRoute = hashRoute in this.routes ? hashRoute : this.defaultRoute;
     this.dispatch(Actions.navigate({route: newRoute}));
+    const traceUuid = this.getArgs().get('uuid');
+    if (!traceUuid) return;
+    this.dispatch(Actions.setTraceUuid({traceUuid}));
     // TODO(dproy): Handle case when new route has a permalink.
   }
 
@@ -84,6 +97,20 @@ export class Router {
       return this.routes[this.defaultRoute];
     }
     return this.routes[route];
+  }
+
+  /**
+   * Extracts the parameters from |window.location.hash| and puts them in a map.
+   */
+  getArgs(): Map<string, string> {
+    const hash = window.location.hash;
+    const argsPart =
+        hash.indexOf('?') === -1 ? '' : hash.substring(hash.indexOf('?') + 1);
+    const params = new Map<string, string>();
+    (new URLSearchParams(argsPart)).forEach((value, key) => {
+      params.set(key, value);
+    });
+    return params;
   }
 
   static param(key: string) {
