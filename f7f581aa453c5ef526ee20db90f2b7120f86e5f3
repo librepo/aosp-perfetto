@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60d8760_c0c1fcbe",
+        "filename": "ui/src/base/map_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "ddbd4783_fb2d1883",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040f2878_74ebebb3",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-08T10:38:15Z",
       "side": 1,
       "message": "if it-s a map\u003cstring,string\u003e, value  should never be undefined, right?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 38
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98388ba5_b395446e",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Ah yes, here I changed the type of the map last minute and forgot to remove these conditionals.",
+      "parentUuid": "040f2878_74ebebb3",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2e7edd_bc7cd8a3",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845c384c_b1c17a2c",
+      "range": {
+        "startLine": 111,
+        "startChar": 40,
+        "endLine": 111,
+        "endChar": 46
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee18d16_cd4f3779",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-06-08T10:38:15Z",
       "side": 1,
       "message": "nit: s/add/set/ (setTraceUuid?)",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 9
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce342917_41eac59f",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee18d16_cd4f3779",
       "range": {
         "startLine": 201,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18f999a_f2912834",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Forgot to remove this when I changed `state` to `global`.",
+      "parentUuid": "891e6968_6fbe217d",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f51e1fb_d67fc874",
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b69c0e_409182d3",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Forgot to remove this when I changed `state` to `global`.",
+      "parentUuid": "3f51e1fb_d67fc874",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb40ab4_5fe32210",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-06-08T10:38:15Z",
       "side": 1,
       "message": "well if you don\u0027t expect NULL, then nmake the column STR, and you will get the NULL checking for free.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 5
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fea1cba_6c6bc4cf",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb40ab4_5fe32210",
       "range": {
         "startLine": 462,
         "startChar": 0,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ac12fa4_4a24e9c8",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "I tried to address this comment, but I\u0027m not sure the result is what you initially meant.",
+      "parentUuid": "5ad91a22_91a679a7",
+      "range": {
+        "startLine": 295,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2b2f0fa_01db9cba",
         "filename": "ui/src/frontend/router.ts",
         "patchSetId": 8
@@ -232,6 +424,30 @@
       "writtenOn": "2021-06-08T10:38:15Z",
       "side": 1,
       "message": "getArgs, for consistency with the \"args\" argument below?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "f7f581aa453c5ef526ee20db90f2b7120f86e5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f9c71c_9e3f0d26",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-14T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b2f0fa_01db9cba",
       "range": {
         "startLine": 56,
         "startChar": 2,
