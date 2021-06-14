@@ -16,6 +16,24 @@
       "message": "Can you expand on the rationale?\nI am not opposed but maybe we should un-export the ones in query iterator?\nWon\u0027t this cause the editor to pick the constant from either place and hence re-introducing this?",
       "revId": "e6fab9465d446be30bde8877a51b65e162abb7da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db11f13b_b34a6ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-14T09:31:03Z",
+      "side": 1,
+      "message": "I haven\u0027t fixed all the the uses yet, there are lots of actual uses of the old query_iterator module which will be more complicated to change to the new interface: https://source.corp.google.com/search?q\u003dimport.*from.*query_iterator\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\n\nThis was just all the imports that only used NUM/STR/etc which could be changed mechanically.",
+      "parentUuid": "e8820371_c691500d",
+      "revId": "e6fab9465d446be30bde8877a51b65e162abb7da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
