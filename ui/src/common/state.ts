@@ -377,7 +377,8 @@ export function isAdbTarget(target: RecordingTarget):
 
 export function hasActiveProbes(config: RecordConfig) {
   const fieldsWithEmptyResult = new Set<string>(['hpBlockClient']);
-  for (const key in config) {
+  let key: keyof RecordConfig;
+  for (key in config) {
     if (typeof (config[key]) === 'boolean' && config[key] === true &&
         !fieldsWithEmptyResult.has(key)) {
       return true;
@@ -387,8 +388,6 @@ export function hasActiveProbes(config: RecordConfig) {
 }
 
 export interface RecordConfig {
-  [key: string]: null|number|boolean|string|string[];
-
   // Global settings
   mode: RecordMode;
   durationMs: number;
