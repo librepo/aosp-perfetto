@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d6c690_30c06b2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-14T20:35:19Z",
+      "side": 1,
+      "message": "Some comments on the latest patchset",
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c465c0_b886cb2b",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-14T20:35:19Z",
+      "side": 1,
+      "message": "just for clarity can  you add these comments (assuming I am getting them right).\n\nTo dispatch and dispatchMultiple:\n\n// Send the passed dispatch actions to the frontend (which now is the same thread really). The frontend logic will run the actions, compute the new state and invoke back patchState() on us to keep us updated with a copy.\n\nBelow, to patchState()\n\n// This is called by the frontend logic which now owns and handle the source-of-truth state, to give us an update on the newer state updates.",
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152d115d_3a7880b3",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-14T20:35:19Z",
+      "side": 1,
+      "message": "maybe we need to rename this to controllerGlobals otherwise the two \"globals\" will collide (not a big deal, but will make the devtools-based debugging more complicated )",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0118d0f_78ae9853",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-14T20:35:19Z",
+      "side": 1,
+      "message": "fun fun fun, I also found this in https://android-review.googlesource.com/c/platform/external/perfetto/+/1727351/1/ui/src/frontend/frontend_local_state.ts#201\n\nhmm but isn\u0027t the assignment problematic per-se? (Because then we keep updating _visibleState in other functions)?\n\nBoth these states seem very small and cheap to copy, shouldn\u0027t we just copy all the times, it\u0027s like 6 int/strings in total",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 28
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c46dc11_e5b9e42b",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-14T20:35:19Z",
+      "side": 1,
+      "message": "can we just take the MessagePort in the ctor and do the postMessage rather than adding layers of indirection that are used/referenced only once?\nYou are creating a one-off forwardPatches \u003d postmessage.bind() below, which is only ever passed here. Also this.forwardPatches is only ever used once (below on line 124)",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
