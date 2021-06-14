@@ -74,6 +74,25 @@ test('Set valid route on hash', () => {
   expect(dispatch.calls.length).toBe(0);
 });
 
+test('Set valid route with arguments on hash', () => {
+  const dispatch = dingus<(a: DeferredAction) => void>();
+  const router = new Router(
+      '/',
+      {
+        '/': mockComponent,
+        '/a': mockComponent,
+      },
+      dispatch,
+      mockLogging);
+  const prevHistoryLength = window.history.length;
+
+  router.setRouteOnHash('/a', '?trace_id=aaa');
+  expect(window.location.hash).toBe('#!/a?trace_id=aaa');
+  expect(window.history.length).toBe(prevHistoryLength + 1);
+  // No navigation action should be dispatched.
+  expect(dispatch.calls.length).toBe(0);
+});
+
 test('Redirects to default for invalid route in setRouteOnHash ', () => {
   const dispatch = dingus<(a: DeferredAction) => void>();
   // const dispatch = () => {console.log("action received")};
