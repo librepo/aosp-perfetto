@@ -377,7 +377,8 @@ export function isAdbTarget(target: RecordingTarget):
 
 export function hasActiveProbes(config: RecordConfig) {
   const fieldsWithEmptyResult = new Set<string>(['hpBlockClient']);
-  for (const key in config) {
+  let key: keyof RecordConfig;
+  for (key in config) {
     if (typeof (config[key]) === 'boolean' && config[key] === true &&
         !fieldsWithEmptyResult.has(key)) {
       return true;
@@ -387,8 +388,6 @@ export function hasActiveProbes(config: RecordConfig) {
 }
 
 export interface RecordConfig {
-  [key: string]: null|number|boolean|string|string[];
-
   // Global settings
   mode: RecordMode;
   durationMs: number;
@@ -451,6 +450,15 @@ export interface RecordConfig {
   procStatsPeriodMs: number;
 
   chromeCategoriesSelected: string[];
+
+  chromeLogs: boolean;
+  taskScheduling: boolean;
+  ipcFlows: boolean;
+  jsExecution: boolean;
+  webContentRendering: boolean;
+  uiRendering: boolean;
+  inputEvents: boolean;
+  navigationAndLoading: boolean;
 }
 
 export function createEmptyRecordConfig(): RecordConfig {
@@ -518,6 +526,15 @@ export function createEmptyRecordConfig(): RecordConfig {
     procStatsPeriodMs: 1000,
 
     chromeCategoriesSelected: [],
+
+    chromeLogs: false,
+    taskScheduling: false,
+    ipcFlows: false,
+    jsExecution: false,
+    webContentRendering: false,
+    uiRendering: false,
+    inputEvents: false,
+    navigationAndLoading: false,
   };
 }
 
