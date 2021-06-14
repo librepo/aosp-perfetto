@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1e577b_1985a335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-06-14T11:20:32Z",
+      "side": 1,
+      "message": "I don\u0027t even know why exactly Gerrit decided to overwrite this CL with latest patch, I intended it to be a separate CL",
+      "revId": "dd855c6ae1df7c08ac37a38ae0658037b44720ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
