@@ -19,12 +19,15 @@ import {
   Actions,
   DeferredAction,
 } from '../common/actions';
+import {cacheTrace, hasTrace} from '../common/cache_manager';
 import {TRACE_MARGIN_TIME_S} from '../common/constants';
 import {Engine, QueryError} from '../common/engine';
 import {HttpRpcEngine} from '../common/http_rpc_engine';
 import {iter, slowlyCountRows, STR} from '../common/query_iterator';
 import {EngineMode} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
+
+import {getCurrentTrace} from '../common/trace_utils';
 import {WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
 
@@ -472,7 +475,14 @@ export class TraceController extends Controller<States> {
     if (!it.valid()) {
       throw new Error('metadata.trace_uuid could not be found.');
     }
-    globals.dispatch(Actions.setTraceUuid({traceUuid: it.row.str_value}));
+    const traceUuid = it.row.str_value;
+    const traceExists = await hasTrace(traceUuid);
+    if (!traceExists) {
+      getCurrentTrace().then(blob => {
+        cacheTrace(blob, traceUuid);
+      });
+    }
+    globals.dispatch(Actions.setTraceUuid({traceUuid}));
   }
 
   async initialiseHelperViews() {
