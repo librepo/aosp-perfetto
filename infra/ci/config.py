@@ -114,6 +114,14 @@ JOB_CONFIGS = {
         'PERFETTO_TEST_GN_ARGS': 'is_debug=false',
         'PERFETTO_TEST_SCRIPT': 'test/ci/ui_tests.sh',
     },
+    'linux-clang-x86_64-size': {
+        'PERFETTO_TEST_GN_ARGS':
+            'is_debug=false',
+        'PERFETTO_TEST_SCRIPT':
+            'test/ci/size_tests.sh',
+        'PERFETTO_TEST_NINJA_ARGS':
+            'traced traced_probes trace_processor_shell',
+    },
 }
 
 if __name__ == '__main__':
