@@ -16,6 +16,46 @@
       "message": "I remembered one of the OKR\u0027s was to maybe look at binary size, so I spent some time this morning seeing how hard it would be to add Bloaty to the CI so we could track binary size over time and this is the result. I didn\u0027t spend that long inversitaging all the different flags bloaty has so it I might be that there is a more useful breakdown than by file.",
       "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b14f591_450262ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T15:08:58Z",
+      "side": 1,
+      "message": "Uh this is very nice. One request:\n\ninstead of adding a new bot, which causes extra overhead to pull and build again, can we add that as a step to the android-*-release and linux-*-release bots?\nI guess this takes a matter of seconds to run right?\n\nThe way I would do this is:\n\n1. Create a function in test/ci/common.sh like `maybe_report_binary_size_breakdown()`\n2. In that function invoke your script if PERFETTO_TEST_JOB contains the two substrings above.\n2b. Or alternatively, pass a new variable explicily from infra/config.py, like PERFETTO_RUN_BLOATY: 1, which is probably cleaner (IIRC that requires re-deploying the controller appengine to have effect)\n3. At the end of test/ci/{linux,android}_tests.sh invoke maybe_report_binary_size_breakdown\n\nAh also make sure that you copy the report into /ci/artifacts (see https://android-review.googlesource.com/c/platform/external/perfetto/+/1727352/20/test/ci/ui_tests.sh as an example) as that will upload it to GCS.",
+      "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2713bd3e_8bf0635d",
+        "filename": "tools/size-report",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T15:08:58Z",
+      "side": 1,
+      "message": "nit: single quotes, here and elsewhere. \nalso make sure you run yapf -i tools/size-report. the presubmit check only .py files because they cannot know which other files are python scripts (they could look at the shebang but they don\u0027t iirc).",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
