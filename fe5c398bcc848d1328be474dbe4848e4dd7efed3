@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f96fff1_b0a9a8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-15T16:39:35Z",
+      "side": 1,
+      "message": "Please take a look :).",
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c39a3d1_eafbd0bd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-15T16:39:35Z",
+      "side": 1,
+      "message": "A questionable decision I made here is that I gave a default name to all traces retrieved from cache. \n\nAn alternative explored was to also store their names. But then there were complications because `File` had names while `ArrayBuffer` didn\u0027t have.",
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
