@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65d45b4_75ca73a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-15T13:34:24Z",
+      "side": 1,
+      "message": "I remembered one of the OKR\u0027s was to maybe look at binary size, so I spent some time this morning seeing how hard it would be to add Bloaty to the CI so we could track binary size over time and this is the result. I didn\u0027t spend that long inversitaging all the different flags bloaty has so it I might be that there is a more useful breakdown than by file.",
+      "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
