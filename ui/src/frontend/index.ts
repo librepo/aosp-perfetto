@@ -20,8 +20,9 @@ import * as m from 'mithril';
 import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
-import {Actions} from '../common/actions';
+import {Actions, PostedTrace} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
+import {fetchTrace} from '../common/cache_manager';
 import {ConversionJobStatusUpdate} from '../common/conversion_jobs';
 import {
   LogBoundsKey,
@@ -478,6 +479,7 @@ function onCssLoaded(router: Router) {
   const stateHash = Router.param('s');
   const urlHash = Router.param('url');
   const androidBugTool = Router.param('openFromAndroidBugTool');
+  const traceUuid = Router.param('trace_id');
   if (typeof stateHash === 'string' && stateHash) {
     globals.dispatch(Actions.loadPermalink({
       hash: stateHash,
@@ -516,6 +518,8 @@ function onCssLoaded(router: Router) {
         .catch(e => {
           console.error(e);
         });
+  } else if (traceUuid) {
+    checkExistingTraceAndLoad(traceUuid);
   }
 
   // Add support for opening traces from postMessage().
@@ -537,6 +541,16 @@ function onCssLoaded(router: Router) {
     console.error('WebUSB API not supported');
   }
   installFileDropHandler();
+}
+
+async function checkExistingTraceAndLoad(traceUuid: string) {
+  const trace = await fetchTrace(traceUuid);
+  if (trace == null) return;
+  const postedTrace: PostedTrace = {
+    title: 'Retrieved Trace',
+    buffer: await trace.arrayBuffer()
+  };
+  globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
 }
 
 main();
