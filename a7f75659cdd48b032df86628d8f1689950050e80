@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67869606_5396c7b1",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T10:12:25Z",
+      "side": 1,
+      "message": "i\u0027d probably remove the null. if it\u0027s null, undefined or empty, you don\u0027t want to emit it in any case.",
+      "range": {
+        "startLine": 294,
+        "startChar": 49,
+        "endLine": 294,
+        "endChar": 58
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e957fe9_cfb1d4a9",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T10:12:25Z",
+      "side": 1,
+      "message": "what is the rationale of this? In which case we want to change the uuid set in the state from the one in the fragment? \nThis seems a weird feedback loop, if I am understanding everything correctly:\n\n1. Loading a trace eventually populates the state.traceUuid\n2. At some point we call navigateToCurrentHash (either on load on when the fragment changes)\n\nwhy do we change the state from the id in the querystring here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
