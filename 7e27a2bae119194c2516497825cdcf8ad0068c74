@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db89747f_47f97c9c",
+        "filename": "include/perfetto/ext/base/string_view.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T10:18:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ded0d582_e89baf96",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "7e27a2bae119194c2516497825cdcf8ad0068c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83fe554d_88dc8383",
