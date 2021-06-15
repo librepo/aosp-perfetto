@@ -17,7 +17,7 @@
 #ifndef SRC_PERFETTO_CMD_CONFIG_H_
 #define SRC_PERFETTO_CMD_CONFIG_H_
 
-#include <string>
+#include  <string>
 #include <vector>
 
 #include "perfetto/tracing/core/forward_decls.h"
