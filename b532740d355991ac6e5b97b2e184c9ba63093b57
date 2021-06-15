@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d85067b_79b96318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T18:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c25b7b97_fdef1fb8",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "b532740d355991ac6e5b97b2e184c9ba63093b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5b9abd_30159e6c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab311b4_af378b6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T18:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5b9abd_30159e6c",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "b532740d355991ac6e5b97b2e184c9ba63093b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44cac42e_31a4c7c0",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-14T11:02:48Z",
       "side": 1,
       "message": "nit: 2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "b532740d355991ac6e5b97b2e184c9ba63093b57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1261843_303d0fe7",
+        "filename": "ui/config/jest.integrationtest.config.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-15T18:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cac42e_31a4c7c0",
       "range": {
         "startLine": 1,
         "startChar": 17,
