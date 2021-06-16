@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e86ff98_91d6dd02",
+        "filename": "src/trace_processor/rpc/httpd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-16T12:58:27Z",
+      "side": 1,
+      "message": "We should also set a\nVary: Origin\nheader according to https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS/Errors/CORSMissingAllowOrigin",
+      "range": {
+        "startLine": 300,
+        "startChar": 31,
+        "endLine": 307,
+        "endChar": 3
+      },
+      "revId": "b112a1a7c4355a89f0cbc9b2605d16d8402f20d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
