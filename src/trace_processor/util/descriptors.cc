@@ -22,6 +22,8 @@
 #include "protos/perfetto/trace_processor/trace_processor.pbzero.h"
 #include "src/trace_processor/util/status_macros.h"
 
+#include <unistd.h>
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -208,15 +210,18 @@ util::Status DescriptorPool::AddEnumProtoDescriptors(
 util::Status DescriptorPool::AddFromFileDescriptorSet(
     const uint8_t* file_descriptor_set_proto,
     size_t size,
+    const std::string& skip_path,
     bool merge_existing_messages) {
-  // First pass: extract all the message descriptors from the file and add them
-  // to the pool.
   protos::pbzero::FileDescriptorSet::Decoder proto(file_descriptor_set_proto,
                                                    size);
   std::vector<ExtensionInfo> extensions;
   for (auto it = proto.file(); it; ++it) {
     protos::pbzero::FileDescriptorProto::Decoder file(*it);
     std::string file_name = file.name().ToStdString();
+    if (file_name.rfind(skip_path) == 0) {
+      // Filename begins with skip_path. Skip.
+      continue;
+    }
     if (processed_files_.find(file_name) != processed_files_.end()) {
       // This file has been loaded once already. Skip.
       continue;

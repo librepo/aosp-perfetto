@@ -625,12 +625,19 @@ void CreateSourceGeqFunction(sqlite3* db) {
 
 void SetupMetrics(TraceProcessor* tp,
                   sqlite3* db,
-                  std::vector<metrics::SqlMetricFile>* sql_metrics) {
-  tp->ExtendMetricsProto(kMetricsDescriptor.data(), kMetricsDescriptor.size());
+                  std::vector<metrics::SqlMetricFile>* sql_metrics,
+                  const std::string& external_metrics_path) {
+  PERFETTO_ELOG("external_metrics_path: %s", external_metrics_path.c_str());
+  tp->ExtendMetricsProto(kMetricsDescriptor.data(), kMetricsDescriptor.size(),
+                         "protos/perfetto/metrics/" + external_metrics_path);
   tp->ExtendMetricsProto(kAllChromeMetricsDescriptor.data(),
-                         kAllChromeMetricsDescriptor.size());
+                         kAllChromeMetricsDescriptor.size(),
+                         "protos/perfetto/metrics/" + external_metrics_path);
 
   for (const auto& file_to_sql : metrics::sql_metrics::kFileToSql) {
+    if (std::string(file_to_sql.path).rfind(external_metrics_path) == 0)
+      continue;
+    PERFETTO_ELOG("Registering metric %s", file_to_sql.path);
     tp->RegisterMetric(file_to_sql.path, file_to_sql.sql);
   }
 
@@ -719,7 +726,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateSourceGeqFunction(db);
   CreateValueAtMaxTsFunction(db);
 
-  SetupMetrics(this, *db_, &sql_metrics_);
+  SetupMetrics(this, *db_, &sql_metrics_, cfg.external_metrics_path);
 
   // Setup the query cache.
   query_cache_.reset(new QueryCache());
@@ -993,9 +1000,11 @@ util::Status TraceProcessorImpl::RegisterMetric(const std::string& path,
   return util::OkStatus();
 }
 
-util::Status TraceProcessorImpl::ExtendMetricsProto(const uint8_t* data,
-                                                    size_t size) {
-  util::Status status = pool_.AddFromFileDescriptorSet(data, size);
+util::Status TraceProcessorImpl::ExtendMetricsProto(
+    const uint8_t* data,
+    size_t size,
+    const std::string& skip_path) {
+  util::Status status = pool_.AddFromFileDescriptorSet(data, size, skip_path);
   if (!status.ok())
     return status;
 

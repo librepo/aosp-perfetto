@@ -151,6 +151,7 @@ class DescriptorPool {
   base::Status AddFromFileDescriptorSet(
       const uint8_t* file_descriptor_set_proto,
       size_t size,
+      const std::string& skip_path = "",
       bool merge_existing_messages = false);
 
   base::Optional<uint32_t> FindDescriptorIdx(

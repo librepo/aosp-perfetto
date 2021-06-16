@@ -30,6 +30,17 @@
 namespace perfetto {
 namespace trace_processor {
 
+// Basically a subset of metrics::SqlMetricFile but we couldn't use that because
+// of circular import issues between trace_processor.h and metrics.h.
+// TODO: Just expose metrics::SqlMetricFile.
+struct ExtraSqlFile {
+  // The path of this file with the root at the metrics root.
+  std::string path;
+
+  // The SQL run by this metric.
+  std::string sql;
+};
+
 // Various places in trace processor assume a max number of CPUs to keep code
 // simpler (e.g. use arrays instead of vectors).
 constexpr size_t kMaxCpus = 128;
@@ -106,6 +117,8 @@ struct PERFETTO_EXPORT Config {
   // the trace before that event. See the ennu documenetation for more details.
   DropFtraceDataBefore drop_ftrace_data_before =
       DropFtraceDataBefore::kTracingStarted;
+
+  std::string external_metrics_path;
 };
 
 // Represents a dynamically typed value returned by SQL.
