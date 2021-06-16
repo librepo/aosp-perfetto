@@ -36,4 +36,17 @@ message AndroidGpuMetric {
   optional int64 mem_max = 2;
   optional int64 mem_min = 3;
   optional int64 mem_avg = 4;
+
+  message ClockDomain {
+    // Identifier for GPU in a multi-gpu device.
+    optional uint32 gpu_id = 1;
+
+    // max/min/avg GPU frequency in kHz for this gpu_id
+    optional int64 freq_max = 2;
+    optional int64 freq_min = 3;
+    optional double freq_avg = 4;
+  }
+
+  // GPU frequency metric for each GPU Clock Domain
+  repeated ClockDomain clock_domains = 5;
 }
