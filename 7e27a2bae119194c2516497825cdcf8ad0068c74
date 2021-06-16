@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e26961_d4fa6202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-16T14:23:39Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7e27a2bae119194c2516497825cdcf8ad0068c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833f7d63_a35ef8ff",
@@ -109,6 +126,30 @@
       "side": 1,
       "message": "No it\u0027 won\u0027t. trace_to_text filters these out correctly; see [1]\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/tools/trace_to_text/trace_to_systrace.cc;l\u003d36?q\u003df:perfetto%20f:trace_to_text",
       "parentUuid": "83fe554d_88dc8383",
+      "range": {
+        "startLine": 547,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 0
+      },
+      "revId": "7e27a2bae119194c2516497825cdcf8ad0068c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6278421d_92b3eadd",
+        "filename": "src/trace_processor/sqlite/sqlite_raw_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-16T14:23:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15daf29e_59299c56",
       "range": {
         "startLine": 547,
         "startChar": 2,
