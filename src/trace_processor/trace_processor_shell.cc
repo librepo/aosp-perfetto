@@ -23,6 +23,7 @@
 #include <iostream>
 #include <vector>
 
+#include <google/protobuf/compiler/importer.h>
 #include <google/protobuf/compiler/parser.h>
 #include <google/protobuf/dynamic_message.h>
 #include <google/protobuf/io/zero_copy_stream_impl.h>
@@ -379,47 +380,33 @@ enum OutputFormat {
 
 util::Status RunMetrics(const std::vector<std::string>& metric_names,
                         OutputFormat format,
-                        const google::protobuf::DescriptorPool& pool) {
-  std::vector<uint8_t> metric_result;
-  util::Status status = g_tp->ComputeMetric(metric_names, &metric_result);
-  if (!status.ok()) {
-    return util::ErrStatus("Error when computing metrics: %s",
-                           status.c_message());
-  }
-  if (format == OutputFormat::kNone) {
-    return util::OkStatus();
-  }
-  if (format == OutputFormat::kBinaryProto) {
-    fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
-    return util::OkStatus();
-  }
-
-  google::protobuf::DynamicMessageFactory factory(&pool);
-  auto* descriptor = pool.FindMessageTypeByName("perfetto.protos.TraceMetrics");
-  std::unique_ptr<google::protobuf::Message> metrics(
-      factory.GetPrototype(descriptor)->New());
-  metrics->ParseFromArray(metric_result.data(),
-                          static_cast<int>(metric_result.size()));
-
+                        const google::protobuf::DescriptorPool&) {
   switch (format) {
     case OutputFormat::kTextProto: {
       std::string out;
-      google::protobuf::TextFormat::PrintToString(*metrics, &out);
+      util::Status status = g_tp->ComputeMetricText(
+          metric_names, TraceProcessor::kProtoText, &out);
+      if (!status.ok()) {
+        return util::ErrStatus("Error when computing metrics: %s",
+                               status.c_message());
+      }
+      // google::protobuf::TextFormat::PrintToString(*metrics, &out);
       fwrite(out.c_str(), sizeof(char), out.size(), stdout);
       break;
     }
-    case OutputFormat::kJson: {
-      // We need to instantiate field options from dynamic message factory
-      // because otherwise it cannot parse our custom extensions.
-      const google::protobuf::Message* field_options_prototype =
-          factory.GetPrototype(
-              pool.FindMessageTypeByName("google.protobuf.FieldOptions"));
-      auto out = proto_to_json::MessageToJsonWithAnnotations(
-          *metrics, field_options_prototype, 0);
-      fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+    case OutputFormat::kJson:
+      // TODO: Implement this.
+      break;
+    case OutputFormat::kBinaryProto: {
+      std::vector<uint8_t> out;
+      util::Status status = g_tp->ComputeMetric(metric_names, &out);
+      if (!status.ok()) {
+        return util::ErrStatus("Error when computing metrics: %s",
+                               status.c_message());
+      }
+      fwrite(out.data(), sizeof(uint8_t), out.size(), stdout);
       break;
     }
-    case OutputFormat::kBinaryProto:
     case OutputFormat::kNone:
       PERFETTO_FATAL("Unsupported output format.");
   }
@@ -661,6 +648,7 @@ struct CommandLineOptions {
   std::string metric_output;
   std::string trace_file_path;
   std::string port_number;
+  std::string metric_extensions_dir;
   bool launch_shell = false;
   bool enable_httpd = false;
   bool wide = false;
@@ -712,7 +700,8 @@ Options:
                                       writing the resulting trace into FILE.
  --full-sort                          Forces the trace processor into performing
                                       a full sort ignoring any windowing
-                                      logic.)",
+                                      logic.
+ --metric-extensions-dir              TODO: Write description.)",
                 argv[0]);
 }
 
@@ -724,6 +713,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_METRICS_OUTPUT,
     OPT_FORCE_FULL_SORT,
     OPT_HTTP_PORT,
+    OPT_METRIC_EXTENSIONS_DIR,
   };
 
   static const option long_options[] = {
@@ -742,6 +732,8 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
       {"full-sort", no_argument, nullptr, OPT_FORCE_FULL_SORT},
       {"http-port", required_argument, nullptr, OPT_HTTP_PORT},
+      {"metric-extensions-dir", required_argument, nullptr,
+       OPT_METRIC_EXTENSIONS_DIR},
       {nullptr, 0, nullptr, 0}};
 
   bool explicit_interactive = false;
@@ -826,6 +818,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       continue;
     }
 
+    if (option == OPT_METRIC_EXTENSIONS_DIR) {
+      command_line_options.metric_extensions_dir = optarg;
+      continue;
+    }
+
     PrintUsage(argv);
     exit(option == 'h' ? 0 : 1);
   }
@@ -852,17 +849,8 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     PrintUsage(argv);
     exit(1);
   }
-  return command_line_options;
-}
 
-void ExtendPoolWithBinaryDescriptor(google::protobuf::DescriptorPool& pool,
-                                    const void* data,
-                                    int size) {
-  google::protobuf::FileDescriptorSet desc_set;
-  desc_set.ParseFromArray(data, size);
-  for (const auto& desc : desc_set.file()) {
-    pool.BuildFile(desc);
-  }
+  return command_line_options;
 }
 
 util::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
@@ -935,16 +923,103 @@ util::Status RunQueries(const std::string& query_file_path,
   return util::OkStatus();
 }
 
+// Puts all files under |path| in |output|. Directories not included.
+bool WalkDirectory(const std::string& path, std::vector<std::string>& output) {
+  DIR* dir = opendir(path.c_str());
+  if (dir == nullptr) {
+    PERFETTO_ELOG("Warning: Failed to open directory %s", path.c_str());
+    return false;
+  }
+  for (auto* dirent = readdir(dir); dirent != nullptr; dirent = readdir(dir)) {
+    if (strcmp(dirent->d_name, ".") == 0 || strcmp(dirent->d_name, "..") == 0) {
+      continue;
+    }
+    std::string full_path = path + '/' + dirent->d_name;
+    if (dirent->d_type == DT_DIR) {
+      WalkDirectory(full_path, output);
+    } else if (dirent->d_type == DT_REG) {
+      output.push_back(full_path);
+    }
+  }
+  return true;
+}
+
+std::string GetFileExtension(const std::string& filename) {
+  auto ext_idx = filename.rfind('.');
+  if (ext_idx == std::string::npos)
+    return std::string();
+  return filename.substr(ext_idx);
+}
+
+util::Status ReadSqlFile(const std::string& file_path, ExtraSqlFile& sql_file) {
+  bool success = base::ReadFile(file_path, &sql_file.sql);
+  if (!success) {
+    return util::ErrStatus("Cannot read file %s", file_path.c_str());
+  }
+  return util::OkStatus();
+}
+
+util::Status ParseFileToFileDescriptor(
+    std::string filename,
+    google::protobuf::FileDescriptorProto* file_desc) {
+  base::ScopedFile file(base::OpenFile(filename, O_RDONLY));
+  if (file.get() == -1) {
+    return util::ErrStatus("Failed to open proto file %s", filename.c_str());
+  }
+
+  google::protobuf::io::FileInputStream stream(file.get());
+  ErrorPrinter printer;
+  google::protobuf::io::Tokenizer tokenizer(&stream, &printer);
+
+  google::protobuf::compiler::Parser parser;
+  parser.Parse(&tokenizer, file_desc);
+  return util::OkStatus();
+}
+
+util::Status ParseExtraMetrics(
+    const std::string& ext_dir,
+    const std::string& mount_path,
+    google::protobuf::FileDescriptorSet& loaded_protos_serialized,
+    std::vector<ExtraSqlFile>& extra_sql_files) {
+  std::vector<std::string> all_files;
+  auto walk_success = WalkDirectory(ext_dir, all_files);
+  if (!walk_success) {
+    return util::ErrStatus("Could not walk directory %s", ext_dir.c_str());
+  }
+
+  for (const auto& file_abspath : all_files) {
+    std::string ext = GetFileExtension(file_abspath);
+    if (ext == ".sql") {
+      std::string full_prefix = ext_dir + "/sql/";
+      // TODO: This should be a better error message.
+      PERFETTO_DCHECK(file_abspath.rfind(full_prefix) == 0);
+      std::string file_relpath = file_abspath.substr(full_prefix.length());
+
+      extra_sql_files.emplace_back();
+      ExtraSqlFile& sql_file = extra_sql_files.back();
+      ReadSqlFile(file_abspath, sql_file);
+      sql_file.path = mount_path + file_relpath;
+
+    } else if (ext == ".proto") {
+      std::string full_prefix = ext_dir + "/protos/";
+      // TODO: This should be a better error message.
+      PERFETTO_DCHECK(file_abspath.rfind(full_prefix) == 0);
+      std::string file_relpath = file_abspath.substr(full_prefix.length());
+      auto* file_desc = loaded_protos_serialized.add_file();
+      ParseFileToFileDescriptor(file_abspath, file_desc);
+      file_desc->set_name(mount_path + file_relpath);
+    }
+  }
+
+  return util::OkStatus();
+}
+
 util::Status RunMetrics(const CommandLineOptions& options) {
   // Descriptor pool used for printing output as textproto.
   // Building on top of generated pool so default protos in
   // google.protobuf.descriptor.proto are available.
   google::protobuf::DescriptorPool pool(
       google::protobuf::DescriptorPool::generated_pool());
-  ExtendPoolWithBinaryDescriptor(pool, kMetricsDescriptor.data(),
-                                 kMetricsDescriptor.size());
-  ExtendPoolWithBinaryDescriptor(pool, kAllChromeMetricsDescriptor.data(),
-                                 kAllChromeMetricsDescriptor.size());
 
   std::vector<std::string> metrics;
   for (base::StringSplitter ss(options.metric_names, ','); ss.Next();) {
@@ -989,6 +1064,7 @@ util::Status RunMetrics(const CommandLineOptions& options) {
   } else {
     format = OutputFormat::kTextProto;
   }
+
   return RunMetrics(std::move(metrics), format, pool);
 }
 
@@ -1044,6 +1120,53 @@ util::Status StartInteractiveShell(uint32_t column_width) {
   return util::OkStatus();
 }
 
+void ParseMetricExtensionsDir(const std::string& cli_ext_dir,
+                              std::string* out_ext_dir,
+                              std::string* out_mount_path) {
+  base::StringSplitter ss(cli_ext_dir, ':');
+  if (!ss.Next())
+    return;
+  *out_ext_dir = ss.cur_token();
+  if (ss.Next()) {
+    *out_mount_path = ss.cur_token();
+  } else {
+    // Ergonomics: If path is /foo/bar/chrome, set mount_path to chrome.
+    // TODO: Handle trailing slash (/foo/bar/chrome/) (string::pop_back())
+    // TODO: Handle no slash (chrome)
+    auto idx = out_ext_dir->rfind('/');
+    if (!(idx == std::string::npos))
+      *out_mount_path = out_ext_dir->substr(idx + 1) + '/';
+  }
+}
+
+util::Status LoadMetricsExtensions(const std::string& ext_dir,
+                                   const std::string& mount_path) {
+  // Load the external metrics.
+  PERFETTO_ELOG("Parsed ext_dir: %s", ext_dir.c_str());
+  PERFETTO_ELOG("Parsed mount_path: %s", mount_path.c_str());
+
+  google::protobuf::FileDescriptorSet loaded_protos;
+  std::vector<ExtraSqlFile> loaded_sql_files;
+  auto ext_status =
+      ParseExtraMetrics(ext_dir, mount_path, loaded_protos, loaded_sql_files);
+  if (!ext_status.ok()) {
+    return ext_status;
+  }
+
+  std::vector<uint8_t> loaded_protos_serialized;
+  loaded_protos_serialized.resize(loaded_protos.ByteSizeLong());
+  loaded_protos.SerializeToArray(
+      loaded_protos_serialized.data(),
+      static_cast<int>(loaded_protos_serialized.size()));
+
+  RETURN_IF_ERROR(g_tp->ExtendMetricsProto(loaded_protos_serialized.data(),
+                                           loaded_protos_serialized.size()));
+  for (const auto& sql_file : loaded_sql_files) {
+    RETURN_IF_ERROR(g_tp->RegisterMetric(sql_file.path, sql_file.sql));
+  }
+  return util::OkStatus();
+}
+
 util::Status TraceProcessorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
@@ -1052,8 +1175,14 @@ util::Status TraceProcessorMain(int argc, char** argv) {
                             ? SortingMode::kForceFullSort
                             : SortingMode::kDefaultHeuristics;
 
+  std::string ext_dir;
+  ParseMetricExtensionsDir(options.metric_extensions_dir, &ext_dir,
+                           &config.external_metrics_path);
+
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
   g_tp = tp.get();
+
+  RETURN_IF_ERROR(LoadMetricsExtensions(ext_dir, config.external_metrics_path));
 
   // Enable metatracing as soon as possible.
   if (!options.metatrace_path.empty()) {

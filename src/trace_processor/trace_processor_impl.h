@@ -59,7 +59,9 @@ class TraceProcessorImpl : public TraceProcessor,
   util::Status RegisterMetric(const std::string& path,
                               const std::string& sql) override;
 
-  util::Status ExtendMetricsProto(const uint8_t* data, size_t size) override;
+  util::Status ExtendMetricsProto(const uint8_t* data,
+                                  size_t size,
+                                  const std::string& skip_path = "") override;
 
   util::Status ComputeMetric(const std::vector<std::string>& metric_names,
                              std::vector<uint8_t>* metrics) override;
@@ -117,7 +119,6 @@ class TraceProcessorImpl : public TraceProcessor,
   std::string current_trace_name_;
   uint64_t bytes_parsed_ = 0;
 };
-
 
 }  // namespace trace_processor
 }  // namespace perfetto
