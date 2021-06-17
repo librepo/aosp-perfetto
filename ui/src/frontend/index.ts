@@ -56,8 +56,10 @@ import {HomePage} from './home_page';
 import {openBufferWithLegacyTraceViewer} from './legacy_trace_viewer';
 import {initLiveReloadIfLocalhost} from './live_reload';
 import {MetricsPage} from './metrics_page';
+import {PageAttrs} from './pages';
 import {postMessageHandler} from './post_message_handler';
 import {RecordPage, updateAvailableAdbDevices} from './record_page';
+import {breakRoute, RouteMatch} from './route_match';
 import {Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
 import {taskTracker} from './task_tracker';
@@ -407,18 +409,15 @@ function main() {
   globals.initialize(dispatch, controller);
   globals.serviceWorkerController.install();
 
-  const router = new Router(
-      '/',
-      {
-        '/': HomePage,
-        '/viewer': ViewerPage,
-        '/record': RecordPage,
-        '/query': AnalyzePage,
-        '/metrics': MetricsPage,
-        '/info': TraceInfoPage,
-      },
-      dispatch,
-      globals.logging);
+  const routes = new Map<string, m.Component<PageAttrs>>();
+  routes.set('/', HomePage);
+  routes.set('/viewer', ViewerPage);
+  routes.set('/record', RecordPage);
+  routes.set('/query', AnalyzePage);
+  routes.set('/metrics', MetricsPage);
+  routes.set('/info', TraceInfoPage);
+  const router =
+      new Router(new RouteMatch('/', routes), dispatch, globals.logging);
   forwardRemoteCalls(frontendChannel.port2, new FrontendApi(router));
 
   // We proxy messages between the extension and the controller because the
@@ -466,8 +465,12 @@ function onCssLoaded(router: Router) {
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '<main></main>';
   const main = assertExists(document.body.querySelector('main'));
-  globals.rafScheduler.domRedraw = () =>
-      m.render(main, m(router.resolve(globals.state.route)));
+  globals.rafScheduler.domRedraw = () => {
+    m.render(
+        main,
+        m(router.resolve(globals.state.route),
+          breakRoute(globals.state.route).subpage));
+  };
 
   router.navigateToCurrentHash();
 
