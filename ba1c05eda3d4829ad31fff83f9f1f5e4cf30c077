@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70df589e_340c187e",
+        "filename": "tools/proto_merger/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-17T22:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326850c2_484d075b",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 1
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e431a045_d8c4c8c1",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-17T21:57:14Z",
       "side": 1,
       "message": "eh, isn\u0027t this the output then? (and hence sot the input?)",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 70
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eea71c8_86bc53df",
+        "filename": "tools/proto_merger/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-17T22:22:33Z",
+      "side": 1,
+      "message": "Not quite; we\u0027re not going to modify this file but instead write out the merge result to a different file. I\u0027ve reworded to make this clearer.",
+      "parentUuid": "e431a045_d8c4c8c1",
       "range": {
         "startLine": 83,
         "startChar": 22,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bc6704_16ccf303",
+        "filename": "tools/proto_merger/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-17T22:22:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f7fb31_3c84ee01",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 71
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ebbd523_26acbfa7",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61490b5_fc1d600d",
+        "filename": "tools/proto_merger/proto_file.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-17T22:22:33Z",
+      "side": 1,
+      "message": "I\u0027d have loved to use that method but unfortunately it\u0027s private :/",
+      "parentUuid": "6ebbd523_26acbfa7",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 15
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1676e2_dc6827a5",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-17T21:57:14Z",
       "side": 1,
       "message": "by the loo of \"deleted\" this more like a ProtoFileChanges or ProtoFileDiffs?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bae482_1c3ce923",
+        "filename": "tools/proto_merger/proto_file.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-17T22:22:33Z",
+      "side": 1,
+      "message": "Sort of; I\u0027m using this struct for both reading the input and creating the output. The deleted* fields are only really filled for output and the only reason they are treated specially is because they\u0027re emitted at the end of messages/enums.\n\nI think on the balance, \u0027ProtoFile\u0027 as a name is most accurate of the different functions this struct serves even if we could be more precise for some usecases.",
+      "parentUuid": "eb1676e2_dc6827a5",
       "range": {
         "startLine": 33,
         "startChar": 7,
