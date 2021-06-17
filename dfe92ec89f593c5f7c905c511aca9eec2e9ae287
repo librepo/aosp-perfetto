@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf74be41_5bbb219a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-17T17:12:39Z",
+      "side": 1,
+      "message": "This follows our discussion about the router. Please take a look :).",
+      "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
