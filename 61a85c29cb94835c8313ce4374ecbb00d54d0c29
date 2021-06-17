@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b1f7f7_24b12eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-17T17:03:32Z",
+      "side": 1,
+      "message": "PTAL. I think the parsing is correct, but it\u0027s difficult to verify the results concretely - the resulting timestamps appear valid locally at a glance, but I wouldn\u0027t notice a small error.\n\nI would appreciate it if you double-checked my code against the upstream logic here (note that the caller, update_pointers, treats the delta differently between the two timestamp records):\nhttps://github.com/torvalds/linux/blob/master/tools/lib/traceevent/kbuffer-parse.c#L364",
+      "revId": "61a85c29cb94835c8313ce4374ecbb00d54d0c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
