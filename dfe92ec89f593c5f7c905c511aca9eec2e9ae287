@@ -16,6 +16,98 @@
       "message": "This follows our discussion about the router. Please take a look :).",
       "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab184071_dfc2f323",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "why don\u0027t we just pass the map to the router ctor?\nI think this is the only place where we instantiate the Router. Why making its itnerface more complicated by creating this RouteMatch thing?",
+      "range": {
+        "startLine": 420,
+        "startChar": 21,
+        "endLine": 420,
+        "endChar": 31
+      },
+      "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8218b2e5_265dac57",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "can we move this into m.router.resolve and let that return a m() object (Rather than doing the m() call here)?",
+      "range": {
+        "startLine": 471,
+        "startChar": 7,
+        "endLine": 472,
+        "endChar": 52
+      },
+      "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffa3108_e9ae7522",
+        "filename": "ui/src/frontend/pages.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "out of curiosity why do we require component to be a ClassComponent and not just a m.Component like before? The fact that is a class should be an implementation detail (IIRC a ClassComponent it still a valid Component interface) and Attrs can be a template arg of Component itself.",
+      "range": {
+        "startLine": 48,
+        "startChar": 40,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f69ee46_c4d1cdb0",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "why not just Vnode (isn\u0027t this what causes the need of ClassComponent in the other comment?)",
+      "range": {
+        "startLine": 1381,
+        "startChar": 18,
+        "endLine": 1381,
+        "endChar": 24
+      },
+      "revId": "dfe92ec89f593c5f7c905c511aca9eec2e9ae287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

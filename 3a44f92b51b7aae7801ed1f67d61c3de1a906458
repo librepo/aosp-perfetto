@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abc5e8b_bb7adea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "Thanks, a bunch of comments inline.\n\nOverall I am not a fan of the decoupling of Route and RouteMatch, I don\u0027t the need of it and makes router harder to reason about IMHO.\n\nAs a general principle, I am not a fan of decoupling abstractions that get uses only once.I can be convinced if complexity of one abstraction grows too much so becomes to keep in the head. But we are talking about 200 lines of TS, and I think if you collapse together the # lines go even lower because you don\u0027t need all the various getters/setters.\n\nSo I like the spirit of this CL but I think it can be simplified.",
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94197967_857a5a44",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "can we have this logic in router.ts? Neither this file nor router.ts are big (\u003c100 lines each, including copyright) . More files means more things people reaidng code need to hop through to understand what\u0027s going on and there doesn\u0027t seem to be a strong need of splitting the two here? (or I am missing something).\n\nAlso can you expand on the rationale of why this needs to be decoupled from Router?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442e2022_3f13ab28",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "?: string?\n(also avoid nulls as discussed elsewhere)",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda1b6e3_f9014b07",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "small bikeshed, imho splitRoute would have made me guess more easily what this was about (as this is effectively a sortat string.split() operation).\nbreak makes me thing of breaking from a list of rules.",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ab4f0a_bdb69e6d",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "add an assertTrue(route.startsWith(\u0027/\u0027))",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5335100c_92998230",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-17T17:33:26Z",
+      "side": 1,
+      "message": "why the +1? do you want to preserve the /? shouldn\u0027t this be -1?",
+      "range": {
+        "startLine": 60,
+        "startChar": 42,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
