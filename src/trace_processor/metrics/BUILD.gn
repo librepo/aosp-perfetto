@@ -36,6 +36,7 @@ sql_files = [
   "android/android_jank.sql",
   "android/android_lmk_reason.sql",
   "android/android_lmk.sql",
+  "android/android_pedantic.sql",
   "android/android_powrails.sql",
   "android/android_proxy_power.sql",
   "android/android_startup_launches.sql",
