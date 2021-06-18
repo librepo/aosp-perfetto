@@ -251,6 +251,30 @@
       },
       "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198a94e2_46c7c45f",
+        "filename": "tools/proto_merger/proto_file.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-18T09:09:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29bae482_1c3ce923",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "ba1c05eda3d4829ad31fff83f9f1f5e4cf30c077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
