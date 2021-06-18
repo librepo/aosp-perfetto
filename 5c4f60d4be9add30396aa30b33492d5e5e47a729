@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d28e63f_7ffdebb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-18T13:32:03Z",
+      "side": 1,
+      "message": "I already had this same change up at https://android-review.googlesource.com/c/platform/external/perfetto/+/1736784 but LGTM :) ",
+      "revId": "5c4f60d4be9add30396aa30b33492d5e5e47a729",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
