@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa89dda5_ee507c92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-18T22:32:43Z",
+      "side": 1,
+      "message": "Hi,\n\nHere is my first draft of the CL.",
+      "revId": "ed2c329f2fefa23bfa67abeef6ac9af6e4d07463",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
