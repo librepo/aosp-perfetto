@@ -39,6 +39,30 @@
       },
       "revId": "61a85c29cb94835c8313ce4374ecbb00d54d0c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75d0825_42e6129e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-06-18T15:01:51Z",
+      "side": 1,
+      "message": "Thanks. I agree that I could\u0027ve laid this out more intuitively. I\u0027ll submit the patch as-is given that it\u0027s functionally correct, and I don\u0027t want to hold up the cherrypicks.",
+      "parentUuid": "cf27d47f_caa50218",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 44
+      },
+      "revId": "61a85c29cb94835c8313ce4374ecbb00d54d0c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
