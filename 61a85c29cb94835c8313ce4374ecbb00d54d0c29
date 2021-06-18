@@ -16,6 +16,29 @@
       "message": "PTAL. I think the parsing is correct, but it\u0027s difficult to verify the results concretely - the resulting timestamps appear valid locally at a glance, but I wouldn\u0027t notice a small error.\n\nI would appreciate it if you double-checked my code against the upstream logic here (note that the caller, update_pointers, treats the delta differently between the two timestamp records):\nhttps://github.com/torvalds/linux/blob/master/tools/lib/traceevent/kbuffer-parse.c#L364",
       "revId": "61a85c29cb94835c8313ce4374ecbb00d54d0c29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf27d47f_caa50218",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-18T14:29:13Z",
+      "side": 1,
+      "message": "minor nit: i\u0027d probably do this after the return 0, it makes imho everything easier to read because then you see the two parts coming together\nfor a bit I went \"wasn\u0027t this (the +\u003d lines below) supposed to be \u003d  rather than +\u003d?\n\nin essence:\nif (...)\n  return 0;\ntimestamp \u003d static_cast\u003c..\u003e \u003c\u003c 27;\ntimestamp +\u003d event_header.time_delta;",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 44
+      },
+      "revId": "61a85c29cb94835c8313ce4374ecbb00d54d0c29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
