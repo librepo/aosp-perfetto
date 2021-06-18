@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a238d9b_6e0e5bcd",
+        "filename": "protos/perfetto/metrics/android/pedantic_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-18T15:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14102259_fe4f9cee",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "c4d615b22fd87d892108375bd1828e8051b9bcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b41f223c_f20e8908",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8587911_72a2ea1f",
+        "filename": "protos/perfetto/metrics/android/pedantic_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-18T15:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41f223c_f20e8908",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "c4d615b22fd87d892108375bd1828e8051b9bcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "193178ef_02878971",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-06-18T14:52:40Z",
       "side": 1,
       "message": "unnecessary comment imho, seems obvious given the context",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "c4d615b22fd87d892108375bd1828e8051b9bcff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2b87cd_85b9d7b7",
+        "filename": "protos/perfetto/metrics/android/pedantic_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-18T15:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193178ef_02878971",
       "range": {
         "startLine": 32,
         "startChar": 0,
