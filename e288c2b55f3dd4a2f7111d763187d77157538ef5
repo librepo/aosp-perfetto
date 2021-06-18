@@ -39,6 +39,30 @@
       },
       "revId": "e288c2b55f3dd4a2f7111d763187d77157538ef5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f82a6a51_22128ce5",
+        "filename": "tools/proto_merger/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-06-18T14:26:22Z",
+      "side": 1,
+      "message": "Good idea. Changed.",
+      "parentUuid": "a4689196_2ead4320",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "e288c2b55f3dd4a2f7111d763187d77157538ef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
