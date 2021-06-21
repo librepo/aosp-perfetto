@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7697a81f_b1b42f1f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T11:34:59Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand what you mean. \n\nIn situations when there is no `uuid`(null, undefined or empty), we still want `this.router.setRouteOnHash` to be called(for instance when no trace is loaded). \n\nBecause of line 294, `traceIdString` would be empty and \n\n`globals.state.route + traceIdString !\u003d\u003d this.router.getFullRouteFromHash()` \n\nwill ignore it.",
+      "parentUuid": "67869606_5396c7b1",
+      "range": {
+        "startLine": 294,
+        "startChar": 49,
+        "endLine": 294,
+        "endChar": 58
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e957fe9_cfb1d4a9",
         "filename": "ui/src/frontend/router.ts",
         "patchSetId": 15
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-15T10:12:25Z",
       "side": 1,
       "message": "what is the rationale of this? In which case we want to change the uuid set in the state from the one in the fragment? \nThis seems a weird feedback loop, if I am understanding everything correctly:\n\n1. Loading a trace eventually populates the state.traceUuid\n2. At some point we call navigateToCurrentHash (either on load on when the fragment changes)\n\nwhy do we change the state from the id in the querystring here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8116aa9b_01a35ddf",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T11:34:59Z",
+      "side": 1,
+      "message": "This is for when you load the page after it was discarded. I added it here because `navigateToCurrentHash` is called here: `http://shortn/_DCFVaRTuls`. \n\nI agree though that the code shouldn\u0027t be executed from here also: http://shortn/_HwBrW9BiJ and that in the current form it looks weird.\n\nI\u0027ll put it into a separate method `addFragmentArgumentsToState`.",
+      "parentUuid": "1e957fe9_cfb1d4a9",
       "range": {
         "startLine": 86,
         "startChar": 4,
