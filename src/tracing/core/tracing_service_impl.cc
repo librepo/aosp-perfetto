@@ -69,6 +69,7 @@
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/protozero/static_buffer.h"
+#include "perfetto/tracing/core/chrome_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
 #include "perfetto/tracing/core/tracing_service_capabilities.h"
 #include "perfetto/tracing/core/tracing_service_state.h"
@@ -661,6 +662,25 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
           "%zu)",
           cfg_data_source.config().name().c_str(), target_buffer, num_buffers);
     }
+#if !PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD)
+    // This is a cross-check for CrOS (and Android, although there we should
+    // never end up with Chrome being able to access the consumer socket). This
+    // is to prevent that future refactorings of the client library accidentally
+    // end up in a situation where Chrome initiates system traces but skips the
+    // post-filter. See b/191235714#comment17 and go/chrome-tracing-filtering .
+    bool requires_chrome_trace_filtering =
+        cfg_data_source.has_config() &&
+        cfg_data_source.config().has_chrome_config() &&
+        cfg_data_source.config().chrome_config().privacy_filtering_enabled();
+    if (requires_chrome_trace_filtering && !cfg.has_trace_filter()) {
+      return PERFETTO_SVC_ERR(
+          "The tracing-service level trace filtering must be enabled when "
+          "doing chrome-initiated background traces. Data source \"%s\" is "
+          "setting privacy_filtering_enabled=true but the "
+          "trace_config.trace_filter is unset.",
+          cfg_data_source.config().name().c_str());
+    }
+#endif
   }
 
   if (!cfg.unique_session_name().empty()) {
