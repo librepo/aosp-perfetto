@@ -13,25 +13,21 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-
 import {Actions, DeferredAction} from '../common/actions';
 import {Analytics} from '../frontend/analytics';
-
-interface RouteMap {
-  [route: string]: m.Component;
-}
+import {PageAttrs} from './pages';
 
 export const ROUTE_PREFIX = '#!';
 
 export class Router {
   constructor(
-      private defaultRoute: string, private routes: RouteMap,
+      private defaultRoute: string,
+      private routes: Map<string, m.Component<PageAttrs>>,
       private dispatch: (a: DeferredAction) => void,
       private logging: Analytics) {
-    if (!(defaultRoute in routes)) {
+    if (!routes.has(defaultRoute)) {
       throw Error('routes must define a component for defaultRoute.');
     }
-
     window.onhashchange = () => this.navigateToCurrentHash();
   }
 
@@ -57,7 +53,8 @@ export class Router {
     history.pushState(undefined, "", ROUTE_PREFIX + route);
     this.logging.updatePath(route);
 
-    if (!(route in this.routes)) {
+    const {page} = splitRoute(route);
+    if (!page || !this.routes.has(page)) {
       console.info(
           `Route ${route} not known redirecting to ${this.defaultRoute}.`);
       this.dispatch(Actions.navigate({route: this.defaultRoute}));
@@ -69,9 +66,15 @@ export class Router {
    * defined in |this.routes|, otherwise to |this.defaultRoute|.
    */
   navigateToCurrentHash() {
-    const hashRoute = this.getRouteFromHash();
-    const newRoute = hashRoute in this.routes ? hashRoute : this.defaultRoute;
-    this.dispatch(Actions.navigate({route: newRoute}));
+    const fullRoute = this.getRouteFromHash();
+    const {page} = splitRoute(fullRoute);
+    let resultingRoute;
+    if (!page || !this.routes.has(page)) {
+      resultingRoute = this.defaultRoute;
+    } else {
+      resultingRoute = fullRoute;
+    }
+    this.dispatch(Actions.navigate({route: resultingRoute}));
     // TODO(dproy): Handle case when new route has a permalink.
   }
 
@@ -79,11 +82,15 @@ export class Router {
    * Returns the component for given |route|. If |route| is not defined, returns
    * component of |this.defaultRoute|.
    */
-  resolve(route: string|null): m.Component {
-    if (!route || !(route in this.routes)) {
-      return this.routes[this.defaultRoute];
+  resolve(fulRoute?: string): m.Vnode<PageAttrs> {
+    const {page, subpage} = splitRoute(fulRoute);
+    let simpleRoute;
+    if (!fulRoute || !page || !this.routes.has(page)) {
+      simpleRoute = this.routes.get(this.defaultRoute)!;
+    } else {
+      simpleRoute = this.routes.get(page)!;
     }
-    return this.routes[route];
+    return m(simpleRoute, {subpage});
   }
 
   static param(key: string) {
@@ -92,4 +99,16 @@ export class Router {
     if (paramStart === -1) return undefined;
     return m.parseQueryString(hash.substring(paramStart))[key];
   }
+}
+
+export function splitRoute(route?: string) {
+  if (route === undefined || route === '' || !route.startsWith('/')) return {};
+  const splittingPoint = route.substring(1).indexOf('/') + 1;
+  if (splittingPoint === 0) {
+    return {page: route};
+  }
+  return {
+    page: route.substring(0, splittingPoint),
+    subpage: route.substring(splittingPoint + 1)
+  };
 }
