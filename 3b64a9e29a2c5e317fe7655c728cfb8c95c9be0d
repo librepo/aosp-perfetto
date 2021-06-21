@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f97f6bf_1f63924b",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "XD",
+      "parentUuid": "d27e2584_d572d8dc",
+      "range": {
+        "startLine": 65,
+        "startChar": 58,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87a4fd35_8c8a0ed3",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9569134_096f55c0",
+        "filename": "ui/src/frontend/download.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "base is used in the workers where we don\u0027t have the dom (so can\u0027t do document.body.appendChild). Moved to ui/src/frontend/clipboard.ts instead.",
+      "parentUuid": "87a4fd35_8c8a0ed3",
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33f3205_a8ed5800",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-06-14T19:55:00Z",
       "side": 1,
       "message": "should this now be named ...AndDownload (like we did for some others)?\nOr if it doesn\u0027t auto download, who does that?",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 29
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6934206_9c437de1",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33f3205_a8ed5800",
       "range": {
         "startLine": 257,
         "startChar": 10,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2687a16f_a55294c9",
+        "filename": "ui/src/frontend/trace_converter.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba636bde_5c39df93",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c08adc8_e3b069d6",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-06-14T19:55:00Z",
       "side": 1,
       "message": "wait isn\u0027t the only argument passed here \"self\"?\nIf so this makes this more confusing to read, when I got here I went \"wait, I thought we were already in the worker here\".\n\n1. Move the  `const selfWorker \u003d self as {} as Worker;` to the top\n2. use selfWorker everywhere else rather than this.worker?\n3. remove this class altogether, make these just plain functions?",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40de61ce_9de72560",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c08adc8_e3b069d6",
       "range": {
         "startLine": 28,
         "startChar": 10,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "475e1e39_feddd852",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97184e2a_18ac7c2b",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 10
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb700ad_117b2390",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-06-14T19:55:00Z",
       "side": 1,
       "message": "do we need to install an error handler on the worker side to route these errors?",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f03ed83_5776e428",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb700ad_117b2390",
       "range": {
         "startLine": 107,
         "startChar": 14,
@@ -196,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46821a4_7772a472",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b5fa77_e4f248a3",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 7
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "288d904c_236eefe0",
@@ -209,6 +395,30 @@
       "writtenOn": "2021-06-14T19:55:00Z",
       "side": 1,
       "message": "some idle thought after seeing this. THis might be too late / too much work, so ignore it alltogether, I just got to this realization after reasoning on the CL.\nMaybe a slightly easier-to-read (and reason about) organization of this could have been:\n\n1. Keep this worker very dumb, as in: don\u0027t know anything about various format, just take the list of cmdline arguments from the (one) message and return the file back (you can hardcode the path/name of the output file for all cases, doesn\u0027t matter).\n\n2. Put all the pprof/json/json_and_open logic in the frontend/trace_converter.ts. \n\nThis would have kept things very simple, so the only API was \"run this cmdline for me and give me back the blob you got in  /fs/out\" (or crash with an exception)",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 47
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4387989_6c2954b1",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-21T14:35:12Z",
+      "side": 1,
+      "message": "I did consider that but ConvertTraceToPprof returns n files rather than one file and you don\u0027t know how many ahead of time so the API would be kind of awkward which was why I decided to just stop thinking about and keep the code quite like it was in the end.",
+      "parentUuid": "288d904c_236eefe0",
       "range": {
         "startLine": 222,
         "startChar": 0,
