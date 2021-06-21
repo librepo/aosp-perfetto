@@ -83,6 +83,21 @@ test('Set valid route on hash', () => {
   expect(dispatch.calls.length).toBe(0);
 });
 
+test('Set valid route with arguments on hash', () => {
+  const dispatch = dingus<(a: DeferredAction) => void>();
+  const routes = new Map<string, m.Component<PageAttrs>>();
+  routes.set('/', mockComponent);
+  routes.set('/a', mockComponent);
+  const router = new Router('/', routes, dispatch, mockLogging);
+  const prevHistoryLength = window.history.length;
+
+  router.setRouteOnHash('/a', '?trace_id=aaa');
+  expect(window.location.hash).toBe('#!/a?trace_id=aaa');
+  expect(window.history.length).toBe(prevHistoryLength + 1);
+  // No navigation action should be dispatched.
+  expect(dispatch.calls.length).toBe(0);
+});
+
 test('Redirects to default for invalid route in setRouteOnHash ', () => {
   const dispatch = dingus<(a: DeferredAction) => void>();
   const routes = new Map<string, m.Component<PageAttrs>>();
@@ -161,4 +176,30 @@ test('Params parsing', () => {
   expect(Router.param('a')).toBe('123');
   expect(Router.param('b')).toBe('42');
   expect(Router.param('c')).toBe('a?b?c');
+});
+
+test('TraceId not added to state when not present in url', () => {
+  const dispatch = dingus<(a: DeferredAction) => void>();
+  window.location.hash = '';
+  const routes = new Map<string, m.Component<PageAttrs>>();
+  routes.set('/', mockComponent);
+  const router = new Router('/', routes, dispatch, mockLogging);
+
+  router.addFragmentArgumentsToState();
+
+  expect(dispatch.calls.length).toBe(0);
+});
+
+test('TraceId added to state when present in url', () => {
+  const dispatch = dingus<(a: DeferredAction) => void>();
+  window.location.hash = '#!/foo?trace_id=000-xxx';
+  const routes = new Map<string, m.Component<PageAttrs>>();
+  routes.set('/', mockComponent);
+  const router = new Router('/', routes, dispatch, mockLogging);
+
+  router.addFragmentArgumentsToState();
+
+  expect(dispatch.calls[0][1][0]).toEqual(Actions.setTraceUuid({
+    traceUuid: '000-xxx'
+  }));
 });
