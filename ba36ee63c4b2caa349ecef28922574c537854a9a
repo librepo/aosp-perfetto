@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85264404_5b433fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "i will look more at the tests after you fixed these comments, thanks!",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c69937_32855d9b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "base::ScopedFile",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a7d8ff_cc421100",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "ParseFile() {\n\n  std:string file_contents \u003d GetFileContents(file_path_);\n  \n  base::StringSplitter lines(file_contents, \u0027\\n\u0027);\n  lines.Next();\n  \n  if (!ParseModuleLine(lines.cur_token())) return false;\n  \n  while(line.Next() {\n    ParseIfFuncLine(line.cur_token());\n  }\n}",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cf308e_b533335c",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "const char[] kFuncLabel \u003d \"FUNC\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3243f8_c8acf442",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "comment: description of FUNC line and example",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560ef948_b1552adc",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "while() {\n  if (a) {\n    if (b) {\n      // 10 lines od code.\n    }\n  }\n}\n\n-\u003e\n\nwhile () {\n  if (!a) continue;\n  ...\n  if (!b) continue;\n  // code\n}",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "468e8bb1_637c0321",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "std::unique_ptr\u003cSymbol\u003e ptr; if you need pointers\n\nSymbol new_symbol;",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe753f1b_a6320d44",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "std::string joined_string;\n\nwhile (token) {\n  // detailed comment on what is being joined, examples.\n  joined_string.append(\" \", cur_token());\n}",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64aba8b_ffc3322b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "comment.\n\n// usage:\n// Parser parser(\"breakpad_file.txt\");\n// prser.Parse();",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a29e5a2_80ff13a3",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "// human readable function signature\nstd::string symbol_name;",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b364ac8_5d48a274",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "size_t function_size;",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513df50f_febb19a7",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "You dont need this unlink? it seems to unlink automatically when TempFile is destroyed (when it goes out of scope).",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b73800_ce182274",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-21T22:04:00Z",
+      "side": 1,
+      "message": "you do not need to call c_str() here, this macro works with std::string",
+      "range": {
+        "startLine": 56,
+        "startChar": 46,
+        "endLine": 56,
+        "endChar": 54
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
