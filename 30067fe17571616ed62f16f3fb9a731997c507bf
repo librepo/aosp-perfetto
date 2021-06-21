@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "777f480d_119677de",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T12:46:44Z",
+      "side": 1,
+      "message": "I\u0027ll merge both `getComponentOrDefault`, `getRouteOrDefault` and `hasRoute` into the code calling them.",
+      "parentUuid": "cbcdffd1_4ee4a553",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a9ce7b8_8e4df7f7",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8526c6cd_877f6864",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T12:46:44Z",
+      "side": 1,
+      "message": "It\u0027s because `getRouteOrDefault` returns `fullRoute`. For instance, it can return `/record/memory`.\n\nThe map `this.routes` does not have `/record/memory`. Rather, it has just the root, such as `/record`.\n\nI should have left comments on these two methods to clarify their behaviour.",
+      "parentUuid": "4a9ce7b8_8e4df7f7",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28dde92e_a36230bd",
         "filename": "ui/src/frontend/router.ts",
         "patchSetId": 13
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-21T11:08:58Z",
       "side": 1,
       "message": "See, you had some common logic between getComponentOrDefault and getRouteOrDefault which could have been put together.\nYou did pre-refactor into functions but still not avoided code duplication ;)\n\nI\u0027d change all this so that:\n\n1. The orDefault logic lives only in one place (getRouteOrDefault)\n4. Merge splitRoute into getRouteOrDefault, make getRouteOrDefault return also the subpage\n3. remove hasRoute.",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6937a7_40389f2a",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T12:46:44Z",
+      "side": 1,
+      "message": "1.As said above, the logic of these two methods is similar but it has differences on inputs like:\n\ngetComponentOrDefault(\u0027/record/memory\u0027) -\u003e Mithril component for \u0027record\u0027\n\ngetRouteOrDefault(\u0027/record/memory\u0027) -\u003e \u0027/record/memory\u0027\n\n2(4).I think this doesn\u0027t work as intended, given 1.\n\n3.I\u0027ll merge `hasRoute` into the calling code.",
+      "parentUuid": "28dde92e_a36230bd",
       "range": {
         "startLine": 97,
         "startChar": 10,
