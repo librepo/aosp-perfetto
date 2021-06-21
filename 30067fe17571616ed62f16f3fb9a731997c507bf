@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5168c33_371197e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-21T11:08:58Z",
+      "side": 1,
+      "message": "Thanks, looks way better but I think it can be made even simpler.\nSorry for large number of rounds on this, but I think that beyond the feature itself, these are good exercises to learn principles of \"working in a large codebases and optimizing for code readability\"",
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcdffd1_4ee4a553",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-21T11:08:58Z",
+      "side": 1,
+      "message": "move this into resolve(). Don\u0027t see a lot of value into pre-extracting a function used only once. THis is the thing you need to keep in mind:\nevery time one sees a fucntion (not much when reviewing code, more when refactoring it) they go \"okay where else is this function used? what I need to be careful about?\"\n\nSo extracting functions like this imho adds little value and creates unnecessary churn when editing code in future.\n\nNote: I am NOT saying \"you should never have a function used only once\". Sometimes extracting functions can make code easier to read and reason about (or just more testable). But here it doesn\u0027t seem the case. this function does little outside of what\u0027s needed for resolve, and both this and resolve together are \u003c 10 lines.\nSo I\u0027d probably merge them",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9ce7b8_8e4df7f7",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-21T11:08:58Z",
+      "side": 1,
+      "message": "why this doesn\u0027t just do:\n\nconst page \u003d this.getRouteOrDefault(fullRoute);\nreturn assertExist(this.routes.get(page));\n\nSo you have the getRoute logic just once (also then you can get rid of hasRoute)",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dde92e_a36230bd",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-21T11:08:58Z",
+      "side": 1,
+      "message": "See, you had some common logic between getComponentOrDefault and getRouteOrDefault which could have been put together.\nYou did pre-refactor into functions but still not avoided code duplication ;)\n\nI\u0027d change all this so that:\n\n1. The orDefault logic lives only in one place (getRouteOrDefault)\n4. Merge splitRoute into getRouteOrDefault, make getRouteOrDefault return also the subpage\n3. remove hasRoute.",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
