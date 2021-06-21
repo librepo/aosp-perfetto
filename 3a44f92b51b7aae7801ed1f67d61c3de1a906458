@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e45b31_4cacf9b8",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T09:08:36Z",
+      "side": 1,
+      "message": "For rationale, I thought of this as basically a Map that does pattern matching on keys and therefore I thought the functionality is more generic than only routing. However, I put `Route` in the name, which does not support my idea of this being generic.",
+      "parentUuid": "94197967_857a5a44",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442e2022_3f13ab28",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f816248_510f8e6f",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442e2022_3f13ab28",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda1b6e3_f9014b07",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-17T17:33:26Z",
       "side": 1,
       "message": "small bikeshed, imho splitRoute would have made me guess more easily what this was about (as this is effectively a sortat string.split() operation).\nbreak makes me thing of breaking from a list of rules.",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 21
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c4ccc3_0da4005c",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T09:08:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fda1b6e3_f9014b07",
       "range": {
         "startLine": 53,
         "startChar": 16,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "380d3d1a_9e5fdf17",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T09:08:36Z",
+      "side": 1,
+      "message": "From the existing tests, I see the contract is to redirect to default when the route is invalid: http://shortn/_bYJ3UpzWkK. I\u0027m thinking to keep this and update the above conditional to return `{}` in case the route is invalid.",
+      "parentUuid": "19ab4f0a_bdb69e6d",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 42
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5335100c_92998230",
         "filename": "ui/src/frontend/route_match.ts",
         "patchSetId": 5
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-17T17:33:26Z",
       "side": 1,
       "message": "why the +1? do you want to preserve the /? shouldn\u0027t this be -1?",
+      "range": {
+        "startLine": 60,
+        "startChar": 42,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "3a44f92b51b7aae7801ed1f67d61c3de1a906458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b1a8ed_7a78f1cf",
+        "filename": "ui/src/frontend/route_match.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-21T09:08:36Z",
+      "side": 1,
+      "message": "It\u0027s because when defining `const breakingPoint \u003d route.substring(1).indexOf(\u0027/\u0027)` I removed the first character. Also, the range is exclusive. \n\nHowever, I think it might be clearer if I add a 1 to `breakingPoint` at definition.",
+      "parentUuid": "5335100c_92998230",
       "range": {
         "startLine": 60,
         "startChar": 42,
