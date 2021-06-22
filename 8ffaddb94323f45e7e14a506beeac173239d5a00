@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca537d30_1e6262e4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T15:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefbbe83_bd5fb0d1",
+      "range": {
+        "startLine": 1398,
+        "startChar": 19,
+        "endLine": 1399,
+        "endChar": 74
+      },
+      "revId": "8ffaddb94323f45e7e14a506beeac173239d5a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c63e6a_dda96609",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e7404d_7e04069d",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T15:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c63e6a_dda96609",
+      "range": {
+        "startLine": 91,
+        "startChar": 36,
+        "endLine": 91,
+        "endChar": 37
+      },
+      "revId": "8ffaddb94323f45e7e14a506beeac173239d5a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbfdb53_c3dd78d8",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-22T14:16:05Z",
       "side": 1,
       "message": "remove this. If you make fullRoute a string as suggested above, there should be no need for this.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "8ffaddb94323f45e7e14a506beeac173239d5a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8652f683_8b6695e1",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T15:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbfdb53_c3dd78d8",
       "range": {
         "startLine": 95,
         "startChar": 0,
