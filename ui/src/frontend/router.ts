@@ -13,25 +13,21 @@
 // limitations under the License.
 
 import * as m from 'mithril';
-
 import {Actions, DeferredAction} from '../common/actions';
-import {Analytics} from '../frontend/analytics';
-
-interface RouteMap {
-  [route: string]: m.Component;
-}
+import {Analytics} from './analytics';
+import {PageAttrs} from './pages';
 
 export const ROUTE_PREFIX = '#!';
 
 export class Router {
   constructor(
-      private defaultRoute: string, private routes: RouteMap,
+      private defaultRoute: string,
+      private routes: Map<string, m.Component<PageAttrs>>,
       private dispatch: (a: DeferredAction) => void,
       private logging: Analytics) {
-    if (!(defaultRoute in routes)) {
+    if (!routes.has(defaultRoute)) {
       throw Error('routes must define a component for defaultRoute.');
     }
-
     window.onhashchange = () => this.navigateToCurrentHash();
   }
 
@@ -57,7 +53,7 @@ export class Router {
     history.pushState(undefined, "", ROUTE_PREFIX + route);
     this.logging.updatePath(route);
 
-    if (!(route in this.routes)) {
+    if (!this.resolveOrDefault(route).routeFound) {
       console.info(
           `Route ${route} not known redirecting to ${this.defaultRoute}.`);
       this.dispatch(Actions.navigate({route: this.defaultRoute}));
@@ -69,9 +65,8 @@ export class Router {
    * defined in |this.routes|, otherwise to |this.defaultRoute|.
    */
   navigateToCurrentHash() {
-    const hashRoute = this.getRouteFromHash();
-    const newRoute = hashRoute in this.routes ? hashRoute : this.defaultRoute;
-    this.dispatch(Actions.navigate({route: newRoute}));
+    this.dispatch(Actions.navigate(
+        {route: this.resolveOrDefault(this.getRouteFromHash()).fullPageName}));
     // TODO(dproy): Handle case when new route has a permalink.
   }
 
@@ -79,11 +74,42 @@ export class Router {
    * Returns the component for given |route|. If |route| is not defined, returns
    * component of |this.defaultRoute|.
    */
-  resolve(route: string|null): m.Component {
-    if (!route || !(route in this.routes)) {
-      return this.routes[this.defaultRoute];
+  resolve(route?: string): m.Vnode<PageAttrs> {
+    const {subpageName, component} = this.resolveOrDefault(route);
+    return m(component, {subpage: subpageName} as PageAttrs);
+  }
+
+  /**
+   * Parses a given URL and returns the full page name, the subpage section of
+   * it, the react component attached to the main page and a boolean indicating
+   * if a route was found.
+   */
+  private resolveOrDefault(fullRoute?: string) {
+    let page, subpage;
+    if (fullRoute !== undefined && fullRoute !== '' &&
+        fullRoute.startsWith('/')) {
+      const splittingPoint = fullRoute.substring(1).indexOf('/') + 1;
+      if (splittingPoint === 0) {
+        page = fullRoute;
+      } else {
+        page = fullRoute.substring(0, splittingPoint);
+        subpage = fullRoute.substring(splittingPoint + 1);
+      }
     }
-    return this.routes[route];
+
+    if (!fullRoute || !page || !this.routes.has(page)) {
+      return {
+        fullPageName: this.defaultRoute,
+        component: this.routes.get(this.defaultRoute)!,
+        routeFound: false
+      };
+    }
+    return {
+      fullPageName: fullRoute,
+      subpageName: subpage,
+      component: this.routes.get(page)!,
+      routeFound: true
+    };
   }
 
   static param(key: string) {

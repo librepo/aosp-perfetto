@@ -1,0 +1,81 @@
+// Copyright (C) 2021 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import * as m from 'mithril';
+
+import {NullAnalytics} from './analytics';
+import {PageAttrs} from './pages';
+import {Router} from './router';
+
+const defaultMockComponent = {
+  view() {}
+};
+
+const recordMockComponent = {
+  view() {}
+};
+
+const fakeDispatch = () => {};
+const mockLogging = new NullAnalytics();
+const defaultRoute = '/';
+const routes = new Map<string, m.Component<PageAttrs>>();
+routes.set(defaultRoute, defaultMockComponent);
+routes.set('/record', recordMockComponent);
+const router = new Router(defaultRoute, routes, fakeDispatch, mockLogging);
+
+test('null route broken into empty components', () => {
+  const {fullPageName, subpageName, component} = router['resolveOrDefault']();
+  expect(fullPageName).toBe(defaultRoute);
+  expect(subpageName).toBeUndefined();
+  expect(component).toBe(defaultMockComponent);
+});
+
+test('empty route broken into empty components', () => {
+  const {fullPageName, subpageName, component} = router['resolveOrDefault']('');
+  expect(fullPageName).toBe(defaultRoute);
+  expect(subpageName).toBeUndefined();
+  expect(component).toBe(defaultMockComponent);
+});
+
+test('invalid route broken into empty components', () => {
+  const {fullPageName, subpageName, component} =
+      router['resolveOrDefault']('bla');
+  expect(fullPageName).toBe(defaultRoute);
+  expect(subpageName).toBeUndefined();
+  expect(component).toBe(defaultMockComponent);
+});
+
+test('simple route has page defined', () => {
+  const {fullPageName, subpageName, component} =
+      router['resolveOrDefault']('/record');
+  expect(fullPageName).toBe('/record');
+  expect(subpageName).toBeUndefined();
+  expect(component).toBe(recordMockComponent);
+});
+
+test('simple route has both components defined', () => {
+  const {fullPageName, subpageName, component} =
+      router['resolveOrDefault']('/record/memory');
+  expect(fullPageName).toBe('/record/memory');
+  expect(subpageName).toBe('memory');
+  expect(component).toBe(recordMockComponent);
+});
+
+test('route broken at first slash', () => {
+  const {fullPageName, subpageName, component} =
+      router['resolveOrDefault']('/record/memory/otherstuff');
+  expect(fullPageName).toBe('/record/memory/otherstuff');
+  expect(subpageName).toBe('memory/otherstuff');
+  expect(component).toBe(recordMockComponent);
+});
