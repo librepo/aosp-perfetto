@@ -842,6 +842,7 @@ export function createEmptyState(): State {
     currentSelection: null,
     currentHeapProfileFlamegraph: null,
     traceConversionInProgress: false,
+    traceUuid: null,
 
     video: null,
     videoEnabled: false,
