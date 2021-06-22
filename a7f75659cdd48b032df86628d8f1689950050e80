@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e02b9db_5f15e616",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T14:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42206688_4170baa4",
+      "range": {
+        "startLine": 294,
+        "startChar": 49,
+        "endLine": 294,
+        "endChar": 58
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e957fe9_cfb1d4a9",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "there is only one caller of this, and it\u0027s in frontend/index.ts.\nWHy rather than creating a new method you don\u0027t do these 3 lines there?\nAlso it feels to me that the router shouldn\u0027t know anything about the state, and that logic should be there. We did this decoupling for the ctor by passing the dispatch function from the outside (probably for ease of testing)\n\nAlso, again, every time i see a function I ask myself \"where else is this used\" and the answer is \"only there\" and I go mad when I figure out it\u0027s only used in one place.",
       "parentUuid": "8116aa9b_01a35ddf",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "a7f75659cdd48b032df86628d8f1689950050e80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65230f2d_af84efc1",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T14:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fcc8b67_f948cdd2",
       "range": {
         "startLine": 86,
         "startChar": 4,

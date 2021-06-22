@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42309cd6_0c5a013e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T14:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f923bbd_8650a471",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 39
+      },
+      "revId": "85aa38e145a13f10d4a8e1658c18889483addfe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62372215_120bef03",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-21T18:56:39Z",
       "side": 1,
       "message": "it seems that the only use of this function is to do\ngetArgs().get(\u0027foo\u0027)\n\nWhy this method is not just getArg(key:string) which returns the one arg, rather than the full set? You cal also avoid building the map for that.",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "85aa38e145a13f10d4a8e1658c18889483addfe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072c616f_7eca7ed5",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T14:16:00Z",
+      "side": 1,
+      "message": "Ok, I just realised this method become completely redundant(I can use the one below instead).",
+      "parentUuid": "62372215_120bef03",
       "range": {
         "startLine": 109,
         "startChar": 2,
