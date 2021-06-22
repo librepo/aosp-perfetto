@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bcc39d_ec069b6c",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T15:36:36Z",
+      "side": 1,
+      "message": "I can move it to the next one.",
+      "parentUuid": "efe86468_a84ad3ee",
+      "range": {
+        "startLine": 473,
+        "startChar": 45,
+        "endLine": 476,
+        "endChar": 3
+      },
+      "revId": "b0c15062a00344c1f3de0723d1d6df9419c93fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d866cd1f_8674a0ad",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-22T14:18:12Z",
       "side": 1,
       "message": "i guess this requires a rebase on the previous cl?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 6
+      },
+      "revId": "b0c15062a00344c1f3de0723d1d6df9419c93fba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c879f540_8fc9b0d5",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T15:36:36Z",
+      "side": 1,
+      "message": "This is shown because of the rebase.\n\nNot sure why it infers the change as being from this CL.",
+      "parentUuid": "d866cd1f_8674a0ad",
       "range": {
         "startLine": 94,
         "startChar": 0,
