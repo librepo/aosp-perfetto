@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe3146c_c41af295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T20:16:38Z",
+      "side": 1,
+      "message": "lg with some comments",
+      "revId": "bb9123a2083e19a9defa7c542b45a6ede616f99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a8fe03_970ee410",
+        "filename": "tools/proto_merger/allowlist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T20:16:38Z",
+      "side": 1,
+      "message": "why do you use unordered?\nDoesn\u0027t this cause the usual problem that different runs might be not idempotent (w.r.t. output field ordering and such?)",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "bb9123a2083e19a9defa7c542b45a6ede616f99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3cd029_a94a260b",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T20:16:38Z",
+      "side": 1,
+      "message": "is the vector immutable when you call this? if not this pointer might be invalid.\nIf you cannot guarantee this will be stable use a list\u003c\u003e or a deque\u003c\u003e which guarantee pointer stability?",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "bb9123a2083e19a9defa7c542b45a6ede616f99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
