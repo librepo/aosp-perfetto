@@ -39,6 +39,30 @@
       },
       "revId": "b968310b04eb8e276441390e39824357afa151a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302161fe_2b54abed",
+        "filename": "ui/release/channels.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-22T11:11:36Z",
+      "side": 1,
+      "message": "yeah we uploaded at the same and I didn\u0027t rebase this yet",
+      "parentUuid": "55c95838_36668ee2",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "b968310b04eb8e276441390e39824357afa151a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
