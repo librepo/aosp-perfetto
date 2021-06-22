@@ -179,4 +179,19 @@ TracingServiceState MockConsumer::QueryServiceState() {
   return res;
 }
 
+bool MockConsumer::SaveTraceForBugreport(std::string* msg) {
+  static int i = 0;
+  std::string checkpoint_name = "save_for_bugreport_" + std::to_string(i++);
+  auto checkpoint = task_runner_->CreateCheckpoint(checkpoint_name);
+  bool res = false;
+  auto callback = [&](bool success, const std::string& msg_arg) {
+    *msg = msg_arg;
+    res = success;
+    checkpoint();
+  };
+  service_endpoint_->SaveTraceForBugreport(callback);
+  task_runner_->RunUntilCheckpoint(checkpoint_name);
+  return res;
+}
+
 }  // namespace perfetto
