@@ -357,6 +357,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "567b3365_b930ac60",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:18:33Z",
+      "side": 1,
+      "message": "I realized the latest one I uploaded didn\u0027t fix this, but I made sure to change it after I uploaded the latest patchset.",
+      "parentUuid": "655ed733_1ae4f979",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b364ac8_5d48a274",
