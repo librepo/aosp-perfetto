@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63797dce_6693a6da",
+        "filename": "src/tracing/test/mock_consumer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-22T10:18:18Z",
+      "side": 1,
+      "message": "Strange perfetto has a Status class but no StatusOr class. Would be helpful for this sort of function.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "8914a4b21f950791878b150fcf60d7b0a34abfb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
