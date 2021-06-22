@@ -22,6 +22,30 @@
       },
       "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27e35bc_67e6c604",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T10:11:48Z",
+      "side": 1,
+      "message": "\u003eWait this is inside EnableTracing(), Won\u0027t this also be called by statsd/perfetto command line\n\nYes, this was intended (but maybe I missed something, see below)\n\n\u003e Won\u0027t Android system tracing that gets started by statsd also call EnableTracing (with a chrome config and privacy filtering enabled)? And we don\u0027t currently use the trace_filter there right?\n\nThat\u0027s the part I was not fully sure: is there any path today where we:\n- enable system tracing on traced (which would hit this code)\n- have a chrome config (pretty sure your modulefood googler-only configs do this)\n- That chrome config have a privacy_filtering_enabled\u003dtrue BUT no trace_filter?\n\nOh actually by searching internally for f:subscriptions/perfetto_chrome.cfg\nthey do.\n\nWhat\u0027s the intended semantic there? Today that privacy_filtering_enabled\u003dtrue when using system tracing is a no-op right?",
+      "parentUuid": "9d1f944f_19871ac2",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
