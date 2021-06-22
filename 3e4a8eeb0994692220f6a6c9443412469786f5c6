@@ -70,6 +70,30 @@
       },
       "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4ad572_52a4dac9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T10:37:03Z",
+      "side": 1,
+      "message": "\u003e So originally westworld promised to only use a privacy approved proto. When we switched to incidentd we were also under that assumption, but we need to switch to the trace filter which is why I filed that bug to move modulefood to it.\n\nWas going to say: sure, but that privacy_filter_enabled doesn\u0027t buy anything here.\nBut then... (See below)\n\n\u003e privacy_filter_enabled also gates some trace events from even writing themselves. For example java names or dynamic strings: https://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;l\u003d463;drc\u003d20f90e2c97a79a13ff41b436ea1c1057d6bfcbf4\n\naaaaah I see\n\nOkay so what do we do here? IMHO either\n\nA) we fix the modulefood configs to use the new bytecode and then land this.\nB) we eclude android from this.\n\nA seems safer (also there is no particular rush for this one) because feels we want this check also on android after all 😊\nwdyt?",
+      "parentUuid": "929cd6c8_e10f8bcb",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
