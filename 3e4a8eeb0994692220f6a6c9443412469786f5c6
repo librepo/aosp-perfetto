@@ -94,6 +94,30 @@
       },
       "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7518696b_9f64aa6c",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-22T11:02:32Z",
+      "side": 1,
+      "message": "I personally like the idea of A), because honestly this check would have caught the incidentd issue a lot sooner without us having to realize it randomly looking at traces.\n\nBut also because you wanted real users anyway 😋\n\nThe real question is how long until we have caught up on the privacy approved protos? Because then it should be straight forward to set the trace filter.",
+      "parentUuid": "bd4ad572_52a4dac9",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
