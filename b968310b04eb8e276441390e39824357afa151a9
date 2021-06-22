@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "b968310b04eb8e276441390e39824357afa151a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c95838_36668ee2",
+        "filename": "ui/release/channels.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T11:07:07Z",
+      "side": 1,
+      "message": "wait I am confused. I did this in aosp/1736782\n\nIsn\u0027t this a merge conflict? Maybe you are missing a fetch/rebase?\n\n```\n$ git show origin/master:ui/release/channels.json\n{\n  \"channels\": [\n    {\n      \"name\": \"stable\",\n      \"rev\": \"5a4bb52f83e168742f7ce91335c743ff7d4443a6\"\n    },\n```",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "b968310b04eb8e276441390e39824357afa151a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
