@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b272ab_a0bbaa67",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c69937_32855d9b",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a7d8ff_cc421100",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "ParseFile() {\n\n  std:string file_contents \u003d GetFileContents(file_path_);\n  \n  base::StringSplitter lines(file_contents, \u0027\\n\u0027);\n  lines.Next();\n  \n  if (!ParseModuleLine(lines.cur_token())) return false;\n  \n  while(line.Next() {\n    ParseIfFuncLine(line.cur_token());\n  }\n}",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8a4b3d_a9d85b8f",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a7d8ff_cc421100",
       "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07c5afb_a7a503e5",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82cf308e_b533335c",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3243f8_c8acf442",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "comment: description of FUNC line and example",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce96a949_4c8b5430",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3243f8_c8acf442",
       "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +199,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29059c97_58d9e6df",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560ef948_b1552adc",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "468e8bb1_637c0321",
@@ -128,6 +230,24 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "std::unique_ptr\u003cSymbol\u003e ptr; if you need pointers\n\nSymbol new_symbol;",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee5ceb9_d8f4d006",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "468e8bb1_637c0321",
       "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -149,6 +269,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd0847e_9d40c51d",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe753f1b_a6320d44",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b64aba8b_ffc3322b",
@@ -162,6 +300,24 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "comment.\n\n// usage:\n// Parser parser(\"breakpad_file.txt\");\n// prser.Parse();",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a72b18_52297e51",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64aba8b_ffc3322b",
       "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -183,6 +339,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655ed733_1ae4f979",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a29e5a2_80ff13a3",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b364ac8_5d48a274",
@@ -196,6 +370,24 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "size_t function_size;",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0f8e75_002c86f5",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b364ac8_5d48a274",
       "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -217,6 +409,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbe4011_3f99ee32",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "513df50f_febb19a7",
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7b73800_ce182274",
@@ -230,6 +440,30 @@
       "writtenOn": "2021-06-21T22:04:00Z",
       "side": 1,
       "message": "you do not need to call c_str() here, this macro works with std::string",
+      "range": {
+        "startLine": 56,
+        "startChar": 46,
+        "endLine": 56,
+        "endChar": 54
+      },
+      "revId": "ba36ee63c4b2caa349ecef28922574c537854a9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36032198_0f9f3039",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-22T22:17:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b73800_ce182274",
       "range": {
         "startLine": 56,
         "startChar": 46,
