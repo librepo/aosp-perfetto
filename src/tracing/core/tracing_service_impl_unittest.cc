@@ -1016,6 +1016,129 @@ TEST_F(TracingServiceImplTest, StopTracingTriggerTimeout) {
   EXPECT_THAT(consumer->ReadBuffers(), IsEmpty());
 }
 
+// Tests that SaveTraceForBugreport() works also if the trace has triggers
+// defined and those triggers have not been hit. This is a regression test for
+// b/188008375 .
+TEST_F(TracingServiceImplTest, SaveTraceForBugreport_Triggers) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer = CreateMockProducer();
+  producer->Connect(svc.get(), "mock_producer");
+  producer->RegisterDataSource("ds_1");
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.set_bugreport_score(100);
+  trace_config.set_flush_timeout_ms(1);
+  trace_config.add_data_sources()->mutable_config()->set_name("ds_1");
+  auto* trigger_config = trace_config.mutable_trigger_config();
+  trigger_config->set_trigger_mode(TraceConfig::TriggerConfig::STOP_TRACING);
+  auto* trigger = trigger_config->add_triggers();
+  trigger->set_name("trigger_name");
+  trigger->set_stop_delay_ms(1);
+
+  trigger_config->set_trigger_timeout_ms(8.64e+7);
+
+  consumer->EnableTracing(trace_config);
+  producer->WaitForTracingSetup();
+
+  producer->WaitForDataSourceSetup("ds_1");
+  producer->WaitForDataSourceStart("ds_1");
+  producer->WaitForFlush(nullptr);  // nullptr: no TraceWriter was created.
+
+  std::string error_or_path;
+  bool save_for_bugreport_res = consumer->SaveTraceForBugreport(&error_or_path);
+
+  // SaveTraceForBugreport() should also cause the original session to be
+  // prematurely stopped, without waiting for the trigger timeout.
+  producer->WaitForDataSourceStop("ds_1");
+  consumer->WaitForTracingDisabled();
+
+  // Smoke-test that seized trace looks legit (just check for the presence of
+  // the trace_config).
+  ASSERT_TRUE(save_for_bugreport_res) << error_or_path;
+  std::string seized_trace;
+  ASSERT_TRUE(base::ReadFile(error_or_path, &seized_trace));
+  protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromString(seized_trace));
+  ASSERT_GT(trace.packet_size(), 0);
+  bool has_trace_config_packet = false;
+  for (const auto& packet : trace.packet()) {
+    has_trace_config_packet |= packet.has_trace_config();
+  }
+  ASSERT_TRUE(has_trace_config_packet);
+}
+
+// This emulates a bugreport flow when using Traceur non-long traces (they have
+// write_into_file=true but a very high write period, so the file is only
+// written when stopping).
+TEST_F(TracingServiceImplTest, SaveTraceForBugreport_WriteIntoFile) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer = CreateMockProducer();
+  producer->Connect(svc.get(), "mock_producer");
+  producer->RegisterDataSource("ds_1");
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(128);
+  trace_config.set_bugreport_score(100);
+  trace_config.set_flush_timeout_ms(1);
+  trace_config.set_write_into_file(true);
+  trace_config.set_file_write_period_ms(1000000);
+  trace_config.add_data_sources()->mutable_config()->set_name("ds_1");
+
+  base::TempFile tmp_file = base::TempFile::Create();
+  consumer->EnableTracing(trace_config, base::ScopedFile(dup(tmp_file.fd())));
+  producer->WaitForTracingSetup();
+
+  producer->WaitForDataSourceSetup("ds_1");
+  producer->WaitForDataSourceStart("ds_1");
+  producer->WaitForFlush(nullptr);  // nullptr: no TraceWriter was created.
+
+  std::string error_or_path;
+  bool save_for_bugreport_res = consumer->SaveTraceForBugreport(&error_or_path);
+
+  // SaveTraceForBugreport() should also cause the original session to be
+  // prematurely stopped, without waiting for the trigger timeout.
+  producer->WaitForDataSourceStop("ds_1");
+  consumer->WaitForTracingDisabled();
+
+  // Now check the seized trace.
+  ASSERT_TRUE(save_for_bugreport_res) << error_or_path;
+
+  // Smoke-test that seized trace looks legit (just check for the presence of
+  // the trace_config).
+  {
+    std::string seized_trace;
+    ASSERT_TRUE(base::ReadFile(error_or_path, &seized_trace));
+    protos::gen::Trace trace;
+    ASSERT_TRUE(trace.ParseFromString(seized_trace));
+    ASSERT_GT(trace.packet_size(), 0);
+    bool has_trace_config_packet = false;
+    for (const auto& packet : trace.packet()) {
+      has_trace_config_packet |= packet.has_trace_config();
+    }
+    ASSERT_TRUE(has_trace_config_packet);
+  }
+
+  {
+    // Check that the original trace has a "seized for bugreport" event.
+    std::string original_trace;
+    ASSERT_TRUE(base::ReadFile(tmp_file.path().c_str(), &original_trace));
+    protos::gen::Trace trace;
+    ASSERT_TRUE(trace.ParseFromString(original_trace));
+    ASSERT_GT(trace.packet_size(), 0);
+    bool has_seized_flag = false;
+    for (const auto& packet : trace.packet()) {
+      has_seized_flag |= packet.has_service_event() &&
+                         packet.service_event().has_seized_for_bugreport();
+    }
+    ASSERT_TRUE(has_seized_flag);
+  }
+}
+
 // Creates a tracing session with a STOP_TRACING trigger and checks that the
 // session returns data after a trigger is received, but only what is currently
 // in the buffer.
