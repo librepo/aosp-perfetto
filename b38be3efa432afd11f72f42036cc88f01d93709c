@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd2e8d6_afeaedfe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T16:18:16Z",
+      "side": 1,
+      "message": "how does this work? You have not declared traceUuid, but are you assigning to null?\n\nShouldn this  be defined as traceUuid ?: string in `export interface State {` ?\n\n(also again null vs undefined)",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 20
+      },
+      "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdf5dcf_e0296ff7",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T16:18:16Z",
+      "side": 1,
+      "message": "nit if you move this into a constant, it\u0027s still 2 lines but a bit easier to read?\nlike\n\nconst routeWithoutArgs \u003d this.getFullRouteFromHash().split(\u0027?\u0027)[0];\nconst {pageName, subpageName} \u003d this.resolveOrDefault(routeWithoutArgs);\n\nalso just wondering, shouldn\u0027t the removal of args be done in resolveOrDefault() rather than here?",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
