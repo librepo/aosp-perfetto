@@ -46,6 +46,30 @@
       },
       "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929cd6c8_e10f8bcb",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-22T10:21:38Z",
+      "side": 1,
+      "message": "So originally westworld promised to only use a privacy approved proto. When we switched to incidentd we were also under that assumption, but we need to switch to the trace filter which is why I filed that bug to move modulefood to it.\n\nprivacy_filter_enabled also gates some trace events from even writing themselves. For example java names or dynamic strings: https://source.chromium.org/chromium/chromium/src/+/main:services/tracing/public/cpp/perfetto/track_event_thread_local_event_sink.cc;l\u003d463;drc\u003d20f90e2c97a79a13ff41b436ea1c1057d6bfcbf4",
+      "parentUuid": "b27e35bc_67e6c604",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 0
+      },
+      "revId": "3e4a8eeb0994692220f6a6c9443412469786f5c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
