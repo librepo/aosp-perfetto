@@ -147,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1341280c_d076a206",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T16:17:37Z",
+      "side": 1,
+      "message": "did you forget to upload a patcshet btw?",
+      "parentUuid": "e6934206_9c437de1",
+      "range": {
+        "startLine": 257,
+        "startChar": 10,
+        "endLine": 257,
+        "endChar": 29
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba636bde_5c39df93",
@@ -419,6 +443,30 @@
       "side": 1,
       "message": "I did consider that but ConvertTraceToPprof returns n files rather than one file and you don\u0027t know how many ahead of time so the API would be kind of awkward which was why I decided to just stop thinking about and keep the code quite like it was in the end.",
       "parentUuid": "288d904c_236eefe0",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 47
+      },
+      "revId": "3b64a9e29a2c5e317fe7655c728cfb8c95c9be0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7206d0f_3deb189c",
+        "filename": "ui/src/traceconv/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T16:17:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4387989_6c2954b1",
       "range": {
         "startLine": 222,
         "startChar": 0,
