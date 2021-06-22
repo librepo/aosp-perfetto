@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17891d36_c495fb0d",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8526c6cd_877f6864",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 34
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28dde92e_a36230bd",
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "My thinking is to have one function that given a fullRoute does the full resolution, something like\n\nresolveOrDefault(fullRoute) -\u003e {pageName: string, subpageName:? string, component: m.vnode\u003c...\u003e }\n\nso\nresolveOrDefault(\u0027/non-existent\u0027) returns {pageName: \u0027\u0027, subpageName: undefined, component\u003dHomePage}\n\nresolveOrDefault(\u0027/record/memory\u0027) {pageName: \u0027record\u0027, subpageName: \u0027memory\u0027, component\u003dRecordPage}\n\nresolveOrDefault(\u0027/record/invalid\u0027) {pageName: \u0027record\u0027, subpageName: \u0027whatverIsTheDefaultPage\u0027, component\u003dRecordPage}",
       "parentUuid": "fa6937a7_40389f2a",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "30067fe17571616ed62f16f3fb9a731997c507bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b28e50_9f6fbc30",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "542d71c6_e20e49de",
       "range": {
         "startLine": 97,
         "startChar": 10,

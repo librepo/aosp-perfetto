@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83384bf_6fbb7d89",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Ah yes 😊",
+      "parentUuid": "60df711e_671d5dba",
+      "range": {
+        "startLine": 86,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 24
+      },
+      "revId": "2665beee8c29c0695d12c7ee3b0373a8d039f528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79edc5f9_79236c2c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-22T11:03:24Z",
       "side": 1,
       "message": "!fullRoute is enough no?\n!fullRoute is true if fullRoute is {null, undefined, \u0027\u0027}",
+      "range": {
+        "startLine": 90,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 53
+      },
+      "revId": "2665beee8c29c0695d12c7ee3b0373a8d039f528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36841fc0_de8fe131",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79edc5f9_79236c2c",
       "range": {
         "startLine": 90,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "020a4ed9_a3394c82",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1f9f56_0e25ea25",
+      "range": {
+        "startLine": 91,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 36
+      },
+      "revId": "2665beee8c29c0695d12c7ee3b0373a8d039f528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba46896_cf637f13",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-22T11:03:24Z",
       "side": 1,
       "message": "this imho has quite too many redundancies and can be simplified a lot.  I still find the logic too hard to reason about. The way I would have written this is:\n\nlet page \u003d this.defaultRoute;\nlet subPage \u003d \u0027\u0027;\n\nconst splittingPoint \u003d fullRoute.substring(1).indexOf(\u0027/\u0027) + 1;\nif (splittingPoint \u003d\u003d\u003d 0) {\n  page \u003d fullRoute;\n} else {\n  page \u003d fullRoute.substring(0, splittingPoint);\n  subpage \u003d fullRoute.substring(splittingPoint );\n  // Note: for consistency if page is /foo, then subpage should have a trailing slash as well, hence why i removed the +1 from the 2nd substring.\n}\n\nif (!this.routes.has(page)) {\n  page \u003d this.defaultRoute;\n  subPage \u003d \u0027\u0027;\n}\n\nreturn {\n  pageName: page,\n  subpageName: subpage,\n  component: assertExists(this.routes.get(page)),\n};",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 6
+      },
+      "revId": "2665beee8c29c0695d12c7ee3b0373a8d039f528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac29122b_3b796871",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 19
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-22T13:14:17Z",
+      "side": 1,
+      "message": "Sure, I can change to this version. There a couple of other things this function needs to do though:\n\n1.Handle the case where `fullRoute \u003d\u003d\u003d undefined`.\n2.If the default page is returned, signal whether the url could not be resolved, to satisfy this logic: http://shortn/_pCMG4XpRDi",
+      "parentUuid": "9ba46896_cf637f13",
       "range": {
         "startLine": 92,
         "startChar": 5,
