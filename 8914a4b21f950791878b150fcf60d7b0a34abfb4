@@ -22,6 +22,30 @@
       },
       "revId": "8914a4b21f950791878b150fcf60d7b0a34abfb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2907d7a9_14024caf",
+        "filename": "src/tracing/test/mock_consumer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-22T10:33:14Z",
+      "side": 1,
+      "message": "In this case we want the string in both cases. in the negative case has the error, in the positive one has the path (yeah it\u0027s a bit of a weird API but that msg is really uses only for logging)",
+      "parentUuid": "63797dce_6693a6da",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "8914a4b21f950791878b150fcf60d7b0a34abfb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
