@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a39dcf_b781303c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-23T09:24:18Z",
+      "side": 1,
+      "message": "Ah yes, this was working because of lax typing rules.",
+      "parentUuid": "0cd2e8d6_afeaedfe",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 20
+      },
+      "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bdf5dcf_e0296ff7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-22T16:18:16Z",
       "side": 1,
       "message": "nit if you move this into a constant, it\u0027s still 2 lines but a bit easier to read?\nlike\n\nconst routeWithoutArgs \u003d this.getFullRouteFromHash().split(\u0027?\u0027)[0];\nconst {pageName, subpageName} \u003d this.resolveOrDefault(routeWithoutArgs);\n\nalso just wondering, shouldn\u0027t the removal of args be done in resolveOrDefault() rather than here?",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbb114b_aabd6009",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-23T09:24:18Z",
+      "side": 1,
+      "message": "I\u0027ve put everything on one line because I understand we bias against single use variables.\n\nYou mean have the `.split(\u0027?\u0027)[0]` logic in `resolveOrDefault`? A disadvantage is we\u0027ll do this unnecessarily for the other 2 places where `resolveOrDefault` is called.",
+      "parentUuid": "0bdf5dcf_e0296ff7",
       "range": {
         "startLine": 75,
         "startChar": 30,
