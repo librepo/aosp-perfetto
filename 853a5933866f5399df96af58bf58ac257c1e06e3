@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "461f0e9a_b2eb1181",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T15:11:53Z",
+      "side": 1,
+      "message": "I had a look through that and I think most of the things are addressed",
+      "parentUuid": "3c9c171b_996ded74",
+      "range": {
+        "startLine": 775,
+        "startChar": 44,
+        "endLine": 775,
+        "endChar": 54
+      },
+      "revId": "853a5933866f5399df96af58bf58ac257c1e06e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd60808_0b447cb1",

@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9380ce_c4e4392c",
+        "filename": "ui/src/controller/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T15:11:53Z",
+      "side": 1,
+      "message": "Done (removed the bit about the same thread, since not the same thread yet)",
+      "parentUuid": "d8c465c0_b886cb2b",
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152d115d_3a7880b3",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-14T20:35:19Z",
       "side": 1,
       "message": "maybe we need to rename this to controllerGlobals otherwise the two \"globals\" will collide (not a big deal, but will make the devtools-based debugging more complicated )",
+      "range": {
+        "startLine": 49,
+        "startChar": 30,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5b96dc_2b0847cb",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T15:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152d115d_3a7880b3",
       "range": {
         "startLine": 49,
         "startChar": 30,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "636ed482_1896f608",
+        "filename": "ui/src/frontend/frontend_local_state.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T15:11:53Z",
+      "side": 1,
+      "message": "So I think chooseLatest now does a local copy, so I think we are doing that now",
+      "parentUuid": "c0118d0f_78ae9853",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 28
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c46dc11_e5b9e42b",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 10
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-14T20:35:19Z",
       "side": 1,
       "message": "can we just take the MessagePort in the ctor and do the postMessage rather than adding layers of indirection that are used/referenced only once?\nYou are creating a one-off forwardPatches \u003d postmessage.bind() below, which is only ever passed here. Also this.forwardPatches is only ever used once (below on line 124)",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "cf9d3ee8478207b1d722d8189bfe2c2825556eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46ae607_a7046550",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T15:11:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c46dc11_e5b9e42b",
       "range": {
         "startLine": 81,
         "startChar": 10,
