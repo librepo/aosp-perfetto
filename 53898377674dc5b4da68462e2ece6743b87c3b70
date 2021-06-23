@@ -22,6 +22,30 @@
       },
       "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7fdc13_81c22c94",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-23T15:08:32Z",
+      "side": 1,
+      "message": "That would require a bit of logic. I can\u0027t really use `global.state.route` because the action for setting that is only triggered here: http://shortn/_B0I24EgX29.\n\nInstead, I could do something like:\n```\n  if (Router.param(\u0027p\u0027) \u0026\u0026\n      router.resolveOrDefault(window.location.hash).pageName \u003d\u003d\u003d \u0027/record\u0027)\n```\n\nAlso, I would need to change `resolveOrDefault` because that splits the string using `\\`, not `?`.\n\n\nI could do this but it\u0027s quite a bit of code and functionally it doesn\u0027t seem to make much difference because the `p` parameter is only used in \u0027/record\u0027 anyway.",
+      "parentUuid": "924c9707_c51e5911",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 6
+      },
+      "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
