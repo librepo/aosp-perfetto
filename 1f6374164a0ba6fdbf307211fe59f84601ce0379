@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "1f6374164a0ba6fdbf307211fe59f84601ce0379",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9467f1c0_0ace44f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-23T10:00:30Z",
+      "side": 1,
+      "message": "LG with a final comment",
+      "revId": "1f6374164a0ba6fdbf307211fe59f84601ce0379",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

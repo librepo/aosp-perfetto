@@ -93,6 +93,30 @@
       },
       "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71edaf62_ddc79755",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 21
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-23T10:00:30Z",
+      "side": 1,
+      "message": "\u003e I\u0027ve put everything on one line because I understand we bias against single use variables.\n\nNot that much (in the past I expressed that about single use functions, not variables), if it helps code readability.\n\nMy rule of thumb is: if something has a lot of nesting and breakd across multiple lines, and adding a variable makes the semantic a bit clearer and uses the same amount of lines, go for the variable.\n\n(but not I am bing very very nitpicky so here everything works)\n\n\n\u003e You mean have the `.split(\u0027?\u0027)[0]` logic in `resolveOrDefault`? A disadvantage is we\u0027ll do this unnecessarily for the other 2 places where `resolveOrDefault` is called.\n\nYeah it\u0027s fine. It makes the overall logic easier to reason about imho / removes worries. a string split is not that bad. resolveOrDefault() doesn\u0027t seem to be called in any fastpath (if I am reading the code correctly is caleld only on navigations or url changes, right?)",
+      "parentUuid": "0bbb114b_aabd6009",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "b38be3efa432afd11f72f42036cc88f01d93709c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
