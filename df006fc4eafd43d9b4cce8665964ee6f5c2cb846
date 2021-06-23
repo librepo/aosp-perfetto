@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ffdfc5_a3b2097c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-06-23T14:00:19Z",
+      "side": 1,
+      "message": "lgtm but I think that you need to re-baseline the screenshot tests by running:\n$ ./ui/run-all-tests --rebaseline",
+      "revId": "df006fc4eafd43d9b4cce8665964ee6f5c2cb846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
