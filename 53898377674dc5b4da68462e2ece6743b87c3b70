@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924c9707_c51e5911",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-23T10:01:49Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \u0026\u0026 route \u003d\u003d \u0027record\u0027 or something similar?",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 6
+      },
+      "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
