@@ -1,0 +1,616 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4a9a96_8fcb1433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "The structure is good now. some more style comments so that we are consistent with the code base and style guide. The tests look great! thanks!",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978ee6ca_6698d315",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "the order of functions in cc file should be same as the header. I dont remember the latest style guide, but here there is no explicit reason to change order.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693c4e82_5016c433",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "instead of a DCHECK here, maybe it is better to use a base::optional return value here.\n\nbase::optional\u003cstd::string\u003e GetFileContents() {\n  open();\n  if (!fd) return base::nullopt;\n  return contents;\n}",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f2dcb3_36587b0a",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "can you return base::Status instead? https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/base/status.h\n\ninstead of doing a PLOG(\"error\"), you can return a Status(\"Error\") in one line.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dba3b4_95e6e71c",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "nit: just \"Parses a FUNC record from the file\".",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 44
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ede56a3_fc4bae52",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "multi line comments are not allowed in style guide. You need to add single line comment with //",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab16245_753f09ab",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "const char kFuncLabel[] \u003d \"\";\n\nin this case the array is const and the variable is also const. with pointer you need to specify const char* const kFuncLabel.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ae63f8_84b109b2",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "nit: !words.Next() || strcmp(token, label) !\u003d 0\n\neasier to read than a group not operator.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0df0d2d_2a96e45e",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "try to keep Next() calls right before cur_token() calls. so it is easier to see where you increment the next().",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f65077_281de968",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "same as before, const char kOptionalArg[] \u003d \"m\";",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57695640_f05ce016",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "can we use StringWriter for this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/include/perfetto/ext/base/string_writer.h\n\nstd::string joined_string;\njoined_string.reserve(current_line.size()); // set max length to size of the line.\nbase::StringWriter func_name_writer (joined_string.data(), joined_string.size());\nloop {\n  func_name_writer.AppendChar(\u0027 \u0027);\n  func_name_writer.AppendString(token);\n}\njoined_string.resize(func_name_writer.size());\n\n\nThis would avoid creating multiple std::strings while joining strings.",
+      "range": {
+        "startLine": 73,
+        "startChar": 14,
+        "endLine": 73,
+        "endChar": 27
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2452187f_28542852",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "This loop is confusing to read which token is parsed and is also inconsistent because earlier we do couple of Next() calls already. maybe instead of this loop, can you just do:\n\n// Get start address\nNext();\nnew_symbol.start_address \u003d StringToInt64(cur_token());\n\n// Get function size.\nNext();\nnew_symbol.size \u003d StringToInt64(cur_token);\n\nNext(); //Ignore parameter count\n\n// Get function name.\nwhile(Next()) {\n  join string.\n}",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74d2e7d_673a0a72",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "declaring a string reference here would create a temporary string and get a reference here. ideally we should just declare `const std::string` here",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e01a2e_6f57df33",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "emplace_back is fine here, but for your reference it does not help in this case:\nhttps://g3doc.corp.google.com/devtools/library_club/g3doc/totw/112.md?cl\u003dhead\n\nyou could do symbols_.emplace_back(std::move(new_symbol)) which i *think* would avoid a copy of the string in the Symbol. but the doc says symbols.push_back(std::move(new_symbol)) does the same too. so no reason to require emplace here.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf7a0ce_2f753605",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "the comment line does not use 80 character. git cl format does not automatically reformat new lines, so you need to manually fix it..",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cfb7fe_40f08708",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "nit: this part is an implementation detail of the class that the user does not need to know about unless they are reading the internal code. So, you can remove this part.",
+      "range": {
+        "startLine": 11,
+        "startChar": 12,
+        "endLine": 11,
+        "endChar": 72
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98aa74b_90a1fb99",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "You can either use just file path or |file_path| if you want to refer to the variable in code. the code search automatically uses this as reference to search the code.",
+      "range": {
+        "startLine": 12,
+        "startChar": 34,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f09b61a_80e4d006",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "this is the same as the first comment in this block, but the later part \"search for symbol\" can be part of the first sentence since it describes what the class does. So, better not to mention right now. Instead of saying it has method to do this it would be easier if you wrote example usage like this:\n\n// BreakpadParser parser(\"breakpad.txt\");\n// parser.ParseFile();\n// std::string symbol \u003d parser.GetSymbol(addr);",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c3dc30_602f0c12",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "1. Remove this since it is written above the variable declaration, like the one in next line.\n2. Start comment with capital and end with full stop, even if it is not full sentence.\n3. Either write full sentence or phrase, the sentence above is incomplete.\nEg:\nThe address where the function starts.\nFunction\u0027s start address.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654310c0_ede1462b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "you do not need to add this comment since we use this commonly on all classes.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6b4964_9295544c",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "did you mean to write \u003d delete here?",
+      "range": {
+        "startLine": 30,
+        "startChar": 45,
+        "endLine": 30,
+        "endChar": 46
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407370f6_b9337f2b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "It\u0027s fine to have this declaration here for now. But this function can just return std::string instead of Symbol.\n\nIf we were to return Symbol, this function should be:\nconst Symbol\u0026 GetSymbol(uint64 addr)\nReturning const Symbol\u0026 would avoid copying Symbol while returning the value to the caller, since it returns a reference instead of the struct itself.\n\nAlso this function should be a const method.\nconst std::string\u0026 GetSymbol(uint64 addr) const;\nThe \"const std::string\u0026\" makes sure we don\u0027t copy the string when returning. The const at the end of the method will make sure the method does not change members in this class. GetSymbol() should not change any member by accident.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac102d4c_4f87f96b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "you can remove this comment since the function name says the details already.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cbfe56_a1bef78e",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "add comment on, when does this method return true? when the line is FUNC or when parsing should continue?",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df23b41_8f3a96f6",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "this can be replaced with just symbols.size() in the callsite?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989e7257_d4d742e1",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "assert here, if parsing fails, then no reason to check the result. same for the rest of the tests.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d895d7_341391a0",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "expect is preferred unless assert is needed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c7d373_df6ce7f5",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "this should be assert so that the array access in next lines dont crash",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 11
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b5e385_80739033",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "nit : can you include other characters like ()\u003c\u003e:: which can usually be part of function name?",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7ab9aa_c5b18b80",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T19:53:45Z",
+      "side": 1,
+      "message": "were you unable to find EXPECT_FALSE? maybe EXPECT_TRUE(!ParseFile())?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 11
+      },
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
