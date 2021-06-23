@@ -88,7 +88,7 @@ export class Router {
    * it, the component attached to the main page and a boolean indicating
    * if a route was found.
    */
-  private resolveOrDefault(fullRoute: string) {
+  resolveOrDefault(fullRoute: string) {
     let pageName = this.defaultRoute;
     let subpageName = '';
     let routeFound = false;
