@@ -380,6 +380,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49309fb1_0bab1b9e",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-23T20:45:41Z",
+      "side": 1,
+      "message": "it is useful to initialize these values to 0:\nuint64_t start_address \u003d 0;\nsize_t function_size \u003d 0;\n\nThis would avoid uninitialized values to show up when you use this struct in code.",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "654310c0_ede1462b",
         "filename": "src/profiling/symbolizer/breakpad_parser.h",
         "patchSetId": 6
