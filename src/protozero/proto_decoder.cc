@@ -16,7 +16,9 @@
 
 #include "perfetto/protozero/proto_decoder.h"
 
+#include <inttypes.h>
 #include <string.h>
+
 #include <limits>
 
 #include "perfetto/base/compiler.h"
