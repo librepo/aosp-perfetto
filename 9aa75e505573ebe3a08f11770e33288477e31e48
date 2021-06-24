@@ -51,6 +51,42 @@
       "message": "Hmm, how do I try that CI again... autosubmit +1?",
       "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a83a72_f6764389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-24T11:34:52Z",
+      "side": 1,
+      "message": "Ah that seems a flake, I just pressed submit for you as that seemed 99.99% an unrelated flake.\n\nWhat is really binding is the Trehugger Robot (the one that checks that we don\u0027t break the android tree) which did +2 here. The Perfetto CI has a bunch of other toolchains.\n\nStill it shouldn\u0027t have gone red, but by the look of https://ci.perfetto.dev you seem to have hit some unusual flake, sry for the confusion.\n\nFYI\nhttps://autoroll.skia.org/r/perfetto-chromium-autoroll should pick this up and update DEPS soon.",
+      "parentUuid": "6d70cd78_60092a23",
+      "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8dd491_4a9f0611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-24T11:34:52Z",
+      "side": 1,
+      "message": "ah fun, I wonder why this didn\u0027t show up on our side.\nMy theory at this point is that some internal behavior changed recently within clang. So, even if the warning was already there, something that causes that warning to fire on that line changed only recently.\nWill try out.",
+      "parentUuid": "2d919ca4_18c34f24",
+      "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
