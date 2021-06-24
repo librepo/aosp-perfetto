@@ -70,6 +70,30 @@
       },
       "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d761654_7ef8f1c4",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-24T12:01:31Z",
+      "side": 1,
+      "message": "That method I\u0027m removing in aosp/1708473. I\u0027ll wait for that one to be merged and then see what changes to make here to avoid a merge conflict.",
+      "parentUuid": "8736b74d_d93deba1",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 6
+      },
+      "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
