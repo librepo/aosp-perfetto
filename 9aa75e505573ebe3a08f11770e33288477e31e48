@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6905aa_a1082815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-24T09:07:32Z",
+      "side": 1,
+      "message": "LGTM. Out of curiosity is this some very new clang warning?\nAsking because when building standalone (i.e. outside of the chromium tree) we build with -Weverything [1] (% some 3p project we pull in) to try to spot these early.\n\nI guess I\u0027ll have to roll the toolchains for our standalone build (I tend to catch up quarterly).\n\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/gn/standalone/BUILD.gn;l\u003d42?q\u003dweverything%20f:perfetto",
+      "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
