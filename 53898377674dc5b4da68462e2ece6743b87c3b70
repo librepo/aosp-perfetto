@@ -94,6 +94,30 @@
       },
       "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ea578f_ce2b64bf",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-24T13:06:24Z",
+      "side": 1,
+      "message": "Fine, can you at least add\n\u0026\u0026 window.location.hash.startsWith(\u0027/#!/record?p\u003d\u0027) ?\n\nwhat worries me is that if in 1y from now we add a p\u003d param to something else, we will have forgotten about this.",
+      "parentUuid": "0d761654_7ef8f1c4",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 6
+      },
+      "revId": "53898377674dc5b4da68462e2ece6743b87c3b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
