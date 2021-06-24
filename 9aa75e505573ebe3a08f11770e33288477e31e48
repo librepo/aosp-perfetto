@@ -16,6 +16,41 @@
       "message": "LGTM. Out of curiosity is this some very new clang warning?\nAsking because when building standalone (i.e. outside of the chromium tree) we build with -Weverything [1] (% some 3p project we pull in) to try to spot these early.\n\nI guess I\u0027ll have to roll the toolchains for our standalone build (I tend to catch up quarterly).\n\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/gn/standalone/BUILD.gn;l\u003d42?q\u003dweverything%20f:perfetto",
       "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d919ca4_18c34f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2021-06-24T10:35:42Z",
+      "side": 1,
+      "message": "I don\u0027t _think_ any of the relevant warnings here are new (I believe this one is actually -Wrange-loop-bind-reference, controlled by -Wrange-loop-analysis, controlled by -Wloop-analysis, and I think all those have been around a couple of quarters at least).  But I\u0027m not certain.",
+      "parentUuid": "bf6905aa_a1082815",
+      "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d70cd78_60092a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884576
+      },
+      "writtenOn": "2021-06-24T10:35:42Z",
+      "side": 1,
+      "message": "Hmm, how do I try that CI again... autosubmit +1?",
+      "revId": "9aa75e505573ebe3a08f11770e33288477e31e48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
