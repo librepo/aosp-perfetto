@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcf450b_9116b63f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "Lets add a paragraph just briefly describing what the old behaviour was and the new behaviour. Something like:\n\n```\nThe experiment slice layout would consider slices ending at the same time as still open and shift future slices down by the previous groups depth. Now when a slice ends at the exact same time we slide them in right beside each other.\n```",
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de97a65_346404fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "Excellent this all looks good.",
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33359c9_1ee9a8a7",
+        "filename": "test/trace_processor/track_event/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "Lets call these files \"experimental_slice_layout_depth\" to make it clear what we\u0027re testing here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc9a81c_85863bf2",
+        "filename": "test/trace_processor/track_event/track_event_async_slices.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a process_track, just add_track_descriptor should do.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/synth_common.py;l\u003d471;drc\u003d0856d6eecd570d889e563399e658803ebc5c0a95",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080e9290_15beed03",
+        "filename": "test/trace_processor/track_event/track_event_async_slices.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "These should be the same name to more closely reflect when we use this (we tend to combine based on equal names).",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3185704_a98bd706",
+        "filename": "test/trace_processor/track_event/track_event_async_slices.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "Unlike name track ids should be different, again to reflect the differences.",
+      "range": {
+        "startLine": 31,
+        "startChar": 52,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea55a0a8_02597dc3",
+        "filename": "test/trace_processor/track_event/track_event_async_slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-24T17:56:40Z",
+      "side": 1,
+      "message": "nit: delete extra space at the end of the line.",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "c30524be0397d806ca79daa0e499cd9cc720daf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
