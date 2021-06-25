@@ -1,0 +1,461 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62dc32a7_bbf5a7f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: Add BreakpadParser for symbolization of traces\n\n1. creating files is not a significant change\n2. try to say what the cl does in terms of utility.\n\nthe rest of description is great!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd19016_aed250f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "we do have support for Win recently. but we need breakpad support for chrome\u0027s official builds.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525a7cf7_1adff102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "mostly good. some changes in comments in formatting. One functional change in the function parameter for Parse* functions. I think once this is done we can send to lalitm@. thanks!",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2195e3ec_a7b80d5b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: |file_contents| when referring to variables in comments.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ceee104_c2d08643",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "i think you can just return file_contents; here, is it not? if not fine to keep this.",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0207773f_a0097f5b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "it is usually not ok to send const char* as a parameter to functions because it does not say the size of the string. So, change the parameter to base::StringView. base::StringView is a wrapper over const char* that stores the size of strings, but does not create a copy like std::string.",
+      "range": {
+        "startLine": 60,
+        "startChar": 49,
+        "endLine": 60,
+        "endChar": 60
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7c1a0f_ef8e7647",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "you are implicitly creating a std::string here when you are calling this constructor. creating std::string here will create a copy of the string. So, it is better to use the other constructor here:\n\nbase::StringSplitter words(first_line.data(), first_line.size());\n\nsame for the function below.",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 39
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa69b642_ecf84999",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: kOptionalArg",
+      "range": {
+        "startLine": 99,
+        "startChar": 13,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc2a48e_d28c0a9a",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: it is easy to see from the code that you are converting string to uint64. it is also easy to see you are parsing start address. So, no comment and just a newline here is good enough.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7be640_ef211f5f",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "same for this comment. it is easy to see from the status message that format is not hex.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cfb9bb_3a049f51",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "new line before this. also change comment to say \"skip the parameter size\" you are not getting this value really.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043f0b04_932074cd",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "newline before this. so the function split to sections for each arg in the line.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422426fb_902ba692",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "the reader can look at the stringWriter implementation to understand this logic. we dont need to comment about it here because it distracts the reader when they are trying to understand the parsing logic. the comment above is great saying function name is joined etc.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f847b9d_14985e84",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "can you also add link to the breakpad format description?\nhttps://chromium.googlesource.com/breakpad/breakpad/+/master/docs/symbol_files.md",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10e6618_9b73c8d6",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit remove \"Return:\". just because it is not a pattern in c++ code in chromium/perfetto",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 13
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278ed2fb_aa18926b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "since we do not need this function in production (we need the GetSymbol() one you are adding later), you can change the name of this function to \"symbols_for_testing()\". This says that this can be called only in tests, so others dont start using it in bad ways.",
+      "range": {
+        "startLine": 43,
+        "startChar": 29,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0b662a_bb9c3f24",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: just say returns false on parsing errors on FUNC record. you dont need to list all possible cases here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a286d47d_a491ffac",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "this field never changes it\u0027s value during the execution. so you can mark this as const 😊",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f02361f_afa1e388",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: newline before ending namespace, to be consistent with other files in perfetto.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abeff512_2db15ead",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "nit: const char kFakeFilePath[] \u003d \"...\";",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a01c97a_8ae44e10",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "same, const char kTestFileContents[] \u003d \"\";",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86973002_071519a4",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "this would be a good place to use constexpr, since you are calculating length of constant string. if you use a constexpr char[] in previous line,\nyou can declare constexpr size_t kTestFileLength \u003d base::ArraySize(kTestFileContents);",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c544df1_2353b5c4",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "NO CHANGES NEEDED:\nyou could change this to use the following code:\n\nadd a comparator operator in this file:\n\nbool operator\u003d\u003d(const Symbol\u0026 a, const Symbol\u0026 b) {\n  return a.symbol_name \u003d\u003d b.symbol_name \u0026\u0026 a.start \u003d\u003d b.start \u0026\u0026 a.size \u003d\u003d b.size;\n}\n\nThen change the list of comparisons above to single line:\n\nEXPECT_THAT(parser.symbols(), ElementsAre(Symbol{1, 2, \"foo foo\"}, Symbol{132, \"baz_AZ\"}));\n\n\n\nbut i suggest to leave it as is because this would make the error message hard to parse when it fails. it would just say elements do not match and it is nearly impossible to find which element has a mismatch based on this message.\n\nsome discussion here:https://yaqs.corp.google.com/eng/q/6567198775836672\nall of it may not apply to us because we are in perfetto, but the discussion may be relevant.",
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

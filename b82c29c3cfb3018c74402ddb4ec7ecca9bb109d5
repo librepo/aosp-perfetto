@@ -551,6 +551,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9221ee13_adf2cbe1",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-25T21:38:25Z",
+      "side": 1,
+      "message": "you would have to learn the implementation of the underlying object to understand. you need to look at it case by case. in general if you pass string by value, and the function accepts value, then you have a copy.\n\n1. fn(std::string p) | fn(val)    \u003c- copy happens since passed by value\n2. fn(std::string p) | fn(std::move(val)) \u003c- still copies since the fn accepts only by value and not rvalue.\n3. fn(const std::string\u0026 p) | fn(val)  \u003c- no copy since passed by reference\n4. fn(const std::string\u0026 p) | fn(std::move(val)) \u003c- you moved the val, but the fn accepts reference. this wont copy string, but you will lose the string in |val| in callsite\n\n5. fn(std::string\u0026\u0026 p) | fn(val)  \u003c- unsure if its compile error you have an overload for fn with one of signs above.\n6. fn(std::string\u0026\u0026 p) | fn(std::move(val))  \u003c- no copy. |val| will be moved and reset in callsite.\n\n1, 2, 4, 5 should not be done since it is bad for performance or readability.\n3 and 6 are suggested based on whether you need to move the string or not.\n\nyou\u0027d notice that emplace_back has many different overloads and compiler will pick up the best one based on your call.",
+      "parentUuid": "9344d860_0065657b",
+      "revId": "b82c29c3cfb3018c74402ddb4ec7ecca9bb109d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf7a0ce_2f753605",
