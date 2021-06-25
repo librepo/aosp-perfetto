@@ -91,9 +91,9 @@ TEST(BreakpadParserTest, OptionalArgument) {
   ASSERT_TRUE(parser.ParseFile());
   ASSERT_EQ(parser.symbols().size(), 2u);
   EXPECT_STREQ(parser.symbols()[0].symbol_name.c_str(), "foo_foo()");
-  EXPECT_EQ(parser.symbols()[0].start_address, static_cast<uint64_t>(0x1010));
+  EXPECT_EQ(parser.symbols()[0].start_address, 0x1010U);
   EXPECT_STREQ(parser.symbols()[1].symbol_name.c_str(), "bar_1");
-  EXPECT_EQ(parser.symbols()[1].start_address, static_cast<uint64_t>(0x1040));
+  EXPECT_EQ(parser.symbols()[1].start_address, 0x1040U);
 }
 
 TEST(BreakpadParserTest, FuncNameWithSpaces) {
@@ -145,6 +145,50 @@ TEST(BreakpadParserTest, NoModuleRecord) {
   base::WriteAll(file.fd(), test_string, test_string_length);
   ASSERT_FALSE(parser.ParseFile());
   EXPECT_TRUE(parser.symbols().empty());
+}
+
+TEST(BreakpadParserTest, GivenStartAddr) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  const char* test_string =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "1040 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n";
+  size_t test_string_length = strlen(test_string);
+  base::WriteAll(file.fd(), test_string, test_string_length);
+  EXPECT_EQ(parser.ParseFile(), true);
+  ASSERT_EQ(parser.symbols().size(), 3u);
+  std::string sym_name = "foo";
+  uint64_t address = 0x1010U;
+  base::Optional<std::string> symbol_name = parser.GetSymbol(address);
+  EXPECT_EQ(*symbol_name, sym_name);
+}
+
+TEST(BreakpadParserTest, GivenAddrInRange) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  const char* test_string =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "1040 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n";
+  size_t test_string_length = strlen(test_string);
+  base::WriteAll(file.fd(), test_string, test_string_length);
+  EXPECT_EQ(parser.ParseFile(), true);
+  ASSERT_EQ(parser.symbols().size(), 3u);
+  std::string sym_name = "foo";
+  uint64_t address = 0x1030U;
+  base::Optional<std::string> symbol_name = parser.GetSymbol(address);
+  EXPECT_EQ(*symbol_name, sym_name);
+  sym_name = "bar";
+  address = 0x10c0U;
+  symbol_name = parser.GetSymbol(address);
+  EXPECT_EQ(*symbol_name, sym_name);
 }
 
 }  // namespace

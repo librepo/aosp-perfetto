@@ -1,6 +1,5 @@
 #include "src/profiling/symbolizer/breakpad_parser.h"
 
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -43,6 +42,23 @@ bool BreakpadParser::ParseFile() {
   }
 
   return true;
+}
+
+static bool operator<(const uint64_t i, const BreakpadParser::Symbol& sym) {
+  return i < sym.start_address;
+}
+
+base::Optional<std::string> BreakpadParser::GetSymbol(uint64_t address) const {
+  // Returns an iterator pointing to the first element where the symbol's start
+  // address is greater than |address|.
+  auto it = std::upper_bound(symbols_.begin(), symbols_.end(), address);
+  // Check to see if upper bound returned the default return value.
+  if (it == symbols_.end() && address > (*it).start_address) {
+    return base::nullopt;
+  }
+  // The preceding Symbol oject is the one the given address is associated with.
+  it--;
+  return (*it).symbol_name;
 }
 
 base::Optional<std::string> BreakpadParser::GetFileContents() {
