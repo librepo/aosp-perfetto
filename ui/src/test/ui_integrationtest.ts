@@ -96,5 +96,8 @@ describe('android_trace_30s', () => {
       await page.keyboard.type('\n');
     }
     await waitForPerfettoIdle(page);
+    await waitForPerfettoIdle(page);
+    await waitForPerfettoIdle(page);
+    await waitForPerfettoIdle(page);
   });
 });
