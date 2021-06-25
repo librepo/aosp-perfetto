@@ -22,6 +22,7 @@ import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
 import {Actions} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
+import {maybeGetTrace} from '../common/cache_manager';
 import {ConversionJobStatusUpdate} from '../common/conversion_jobs';
 import {
   LogBoundsKey,
@@ -455,6 +456,10 @@ function onCssLoaded(router: Router) {
   };
 
   router.navigateToCurrentHash();
+  const traceUuid = Router.param('trace_id');
+  if (traceUuid) {
+    globals.dispatch(Actions.setTraceUuid({traceUuid}));
+  }
 
   // /?s=xxxx for permalinks.
   const stateHash = Router.param('s');
@@ -498,6 +503,8 @@ function onCssLoaded(router: Router) {
         .catch(e => {
           console.error(e);
         });
+  } else if (traceUuid) {
+    checkExistingTraceAndLoad(traceUuid);
   }
 
   // Add support for opening traces from postMessage().
@@ -519,6 +526,12 @@ function onCssLoaded(router: Router) {
     console.error('WebUSB API not supported');
   }
   installFileDropHandler();
+}
+
+async function checkExistingTraceAndLoad(traceUuid: string) {
+  const trace = await maybeGetTrace(traceUuid);
+  if (trace == null) return;
+  globals.dispatch(Actions.openTraceFromBuffer(trace));
 }
 
 main();
