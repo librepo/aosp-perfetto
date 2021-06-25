@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40275b35_12aee2d3",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "I extracted this single use function because it\u0027s `async`.",
+      "revId": "dbf59fbf09f7225acc2d64b80fc15e828212054b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f822c28_c9334535",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a7d366_9d53dd83",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e2e3b6a_459dc0f2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-15T17:43:16Z",
       "side": 1,
       "message": "cached-traces? \"trace\" is a bit too vague, and also sounds like it\u0027s just one.",
+      "range": {
+        "startLine": 16,
+        "startChar": 40,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033a899f_8e25ed10",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2e3b6a_459dc0f2",
       "range": {
         "startLine": 16,
         "startChar": 40,
@@ -104,6 +152,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6609f8_9236777e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506de53a_24b3a881",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a291242_1e1ec74d",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5a23b5_aaac0f38",
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60160478_ca86f6d5",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-06-15T17:43:16Z",
       "side": 1,
       "message": "this seems redundant given that fetchTrace can return null.\nFor cases like this, you need to be \"stronger\" and not live room for ambiguity. Ambiguity causes bugs to creep.\n\nEither: \n\nA) you have hasTrace(), expect the caller to call this first, BUT THEN in fetchTrace() you throw an error if it doesn\u0027t exists.\n\nOR\n\nB) you don\u0027t create this function at all, turn fetchTrace into maybeFetchTrace() and move the burden of checking to the caller.\n\nRight now you with this decision you created a new problem that has no reason to exist: what happens if hasTrace() returns true but then fetchTrace() returns null?\n\navoid these ambiguities",
+      "range": {
+        "startLine": 20,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3af570_caf065b2",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60160478_ca86f6d5",
       "range": {
         "startLine": 20,
         "startChar": 22,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3617c8c4_8160af5d",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a52573_c674a503",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 25,
+        "endChar": 32
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a80501_11236761",
@@ -163,6 +301,30 @@
       "writtenOn": "2021-06-15T17:43:16Z",
       "side": 1,
       "message": "we stopped using null for pretty much anything other than sql values  and use undefined everywhere.\nI know that there is a  theoretical semantic difference  between null and undefined. But the problem is that having two \"non-things\" causes an enormity of bugs in a large codebase where people only check for one of them and instead get the other.",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9abe8e1_b3ee60a9",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a80501_11236761",
       "range": {
         "startLine": 27,
         "startChar": 28,
@@ -196,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2ba2b3_51934075",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7d962f_aa64f7b7",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "514a13d7_26dd7200",
@@ -209,6 +395,30 @@
       "writtenOn": "2021-06-15T17:43:16Z",
       "side": 1,
       "message": "as I found later, Blob is very bad as it involves copies both when creating and accessing (https://jsfiddle.net/primiano/txco07mj/12/).\nCan this be a ArrayBuffer or a Uint8Array instead?\n\nAlso if you just return a blob, you will lose the trace name, title and metadata, which is very confusing.\n\nIMHO this should return just a TraceSource. Actually, why do we have this function at all?\nThis seems to be called only in one place, can you put directly the logic there?\nI am not a fan of indirection layers that are used only once. It adds an extra file I have to open and follow when trying to understand what code does.\n\nAs a general principle, avoid extracting functions for things that are used only once. Don\u0027t over-design upfornt. Code can always be refactored later if needed.",
+      "range": {
+        "startLine": 18,
+        "startChar": 49,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e63e53_3dd9cf1f",
+        "filename": "ui/src/common/trace_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514a13d7_26dd7200",
       "range": {
         "startLine": 18,
         "startChar": 49,
@@ -242,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94d4e22_7f6568e1",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579a6a93_6ff7ed82",
+      "range": {
+        "startLine": 486,
+        "startChar": 9,
+        "endLine": 488,
+        "endChar": 55
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e22683_966a60b2",
@@ -255,6 +489,30 @@
       "writtenOn": "2021-06-15T17:43:16Z",
       "side": 1,
       "message": "put the actual logic here and call the function cacheCurrentTrace().\nloadTraceUuid is a very misleading name for what it does now.",
+      "range": {
+        "startLine": 478,
+        "startChar": 4,
+        "endLine": 490,
+        "endChar": 5
+      },
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1bd89f_2ad011ba",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e22683_966a60b2",
       "range": {
         "startLine": 478,
         "startChar": 4,
@@ -296,6 +554,24 @@
       "side": 1,
       "message": "No, we should serialize all the fields, otherwiswe when you recover the trace you have no idea what you are looking at anymore.\n\nWhat I\u0027d do is defining an object which interface is effectively the same of TraceArrayBufferSource, with title, url, fileName and ArrayBuffer.",
       "parentUuid": "3c39a3d1_eafbd0bd",
+      "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876c3156_151cb1dc",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T11:08:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b9ffb7_9843bb43",
       "revId": "fe5c398bcc848d1328be474dbe4848e4dd7efed3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
