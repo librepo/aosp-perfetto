@@ -384,6 +384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b97ae880_70c0950b",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "uh not sure I follow? isn\u0027t await just syntactic sugar for the .then() ?",
+      "parentUuid": "8d73baea_1196ed8d",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f2fe3b_3953b83e",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -666,6 +690,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e7f2058_68508076",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "what I meant is why not\nheaders.get(\u0027foo\u0027) || \u0027\u0027\n\n(so || \u0027\u0027 rather than || undefined) so you don\u0027t keep propagating undefined",
+      "parentUuid": "d5b89b8b_b83b8279",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcf78c2f_73f682ad",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -701,6 +749,30 @@
       "side": 1,
       "message": "When not defining this, I was getting TS7034(no implicit any) for the `storedTraces` variable, which was interpreted as any[]. Also, I thought it would be clearer for that array to have a specific type. I can delete this interface and declare the type inline.",
       "parentUuid": "bcf78c2f_73f682ad",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b0e5ac_75496e1e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e003148_f5937a4b",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -842,6 +914,30 @@
       "side": 1,
       "message": "I agree with you that the method returns `Promise\u003cTraceArrayBufferSource | undefined\u003e`, so the check should only be \u0027\u003d\u003d\u003d undefined\u0027. `trace \u003d\u003d null` is unnecessarily wider than necessary because it includes both `null` and `undefined`.\n\nHowever, I\u0027ve been reading that it\u0027s recommended to use `\u003d\u003d null` to catch both values. For instance:\n\nhttps://basarat.gitbook.io/typescript/recap/null-undefined\n\"Recommend \u003d\u003d null to check for both undefined or null. You generally don\u0027t want to make a distinction between the two.\"",
       "parentUuid": "f9a4ebb2_1700477a",
+      "range": {
+        "startLine": 533,
+        "startChar": 15,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e46845_b652c37d",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "OMG thi sis so confusing. I\u0027d say triple \u003d\u003d\u003d or nothing :) double equal is too subtle",
+      "parentUuid": "db1978a4_8c556abe",
       "range": {
         "startLine": 533,
         "startChar": 15,

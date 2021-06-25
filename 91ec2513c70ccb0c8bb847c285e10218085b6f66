@@ -16,6 +16,190 @@
       "message": "Please take a look :)",
       "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12eccb0_8525a685",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "TRACE_CACHE_SIZE probably is enough 😄",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1797aea_daa4c578",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "why are you opening it again? isn\u0027t this the same thing you have above with traceCache?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4d9e37_23ef9a98",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "why await and .then? again mixing the two seems very weird to me.\nWhat are you trying to acheive?",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1365698_92fa097c",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "what\u0027s the rationale of this?\n\nYou are iterating through the keys. First of all, how can a match(key) from a key just returned can return undefined or null?\nSecondly, even if it does, what\u0027s the point of doing a delete? I am very confused, can you please explain the rationale here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd40748_a97ca802",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "why don\u0027t you put it back in the same array?\nSo you avoid having to reason with the two arrays.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef31d3c_e6755fab",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "are you sure it\u0027s this and not the opposite? Or do you want them sorted descending? (maybe add a comment)\n\nFYI MDN says:\nIf compareFunction(a, b) returns a value \u003e than 0, sort b before a.\nIf compareFunction(a, b) returns a value ≤ 0, leave a and b in the same order.\n\n\nI just tried your code on an array of 3 dates and I got:\n\narr.sort((a, b) \u003d\u003e b.getTime() - a.getTime())\n\n(3) [Fri Jun 25 2021 18:23:30 GMT+0100 (British Summer Time), Fri Jun 25 2021 18:23:28 GMT+0100 (British Summer Time), Fri Jun 25 2021 18:23:25 GMT+0100 (British Summer Time)]\n\n\nso this code seems to have the traces sorted in descending order, from most recent to least recent.",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad16fb3_21a42988",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "you don\u0027t need the 2nd argument?",
+      "range": {
+        "startLine": 87,
+        "startChar": 47,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c21657_2cb98ad5",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T17:32:20Z",
+      "side": 1,
+      "message": "can you await all of these? would be nice to make sure that by the time this function completes everything is done and there are no pending actions.\nLeaving async functions pending is a recipe for races.",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
