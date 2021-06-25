@@ -16,6 +16,414 @@
       "message": "Please take a look :)",
       "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bec3621_74dd5401",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "can you add a comment saying something like: this deal with caching traces in the Cache storage, so the UI can gracefully reload the trace when the tab is discarded by Chrome (E.g. because unused for long) or if the user accidentally hits reload.",
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869c49ef_b95ad062",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "why do you need the all new Response bit here?\nIsn\u0027t this really just: await file.arrayBuffer() ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d22c7c_08d6497f",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "shoudln\u0027t the return go under the default: section of the switch above?\nAT this point this should be an assertExist(trace) at most",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691e722e_d35a4b20",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "can you make these all lowercase? I am not 100% sure if the casing will be retained on all browsers. HTTP headers are, IIRC, case  insensitive.",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd04c2f_1cc481db",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "instead of all those if(s) which require thinking about \"what if it\u0027s not there\" on the other side (loading), why don\u0027t you default initialize title, fileName, url to empty strings?",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be26db01_2bc3290e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "it\u0027s a bit weird that you half fill the headers by doing .push, and the add this one here on its own.\nWhy don\u0027t you either:\n\n1. call the variable just \"headers\" rather than metadataHeaders, and push them one by one.\n\n2. Just do new Headers([\n  [x-name, ...]\n  [x-url, ...]\n]) and so on?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc23147_c6156ab8",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "make this a variable and move to the top of the file, like\nconst CACHE_NAME \u003d \u0027cached-traces\u0027  and use it elsewhere?",
+      "range": {
+        "startLine": 49,
+        "startChar": 40,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278acae5_37a1f604",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "why the .then here? you used await elsewhere, be consistent.\nIn general await seems more readable here, so Id\u0027 go for that.",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f2fe3b_3953b83e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "i find all this quite hard to read. why this is not just:\n\n2. Always Delete the current key, who cares if it exists or not (it doesn\u0027t seem to throw if you pass a non-existing key)\n \n1. Iterate through all the traces. as you go build an array of [url (the key), expiration_DateTime].\n\n2. At the end if the length is \u003e10, sort() the array (using the datetime) and delete the others.\n\nMaybe is what you are doing but the nested layers of .then() makes everything hard to read. Also the logic is too nested and mixed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bebc33d_78cde2ad",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "as a general pattern, I prefer when public functions have an explicit return type in the signature. Makes the code easier to read and reason about.",
+      "range": {
+        "startLine": 84,
+        "startChar": 54,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a617894_3dcd901e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "small nit: in general for things that return something or null/undefined I prefer the tryGetTrace() (whcih remembers of tryLock/Unlock of mutexes and such). maybeXXX in my mind is more when you ask a function to do something, but maybe will be no-op if some condition is not satisfied.",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bebbe9d_9d84299e",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "pass the {cacheName: CACHE_NAME} as argument?",
+      "range": {
+        "startLine": 85,
+        "startChar": 68,
+        "endLine": 85,
+        "endChar": 69
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80966193_25592237",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "lowercase (this and the others)",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44e8d5f_c23c7a97",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "why not just \u0027\u0027? so you dont\u0027 have to worry about \u0027\u0027 vs undefined",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf78c2f_73f682ad",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "move at the top, given it\u0027s referred by other code in this file?\nalso why this is an interface which is used only in one place (And not even on the reading side?). Why did you define this at all? (maybe I am missing something)",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cabefb_d1d8298e",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "I am not sure I understand this logic: at this point you have loaded the tracwe (from a file or URL). why do you maybeGetTrace?\n\nWhat I\u0027d expect here is that:\n\n1. this code only calls cacheTrace()\n2. cacheTrace() does the put into cache storage + the remove older traces \u003e 10\n\nyou don-t need the try-get at all here.",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 481,
+        "endChar": 5
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "397b60d0_9739b64f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "why do we prematurely set this ID? shouldnt\u0027 this be done by the controller code once the trace has been loaded (from cache)?",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 56
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a4ebb2_1700477a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-25T12:25:23Z",
+      "side": 1,
+      "message": "maybeGetTrace seems to return undefined? See why I don\u0027t like nulls? because then you have bugs like this :)\nbut also, why didn\u0027t the TSC compiler warn that this couldn\u0027t have been undefined? Shouldn\u0027t it realize that?\nMaybe it\u0027s because you don\u0027t have an explicit signature.",
+      "range": {
+        "startLine": 533,
+        "startChar": 15,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
