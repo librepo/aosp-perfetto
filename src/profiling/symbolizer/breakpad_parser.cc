@@ -1,0 +1,152 @@
+#include "src/profiling/symbolizer/breakpad_parser.h"
+
+#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/string_writer.h"
+
+namespace perfetto {
+namespace profiling {
+
+BreakpadParser::BreakpadParser(const std::string& file_path)
+    : file_path_(file_path) {}
+
+bool BreakpadParser::ParseFile() {
+  base::Optional<std::string> file_contents = GetFileContents();
+  if (file_contents == base::nullopt) {
+    return false;
+  }
+
+  // Create StringSplitter objects for each line so that specific lines can be
+  // used to create StringSplitter objects for words on that line.
+  base::StringSplitter lines(*file_contents, '\n');
+  if (!lines.Next()) {
+    // File must be empty, so just return true and continue.
+    return true;
+  }
+  base::Status parse_record_status = ParseIfModuleRecord(lines.cur_token());
+  if (!parse_record_status.ok()) {
+    PERFETTO_PLOG("%sBreakpad files hsould begin with a MODULE record",
+                  parse_record_status.message().c_str());
+    return false;
+  }
+
+  // Parse each line.
+  while (lines.Next()) {
+    parse_record_status = ParseIfFuncRecord(lines.cur_token());
+    if (!parse_record_status.ok()) {
+      PERFETTO_PLOG("%s", parse_record_status.message().c_str());
+      return false;
+    }
+  }
+
+  return true;
+}
+
+base::Optional<std::string> BreakpadParser::GetFileContents() {
+  std::string file_contents;
+  base::ScopedFile fd = base::OpenFile(file_path_, O_RDONLY);
+  // Read the contents of the file into file_contents
+  if (!fd) {
+    return base::nullopt;
+  }
+  base::ReadFileDescriptor(fd.get(), &file_contents);
+
+  return base::make_optional(file_contents);
+}
+
+base::Status BreakpadParser::ParseIfModuleRecord(const char* first_line) {
+  // Split the given line by spaces.
+  base::StringSplitter words(first_line, ' ');
+  const char kModuleLabel[] = "MODULE";
+  // Check to se if the line starts with 'MODULE'.
+  if (words.Next() && strcmp(words.cur_token(), kModuleLabel) != 0) {
+    return base::Status("Breakpad file not formatted correctly\n");
+  }
+  return base::Status();
+}
+
+base::Status BreakpadParser::ParseIfFuncRecord(const char* current_line) {
+  // Parses a FUNC record from a file. Structure of a FUNC record:
+  // FUNC [m] address size parameter_size name
+  // m: The m field is optional. If present it indicates that multiple symbols
+  //   reference this function's instructions. (In which case, only one symbol
+  //   name is mentioned within the breakpad file.)
+  // address: The start address of the function relative to the module's load
+  // address.
+  // size: The length in bytes of function's instructions.
+  // parameter_size: A hexadecimal number indicating the size, in bytes, of the
+  // arguments pushed on the stack for
+  //   this function.
+  // name: The function name. This field may contain spaces.
+  // More info at
+  // https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/symbol_files.md
+
+  const char kFuncLabel[] = "FUNC";
+  base::StringSplitter words(current_line, ' ');
+  // Check to see if the first word indicates a FUNC record. If it is, create a
+  // Symbol struct and add tokens from words. If it isn't the function can just
+  // return true and resume parsing file.
+  if (!words.Next() || strcmp(words.cur_token(), kFuncLabel) != 0) {
+    return base::Status();
+  }
+
+  Symbol new_symbol;
+  // There can be either 4 or 5 FUNC record tokens. The second token, 'm' is
+  // optional.
+  const char optional_arg[] = "m";
+  // Get the first argument on the line.
+  words.Next();
+
+  // If the optional argument is present, skip to the next token.
+  if (strcmp(words.cur_token(), optional_arg) == 0) {
+    words.Next();
+  }
+  // Start address must be converted from string format to uint64.
+  base::Optional<uint64_t> optional_address =
+      base::CStringToUInt64(words.cur_token(), 16);
+  if (!optional_address.has_value()) {
+    // The field was not formatted properly in hexadecimal.
+    return base::Status("Address %s should be hexadecimal.\n");
+  }
+  new_symbol.start_address = *optional_address;
+
+  // Get the function size.
+  words.Next();
+  base::Optional<uint64_t> optional_func_size =
+      base::CStringToUInt64(words.cur_token(), 16);
+  if (!optional_func_size.has_value()) {
+    // The field was not formatted properly in hexadecimal.
+    return base::Status("Fucntion size should be hexadecimal.\n");
+  }
+  new_symbol.function_size = *optional_func_size;
+  // Get the parameter size.
+  words.Next();
+  // Get the function name. Function names can have spaces, so any token is now
+  // considered a part of the function name and will be appended to the buffer
+  // in |func_name_writer|.
+  char joined_string[1000];
+  // The StringWriter object holds the buffer where tokens from the function
+  // name wille be written.
+  base::StringWriter func_name_writer(joined_string, 1000);
+  bool first_token = true;
+  while (words.Next()) {
+    if (!first_token) {
+      func_name_writer.AppendChar(' ');
+    } else {
+      first_token = false;
+    }
+    func_name_writer.AppendString(words.cur_token(), strlen(words.cur_token()));
+  }
+
+  new_symbol.symbol_name = func_name_writer.GetStringView().ToStdString();
+
+  symbols_.push_back(std::move(new_symbol));
+
+  return base::Status();
+}
+
+}  // namespace profiling
+}  // namespace perfetto
