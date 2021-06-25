@@ -1,0 +1,66 @@
+#ifndef SRC_PROFILING_SYMBOLIZER_BREAKPAD_PARSER_H_
+#define SRC_PROFILING_SYMBOLIZER_BREAKPAD_PARSER_H_
+
+#include <string>
+#include <vector>
+
+#include "perfetto/base/status.h"
+#include "perfetto/ext/base/optional.h"
+
+namespace perfetto {
+namespace profiling {
+
+// The BreakpadParser class is used to parse a breakpad file and store data on
+// symbols so that a given address can be used to query a symbol. The class is
+// instantiated with the |file_path| of the file to be parsed.
+// Usage:
+//
+// BreakpadParser parser("file.breakpad");
+// parser.ParseFile();
+// std::string symbol = parser.GetSymbol(addr);
+class BreakpadParser {
+ public:
+  struct Symbol {
+    // The address where a function starts.
+    uint64_t start_address = 0;
+    // The length in bytes of the function's instructions.
+    size_t function_size = 0;
+    // The human-readable name for the function signature.
+    std::string symbol_name;
+  };
+
+  explicit BreakpadParser(const std::string& file_path);
+
+  BreakpadParser(const BreakpadParser& other) = delete;
+  BreakpadParser& operator=(const BreakpadParser& other) = delete;
+
+  // Fills in |symbols_| by parsing the breakpad file given.
+  // Return: Returns true if it is able to parse the entire file specified by
+  // |file_path_|. Returns false if the file is not properly formatted as a
+  // breakpad file or if it was unable to be opened.
+  bool ParseFile();
+
+  const std::vector<Symbol>& symbols() const { return symbols_; }
+
+ private:
+  base::Optional<std::string> GetFileContents();
+
+  // Parses the given string and determines if it begins with the label
+  // 'MODULE'. Returns true if it does begin with this label and false
+  // otherwise.
+  base::Status ParseIfModuleRecord(const char* first_line);
+
+  // Parses the given string and creates a new Symbol object if it is a FUNC
+  // record. Returns true if it was successfully able to add to the |symbols_|
+  // or if the string is not a FUNC record. Return false if the string does not
+  // begin with 'FUNC' or if the string begins with 'FUNC', but is not properly
+  // formatted as a FUNC record.
+  base::Status ParseIfFuncRecord(const char* current_line);
+
+  std::vector<Symbol> symbols_;
+  std::string file_path_;
+};
+}  // namespace profiling
+}  // namespace perfetto
+
+#endif  // SRC_PROFILING_SYMBOLIZER_BREAKPAD_PARSER_H_
