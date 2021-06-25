@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ae7520_30d82492",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bec3621_74dd5401",
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "869c49ef_b95ad062",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "why do you need the all new Response bit here?\nIsn\u0027t this really just: await file.arrayBuffer() ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5049693e_9106fd97",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869c49ef_b95ad062",
       "range": {
         "startLine": 27,
         "startChar": 14,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0c0253_61298bfc",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d22c7c_08d6497f",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691e722e_d35a4b20",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "can you make these all lowercase? I am not 100% sure if the casing will be retained on all browsers. HTTP headers are, IIRC, case  insensitive.",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82173708_211133ad",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691e722e_d35a4b20",
       "range": {
         "startLine": 36,
         "startChar": 36,
@@ -129,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "698aa0ad_8470cfe8",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "But now we have empty headers. I\u0027m largely unfamiliar with web development best practices, but isn\u0027t that a waste of space and confusing?",
+      "parentUuid": "cfd04c2f_1cc481db",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be26db01_2bc3290e",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -140,6 +254,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "it\u0027s a bit weird that you half fill the headers by doing .push, and the add this one here on its own.\nWhy don\u0027t you either:\n\n1. call the variable just \"headers\" rather than metadataHeaders, and push them one by one.\n\n2. Just do new Headers([\n  [x-name, ...]\n  [x-url, ...]\n]) and so on?",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5773f80_a8f88dc0",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be26db01_2bc3290e",
       "range": {
         "startLine": 42,
         "startChar": 4,
@@ -163,6 +301,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "make this a variable and move to the top of the file, like\nconst CACHE_NAME \u003d \u0027cached-traces\u0027  and use it elsewhere?",
+      "range": {
+        "startLine": 49,
+        "startChar": 40,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f23602_43b69c90",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc23147_c6156ab8",
       "range": {
         "startLine": 49,
         "startChar": 40,
@@ -198,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d73baea_1196ed8d",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "I was trying to make this part of the code asynchronous, to have less latency on a `put`.",
+      "parentUuid": "278acae5_37a1f604",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f2fe3b_3953b83e",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -209,6 +395,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "i find all this quite hard to read. why this is not just:\n\n2. Always Delete the current key, who cares if it exists or not (it doesn\u0027t seem to throw if you pass a non-existing key)\n \n1. Iterate through all the traces. as you go build an array of [url (the key), expiration_DateTime].\n\n2. At the end if the length is \u003e10, sort() the array (using the datetime) and delete the others.\n\nMaybe is what you are doing but the nested layers of .then() makes everything hard to read. Also the logic is too nested and mixed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cb8259_539beb93",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Refactored.\n\n\u00272. Always Delete the current key, who cares if it exists or not (it doesn\u0027t seem to throw if you pass a non-existing key)\u0027\n-\u003eI don\u0027t think this is necessary since I see the `put` overwrites the cache entry.(even though the \u0027expires\u0027 header is different).",
+      "parentUuid": "98f2fe3b_3953b83e",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -265,6 +475,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21bc67b_d0cc3cdf",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bebc33d_78cde2ad",
+      "range": {
+        "startLine": 84,
+        "startChar": 54,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c4cd53_601e479b",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a617894_3dcd901e",
+      "range": {
+        "startLine": 84,
+        "startChar": 22,
+        "endLine": 84,
+        "endChar": 35
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bebbe9d_9d84299e",
@@ -288,6 +546,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "827ee130_f1efa586",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bebbe9d_9d84299e",
+      "range": {
+        "startLine": 85,
+        "startChar": 68,
+        "endLine": 85,
+        "endChar": 69
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80966193_25592237",
@@ -301,6 +583,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "lowercase (this and the others)",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4662eb7_9ab66f28",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80966193_25592237",
       "range": {
         "startLine": 89,
         "startChar": 33,
@@ -336,6 +642,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5b89b8b_b83b8279",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "These fields can be `undefined` http://shortn/_7KbHZfxos0, so the code handling them will have to deal with the `undefined` case.\n\nIn which case, would adding a possible value of \u0027\u0027 not complicate things?",
+      "parentUuid": "c44e8d5f_c23c7a97",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcf78c2f_73f682ad",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -347,6 +677,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "move at the top, given it\u0027s referred by other code in this file?\nalso why this is an interface which is used only in one place (And not even on the reading side?). Why did you define this at all? (maybe I am missing something)",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e003148_f5937a4b",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "When not defining this, I was getting TS7034(no implicit any) for the `storedTraces` variable, which was interpreted as any[]. Also, I thought it would be clearer for that array to have a specific type. I can delete this interface and declare the type inline.",
+      "parentUuid": "bcf78c2f_73f682ad",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -382,6 +736,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfd865df_02ace591",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "My idea was to check if it\u0027s already written and avoid writing it again. \n\nI\u0027m not sure what\u0027s the performance difference between `cache.put` and `caches.match` on large traces. I heuristically thought that a read would be preferential to a write in case the trace already exists.\n\nAfter saying this, I realised that by doing this check, the cache will cease being Least Recently Used. (so I removed it)",
+      "parentUuid": "c3cabefb_d1d8298e",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 481,
+        "endChar": 5
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "397b60d0_9739b64f",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 7
@@ -393,6 +771,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "why do we prematurely set this ID? shouldnt\u0027 this be done by the controller code once the trace has been loaded (from cache)?",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 56
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4adcd4c_14e145b2",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397b60d0_9739b64f",
       "range": {
         "startLine": 461,
         "startChar": 0,
@@ -416,6 +818,30 @@
       "writtenOn": "2021-06-25T12:25:23Z",
       "side": 1,
       "message": "maybeGetTrace seems to return undefined? See why I don\u0027t like nulls? because then you have bugs like this :)\nbut also, why didn\u0027t the TSC compiler warn that this couldn\u0027t have been undefined? Shouldn\u0027t it realize that?\nMaybe it\u0027s because you don\u0027t have an explicit signature.",
+      "range": {
+        "startLine": 533,
+        "startChar": 15,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1978a4_8c556abe",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-25T16:53:43Z",
+      "side": 1,
+      "message": "I agree with you that the method returns `Promise\u003cTraceArrayBufferSource | undefined\u003e`, so the check should only be \u0027\u003d\u003d\u003d undefined\u0027. `trace \u003d\u003d null` is unnecessarily wider than necessary because it includes both `null` and `undefined`.\n\nHowever, I\u0027ve been reading that it\u0027s recommended to use `\u003d\u003d null` to catch both values. For instance:\n\nhttps://basarat.gitbook.io/typescript/recap/null-undefined\n\"Recommend \u003d\u003d null to check for both undefined or null. You generally don\u0027t want to make a distinction between the two.\"",
+      "parentUuid": "f9a4ebb2_1700477a",
       "range": {
         "startLine": 533,
         "startChar": 15,
