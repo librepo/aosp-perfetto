@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/optional.h"
 
@@ -39,6 +40,10 @@ class BreakpadParser {
   // |file_path_|. Returns false if the file is not properly formatted as a
   // breakpad file or if it was unable to be opened.
   bool ParseFile();
+
+  // Given an address, GetSymbol searches the |symbols_| vector for the Symbol
+  // object associated with that address.
+  base::Optional<std::string> GetSymbol(uint64_t address) const;
 
   const std::vector<Symbol>& symbols() const { return symbols_; }
 
