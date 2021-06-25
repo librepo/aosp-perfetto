@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672969a6_6b6ef072",
+        "filename": "test/trace_processor/track_event/experimental_slice_layout_depth.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-25T14:30:05Z",
+      "side": 1,
+      "message": "whoops this little extra space returned!",
+      "range": {
+        "startLine": 13,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "0f45cae25fde27591fe85f1668c7b647c25bf300",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
