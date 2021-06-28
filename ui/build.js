@@ -434,7 +434,11 @@ function startServer() {
           return;
         }
 
-        const absPath = path.normalize(path.join(cfg.outDistRootDir, uri));
+        let absPath = path.normalize(path.join(cfg.outDistRootDir, uri));
+        if (uri.startsWith('/test/')) {
+          absPath = pjoin(ROOT_DIR, uri);
+        }
+
         fs.readFile(absPath, function(err, data) {
           if (err) {
             res.writeHead(404);
