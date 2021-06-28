@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4951981_28c6d5c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-28T08:25:12Z",
+      "side": 1,
+      "message": "I am not a fan of the extra signal handling complexity and stdin-readin logic . See comment below, it seems a very weird pattern to me. \nWhy do we need that? Which problem is it solving?",
+      "revId": "891f7fe40d2b4840f2b7e731f211141849ff6ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a174ab_309ad628",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-28T08:25:12Z",
+      "side": 1,
+      "message": "can you comment on why we need this? It\u0027s an extremely unusual pattern. Why can\u0027t you just send ctrl-c?\nI don\u0027t see a good reason why this script should swallow stdin. That will prevent in future to pass something legit (e.g. a trace config) in stdin.",
+      "range": {
+        "startLine": 406,
+        "startChar": 11,
+        "endLine": 406,
+        "endChar": 23
+      },
+      "revId": "891f7fe40d2b4840f2b7e731f211141849ff6ea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
