@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226a0de7_92400b5e",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-28T08:26:18Z",
+      "side": 1,
+      "message": "can we use -s which is the same argument that adb takes? that is what I\u0027d expect.",
+      "range": {
+        "startLine": 157,
+        "startChar": 33,
+        "endLine": 157,
+        "endChar": 34
+      },
+      "revId": "3c458c6650c51e42bf985cc76f91ab321ee74ad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
