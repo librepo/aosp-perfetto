@@ -43,6 +43,8 @@
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include <sys/system_properties.h>
+
 namespace perfetto {
 namespace {
 
@@ -527,17 +529,32 @@ size_t CpuReader::ParsePagePayload(const uint8_t* start_of_payload,
         break;
       }
       case kTypeTimeStamp: {
-        // Absolute timestamp. This was historically partially implemented, but
-        // not written. Kernels 4.17+ reimplemented this record, changing its
-        // size in the process. We assume the newer layout. Parsed the same as
-        // kTypeTimeExtend, except that the timestamp is interpreted as an
-        // absolute, instead of a delta on top of the previous state.
-        timestamp = event_header.time_delta;
-        uint32_t time_delta_ext = 0;
-        if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
-          return 0;
-        timestamp += (static_cast<uint64_t>(time_delta_ext)) << 27;
-        break;
+        char buf[128] = {};
+        int ret = __system_property_get("debug.traced.timestamp", buf);
+        PERFETTO_CHECK(ret >= 0);
+        if (std::string(buf) == "old") {
+          PERFETTO_LOG("ZXF: parsing absolute ts using OLD impl");
+
+          TimeStamp time_stamp;
+          if (!ReadAndAdvance<TimeStamp>(&ptr, end, &time_stamp))
+            return 0;
+          PERFETTO_DFATAL("Unimplemented in kernel. Should be unreachable.");
+          break;
+        } else {
+          PERFETTO_LOG("ZXF: parsing absolute ts using NEW impl");
+
+          // Absolute timestamp. This was historically partially implemented,
+          // but not written. Kernels 4.17+ reimplemented this record, changing
+          // its size in the process. We assume the newer layout. Parsed the
+          // same as kTypeTimeExtend, except that the timestamp is interpreted
+          // as an absolute, instead of a delta on top of the previous state.
+          timestamp = event_header.time_delta;
+          uint32_t time_delta_ext = 0;
+          if (!ReadAndAdvance<uint32_t>(&ptr, end, &time_delta_ext))
+            return 0;
+          timestamp += (static_cast<uint64_t>(time_delta_ext)) << 27;
+          break;
+        }
       }
       // Data record:
       default: {
