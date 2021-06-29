@@ -34,6 +34,24 @@
       "parentUuid": "c9466288_cddf8291",
       "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0d8ccb_cf62ed38",
+        "filename": "tools/add_test_data",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T12:43:00Z",
+      "side": 0,
+      "message": "At the moment, the screenshots `.png` files were placed under `test/data`.\n\nI had to make a `ui-screenshots` folder under `test/data`, search for the screenshots and put them in the folder. It\u0027s not a hassle now that there are 4, but I think we need a bit of automation for the future when the number will grow.",
+      "parentUuid": "a900cef3_9b559b90",
+      "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
