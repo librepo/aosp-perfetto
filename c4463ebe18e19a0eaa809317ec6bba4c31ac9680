@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f3e756_297ca062",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-29T22:37:13Z",
+      "side": 1,
+      "message": "nit: Are you planning on extracting information from the MODULE records? If not then this function could be renamed to something like `IsLineModuleRecord`. If you are planning on extracting information on a follow-up CL then leave a TODO comment on the implementation\u0027s code.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "c4463ebe18e19a0eaa809317ec6bba4c31ac9680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
