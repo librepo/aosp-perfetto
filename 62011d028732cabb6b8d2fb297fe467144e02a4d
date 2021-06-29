@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c1d2cd_76a1bc18",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T10:27:32Z",
+      "side": 1,
+      "message": "Those files were added individually, not as a directory. I\u0027ll make a change in the bash script doing the adding.",
+      "parentUuid": "12775f2e_a0d82439",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 78
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0119b2e1_0c71179b",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe85c73_c461a5a8",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T10:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0119b2e1_0c71179b",
+      "range": {
+        "startLine": 439,
+        "startChar": 29,
+        "endLine": 440,
+        "endChar": 18
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526f192c_c5c4da11",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-29T08:42:27Z",
       "side": 1,
       "message": "out of curiosity why slice and not just substr? IIRC you want slice() only if you want to have python-like negative indexes, which you don\u0027t seem to have here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852fadf5_c67c804c",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T10:27:32Z",
+      "side": 1,
+      "message": "No particular reason.",
+      "parentUuid": "526f192c_c5c4da11",
       "range": {
         "startLine": 104,
         "startChar": 28,

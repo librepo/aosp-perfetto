@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9466288_cddf8291",
+        "filename": "tools/add_test_data",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T10:27:32Z",
+      "side": 0,
+      "message": "This is so the the folder as a whole is copied, not just the files within it.\n\nIf one wants to copy all the files individually and not the folder as a whole, one can add \u0027/\u0027 to the command line like `tools/add_test_data folder/\u0027.",
+      "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
