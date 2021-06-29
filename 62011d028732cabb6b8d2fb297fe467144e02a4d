@@ -16,6 +16,75 @@
       "message": "Please take a look.",
       "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12775f2e_a0d82439",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-29T08:42:27Z",
+      "side": 1,
+      "message": "there\u0027s somethign wrong with this, which is what is causing the ui bot on the CI to fail. Looks like you moved files one level up, outside of the ui-screenshots/ dir \n\nBy diffing the two zips:\n\n-drwxr-xr-x  3.0 unx        0 bx stor 21-Jun-24 15:32 ui-screenshots/\n--rw-r--r--  3.0 unx   168908 bx defN 21-Jun-24 15:32 ui-screenshots/ui-android_trace_30s_expand_camera.png\n--rw-r--r--  3.0 unx   202083 bx defN 21-Jun-24 15:32 ui-screenshots/ui-android_trace_30s_search.png\n--rw-r--r--  3.0 unx   302866 bx defN 21-Jun-24 15:32 ui-screenshots/ui-android_trace_30s_load.png\n+-rw-r--r--  3.0 unx   167568 bx defN 21-Jun-28 17:04 ui-android_trace_30s_expand_camera.png\n+-rw-r--r--  3.0 unx   291893 bx defN 21-Jun-28 17:04 ui-android_trace_30s_load.png\n+-rw-r--r--  3.0 unx   198117 bx defN 21-Jun-28 17:04 ui-android_trace_30s_search.png\n+-rw-r--r--  3.0 unx   283428 bx defN 21-Jun-28 17:04 ui-navigation_trace_from_url.png\n -rw-r--r--  3.0 unx      244 tx defN 19-Apr-02 10:45 unsorted_trace.json",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 78
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0119b2e1_0c71179b",
+        "filename": "ui/build.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-29T08:42:27Z",
+      "side": 1,
+      "message": "\"we don\u0027t want do create a symlink into the dist/ dir, because dist/ gets shipped on the production server\"",
+      "range": {
+        "startLine": 439,
+        "startChar": 29,
+        "endLine": 440,
+        "endChar": 18
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526f192c_c5c4da11",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-29T08:42:27Z",
+      "side": 1,
+      "message": "out of curiosity why slice and not just substr? IIRC you want slice() only if you want to have python-like negative indexes, which you don\u0027t seem to have here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "62011d028732cabb6b8d2fb297fe467144e02a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
