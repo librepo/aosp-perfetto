@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd50edb7_5b6f8408",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-29T18:25:42Z",
+      "side": 1,
+      "message": "yes, the current code will still make a copy because it calls the constructor that takes value instead of rvalue. so you need base::make_optional(std::move(file_contents))",
+      "parentUuid": "5ba8800f_bce7b13e",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0207773f_a0097f5b",
         "filename": "src/profiling/symbolizer/breakpad_parser.cc",
         "patchSetId": 7
