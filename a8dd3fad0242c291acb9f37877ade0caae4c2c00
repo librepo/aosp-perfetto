@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f5d8ee_3294b43c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "This is looking really great Zaina! ",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d226e3b1_341c654e",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "This should share the same data type, like a Float64Array",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4daf41f1_6afbe44d",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Can we just do \"isThreadSlice \u003d\u003d\u003d true\"?\n\nif its null that will return false, if its undefined that will return false, if its false it returns false. So I think we\u0027re fine since triple equals means no type conversions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e2461b_6efb6787",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Could this be just an empty string by default?\n\n\u0027\u0027?\n\nAnd then we only add the AS threadDur below if needed?\n\nOr does query result iterator require the same columns all the time? if it does defaulting to dur makes sense.",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ac651e_7c93178d",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "if the slice has no thread duration why are we using the end_ts from trace_bounds (which is the whole trace)? Should we just use dur or null?\n\nAh I see you are using the duration computation below. I think thread_dur can be null in more cases then an unfinished slice. We should probably just return thread_dur directly if we can handle the null in the query result. If it can\u0027t we should probably return dur",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72147945_2a52fe0f",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Lets use one of the same type of arrays as above. Perhaps Float64Array?",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 37
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b228442e_42a866eb",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "This could still be an instant event (dur \u003d\u003d 0) right? We should likely guard against that.\n\nIt also doesn\u0027t make sense to compute this if the slice is incomplete (dur \u003d\u003d -1).\n\nWe could probably treat both of those as just 100% cpu time if we need a default so that every slice has a value.",
+      "range": {
+        "startLine": 133,
+        "startChar": 46,
+        "endLine": 133,
+        "endChar": 52
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c04152_e1bbaaa7",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Lets add a comment that we round the percentages to the nearest percentage point.",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c003095a_95ab5cbc",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Lets move isThreadSlice up to the other constants at the top of the loop.\n\n(and also probably can just be \u003d\u003d\u003d true)",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "523ea583_04722e43",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "When I\u0027m looking it appears that the gradient starts light and goes darker, should it be darker goes to lighter? https://screenshot.googleplex.com/6gDG2dkR237wuqG",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28c58d1_ddebf2dc",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "This 75 should be a constant at the top of the file or perhaps something relative to |lightness| above so that we are modifying each slice relative to that?\n\nOr perhaps a lookup function\n\nhslForThreadIdleSlice which takes the hue, saturation, and lightness?\n\nAlso might want to go a little further than 75 since some can be a bit indistinguishable.\n\nhttps://screenshot.googleplex.com/47NpsaA9nZwDQVc",
+      "range": {
+        "startLine": 133,
+        "startChar": 59,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2f9056_2758cafc",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "I think there are some cases where this can get overridden, though I\u0027m unsure how reading this function, however it seems to consistently happen to the same slices in a trace.\n\nFor example this slice looks like it has no thread_dur:\nhttps://screenshot.googleplex.com/L5y6HknnVLCcGKg \n\nbut when I hover:\nhttps://screenshot.googleplex.com/47NpsaA9nZwDQVc\n\nI can send you the test trace if you need it.",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7f3806_9ff60091",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-29T17:37:00Z",
+      "side": 1,
+      "message": "Lets create a function for this to wrap most of this logic.\n\nWe only need a couple inputs (the gradient color, the start, end)\n\nSomething like\n\nconst gradientColor \u003d ...;\nctx.fillStyle \u003d GradientForThreadSlice(tStart, tEnd, gradientColor)",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
