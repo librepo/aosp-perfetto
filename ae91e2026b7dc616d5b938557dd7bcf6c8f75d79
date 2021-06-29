@@ -16,6 +16,24 @@
       "message": "This is so the the folder as a whole is copied, not just the files within it.\n\nIf one wants to copy all the files individually and not the folder as a whole, one can add \u0027/\u0027 to the command line like `tools/add_test_data folder/\u0027.",
       "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a900cef3_9b559b90",
+        "filename": "tools/add_test_data",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-29T10:57:00Z",
+      "side": 0,
+      "message": "hmm don\u0027t this this will really work: if $1 is test/data/ui_screenshots/foo.png you will copy foo.png into /tmp/latest-test-data/foo.png, bypassing ui_screenshots.\nIf you want to support the single case, mabybe we need an optional 2nd argument? But gets very hairy TBH.\nWhy do you want to copy only one file? Can\u0027t you just rebaseline and reupload all the pngs?",
+      "parentUuid": "c9466288_cddf8291",
+      "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
