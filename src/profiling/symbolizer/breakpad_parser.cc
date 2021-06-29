@@ -1,6 +1,5 @@
 #include "src/profiling/symbolizer/breakpad_parser.h"
 
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -8,6 +7,14 @@
 
 namespace perfetto {
 namespace profiling {
+
+namespace {
+
+bool SymbolComparator(const uint64_t i, const BreakpadParser::Symbol& sym) {
+  return i < sym.start_address;
+}
+
+}  // namespace
 
 BreakpadParser::BreakpadParser(const std::string& file_path)
     : file_path_(file_path) {}
@@ -25,8 +32,7 @@ bool BreakpadParser::ParseFile() {
     // File must be empty, so just return true and continue.
     return true;
   }
-  base::StringView first_line(lines.cur_token(), lines.cur_token_size());
-  base::Status parse_record_status = ParseIfModuleRecord(first_line);
+  base::Status parse_record_status = ParseIfModuleRecord(lines.cur_token());
   if (!parse_record_status.ok()) {
     PERFETTO_PLOG("%sBreakpad files hsould begin with a MODULE record",
                   parse_record_status.message().c_str());
@@ -35,8 +41,7 @@ bool BreakpadParser::ParseFile() {
 
   // Parse each line.
   while (lines.Next()) {
-    base::StringView cur_line(lines.cur_token(), lines.cur_token_size());
-    parse_record_status = ParseIfFuncRecord(cur_line);
+    parse_record_status = ParseIfFuncRecord(lines.cur_token());
     if (!parse_record_status.ok()) {
       PERFETTO_PLOG("%s", parse_record_status.message().c_str());
       return false;
@@ -46,16 +51,36 @@ bool BreakpadParser::ParseFile() {
   return true;
 }
 
+base::Optional<std::string> BreakpadParser::GetSymbol(uint64_t address) const {
+  // Returns an iterator pointing to the first element where the symbol's start
+  // address is greater than |address|.
+  auto it = std::upper_bound(symbols_.begin(), symbols_.end(), address,
+                             &SymbolComparator);
+  // If it.begin() is returned, |address| is too low.
+  if (it == symbols_.begin()) {
+    return base::nullopt;
+  }
+  // The preceding Symbol oject is the one the given address is associated with.
+  it--;
+  // Check to see if std::upper_bound returned the default return value.
+  if (address >= (*it).start_address &&
+      address < (*it).start_address + (*it).function_size) {
+    return (*it).symbol_name;
+  }
+
+  return base::nullopt;
+}
+
 base::Optional<std::string> BreakpadParser::GetFileContents() {
   std::string file_contents;
   base::ScopedFile fd = base::OpenFile(file_path_, O_RDONLY);
-  // Read the contents of the file into |file_contents|.
+  // Read the contents of the file into file_contents
   if (!fd) {
     return base::nullopt;
   }
   base::ReadFileDescriptor(fd.get(), &file_contents);
 
-  return base::make_optional(file_contents);
+  return base::make_optional(std::move(file_contents));
 }
 
 base::Status BreakpadParser::ParseIfModuleRecord(base::StringView first_line) {
@@ -105,7 +130,6 @@ base::Status BreakpadParser::ParseIfFuncRecord(base::StringView current_line) {
   if (strcmp(words.cur_token(), kOptionalArg) == 0) {
     words.Next();
   }
-
   base::Optional<uint64_t> optional_address =
       base::CStringToUInt64(words.cur_token(), 16);
   if (!optional_address.has_value()) {
