@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7dd686e8_b9968a34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02852f2b_ffa8540b",
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1a676734_496fc9a2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -81,6 +99,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0c51bd_51c41af9",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e9a8b94_9b484f8a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 6
+      },
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea97d43_6525f034",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f45a86_636bfc83",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ba18d1_0785775a",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-06-25T22:24:18Z",
       "side": 1,
       "message": "we want to find the last Symbol where symbol.addr \u003c addr, because addr should be part of the function\u0027s code, which means this:\n\n(symbol.addr \u003c addr \u003c symbol.addr + size)\n\nif the fn returned end() it could mean that the last function is the one we are looking for. So, we do not need to return nullopt.\n\ni think upper_bound is the right function to use here. but if it returned symbols_.begin() then the address is not part of any function. we cant to it-- in the next line.\n\nSo if (it \u003d\u003d symbols_.begin()) return base::nullopt;\n\nbut we also need to check if the addr is actually part of any function:\n\n\u003e it--;\n\u003e if (it.addr \u003e\u003d addr \u0026\u0026 addr \u003c it.addr + size)\n\u003e   return it.addr;\n\u003e \n\u003e return base::nullopt;\n\n\nplease add test cases for finding symbol at the start and symbol at the end, and not finding address because address is too low, too high.",
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab532c78_6cfeb1c9",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3ba18d1_0785775a",
       "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef765ff8_6145d437",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6ebe33_c36439f2",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c823bde0_dd928eac",
@@ -138,6 +246,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7fd28d_b47a6951",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c823bde0_dd928eac",
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cf28a2f_ed7ba752",
@@ -151,6 +277,24 @@
       "writtenOn": "2021-06-25T22:24:18Z",
       "side": 1,
       "message": "you can just do a bunch of EXPECT_EQ here like:\n\nEXPECT_EQ(parser.GetSymbol(1000), base::nullopt);  \u003c- not sure this works.\nEXPECT_EQ(parser.GetSymbol(1020), \"foo\");\n...\n\nthis is easier to read than having to find address and expected string in multiple lines.\n\nmaybe this instead of nullopt:\nEXPECT_FALSE(parser.GetSymbol(1000));",
+      "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c355d089_37d4316d",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T14:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf28a2f_ed7ba752",
       "revId": "71fa9b57a3bf180e639c7559e16bdb9b77433f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
