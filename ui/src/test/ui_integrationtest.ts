@@ -98,3 +98,12 @@ describe('android_trace_30s', () => {
     await waitForPerfettoIdle(page);
   });
 });
+
+describe('navigation', () => {
+  test('trace_from_url', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/#!/?url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
+    await waitForPerfettoIdle(page);
+  });
+});
