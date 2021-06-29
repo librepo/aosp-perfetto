@@ -70,6 +70,24 @@
       "parentUuid": "ee0d8ccb_cf62ed38",
       "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11893d81_9aab0a67",
+        "filename": "tools/add_test_data",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-29T16:43:07Z",
+      "side": 0,
+      "message": "if $1 is test/data/ui_screenshots/foo.png you will copy foo.png into /tmp/latest-test-data/foo.png, bypassing ui_screenshots.\n\n-\u003e that case won\u0027t be affected because that\u0027s a file (it won\u0027t pass the `if` on line 40); `if [ -d \"$1\" ]; then`\n\nI think this change is correct but I guess we\u0027ll see next time we add a screenshot if the issue appears.",
+      "parentUuid": "4cf580a7_b64e1bc4",
+      "revId": "ae91e2026b7dc616d5b938557dd7bcf6c8f75d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
