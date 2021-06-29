@@ -114,6 +114,29 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       }
       ctx.fillStyle = color;
 
+      const isThreadSlice =
+          (this.config.isThreadSlice != null &&
+           this.config.isThreadSlice === true);
+      if (isThreadSlice && !isInstant) {
+        const timeScale = globals.frontendLocalState.timeScale;
+        const {start: windowStart, end: windowEnd} =
+            globals.frontendLocalState.visibleWindowTime;
+        const start =
+            (isFinite(timeScale.timeToPx(tStart)) ? timeScale.timeToPx(tStart) :
+                                                    windowStart);
+        const end =
+            (isFinite(timeScale.timeToPx(tEnd)) ? timeScale.timeToPx(tEnd) :
+                                                  windowEnd);
+        const gradient = ctx.createLinearGradient(start, 0, end, 0);
+
+        const cpuTimeRatio = data.cpuTimeRatio![i];
+        const gradientColor = hsluvToHex([hue, saturation, 75]);
+        gradient.addColorStop(cpuTimeRatio, color);
+        gradient.addColorStop(cpuTimeRatio, gradientColor);
+
+        ctx.fillStyle = gradient;
+      }
+
       // We draw instant events as upward facing chevrons starting at A:
       //     A
       //    ###

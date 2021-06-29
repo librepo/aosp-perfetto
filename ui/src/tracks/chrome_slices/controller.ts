@@ -36,7 +36,17 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
     // ns per quantization bucket (i.e. ns per pixel). /2 * 2 is to force it to
     // be an even number, so we can snap in the middle.
     const bucketNs = Math.max(Math.round(resolution * 1e9 * pxSize / 2) * 2, 1);
-    const tableName = this.namespaceTable('slice');
+
+    const isThreadSlice =
+        (this.config.isThreadSlice != null &&
+         this.config.isThreadSlice === true);
+    let tableName = this.namespaceTable('slice');
+    let threadDurQuery = ', dur';
+    if (isThreadSlice) {
+      tableName = 'thread_slice';
+      threadDurQuery =
+          ', iif(thread_dur IS NULL, (SELECT end_ts FROM trace_bounds) - ts, thread_dur)';
+    }
 
     if (this.maxDurNs === 0) {
       const query = `
@@ -56,6 +66,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
         name,
         dur = 0 as isInstant,
         dur = -1 as isIncomplete
+        ${threadDurQuery} as threadDur
       FROM ${tableName}
       WHERE track_id = ${this.config.trackId} AND
         ts >= (${startNs - this.maxDurNs}) AND
@@ -77,6 +88,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       titles: new Uint16Array(numRows),
       isInstant: new Uint16Array(numRows),
       isIncomplete: new Uint16Array(numRows),
+      cpuTimeRatio: new Array<number>(numRows)
     };
 
     const stringIndexes = new Map<string, number>();
@@ -97,7 +109,8 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       sliceId: NUM,
       name: STR,
       isInstant: NUM,
-      isIncomplete: NUM
+      isIncomplete: NUM,
+      threadDur: NUM
     });
     for (let row = 0; it.valid(); it.next(), row++) {
       const startNsQ = it.tsq;
@@ -116,6 +129,9 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
             ` endNs: ${endNs}, bucketNs: ${bucketNs})`);
       }
 
+      const cpuTimeRatio =
+          Math.min(Math.round((it.threadDur / it.dur) * 100) / 100, 1);
+
       slices.starts[row] = fromNs(startNsQ);
       slices.ends[row] = fromNs(endNsQ);
       slices.depths[row] = it.depth;
@@ -123,6 +139,7 @@ class ChromeSliceTrackController extends TrackController<Config, Data> {
       slices.titles[row] = internString(it.name);
       slices.isInstant[row] = it.isInstant;
       slices.isIncomplete[row] = it.isIncomplete;
+      slices.cpuTimeRatio![row] = cpuTimeRatio;
     }
     return slices;
   }
