@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed918c7_d082e1bf",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd50edb7_5b6f8408",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "7e5042e0b7a43abf56c72f06291fa04c0c705f57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0207773f_a0097f5b",

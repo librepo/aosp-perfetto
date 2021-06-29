@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "35c163fd_63241c39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec76188_ddafc836",
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "edb127f8_e801b5cd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-29T18:25:42Z",
       "side": 1,
       "message": "nit: I think base::Optional provides a bool operator. So, you can just do \nif (!file_contents)",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e7ae93_7289e753",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52297d5b_16cdc82f",
       "range": {
         "startLine": 17,
         "startChar": 6,
@@ -104,6 +146,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57080332_86551b07",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557da38f_2607c3ba",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626cc143_82a18b2e",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d2eb96_66a65309",
+      "range": {
+        "startLine": 31,
+        "startChar": 36,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9a3ba8_0d74b159",
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c8106c_eefa22e7",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9a3ba8_0d74b159",
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb133b10_cf910e5e",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-06-29T18:25:42Z",
       "side": 1,
       "message": "nit: return base::OkStatus();",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5c7ac8_a2aca8b4",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb133b10_cf910e5e",
       "range": {
         "startLine": 94,
         "startChar": 11,
@@ -167,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e5bd11_eca96e3b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82353924_2d527f54",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 33
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af78f177_7ec28f97",
@@ -180,6 +336,30 @@
       "writtenOn": "2021-06-29T18:25:42Z",
       "side": 1,
       "message": "did you want to format this string? maybe snprintf. but this seems too much, so maybe remove the %s and leave have error without address value?",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 35
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db63823_68be989a",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af78f177_7ec28f97",
       "range": {
         "startLine": 112,
         "startChar": 33,
@@ -213,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55512a39_f3bc2d87",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e88caf6_786b744d",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ebde50_21f5960f",
@@ -226,6 +430,30 @@
       "writtenOn": "2021-06-29T18:25:42Z",
       "side": 1,
       "message": "nit: instead of true and false, use ok and failure since it is Status and not bool, and in above comment",
+      "range": {
+        "startLine": 58,
+        "startChar": 51,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd23eea5_018d3836",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67ebde50_21f5960f",
       "range": {
         "startLine": 58,
         "startChar": 51,
@@ -259,6 +487,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d3c37c_c20e5cd4",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c12108a_6f9dea68",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b03eebc4_62d1fcc5",
@@ -272,6 +524,30 @@
       "writtenOn": "2021-06-29T18:25:42Z",
       "side": 1,
       "message": "add:\nsize_t written \u003d base::WriteAll()\nASSERT_EQ(written, kTestFileLength);\n\nor \nASSERT_EQ(base::WriteAll(), kTestFileLength);",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592ba57d_b561da4e",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-06-29T22:18:35Z",
+      "side": 1,
+      "message": "I got an error because there was an implicit conversion from long to unsigned long. Since I couldn\u0027t append with a \u0027u\u0027 like I did with constants, I figured this would be the right place for a static_cast. Is that okay?",
+      "parentUuid": "b03eebc4_62d1fcc5",
       "range": {
         "startLine": 97,
         "startChar": 2,
