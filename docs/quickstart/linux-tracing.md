@@ -73,7 +73,7 @@ tracing: `traced`, `traced_probes` and the `perfetto` client cmdline.
 
 3. Detach from the tmux session with `Ctrl-B D`,or shut it down with
    `tmux kill-session -t demo`. The script will then copy the trace to
-   `/tmp/trace.protobuf`, as a binary-encoded protobuf (see
+   `/tmp/trace.perfetto-trace`, as a binary-encoded protobuf (see
    [TracePacket reference](/docs/reference/trace-packet-proto.autogen)).
 
 ## Visualizing the trace
