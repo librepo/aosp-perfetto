@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "86eb131e14fc3595978823ebafe01dc0b74e0b43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd8781c_ef6a29e2",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T06:21:36Z",
+      "side": 1,
+      "message": "nit: the ADB device serial",
+      "range": {
+        "startLine": 156,
+        "startChar": 18,
+        "endLine": 156,
+        "endChar": 46
+      },
+      "revId": "86eb131e14fc3595978823ebafe01dc0b74e0b43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
