@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a62c3a3_7221f056",
+        "filename": "ui/src/tracks/chrome_slices/common.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d226e3b1_341c654e",
+      "range": {
+        "startLine": 37,
+        "startChar": 17,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4daf41f1_6afbe44d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "Can we just do \"isThreadSlice \u003d\u003d\u003d true\"?\n\nif its null that will return false, if its undefined that will return false, if its false it returns false. So I think we\u0027re fine since triple equals means no type conversions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd92901_de20300b",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daf41f1_6afbe44d",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72f0f0bb_c7866634",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "The query result requires all columns, if I leave it as an empty string I would have to process the query results separately depending if it is a thread slice.",
+      "parentUuid": "54e2461b_6efb6787",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15ac651e_7c93178d",
         "filename": "ui/src/tracks/chrome_slices/controller.ts",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "if the slice has no thread duration why are we using the end_ts from trace_bounds (which is the whole trace)? Should we just use dur or null?\n\nAh I see you are using the duration computation below. I think thread_dur can be null in more cases then an unfinished slice. We should probably just return thread_dur directly if we can handle the null in the query result. If it can\u0027t we should probably return dur",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 75
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d83907_a81e50da",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ac651e_7c93178d",
       "range": {
         "startLine": 48,
         "startChar": 37,
@@ -117,6 +207,30 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "Lets use one of the same type of arrays as above. Perhaps Float64Array?",
+      "range": {
+        "startLine": 91,
+        "startChar": 24,
+        "endLine": 91,
+        "endChar": 37
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d2db84_3e881b27",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72147945_2a52fe0f",
       "range": {
         "startLine": 91,
         "startChar": 24,
@@ -173,6 +287,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d09fb7_e08ef6e0",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "For the incomplete slices, since both thread duration and duration will be -1, it will evaluate to 100% without having to explicitly treat it as such.",
+      "parentUuid": "b228442e_42a866eb",
+      "range": {
+        "startLine": 133,
+        "startChar": 46,
+        "endLine": 133,
+        "endChar": 52
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "411a4cd2_7d77d0b0",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71c04152_e1bbaaa7",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c003095a_95ab5cbc",
@@ -186,6 +348,30 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "Lets move isThreadSlice up to the other constants at the top of the loop.\n\n(and also probably can just be \u003d\u003d\u003d true)",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14760794_64260ddc",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c003095a_95ab5cbc",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -213,6 +399,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70550712_fe7f3428",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "523ea583_04722e43",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a28c58d1_ddebf2dc",
@@ -226,6 +430,30 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "This 75 should be a constant at the top of the file or perhaps something relative to |lightness| above so that we are modifying each slice relative to that?\n\nOr perhaps a lookup function\n\nhslForThreadIdleSlice which takes the hue, saturation, and lightness?\n\nAlso might want to go a little further than 75 since some can be a bit indistinguishable.\n\nhttps://screenshot.googleplex.com/47NpsaA9nZwDQVc",
+      "range": {
+        "startLine": 133,
+        "startChar": 59,
+        "endLine": 133,
+        "endChar": 61
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ce679d_640c11e4",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28c58d1_ddebf2dc",
       "range": {
         "startLine": 133,
         "startChar": 59,
@@ -272,6 +500,54 @@
       "writtenOn": "2021-06-29T17:37:00Z",
       "side": 1,
       "message": "Lets create a function for this to wrap most of this logic.\n\nWe only need a couple inputs (the gradient color, the start, end)\n\nSomething like\n\nconst gradientColor \u003d ...;\nctx.fillStyle \u003d GradientForThreadSlice(tStart, tEnd, gradientColor)",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83bdba9_16c2bb7e",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Was an issue with the lightness (new color and old color were the same lightness so it would not show in the slices). Method of calculating lightness is now fixed.",
+      "parentUuid": "cb2f9056_2758cafc",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 33
+      },
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bbff92_e5388548",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T12:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7f3806_9ff60091",
       "range": {
         "startLine": 121,
         "startChar": 0,
