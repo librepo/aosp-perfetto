@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0586fc74_c9cea4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T16:56:50Z",
+      "side": 1,
+      "message": "This is looking great: https://screenshot.googleplex.com/9j7rUW3wghQhgdq.\n\nThanks Zaina! Hector do you want to go ahead and give this a review?",
+      "revId": "5a1f722c31d7aa7d254f7b54f335f8f9d26495ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
