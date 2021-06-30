@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf1258d_57f3ff2c",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T08:05:09Z",
+      "side": 1,
+      "message": "you also need testing\u003d1 in the url, so something like\n\n?testing\u003d1\u0026url\u003d....\n\nWithout that, this is causing the failure on the CI \n\nI did this:\n\ngsutil cp -r gs://perfetto-ci-artifacts/20210629163631--cls-1749623-8--ui-clang-x86_64-release/ui-test-artifacts/* .\n\nLooking at the diff you can tell what\u0027s going on now:\nhttps://screenshot.googleplex.com/7MBy4rwQQLQBVM6\n\nThe issue is that without testing\u003d1, the cookie interstitial is showed and breaks :D",
+      "range": {
+        "startLine": 106,
+        "startChar": 36,
+        "endLine": 106,
+        "endChar": 39
+      },
+      "revId": "8e56538e25d4b406938c256185bf4c5809555da6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
