@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a79ef1_92e0ee54",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "It took me a while to understand this function (I was confused about how upper_bound worked), maybe expanding this comment may make things easier to understand.\n\nSomething like \n\n```\n// If the first symbol\u0027s address is greater than |address| then |address| is too low to appear in |symbols_|.\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad7812e_cabe2d3b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "nit: object",
+      "range": {
+        "startLine": 63,
+        "startChar": 26,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd136a30_602ba020",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "This may be a good place to explain the value returned by upper_bound, maybe something like this:\n\n```\n// upper_bound returns the first symbol whose address is greater than |address|, to find the symbol with the largest address that\u0027s greater than or equal to |address| we just check the previous item.\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 80
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253b166a_15e2445d",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "This can be replaced with it-\u003estart_address.",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af85c29_adda979b",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "nit: Comments must end in a period.",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded7b794_d363fbb1",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "Would it make sense to write down the address ranges? (e.g. Addresses 0x1010-0x1033 belong to \u0027foo\u0027)",
+      "range": {
+        "startLine": 185,
+        "startChar": 7,
+        "endLine": 185,
+        "endChar": 27
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e13b931_7f7f5ea7",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T00:03:33Z",
+      "side": 1,
+      "message": "Could you add a test case where the given address is in between FUNC records? for example, foo ends at address 0x1033 and bar starts at 0x1040, what if 0x103a is provided?",
+      "range": {
+        "startLine": 220,
+        "startChar": 7,
+        "endLine": 220,
+        "endChar": 25
+      },
+      "revId": "b6b20374a2a0836e0df166bdb700ccb3ab54a20d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
