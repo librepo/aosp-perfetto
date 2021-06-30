@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b8182d_1d44122c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-06-30T09:37:31Z",
+      "side": 1,
+      "message": "lgtm\n\n(I thought we mostly used .pftrace, but .perfetto-trace sounds fine too.)",
+      "revId": "03ad8aaacc88f8885c5228f0a0f1696433e7d8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
