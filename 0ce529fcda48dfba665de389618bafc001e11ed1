@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a546893_ad7ba044",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T23:27:22Z",
+      "side": 1,
+      "message": "nit: greater",
+      "range": {
+        "startLine": 64,
+        "startChar": 65,
+        "endLine": 64,
+        "endChar": 71
+      },
+      "revId": "0ce529fcda48dfba665de389618bafc001e11ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f226e7e0_10dd4bce",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T23:27:22Z",
+      "side": 1,
+      "message": "Is this the final address of \u0027foo\u0027? I thought it would be 0x1033 because of 0x1010 + 0x23",
+      "range": {
+        "startLine": 191,
+        "startChar": 7,
+        "endLine": 191,
+        "endChar": 11
+      },
+      "revId": "0ce529fcda48dfba665de389618bafc001e11ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

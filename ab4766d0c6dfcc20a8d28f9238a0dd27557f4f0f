@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "002eee77_bee4a419",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-06-30T23:27:22Z",
+      "side": 1,
+      "message": "+1 to this idea. It can be hard to figure out the ending address to those unfamiliar with breakpad files.",
+      "parentUuid": "fed10acd_5376f1dc",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c3e162f_4da07c07",
         "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
         "patchSetId": 5
