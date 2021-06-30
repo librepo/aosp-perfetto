@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95734390_04858922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T17:52:56Z",
+      "side": 1,
+      "message": "had a chat offline. Actually it\u0027s okay to move testing\u003d1 into the hash, just look at the google.com comment (use about:blank)",
+      "revId": "bdacc328658680ab574d8b3d434e3246b257966e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
