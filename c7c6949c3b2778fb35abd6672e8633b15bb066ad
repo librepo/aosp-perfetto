@@ -16,6 +16,24 @@
       "message": "\u0027Why did you change this?\u0027\n\nThe issue was that `search` only contains parameters before the `hash`, and includes nothing from the `hash`.\n\nYou can see what I mean here, in the developer tools(you might have to move the view to the bottom right): https://screenshot.googleplex.com/ADaRmZmfnT4smou\n\n\nI\u0027ve also changed the URL in `beforeAll` from:\n\nhttps://screenshot.googleplex.com/Az5X7g5WepXFWVa\n\nto:\n\nhttps://screenshot.googleplex.com/3xDY5RBWk5VbL3p\n\nto make sure `testing\u003d1` is in the hash.",
       "revId": "c7c6949c3b2778fb35abd6672e8633b15bb066ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df119df_f32df3ca",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T16:36:32Z",
+      "side": 1,
+      "message": "aaaah sorry now I realized, testing\u003d1 was supposed to be in the querystring, to not mess with the hash.\nIn summary, I think the code here was fine as it it, what should have changed is the url in the test (see other comment).\n\nSorry I clearly mislead you here with my prvious comment about where to put testing\u003d",
+      "parentUuid": "ecd0424b_795d9305",
+      "revId": "c7c6949c3b2778fb35abd6672e8633b15bb066ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

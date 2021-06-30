@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "713f2dd9_e4e9224c",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T16:36:32Z",
+      "side": 1,
+      "message": "if you goto(about:blank) below you shouldn\u0027t need to move this right?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a44ee864962c70b5f2660d12be1a965189c7b92f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f1519e4_003e5006",
         "filename": "ui/src/test/ui_integrationtest.ts",
         "patchSetId": 11
@@ -31,6 +54,47 @@
       "writtenOn": "2021-06-30T16:10:59Z",
       "side": 1,
       "message": "Navigating to a random page is probably not the simplest solution, but I\u0027ve tried a couple of things including `page.reload()` or `page.keyboard.press(\u0027Enter\u0027)` and this was the only one that worked.",
+      "revId": "a44ee864962c70b5f2660d12be1a965189c7b92f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f47a22_d1010c33",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T16:36:32Z",
+      "side": 1,
+      "message": "just goto about:blank",
+      "parentUuid": "1f1519e4_003e5006",
+      "revId": "a44ee864962c70b5f2660d12be1a965189c7b92f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4b7161_863bd87b",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T16:36:32Z",
+      "side": 1,
+      "message": "Realized now, this should have been\nhttp://localhost:10000/?testing\u003d1#!/?url\u003d....\n\nI did that on purpose to avoid having unexpected things in the hash",
+      "range": {
+        "startLine": 116,
+        "startChar": 9,
+        "endLine": 116,
+        "endChar": 45
+      },
       "revId": "a44ee864962c70b5f2660d12be1a965189c7b92f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
