@@ -22,6 +22,30 @@
       },
       "revId": "c4463ebe18e19a0eaa809317ec6bba4c31ac9680",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3df810d_b28a6512",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:30:14Z",
+      "side": 1,
+      "message": "the plan is to extract the module in the future to check. also feels consistent to keep methods named ParseBlah. But it\u0027s fine to rename if you prefer.",
+      "parentUuid": "e1f3e756_297ca062",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "c4463ebe18e19a0eaa809317ec6bba4c31ac9680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

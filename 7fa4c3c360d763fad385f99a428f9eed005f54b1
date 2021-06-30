@@ -602,6 +602,30 @@
       },
       "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcfa401_6e019d72",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:30:14Z",
+      "side": 1,
+      "message": "I see, maybe change the type of kTestFileLength to ssize_t instead.",
+      "parentUuid": "592ba57d_b561da4e",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
