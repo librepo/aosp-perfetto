@@ -16,6 +16,24 @@
       "message": "lgtm\n\n(I thought we mostly used .pftrace, but .perfetto-trace sounds fine too.)",
       "revId": "03ad8aaacc88f8885c5228f0a0f1696433e7d8bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3d7ebf_4567270c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-06-30T09:48:19Z",
+      "side": 1,
+      "message": "At some point carmenjackson and ccraik highlighted that there was some fragmentation between what we did internally and what public tools did and we decided to settle on the latter. See also aosp/1636559 .",
+      "parentUuid": "89b8182d_1d44122c",
+      "revId": "03ad8aaacc88f8885c5228f0a0f1696433e7d8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
