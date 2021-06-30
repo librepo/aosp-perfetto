@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd0424b_795d9305",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-06-30T16:10:59Z",
+      "side": 1,
+      "message": "\u0027Why did you change this?\u0027\n\nThe issue was that `search` only contains parameters before the `hash`, and includes nothing from the `hash`.\n\nYou can see what I mean here, in the developer tools(you might have to move the view to the bottom right): https://screenshot.googleplex.com/ADaRmZmfnT4smou\n\n\nI\u0027ve also changed the URL in `beforeAll` from:\n\nhttps://screenshot.googleplex.com/Az5X7g5WepXFWVa\n\nto:\n\nhttps://screenshot.googleplex.com/3xDY5RBWk5VbL3p\n\nto make sure `testing\u003d1` is in the hash.",
+      "revId": "c7c6949c3b2778fb35abd6672e8633b15bb066ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
