@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc941b8e_9cf31fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "lgtm, but please fix the rebase errors and unwanted files included.",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ead592_89af14cb",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "maybe rebase errors?",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf109a42_4dfa0e41",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "nit: upper_bound()",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7be35d_c36c3f13",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "it is possible that we have discontinued address space in the file. like \nf1: start:10 size:10\nf2: start:50 size:10\n\nso we need this check for these cases too. please change the comment to say check if the address is within the function range instead?\n\nthe logic is correct.",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20f7534_4ee86852",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "nit: add \"to make it easy to read\"",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed10acd_5376f1dc",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "if all of these have the same addresses, can you declare this string in global and use it in all functions. there you can write more comments if you like, and it will be only once.",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3e162f_4da07c07",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 1,
+      "message": "i think this file should not be part of this cl 😊",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d788a02d_fd2f4d00",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-06-30T20:40:37Z",
+      "side": 0,
+      "message": "this is still needed for PLOGs in the file, i think.",
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
