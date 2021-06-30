@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f724d442_f931a79c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8d5074a_3e50d756",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 131
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "80a3e062_66137b43",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68e4e24_539c8756",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17409b1f_34562082",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 74
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f601c78_b73d3df3",
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae90b35_83284dd5",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f601c78_b73d3df3",
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5812f8f8_62f012e4",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-30T15:52:20Z",
       "side": 1,
       "message": "nit: captial R",
+      "range": {
+        "startLine": 139,
+        "startChar": 11,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bbecce_a769bb59",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5812f8f8_62f012e4",
       "range": {
         "startLine": 139,
         "startChar": 11,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0aa9ee_49866ec4",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1714fa41_d0b49c25",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 29
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbedf04e_b447f949",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-06-30T15:52:20Z",
       "side": 1,
       "message": "createGradientForThreadSlice maybe? since we aren\u0027t really getting it from anywhere.",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7d52db_e6bbdf1b",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-06-30T16:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbedf04e_b447f949",
       "range": {
         "startLine": 124,
         "startChar": 29,
