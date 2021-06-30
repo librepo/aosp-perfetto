@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d5074a_3e50d756",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "Keep commit messages to 72 columns (legacy reason) so just add a new line here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 131
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a3e062_66137b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "Starting a test so I can play with the new version when I\u0027m back at the house.",
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17409b1f_34562082",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "hmm can we perhaps have this take in the hue, saturation, lightness instead?\n\nThat is only one more parameter, but we can avoid hashing slice name again.",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 74
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f601c78_b73d3df3",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "I know we talked about incomplete events implying thread_dur IS NULL, and thus we\u0027ll fall back to dur \u003d\u003d -1 and this will become 1, but I think its more readable to just also exclude it here and leave it as 1 above without doing the division. Does that make sense?\n\nif (!it.isInstance \u0026\u0026 !it.isIncomplete) {\n  ...\n}",
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5812f8f8_62f012e4",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "nit: captial R",
+      "range": {
+        "startLine": 139,
+        "startChar": 11,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1714fa41_d0b49c25",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "nit: add \u0027.\u0027 to end sentence.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 29
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbedf04e_b447f949",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "createGradientForThreadSlice maybe? since we aren\u0027t really getting it from anywhere.",
+      "range": {
+        "startLine": 124,
+        "startChar": 29,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "8fa162c9ee24c7f5e5fe5d137f3fe38010987134",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

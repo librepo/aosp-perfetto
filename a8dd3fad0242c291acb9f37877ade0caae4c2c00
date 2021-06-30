@@ -147,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2b0fc9_ef52dd5d",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-06-30T15:52:20Z",
+      "side": 1,
+      "message": "yeah figured that might be the case. Fine to leave it with dur then.",
+      "parentUuid": "72f0f0bb_c7866634",
+      "revId": "a8dd3fad0242c291acb9f37877ade0caae4c2c00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ac651e_7c93178d",
