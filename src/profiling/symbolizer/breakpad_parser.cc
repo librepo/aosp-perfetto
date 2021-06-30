@@ -1,6 +1,5 @@
 #include "src/profiling/symbolizer/breakpad_parser.h"
 
-#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -9,12 +8,20 @@
 namespace perfetto {
 namespace profiling {
 
+namespace {
+
+bool SymbolComparator(const uint64_t i, const BreakpadParser::Symbol& sym) {
+  return i < sym.start_address;
+}
+
+}  // namespace
+
 BreakpadParser::BreakpadParser(const std::string& file_path)
     : file_path_(file_path) {}
 
 bool BreakpadParser::ParseFile() {
   base::Optional<std::string> file_contents = GetFileContents();
-  if (!file_contents) {
+  if (file_contents == base::nullopt) {
     return false;
   }
 
@@ -25,8 +32,7 @@ bool BreakpadParser::ParseFile() {
     // File must be empty, so just return true and continue.
     return true;
   }
-  base::StringView first_line(lines.cur_token(), lines.cur_token_size());
-  base::Status parse_record_status = ParseIfModuleRecord(first_line);
+  base::Status parse_record_status = ParseIfModuleRecord(lines.cur_token());
   if (!parse_record_status.ok()) {
     PERFETTO_PLOG("%s Breakpad files should begin with a MODULE record",
                   parse_record_status.message().c_str());
@@ -35,8 +41,7 @@ bool BreakpadParser::ParseFile() {
 
   // Parse each line.
   while (lines.Next()) {
-    base::StringView cur_line(lines.cur_token(), lines.cur_token_size());
-    parse_record_status = ParseIfFuncRecord(cur_line);
+    parse_record_status = ParseIfFuncRecord(lines.cur_token());
     if (!parse_record_status.ok()) {
       PERFETTO_PLOG("%s", parse_record_status.message().c_str());
       return false;
@@ -46,7 +51,28 @@ bool BreakpadParser::ParseFile() {
   return true;
 }
 
-// TODO(uwemwilson@): Implement symbol lookup based on address.
+base::Optional<std::string> BreakpadParser::GetSymbol(uint64_t address) const {
+  // Returns an iterator pointing to the first element where the symbol's start
+  // address is greater than |address|.
+  auto it = std::upper_bound(symbols_.begin(), symbols_.end(), address,
+                             &SymbolComparator);
+  // If the first symbol's address is greater than |address| then |address| is
+  // too low to appear in |symbols_|.
+  if (it == symbols_.begin()) {
+    return base::nullopt;
+  }
+  // upper_bound returns the first symbol who's start address is greter than
+  // |address|. Therefore to find the symbol with a range of addresses that
+  // |address| falls into, we check the previous symbol.
+  it--;
+  // Check to see if std::upper_bound returned the default return value.
+  if (address >= (*it).start_address &&
+      address < (*it).start_address + (*it).function_size) {
+    return it->symbol_name;
+  }
+
+  return base::nullopt;
+}
 
 base::Optional<std::string> BreakpadParser::GetFileContents() {
   std::string file_contents;
@@ -83,8 +109,7 @@ base::Status BreakpadParser::ParseIfFuncRecord(base::StringView current_line) {
   // address.
   // size: The length in bytes of function's instructions.
   // parameter_size: A hexadecimal number indicating the size, in bytes, of the
-  // arguments pushed on the stack for
-  //   this function.
+  // arguments pushed on the stack for this function.
   // name: The function name. This field may contain spaces.
   // More info at
   // https://chromium.googlesource.com/breakpad/breakpad/+/HEAD/docs/symbol_files.md
@@ -114,7 +139,7 @@ base::Status BreakpadParser::ParseIfFuncRecord(base::StringView current_line) {
   base::Optional<uint64_t> optional_address =
       base::CStringToUInt64(words.cur_token(), 16);
   if (!optional_address) {
-    return base::Status("Address should be hexadecimal.\n");
+    return base::Status("Address should be hexadecimal.");
   }
   new_symbol.start_address = *optional_address;
 
@@ -123,7 +148,7 @@ base::Status BreakpadParser::ParseIfFuncRecord(base::StringView current_line) {
   base::Optional<size_t> optional_func_size =
       base::CStringToUInt32(words.cur_token(), 16);
   if (!optional_func_size) {
-    return base::Status("Function size should be hexadecimal.\n");
+    return base::Status("Function size should be hexadecimal.");
   }
   new_symbol.function_size = *optional_func_size;
 
