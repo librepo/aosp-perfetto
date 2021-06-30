@@ -159,3 +159,14 @@ export function hslForSlice(
   const lightness = isSelected ? 30 : hash(sliceName + 'x', 40) + 40;
   return [hue, saturation, lightness];
 }
+
+// Lightens the color for thread slices to represent wall time
+export function hslForThreadIdleSlice(
+    sliceName: string, isSelected: boolean|null): [number, number, number] {
+  const [hue, saturation, lightness] = hslForSlice(sliceName, isSelected);
+  // Increase lightness by 80% when selected and 40% otherwise,
+  // without exceeding 88
+  let newLightness = isSelected ? lightness * 1.8 : lightness * 1.4;
+  newLightness = Math.min(lightness, 88);
+  return [hue, saturation, newLightness];
+}
