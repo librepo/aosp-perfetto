@@ -810,7 +810,7 @@ class TrackDecider {
         name,
         trackGroup: uuid,
         trackKindPriority,
-        config: {trackId, maxDepth, tid}
+        config: {trackId, maxDepth, tid, isThreadSlice: true}
       });
     }
   }
