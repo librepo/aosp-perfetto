@@ -162,6 +162,102 @@ TEST(BreakpadParserTest, NoModuleRecord) {
   EXPECT_TRUE(parser.symbols_for_testing().empty());
 }
 
+TEST(BreakpadParserTest, GivenStartAddr) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  const char kTestFileContents[] =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "10b6 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n"
+      "1136 4 44 5\n";
+  constexpr size_t kTestFileLength = base::ArraySize(kTestFileContents);
+  base::WriteAll(file.fd(), kTestFileContents, kTestFileLength);
+  ASSERT_TRUE(parser.ParseFile());
+  ASSERT_EQ(parser.symbols_for_testing().size(), 3u);
+  EXPECT_EQ(*parser.GetSymbol(0x1010U), "foo");
+  EXPECT_EQ(*parser.GetSymbol(0x10d0U), "baz");
+}
+
+TEST(BreakpadParserTest, GivenAddrInRange) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  // Each FUNC record is followed by the address where the function ends.
+  const char kTestFileContents[] =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "10b6 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n"
+      "1136 4 44 5\n";
+  constexpr size_t kTestFileLength = base::ArraySize(kTestFileContents);
+  base::WriteAll(file.fd(), kTestFileContents, kTestFileLength);
+  ASSERT_TRUE(parser.ParseFile());
+  ASSERT_EQ(parser.symbols_for_testing().size(), 3u);
+  EXPECT_EQ(*parser.GetSymbol(0x1030U), "foo");
+  EXPECT_EQ(*parser.GetSymbol(0x10c0U), "bar");
+}
+
+TEST(BreakpadParserTest, AddrTooLow) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  // Each FUNC record is followed by the address where the function ends.
+  const char kTestFileContents[] =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "10b6 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n"
+      "1136 4 44 5\n";
+  constexpr size_t kTestFileLength = base::ArraySize(kTestFileContents);
+  base::WriteAll(file.fd(), kTestFileContents, kTestFileLength);
+  ASSERT_TRUE(parser.ParseFile());
+  ASSERT_EQ(parser.symbols_for_testing().size(), 3u);
+  EXPECT_FALSE(parser.GetSymbol(0x1000U));
+}
+
+TEST(BreakpadParserTest, AddrTooHigh) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  // Each FUNC record is followed by the address where the function ends.
+  const char kTestFileContents[] =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "10b6 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n"
+      "1136 4 44 5\n";
+  constexpr size_t kTestFileLength = base::ArraySize(kTestFileContents);
+  base::WriteAll(file.fd(), kTestFileContents, kTestFileLength);
+  ASSERT_TRUE(parser.ParseFile());
+  ASSERT_EQ(parser.symbols_for_testing().size(), 3u);
+  EXPECT_FALSE(parser.GetSymbol(0x3000U));
+}
+
+TEST(BreakpadParserTest, AddrBetweenFunctions) {
+  base::TempFile file = base::TempFile::Create();
+  BreakpadParser parser(file.path());
+  // Each FUNC record is followed by the address where the function ends.
+  const char kTestFileContents[] =
+      "MODULE mac x86_64 E3A0F28FBCB43C15986D8608AF1DD2380 exif.so\n"
+      "FUNC 1010 23 0 foo\n"
+      "1031 2 39 4\n"
+      "FUNC 1040 84 0 bar\n"
+      "10b6 4 44 5\n"
+      "FUNC 10d0 6b 0 baz\n"
+      "1136 4 44 5\n";
+  constexpr size_t kTestFileLength = base::ArraySize(kTestFileContents);
+  base::WriteAll(file.fd(), kTestFileContents, kTestFileLength);
+  ASSERT_TRUE(parser.ParseFile());
+  ASSERT_EQ(parser.symbols_for_testing().size(), 3u);
+  EXPECT_FALSE(parser.GetSymbol(0x1036U));
+}
+
 }  // namespace
 }  // namespace profiling
 }  // namespace perfetto
