@@ -408,6 +408,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c1114c2_a5e2bf28",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "My understanding is that `await` blocks the main thread:\n\n\"The keyword await makes JavaScript wait until that promise settles and returns its result.\"\nhttps://javascript.info/async-await\n\nAnd that `.then` is executed in the microtask queue, which is pretty much a pool of other threads:\nhttps://javascript.info/microtask-queue\n\n\nSo I was thinking that if I use `.then` instead of `await`, the method will return before the deletion of the traces is executed, leaving that to the microtask queue.",
+      "parentUuid": "b97ae880_70c0950b",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f2fe3b_3953b83e",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -443,6 +467,30 @@
       "side": 1,
       "message": "Refactored.\n\n\u00272. Always Delete the current key, who cares if it exists or not (it doesn\u0027t seem to throw if you pass a non-existing key)\u0027\n-\u003eI don\u0027t think this is necessary since I see the `put` overwrites the cache entry.(even though the \u0027expires\u0027 header is different).",
       "parentUuid": "98f2fe3b_3953b83e",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a669673_6e63f946",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1cb8259_539beb93",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -714,6 +762,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9df7b772_82a60409",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "I think I understand what you meant. \n\nI\u0027m saying that if we have variable X of type `string | undefined`, then the downstream code will know that `undefined` is the error value and will handle it. The disadvantages I see in making X `\u0027\u0027`(empty string) are:\n\n-now we will have two error values and the downstream code will have to handle both\n\n-\u0027\u0027 as an error value is not as clear as `undefined`, because you don\u0027t get a compiler error that you aren\u0027t handling it;\n\n\nI believe you are saying that `\u0027\u0027` is a better error value than `undefined`. But I don\u0027t see why it is better since the variable is still of type \u0027string | undefined\u0027, so the downstream code will have to handle the possibility of `undefined`.",
+      "parentUuid": "1e7f2058_68508076",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcf78c2f_73f682ad",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -820,6 +892,30 @@
       "side": 1,
       "message": "My idea was to check if it\u0027s already written and avoid writing it again. \n\nI\u0027m not sure what\u0027s the performance difference between `cache.put` and `caches.match` on large traces. I heuristically thought that a read would be preferential to a write in case the trace already exists.\n\nAfter saying this, I realised that by doing this check, the cache will cease being Least Recently Used. (so I removed it)",
       "parentUuid": "c3cabefb_d1d8298e",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 481,
+        "endChar": 5
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58babe2_32e0d558",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd865df_02ace591",
       "range": {
         "startLine": 477,
         "startChar": 24,
@@ -938,6 +1034,30 @@
       "side": 1,
       "message": "OMG thi sis so confusing. I\u0027d say triple \u003d\u003d\u003d or nothing :) double equal is too subtle",
       "parentUuid": "db1978a4_8c556abe",
+      "range": {
+        "startLine": 533,
+        "startChar": 15,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e555139_dd448cbe",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e46845_b652c37d",
       "range": {
         "startLine": 533,
         "startChar": 15,

@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf5eefa_18131fc0",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12eccb0_8525a685",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1797aea_daa4c578",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f05e24_9665bac9",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1797aea_daa4c578",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 52
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4d9e37_23ef9a98",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-25T17:32:20Z",
       "side": 1,
       "message": "why await and .then? again mixing the two seems very weird to me.\nWhat are you trying to acheive?",
+      "range": {
+        "startLine": 69,
+        "startChar": 3,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955b1d74_fd8d93bb",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Ahh, I missed this during refactoring.",
+      "parentUuid": "ba4d9e37_23ef9a98",
       "range": {
         "startLine": 69,
         "startChar": 3,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "051b6afd_594523b1",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "\u0027You are iterating through the keys. First of all, how can a match(key) from a key just returned can return `undefined` or `null`?\u0027\n\n-\u003eI\u0027m not sure if there are any conditions under which `match(key)` should return undefined or null. If writing to cache somehow fails, then this case could occur.\nAnyway, the type system forces me to handle the `undefined` case because `.match` returns `Response | undefined`. I could ignore it like `(await traceCache.match(key))!` but I thought it would be safer to handle it explicitly.\n\n\u0027Secondly, even if it does, what\u0027s the point of doing a delete? I am very confused, can you please explain the rationale here\u0027\n\n-\u003eIf this case occurs, then there should be no key attached to nothing; it would be a violation of our assumptions about the cache.",
+      "parentUuid": "f1365698_92fa097c",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bd40748_a97ca802",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 11
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-25T17:32:20Z",
       "side": 1,
       "message": "why don\u0027t you put it back in the same array?\nSo you avoid having to reason with the two arrays.",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff0a0f5_a9f8555d",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "But then `storedTraces` would not be a `const` and it would have 2 meanings as you go through the code, making the code harder to think about imo.\n\nThere are opinions against variable reuse: https://softwareengineering.stackexchange.com/questions/115520/should-i-reuse-variables",
+      "parentUuid": "2bd40748_a97ca802",
       "range": {
         "startLine": 85,
         "startChar": 8,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd63bec_6c779d3c",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Yes, I thought it\u0027s more intuitive to have the most recent ones at the beginning, and then delete all after the first 10. I can swap this sorting if you think it\u0027s clearer the opposite way.",
+      "parentUuid": "3ef31d3c_e6755fab",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad16fb3_21a42988",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f84a392_fdabb599",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad16fb3_21a42988",
+      "range": {
+        "startLine": 87,
+        "startChar": 47,
+        "endLine": 87,
+        "endChar": 68
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c21657_2cb98ad5",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-06-25T17:32:20Z",
       "side": 1,
       "message": "can you await all of these? would be nice to make sure that by the time this function completes everything is done and there are no pending actions.\nLeaving async functions pending is a recipe for races.",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e172e4e7_fd30ec79",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T10:51:40Z",
+      "side": 1,
+      "message": "sure. thanks",
+      "parentUuid": "90c21657_2cb98ad5",
       "range": {
         "startLine": 88,
         "startChar": 37,
