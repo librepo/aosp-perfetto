@@ -16,6 +16,23 @@
       "message": "Kept passing `testing\u003d1` as a parameter.",
       "revId": "1d423b2f634cd7d461178a92f1e3bae8184102c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a2eee9_b723f4f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T08:57:23Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "revId": "1d423b2f634cd7d461178a92f1e3bae8184102c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
