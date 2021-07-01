@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b334eff_51bb6ee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-01T23:39:53Z",
+      "side": 1,
+      "message": "PTAL at this patch series, don\u0027t think there\u0027s anything controversial.",
+      "revId": "1a80ee92ce276dadc518fd09cdb477a7c947412e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
