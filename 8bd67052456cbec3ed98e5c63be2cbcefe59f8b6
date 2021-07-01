@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "8bd67052456cbec3ed98e5c63be2cbcefe59f8b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1902fa38_b05dd07e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2021-07-01T16:26:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8bd67052456cbec3ed98e5c63be2cbcefe59f8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ad1dd4_1a3a199a",
+        "filename": "src/trace_processor/metrics/android/android_thread_time_in_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1373412
+      },
+      "writtenOn": "2021-07-01T16:26:21Z",
+      "side": 1,
+      "message": "I think this is now redundant. We added it in https://r.android.com/1734973.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "8bd67052456cbec3ed98e5c63be2cbcefe59f8b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
