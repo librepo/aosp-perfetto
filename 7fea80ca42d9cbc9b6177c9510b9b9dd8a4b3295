@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba517367_7a00eeb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-07-01T17:20:39Z",
+      "side": 1,
+      "message": "LGTM pending a nit",
+      "revId": "7fea80ca42d9cbc9b6177c9510b9b9dd8a4b3295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf800ad9_33a49f5c",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1781341
+      },
+      "writtenOn": "2021-07-01T17:20:39Z",
+      "side": 1,
+      "message": "nit: delete this comment?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 59
+      },
+      "revId": "7fea80ca42d9cbc9b6177c9510b9b9dd8a4b3295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
