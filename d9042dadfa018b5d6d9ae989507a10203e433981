@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d2d8b0_b5f224aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-01T18:29:03Z",
+      "side": 1,
+      "message": "Rewrote the metric as we discussed offline - PTAL both :) ",
+      "revId": "d9042dadfa018b5d6d9ae989507a10203e433981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
