@@ -454,6 +454,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8640b5b_bdd9c6d9",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T15:58:24Z",
+      "side": 1,
+      "message": "Aaaah ok that\u0027s great to know. Thanks for the clarifications.",
+      "parentUuid": "40915f83_adf7d4a7",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98f2fe3b_3953b83e",
@@ -822,6 +846,30 @@
       "side": 1,
       "message": "yeah if the target variable is already \"|undefined\" it\u0027s okay. but then you don\u0027t need the || undefiend right?",
       "parentUuid": "9df7b772_82a60409",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c258d32_f7108a7b",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T15:58:24Z",
+      "side": 1,
+      "message": "I am making a conversion in case the function returns `null`:  `get(name: string): string | null`",
+      "parentUuid": "e2f042cd_6a1f4e31",
       "range": {
         "startLine": 90,
         "startChar": 58,

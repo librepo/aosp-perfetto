@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "974424e9_55ce8f91",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T15:58:24Z",
+      "side": 1,
+      "message": "It\u0027s not really redundant because this is the method definition:\n`get(name: string): string | null` so basically I am replacing `null` with `undefined`.",
+      "parentUuid": "e4a1097e_779ded04",
+      "range": {
+        "startLine": 105,
+        "startChar": 55,
+        "endLine": 105,
+        "endChar": 67
+      },
+      "revId": "70aa1ffc73b71e219d203f21fa53a5059eac8622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8c9edc5_63744f77",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 13
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-01T13:22:45Z",
       "side": 1,
       "message": "same here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 45,
+        "endLine": 106,
+        "endChar": 57
+      },
+      "revId": "70aa1ffc73b71e219d203f21fa53a5059eac8622",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81913047_ec4d2009",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T15:58:24Z",
+      "side": 1,
+      "message": "same as above:\n\nIt\u0027s not really redundant because this is the method definition:\n`get(name: string): string | null` so basically I am replacing `null` with `undefined`.",
+      "parentUuid": "a8c9edc5_63744f77",
       "range": {
         "startLine": 106,
         "startChar": 45,

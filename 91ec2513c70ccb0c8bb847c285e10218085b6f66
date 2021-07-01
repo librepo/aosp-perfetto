@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6515e28_696fcac8",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-07-01T15:58:24Z",
+      "side": 1,
+      "message": "That makes sense. Thank you, I\u0027ll follow this approach.",
+      "parentUuid": "75e7cdcf_9424f3ba",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bd40748_a97ca802",
