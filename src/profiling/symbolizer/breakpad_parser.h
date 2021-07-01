@@ -59,12 +59,15 @@ class BreakpadParser {
   // |file_path_|. Returns false if the parsing fails.
   bool ParseFile();
 
-  // Parses from  a string instead of a file.
+  // Parses from a string instead of a file.
   bool ParseFromString(const std::string& file_contents);
 
-  const std::vector<Symbol>& symbols_for_testing() const { return symbols_; }
+  // Returns the function name corresponding to |address| as a string. The
+  // search is log(N) on the number of functions in the binary. |address| is the
+  // relative offset from the start of the binary.
+  base::Optional<std::string> GetSymbol(uint64_t address) const;
 
-  // const std::string& path() const { return file_path_; }
+  const std::vector<Symbol>& symbols_for_testing() const { return symbols_; }
 
  private:
   // Parses the given string and creates a new Symbol object if it is a FUNC
