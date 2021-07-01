@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830d5bb5_0fc2bcf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T22:59:21Z",
+      "side": 1,
+      "message": "just remove the function and send it over to lalitm please. thanks!",
+      "revId": "5c277e02e53caacb6d045d558a52205e4ef66f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b27ad4d_fb859bc2",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T22:59:21Z",
+      "side": 1,
+      "message": "haha missed this one while merging the cls. just need to delete this function in the current branch and upload again.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "5c277e02e53caacb6d045d558a52205e4ef66f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
