@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75e7cdcf_9424f3ba",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T13:22:45Z",
+      "side": 1,
+      "message": "\u003eI\u0027m not sure if ...\n\nIN these cases what I do is:\n1. I make an assumption on what\u0027s the reasonable behavior that I expect\n2. I add an assertTrue/assertExits, so the code explodes if my assumption is wrong\n3. If the assumption is wrong I go back, figure out what happened and add acomment saying \"this can be null if ...\"\n\n\nThe thing is, on a large scale, my approach leads to more readable code. If you are defensive everywhere and you go \"well I\u0027ll deal with null because I don\u0027t know if this can be null\" then refactoring code becomes a pain, because people will have to refactor around your doubts.\n\nAs a general principle we shouln\u0027t have code that we think it\u0027s never hit, because makes it harder to reason about and refactor.",
+      "parentUuid": "051b6afd_594523b1",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bd40748_a97ca802",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 11
@@ -243,6 +267,54 @@
       "side": 1,
       "message": "But then `storedTraces` would not be a `const` and it would have 2 meanings as you go through the code, making the code harder to think about imo.\n\nThere are opinions against variable reuse: https://softwareengineering.stackexchange.com/questions/115520/should-i-reuse-variables",
       "parentUuid": "2bd40748_a97ca802",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4254f3c_e16ccac0",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T13:22:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ff0a0f5_a9f8555d",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "91ec2513c70ccb0c8bb847c285e10218085b6f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8c6557_bf1bfc99",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T13:22:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ff0a0f5_a9f8555d",
       "range": {
         "startLine": 85,
         "startChar": 8,

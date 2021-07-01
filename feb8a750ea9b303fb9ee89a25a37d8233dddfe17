@@ -432,6 +432,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40915f83_adf7d4a7",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T13:22:45Z",
+      "side": 1,
+      "message": "\u003eMy understanding is that `await` blocks the main thread:\n\nNo way, that would kill browser performance. If you did an await in a scroll handler, that would freeze scrolling.\n\nAFAIK await really splits the execution transparently as if you had two blocks chained with a then(). In fact I think you can even have some other function in the middle of an await statement.\n\nAwait is really syntactic sugar that has been introduced after people were tired of reading code through nested .then() blocks",
+      "parentUuid": "2c1114c2_a5e2bf28",
+      "range": {
+        "startLine": 57,
+        "startChar": 30,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f2fe3b_3953b83e",
         "filename": "ui/src/common/cache_manager.ts",
         "patchSetId": 7
@@ -774,6 +798,30 @@
       "side": 1,
       "message": "I think I understand what you meant. \n\nI\u0027m saying that if we have variable X of type `string | undefined`, then the downstream code will know that `undefined` is the error value and will handle it. The disadvantages I see in making X `\u0027\u0027`(empty string) are:\n\n-now we will have two error values and the downstream code will have to handle both\n\n-\u0027\u0027 as an error value is not as clear as `undefined`, because you don\u0027t get a compiler error that you aren\u0027t handling it;\n\n\nI believe you are saying that `\u0027\u0027` is a better error value than `undefined`. But I don\u0027t see why it is better since the variable is still of type \u0027string | undefined\u0027, so the downstream code will have to handle the possibility of `undefined`.",
       "parentUuid": "1e7f2058_68508076",
+      "range": {
+        "startLine": 90,
+        "startChar": 58,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "feb8a750ea9b303fb9ee89a25a37d8233dddfe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f042cd_6a1f4e31",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-01T13:22:45Z",
+      "side": 1,
+      "message": "yeah if the target variable is already \"|undefined\" it\u0027s okay. but then you don\u0027t need the || undefiend right?",
+      "parentUuid": "9df7b772_82a60409",
       "range": {
         "startLine": 90,
         "startChar": 58,
