@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48372c43_84acb9b3",
+        "filename": "tools/proto_merger/allowlist.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-01T19:48:37Z",
+      "side": 1,
+      "message": "This map is used purely for lookups of the allow list so the ordering here does not matter at all. Wherever ordering is important, I use std::vector.",
+      "parentUuid": "37a8fe03_970ee410",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "bb9123a2083e19a9defa7c542b45a6ede616f99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb3cd029_a94a260b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-22T20:16:38Z",
       "side": 1,
       "message": "is the vector immutable when you call this? if not this pointer might be invalid.\nIf you cannot guarantee this will be stable use a list\u003c\u003e or a deque\u003c\u003e which guarantee pointer stability?",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "bb9123a2083e19a9defa7c542b45a6ede616f99f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a2aee8_03da1208",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-01T19:48:37Z",
+      "side": 1,
+      "message": "Yes these vectors are always immutable - they are called with fields of the const ProtoFile\u0026 structs passed in below.",
+      "parentUuid": "fb3cd029_a94a260b",
       "range": {
         "startLine": 42,
         "startChar": 14,
