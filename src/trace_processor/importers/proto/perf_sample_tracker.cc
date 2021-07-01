@@ -46,6 +46,7 @@ const char* StringifyCounter(int32_t counter) {
     default:
       break;
   }
+  PERFETTO_DLOG("Unknown PerfEvents::Counter enum value");
   return "unknown";
 }
 
@@ -56,11 +57,32 @@ StringId InternTimebaseCounterName(
   PerfSampleDefaults::Decoder perf_defaults(defaults->perf_sample_defaults());
   PerfEvents::Timebase::Decoder timebase(perf_defaults.timebase());
 
-  if (timebase.counter() != PerfEvents::UNKNOWN_COUNTER) {
+  auto config_given_name = timebase.name();
+  if (config_given_name.size > 0) {
+    return context->storage->InternString(config_given_name);
+  }
+  if (timebase.has_counter()) {
     return context->storage->InternString(StringifyCounter(timebase.counter()));
   }
-  PerfEvents::Tracepoint::Decoder tracepoint(timebase.tracepoint());
-  return context->storage->InternString(tracepoint.name());
+  if (timebase.has_tracepoint()) {
+    PerfEvents::Tracepoint::Decoder tracepoint(timebase.tracepoint());
+    return context->storage->InternString(tracepoint.name());
+  }
+  if (timebase.has_raw_event()) {
+    // Approximate one of the raw event naming forms from the perf tool. The
+    // difference being that we're using "type=N" instead of the symbolic PMU
+    // name, as we accept an arbitrary |type| value.
+    PerfEvents::RawEvent::Decoder raw(timebase.raw_event());
+    char buf[128] = {};
+    snprintf(buf, sizeof(buf),
+             "type=%" PRIu32 "/config=%" PRIu64 ",config1=%" PRIu64
+             ",config2=%" PRIu64 "/",
+             raw.type(), raw.config(), raw.config1(), raw.config2());
+    return context->storage->InternString(buf);
+  }
+
+  PERFETTO_DLOG("Could not name the perf timebase counter");
+  return context->storage->InternString("unknown");
 }
 }  // namespace
 
