@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abc5494_9c13d9d3",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ead592_89af14cb",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf109a42_4dfa0e41",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-30T20:40:37Z",
       "side": 1,
       "message": "nit: upper_bound()",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d521cd9_fcb6d54d",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf109a42_4dfa0e41",
       "range": {
         "startLine": 64,
         "startChar": 5,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197da9b1_e68b0bc1",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a7be35d_c36c3f13",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c20f7534_4ee86852",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-06-30T20:40:37Z",
       "side": 1,
       "message": "nit: add \"to make it easy to read\"",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 9
+      },
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a384d35_141db0bc",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c20f7534_4ee86852",
       "range": {
         "startLine": 187,
         "startChar": 5,
@@ -139,6 +229,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59f9289_b921c5ea",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "002eee77_bee4a419",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c3e162f_4da07c07",
@@ -152,6 +260,24 @@
       "writtenOn": "2021-06-30T20:40:37Z",
       "side": 1,
       "message": "i think this file should not be part of this cl 😊",
+      "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9515318_6ffffca0",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3e162f_4da07c07",
       "revId": "ab4766d0c6dfcc20a8d28f9238a0dd27557f4f0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

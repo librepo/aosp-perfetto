@@ -16,6 +16,24 @@
       "message": "this is still needed for PLOGs in the file, i think.",
       "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad9b19f_9d3c0a7f",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T17:11:27Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d788a02d_fd2f4d00",
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
