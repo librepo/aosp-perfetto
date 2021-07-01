@@ -158,6 +158,17 @@ FROM android_thread_time_in_state_counters
 GROUP BY utid, core_type
 HAVING runtime_ms > 0;
 
+DROP VIEW IF EXISTS android_thread_time_in_state_by_core_type;
+CREATE VIEW android_thread_time_in_state_by_core_type AS
+SELECT
+  ts,
+  utid,
+  core_type,
+  freq,
+  SUM(runtime_ms_counter) runtime_ms_counter
+FROM android_thread_time_in_state_base
+GROUP BY ts, utid, core_type, freq;
+
 DROP VIEW IF EXISTS android_thread_time_in_state_event_raw;
 CREATE VIEW android_thread_time_in_state_event_raw AS
 SELECT
@@ -173,7 +184,7 @@ SELECT
       AS thread_track_name,
   freq,
   runtime_ms_counter - LAG(runtime_ms_counter) OVER win as runtime_ms
-FROM android_thread_time_in_state_base
+FROM android_thread_time_in_state_by_core_type
 JOIN android_thread_time_in_state_event_clock USING (ts)
 JOIN android_thread_time_in_state_allowed USING (utid, core_type)
 JOIN thread using (utid)
@@ -189,8 +200,7 @@ SELECT
   upid,
   sum(runtime_ms * freq) as ms_freq
 FROM android_thread_time_in_state_event_raw
-WHERE runtime_ms IS NOT NULL
-  AND dur != 0
+WHERE runtime_ms IS NOT NULL AND dur != 0
 GROUP BY track_type, track_name, ts, dur, upid;
 
 DROP VIEW IF EXISTS android_thread_time_in_state_event_global;
