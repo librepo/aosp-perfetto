@@ -252,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa83ee2_c80683db",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc35f43f_22097979",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 60
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb133b10_cf910e5e",
@@ -463,6 +487,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc90f48b_25bc0555",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c5684a_fc139123",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ebde50_21f5960f",
@@ -617,6 +665,30 @@
       "writtenOn": "2021-06-30T20:30:14Z",
       "side": 1,
       "message": "I see, maybe change the type of kTestFileLength to ssize_t instead.",
+      "parentUuid": "592ba57d_b561da4e",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 16
+      },
+      "revId": "7fa4c3c360d763fad385f99a428f9eed005f54b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e84158f_960f7142",
+        "filename": "src/profiling/symbolizer/breakpad_parser_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "592ba57d_b561da4e",
       "range": {
         "startLine": 97,

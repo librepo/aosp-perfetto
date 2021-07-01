@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb11adc_e12e756a",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cde024fc_d3457ed6",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e2dd7ad_fc697a3a",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-01T13:12:56Z",
       "side": 1,
       "message": "As above - would suggest placing this in anonymous namespace.",
+      "range": {
+        "startLine": 66,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5cc7d2_a5316ce5",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2dd7ad_fc697a3a",
       "range": {
         "startLine": 66,
         "startChar": 29,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbbc8d84_112e8fd5",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42fba45e_1039aa5b",
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997090df_05c37ddb",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-07-01T13:12:56Z",
       "side": 1,
       "message": "After reading the tests, I wonder if it would be better to have another function called ParseFromString(std::string) which would make the tests somewhat simpler as you wouldn\u0027t need to constantly read/write to files on disk.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "3190376728fc7879dd83deba01a4e11aa25cb586",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7309bafd_0f15c737",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-01T16:46:43Z",
+      "side": 1,
+      "message": "Since the logic for ParseFile() and ParseFromString() would be very similar, do you think it would be good to include a private member on the class `test_contents_` and just skip the GetFileContents() method when that member is populated?",
+      "parentUuid": "997090df_05c37ddb",
       "range": {
         "startLine": 44,
         "startChar": 7,
