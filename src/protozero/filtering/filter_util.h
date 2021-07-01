@@ -23,11 +23,7 @@
 #include <map>
 #include <string>
 
-namespace google {
-namespace protobuf {
-class Descriptor;
-}
-}  // namespace google
+#include <google/protobuf/descriptor.h>
 
 namespace protozero {
 
