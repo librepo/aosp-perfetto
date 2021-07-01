@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18abb01_48943a5c",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-01T17:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f47bbb8_1a240547",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "5a1f722c31d7aa7d254f7b54f335f8f9d26495ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb0afa3_4c1d24d2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-01T12:26:52Z",
       "side": 1,
       "message": "Lets put this into a variable and use it for the call to hslForSlice above and here.",
+      "range": {
+        "startLine": 122,
+        "startChar": 44,
+        "endLine": 122,
+        "endChar": 69
+      },
+      "revId": "5a1f722c31d7aa7d254f7b54f335f8f9d26495ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724d2abf_1331cfa8",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-01T17:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb0afa3_4c1d24d2",
       "range": {
         "startLine": 122,
         "startChar": 44,
