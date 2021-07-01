@@ -1,0 +1,266 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046c28af_b4924c98",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "include the copyright? rebase error?",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b54648_1e073ecf",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "nit: remove this line",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e032b903_5a21afe4",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "this variable is not a constant string literal. so it cannot have this naming type. the variable can change based on input from the user. Maybe as a general rule, use this naming style only for constexpr, and make everything you can constexpr so it is easy to follow. in this case we need:\nconst char* symbol_dir  \u003d getenv();",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21b8999_21868eb6",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "and this constexpr char kBreakpadSuffix[] \u003d \"\";",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c998d5_8dd55185",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "you do not need semicolon after function definition.\nalso you can do BreakpadSymbolizer::BreakpadSymbolizer() \u003d default;",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffc7a1d_a1c44b4d",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "nit: uint64_t does not make the code longer and makes it slightly more readable.",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb267b2_a0737876",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "can you change third_party/perfetto/src/profiling/symbolizer/symbolizer.h\nto initialize line_num \u003d 0;\n\notherwise it will include junk values for the field when you return as is.",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac86b981_2b45c250",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "extra spaces.",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa6f5e8_90cc9525",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "include copyright info in all new files",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27e8d3e_175efabe",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "please add a brief comment about the class, symbolizer implementation that works based on breakpad symbol files.",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ff6761_130a913e",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "you can remove this comment.\nbut usually when there are some methods you are overriding from the base class in chromium, we add the following comment:\n\n// Symbolizer implementation:\n\nThis is helpful because c++ supports multiple inheritance. it may be hard to see which is the base class for some of the methods if there are multiple of them.",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab1c49a_58ca9788",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "nit: SetBreakpadFilePathForTesting()\n\nall your tests seems to accept a const string literal, which means you are creating std::string to pass to this function implicitly. it is better to make the parameter base::StringView here. but you need to store std::string in this class, so you need to create a string anyway. so lets leave it as const std::string\u0026.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc34fe8c_e2dbc991",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "this function is not used by tests, but it is used by breakpad_symbolizer.cc. The production code is not allowed to call a function that ends with ForTesting(). The functions that say ForTesting means only test.cc can call it.\n\nIn this case the tests do not use this method. so in code you can just use file_path_for_testing_.empty() instead.\n\nif you were to define a function that the test needs, it would be like this:\nconst std::string\u0026 file_path_for_testing() const { return file_path_for_testing_; }",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fef33a_5ab66bf2",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "We cannot store members as base::StringView. The StingView just stores the pointer to the const char* and size. you can think of it like a struct\n\nstruct {\n  const char* start;\n  size_t length;\n};\n\nif you create a std::string and pass it, it just takes the start address of the std::string. If the string is deleted, then all we would have here is a pointer to deleted memory, which can cause segfaults. So it is not a good idea to store string view as a member in class even if we know that the value is going to be const char* string literal that is never deleted. someone might pass in std::string in future and this might start crashing. so it should either be const char* or std::string. std::string is better here since you want to check the string length later.\n\nhttps://g3doc.corp.google.com/devtools/library_club/g3doc/totw/140.md?cl\u003dhead",
+      "revId": "dc4a53c12ccbbdcac7036f99e7faf30a3ddaf380",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

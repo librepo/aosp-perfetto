@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf28fcdf_a76b39ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53f30d7_eabc1141",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "add a comment saying makes a file path to breakpad file based on the bulid_id.",
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe10bdf_c33ea8bb",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "nit: return result; you already created an empty vector above.",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c42842_c3a867c6",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "add result.reserve(address.size());\n\nthis would allocate enough space for address to begin with. otherwise it would keep increasing size of vector at every push_back and sometimes need to copy all the elements.",
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5157029f_c6474d5e",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "result.push_back()",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 31
+      },
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daccc96a_215f41b6",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "nit: std::move(frame) might be better because it would move the string into the vector instead of copying.",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f91d65f_61346d03",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T23:09:23Z",
+      "side": 1,
+      "message": "did you mean to add a check for frames[3] ?\n\nalso could you make one of these addresses large and check if function_name is empty() ?",
+      "revId": "70699807cee3be03b20256aaef43d4c8c634838c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
