@@ -16,6 +16,40 @@
       "message": "LGTM thanks!",
       "revId": "5cae67b1f568525f858dcf31034f265b6a777ca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdd539b_277e15b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T19:35:50Z",
+      "side": 1,
+      "message": "thanks, looks great",
+      "revId": "5cae67b1f568525f858dcf31034f265b6a777ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c470ad3_ea67c173",
+        "filename": "src/profiling/symbolizer/breakpad_parser.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-01T19:35:50Z",
+      "side": 1,
+      "message": "please remove this extra newline in all files",
+      "revId": "5cae67b1f568525f858dcf31034f265b6a777ca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
