@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356000ac_7429c843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "nit: support",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0c4978_2e8fb792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "can you make sure the line length is 72 characters?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224382c3_7342caa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "looks good, but we discussed some more changes on the symbolizer interface for build id. if you wish to make them in different cl, then we can submit this one and then do those changes in next one. else i will wait for you to make those changes before approving. I\u0027d suggest lets submit this one and include the new method in next cl.",
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca7d0fa_d092de80",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "please pass in the path parameter through constructor instead.",
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72f79ad_097dafd8",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "add a TODO(uwemwilson): append a path separator here for file path.\nlets leave it as is for now. if you wish to fix this the way to do it would be:\n\n#include \"perfetto/base/build_config.h\"\n\n\n#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)\nfile_path_writer.AppendString(\"\\\");\n#else\nfile_path_writer.AppendString(\"/\");\n#endif",
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2417d2b_2bc7a219",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "file_path \u003d MakeFilePath(), no need to append to an empty string",
+      "range": {
+        "startLine": 60,
+        "startChar": 14,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73637ff_8a174d93",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "file_path \u003d file_path_for_testing_;",
+      "range": {
+        "startLine": 62,
+        "startChar": 14,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d9d8ee_0b1066da",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "change this value to an example value, and rename the functions to foo, bar",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af28d41e_5fa0000e",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-02T19:47:52Z",
+      "side": 1,
+      "message": "can you add a test where he file does not exist",
+      "revId": "14ef628a476129bce0e39c28174618672087c4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
