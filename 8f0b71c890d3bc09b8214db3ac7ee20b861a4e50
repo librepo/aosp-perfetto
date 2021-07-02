@@ -70,6 +70,30 @@
       },
       "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0847c8a2_1898ea9c",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-02T14:17:07Z",
+      "side": 1,
+      "message": "Discussed offline. One case where a \"perf.\" prefix for the name might be useful is when users query the \"counters\" view, as that surfaces the track\u0027s name, but not the type.\n\nDecided to keep the sql-level track name as is because:\n* it\u0027s already used for some queries (migrations are possible, but the effort isn\u0027t worth it unless the new prefix was deemed very important).\n* for builtin counters, we follow the perf naming convention, e.g. SW_CPU_CYCLES -\u003e cpu-cycles, adding prefixes might make the track name less discoverable to some users.\n\nThanks for taking the time to discuss this.",
+      "parentUuid": "6e992ccb_c2fa7855",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
