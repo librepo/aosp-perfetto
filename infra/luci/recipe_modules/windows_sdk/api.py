@@ -39,6 +39,7 @@ class WindowsSDKApi(recipe_api.RecipeApi):
       yield
       return
 
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
     try:
       with self.m.context(infra_steps=True):
         sdk_dir = self._ensure_sdk()
@@ -49,6 +50,12 @@ class WindowsSDKApi(recipe_api.RecipeApi):
       # needs to be manually stopped so Swarming can tidy up after itself.
       self.m.step('taskkill mspdbsrv',
                   ['taskkill.exe', '/f', '/t', '/im', 'mspdbsrv.exe'])
+=======
+    with self.m.context(infra_steps=True):
+      sdk_dir = self._ensure_sdk()
+    with self.m.context(**self._sdk_env(sdk_dir)):
+      yield
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
 
   def _ensure_sdk(self):
     """Ensures the Windows SDK CIPD package is installed.

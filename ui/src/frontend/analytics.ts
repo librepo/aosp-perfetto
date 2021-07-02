@@ -25,7 +25,11 @@ export function initAnalytics() {
   // Skip analytics is the fragment has "testing=1", this is used by UI tests.
   if ((window.location.origin.startsWith('http://localhost:') ||
        window.location.origin.endsWith('.perfetto.dev')) &&
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
       window.location.search.indexOf('testing=1') < 0) {
+=======
+      !globals.testing) {
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
     return new AnalyticsImpl();
   }
   return new NullAnalytics();

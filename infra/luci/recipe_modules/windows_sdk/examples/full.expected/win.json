@@ -93,6 +93,7 @@
     "name": "ninja"
   },
   {
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
     "cmd": [
       "taskkill.exe",
       "/f",
@@ -103,6 +104,8 @@
     "name": "taskkill mspdbsrv"
   },
   {
+=======
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
     "name": "$result"
   }
 ]
