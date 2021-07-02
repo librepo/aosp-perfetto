@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7cefa6_c8e8c10d",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T11:14:06Z",
+      "side": 1,
+      "message": "is this going to become the track name?\nIf so could we do something like perf.$type.$c-$c1-$c2\n(i care more about the perf prefix, the rest is up to you, but I\u0027d keep it compact)",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
