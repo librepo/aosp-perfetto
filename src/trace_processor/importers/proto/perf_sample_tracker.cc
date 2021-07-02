@@ -70,11 +70,9 @@ StringId InternTimebaseCounterName(
   }
   if (timebase.has_raw_event()) {
     PerfEvents::RawEvent::Decoder raw(timebase.raw_event());
-    // This doesn't follow any pre-existing naming scheme, but aims to be a
-    // short-enough default that is distinguishable.
     char buf[128] = {};
     snprintf(buf, sizeof(buf),
-             "raw.0x%" PRIx32 ".0x%" PRIx64 ".0x%" PRIx64 ".0x%" PRIx64,
+             "raw-counter.0x%" PRIx32 ".0x%" PRIx64 ".0x%" PRIx64 ".0x%" PRIx64,
              raw.type(), raw.config(), raw.config1(), raw.config2());
     return context->storage->InternString(buf);
   }
