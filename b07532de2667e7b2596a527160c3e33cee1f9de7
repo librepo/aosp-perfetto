@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c8329e_2778fdad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T08:21:19Z",
+      "side": 1,
+      "message": "didn\u0027t realize I already reviewed it, ended up re-revieweing it XD . That\u0027s why I should not do CRs before coffee.\n\nBtw just few questions, at least still LGTM ",
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecff746_26bf17f3",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T08:21:19Z",
+      "side": 1,
+      "message": "one q: if you really have to use templates, would be nice in comments to tell what T will be in real life.",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93937bbf_7f73b705",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T08:21:19Z",
+      "side": 1,
+      "message": "are these pointers stable? you are returning a pointer from a vector. is this only after you do additions?",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09243c38_e7eff3eb",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T08:21:19Z",
+      "side": 1,
+      "message": "ByFieldId (or just ById)? Number smells a bit like \"count\" or similar",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
