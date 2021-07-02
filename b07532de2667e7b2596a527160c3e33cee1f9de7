@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43490235_0808a414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-02T13:32:09Z",
+      "side": 1,
+      "message": "Addressed remaining comments in aosp/1754193",
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ecff746_26bf17f3",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-07-02T08:21:19Z",
       "side": 1,
       "message": "one q: if you really have to use templates, would be nice in comments to tell what T will be in real life.",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d087997_5bc636be",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-02T13:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ecff746_26bf17f3",
       "range": {
         "startLine": 36,
         "startChar": 19,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8d6f42_e8175a43",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-02T13:32:09Z",
+      "side": 1,
+      "message": "Yes they\u0027re stable - see comment on previous patchset.",
+      "parentUuid": "93937bbf_7f73b705",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09243c38_e7eff3eb",
@@ -77,6 +142,30 @@
       "writtenOn": "2021-07-02T08:21:19Z",
       "side": 1,
       "message": "ByFieldId (or just ById)? Number smells a bit like \"count\" or similar",
+      "range": {
+        "startLine": 81,
+        "startChar": 31,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "b07532de2667e7b2596a527160c3e33cee1f9de7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef1365c_29f3a83e",
+        "filename": "tools/proto_merger/proto_merger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-02T13:32:09Z",
+      "side": 1,
+      "message": "I used \"number\" because that is the field name which we lookup by. This is consistent with the API of libprotobuf so I\u0027d prefer to keep as is.",
+      "parentUuid": "09243c38_e7eff3eb",
       "range": {
         "startLine": 81,
         "startChar": 31,
