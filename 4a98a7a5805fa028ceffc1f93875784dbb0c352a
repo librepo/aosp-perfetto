@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "426973c0_3c458e93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-02T11:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58cc0206_6aab6626",
+      "revId": "4a98a7a5805fa028ceffc1f93875784dbb0c352a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a886fff7_727e0f1b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-02T11:12:05Z",
       "side": 1,
       "message": "the naming here is a bit funny, what\u0027s the difference between Tracepoint\u0027s |name| and \"tracepoint_name\" ? Some example would help.",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "4a98a7a5805fa028ceffc1f93875784dbb0c352a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d4b36d_39e14dc9",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-02T11:54:26Z",
+      "side": 1,
+      "message": "\"name\" is the arbitrary name that the config has given to this counter\n\"tracepoint_name\" is e.g. \"sched:sched_switch\", i.e. the symbolic name of the tracepoint.\n\nI think it\u0027s not that confusing within the context, but I added an extra comment to the struct.",
+      "parentUuid": "b18771a9_38537cef",
       "range": {
         "startLine": 92,
         "startChar": 32,
