@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb73e0c_f39e216e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T13:26:07Z",
+      "side": 1,
+      "message": "I take my previous comment back on names after having seen the screenshot.",
+      "revId": "96274a29e4249415620ed15c39cbabbdc55deb32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d5bc9e_ae071098",
