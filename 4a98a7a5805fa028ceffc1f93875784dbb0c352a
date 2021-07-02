@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cc0206_6aab6626",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T11:12:05Z",
+      "side": 1,
+      "message": "add a bug:",
+      "revId": "4a98a7a5805fa028ceffc1f93875784dbb0c352a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a886fff7_727e0f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T11:12:05Z",
+      "side": 1,
+      "message": "LGTM with some minor comments",
+      "revId": "4a98a7a5805fa028ceffc1f93875784dbb0c352a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18771a9_38537cef",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T11:12:05Z",
+      "side": 1,
+      "message": "the naming here is a bit funny, what\u0027s the difference between Tracepoint\u0027s |name| and \"tracepoint_name\" ? Some example would help.",
+      "range": {
+        "startLine": 92,
+        "startChar": 32,
+        "endLine": 93,
+        "endChar": 60
+      },
+      "revId": "4a98a7a5805fa028ceffc1f93875784dbb0c352a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

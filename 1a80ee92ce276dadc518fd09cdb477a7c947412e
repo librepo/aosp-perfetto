@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909f56e8_3dd11fa5",
+        "filename": "src/profiling/perf/event_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T11:12:05Z",
+      "side": 0,
+      "message": "wasn\u0027t the @ part of the string? IIRC those special packages start with @, so it\u0027s really \"@system\"",
+      "range": {
+        "startLine": 174,
+        "startChar": 7,
+        "endLine": 174,
+        "endChar": 8
+      },
+      "revId": "1a80ee92ce276dadc518fd09cdb477a7c947412e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
