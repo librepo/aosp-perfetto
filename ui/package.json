@@ -33,11 +33,23 @@
     "@rollup/plugin-commonjs": "^14.0.0",
     "@rollup/plugin-node-resolve": "^8.4.0",
     "@types/jest": "^26.0.23",
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
+=======
+    "@types/pixelmatch": "^5.2.3",
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
     "@types/puppeteer": "^5.4.3",
     "dingusjs": "^0.0.3",
     "jest": "^26.6.3",
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
+=======
+    "node-libpng": "^0.2.18",
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
     "node-sass": "^4.14.1",
     "node-watch": "^0.7.1",
+<<<<<<< HEAD   (7e7787 Merge "Merge remote-tracking branch 'origin/master' into ui-)
+=======
+    "pixelmatch": "^5.2.1",
+>>>>>>> BRANCH (e76740 Merge "changelog: include key fix to ftrace bugfix of absolu)
     "puppeteer": "^10.0.0",
     "rollup": "^2.38.5",
     "rollup-plugin-re": "^1.0.7",
@@ -48,6 +60,6 @@
   },
   "scripts": {
     "build": "node build.js",
-    "test": "node build.js --run-tests"
+    "test": "node build.js --run-unittests"
   }
 }
