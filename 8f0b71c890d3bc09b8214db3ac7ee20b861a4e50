@@ -22,6 +22,30 @@
       },
       "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab0b597_591a240f",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-02T13:17:19Z",
+      "side": 1,
+      "message": "Changed the format to \"raw-counter.0x4.0x151.0x1.0x2\" style.\n\nAt the table \u0026 query level, this is the name of the track, and I\u0027m slightly against \"perf\" prefixes because the track itself has a dedicated type (perf_counter_track).\n\nAt the UI level, I\u0027m prefixing the cpu to the name of the overall track so that the per-cpu tracks can be told apart. But at the query level the cpu is also its own separate column (and not part of the track name).\n\nDoes this approach make sense?",
+      "parentUuid": "3a7cefa6_c8e8c10d",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
