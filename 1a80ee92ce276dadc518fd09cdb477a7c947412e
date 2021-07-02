@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "308c9368_afd3c943",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-02T11:48:36Z",
+      "side": 1,
+      "message": "Done, also fixed the part where I mangled the \"@system\"-like special values in the comments for profileable-by.",
+      "parentUuid": "c33bbe04_83a597f3",
+      "revId": "1a80ee92ce276dadc518fd09cdb477a7c947412e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b334eff_51bb6ee6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
