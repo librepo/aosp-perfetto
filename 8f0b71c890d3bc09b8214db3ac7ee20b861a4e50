@@ -46,6 +46,30 @@
       },
       "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e992ccb_c2fa7855",
+        "filename": "src/trace_processor/importers/proto/perf_sample_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-02T13:24:10Z",
+      "side": 1,
+      "message": "\u003e At the table \u0026 query level, this is the name of the track, and I\u0027m slightly against \"perf\" prefixes because the track itself has a dedicated type (perf_counter_track).\n\nYeah but we tried to use this pattern for other counters (mem.xxx, cpu.times.{user,nice,idle}, ...), makes it easier to reason about them even in metrics, IMHO.\n\nraw_counter can mean too many things (nobody will tell this is a perf_Event_open think). \nIMHO perf was a good tradeoff because everybody calls them \"perf counters\"",
+      "parentUuid": "aab0b597_591a240f",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "8f0b71c890d3bc09b8214db3ac7ee20b861a4e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
