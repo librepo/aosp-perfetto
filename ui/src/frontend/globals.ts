@@ -184,6 +184,7 @@ class Globals {
   private _metricResult?: MetricResult = undefined;
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
+  private _showPivotTable = false;
 
   private _currentSearchResults: CurrentSearchResults = {
     sliceIds: [],
@@ -393,6 +394,14 @@ class Globals {
 
   set hasFtrace(value: boolean) {
     this._hasFtrace = value;
+  }
+
+  get showPivotTable(): boolean {
+    return this._showPivotTable;
+  }
+
+  set showPivotTable(value: boolean) {
+    this._showPivotTable = value;
   }
 
   getConversionJobStatus(name: ConversionJobName): ConversionJobStatus {
