@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "4fe1410f6eaef00adf4b6869b2cae1afb26441f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9113f6ec_e6b17d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-05T19:09:35Z",
+      "side": 1,
+      "message": "LGTM I don\u0027t see what can possibly go wrong (cit. A. Sobrero, inventor of nitroglycerine)",
+      "revId": "4fe1410f6eaef00adf4b6869b2cae1afb26441f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b5993a_2fec0c95",
+        "filename": "ui/src/controller/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-05T19:09:35Z",
+      "side": 1,
+      "message": "just assertTrue(!initialized)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "4fe1410f6eaef00adf4b6869b2cae1afb26441f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
