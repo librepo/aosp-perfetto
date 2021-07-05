@@ -98,6 +98,30 @@
       },
       "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bfe4b3_b3fac339",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T17:43:35Z",
+      "side": 1,
+      "message": "Should we worry about not all slices going into thread_slice?\n\nI find it strange to think about a case where we\u0027d mix events with and without thread time on a thread track, but if it were to happen we would still think it \"has_thread_slice\" and drop data from view. Should we do some sort of aggregation to see if the count is equal? and fallback to slice if not?\n\nOr is that not realistic enough that its worth supporting or thinking about?",
+      "parentUuid": "63e86119_d4ef8c30",
+      "range": {
+        "startLine": 813,
+        "startChar": 41,
+        "endLine": 813,
+        "endChar": 60
+      },
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
