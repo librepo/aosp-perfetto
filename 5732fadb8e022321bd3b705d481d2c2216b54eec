@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe5837d_7428aeca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-05T16:34:48Z",
+      "side": 1,
+      "message": "Thanks! This is very cool and a long requested feature that will be popular.\nI ran the tests locally and they pass so you can ignore the timeout.\nI had one small request around json traces, see comment below.\n\nScreenshot: https://screenshot.googleplex.com/9dvuQsySB8bo4En",
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e96391_a9d00845",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-05T16:34:48Z",
+      "side": 1,
+      "message": "Small thing about this, there seem to be some cases where we have a track listed in the thread_track table but the slices for that track are not in the thread_slice table:\n\nHEAD: https://screenshot.googleplex.com/sp6KsDmaPsbtKYB\nWith this CL: https://screenshot.googleplex.com/5P3Dw9X9EFRyGxR\n\nThe trace has thread_tracks: https://screenshot.googleplex.com/7F6P3MkQten2HdZ\nbut no thread_slices: https://screenshot.googleplex.com/sp6KsDmaPsbtKYB\n\nI have emailed you an example trace where this happens. Arguably this is a bug in the trace processor however I think we should be robust to this here also. Would it be possible to add some code to the SQL query above to check there is at least one slice in the thread_slice table and only set this to true if so?\n\nI think you could modify it something like:\n\n        select\n          thread_track.utid as utid,\n          thread_track.id as trackId,\n          thread_track.name as trackName,\n          tid,\n          thread.name as threadName,\n  +          max(slice.depth) as maxDepth,\n  +          count(thread_slice.id) \u003e 0 as has_thread_slice,\n          process.upid as upid,\n          process.pid as pid\n        from slice\n        join thread_track on slice.track_id \u003d thread_track.id\n        join thread using(utid)\n        left join process using(upid)\n  +        left join thread_slice on (slice.id \u003d thread_slice.id)\n        group by thread_track.id",
+      "range": {
+        "startLine": 813,
+        "startChar": 41,
+        "endLine": 813,
+        "endChar": 60
+      },
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
