@@ -122,6 +122,30 @@
       },
       "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4e4b62_113ddbbf",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T18:03:52Z",
+      "side": 1,
+      "message": "I take that back in track event importer we always insert into thread slices for thread tracks, but they might not have thread_time if it wasn\u0027t provided. I\u0027ll do the same for json.",
+      "parentUuid": "c6bfe4b3_b3fac339",
+      "range": {
+        "startLine": 813,
+        "startChar": 41,
+        "endLine": 813,
+        "endChar": 60
+      },
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
