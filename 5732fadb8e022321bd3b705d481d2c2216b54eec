@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d91eae4c_1cfcb913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T17:33:02Z",
+      "side": 1,
+      "message": "Oh and I also just thought of this. Could we add this to the CHANGELOG (unreleased section): https://cs.android.com/android/platform/superproject/+/master:external/perfetto/CHANGELOG\n\nThis is worth calling out to our UI users.\n\n",
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83979f8f_83c12d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T17:33:02Z",
+      "side": 1,
+      "message": "There is a screenshot test which fails (you can see the failure in an earlier run that didn\u0027t hang): https://ci.perfetto.dev/#!/logs/20210630161726--cls-1748275-4--ui-clang-x86_64-release\n\nOnce we\u0027re happy with the colours and looks we should update that test with a new screenshot since the diff it detected is legitimate. Is there a documented process for updating the golden image file?",
+      "parentUuid": "5fe5837d_7428aeca",
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53e96391_a9d00845",
         "filename": "ui/src/controller/track_decider.ts",
         "patchSetId": 5
@@ -31,6 +66,30 @@
       "writtenOn": "2021-07-05T16:34:48Z",
       "side": 1,
       "message": "Small thing about this, there seem to be some cases where we have a track listed in the thread_track table but the slices for that track are not in the thread_slice table:\n\nHEAD: https://screenshot.googleplex.com/sp6KsDmaPsbtKYB\nWith this CL: https://screenshot.googleplex.com/5P3Dw9X9EFRyGxR\n\nThe trace has thread_tracks: https://screenshot.googleplex.com/7F6P3MkQten2HdZ\nbut no thread_slices: https://screenshot.googleplex.com/sp6KsDmaPsbtKYB\n\nI have emailed you an example trace where this happens. Arguably this is a bug in the trace processor however I think we should be robust to this here also. Would it be possible to add some code to the SQL query above to check there is at least one slice in the thread_slice table and only set this to true if so?\n\nI think you could modify it something like:\n\n        select\n          thread_track.utid as utid,\n          thread_track.id as trackId,\n          thread_track.name as trackName,\n          tid,\n          thread.name as threadName,\n  +          max(slice.depth) as maxDepth,\n  +          count(thread_slice.id) \u003e 0 as has_thread_slice,\n          process.upid as upid,\n          process.pid as pid\n        from slice\n        join thread_track on slice.track_id \u003d thread_track.id\n        join thread using(utid)\n        left join process using(upid)\n  +        left join thread_slice on (slice.id \u003d thread_slice.id)\n        group by thread_track.id",
+      "range": {
+        "startLine": 813,
+        "startChar": 41,
+        "endLine": 813,
+        "endChar": 60
+      },
+      "revId": "5732fadb8e022321bd3b705d481d2c2216b54eec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e86119_d4ef8c30",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T17:33:02Z",
+      "side": 1,
+      "message": "Yeah I see the bug, json importer calls  slice_tracker-\u003eScoped[1] whereas we normally in track event importer call ScopedTyped [2]\n\nI filed a bug for this (b/192872831), but it seems pretty reasonable to fallback to using slice if its not going to return any data.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/json/json_trace_parser.cc;l\u003d146;drc\u003d58d2dc6a4106c464aa3b346f3777a6b032411226\n\n[2] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/proto/track_event_parser.cc;l\u003d706;drc\u003d8564f6f6d81270ec2306a2c5ee3697ef0366d3ae",
+      "parentUuid": "53e96391_a9d00845",
       "range": {
         "startLine": 813,
         "startChar": 41,
