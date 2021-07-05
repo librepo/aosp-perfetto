@@ -58,6 +58,7 @@ import {HomePage} from './home_page';
 import {initLiveReloadIfLocalhost} from './live_reload';
 import {MetricsPage} from './metrics_page';
 import {PageAttrs} from './pages';
+import {onKeyDown} from './pivot_table';
 import {postMessageHandler} from './post_message_handler';
 import {RecordPage, updateAvailableAdbDevices} from './record_page';
 import {Router} from './router';
@@ -433,6 +434,7 @@ function main() {
   setErrorHandler((err: string) => maybeShowErrorDialog(err));
   window.addEventListener('error', e => reportError(e));
   window.addEventListener('unhandledrejection', e => reportError(e));
+  window.addEventListener('keydown', e => onKeyDown(e));
 
   const controller = new Worker(globals.root + 'controller_bundle.js');
   idleWasmWorker = new Worker(globals.root + 'engine_bundle.js');
