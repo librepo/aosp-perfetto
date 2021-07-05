@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8c9720_ed7e0ac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "We should expand on this description. we should include the following information.\n\n1) How to cause it to pop up (ctrl-p)\n2) who can pop it up (internal only)\n3) Its just an initial iteration for us to keep CLs small.\n4) Next step(s) (adding query generation based on user selected columns and aggregations).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a669f2_51e84216",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "We probably don\u0027t need to add this here.\n\nInstead we should modify the code in handleKey function:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/frontend/keyboard_event_handler.ts;l\u003d32;drc\u003d12ce159418bfa3998f1bc5931df5de224c6e3f48\n\nThis will ensure all key effects are handled consistently.",
+      "range": {
+        "startLine": 437,
+        "startChar": 2,
+        "endLine": 437,
+        "endChar": 56
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b88846_c62fd182",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee3d77b_be068dbd",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "As above lets move this into keyboard_event_handler.ts",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b903f7_5cb86465",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "As below the more I think we could just inherit QueryTableRow right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae6e2f9_6e1967c6",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "This function is just a copy of query_table.ts right?\n\nWe should either\n\na) Refactor query_table.ts so we can share the same implementation so we get bug fixes\nor\nb) Just not have a row handler currently since we\u0027ll likely want our row handler to be more complex once we get to expanding and contracting cells.\n\nI\u0027m tempted towards b) but fine with a) especially if we plan to keep the jump to slice ability if the user has the information to make the jump.\n\nActually I think there is a option c) which is just inherit from query_table. Then for now we can just use the default implementation and later we can override with custom functionality. Most of these functions are almost exactly the same, and we could perhaps get away with using the parent functions for most of it and only overriding some small amount of it (and refactoring query_table to have implementation in functions which we can call customizing what we need).\n\n\nclass PivotTableRow extends QueryTableRow\nclass PivotTable extends QueryTable\n\nThoughts?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ca35cf_fb1acbeb",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "This is also a 1 for 1 copy it appears, but if we end up with b) we don\u0027t really need to add any click handlers, so maybe we could just share query_table.ts, lets discuss this in the comment above as well.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b692ed74_128fb67e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "my typescript is rusty should this be `private query: string`",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 16
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019d1cef_a5881e7e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-05T15:04:21Z",
+      "side": 1,
+      "message": "getQuery() returns a string lets do .length \u003d\u003d\u003d 0  or \u003d query \u003d\u003d\u003d PLACEHOLDER to be explicit.",
+      "range": {
+        "startLine": 177,
+        "startChar": 27,
+        "endLine": 177,
+        "endChar": 58
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
