@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "d462239512c598bceb0f632425c64fd13eed74ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7495e10a_39e23b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-06T14:51:48Z",
+      "side": 1,
+      "message": "can we have that for android targets (Even if still on mac host?)? \nI feel that is more representative than mac builds, they don\u0027t get most of the ftrace or profiler stuff.",
+      "revId": "d462239512c598bceb0f632425c64fd13eed74ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
