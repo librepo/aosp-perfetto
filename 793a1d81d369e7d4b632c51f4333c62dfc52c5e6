@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b885460a_07f6eda6",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T17:31:43Z",
+      "side": 1,
+      "message": "Yeah I mean should we only go into this if conditional if is internal I.E.\n\nif (down \u0026\u0026 \u0027p\u0027 \u003d\u003d\u003d key \u0026\u0026 e.ctrlKey \u0026\u0026 isInternalUser()) {\n  ...\n}\n\nThen if we aren\u0027t expecting to do anything then we won\u0027t call fullRedraw.\n\nDoes that make sense?",
+      "parentUuid": "5976de2d_27f49cfd",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d8717e_d3bfbb24",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 2

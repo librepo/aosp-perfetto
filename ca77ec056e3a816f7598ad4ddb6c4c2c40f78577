@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea1b964_e63b1241",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T17:31:43Z",
+      "side": 1,
+      "message": "I believe we can remove this now that we call it inside togglePivotTable right?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 60
+      },
+      "revId": "ca77ec056e3a816f7598ad4ddb6c4c2c40f78577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
