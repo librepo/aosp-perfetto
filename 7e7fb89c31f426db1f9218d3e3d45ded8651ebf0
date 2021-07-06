@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b3990e_2efb52f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-06T14:49:29Z",
+      "side": 1,
+      "message": "Reduced the scope of this to be just adding the script, will do the ci integration in a follow up CL.",
+      "parentUuid": "4b14f591_450262ab",
+      "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2713bd3e_8bf0635d",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-06-15T15:08:58Z",
       "side": 1,
       "message": "nit: single quotes, here and elsewhere. \nalso make sure you run yapf -i tools/size-report. the presubmit check only .py files because they cannot know which other files are python scripts (they could look at the shebang but they don\u0027t iirc).",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "7e7fb89c31f426db1f9218d3e3d45ded8651ebf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6d7c35_7a301cf2",
+        "filename": "tools/size-report",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-06T14:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2713bd3e_8bf0635d",
       "range": {
         "startLine": 41,
         "startChar": 5,
