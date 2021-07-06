@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb1830b_5423da45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T12:01:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9643269_9e1f7194",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26a669f2_51e84216",
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "I\u0027m curious about that, because really if we keep the style the same we might end up sharing much of the same. We get a sql result and we display it, with similar style.\n\nFor sure we\u0027ll change the on click and maybe add some bells and whistles but likely share the same flow of query -\u003e get data -\u003e layout table, and it might make sense for the query table and the pivot table to appear visually similar (UI consistency). The functions you would override would of course be different, but you would refactor the similar things out into helper functions that the child class could call and pass any needed customization (or do it outside the helper functions).\n\nHowever we can always revisit this later if we decide it truly is very similar, so I\u0027m fine leaving it separate, but in that case we should do a) or b). As in we should remove anything that we aren\u0027t actively using. (so that means the on click handlers, the containsSliceLocation functions, etc. We can always bring them back if we need them.",
       "parentUuid": "a7d23d63_eabac1a9",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3cf708_05a886e3",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T12:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f84a383c_6b1800a6",
       "range": {
         "startLine": 60,
         "startChar": 0,

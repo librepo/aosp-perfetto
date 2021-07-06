@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23b9e4e2_f62a8e94",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T12:01:17Z",
+      "side": 1,
+      "message": "I was thinking of keeping it even after removing the internal user check, as to not clutter the UI if the user does not want to use it. \nI can change the key to something that does not conflict with preexisting shortcuts.",
+      "parentUuid": "e29aa93e_9f9850ca",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d8717e_d3bfbb24",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-06T10:19:11Z",
       "side": 1,
       "message": "This is basically just toggleSidebar, Should ctrl-P hide the pivot table as well? If that makes sense perhaps we should follow toggleSidebar above and make a separate function we call here \"togglePivotTable\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 23,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08ac46e_c928e698",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T12:01:17Z",
+      "side": 1,
+      "message": "It should just show it not hide it. The pivot table can be closed from the close button, same as query table.",
+      "parentUuid": "86d8717e_d3bfbb24",
       "range": {
         "startLine": 89,
         "startChar": 23,
