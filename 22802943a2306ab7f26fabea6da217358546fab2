@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b750861_d149c75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T14:46:49Z",
+      "side": 1,
+      "message": "Hector PTAL, is hiding it behind a undocumented shortcut + internalUser fine? Or is there some other thing you meant when you said feature flags?\n\nAlso this is just a start to let use keep review sizes small, this CL adds a panel where we\u0027ll be working on for all our changes until we want to expand it in future CLs.",
+      "revId": "22802943a2306ab7f26fabea6da217358546fab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55625abf_86b31488",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T14:46:49Z",
+      "side": 1,
+      "message": "Should we delete the query results/reset query? If the user closes the tab and reopens it they might want to see their old results? For example if they closed it to temporarily get more screen space, but wanted to come back to it later.",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 55
+      },
+      "revId": "22802943a2306ab7f26fabea6da217358546fab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
