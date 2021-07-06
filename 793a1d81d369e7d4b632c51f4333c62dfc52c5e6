@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb98071e_9599c23c",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T18:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b885460a_07f6eda6",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86d8717e_d3bfbb24",
