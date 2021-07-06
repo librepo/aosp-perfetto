@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29aa93e_9f9850ca",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T10:19:11Z",
+      "side": 1,
+      "message": "This technically blocks the printing shortcut but that seems find to me, should we only execute this if isInternalUser?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d8717e_d3bfbb24",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T10:19:11Z",
+      "side": 1,
+      "message": "This is basically just toggleSidebar, Should ctrl-P hide the pivot table as well? If that makes sense perhaps we should follow toggleSidebar above and make a separate function we call here \"togglePivotTable\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 23,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
