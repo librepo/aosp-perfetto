@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9643269_9e1f7194",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-06T10:51:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to have been updated. Likely you updated it in git cl upload however for reasons I\u0027ll never understand gerrit doesn\u0027t change the commit message based on your git cl upload message you can only do that on the website once uploaded. *shrug*",
+      "parentUuid": "6ead9e36_c38baab8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "0292537b46ea581daafe83d491d706089efe7f4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26a669f2_51e84216",
         "filename": "ui/src/frontend/index.ts",
         "patchSetId": 1
