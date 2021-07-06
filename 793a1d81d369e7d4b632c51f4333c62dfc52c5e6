@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5976de2d_27f49cfd",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T16:59:59Z",
+      "side": 1,
+      "message": "If I didn\u0027t do a fullRedraw the pivot table tab won\u0027t pop up directly, you would have to scroll or open a track, etc.. to \"trigger\" it.",
+      "parentUuid": "50666d7e_3c843b75",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d8717e_d3bfbb24",
         "filename": "ui/src/frontend/keyboard_event_handler.ts",
         "patchSetId": 2
@@ -143,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61562ea_556ebe97",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T16:59:59Z",
+      "side": 1,
+      "message": "Yeah I agree it would be more convenient, I just made it that way initially to keep UI consistency between the tabs.",
+      "parentUuid": "db6ce3d2_f00522c9",
+      "range": {
+        "startLine": 89,
+        "startChar": 23,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b0cd659_37956d60",
@@ -156,6 +204,30 @@
       "writtenOn": "2021-07-06T14:46:49Z",
       "side": 1,
       "message": "This is shared code between query_table and pivot_table could we make a helper function\n\nqueryResponseToStringArray? Or perhaps better queryReponseToClipBoard which can be in the same location as copyToClipboard and takes a query response and does all of this. Then query_table and pivot_table can share implementation for the csv copy.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "793a1d81d369e7d4b632c51f4333c62dfc52c5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eef387f_7490754d",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-06T16:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b0cd659_37956d60",
       "range": {
         "startLine": 181,
         "startChar": 0,
