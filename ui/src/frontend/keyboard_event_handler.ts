@@ -85,6 +85,11 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
       moveByFocusedFlow('Backward');
     }
   }
+  if (down && 'p' === key && e.ctrlKey) {
+    e.preventDefault();
+    globals.showPivotTable = true;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
 }
 
 // Search |boundFlows| for |flowId| and return the id following it.
