@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ba2d74_407a0624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "directory",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7be21d6_3c3b4147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "nit: is\n\nor \"this change adds\" like the above comments.",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d18f68_7944f4a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "just some nits, but mostly looks good.",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed73e03_b9d33431",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "remove log?",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60aeb9df_1e1583a6",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "PLOG is only useful when you also need to log errno from the system after file opens. but in this case parer can fail because of other reasons than opening file. so the errno may not matter. maybe just use PERFETTO_ELOG?",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0750cd_fd0a2047",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "nit: convert_build_id_to_bytes",
+      "range": {
+        "startLine": 85,
+        "startChar": 9,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066ab1cc_b318089f",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "remove this log?",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec525ecd_7625f48b",
+        "filename": "src/profiling/symbolizer/symbolizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "|build_id| passed to Symbolize()",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2b39e4_defb3bf7",
+        "filename": "src/profiling/symbolizer/symbolizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "nit: conversion to bytes",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50b07a9_46dfbd78",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "const char* breakpad_dir \u003d getenv(\"BREAKPAD_SYMBOL_DIR\");\nif (breakpad_dir \u003d\u003d nullptr) {\n}",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41492799_4082625d",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "remove this line after changing the above code. otherwise there would be 2 places we need to change if we want to change the string \"BREAKPAD_SYMBOL_DIR\" to something else in future.",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16440e7a_d3658f73",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-07T22:30:33Z",
+      "side": 1,
+      "message": "symbolizer \u003d std::make_unique\u003cprofiling::BreakpadSymbolizer\u003e(breakpad_dir);\n\nif this did not work, then explicitly convert std::string like this:\nsymbolizer \u003d std::make_unique\u003cprofiling::BreakpadSymbolizer\u003e(std::string(breakpad_dir));",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
