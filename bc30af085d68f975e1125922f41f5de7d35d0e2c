@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "bc30af085d68f975e1125922f41f5de7d35d0e2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c939b83f_d09fff73",
+        "filename": "ui/src/common/cache_manager.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-07T12:19:43Z",
+      "side": 1,
+      "message": "shouldn\u0027t this happen before the match() above? Otherwise you can match an expired trace and only later delete it?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 58
+      },
+      "revId": "bc30af085d68f975e1125922f41f5de7d35d0e2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
