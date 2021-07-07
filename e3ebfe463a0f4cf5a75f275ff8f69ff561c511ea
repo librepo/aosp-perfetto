@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d21db4_ce69e73c",
+        "filename": "ui/src/tracks/chrome_slices/controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-07T09:57:35Z",
+      "side": 1,
+      "message": "isThreadSlice is already a boolean right? We could just assign it directly. Or since we only use it once we could just use this.config.isThreadSlice directly. Either works, but I don\u0027t think we need the `\u003d\u003d\u003d true`",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "e3ebfe463a0f4cf5a75f275ff8f69ff561c511ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
