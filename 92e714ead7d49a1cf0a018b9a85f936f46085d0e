@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5cf9bf2_ba1e2bdf",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-07T12:44:25Z",
+      "side": 1,
+      "message": "Should this function be async as well? if copyToClipboard is async? We should likely return the promise incase someone wants to wait on the result.",
+      "revId": "92e714ead7d49a1cf0a018b9a85f936f46085d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
