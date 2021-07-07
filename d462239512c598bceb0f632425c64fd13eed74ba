@@ -33,6 +33,24 @@
       "message": "can we have that for android targets (Even if still on mac host?)? \nI feel that is more representative than mac builds, they don\u0027t get most of the ftrace or profiler stuff.",
       "revId": "d462239512c598bceb0f632425c64fd13eed74ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878c4808_c71471fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-07T14:39:02Z",
+      "side": 1,
+      "message": "Ah I understand what you mean now. I\u0027ve changed the script to do the right thing based on the target_os of the build dir rather than the platform you happen to be on which tbh makes a lot more sense than what I was doing previously. Now if you point it at out/mac_release you get the mac sizes and if you point it at out/android_release_arm you get the arm sizes which I think is the right thing.",
+      "parentUuid": "7495e10a_39e23b0b",
+      "revId": "d462239512c598bceb0f632425c64fd13eed74ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
