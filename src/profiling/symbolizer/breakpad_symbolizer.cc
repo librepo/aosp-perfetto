@@ -68,6 +68,7 @@ std::vector<std::vector<SymbolizedFrame>> BreakpadSymbolizer::Symbolize(
 
   BreakpadParser parser(file_path);
   if (!parser.ParseFile()) {
+    PERFETTO_PLOG("Failed to parse file %s", file_path.c_str());
     return result;
   }
 
@@ -76,6 +77,7 @@ std::vector<std::vector<SymbolizedFrame>> BreakpadSymbolizer::Symbolize(
     SymbolizedFrame frame;
     base::Optional<std::string> opt_func_name = parser.GetSymbol(addr);
     if (opt_func_name) {
+      PERFETTO_PLOG("function name: %s\n", opt_func_name->c_str());
       frame.function_name = *opt_func_name;
     }
     result.push_back({std::move(frame)});

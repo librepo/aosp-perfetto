@@ -64,6 +64,7 @@ BreakpadParser::BreakpadParser(const std::string& file_path)
     : file_path_(file_path) {}
 
 bool BreakpadParser::ParseFile() {
+  PERFETTO_PLOG("Parsing file\n");
   base::Optional<std::string> file_contents = GetFileContents(file_path_);
   if (!file_contents) {
     return false;
