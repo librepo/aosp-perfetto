@@ -597,20 +597,21 @@ export class TraceController extends Controller<States> {
         }
 
         if (hasValue) {
-          const minMax = await engine.query(`
-          SELECT MIN(value) as min_value, MAX(value) as max_value
+          const minMax = await engine.queryV2(`
+          SELECT
+            IFNULL(MIN(value), 0) as minValue,
+            IFNULL(MAX(value), 0) as maxValue
           FROM ${metric}_event
           WHERE ${upidColumnWhere} != 0`);
-          const min = minMax.columns[0].longValues![0];
-          const max = minMax.columns[1].longValues![0];
+          const row = minMax.singleRow({minValue: NUM, maxValue: NUM});
           await engine.query(`
           INSERT INTO annotation_counter_track(
             name, __metric_name, min_value, max_value, upid)
           SELECT DISTINCT
             track_name,
             '${metric}' as metric_name,
-            CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${min} END,
-            CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${max} END,
+            CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.min} END,
+            CASE ${upidColumnWhere} WHEN 0 THEN NULL ELSE ${row.max} END,
             ${upidColumnSelect}
           FROM ${metric}_event
           WHERE track_type = 'counter'
