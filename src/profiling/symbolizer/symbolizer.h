@@ -43,6 +43,11 @@ class Symbolizer {
       uint64_t load_bias,
       const std::vector<uint64_t>& address) = 0;
   virtual ~Symbolizer();
+
+  // LocalSymbolizer uses a specific conversion of a symbol file's |build_id|,
+  // but BreakpadSymbolizer requires the |build_id| as given. Return true if
+  // |build_id| requires the conversion and false otherwise.
+  virtual bool BuildIdNeedsHexConversion() = 0;
 };
 
 }  // namespace profiling
