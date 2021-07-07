@@ -68,6 +68,7 @@ std::vector<std::vector<SymbolizedFrame>> BreakpadSymbolizer::Symbolize(
 
   BreakpadParser parser(file_path);
   if (!parser.ParseFile()) {
+    PERFETTO_PLOG("Failed to parse file %s", file_path.c_str());
     return result;
   }
 
