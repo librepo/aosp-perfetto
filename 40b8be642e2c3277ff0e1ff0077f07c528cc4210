@@ -39,6 +39,30 @@
       },
       "revId": "40b8be642e2c3277ff0e1ff0077f07c528cc4210",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79671c66_c56443c0",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T22:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619ed2fc_6c970224",
+      "range": {
+        "startLine": 126,
+        "startChar": 17,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "40b8be642e2c3277ff0e1ff0077f07c528cc4210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
