@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5425ca3c_b0d1019a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-08T19:42:06Z",
+      "side": 1,
+      "message": "LG with one comment",
+      "revId": "c8e8ec13c83c0754c5b1dfb4d235fee08546056a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2de591_d1fafdc7",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-08T19:42:06Z",
+      "side": 1,
+      "message": "can we call them like the other CIPD packages, i.e.\n\nlinux-amd64\nmac-amd64\nwindows-amd64\n\n(see https://chrome-infra-packages.appspot.com/p/gn/gn)",
+      "range": {
+        "startLine": 53,
+        "startChar": 16,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "c8e8ec13c83c0754c5b1dfb4d235fee08546056a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
