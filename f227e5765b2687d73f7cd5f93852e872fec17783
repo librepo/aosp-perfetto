@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5acf4d79_c5925962",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-08T11:52:41Z",
+      "side": 1,
+      "message": "This should return a \n```\n: Promise\u003cvoid\u003e\n```\n\nin the type description right?",
+      "revId": "f227e5765b2687d73f7cd5f93852e872fec17783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
