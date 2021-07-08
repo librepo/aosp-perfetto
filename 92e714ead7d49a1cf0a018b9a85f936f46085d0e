@@ -16,6 +16,24 @@
       "message": "Should this function be async as well? if copyToClipboard is async? We should likely return the promise incase someone wants to wait on the result.",
       "revId": "92e714ead7d49a1cf0a018b9a85f936f46085d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc750838_d8da00cd",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-08T11:46:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5cf9bf2_ba1e2bdf",
+      "revId": "92e714ead7d49a1cf0a018b9a85f936f46085d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
