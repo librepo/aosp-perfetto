@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb51669_8c80eb00",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T17:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d0a64a_482ebf88",
+      "revId": "4b4d92f397871b8b04fc7e12144c2983932f0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5023b45_52d5b365",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f730f30f_ec424c9c",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T17:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5023b45_52d5b365",
+      "revId": "4b4d92f397871b8b04fc7e12144c2983932f0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7575eb93_7dccfa9a",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-07-07T21:15:17Z",
       "side": 1,
       "message": "constexpr char kTestDir[] \u003d \"\";\n\ninstead of naming it Directory, could you use something like \"Unused\", so it is clear this is not used.\n\nsame in the test below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "4b4d92f397871b8b04fc7e12144c2983932f0fe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1403a2e_190505a1",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T17:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7575eb93_7dccfa9a",
       "range": {
         "startLine": 33,
         "startChar": 2,
