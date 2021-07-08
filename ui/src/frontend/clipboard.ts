@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {QueryResponse} from 'src/common/queries';
 import {Actions} from '../common/actions';
 import {globals} from './globals';
 
@@ -32,6 +33,19 @@ export async function copyToClipboard(text: string): Promise<void> {
   } catch (err) {
     console.error(`Failed to copy "${text}" to clipboard: ${err}`);
   }
+}
+
+export async function queryReponseToClipBoard(resp: QueryResponse) {
+  const lines: string[][] = [];
+  lines.push(resp.columns);
+  for (const row of resp.rows) {
+    const line = [];
+    for (const col of resp.columns) {
+      line.push(row[col].toString());
+    }
+    lines.push(line);
+  }
+  copyToClipboard(lines.map(line => line.join('\t')).join('\n'));
 }
 
 export function download(file: File, name?: string): void {
