@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939da24c_287b5682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:58:45Z",
+      "side": 1,
+      "message": "Hi Lalit,\n\nThis is one more CL that allows the BreakpadSymbolizer to work.\n\nBest,\nUwem",
+      "revId": "1a85e95511d8d98e8f9bec3bf78fb67498f30c77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
