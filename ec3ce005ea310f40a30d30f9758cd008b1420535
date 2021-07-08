@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54e1530_c3b4fdb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:56:51Z",
+      "side": 1,
+      "message": "Hi Lalit, \n\nDo you mind looking over this CL to add a BreakpadSymbolizer in addition to the existing LocalSymbolizer, please?\n\nBest,\nUwem",
+      "revId": "ec3ce005ea310f40a30d30f9758cd008b1420535",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
