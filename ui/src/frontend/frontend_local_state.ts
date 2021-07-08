@@ -88,6 +88,7 @@ export class FrontendLocalState {
   scrollToTrackId?: string|number;
   httpRpcState: HttpRpcState = {connected: false};
   newVersionAvailable = false;
+  showPivotTable = false;
 
   // This is used to calculate the tracks within a Y range for area selection.
   areaY: Range = {};
@@ -176,6 +177,11 @@ export class FrontendLocalState {
 
   toggleSidebar() {
     this.sidebarVisible = !this.sidebarVisible;
+    globals.rafScheduler.scheduleFullRedraw();
+  }
+
+  togglePivotTable() {
+    this.showPivotTable = !this.showPivotTable;
     globals.rafScheduler.scheduleFullRedraw();
   }
 
