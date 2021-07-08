@@ -44,11 +44,20 @@ ARTIFACTS = ['trace_processor_shell']
 def RunSteps(api, repository):
   builder_cache_dir = api.path['cache'].join('builder')
   src_dir = builder_cache_dir.join('perfetto')
-  cipd_dir = builder_cache_dir.join('cipd')
 
   # The directory for any uploaded artifacts. This will be the tag name
   # (if building a tag) or the SHA of the commit otherwise.
   upload_directory = None
+
+  # Figure out the platform we are running on
+  if api.platform.is_win:
+    platform = 'windows'
+  elif api.platform.is_mac:
+    platform = 'mac'
+  elif api.platform.is_linux:
+    platform = 'linux'
+  else:
+    raise Exception('Unknown platform')
 
   # Fetch the Perfetto repo.
   with api.step.nest('git'), api.context(infra_steps=True):
@@ -89,7 +98,7 @@ def RunSteps(api, repository):
       for artifact in ARTIFACTS:
         artifact_ext = artifact + ('.exe' if api.platform.is_win else '')
         source = 'out/dist/stripped/{}'.format(artifact_ext)
-        target = '{}/{}'.format(upload_directory, artifact_ext)
+        target = '{}/{}/{}'.format(upload_directory, platform, artifact_ext)
         api.gsutil.upload(source, 'perfetto-artifacts', target)
 
 
