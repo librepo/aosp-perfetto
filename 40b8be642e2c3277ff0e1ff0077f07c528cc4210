@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7ceaa4_adf979b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-08T18:17:34Z",
+      "side": 1,
+      "message": "LG % a small nit",
+      "revId": "40b8be642e2c3277ff0e1ff0077f07c528cc4210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619ed2fc_6c970224",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-08T18:17:34Z",
+      "side": 1,
+      "message": "nit here and below: prefer it-\u003e to (*it).\n\nFor example. it-\u003estat_address and it-\u003efunction_size\n\nIt\u0027s a lot cleaner this way :)",
+      "range": {
+        "startLine": 126,
+        "startChar": 17,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "40b8be642e2c3277ff0e1ff0077f07c528cc4210",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
