@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb336b3_0de81d7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ba2d74_407a0624",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 4
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7be21d6_3c3b4147",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-07T22:30:33Z",
       "side": 1,
       "message": "nit: is\n\nor \"this change adds\" like the above comments.",
+      "range": {
+        "startLine": 16,
+        "startChar": 53,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985f88d7_b35c274d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7be21d6_3c3b4147",
       "range": {
         "startLine": 16,
         "startChar": 53,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b09627e_2a57a19c",
+        "filename": "src/profiling/symbolizer/breakpad_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed73e03_b9d33431",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60aeb9df_1e1583a6",
@@ -94,6 +160,24 @@
       "writtenOn": "2021-07-07T22:30:33Z",
       "side": 1,
       "message": "PLOG is only useful when you also need to log errno from the system after file opens. but in this case parer can fail because of other reasons than opening file. so the errno may not matter. maybe just use PERFETTO_ELOG?",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8675e3_aa5e08b4",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60aeb9df_1e1583a6",
       "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -121,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6ba58b_62a5f661",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0750cd_fd0a2047",
+      "range": {
+        "startLine": 85,
+        "startChar": 9,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "066ab1cc_b318089f",
@@ -134,6 +242,24 @@
       "writtenOn": "2021-07-07T22:30:33Z",
       "side": 1,
       "message": "remove this log?",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1bae42a_312ac9d2",
+        "filename": "src/profiling/symbolizer/symbolize_database.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "066ab1cc_b318089f",
       "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -184,6 +310,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197e5093_25f87f2c",
+        "filename": "src/profiling/symbolizer/symbolizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2b39e4_defb3bf7",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6ade24_3e24bd69",
+        "filename": "src/profiling/symbolizer/symbolizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec525ecd_7625f48b",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50b07a9_46dfbd78",
@@ -197,6 +371,24 @@
       "writtenOn": "2021-07-07T22:30:33Z",
       "side": 1,
       "message": "const char* breakpad_dir \u003d getenv(\"BREAKPAD_SYMBOL_DIR\");\nif (breakpad_dir \u003d\u003d nullptr) {\n}",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e51c8e3_248c1391",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50b07a9_46dfbd78",
       "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -218,6 +410,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20efc5b0_4488ae38",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41492799_4082625d",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16440e7a_d3658f73",
@@ -231,6 +441,24 @@
       "writtenOn": "2021-07-07T22:30:33Z",
       "side": 1,
       "message": "symbolizer \u003d std::make_unique\u003cprofiling::BreakpadSymbolizer\u003e(breakpad_dir);\n\nif this did not work, then explicitly convert std::string like this:\nsymbolizer \u003d std::make_unique\u003cprofiling::BreakpadSymbolizer\u003e(std::string(breakpad_dir));",
+      "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748abacf_ba951040",
+        "filename": "tools/trace_to_text/symbolize_profile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1883451
+      },
+      "writtenOn": "2021-07-08T21:44:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16440e7a_d3658f73",
       "revId": "420e269c1606913af62bcfd5ae9161d707acef6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
