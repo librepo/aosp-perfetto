@@ -23,7 +23,6 @@ import {queryReponseToClipBoard} from './clipboard';
 import {globals} from './globals';
 import {Panel} from './panel';
 
-const PLACEHOLDER = 'Enter SQL query';
 interface PivotTableRowAttrs {
   row: Row;
   columns: string[];
@@ -41,25 +40,119 @@ class PivotTableRow implements m.ClassComponent<PivotTableRowAttrs> {
   }
 }
 
-class PivotTableQuery {
-  private query = '';
-
-  setQuery(value: string) {
-    this.query = value;
-  }
-
-  getQuery(): string {
-    return this.query;
-  }
-}
-
 interface PivotTableAttrs {
   queryId: string;
 }
 
+class ColumnPicker implements m.ClassComponent {
+  view() {
+    const availableColumns = globals.state.pivotTable.availableColumns;
+    const selectedColumn = globals.state.pivotTable.selectedColumnIndex;
+    const availableAggregations =
+        globals.state.pivotTable.availableAggregations;
+    const selectedAggregation =
+        globals.state.pivotTable.selectedAggregationIndex;
+    if (availableColumns === undefined) return 'Loading columns...';
+    if (availableAggregations === undefined) return 'Loading aggregations...';
+    if (availableColumns.length === 0) return 'No columns available';
+    if (availableAggregations.length === 0) return 'No aggregations available';
+    if (selectedColumn === undefined) {
+      throw Error(
+          'selectedColumn undefined when availableColumns is non-empty');
+    }
+    if (selectedAggregation === undefined) {
+      throw Error(
+          'selectedAggregation undefined when availableAggregations is ' +
+          'non-empty');
+    }
+
+    const aggregationOptions = [];
+    for (let i = 0; i < availableAggregations.length; ++i) {
+      aggregationOptions.push(
+          m('option',
+            {value: availableAggregations[i], key: availableAggregations[i]},
+            availableAggregations[i]));
+    }
+
+    const columnOptionGroup = [];
+    for (let i = 0; i < availableColumns.length; ++i) {
+      const options = [];
+      for (let j = 0; j < availableColumns[i].columns.length; ++j) {
+        options.push(
+            m('option',
+              {
+                value: availableColumns[i].columns[j],
+                key: availableColumns[i].columns[j]
+              },
+              availableColumns[i].columns[j]));
+      }
+      columnOptionGroup.push(
+          m('optgroup', {label: availableColumns[i].tableName}, options));
+    }
+
+    return m('div', [
+      'Select a column: ',
+      m('select',
+        {
+          selectedIndex: globals.state.pivotTable.selectedAggregationIndex,
+          onchange: (e: InputEvent) => {
+            globals.dispatch(Actions.setPivotTableSelectedAggregation(
+                {index: (e.target as HTMLSelectElement).selectedIndex}));
+          }
+        },
+        aggregationOptions),
+      ' (',
+      m('select',
+        {
+          selectedIndex: globals.state.pivotTable.selectedColumnIndex,
+          onchange: (e: InputEvent) => {
+            globals.dispatch(Actions.setPivotTableSelectedColumn(
+                {index: (e.target as HTMLSelectElement).selectedIndex}));
+          }
+        },
+        columnOptionGroup),
+      ') ',
+      m('button.query-ctrl',
+        {
+          disabled:
+              (globals.state.pivotTable.selectedColumnIndex === undefined ||
+               globals.state.pivotTable.selectedAggregationIndex === undefined),
+          onclick: () => {
+            globals.dispatch(Actions.addRequestedPivotTableColumn({}));
+          }
+        },
+        'Add'),
+      m('button.query-ctrl',
+        {
+          disabled:
+              (globals.state.pivotTable.selectedColumnIndex === undefined ||
+               globals.state.pivotTable.selectedAggregationIndex === undefined),
+          onclick: () => {
+            globals.dispatch(Actions.removeRequestedPivotTableColumn({}));
+            globals.rafScheduler.scheduleFullRedraw();
+            // Remove table when last column is removed.
+            if (globals.state.pivotTable.selectedColumns.length === 0) {
+              globals.queryResults.delete('pivot-table-query');
+            }
+          }
+        },
+        'Remove'),
+      m('button.query-ctrl',
+        {
+          disabled:
+              (globals.state.pivotTable.selectedColumnIndex === undefined ||
+               globals.state.pivotTable.selectedAggregationIndex === undefined),
+          onclick: () => {
+            globals.dispatch(Actions.clearPivotTableColumns({}));
+            globals.queryResults.delete('pivot-table-query');
+          }
+        },
+        'Clear'),
+    ]);
+  }
+}
 export class PivotTable extends Panel<PivotTableAttrs> {
   private previousResponse?: QueryResponse;
-  private pivotTableQuery: PivotTableQuery = new PivotTableQuery();
 
   onbeforeupdate(vnode: m.CVnode<PivotTableAttrs>) {
     const {queryId} = vnode.attrs;
@@ -71,6 +164,9 @@ export class PivotTable extends Panel<PivotTableAttrs> {
   view(vnode: m.CVnode<PivotTableAttrs>) {
     const {queryId} = vnode.attrs;
     const resp = globals.queryResults.get(queryId) as QueryResponse;
+    if (resp !== undefined && resp.error) {
+      throw Error(`Pivot table query resulted in SQL error: ${resp.error}`);
+    }
     const cols = [];
     const rows = [];
     let header;
@@ -93,25 +189,7 @@ export class PivotTable extends Panel<PivotTableAttrs> {
             'header.overview',
             m(
                 'span.code',
-                m('input', {
-                  placeholder: PLACEHOLDER,
-                  oninput: (e: InputEvent) => {
-                    this.pivotTableQuery.setQuery(
-                        (e.target as HTMLInputElement).value);
-                  }
-                }),
-                m('button.query-ctrl',
-                  {
-                    onclick: () => {
-                      if (this.pivotTableQuery.getQuery().length === 0) return;
-                      globals.dispatch(Actions.executeQuery({
-                        engineId: '0',
-                        queryId: 'pivot-table-query',
-                        query: this.pivotTableQuery.getQuery()
-                      }));
-                    }
-                  },
-                  'Query'),
+                m(ColumnPicker),
                 ),
             (resp === undefined || resp.error) ?
                 null :
@@ -130,10 +208,8 @@ export class PivotTable extends Panel<PivotTableAttrs> {
               },
               'Close'),
             ),
-        (resp !== undefined && resp.error) ?
-            m('.query-error', `SQL error: ${resp.error}`) :
-            m('query-table-container',
-              m('table.query-table', m('thead', header), m('tbody', rows))));
+        m('query-table-container',
+          m('table.query-table', m('thead', header), m('tbody', rows))));
   }
 
   renderCanvas() {}
