@@ -23,9 +23,9 @@ message G2dMetrics {
     // G2d name.
     optional string name = 1;
 
-    optional int64 max_dur_ns = 2;
-    optional int64 min_dur_ns = 3;
-    optional int64 avg_dur_ns = 4;
+    optional double max_dur_ms = 2;
+    optional double min_dur_ms = 3;
+    optional double avg_dur_ms = 4;
     optional uint32 frame_count = 5;
     optional uint32 error_count = 6;
   }
@@ -34,9 +34,9 @@ message G2dMetrics {
     repeated G2dInstance instances = 1;
 
     // max/min/avg G2d frame durations for all instances.
-    optional int64 max_dur_ns = 2;
-    optional int64 min_dur_ns = 3;
-    optional int64 avg_dur_ns = 4;
+    optional double max_dur_ms = 2;
+    optional double min_dur_ms = 3;
+    optional double avg_dur_ms = 4;
 
     // the number of frames processed by G2D
     optional uint32 frame_count = 5;
