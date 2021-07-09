@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67e2c0a_0ba88767",
+        "filename": "protos/perfetto/metrics/android/g2d_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-09T12:58:45Z",
+      "side": 0,
+      "message": "Generally we don\u0027t make backward incompatible changes to protos like this - the recommended approach is to deprecate  (by reserving the ids) and removing these fields and then adding fields with new ids.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "9045f7200144a7a9eb726f4cbb8f7853ce620d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
