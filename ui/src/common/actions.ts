@@ -838,6 +838,139 @@ export const StateActions = {
     }
     state.metrics.selectedIndex = args.index;
   },
+
+  getPivotTableSelectedColumn(state: StateDraft, _: {}):
+      {aggregationFunction: string, tableName: string, columnName: string} {
+        const aggregations = state.pivotTable.availableAggregations;
+        const aggregationIdx = state.pivotTable.selectedAggregationIndex;
+        const availableColumns = state.pivotTable.availableColumns;
+        let columnIdx = state.pivotTable.selectedColumnIndex;
+        const columnCount = state.pivotTable.totalColumnsCount;
+        if (!availableColumns || !columnCount) {
+          throw Error('No columns available');
+        }
+        if (columnIdx === undefined) {
+          throw Error('No columns selected');
+        }
+        if (!aggregations) {
+          throw Error('No aggregations available');
+        }
+        if (aggregationIdx === undefined) {
+          throw Error('No aggregations selected');
+        }
+        if (aggregationIdx >= aggregations.length) {
+          throw Error('Pivot table requested aggregation out of bounds');
+        }
+        let tableName, columnName;
+        // Finds column index relative to its table.
+        for (let i = 0; i < availableColumns.length; ++i) {
+          if (columnIdx >= availableColumns[i].columns.length) {
+            columnIdx -= availableColumns[i].columns.length;
+            continue;
+          }
+          tableName = availableColumns[i].tableName;
+          columnName = availableColumns[i].columns[columnIdx];
+          break;
+        }
+        if (tableName === undefined || columnName === undefined) {
+          throw Error('Pivot table requested column does not exist');
+        }
+        return {
+          aggregationFunction: aggregations[aggregationIdx],
+          tableName,
+          columnName
+        };
+      },
+
+  requestedPivotTableColumnIndex(state: StateDraft, args: {
+    aggregationFunction: string,
+    tableName: string,
+    columnName: string
+  }): number {
+    const selectedColumns = state.pivotTable.selectedColumns;
+    for (let i = 0; i < selectedColumns.length; ++i) {
+      if (selectedColumns[i].aggregationFunction === args.aggregationFunction &&
+          selectedColumns[i].tableName === args.tableName &&
+          selectedColumns[i].columnName === args.columnName) {
+        return i;
+      }
+    }
+    return -1;  // Index not found.
+  },
+
+  addRequestedPivotTableColumn(state: StateDraft, _: {}): void {
+    const {aggregationFunction, tableName, columnName} =
+        this.getPivotTableSelectedColumn(state, {});
+    const index = this.requestedPivotTableColumnIndex(
+        state, {aggregationFunction, tableName, columnName});
+    if (index === -1) {  // Add column if its not already added.
+      state.pivotTable.selectedColumns.push(
+          {aggregationFunction, tableName, columnName});
+      state.pivotTable.requestedAction = 'UPDATE';
+    }
+  },
+
+  removeRequestedPivotTableColumn(state: StateDraft, _: {}): void {
+    const {aggregationFunction, tableName, columnName} =
+        this.getPivotTableSelectedColumn(state, {});
+    const index = this.requestedPivotTableColumnIndex(
+        state, {aggregationFunction, tableName, columnName});
+    if (index !== -1) {  // Remove column if its already added.
+      state.pivotTable.selectedColumns.splice(index, 1);
+      if (state.pivotTable.selectedColumns.length ===
+          0) {  // Remove table since no columns left.
+        this.clearPivotTableColumns(state, {});
+        return;
+      }
+      state.pivotTable.requestedAction = 'UPDATE';
+    }
+  },
+
+  clearPivotTableColumns(state: StateDraft, _: {}): void {
+    state.pivotTable.selectedColumns = [];
+    state.pivotTable.requestedAction = 'CLEAR';
+  },
+
+  resetPivotTableColumnRequest(state: StateDraft, _: {}): void {
+    state.pivotTable.requestedAction = undefined;
+  },
+
+  setAvailablePivotTableColumns(state: StateDraft, args: {
+    availableColumns: Array<{tableName: string, columns: string[]}>,
+    totalColumnsCount: number
+  }): void {
+    state.pivotTable.availableColumns = args.availableColumns;
+    state.pivotTable.totalColumnsCount = args.totalColumnsCount;
+    if (args.totalColumnsCount > 0) {
+      state.pivotTable.selectedColumnIndex = 0;
+    }
+  },
+
+  setPivotTableSelectedColumn(state: StateDraft, args: {index: number}): void {
+    if (!state.pivotTable.totalColumnsCount ||
+        state.pivotTable.totalColumnsCount === 0 ||
+        args.index >= state.pivotTable.totalColumnsCount) {
+      throw Error('Pivot table column selection out of bounds');
+    }
+    state.pivotTable.selectedColumnIndex = args.index;
+  },
+
+  setAvailablePivotTableAggregations(
+      state: StateDraft, args: {availableAggregations: string[]}): void {
+    state.pivotTable.availableAggregations = args.availableAggregations;
+    if (args.availableAggregations.length > 0) {
+      state.pivotTable.selectedAggregationIndex = 0;
+    }
+  },
+
+  setPivotTableSelectedAggregation(state: StateDraft, args: {index: number}):
+      void {
+        if (!state.pivotTable.availableAggregations ||
+            args.index >= state.pivotTable.availableAggregations.length) {
+          throw Error('Pivot table aggregation selection out of bounds');
+        }
+        state.pivotTable.selectedAggregationIndex = args.index;
+      },
 };
 
 // When we are on the frontend side, we don't really want to execute the

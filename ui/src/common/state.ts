@@ -267,6 +267,21 @@ export interface MetricsState {
   requestedMetric?: string;  // Unset after metric request is handled.
 }
 
+export interface PivotTableState {
+  availableColumns?: Array<{
+    tableName: string,
+    columns: string[]
+  }>;  // Undefined until list is loaded.
+  selectedColumnIndex?: number;
+  totalColumnsCount?: number;        // Total columns in all tables.
+  availableAggregations?: string[];  // Undefined until list is loaded.
+  selectedAggregationIndex?: number;
+  requestedAction?:
+      string;  // Unset after pivot table column request is handled.
+  selectedColumns: Array<
+      {aggregationFunction: string, tableName: string, columnName: string}>;
+}
+
 export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
@@ -307,6 +322,7 @@ export interface State {
   currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
   traceConversionInProgress: boolean;
+  pivotTable: PivotTableState;
 
   /**
    * This state is updated on the frontend at 60Hz and eventually syncronised to
@@ -816,6 +832,7 @@ export function createEmptyState(): State {
     metrics: {},
     permalink: {},
     notes: {},
+    pivotTable: {selectedColumns: []},
 
     recordConfig: createEmptyRecordConfig(),
     displayConfigAsPbtxt: false,
