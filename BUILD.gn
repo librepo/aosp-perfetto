@@ -219,6 +219,15 @@ if (enable_perfetto_platform_services) {
   }
 }
 
+shared_library("cperfetto") {
+  deps = [
+    "gn:default_deps",
+    "src/tracing:c_api",
+    "src/tracing:client_api",
+    "src/tracing:platform_impl"
+  ]
+}
+
 if (!build_with_chromium) {
   # Client library target exposed to the Android tree.
   # Still in experimental stage and not API stable yet.

@@ -67,3 +67,7 @@ source_set("tracing") {
     "track_event_state_tracker.h",
   ]
 }
+
+source_set("c_api") {
+  sources = [ "ctrace.h" ]
+}
