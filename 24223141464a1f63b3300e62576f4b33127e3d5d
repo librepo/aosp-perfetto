@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2aaebd_eab9c4d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T10:35:46Z",
+      "side": 1,
+      "message": "Zaina lets get this rebased onto master to resolve the merge conflict.\n\nFriendly ping for final review Hector as well 😊",
+      "revId": "24223141464a1f63b3300e62576f4b33127e3d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
