@@ -15,9 +15,8 @@
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
-import {rawQueryResultColumns, rawQueryResultIter, Row} from '../common/protos';
 import {QueryResponse} from '../common/queries';
-import {slowlyCountRows} from '../common/query_iterator';
+import {Row} from '../common/query_result';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -56,30 +55,22 @@ export class QueryController extends Controller<'init'|'querying'> {
 
   private async runQuery(sqlQuery: string) {
     const startMs = performance.now();
-    const rawResult = await this.args.engine.uncheckedQuery(sqlQuery);
+    const rawResult = await this.args.engine.queryV2(sqlQuery);
     const durationMs = performance.now() - startMs;
-    const columns = rawQueryResultColumns(rawResult);
-    const rows =
-        QueryController.firstN<Row>(10000, rawQueryResultIter(rawResult));
+    const columns: string[] = [];
+      //rawQueryResultColumns(rawResult);
+    //const rows =
+    //    QueryController.firstN<Row>(10000, rawQueryResultIter(rawResult));
+    const rows: Row[] = [];
     const result: QueryResponse = {
       id: this.args.queryId,
       query: sqlQuery,
       durationMs,
-      error: rawResult.error,
-      totalRowCount: slowlyCountRows(rawResult),
+      error: rawResult.error(),
+      totalRowCount: rawResult.numRows(),
       columns,
       rows,
     };
     return result;
-  }
-
-  private static firstN<T>(n: number, iter: IterableIterator<T>): T[] {
-    const list = [];
-    for (let i = 0; i < n; i++) {
-      const {done, value} = iter.next();
-      if (done) break;
-      list.push(value);
-    }
-    return list;
   }
 }

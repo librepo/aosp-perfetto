@@ -16,7 +16,7 @@
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
-import {Row} from '../common/protos';
+import {Row} from '../common/query_result';
 import {QueryResponse} from '../common/queries';
 import {fromNs} from '../common/time';
 
@@ -151,7 +151,7 @@ export class QueryTable extends Panel<QueryTableAttrs> {
                       for (const row of resp.rows) {
                         const line = [];
                         for (const col of resp.columns) {
-                          line.push(row[col].toString());
+                          line.push((row[col] as any).toString());
                         }
                         lines.push(line);
                       }
