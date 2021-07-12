@@ -16,6 +16,69 @@
       "message": "Friendly ping for Hector 😊",
       "revId": "19f5e078917b282f72d54ab4e67047330430257f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3604d86_83dc6294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-12T13:31:21Z",
+      "side": 1,
+      "message": "Two small things :)",
+      "revId": "19f5e078917b282f72d54ab4e67047330430257f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6285ec0e_a4b3f63d",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-12T13:31:21Z",
+      "side": 1,
+      "message": "nit: Could this be relative? (`../common/queries`) I think there are some build difficulties with paths which assume that ui is the root.",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "19f5e078917b282f72d54ab4e67047330430257f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5aa3a9f_85aba58a",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-12T13:31:21Z",
+      "side": 1,
+      "message": "nit: Clipboard (with lowercase r) to match with copyToClipboard above",
+      "range": {
+        "startLine": 38,
+        "startChar": 36,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "19f5e078917b282f72d54ab4e67047330430257f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
