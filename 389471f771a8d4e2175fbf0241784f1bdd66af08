@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5e2de1_85fcced6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think we should just take two arrays as input PivotAttrs and AggregationAttrs. Thoughts?\n\nAs we add more complicated columns (with stacks and the like or span joins) they will likely grown in separate ways, but if the first thing we do is split SelectedColumnsAttrs into Pivot and Aggregation Selected will always have to be a super group which might make it quite bloated.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e1be28_19990d0f",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "nit: \u0027SELECT\\n  \u0027 again just for readability in the console.",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe71e40_ce48ca64",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Can we make this \u0027,\\n  \u0027 i.e. add a new line and 2 spaces as well. Will make reading the query a lot easier in the console log (and thus debugging as well).",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4065a2_5ebc56c4",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Lets make this a proper if statement rather then a ternary, should be more readable. And then we always add the FROM slice WHERE slice.dur !\u003d -1. Also lets do the same as above in terms of join \u0027,\\n  \u0027\n\nso\n\nif (pivot.length \u003e0 \u0026\u0026 agg.length \u003e 0) {\n  +\u003d\n} else {\n  +\u003d\n}\n+\u003d FROM slice WHERE slice !\u003d dur",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d8b04e_8bd3c3d6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "nit: \u0027SELECT\\n  \u0027 again just for readability in the console.",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d927ed09_7dcfaae6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Can we make this \u0027,\\n  \u0027 i.e. add a new line and 2 spaces as well.",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acfd9ed_22d7ccae",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think we need do some UI iteration before we expand on to new tables.\n\nEither we need to change the name of these so you can tell what their aggregating by (a user doesn\u0027t know that 1 means only the first pivot, and 2 means the first two pivots. So at minimum something like SUM_slice_dur_by_slice_name_...\n\nOr probably better is we start making a more complex UI that displays things more intuitively. \n\nFor example if we pivot on slice_name and slice_track_id SUM(slice_dur) we should display SUM_slice_dur_1 only once per slice name, and SUM_slice_dur_2.",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3524877_3c0b932a",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Same comment here an explicit if statement would likely be better readability wise with an always joinQuery addition.\n\nWe should also do the same join on \u0027,\\n  \u0027 and probably a new line before this.generateJoinQuery so each sub query starts on a new line (again debuggablity in the javascript console.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a206eec_212067d5",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "nit: \u0027SELECT\\n  \u0027 again just for readability in the console.",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26aaa76a_cb3c88c6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Same as above, we should have a if else statement with a always afterwards, spaces and new lines on joins, and new line before and after aggregation query.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf2a64a_ecdd3d29",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "probably just spaces for the numbers no need for new lines.",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e1e14d_dfe40f5c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think state should be limited to the bare essentials. Either we don\u0027t have global state and pivot tables aren\u0027t shareable or we keep only a list of controllers which each provide their own state, or a list of {PivotTableID, [pivots], [aggregations]} objects so the UI can restore the pivot tables by creating them.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 0
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae35cd30_f0af2790",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Perhaps we just call it PIVOT (or SQL GROUP_BY)? OR perhaps have a separate button to add as pivot or aggregation?",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba941e2_c7690bfe",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "Should this be a global action? Or a controller scoped reset? Or perhaps we should have some sort of pivot table ID to scope requests?\n\nIf we keep all the state inside the controller we will be able to instantiate one controller per pivot table (when we end up wanting multiple).\n\nIf we store everything in the global state we\u0027ll need IDs to differentiate.",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2934a6e_e0a6e08e",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "This action is user initiated (by adding or removing a column), can it ever be the same query?\n\nShould this just be either an assert or just always issue the query?",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5e20e6_1adf0221",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "This seems rather fragile where the pivot table controls some things and the controller the others.\n\nI think we should break down the responsibilities a bit cleaner.\n\nPerhaps the controller is in charge of the data, and queries, and the table is in charge of the panel layout and user interaction?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

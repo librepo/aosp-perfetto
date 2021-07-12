@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819178d5_9554e79d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think we should actually work on some custom UI design here to make it more readable and usable before we add more tables.",
+      "revId": "270e15748dbf950ab9f3590156f0244a5c249b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963761c4_432f10e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "First round of review, exciting to see it in action! I think we should try to polish this in some follow up CLs, but this is a really solid base. Well done 😊 Lets keep it rolling.\n\n\nHector I\u0027m adding you not because you need to review this quite yet, but because it might be helpful seeing this UI version when looking at the previous CL to see where its going (And just in case you want to correct me and say that we should use global state).",
+      "revId": "270e15748dbf950ab9f3590156f0244a5c249b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a4b597_6d04c378",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think we should also do a ORDER BY (AGG1 DESC, AGG2 DESC, etc) and then later in the UI we can make aggregations ordering configurable (and perhaps dynamically sortable by clicking the column headers).\n\nDESC is a good default though because usually you are looking for Most time or similar questions to find the place that will benefit most from optimziations.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "270e15748dbf950ab9f3590156f0244a5c249b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d73e2bc_df5fb4a3",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-12T12:12:06Z",
+      "side": 1,
+      "message": "I think we should have a button for \"Execute\", we should queue up a bunch of queries as their building the table if its going to be expensive to compute.\n\n\n```\nQuery SELECT slice_name,slice_track_id,slice_cat,SUM_slice_dur_1,SUM_slice_dur_2,SUM_slice_dur_3 FROM (SELECT slice_name,slice_track_id,slice_cat,SUM(slice_dur) OVER (PARTITION BY slice_name) AS SUM_slice_dur_1,SUM(slice_dur) OVER (PARTITION BY slice_name,slice_track_id) AS SUM_slice_dur_2,SUM(slice_dur) OVER (PARTITION BY slice_name,slice_track_id,slice_cat) AS SUM_slice_dur_3 FROM (SELECT slice.name AS slice_name,slice.track_id AS slice_track_id,slice.cat AS slice_cat,slice.dur AS slice_dur FROM slice WHERE slice.dur !\u003d -1)) GROUP BY 1,2,3,4 took 22893.699999928474 ms\n```\n\nThis query took 22 and then removing cat took 17 seconds when I wanted to remove both cat and track_id.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "270e15748dbf950ab9f3590156f0244a5c249b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
