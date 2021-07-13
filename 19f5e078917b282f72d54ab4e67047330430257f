@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c12f82f_0c630cf3",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-13T17:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6285ec0e_a4b3f63d",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "19f5e078917b282f72d54ab4e67047330430257f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5aa3a9f_85aba58a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-12T13:31:21Z",
       "side": 1,
       "message": "nit: Clipboard (with lowercase r) to match with copyToClipboard above",
+      "range": {
+        "startLine": 38,
+        "startChar": 36,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "19f5e078917b282f72d54ab4e67047330430257f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b8f798_62ebb237",
+        "filename": "ui/src/frontend/clipboard.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-13T17:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5aa3a9f_85aba58a",
       "range": {
         "startLine": 38,
         "startChar": 36,
