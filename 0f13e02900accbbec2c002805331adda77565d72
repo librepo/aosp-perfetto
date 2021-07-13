@@ -73,6 +73,30 @@
       },
       "revId": "0f13e02900accbbec2c002805331adda77565d72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9232e66d_d28eced1",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-13T18:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff8da2e_d811e4c2",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "0f13e02900accbbec2c002805331adda77565d72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
