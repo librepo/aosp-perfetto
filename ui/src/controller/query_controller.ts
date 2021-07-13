@@ -13,10 +13,11 @@
 // limitations under the License.
 
 import {assertExists} from '../base/logging';
+
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
-import {Row} from '../common/protos';
 import {QueryResponse} from '../common/queries';
+import {Row} from '../common/protos';
 
 import {Controller} from './controller';
 import {globals} from './globals';
