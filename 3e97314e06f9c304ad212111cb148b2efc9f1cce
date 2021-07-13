@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "3e97314e06f9c304ad212111cb148b2efc9f1cce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758374cf_fc4b2292",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-13T19:06:00Z",
+      "side": 1,
+      "message": "optional: typo: going",
+      "range": {
+        "startLine": 64,
+        "startChar": 54,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "3e97314e06f9c304ad212111cb148b2efc9f1cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334e8bfd_e45352ae",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-13T19:06:00Z",
+      "side": 1,
+      "message": "non-actionable: yeah, this makes sense. The alternative of trying hard to find the right thread to set `end_ts` would be \"weird\" in a different aspect - the thread would have a later end_ts than the process.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "3e97314e06f9c304ad212111cb148b2efc9f1cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
