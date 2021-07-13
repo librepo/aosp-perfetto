@@ -15,7 +15,7 @@
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
-import {Row} from '../common/protos';
+import {Row} from '../common/query_result';
 import {QueryResponse} from '../common/queries';
 
 import {Controller} from './controller';
