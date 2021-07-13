@@ -37,7 +37,11 @@ PROPERTIES = {
         ),
 }
 
-ARTIFACTS = ['trace_processor_shell']
+ARTIFACTS = [
+    'trace_processor_shell',
+    'trace_to_text',
+    'tracebox',
+]
 
 
 def RunSteps(api, repository):
@@ -97,7 +101,7 @@ def RunSteps(api, repository):
         artifact_ext = artifact + ('.exe' if api.platform.is_win else '')
         source = '{}/{}'.format(exe_path, artifact_ext)
         target = '{}/{}/{}'.format(upload_directory, platform, artifact_ext)
-        api.gsutil.upload(source, 'perfetto-artifacts', target)
+        api.gsutil.upload(source, 'perfetto-luci-artifacts', target)
 
 
 def GenTests(api):
