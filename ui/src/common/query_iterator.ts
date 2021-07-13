@@ -35,6 +35,10 @@ export interface Row {
 export interface RowIteratorBase {
   valid(): boolean;
   next(): void;
+
+  // Reflection support for cases where the column names are not known upfront
+  // (e.g. the query result table for user-provided SQL queries).
+  get(columnName: string): ColumnType;
 }
 
 // A RowIterator is a type that has all the fields defined in the query spec
