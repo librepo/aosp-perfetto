@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f29e03c_3539ebec",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5e2de1_85fcced6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6e1be28_19990d0f",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a33ba73_f15677c5",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6e1be28_19990d0f",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbe71e40_ce48ca64",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "Can we make this \u0027,\\n  \u0027 i.e. add a new line and 2 spaces as well. Will make reading the query a lot easier in the console log (and thus debugging as well).",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a695eb6_8efbbc79",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe71e40_ce48ca64",
       "range": {
         "startLine": 44,
         "startChar": 32,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181f97ea_97c75d9b",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4065a2_5ebc56c4",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 70
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82d8b04e_8bd3c3d6",
@@ -104,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76510e72_9e7b0509",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d8b04e_8bd3c3d6",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d927ed09_7dcfaae6",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "Can we make this \u0027,\\n  \u0027 i.e. add a new line and 2 spaces as well.",
+      "range": {
+        "startLine": 68,
+        "startChar": 31,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e23710_f12fc201",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d927ed09_7dcfaae6",
       "range": {
         "startLine": 68,
         "startChar": 31,
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e954395_019384db",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8acfd9ed_22d7ccae",
+      "range": {
+        "startLine": 79,
+        "startChar": 34,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3524877_3c0b932a",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "Same comment here an explicit if statement would likely be better readability wise with an always joinQuery addition.\n\nWe should also do the same join on \u0027,\\n  \u0027 and probably a new line before this.generateJoinQuery so each sub query starts on a new line (again debuggablity in the javascript console.",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dca173_7ce9010b",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3524877_3c0b932a",
       "range": {
         "startLine": 92,
         "startChar": 4,
@@ -190,6 +370,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c132d3_e5235360",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a206eec_212067d5",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26aaa76a_cb3c88c6",
@@ -203,6 +401,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "Same as above, we should have a if else statement with a always afterwards, spaces and new lines on joins, and new line before and after aggregation query.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 53
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debce8b5_550a4267",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26aaa76a_cb3c88c6",
       "range": {
         "startLine": 143,
         "startChar": 0,
@@ -236,6 +458,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ff6a3e_ed1ca6b3",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf2a64a_ecdd3d29",
+      "range": {
+        "startLine": 154,
+        "startChar": 31,
+        "endLine": 154,
+        "endChar": 34
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74e1e14d_dfe40f5c",
@@ -249,6 +495,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "I think state should be limited to the bare essentials. Either we don\u0027t have global state and pivot tables aren\u0027t shareable or we keep only a list of controllers which each provide their own state, or a list of {PivotTableID, [pivots], [aggregations]} objects so the UI can restore the pivot tables by creating them.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 0
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8101bb1e_09e8459c",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "State has to include the selected indexes and the extra fields to maintain the state of the pivot table regardless of what the user does in the mean time.",
+      "parentUuid": "74e1e14d_dfe40f5c",
       "range": {
         "startLine": 270,
         "startChar": 0,
@@ -282,6 +552,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a39c74a_5f4a2e4f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae35cd30_f0af2790",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba941e2_c7690bfe",
@@ -295,6 +589,24 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "Should this be a global action? Or a controller scoped reset? Or perhaps we should have some sort of pivot table ID to scope requests?\n\nIf we keep all the state inside the controller we will be able to instantiate one controller per pivot table (when we end up wanting multiple).\n\nIf we store everything in the global state we\u0027ll need IDs to differentiate.",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3648123d_c5a00a8c",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "I can\u0027t save the state of the pivot table in the controller as I wont be able to access it in the PivotTable, I added a pivot table id to the state to scope requests.",
+      "parentUuid": "3ba941e2_c7690bfe",
       "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -316,6 +628,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cbcec1_e49438c1",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Since I\u0027m adding a \u0027query\u0027 button, the queries may be the same, so I\u0027ll keep this check.",
+      "parentUuid": "c2934a6e_e0a6e08e",
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e5e20e6_1adf0221",
@@ -329,6 +659,30 @@
       "writtenOn": "2021-07-12T12:12:06Z",
       "side": 1,
       "message": "This seems rather fragile where the pivot table controls some things and the controller the others.\n\nI think we should break down the responsibilities a bit cleaner.\n\nPerhaps the controller is in charge of the data, and queries, and the table is in charge of the panel layout and user interaction?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "389471f771a8d4e2175fbf0241784f1bdd66af08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11557acb_cca3659a",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-14T13:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e5e20e6_1adf0221",
       "range": {
         "startLine": 77,
         "startChar": 0,
