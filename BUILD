@@ -4159,5 +4159,16 @@ perfetto_py_library(
         ":protobuf_descriptor_pb2_noop",
         ":pyglib_noop",
     ],
+    imports = [
+        "src/trace_processor/python"
+    ],
     visibility = PERFETTO_CONFIG.public_visibility,
+)
+
+perfetto_py_binary(
+    name = "hsc_trace_diff",
+    srcs = glob(["tools/hsc_trace_diff/*.py"]),
+    deps = [
+        ":trace_processor_py",
+    ],
 )
