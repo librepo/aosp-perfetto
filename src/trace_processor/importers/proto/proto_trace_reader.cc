@@ -447,6 +447,9 @@ util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
     context_->metadata_tracker->SetMetadata(
         metadata::all_data_source_started_ns, Variadic::Integer(ts));
   }
+  if (tse.read_tracing_buffers_completed()) {
+    context_->sorter->MaybeExtractEvents();
+  }
   return util::OkStatus();
 }
 

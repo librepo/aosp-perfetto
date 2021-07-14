@@ -142,7 +142,7 @@ class TraceSorter {
   inline void FinalizeFtraceEventBatch(uint32_t cpu) {
     DCHECK_ftrace_batch_cpu(cpu);
     set_ftrace_batch_cpu_for_DCHECK(kNoBatch);
-    MaybeExtractEvents(GetQueue(cpu + 1));
+    UpdateGlobalTs(GetQueue(cpu + 1));
   }
 
   // Extract all events ignoring the window.
@@ -164,6 +164,13 @@ class TraceSorter {
 
     // Fast path: if, globally, we are within the window size, then just exit.
     if (global_max_ts_ - global_min_ts_ < window_size_ns)
+      return;
+    SortAndExtractEventsBeyondWindow(window_size_ns_);
+  }
+
+  void MaybeExtractEvents() {
+    // Fast path: if, globally, we are within the window size, then just exit.
+    if (global_max_ts_ - global_min_ts_ < window_size_ns_)
       return;
     SortAndExtractEventsBeyondWindow(window_size_ns_);
   }
@@ -232,29 +239,25 @@ class TraceSorter {
     //
     // See b/188392852 for an example of where this condition would be hit in
     // practice.
-    bool is_before_all_events = ttp.timestamp < global_max_ts_;
-    bool is_before_window = global_max_ts_ - ttp.timestamp >= window_size_ns_;
-    if (PERFETTO_UNLIKELY(is_before_all_events && is_before_window)) {
-      MaybePushEvent(0, std::move(ttp));
-      return;
-    }
+    // bool is_before_all_events = ttp.timestamp < global_max_ts_;
+    // bool is_before_window = global_max_ts_ - ttp.timestamp >=
+    // window_size_ns_; if (PERFETTO_UNLIKELY(is_before_all_events &&
+    // is_before_window)) {
+    //  MaybePushEvent(0, std::move(ttp));
+    //  return;
+    // }
 
     // Slow path: append the event to the non-ftrace queue and extract any
     // events if available.
     Queue* queue = GetQueue(0);
     queue->Append(std::move(ttp));
-    MaybeExtractEvents(queue);
+    UpdateGlobalTs(queue);
   }
 
-  inline void MaybeExtractEvents(Queue* queue) {
+  inline void UpdateGlobalTs(Queue* queue) {
     DCHECK_ftrace_batch_cpu(kNoBatch);
     global_max_ts_ = std::max(global_max_ts_, queue->max_ts_);
     global_min_ts_ = std::min(global_min_ts_, queue->min_ts_);
-
-    // Fast path: if, globally, we are within the window size, then just exit.
-    if (global_max_ts_ - global_min_ts_ < window_size_ns_)
-      return;
-    SortAndExtractEventsBeyondWindow(window_size_ns_);
   }
 
   void MaybePushEvent(size_t queue_idx,
