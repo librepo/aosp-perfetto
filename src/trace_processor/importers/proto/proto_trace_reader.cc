@@ -250,7 +250,7 @@ void ProtoTraceReader::ParseTraceConfig(protozero::ConstBytes blob) {
   // window size if it exists.
   if (cfg.sorting_mode == SortingMode::kForceFlushPeriodWindowedSort &&
       flush_period_window_size_ns.has_value()) {
-    context_->sorter->SetWindowSizeNs(flush_period_window_size_ns.value());
+    // context_->sorter->SetWindowSizeNs(flush_period_window_size_ns.value());
     return;
   }
 
@@ -274,7 +274,7 @@ void ProtoTraceReader::ParseTraceConfig(protozero::ConstBytes blob) {
           "events because of inability to sort the events correctly.");
       window_size_ns = static_cast<int64_t>(kDefaultWindowNs);
     }
-    context_->sorter->SetWindowSizeNs(window_size_ns);
+    // context_->sorter->SetWindowSizeNs(window_size_ns);
   }
 }
 
@@ -446,6 +446,9 @@ util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
   if (tse.all_data_sources_started()) {
     context_->metadata_tracker->SetMetadata(
         metadata::all_data_source_started_ns, Variadic::Integer(ts));
+  }
+  if (tse.all_data_sources_flushed()) {
+    context_->sorter->FlushEvents(ts);
   }
   return util::OkStatus();
 }
