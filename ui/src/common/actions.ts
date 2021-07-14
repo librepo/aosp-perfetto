@@ -30,6 +30,7 @@ import {
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
+import {QueryResponse} from './queries';
 import {
   AdbRecordingTarget,
   Area,
@@ -794,6 +795,210 @@ export const StateActions = {
       throw Error('metric selection out of bounds');
     }
     state.metrics.selectedIndex = args.index;
+  },
+
+  addNewPivotTable(state: StateDraft, args: {name: string}): void {
+    const name = args.name.trim();
+    if (name === '') return;
+    const id = name.replace(' ', '-');
+    const pivotTableId = `pivot-table-${id}`;
+    state.pivotTable[pivotTableId] = {
+      id: pivotTableId,
+      name,
+      selectedPivots: [],
+      selectedAggregations: [],
+      isPivot: true,
+    };
+  },
+
+  getPivotTableSelectedColumn(state: StateDraft, args: {pivotTableId: string}):
+      {tableName: string, columnName: string} {
+        const availableColumns = state.pivotTableConfig.availableColumns;
+        const columnCount = state.pivotTableConfig.totalColumnsCount;
+        let columnIdx = state.pivotTable[args.pivotTableId].selectedColumnIndex;
+        if (!availableColumns || !columnCount) {
+          throw Error('No columns available');
+        }
+        if (columnIdx === undefined) {
+          throw Error('No column selected');
+        }
+        let tableName, columnName;
+        // Finds column index relative to its table.
+        for (let i = 0; i < availableColumns.length; ++i) {
+          if (columnIdx >= availableColumns[i].columns.length) {
+            columnIdx -= availableColumns[i].columns.length;
+            continue;
+          }
+          tableName = availableColumns[i].tableName;
+          columnName = availableColumns[i].columns[columnIdx];
+          break;
+        }
+        if (tableName === undefined || columnName === undefined) {
+          throw Error('Pivot table requested column does not exist');
+        }
+        return {tableName, columnName};
+      },
+
+  getPivotTableSelectedAggregation(
+      state: StateDraft, args: {pivotTableId: string}): string {
+    const aggregations = state.pivotTableConfig.availableAggregations;
+    const aggregationIdx =
+        state.pivotTable[args.pivotTableId].selectedAggregationIndex;
+    if (!aggregations) {
+      throw Error('No aggregations available');
+    }
+    if (aggregationIdx === undefined) {
+      throw Error('No aggregation selected');
+    }
+    if (aggregationIdx >= aggregations.length) {
+      throw Error('Pivot table requested aggregation out of bounds');
+    }
+    return aggregations[aggregationIdx];
+  },
+
+  selectedPivotTablePivotIndex(
+      state: StateDraft,
+      args: {pivotTableId: string, tableName: string, columnName: string}):
+      number {
+        const selectedPivots =
+            state.pivotTable[args.pivotTableId].selectedPivots;
+        for (let i = 0; i < selectedPivots.length; ++i) {
+          if (selectedPivots[i].tableName === args.tableName &&
+              selectedPivots[i].columnName === args.columnName) {
+            return i;
+          }
+        }
+        return -1;  // Index not found.
+      },
+
+  selectedPivotTableAggregationIndex(state: StateDraft, args: {
+    pivotTableId: string,
+    aggregation: string,
+    tableName: string,
+    columnName: string
+  }): number {
+    const selectedAggregation =
+        state.pivotTable[args.pivotTableId].selectedAggregations;
+    for (let i = 0; i < selectedAggregation.length; ++i) {
+      if (selectedAggregation[i].aggregation === args.aggregation &&
+          selectedAggregation[i].tableName === args.tableName &&
+          selectedAggregation[i].columnName === args.columnName) {
+        return i;
+      }
+    }
+    return -1;  // Index not found.
+  },
+
+  addRequestedPivotTablePivot(state: StateDraft, args: {pivotTableId: string}):
+      void {
+        const {tableName, columnName} = this.getPivotTableSelectedColumn(
+            state, {pivotTableId: args.pivotTableId});
+        const index = this.selectedPivotTablePivotIndex(
+            state, {pivotTableId: args.pivotTableId, tableName, columnName});
+        if (index === -1) {  // Add column if its not already added.
+          state.pivotTable[args.pivotTableId].selectedPivots.push(
+              {tableName, columnName});
+        }
+      },
+
+  addRequestedPivotTableAggregation(
+      state: StateDraft, args: {pivotTableId: string}): void {
+    const {tableName, columnName} = this.getPivotTableSelectedColumn(
+        state, {pivotTableId: args.pivotTableId});
+    const aggregation = this.getPivotTableSelectedAggregation(
+        state, {pivotTableId: args.pivotTableId});
+    const index = this.selectedPivotTableAggregationIndex(
+        state,
+        {pivotTableId: args.pivotTableId, aggregation, tableName, columnName});
+    if (index === -1) {  // Add column if its not already added.
+      state.pivotTable[args.pivotTableId].selectedAggregations.push(
+          {aggregation, tableName, columnName, order: 'DESC'});
+    }
+  },
+
+  removeRequestedPivotTablePivot(
+      state: StateDraft, args: {pivotTableId: string}): void {
+    const {tableName, columnName} = this.getPivotTableSelectedColumn(
+        state, {pivotTableId: args.pivotTableId});
+    const index = this.selectedPivotTablePivotIndex(
+        state, {pivotTableId: args.pivotTableId, tableName, columnName});
+    if (index !== -1) {  // Remove column if its already added.
+      state.pivotTable[args.pivotTableId].selectedPivots.splice(index, 1);
+    }
+  },
+
+  removeRequestedPivotTableAggregation(
+      state: StateDraft, args: {pivotTableId: string}): void {
+    const {tableName, columnName} = this.getPivotTableSelectedColumn(
+        state, {pivotTableId: args.pivotTableId});
+    const aggregation = this.getPivotTableSelectedAggregation(
+        state, {pivotTableId: args.pivotTableId});
+    const index = this.selectedPivotTableAggregationIndex(
+        state,
+        {pivotTableId: args.pivotTableId, aggregation, tableName, columnName});
+    if (index !== -1) {  // Remove column if its already added.
+      state.pivotTable[args.pivotTableId].selectedAggregations.splice(index, 1);
+    }
+  },
+
+  clearPivotTableColumns(state: StateDraft, args: {pivotTableId: string}):
+      void {
+        state.pivotTable[args.pivotTableId].selectedPivots = [];
+        state.pivotTable[args.pivotTableId].selectedAggregations = [];
+        state.pivotTable[args.pivotTableId].queryResp = undefined;
+      },
+
+  resetPivotTableRequest(state: StateDraft, args: {pivotTableId: string}):
+      void {
+        state.pivotTable[args.pivotTableId].requestedAction = undefined;
+      },
+
+  setPivotTableRequest(
+      state: StateDraft, args: {pivotTableId: string, action: string}): void {
+    state.pivotTable[args.pivotTableId].requestedAction = args.action;
+  },
+
+  setAvailablePivotTableColumns(state: StateDraft, args: {
+    availableColumns: Array<{tableName: string, columns: string[]}>,
+    totalColumnsCount: number
+  }): void {
+    state.pivotTableConfig.availableColumns = args.availableColumns;
+    state.pivotTableConfig.totalColumnsCount = args.totalColumnsCount;
+  },
+
+  setAvailablePivotTableAggregations(
+      state: StateDraft, args: {availableAggregations: string[]}): void {
+    state.pivotTableConfig.availableAggregations = args.availableAggregations;
+  },
+
+  setPivotTableQueryResponse(
+      state: StateDraft, args: {pivotTableId: string, resp: QueryResponse}):
+      void {
+        state.pivotTable[args.pivotTableId].queryResp = args.resp;
+      },
+
+  togglePivotSelection(state: StateDraft, args: {pivotTableId: string}): void {
+    state.pivotTable[args.pivotTableId].isPivot =
+        !state.pivotTable[args.pivotTableId].isPivot;
+  },
+
+  setPivotTableSelectedColumnIndex(
+      state: StateDraft, args: {pivotTableId: string, index: number}): void {
+    if (!state.pivotTableConfig.availableColumns ||
+        !state.pivotTableConfig.totalColumnsCount ||
+        args.index >= state.pivotTableConfig.totalColumnsCount) {
+      throw Error('Column selection out of bounds');
+    }
+    state.pivotTable[args.pivotTableId].selectedColumnIndex = args.index;
+  },
+
+  setPivotTableSelectedAggregationIndex(
+      state: StateDraft, args: {pivotTableId: string, index: number}): void {
+    if (!state.pivotTableConfig.availableAggregations ||
+        args.index >= state.pivotTableConfig.availableAggregations.length) {
+      throw Error('Aggregation selection out of bounds');
+    }
+    state.pivotTable[args.pivotTableId].selectedAggregationIndex = args.index;
   },
 };
 

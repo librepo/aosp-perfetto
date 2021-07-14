@@ -73,6 +73,7 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
   }
   if (down && 'p' === key && e.ctrlKey && globals.isInternalUser) {
     e.preventDefault();
+    globals.dispatch(Actions.addNewPivotTable({name: 'Pivot Table'}));
     globals.frontendLocalState.togglePivotTable();
   }
 }
