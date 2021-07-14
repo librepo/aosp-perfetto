@@ -16,10 +16,12 @@
 
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
+#include <deque>
 #include <string>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
@@ -40,6 +42,7 @@
 #include "src/trace_processor/util/gzip_utils.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/config/data_source_config.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/extension_descriptor.pbzero.h"
@@ -50,6 +53,47 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+namespace {
+
+struct PacketStat {
+  int64_t raw_timestamp = 0;
+  int64_t trace_timestamp = 0;
+  uint32_t timestamp_clock_id = 0;
+  uint32_t field_id = 0;
+  uint32_t seq_id = 0;
+  uint32_t seq_flags = 0;
+
+  enum Flags : uint32_t {
+    SEQ_INCREMENTAL_STATE_CLEARED = 1 << 0,
+    SEQ_NEEDS_INCREMENTAL_STATE = 1 << 1,
+    PREVIOUS_PACKET_DROPPED = 1 << 2,
+    HAS_TRACE_PACKET_DEFAULTS = 1 << 3,
+    HAS_INTERNED_DATA = 1 << 4,
+    HAS_CLOCK_SNAPSHOT = 1 << 5,
+    SEQ_INCREMENTAL_STATE_INVALID = 1 << 6,
+  };
+};
+
+std::deque<PacketStat>& packet_stats() {
+  static std::deque<PacketStat>* instance = new std::deque<PacketStat>();
+  return *instance;
+}
+
+bool HasFrameTimeline(const protos::pbzero::TraceConfig::Decoder& trace_cfg) {
+  for (auto it = trace_cfg.data_sources(); it; ++it) {
+    protos::pbzero::TraceConfig::DataSource::Decoder ds(it->as_bytes());
+    if (!ds.has_config())
+      continue;
+    protos::pbzero::DataSourceConfig::Decoder ds_config(ds.config());
+    const auto& name = ds_config.name();
+    if (!strncmp("android.surfaceflinger.frametimeline", name.data, name.size))
+      return true;
+  }
+  return false;
+}
+
+}  // namespace
 
 ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
     : context_(ctx) {}
@@ -79,10 +123,41 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         "Failed to parse proto packet fully; the trace is probably corrupt.");
   }
 
+  packet_stats().emplace_back();
+  auto& ps = packet_stats().back();
+
+  decoder.Reset();
+  for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
+    auto field_id = fld.id();
+    switch (field_id) {
+      case protos::pbzero::TracePacket::kTimestampFieldNumber:
+      case protos::pbzero::TracePacket::kTimestampClockIdFieldNumber:
+      case protos::pbzero::TracePacket::kTrustedUidFieldNumber:
+      case protos::pbzero::TracePacket::kTrustedPacketSequenceIdFieldNumber:
+      case protos::pbzero::TracePacket::kInternedDataFieldNumber:
+      case protos::pbzero::TracePacket::kSequenceFlagsFieldNumber:
+      case protos::pbzero::TracePacket::kIncrementalStateClearedFieldNumber:
+      case protos::pbzero::TracePacket::kTracePacketDefaultsFieldNumber:
+      case protos::pbzero::TracePacket::kPreviousPacketDroppedFieldNumber:
+        continue;
+      default:
+        if (ps.field_id)
+          PERFETTO_FATAL("oneof violated: %u, %u", ps.field_id, field_id);
+        ps.field_id = field_id;
+    }
+  }
+  decoder.Reset();
+
+  // if (decoder.has_battery() || decoder.has_frame_timeline_event() ||
+  //     decoder.has_process_tree() || decoder.has_power_rails()) {
+  //   return util::OkStatus();  // TODO DNS.
+  // }
+
   // Any compressed packets should have been handled by the tokenizer.
   PERFETTO_CHECK(!decoder.has_compressed_packets());
 
   const uint32_t seq_id = decoder.trusted_packet_sequence_id();
+  ps.seq_id = seq_id;
   auto* state = GetIncrementalStateForPacketSequence(seq_id);
 
   uint32_t sequence_flags = decoder.sequence_flags();
@@ -90,26 +165,31 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.incremental_state_cleared() ||
       sequence_flags &
           protos::pbzero::TracePacket::SEQ_INCREMENTAL_STATE_CLEARED) {
+    ps.seq_flags |= PacketStat::SEQ_INCREMENTAL_STATE_CLEARED;
     HandleIncrementalStateCleared(decoder);
   } else if (decoder.previous_packet_dropped()) {
+    ps.seq_flags |= PacketStat::PREVIOUS_PACKET_DROPPED;
     HandlePreviousPacketDropped(decoder);
   }
 
   // It is important that we parse defaults before parsing other fields such as
   // the timestamp, since the defaults could affect them.
   if (decoder.has_trace_packet_defaults()) {
+    ps.seq_flags |= PacketStat::HAS_TRACE_PACKET_DEFAULTS;
     auto field = decoder.trace_packet_defaults();
     const size_t offset = packet.offset_of(field.data);
     ParseTracePacketDefaults(decoder, packet.slice(offset, field.size));
   }
 
   if (decoder.has_interned_data()) {
+    ps.seq_flags |= PacketStat::HAS_INTERNED_DATA;
     auto field = decoder.interned_data();
     const size_t offset = packet.offset_of(field.data);
     ParseInternedData(decoder, packet.slice(offset, field.size));
   }
 
   if (decoder.has_clock_snapshot()) {
+    ps.seq_flags |= PacketStat::HAS_CLOCK_SNAPSHOT;
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
   }
@@ -126,6 +206,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   if (decoder.sequence_flags() &
       protos::pbzero::TracePacket::SEQ_NEEDS_INCREMENTAL_STATE) {
+    ps.seq_flags |= PacketStat::SEQ_NEEDS_INCREMENTAL_STATE;
     if (!seq_id) {
       return util::ErrStatus(
           "TracePacket specified SEQ_NEEDS_INCREMENTAL_STATE but the "
@@ -134,6 +215,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     }
 
     if (!state->IsIncrementalStateValid()) {
+      ps.seq_flags |= PacketStat::SEQ_INCREMENTAL_STATE_INVALID;
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
       return util::OkStatus();
     }
@@ -160,6 +242,9 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         decoder.has_timestamp_clock_id()
             ? decoder.timestamp_clock_id()
             : (defaults ? defaults->timestamp_clock_id() : 0);
+
+    ps.raw_timestamp = timestamp;
+    ps.timestamp_clock_id = timestamp_clock_id;
 
     if ((decoder.has_chrome_events() || decoder.has_chrome_metadata()) &&
         (!timestamp_clock_id ||
@@ -205,6 +290,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   } else {
     timestamp = std::max(latest_timestamp_, context_->sorter->max_timestamp());
   }
+  ps.trace_timestamp = timestamp;
   latest_timestamp_ = std::max(timestamp, latest_timestamp_);
 
   auto& modules = context_->modules_by_field;
@@ -254,6 +340,18 @@ void ProtoTraceReader::ParseTraceConfig(protozero::ConstBytes blob) {
     return;
   }
 
+  if (HasFrameTimeline(trace_config)) {
+    // TODO(primiano): this is a temporary workaround for b/192694346, where
+    // delayed clock snapshots interfere with surfaceflinger's frametimeline
+    // using CLOCK_MONOTONIC. This should be removed (or made conditional on the
+    // Android build fingerprint) once the on-device recording is fixed.
+    constexpr int64_t kLongerWindowNs =
+        600LL * 1000 * 1000 * 1000;  // 10 minutes.
+    context_->sorter->SetWindowSizeNs(kLongerWindowNs);
+    context_->sorter->SetWindowSizeNs(kLongerWindowNs / 10);  // TODO DNS
+    return;
+  }
+
   // If we end up here, we should use heuristics because either the sorting mode
   // was set as such or we don't have a flush period to force the window size
   // to.
@@ -266,13 +364,13 @@ void ProtoTraceReader::ParseTraceConfig(protozero::ConstBytes blob) {
     if (flush_period_window_size_ns.has_value()) {
       window_size_ns = flush_period_window_size_ns.value();
     } else {
-      constexpr uint64_t kDefaultWindowNs =
-          180 * 1000 * 1000 * 1000ULL;  // 3 minutes.
+      constexpr int64_t kDefaultWindowNs =
+          180LL * 1000 * 1000 * 1000;  // 3 minutes.
       PERFETTO_ELOG(
           "It is strongly recommended to have flush_period_ms set when "
           "write_into_file is turned on. You will likely have many dropped "
           "events because of inability to sort the events correctly.");
-      window_size_ns = static_cast<int64_t>(kDefaultWindowNs);
+      window_size_ns = kDefaultWindowNs;
     }
     context_->sorter->SetWindowSizeNs(window_size_ns);
   }
@@ -362,6 +460,14 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
   for (auto it = evt.clocks(); it; ++it) {
     protos::pbzero::ClockSnapshot::Clock::Decoder clk(*it);
     ClockTracker::ClockId clock_id = clk.clock_id();
+    auto& ps = packet_stats().back();
+
+    if (clock_id == 3 /*MONO*/) {
+      ps.timestamp_clock_id = 3;
+      ps.raw_timestamp = static_cast<int64_t>(clk.timestamp());
+    } else if (clock_id == 6 /*BOOT*/) {
+      ps.trace_timestamp = static_cast<int64_t>(clk.timestamp());
+    }
     if (ClockTracker::IsReservedSeqScopedClockId(clk.clock_id())) {
       if (!seq_id) {
         return util::ErrStatus(
@@ -450,7 +556,37 @@ util::Status ProtoTraceReader::ParseServiceEvent(int64_t ts, ConstBytes blob) {
   return util::OkStatus();
 }
 
-void ProtoTraceReader::NotifyEndOfFile() {}
+void ProtoTraceReader::NotifyEndOfFile() {
+  base::ScopedFstream fd(fopen("/tmp/csv", "w+"));
+  fprintf(*fd,
+          "id,field_id,raw_timestamp,clock_id,trace_timestamp,"
+          "trace_timestamp_nozero,seq_id,flags\n");
+  int id = 0;
+  int64_t timestamp_nonzero = 0;
+  for (const auto& ps : packet_stats()) {
+    char flags[8];
+    char* fl = flags;
+    if (ps.seq_flags & PacketStat::SEQ_INCREMENTAL_STATE_CLEARED)
+      *(fl++) = 'C';
+    if (ps.seq_flags & PacketStat::PREVIOUS_PACKET_DROPPED)
+      *(fl++) = 'X';
+    if (ps.seq_flags & PacketStat::HAS_TRACE_PACKET_DEFAULTS)
+      *(fl++) = 'D';
+    if (ps.seq_flags & PacketStat::HAS_CLOCK_SNAPSHOT)
+      *(fl++) = 'S';
+    if (ps.seq_flags & PacketStat::SEQ_INCREMENTAL_STATE_INVALID)
+      *(fl++) = 'N';
+    if (ps.seq_flags & PacketStat::HAS_INTERNED_DATA)
+      *(fl++) = 'I';
+    *(fl++) = '\0';
+
+    timestamp_nonzero =
+        ps.trace_timestamp ? ps.trace_timestamp : timestamp_nonzero;
+    fprintf(*fd, "%d,%u,%lld,%d,%lld,%lld,%u,\"%s\"\n", id++, ps.field_id,
+            ps.raw_timestamp, ps.timestamp_clock_id, ps.trace_timestamp,
+            timestamp_nonzero, ps.seq_id, flags);
+  }
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto
