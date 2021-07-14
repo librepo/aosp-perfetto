@@ -71,21 +71,21 @@ class TraceSorter {
                               PacketSequenceState* state,
                               TraceBlobView packet) {
     DCHECK_ftrace_batch_cpu(kNoBatch);
-    AppendNonFtraceAndMaybeExtractEvents(
-        TimestampedTracePiece(timestamp, packet_idx_++, std::move(packet),
-                              state->current_generation()));
+    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
+                                               std::move(packet),
+                                               state->current_generation()));
   }
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
     DCHECK_ftrace_batch_cpu(kNoBatch);
-    AppendNonFtraceAndMaybeExtractEvents(
+    AppendNonFtraceEvent(
         TimestampedTracePiece(timestamp, packet_idx_++, std::move(json_value)));
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 std::unique_ptr<FuchsiaRecord> record) {
     DCHECK_ftrace_batch_cpu(kNoBatch);
-    AppendNonFtraceAndMaybeExtractEvents(
+    AppendNonFtraceEvent(
         TimestampedTracePiece(timestamp, packet_idx_++, std::move(record)));
   }
 
@@ -93,13 +93,13 @@ class TraceSorter {
     DCHECK_ftrace_batch_cpu(kNoBatch);
 
     int64_t timestamp = systrace_line->ts;
-    AppendNonFtraceAndMaybeExtractEvents(TimestampedTracePiece(
-        timestamp, packet_idx_++, std::move(systrace_line)));
+    AppendNonFtraceEvent(TimestampedTracePiece(timestamp, packet_idx_++,
+                                               std::move(systrace_line)));
   }
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    std::unique_ptr<TrackEventData> data) {
-    AppendNonFtraceAndMaybeExtractEvents(
+    AppendNonFtraceEvent(
         TimestampedTracePiece(timestamp, packet_idx_++, std::move(data)));
   }
 
@@ -142,7 +142,7 @@ class TraceSorter {
   inline void FinalizeFtraceEventBatch(uint32_t cpu) {
     DCHECK_ftrace_batch_cpu(cpu);
     set_ftrace_batch_cpu_for_DCHECK(kNoBatch);
-    MaybeExtractEvents(GetQueue(cpu + 1));
+    UpdateGlobalTs(GetQueue(cpu + 1));
   }
 
   // Extract all events ignoring the window.
@@ -162,8 +162,12 @@ class TraceSorter {
     PERFETTO_DLOG("Setting window size to be %" PRId64 " ns", window_size_ns);
     window_size_ns_ = window_size_ns;
 
+    MaybeExtractEvents();
+  }
+
+  void MaybeExtractEvents() {
     // Fast path: if, globally, we are within the window size, then just exit.
-    if (global_max_ts_ - global_min_ts_ < window_size_ns)
+    if (global_max_ts_ - global_min_ts_ < window_size_ns_)
       return;
     SortAndExtractEventsBeyondWindow(window_size_ns_);
   }
@@ -220,7 +224,7 @@ class TraceSorter {
     return &queues_[index];
   }
 
-  inline void AppendNonFtraceAndMaybeExtractEvents(TimestampedTracePiece ttp) {
+  inline void AppendNonFtraceEvent(TimestampedTracePiece ttp) {
     // Fast path: if this event is before all other events in the sorter and
     // happened more than the window size in the past, just push the event to
     // the next stage. This saves all the sorting logic which would simply move
@@ -232,29 +236,25 @@ class TraceSorter {
     //
     // See b/188392852 for an example of where this condition would be hit in
     // practice.
-    bool is_before_all_events = ttp.timestamp < global_max_ts_;
-    bool is_before_window = global_max_ts_ - ttp.timestamp >= window_size_ns_;
-    if (PERFETTO_UNLIKELY(is_before_all_events && is_before_window)) {
-      MaybePushEvent(0, std::move(ttp));
-      return;
-    }
+    // bool is_before_all_events = ttp.timestamp < global_max_ts_;
+    // bool is_before_window = global_max_ts_ - ttp.timestamp >=
+    // window_size_ns_; if (PERFETTO_UNLIKELY(is_before_all_events &&
+    // is_before_window)) {
+    //  MaybePushEvent(0, std::move(ttp));
+    //  return;
+    // }
 
     // Slow path: append the event to the non-ftrace queue and extract any
     // events if available.
     Queue* queue = GetQueue(0);
     queue->Append(std::move(ttp));
-    MaybeExtractEvents(queue);
+    UpdateGlobalTs(queue);
   }
 
-  inline void MaybeExtractEvents(Queue* queue) {
+  inline void UpdateGlobalTs(Queue* queue) {
     DCHECK_ftrace_batch_cpu(kNoBatch);
     global_max_ts_ = std::max(global_max_ts_, queue->max_ts_);
     global_min_ts_ = std::min(global_min_ts_, queue->min_ts_);
-
-    // Fast path: if, globally, we are within the window size, then just exit.
-    if (global_max_ts_ - global_min_ts_ < window_size_ns_)
-      return;
-    SortAndExtractEventsBeyondWindow(window_size_ns_);
   }
 
   void MaybePushEvent(size_t queue_idx,
