@@ -286,11 +286,13 @@ export class DetailsPanel implements m.ClassComponent {
     }
 
     if (globals.frontendLocalState.showPivotTable) {
-      detailsPanels.push({
-        key: 'pivot_table',
-        name: 'Pivot Table',
-        vnode: m(PivotTable, {key: 'query', queryId: 'pivot-table-query'})
-      });
+      for (const pivotTableId of Object.keys(globals.state.pivotTable)) {
+        detailsPanels.push({
+          key: pivotTableId,
+          name: globals.state.pivotTable[pivotTableId].name,
+          vnode: m(PivotTable, {key: 'pivot-table', pivotTableId})
+        });
+      }
     }
 
     if (globals.connectedFlows.length > 0) {
