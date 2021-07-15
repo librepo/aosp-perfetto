@@ -1,0 +1,532 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040f0f87_e95f21b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Nothing major I think about the design, but a couple comments to streamline the public actions interface into something more minimum I think.",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72654fce_19423f93",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Same here this doesn\u0027t appear to be used outside of actions.ts so it shouldn\u0027t be exported, instead declare it as just a regular function at the top and use it inside as needed.",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 8
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b1fc71_6e53a4bd",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "This should be a non-exported function at the top of the file. I believe its only used as a helper to other functions and not part of the public API right?",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34748303_eff013e7",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "These should be moved outside of the exported functions.",
+      "range": {
+        "startLine": 859,
+        "startChar": 0,
+        "endLine": 890,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f1dbeb_68a7f530",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "I think we can collapse this into a single action.\n\naddRequestPivotTableColumn(pivotTableId, isPivot) {\n  tableName, columnName\n  column \u003d {pivotTableId, tablename, columnName};\n  if (!isPivot) {\n    column.aggregation \u003d \u0027\u0027\n    column.order \u003d \u0027\u0027\n  }\n  index \u003d Index(column);\n  if (index !\u003d\u003d -1)\n    return;\n  }\n  if (isPivot) {\n    pushPivot\n  } else {\n    pushAgg\n  }\n}",
+      "range": {
+        "startLine": 892,
+        "startChar": 2,
+        "endLine": 917,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1667be97_ab300022",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Add and remove are effectively the same operation, we could simplify them to a single function where we just toogle the column.\n\nIf if index \u003d\u003d\u003d 1 we add if index !\u003d\u003d -1 we remove\n\n\nDoes this make sense? also cuts down on repeated code and amount of actions publicly declared.",
+      "range": {
+        "startLine": 892,
+        "startChar": 0,
+        "endLine": 942,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b98d79_c8d22cd1",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Could clear and reset be the same? If not why not?",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 8
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8770bace_ebf48143",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "I think we can merge these two functions together, we call them one after the other in the controller. \n\nSetAvailablePivotColumns(columns, aggregations)\n\nIsn\u0027t totalColumnsCount just availableColumns.length?",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8038a99_25afca71",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "This rename is used repeated above perhaps a helpful function could improve readability?\n\nGetPivotAlias(this.selectedPivots[i]) -\u003e ${this.selectedPivot[i].tableName}_${this.selectedPivots[i].columnName)\u0027\n\nWhich could then be used in the functions below as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2bfe44d_d993f4d4",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Same here, perhaps with an optional int to append when partitioning?",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b652241_0efe5329",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "See below but I think we can append the pivotCols and AggCols and then join just once and get rid of this if check.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5691e4f5_4e42edb6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "nit: I think this would be more readable with a extra line between this if statement and aggQuery, and might also look better with the if indented sinces its a rather long line. Definitely the first, your call on the second.\n\nif (this....)\n  return\n  \nlet aggQuery \u003d \u0027...\u0027;",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66971bd4_c63509d9",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "New line to give visual separation between the for loops for readability.",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7159916a_5f3a3df5",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "I think we can collapse this:\n\nfor each aggregation:\n  aggColPrefix \u003d \u0027$agg[i]$tablename$column \u0027;\n  aggColSufix \u003d \u0027AS \u0027 + GetAggregationAlia([i]);\n  if (this.selectedPivots.length \u003d\u003d 0) {\n    aggCols.push(aggColPrefix + aggColSuffix);\n    continue;\n  }\n  for each pivot\n    aggCols.push(aggColPrefix + selectedPivots.slice(0, j+1) + aggColSufix + ${j+1};\n  \n  \nThis should be more readable.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37164c2a_1cdd9b23",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "We could remove this I think by doing.\n\naggQuery +\u003d pivotCols.append(aggCols).join(\u0027,\\n\u0027)\n\nright?",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f4a7c1_f3e580b4",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Same here at least a new line, probably between this if and the code below, but perhaps a indent as well, definitely the first your call on the second.\n\nif ()\n  return \u0027\u0027\n  \nthis.selected",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f660e9a7_f4bd5207",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Looking at this we do this pivot column generation repeatedly. Perhaps a helper function that just returns pivotCols (using GetPivotColAlias())",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fbc1f1_29ae71c3",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "If we add the GetAggregationAlia(selectedAggregations[i], j) or GetAggregationAlia(selectedAggregations[i], null)\n\nWe can replace this with.\n\nfor each aggregation\n  if (pivots \u003d\u003d 0) {\n    aggCols.push(GetAggregationAlia(selectedAggregations[i], null))\n    continue;\n  }\n  for each pivot\n    aggCols.push(GetAggregationAlia(selectedAggregations[i], j));",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "358509c5_3f5e9407",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "One of these should be ASC",
+      "range": {
+        "startLine": 84,
+        "startChar": 72,
+        "endLine": 84,
+        "endChar": 76
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c05d13_5bdc0fab",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "How do you feel about a\n\nADD/REMOVE button that just does the right thing? (this goes along with my comment that we can simply by combining these actions together).\n\nWe could still combine those functions if we don\u0027t show it as a separate two, but then we would likely want to pass a boolean to determine if its an add or remove.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff19880_2afa77a9",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Why only the first 10000 performance issues? How will users get the rest of it if they need it?\n\nWe\u0027ll have to implement paging no?",
+      "range": {
+        "startLine": 135,
+        "startChar": 41,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1530783d_b97942ab",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Should we only show the ctrl-P pivot table here? Since its the only one controlled by showPivotTable.\n\nIn future if more pivot tables are added we might want to show them only based on other criteria like area selection makes the slices pivot table appear.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f18a368_f42bd37c",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "Should this be part of togglePivotTable?\n\nShould we only trigger this if it doesn\u0027t already exist?",
+      "range": {
+        "startLine": 75,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2481a4_43fda41a",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T12:44:43Z",
+      "side": 1,
+      "message": "As we grow this we might want to break these into functions.\n\nSomething like\n\n m(\u0027div\u0027, [] + ColumnPicker() + Buttons());\n \n Food for thought but right on the cusp of needing it (once we add one more feature like perhaps the listing which columns are selected on a separate row).",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 168,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
