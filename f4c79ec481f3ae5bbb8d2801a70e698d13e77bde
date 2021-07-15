@@ -16,6 +16,41 @@
       "message": "Hmm \n1. what happens if somebody has installed an older perfetto pip package?\n2. what happens in colab?\n3. Do we have any other user I am not thinking about?\n\nMaybe 1-3 are fine already?",
       "revId": "f4c79ec481f3ae5bbb8d2801a70e698d13e77bde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3db9ac6_523c212d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-15T13:53:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f4c79ec481f3ae5bbb8d2801a70e698d13e77bde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da41c4b_ad4403ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-15T13:53:49Z",
+      "side": 1,
+      "message": "The Python API always used the new /query endpoint so I think there should be no effect on anything related to it.\n\nThe only situation this would break is if someone tried to use a new version of trace processor with an old version of the UI but I feel like they\u0027re asking for trouble at that point :D",
+      "parentUuid": "7f825fea_00e3b774",
+      "revId": "f4c79ec481f3ae5bbb8d2801a70e698d13e77bde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
