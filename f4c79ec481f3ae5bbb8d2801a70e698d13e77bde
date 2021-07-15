@@ -51,6 +51,23 @@
       "parentUuid": "7f825fea_00e3b774",
       "revId": "f4c79ec481f3ae5bbb8d2801a70e698d13e77bde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a4135f_ee8620bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-15T13:59:40Z",
+      "side": 1,
+      "message": "LGTM then. Can you plz add a line in the CHANGELOG though?",
+      "revId": "f4c79ec481f3ae5bbb8d2801a70e698d13e77bde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
