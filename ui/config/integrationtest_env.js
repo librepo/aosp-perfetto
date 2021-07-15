@@ -37,7 +37,7 @@ module.exports = class IntegrationtestEnvironment extends NodeEnvironment {
         '--disable-gpu',
         '--no-sandbox',  // Disable sandbox to run in Docker.
         '--disable-setuid-sandbox',
-        '--font-render-hinting=none',
+        '--font-render-hinting=medium',
         '--enable-benchmarking',  // Disable finch and other sources of non
                                   // determinism.
       ],
