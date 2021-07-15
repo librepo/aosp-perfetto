@@ -172,7 +172,9 @@ export class ChromeSliceTrack extends Track<Config, Data> {
       const displayText = cropText(title, charWidth, rect.width);
       const rectXCenter = rect.left + rect.width / 2;
       ctx.textBaseline = "middle";
-      ctx.fillText(displayText, rectXCenter, rect.top + SLICE_HEIGHT / 2);
+      // Round to 2 to avoid sub-pixel font rendering issues.
+      const y = (rect.top + SLICE_HEIGHT / 2) & ~1;
+      ctx.fillText(displayText, rectXCenter, y);
     }
     drawRectOnSelected();
   }
