@@ -462,6 +462,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4db708a_51cc8359",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-15T14:21:08Z",
+      "side": 1,
+      "message": "Lets move MAX_ROWS from queryController into QueryResponse and export that constant (renaming it perhaps MAX_DISPLAY_ROWS).\n\nTHen we can use the same constant here and in queryController.",
+      "parentUuid": "1ff19880_2afa77a9",
+      "range": {
+        "startLine": 135,
+        "startChar": 41,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1530783d_b97942ab",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 5
