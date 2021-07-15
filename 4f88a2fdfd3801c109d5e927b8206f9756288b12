@@ -16,6 +16,23 @@
       "message": "Please take a look. Thanks.",
       "revId": "4f88a2fdfd3801c109d5e927b8206f9756288b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281129c4_48823b43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-15T09:44:23Z",
+      "side": 1,
+      "message": "Ignore the CI failure, there\u0027s some UI flake I am looking into right now",
+      "revId": "4f88a2fdfd3801c109d5e927b8206f9756288b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
