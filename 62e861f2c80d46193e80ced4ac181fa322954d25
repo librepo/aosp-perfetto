@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613eb106_caaf9c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-16T15:48:11Z",
+      "side": 1,
+      "message": "Not urgent, PTAL. Prep for solving the timestamp ordering issue, and something I wanted to do regardless.\n\nChanges were mechanical, tested ad-hoc with a couple of local traces.",
+      "revId": "62e861f2c80d46193e80ced4ac181fa322954d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
