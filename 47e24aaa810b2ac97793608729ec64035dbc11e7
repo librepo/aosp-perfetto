@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f19a03_57789870",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72654fce_19423f93",
+      "range": {
+        "startLine": 814,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 8
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97b1fc71_6e53a4bd",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "This should be a non-exported function at the top of the file. I believe its only used as a helper to other functions and not part of the public API right?",
+      "range": {
+        "startLine": 842,
+        "startChar": 0,
+        "endLine": 857,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63946aa6_9f284b62",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b1fc71_6e53a4bd",
       "range": {
         "startLine": 842,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8868ea00_afd0e385",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34748303_eff013e7",
+      "range": {
+        "startLine": 859,
+        "startChar": 0,
+        "endLine": 890,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f1dbeb_68a7f530",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "I think we can collapse this into a single action.\n\naddRequestPivotTableColumn(pivotTableId, isPivot) {\n  tableName, columnName\n  column \u003d {pivotTableId, tablename, columnName};\n  if (!isPivot) {\n    column.aggregation \u003d \u0027\u0027\n    column.order \u003d \u0027\u0027\n  }\n  index \u003d Index(column);\n  if (index !\u003d\u003d -1)\n    return;\n  }\n  if (isPivot) {\n    pushPivot\n  } else {\n    pushAgg\n  }\n}",
+      "range": {
+        "startLine": 892,
+        "startChar": 2,
+        "endLine": 917,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afb9ddf_dafd4292",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f1dbeb_68a7f530",
       "range": {
         "startLine": 892,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b141ee98_924075ad",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1667be97_ab300022",
+      "range": {
+        "startLine": 892,
+        "startChar": 0,
+        "endLine": 942,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17b98d79_c8d22cd1",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "Could clear and reset be the same? If not why not?",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 8
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88272e3_52b425d7",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Clear is used when we want to remove all entries from the table and the table itself, reset is called after each operation (add, remove, update, clear) to stop the controller from performing the same request multiple times. When we call reset we don\u0027t necessarily want to empty table unless we explicitly want to clear it.",
+      "parentUuid": "17b98d79_c8d22cd1",
       "range": {
         "startLine": 943,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367fd83f_d4950945",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8770bace_ebf48143",
+      "range": {
+        "startLine": 961,
+        "startChar": 0,
+        "endLine": 972,
+        "endChar": 4
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8038a99_25afca71",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "This rename is used repeated above perhaps a helpful function could improve readability?\n\nGetPivotAlias(this.selectedPivots[i]) -\u003e ${this.selectedPivot[i].tableName}_${this.selectedPivots[i].columnName)\u0027\n\nWhich could then be used in the functions below as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b07512e_62efde9e",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8038a99_25afca71",
       "range": {
         "startLine": 36,
         "startChar": 48,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f9ee00_8df537c3",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bfe44d_d993f4d4",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b652241_0efe5329",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "See below but I think we can append the pivotCols and AggCols and then join just once and get rid of this if check.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca02329c_3f35dce2",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b652241_0efe5329",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -265,6 +505,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df32e65_9b6ebcb4",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5691e4f5_4e42edb6",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66971bd4_c63509d9",
@@ -282,6 +540,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c0a11e8_53dcce94",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66971bd4_c63509d9",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7159916a_5f3a3df5",
@@ -295,6 +571,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "I think we can collapse this:\n\nfor each aggregation:\n  aggColPrefix \u003d \u0027$agg[i]$tablename$column \u0027;\n  aggColSufix \u003d \u0027AS \u0027 + GetAggregationAlia([i]);\n  if (this.selectedPivots.length \u003d\u003d 0) {\n    aggCols.push(aggColPrefix + aggColSuffix);\n    continue;\n  }\n  for each pivot\n    aggCols.push(aggColPrefix + selectedPivots.slice(0, j+1) + aggColSufix + ${j+1};\n  \n  \nThis should be more readable.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25e2d5b_de076566",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7159916a_5f3a3df5",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -328,6 +628,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2682f08a_10647e74",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37164c2a_1cdd9b23",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25f4a7c1_f3e580b4",
@@ -345,6 +669,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8fc4ef_29ed94a1",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25f4a7c1_f3e580b4",
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f660e9a7_f4bd5207",
@@ -358,6 +700,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "Looking at this we do this pivot column generation repeatedly. Perhaps a helper function that just returns pivotCols (using GetPivotColAlias())",
+      "range": {
+        "startLine": 109,
+        "startChar": 3,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5598687_22f1212d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f660e9a7_f4bd5207",
       "range": {
         "startLine": 109,
         "startChar": 3,
@@ -391,6 +757,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0d3ab5_3d3ec868",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3fbc1f1_29ae71c3",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358509c5_3f5e9407",
@@ -414,6 +804,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d8bf4b_33381e23",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "358509c5_3f5e9407",
+      "range": {
+        "startLine": 84,
+        "startChar": 72,
+        "endLine": 84,
+        "endChar": 76
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2c05d13_5bdc0fab",
@@ -427,6 +841,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "How do you feel about a\n\nADD/REMOVE button that just does the right thing? (this goes along with my comment that we can simply by combining these actions together).\n\nWe could still combine those functions if we don\u0027t show it as a separate two, but then we would likely want to pass a boolean to determine if its an add or remove.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 14
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6f97b4_942edeaf",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2c05d13_5bdc0fab",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -484,6 +922,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061bc130_f0f1ba92",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff19880_2afa77a9",
+      "range": {
+        "startLine": 135,
+        "startChar": 41,
+        "endLine": 135,
+        "endChar": 46
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1530783d_b97942ab",
@@ -507,6 +969,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfd2d05_07902541",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1530783d_b97942ab",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 7
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f18a368_f42bd37c",
@@ -520,6 +1006,30 @@
       "writtenOn": "2021-07-15T12:44:43Z",
       "side": 1,
       "message": "Should this be part of togglePivotTable?\n\nShould we only trigger this if it doesn\u0027t already exist?",
+      "range": {
+        "startLine": 75,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec727891_e6910f31",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-16T02:01:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f18a368_f42bd37c",
       "range": {
         "startLine": 75,
         "startChar": 23,
