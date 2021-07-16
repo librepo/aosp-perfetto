@@ -16,6 +16,52 @@
       "message": "ptal, thanks!",
       "revId": "d01bdfb76c16e42081c69f7244730783230db642",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52716ecb_ba442823",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-16T10:58:51Z",
+      "side": 1,
+      "message": "to be honest here you don\u0027t need to pass a spec at all, unless you want the type checking.\nThe only thing that the spec gives you at this level is checking that the cells are actually of type string / number (and null/non-null). Do you want this though?\nit seems below you want to aggregate based on the type anyways, so maybe this checking is just overkill here.\n\nIf you don\u0027t care about the type checking, just past {} to iter. You can still use get() (The columns show up anyays).\n\nUp to you. Just maybe the type checking here adds more problems than what it solves, given we don\u0027t have good expectations anyways.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "d01bdfb76c16e42081c69f7244730783230db642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54699226_6a472758",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-16T10:58:51Z",
+      "side": 1,
+      "message": "interesting, I remember checking this for you on the tables. \"state\" seems defined as non-optional. Where does the null come from here? is it because of the join?",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "d01bdfb76c16e42081c69f7244730783230db642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
