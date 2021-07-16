@@ -16,6 +16,23 @@
       "message": "Hello Eric,\n\nCould you please take a look?\n\nI recorded a 15 second Gmail trace with the typical configuration for this metric and ran the trace processor with local changes (and modifications to fetch the power profile and print the results).\n\nRuntime before:\n\nreal\t4m11.063s\nuser\t4m9.846s\nsys\t0m0.482s\n\nRuntime after:\n\nreal\t0m5.948s\nuser\t0m4.856s\nsys\t0m0.491s\n\nThanks!",
       "revId": "055ff40572312abdf1afcf5d20a8b22a9070a08c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678b1b06_2456a8d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2021-07-16T16:59:26Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "055ff40572312abdf1afcf5d20a8b22a9070a08c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
