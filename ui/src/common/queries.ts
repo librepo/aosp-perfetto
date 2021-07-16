@@ -14,6 +14,8 @@
 
 import {Row} from './protos';
 
+export const MAX_DISPLAY_ROWS = 10000;
+
 export interface QueryResponse {
   id: string;
   query: string;

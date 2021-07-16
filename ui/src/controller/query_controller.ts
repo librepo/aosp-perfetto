@@ -16,12 +16,10 @@ import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
 import {Row} from '../common/protos';
-import {QueryResponse} from '../common/queries';
+import {MAX_DISPLAY_ROWS, QueryResponse} from '../common/queries';
 
 import {Controller} from './controller';
 import {globals} from './globals';
-
-const MAX_ROWS = 10000;
 
 export interface QueryControllerArgs {
   queryId: string;
@@ -84,7 +82,7 @@ export class QueryController extends Controller<'init'|'querying'> {
         row[colName] = value === null ? 'NULL' : value;
       }
       rows.push(row);
-      if (++numRows >= MAX_ROWS) break;
+      if (++numRows >= MAX_DISPLAY_ROWS) break;
     }
 
     const result: QueryResponse = {
