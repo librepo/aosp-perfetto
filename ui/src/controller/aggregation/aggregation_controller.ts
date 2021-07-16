@@ -29,6 +29,10 @@ export interface AggregationControllerArgs {
   kind: string;
 }
 
+function isStringColumn(column: Column): boolean {
+  return column.kind === 'STRING' || column.kind === 'STATE';
+}
+
 export abstract class AggregationController extends Controller<'main'> {
   readonly kind: string;
   private previousArea?: Area;
@@ -137,7 +141,7 @@ export abstract class AggregationController extends Controller<'main'> {
 
     const spec: {[k: string]: string|number|null} = {};
     for (const column of columns) {
-      if (column.kind === 'STRING') {
+      if (isStringColumn(column)) {
         spec[column.columnId] = STR_NULL;
       } else {
         spec[column.columnId] = NUM_NULL;
@@ -149,7 +153,7 @@ export abstract class AggregationController extends Controller<'main'> {
       for (const column of data.columns) {
         const item = it.get(column.columnId);
         if (item === null) {
-          column.data[i] = column.kind === 'STRING' ? internString('NULL') : 0;
+          column.data[i] = isStringColumn(column) ? internString('NULL') : 0;
         } else if (typeof item === 'string') {
           column.data[i] = internString(item);
         } else {
