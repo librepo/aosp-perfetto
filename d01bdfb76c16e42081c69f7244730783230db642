@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7a2e29_64a64a04",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-16T11:25:59Z",
+      "side": 1,
+      "message": "good point, thanks!",
+      "parentUuid": "52716ecb_ba442823",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "d01bdfb76c16e42081c69f7244730783230db642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54699226_6a472758",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-16T10:58:51Z",
       "side": 1,
       "message": "interesting, I remember checking this for you on the tables. \"state\" seems defined as non-optional. Where does the null come from here? is it because of the join?",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "d01bdfb76c16e42081c69f7244730783230db642",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d638bb_d7584a83",
+        "filename": "ui/src/controller/aggregation/thread_aggregation_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-16T11:25:59Z",
+      "side": 1,
+      "message": "I think the join should have been okay (since it\u0027s not a left/right join). I just checked the trace and it looks like the column can have nulls in spite of the docs. Filed b/193872361 for this.",
+      "parentUuid": "54699226_6a472758",
       "range": {
         "startLine": 87,
         "startChar": 13,
