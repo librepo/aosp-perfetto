@@ -24,48 +24,34 @@ BASH_FALLBACK = """ "
 exec python3 - "$@" <<'#'EOF
 #"""
 
-import hashlib
 import os
 import sys
 import subprocess
 import tempfile
 import platform
 
-
-TRACE_TO_TEXT_SHAS = {
-    'linux': '150d8e65b8173c317642abfc44f3861832fbcd4e',
-    'mac': '818143f3283559a89c311e7e506d0099d1f6408c',
-}
+TRACE_TO_TEXT_TAG_OR_SHA = '97facadd961825cf2b6eb12398e0908a102d0c4a'
 TRACE_TO_TEXT_PATH = tempfile.gettempdir()
-TRACE_TO_TEXT_BASE_URL = ('https://storage.googleapis.com/perfetto/')
+TRACE_TO_TEXT_BASE_URL = 'https://storage.googleapis.com/perfetto-luci-artifacts/'
 
 
 def DownloadURL(url, out_file):
   subprocess.check_call(['curl', '-L', '-#', '-o', out_file, url])
 
 
-def check_hash(file_name, sha_value):
-  with open(file_name, 'rb') as fd:
-    file_hash = hashlib.sha1(fd.read()).hexdigest()
-    return file_hash == sha_value
-
-
 def load_trace_to_text(platform):
-  sha_value = TRACE_TO_TEXT_SHAS[platform]
-  file_name = 'trace_to_text-' + platform + '-' + sha_value
-  local_file = os.path.join(TRACE_TO_TEXT_PATH, file_name)
+  extension = '.exe' if platform.startswith('windows') else ''
+  local_file_name = 'trace_to_text-' + TRACE_TO_TEXT_TAG_OR_SHA + extension
+  local_file = os.path.join(TRACE_TO_TEXT_PATH, local_file_name)
 
   if os.path.exists(local_file):
-    if not check_hash(local_file, sha_value):
-      os.remove(local_file)
-    else:
-      return local_file
+    return local_file
 
-  url = TRACE_TO_TEXT_BASE_URL + file_name
+  remote_file_name = 'trace_to_text' + extension
+  remote_path = TRACE_TO_TEXT_TAG_OR_SHA + '/' + platform + '/' + remote_file_name
+
+  url = TRACE_TO_TEXT_BASE_URL + remote_path
   DownloadURL(url, local_file)
-  if not check_hash(local_file, sha_value):
-    os.remove(local_file)
-    raise ValueError("Invalid signature.")
   os.chmod(local_file, 0o755)
   return local_file
 
@@ -73,17 +59,23 @@ def load_trace_to_text(platform):
 def main(argv):
   os_name = None
   if sys.platform.startswith('linux'):
-    os_name = 'linux'
+    os_name = 'linux-amd64'
   elif sys.platform.startswith('darwin'):
-    os_name = 'mac'
+    os_name = 'mac-amd64'
+  elif sys.platform.startswith('win'):
+    os_name = 'windows-amd64'
   else:
     print("Invalid platform: {}".format(sys.platform))
     return 1
 
   arch = platform.machine()
   if arch not in ['x86_64', 'amd64']:
-    print("Prebuilts are only available for x86_64 (found '{}' instead).".format(arch))
-    print("Follow https://perfetto.dev/docs/contributing/build-instructions to build locally.")
+    print(
+        "Prebuilts are only available for x86_64 (found '{}' instead).".format(
+            arch))
+    print(
+        "Follow https://perfetto.dev/docs/contributing/build-instructions to build locally."
+    )
     return 1
 
   trace_to_text_binary = load_trace_to_text(os_name)
