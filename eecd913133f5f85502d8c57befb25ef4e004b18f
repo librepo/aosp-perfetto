@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8364b9f6_f31344d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-19T23:23:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "eecd913133f5f85502d8c57befb25ef4e004b18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc5bcc79_615d4ab9",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-19T22:34:50Z",
       "side": 1,
       "message": "just checking, is this intended (I think it is, I suppose it\u0027s the host type, right?)",
+      "range": {
+        "startLine": 106,
+        "startChar": 55,
+        "endLine": 106,
+        "endChar": 60
+      },
+      "revId": "eecd913133f5f85502d8c57befb25ef4e004b18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a387096_5580de23",
+        "filename": "infra/luci/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-19T23:23:47Z",
+      "side": 1,
+      "message": "Correct. This is used to pick the VM the builder will use.",
+      "parentUuid": "fc5bcc79_615d4ab9",
       "range": {
         "startLine": 106,
         "startChar": 55,
@@ -75,6 +116,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d029a84_b35df4a6",
+        "filename": "infra/luci/recipes/perfetto.expected/unofficial.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-19T23:23:47Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "36c17095_2390ea82",
+      "revId": "eecd913133f5f85502d8c57befb25ef4e004b18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6a32b2_52dcc0ca",
@@ -88,6 +147,30 @@
       "writtenOn": "2021-07-19T22:34:50Z",
       "side": 1,
       "message": "is this intended? (the \"unofficial\"",
+      "range": {
+        "startLine": 172,
+        "startChar": 19,
+        "endLine": 172,
+        "endChar": 29
+      },
+      "revId": "eecd913133f5f85502d8c57befb25ef4e004b18f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0c5199_1c120985",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-19T23:23:47Z",
+      "side": 1,
+      "message": "This is a test to handle the case of building on non-LUCI builder (needed so LUCI stops complaining about test coverage).",
+      "parentUuid": "2d6a32b2_52dcc0ca",
       "range": {
         "startLine": 172,
         "startChar": 19,
