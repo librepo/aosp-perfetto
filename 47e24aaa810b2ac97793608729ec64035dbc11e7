@@ -300,6 +300,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a5de3a_7fa5a022",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "If reset is just to prevent doing the same request could we just do it directly? or is the state object only allowed to be modified through actions? and we can\u0027t touch it directly?",
+      "parentUuid": "e88272e3_52b425d7",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 954,
+        "endChar": 8
+      },
+      "revId": "47e24aaa810b2ac97793608729ec64035dbc11e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8770bace_ebf48143",

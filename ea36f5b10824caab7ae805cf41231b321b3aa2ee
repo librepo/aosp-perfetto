@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeb0516_ce20273c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "Aren\u0027t these functions just \n\n.findIndex((element) -\u003e element.aggregation \u003d args.aggregation ...);\n\n?\n\nI added a suggestion to replace these functions below. Let me know what you think.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 1
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d1fba6_5c8f3db8",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "I think we can make this share more code, and thus improve readability.\n\nvar storage;\nvar object; \nif (isPivot) {\n  storage \u003d state.pivotTable[args.pivotTableId].selectedPivots;\n  object \u003d {tableName, columnName};\n} else {\n  storage \u003d state.pivotTable[args.pivotTableId].selectedAggregations;\n  const aggregation \u003d getPivotTableSelectedAggregation(\n      state, {pivotTableId: args.pivotTableId});\n  object \u003d {aggregation, tableName, columnName, order: \u0027DESC\u0027};\n}\nconst index \u003d storage.findIndex(\n    (element) \u003d\u003e\n        element.tableName \u003d object.tableName \u0026\u0026\n        ... \u0026\u0026\n        (object.hasOwnProperty(\u0027aggregation\u0027) ?\n            object.aggregation \u003d\u003d element.aggregation : true));\nif (index \u003d\u003d -1) {\n  storage.push(object);\n} else {\n  storage.splice(index, 1);\n}",
+      "range": {
+        "startLine": 897,
+        "startChar": 3,
+        "endLine": 922,
+        "endChar": 5
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e9cf8c_e8ad1801",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "nit: add a \u0027continue\u0027 and remove the else to remove a level of indentation.\n\nI.E.\nif () {\n  aggCols.push();\n  continue;\n}\nfor () {\n  aggCols.push();\n}",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 14
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba511bb4_80d18eda",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "Flip this and use \u0027continue\u0027 to reduce indentation.\n\nI.E.\n\nif (!pivots) {\n  aggCols.push();\n  continue;\n}\nfor (pivot) {\n  aggCols.push();\n}",
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e7362cd_0efa4616",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "Can we just go:\n\n// Generate an array that groups by all selected columns.\nquery +\u003d Array(this.selectedPivots.length + this.selectedAggregations.length)\n    .fill(1).map((v, i)\u003d\u003ei+1).join(\u0027, \u0027);",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 38
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0a1444_4a160c8c",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:40:28Z",
+      "side": 1,
+      "message": "Similarly I think we can use something similar here.\n\n// For each aggregation column (found after pivot columns) we add either\n// \u0027DESC\u0027 or \u0027ASC\u0027 as requested.\nquery +\u003d Array(this.selectedAggregations.length)\n    .fill(\u0027\u0027).map((v, i)\u003d\u003e${i+1+this.selectedPivots.length) ${this.selectedAggregations[i].order}\u0027).join(\u0027, \u0027);",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
