@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42165c31_a6576b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-19T11:42:45Z",
+      "side": 1,
+      "message": "Oh I was also thinking there is a lot of opportunity here for us to add some comments, especially in the new files, (query generation, pivot table, pivot controller).\n\nAdd comments anytime where this is a thick amount of code or its slightly hard to read. Try to explain why we\u0027re doing what we\u0027re doing rather then what the exact code is doing. Let me know if that makes sense.",
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eeb0516_ce20273c",
         "filename": "ui/src/common/actions.ts",
         "patchSetId": 8
