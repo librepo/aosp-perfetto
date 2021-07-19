@@ -16,6 +16,92 @@
       "message": "PTAL thanks!",
       "revId": "a5d390a8205c9b60ec5f41d8634d5f9ffb50c53d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ac5167_86e02bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T20:29:26Z",
+      "side": 1,
+      "message": "Hmm I quite liked the idea of having the SHA1s checked into the script.\nIf something malicious gets ahold of the GCS bucket, this will mitigate the issue as they would have to get write access to the repo, where the hash of the binary is stored. And if somebody malicious gets write access to the repo, we have bigger problems.\n\nIMHO we should still have the hashes and have a \"roll_prebuilts\" script which downloads the prebuilts, computes the hash, and puts it back into these scripts.\n\nBonus Q: is there a way to generate a GPG signature for these prebuilts. I know how to sign them, could give the command. I just wonder if there is any secure place we could store the signing key on LUCI.",
+      "revId": "a5d390a8205c9b60ec5f41d8634d5f9ffb50c53d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a893fe_d4d6988d",
+        "filename": "tools/heap_profile",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T20:29:26Z",
+      "side": 1,
+      "message": "this is a bit of an unfortunate name given the \"import platform\" above 😊\nos_name wasn\u0027t a bad name 😊",
+      "range": {
+        "startLine": 51,
+        "startChar": 23,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "a5d390a8205c9b60ec5f41d8634d5f9ffb50c53d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3241a3_fb485c3e",
+        "filename": "tools/trace_processor",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T20:29:26Z",
+      "side": 1,
+      "message": "ditto about this variable vs \"import platform\"",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "a5d390a8205c9b60ec5f41d8634d5f9ffb50c53d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a276d604_79aa8cc6",
+        "filename": "tools/trace_processor",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T20:29:26Z",
+      "side": 1,
+      "message": "since you are here, nit s/\"/\u0027/ (I know it wasn\u0027t you, but this made me realize)",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "a5d390a8205c9b60ec5f41d8634d5f9ffb50c53d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
