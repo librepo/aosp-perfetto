@@ -93,6 +93,13 @@
 #define PERFETTO_POPCOUNT(x) __popcnt64(x)
 #endif
 
+#if defined(__GNUC__) || defined(__clang__)
+#include <x86intrin.h>
+#else
+#include <intrin.h>
+#endif
+#define PERFETTO_RDTSC() __rdtsc()
+
 #if defined(__clang__)
 #if __has_feature(address_sanitizer) || defined(__SANITIZE_ADDRESS__)
 extern "C" void __asan_poison_memory_region(void const volatile*, size_t);
