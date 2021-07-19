@@ -183,6 +183,7 @@ class Globals {
   private _metricResult?: MetricResult = undefined;
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
+  private _publishRedraw?: () => void = undefined;
 
   private _currentSearchResults: CurrentSearchResults = {
     sliceIds: [],
@@ -222,6 +223,14 @@ class Globals {
     this._threadStateDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
+  }
+
+  get publishRedraw(): () => void {
+    return this._publishRedraw || (() => {});
+  }
+
+  set publishRedraw(f: () => void) {
+    this._publishRedraw = f;
   }
 
   get state(): State {
