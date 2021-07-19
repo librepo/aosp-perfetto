@@ -16,6 +16,24 @@
       "message": "should we do canary as well?",
       "revId": "238c367805cbc63fcef1a0fe1bd37392193e9ed2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2243b33_ab0acff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-19T10:29:02Z",
+      "side": 1,
+      "message": "canary has the changes already",
+      "parentUuid": "fa323cc0_5a7d0b39",
+      "revId": "238c367805cbc63fcef1a0fe1bd37392193e9ed2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
