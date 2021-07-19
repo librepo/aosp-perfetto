@@ -376,18 +376,20 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
 base::Optional<StringId> ProtoTraceReader::GetBuiltinClockNameOrNull(
     uint64_t clock_id) {
   switch (clock_id) {
-    case protos::pbzero::ClockSnapshot::Clock::REALTIME:
+    case protos::pbzero::BUILTIN_CLOCK_REALTIME:
       return context_->storage->InternString("REALTIME");
-    case protos::pbzero::ClockSnapshot::Clock::REALTIME_COARSE:
+    case protos::pbzero::BUILTIN_CLOCK_REALTIME_COARSE:
       return context_->storage->InternString("REALTIME_COARSE");
-    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC:
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC:
       return context_->storage->InternString("MONOTONIC");
-    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC_COARSE:
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC_COARSE:
       return context_->storage->InternString("MONOTONIC_COARSE");
-    case protos::pbzero::ClockSnapshot::Clock::MONOTONIC_RAW:
+    case protos::pbzero::BUILTIN_CLOCK_MONOTONIC_RAW:
       return context_->storage->InternString("MONOTONIC_RAW");
-    case protos::pbzero::ClockSnapshot::Clock::BOOTTIME:
+    case protos::pbzero::BUILTIN_CLOCK_BOOTTIME:
       return context_->storage->InternString("BOOTTIME");
+    case protos::pbzero::BUILTIN_CLOCK_TSC:
+      return context_->storage->InternString("TSC");
     default:
       return base::nullopt;
   }

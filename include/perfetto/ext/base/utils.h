@@ -59,6 +59,23 @@ using ssize_t = long;
 #endif
 #endif
 
+#if defined(_M_X64) || defined(__x86_64__) || defined(_M_IX86) || defined(__i386__)
+
+#ifdef _MSC_VER
+#include <intrin.h>
+#elif defined(__GNUC__) || defined(__clang__)
+#include <x86intrin.h>
+#endif
+
+#define PERFETTO_HAS_RDTSC() 1
+#define PERFETTO_RDTSC() __rdtsc()
+
+#else  // other non x86/64 archs
+
+#define PERFETTO_HAS_RDTSC() 0
+
+#endif  // X86 / X86_64
+
 namespace perfetto {
 namespace base {
 
