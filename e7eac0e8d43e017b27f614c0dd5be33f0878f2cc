@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dabcb3d_94f4505b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T18:24:22Z",
+      "side": 1,
+      "message": "Aaaaamazing! yes thanks.\nLGTM with a minor question.",
+      "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bae9c0d_07d2c080",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-19T18:24:22Z",
+      "side": 1,
+      "message": "out of curiosity why these are all publishRedraw() rather than     globals.rafScheduler.scheduleRedraw()?\n\nIt\u0027s for some test?",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
