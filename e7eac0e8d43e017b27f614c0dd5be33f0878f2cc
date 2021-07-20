@@ -39,6 +39,30 @@
       },
       "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a4722d_140a5a3c",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-20T10:51:52Z",
+      "side": 1,
+      "message": "So FrontendApi.redraw (aka publishRedraw()) at the moment does something weird with the UUID that I didn\u0027t want to mess with. I think Octavian is removing it and replacing it scheduleRedraw in their router CL: https://android-review.googlesource.com/c/platform/external/perfetto/+/1767779/6/ui/src/frontend/index.ts so I figured I would leave it alone till they changed it.",
+      "parentUuid": "4bae9c0d_07d2c080",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
