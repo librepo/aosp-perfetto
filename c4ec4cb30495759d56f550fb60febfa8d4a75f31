@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "c4ec4cb30495759d56f550fb60febfa8d4a75f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3d1157_0da03f9a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-20T18:09:46Z",
+      "side": 1,
+      "message": "how can this return null out of curiosity?",
+      "range": {
+        "startLine": 454,
+        "startChar": 13,
+        "endLine": 454,
+        "endChar": 19
+      },
+      "revId": "c4ec4cb30495759d56f550fb60febfa8d4a75f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
