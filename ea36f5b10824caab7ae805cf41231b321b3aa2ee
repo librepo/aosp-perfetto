@@ -363,6 +363,30 @@
       },
       "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdba0bac_9a6b14ee",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:34:19Z",
+      "side": 1,
+      "message": "I agree, I suggested what I think would make it look nicer. But if it turns out to still be messy we can go back to this or just pull it into a helper function.",
+      "parentUuid": "20bab157_3a083a50",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
