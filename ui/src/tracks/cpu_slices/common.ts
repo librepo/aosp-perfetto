@@ -12,16 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {QueryResult} from '../../common/query_result';
 import {TrackData} from '../../common/track_data';
 
 export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 
 export interface Data extends TrackData {
-  // Slices are stored in a columnar fashion. All fields have the same length.
-  ids: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
-  utids: Uint32Array;
+  res: QueryResult;
 }
 
 export interface Config { cpu: number; }

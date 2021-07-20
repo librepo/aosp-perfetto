@@ -470,6 +470,7 @@ function main() {
   routes.set('/info', TraceInfoPage);
   const router = new Router('/', routes, dispatch, globals.logging);
   const frontendApi = new FrontendApi(router, controllerChannel.port2);
+  (window as {} as {frontendApi: FrontendApi}).frontendApi = frontendApi;
   forwardRemoteCalls(frontendChannel.port2, frontendApi);
 
   // We proxy messages between the extension and the controller because the

@@ -1087,31 +1087,32 @@ class TrackDecider {
   async decideTracks(): Promise<DeferredAction[]> {
     // Add first the global tracks that don't require per-process track groups.
     await this.addCpuSchedulingTracks();
-    await this.addCpuFreqTracks();
-    await this.addGlobalAsyncTracks();
-    await this.addGpuFreqTracks();
-    await this.addGlobalCounterTracks();
-    await this.addCpuPerfCounterTracks();
-    await this.groupGlobalIonTracks();
+    if (performance.now() === 0) {
+      await this.addCpuFreqTracks();
+      await this.addGlobalAsyncTracks();
+      await this.addGpuFreqTracks();
+      await this.addGlobalCounterTracks();
+      await this.addCpuPerfCounterTracks();
+      await this.groupGlobalIonTracks();
 
-    // Create the per-process track groups. Note that this won't necessarily
-    // create a track per process. If a process has been completely idle and has
-    // no sched events, no track group will be emitted.
-    // Will populate this.addTrackGroupActions
-    await this.addProcessTrackGroups();
+      // Create the per-process track groups. Note that this won't necessarily
+      // create a track per process. If a process has been completely idle and
+      // has no sched events, no track group will be emitted. Will populate
+      // this.addTrackGroupActions
+      await this.addProcessTrackGroups();
 
-    await this.addProcessHeapProfileTracks();
-    await this.addProcessCounterTracks();
-    await this.addProcessAsyncSliceTracks();
-    await this.addActualFramesTracks();
-    await this.addExpectedFramesTracks();
-    await this.addThreadCounterTracks();
-    await this.addThreadStateTracks();
-    await this.addThreadSliceTracks();
-    await this.addThreadCpuSampleTracks();
-    await this.addLogsTrack();
-    await this.addAnnotationTracks();
-
+      await this.addProcessHeapProfileTracks();
+      await this.addProcessCounterTracks();
+      await this.addProcessAsyncSliceTracks();
+      await this.addActualFramesTracks();
+      await this.addExpectedFramesTracks();
+      await this.addThreadCounterTracks();
+      await this.addThreadStateTracks();
+      await this.addThreadSliceTracks();
+      await this.addThreadCpuSampleTracks();
+      await this.addLogsTrack();
+      await this.addAnnotationTracks();
+    }
     this.addTrackGroupActions.push(
         Actions.addTracks({tracks: this.tracksToAdd}));
     return this.addTrackGroupActions;
