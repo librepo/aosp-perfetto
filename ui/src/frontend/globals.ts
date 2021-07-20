@@ -183,11 +183,12 @@ class Globals {
   private _metricResult?: MetricResult = undefined;
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
+  private _publishRedraw?: () => void = undefined;
 
   private _currentSearchResults: CurrentSearchResults = {
-    sliceIds: [],
-    tsStarts: [],
-    utids: [],
+    sliceIds: Float64Array(0),
+    tsStarts: Float64Array(0),
+    utids: Float64Array(0),
     trackIds: [],
     sources: [],
     totalResults: 0,
@@ -222,6 +223,14 @@ class Globals {
     this._threadStateDetails = {};
     this._heapProfileDetails = {};
     this._cpuProfileDetails = {};
+  }
+
+  get publishRedraw(): () => void {
+    return this._publishRedraw || (() => {});
+  }
+
+  set publishRedraw(f: () => void) {
+    this._publishRedraw = f;
   }
 
   get state(): State {
@@ -486,9 +495,9 @@ class Globals {
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
     this._currentSearchResults = {
-      sliceIds: [],
-      tsStarts: [],
-      utids: [],
+      sliceIds: new Float64Array(0),
+      tsStarts: new Float64Array(0),
+      utids: new Float64Array(0),
       trackIds: [],
       sources: [],
       totalResults: 0,
