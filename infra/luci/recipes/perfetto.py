@@ -42,7 +42,11 @@ ARTIFACTS = [
         'name': 'trace_processor_shell'
     },
     {
-        'name': 'trace_to_text'
+        'name':
+            'trace_to_text',
+        'exclude_platforms': [
+            'android-arm', 'android-arm64', 'android-x86', 'android-x64'
+        ]
     },
     {
         'name': 'tracebox',
