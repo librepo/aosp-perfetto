@@ -339,6 +339,30 @@
       },
       "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bab157_3a083a50",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-20T16:11:32Z",
+      "side": 1,
+      "message": "I changed orderBy and the groupBy in the new patchset, but I think the orderBy one looks a bit messy, what do you think?",
+      "parentUuid": "e7edef57_9a069216",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 155,
+        "endChar": 40
+      },
+      "revId": "ea36f5b10824caab7ae805cf41231b321b3aa2ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
