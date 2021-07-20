@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c382605d_65af2343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-20T17:27:40Z",
+      "side": 1,
+      "message": "lg with a question",
+      "revId": "e2422beb19be69e86606e886dcc22f8137406502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5119675_a51d7d2f",
+        "filename": "src/tracing/internal/tracing_muxer_fake.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-20T17:27:40Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we need to put this behind !PERFETTO_HAS_NO_DESTROY() (here and in the .cc) to avoid giving a destructor for something we\u0027re also saying doesn\u0027t have one?",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "e2422beb19be69e86606e886dcc22f8137406502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
