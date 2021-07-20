@@ -63,6 +63,30 @@
       },
       "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1a7419_1c981a3c",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-20T10:58:46Z",
+      "side": 1,
+      "message": "aaaah ack. maybe add a todo around publishRedraw?",
+      "parentUuid": "57a4722d_140a5a3c",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "e7eac0e8d43e017b27f614c0dd5be33f0878f2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
