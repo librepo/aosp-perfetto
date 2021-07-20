@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0cf27b_f7d065f2",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "We only really need to check one of these right? Because if its in the element we\u0027re searching the array that has it as well. Unless some aggregations don\u0027t have it?",
+      "range": {
+        "startLine": 931,
+        "startChar": 14,
+        "endLine": 931,
+        "endChar": 67
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4122ab_5e46f9ed",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "Do we need these variables? I think we could just pass them to all functions and it would probably be more readable since we can have shorter names (pivots and aggregations), and the type would be right there, and this generator would be completely stateless then.\n\ngetAliasedPivotColumns(pivots: PivotAttrs[], lastIndex: number) {\n  const pivotCols \u003d [];\n  for (i \u003d 0; i \u003c lastIndex; ++i) {\n    pivotCols.push(getPivotAlias(pivots[i]));\n  }\n  return pivotCols;\n}",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50600c6e_833ec5cf",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "Could this be\n\n```\nlet alias \u003d\n  `${aggregation.aggregation}_${aggregation.tableName}_${aggregation.columnName}`;\nif (index !\u003d\u003d undefined) {\n  return alias + `_${index}`;\n}\nreturn alias;\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1c54f8_543c8f1d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "These two functions probably could be just free, unexported functions (so we don\u0027t need the \"this.\" to call them",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b827a3e3_cef12307",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "nit: add function comment something like this:\n\nGenerates a query that selects the commons from |pivots| and |aggregations| and joins any tables needed by them together. All columns are renamed into the format tableName_columnName (see getPivotAlias or getAggregationAlias).",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fa4f01_5dac37de",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "nit: Add a function level comment something like this:\n\nPerforms the |aggregations| from the subquery generateJoinQuery, partitioning each aggregation over all sets of appended pivots ({pivot1}, {pivot1, pivot2}, etc).",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df15dcf1_7f7f51ac",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "nit: remove extra space at end of new line.",
+      "range": {
+        "startLine": 116,
+        "startChar": 56,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167b32be_6ce8c17a",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "nit: add a function comment something like this:\n\nTakes |pivots| and |aggregations| and constructs a query to extract each aggregation grouped by each pivot (in input order), and ordered as requested by each |aggregations|",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e63b1d_9643ad50",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "I think this would look better if we do something like:\n\n```\n// Generate an array from 1 to |size| into a string to group by all columns.\nsize \u003d this.selectedPivots.length +\n            this.selectedAggregations.length * this.selectedPivots.length;\nconst groupByQuery \u003d new Array(size).map((_, i) \u003d\u003e i + 1).join(\u0027, \u0027);\n```\n\nI think also now looking at this perhaps we can skip the .fill(1), the map should set it from undefined to the correct value right?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39531fa_69ed32c0",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-20T16:33:15Z",
+      "side": 1,
+      "message": "I think this needs a similar treatment to be readable.\n\nSince this is just a template string we\u0027re making could we do something like:\n\n```\nconst size \u003d ...\nconst orderString \u003d (pivotLength, aggs, i) \u003d\u003e\n    `${i + 1 + pivotLength} ${aggs[Math.floor(i / pivotLength)].order}`;\nconst orderByQuery \u003d new Array(size).map(\n    (_, i) \u003d\u003e orderString(this.selectedPivots.length, this.selectedAggregations, i)\n    .join(\u0027, \u0027);\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
