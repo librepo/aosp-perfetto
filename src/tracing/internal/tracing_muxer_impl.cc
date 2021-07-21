@@ -128,6 +128,22 @@ uint64_t ComputeConfigHash(const DataSourceConfig& config) {
   return hasher.digest();
 }
 
+uint64_t ComputeStartupConfigHash(DataSourceConfig config) {
+  // Clear target buffer and tracing-service provided fields for comparison of
+  // configs for startup tracing, since these fields are not available when
+  // setting up data sources for startup tracing.
+  config.set_target_buffer(0);
+  config.set_tracing_session_id(0);
+  config.set_session_initiator(DataSourceConfig::SESSION_INITIATOR_UNSPECIFIED);
+  config.set_trace_duration_ms(0);
+  config.set_stop_timeout_ms(0);
+  config.set_enable_extra_guardrails(false);
+  base::Hash hasher;
+  std::string config_bytes = config.SerializeAsString();
+  hasher.Update(config_bytes.data(), config_bytes.size());
+  return hasher.digest();
+}
+
 }  // namespace
 
 // ----- Begin of TracingMuxerImpl::ProducerImpl
@@ -732,6 +748,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
         args.shmem_size_hint_kb * 1024;
     rb.producer_conn_args.shmem_page_size_hint_bytes =
         args.shmem_page_size_hint_kb * 1024;
+    rb.producer_conn_args.use_producer_provided_smb =
+        args.backends_with_producer_provided_smb & type;
     rb.producer->Initialize(rb.backend->ConnectProducer(rb.producer_conn_args));
   };
 
@@ -838,9 +856,43 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
                                        DataSourceInstanceID instance_id,
                                        const DataSourceConfig& cfg) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  uint64_t config_hash = ComputeConfigHash(cfg);
+  uint64_t startup_config_hash = ComputeStartupConfigHash(cfg);
+
+  // First check if there is any matching startup tracing data source instance.
+  for (const auto& rds : data_sources_) {
+    DataSourceStaticState* static_state = rds.static_state;
+    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+      auto* internal_state = static_state->TryGet(i);
+      // TODO(eseckler): Instead of comparing config_hashes here, should we ask
+      // the data source instance for a compat check of the config?
+      if (internal_state && internal_state->startup_tracing_active &&
+          internal_state->data_source_instance_id == 0 &&
+          internal_state->backend_id == backend_id &&
+          internal_state->backend_connection_id == backend_connection_id &&
+          internal_state->startup_config_hash == startup_config_hash) {
+        PERFETTO_DLOG("Setting up data source %" PRIu64
+                      " %s by adopting it from a startup tracing session",
+                      instance_id, cfg.name().c_str());
+
+        // Set the associations. The actual takeover happens in
+        // StartDataSource().
+        internal_state->data_source_instance_id = instance_id;
+        internal_state->buffer_id =
+            static_cast<internal::BufferId>(cfg.target_buffer());
+
+        // TODO(eseckler): Should the data souce config provided by the service
+        // be allowed to specify additional interceptors / additional data
+        // source params?
+
+        return;
+      }
+    }
+  }
+
   PERFETTO_DLOG("Setting up data source %" PRIu64 " %s", instance_id,
                 cfg.name().c_str());
-  uint64_t config_hash = ComputeConfigHash(cfg);
 
   for (const auto& rds : data_sources_) {
     if (rds.descriptor.name() != cfg.name())
@@ -873,64 +925,89 @@ void TracingMuxerImpl::SetupDataSource(TracingBackendId backend_id,
       continue;
     }
 
-    for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
-      // Find a free slot.
-      if (static_state.TryGet(i))
-        continue;
+    SetupDataSourceImpl(rds, backend_id, backend_connection_id, instance_id,
+                        cfg, config_hash, /*startup_config_hash=*/0,
+                        /*is_startup_tracing=*/false);
+  }
+}
 
-      auto* internal_state =
-          reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
-      std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
-      static_assert(
-          std::is_same<decltype(internal_state->data_source_instance_id),
-                       DataSourceInstanceID>::value,
-          "data_source_instance_id type mismatch");
-      internal_state->backend_id = backend_id;
-      internal_state->backend_connection_id = backend_connection_id;
-      internal_state->data_source_instance_id = instance_id;
-      internal_state->buffer_id =
-          static_cast<internal::BufferId>(cfg.target_buffer());
-      internal_state->config_hash = config_hash;
-      internal_state->data_source = rds.factory();
-      internal_state->interceptor = nullptr;
-      internal_state->interceptor_id = 0;
+TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::SetupDataSourceImpl(
+    const RegisteredDataSource& rds,
+    TracingBackendId backend_id,
+    uint32_t backend_connection_id,
+    DataSourceInstanceID instance_id,
+    const DataSourceConfig& cfg,
+    uint64_t config_hash,
+    uint64_t startup_config_hash,
+    bool is_startup_tracing) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
 
-      if (cfg.has_interceptor_config()) {
-        for (size_t j = 0; j < interceptors_.size(); j++) {
-          if (cfg.interceptor_config().name() ==
-              interceptors_[j].descriptor.name()) {
-            PERFETTO_DLOG("Intercepting data source %" PRIu64
-                          " \"%s\" into \"%s\"",
-                          instance_id, cfg.name().c_str(),
-                          cfg.interceptor_config().name().c_str());
-            internal_state->interceptor_id = static_cast<uint32_t>(j + 1);
-            internal_state->interceptor = interceptors_[j].factory();
-            internal_state->interceptor->OnSetup({cfg});
-            break;
-          }
-        }
-        if (!internal_state->interceptor_id) {
-          PERFETTO_ELOG("Unknown interceptor configured for data source: %s",
+  DataSourceStaticState& static_state = *rds.static_state;
+
+  for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
+    // Find a free slot.
+    if (static_state.TryGet(i))
+      continue;
+
+    auto* internal_state =
+        reinterpret_cast<DataSourceState*>(&static_state.instances[i]);
+    std::lock_guard<std::recursive_mutex> guard(internal_state->lock);
+    static_assert(
+        std::is_same<decltype(internal_state->data_source_instance_id),
+                     DataSourceInstanceID>::value,
+        "data_source_instance_id type mismatch");
+    internal_state->backend_id = backend_id;
+    internal_state->backend_connection_id = backend_connection_id;
+    internal_state->data_source_instance_id = instance_id;
+    internal_state->buffer_id =
+        static_cast<internal::BufferId>(cfg.target_buffer());
+    if (is_startup_tracing) {
+      RegisteredBackend& backend = backends_[backend_id];
+      internal_state->startup_tracing_active = true;
+      internal_state->startup_tracing_target_buffer_reservation =
+          ++backend.producer->last_startup_target_buffer_reservation_;
+    }
+    internal_state->config_hash = config_hash;
+    internal_state->startup_config_hash = startup_config_hash;
+    internal_state->data_source = rds.factory();
+    internal_state->interceptor = nullptr;
+    internal_state->interceptor_id = 0;
+
+    if (cfg.has_interceptor_config()) {
+      for (size_t j = 0; j < interceptors_.size(); j++) {
+        if (cfg.interceptor_config().name() ==
+            interceptors_[j].descriptor.name()) {
+          PERFETTO_DLOG("Intercepting data source %" PRIu64
+                        " \"%s\" into \"%s\"",
+                        instance_id, cfg.name().c_str(),
                         cfg.interceptor_config().name().c_str());
+          internal_state->interceptor_id = static_cast<uint32_t>(j + 1);
+          internal_state->interceptor = interceptors_[j].factory();
+          internal_state->interceptor->OnSetup({cfg});
+          break;
         }
       }
-
-      // This must be made at the end. See matching acquire-load in
-      // DataSource::Trace().
-      static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
-
-      DataSourceBase::SetupArgs setup_args;
-      setup_args.config = &cfg;
-      setup_args.internal_instance_index = i;
-      internal_state->data_source->OnSetup(setup_args);
-      return;
+      if (!internal_state->interceptor_id) {
+        PERFETTO_ELOG("Unknown interceptor configured for data source: %s",
+                      cfg.interceptor_config().name().c_str());
+      }
     }
-    PERFETTO_ELOG(
-        "Maximum number of data source instances exhausted. "
-        "Dropping data source %" PRIu64,
-        instance_id);
-    break;
+
+    // This must be made at the end. See matching acquire-load in
+    // DataSource::Trace().
+    static_state.valid_instances.fetch_or(1 << i, std::memory_order_release);
+
+    DataSourceBase::SetupArgs setup_args;
+    setup_args.config = &cfg;
+    setup_args.internal_instance_index = i;
+    internal_state->data_source->OnSetup(setup_args);
+    return FindDataSourceRes(&static_state, internal_state, i);
   }
+  PERFETTO_ELOG(
+      "Maximum number of data source instances exhausted. "
+      "Dropping data source %" PRIu64,
+      instance_id);
+  return FindDataSourceRes();
 }
 
 // Called by the service of one of the backends.
@@ -944,6 +1021,32 @@ void TracingMuxerImpl::StartDataSource(TracingBackendId backend_id,
     PERFETTO_ELOG("Could not find data source to start");
     return;
   }
+
+  // Check if the data source was already started for startup tracing.
+  if (ds.internal_state->startup_tracing_active) {
+    PERFETTO_DLOG(
+        "Data source %" PRIu64
+        " was already started for startup tracing, binding its target buffer",
+        instance_id);
+
+    RegisteredBackend& backend = backends_[backend_id];
+    backend.producer->service_->MaybeSharedMemoryArbiter()
+        ->BindStartupTargetBuffer(
+            ds.internal_state->startup_tracing_target_buffer_reservation,
+            ds.internal_state->buffer_id);
+
+    ds.internal_state->startup_tracing_active = false;
+
+    // TODO(eseckler): Should we reset incremental state at this point, or
+    // notify the data source some other way?
+    return;
+  }
+
+  StartDataSourceImpl(ds);
+}
+
+void TracingMuxerImpl::StartDataSourceImpl(const FindDataSourceRes& ds) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
 
   DataSourceBase::StartArgs start_args{};
   start_args.internal_instance_index = ds.instance_idx;
@@ -1489,11 +1592,14 @@ TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::FindDataSource(
     TracingBackendId backend_id,
     DataSourceInstanceID instance_id) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto& backend = backends_[backend_id];
   for (const auto& rds : data_sources_) {
     DataSourceStaticState* static_state = rds.static_state;
     for (uint32_t i = 0; i < kMaxDataSourceInstances; i++) {
       auto* internal_state = static_state->TryGet(i);
       if (internal_state && internal_state->backend_id == backend_id &&
+          internal_state->backend_connection_id ==
+              backend.producer->connection_id_ &&
           internal_state->data_source_instance_id == instance_id) {
         return FindDataSourceRes(static_state, internal_state, i);
       }
@@ -1536,6 +1642,11 @@ std::unique_ptr<TraceWriterBase> TracingMuxerImpl::CreateTraceWriter(
   // CreateTraceWriter posts tasks under the hood.
   std::shared_ptr<ProducerEndpoint> service =
       std::atomic_load(&producer->service_);
+  // TODO: Do we need to lock here?
+  if (data_source->startup_tracing_active) {
+    return service->MaybeSharedMemoryArbiter()->CreateStartupTraceWriter(
+        data_source->startup_tracing_target_buffer_reservation);
+  }
   return service->CreateTraceWriter(data_source->buffer_id,
                                     buffer_exhausted_policy);
 }
@@ -1611,6 +1722,72 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
 
   return std::unique_ptr<TracingSession>(
       new TracingSessionImpl(this, session_id, requested_backend_type));
+}
+
+// This is called via the public API Tracing::SetupStartupTracing().
+// Can be called from any thread.
+void TracingMuxerImpl::CreateStartupTracingSession(
+    const TraceConfig& config,
+    BackendType requested_backend_type) {
+  // |backend_type| can only specify one backend, not an OR-ed mask.
+  PERFETTO_CHECK((requested_backend_type & (requested_backend_type - 1)) == 0);
+
+  // Capturing |this| is fine because the TracingMuxer is a leaky singleton.
+  task_runner_->PostTask([this, requested_backend_type, config] {
+    for (RegisteredBackend& backend : backends_) {
+      if (requested_backend_type && backend.type &&
+          backend.type != requested_backend_type) {
+        continue;
+      }
+
+      TracingBackendId backend_id = backend.id;
+
+      // The last registered backend in |backends_| is the unsupported backend
+      // without a valid type.
+      if (!backend.type) {
+        PERFETTO_ELOG(
+            "No tracing backend initialized for type=%d, startup tracing "
+            "failed",
+            requested_backend_type);
+        return;
+      }
+
+      if (!backend.producer->service_ ||
+          !backend.producer->service_->MaybeSharedMemoryArbiter()) {
+        PERFETTO_ELOG(
+            "Backend for type=%d does not have a valid SMB, startup tracing "
+            "failed",
+            requested_backend_type);
+        return;
+      }
+
+      for (const TraceConfig::DataSource& ds_cfg : config.data_sources()) {
+        // Find all matching data sources and start one instance of each.
+        for (const auto& rds : data_sources_) {
+          if (rds.descriptor.name() != ds_cfg.config().name())
+            continue;
+
+          PERFETTO_DLOG(
+              "Setting up data source %s for startup tracing with target "
+              "buffer reservation %" PRIu16,
+              rds.descriptor.name().c_str(),
+              backend.producer->last_startup_target_buffer_reservation_ + 1);
+          auto ds = SetupDataSourceImpl(
+              rds, backend_id, backend.producer->connection_id_,
+              /*instance_id=*/0, ds_cfg.config(),
+              ComputeConfigHash(ds_cfg.config()),
+              ComputeStartupConfigHash(ds_cfg.config()),
+              /*startup_tracing=*/true);
+          if (ds)
+            StartDataSourceImpl(ds);
+
+          // TODO(eseckler): Implement a startup tracing timeout.
+        }
+      }
+      return;
+    }
+    PERFETTO_DFATAL("Not reached");
+  });
 }
 
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {

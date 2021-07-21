@@ -227,8 +227,6 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // state.
   bool UpdateFullyBoundLocked();
 
-  const bool initially_bound_;
-
   // Only accessed on |task_runner_| after the producer endpoint was bound.
   TracingService::ProducerEndpoint* producer_endpoint_ = nullptr;
 
@@ -249,6 +247,12 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // reservation is created by calling CreateStartupTraceWriter() with a new
   // reservation id.
   bool fully_bound_;
+
+  // Whether the arbiter was ever (partially) unbound.
+  bool was_unbound_;
+
+  // Whether all created trace writers were created with kDrop policy.
+  bool all_writers_have_drop_policy_ = true;
 
   // IDs of writers and their assigned target buffers that should be registered
   // with the service after the arbiter and/or their startup target buffer is
