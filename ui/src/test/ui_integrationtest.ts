@@ -13,8 +13,10 @@
 // limitations under the License.
 
 import * as fs from 'fs';
+import * as net from 'net';
 import * as path from 'path';
 import * as puppeteer from 'puppeteer';
+
 import {assertExists} from '../base/logging';
 
 import {
@@ -36,10 +38,30 @@ async function getPage(): Promise<puppeteer.Page> {
 
 // Executed once at the beginning of the test. Navigates to the UI.
 beforeAll(async () => {
+  // If the user has a trace_processor_shell --httpd instance open, bail out,
+  // as that will invalidate the test loading different data.
+
+  const client = new net.Socket();
+  client.connect(9001, '127.0.0.1', () => {
+    try {
+      fail(
+          'trace_processor_shell --httpd detected on port 9001. ' +
+          'Bailing out as it interferes with the tests. ' +
+          'Please kill that and run the test again.');
+
+    } finally {
+      client.destroy();
+    }
+  });
+  client.on('error', (e: {code: string}) => {
+    expect(e.code).toBe('ECONNREFUSED');
+  });
+  client.end();
+
   jest.setTimeout(60000);
   const page = await getPage();
   await page.setViewport({width: 1920, height: 1080});
-  await page.goto('http://localhost:10000/#!/?testing=1');
+  // await page.goto('http://localhost:10000/#!/?testing=1');
 });
 
 // After each test (regardless of nesting) capture a screenshot named after the
