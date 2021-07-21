@@ -16,6 +16,310 @@
       "message": "ptal, thanks!",
       "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf2e68c_81d06060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "Very nice, some comments.",
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57935836_37b913c5",
+        "filename": "ui/src/assets/flags_page.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "can you make this     user-select: text;\nit\u0027s a bit annoying not being able to select text.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272d2e3e_38060f7b",
+        "filename": "ui/src/assets/flags_page.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "stray space",
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b159ca38_136f86c9",
+        "filename": "ui/src/assets/flags_page.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "I don\u0027t want to know how you ended up with this precise number here.",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed76f345_05cf9b20",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "do we really need this decoupling here? it\u0027s conceptually nicer but, as any layer of indirection, makes the coder harder to read/reason about.",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b930fe_92c970c5",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "add a comment, no idea what this does, esepcially given it takes an \"object\" as argument",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42e152ee_638b9e76",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1911bb1_79020aa0",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "what\u0027s the difference between niceName and description? can we just have 2 (name and description?)",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe2f5e1_0342030a",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "setValue? setFlag?\n\nimho feels a bit weird to have to call \"override\" to set a flag value",
+      "range": {
+        "startLine": 146,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 10
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6a4884_239db97f",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "just do below JSON.parse(s || \u0027{}\u0027) ?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 5
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5a2ae8_0bb8c5b1",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "maybe assert this is a dict?\nIf somebody messes up in future and sets the storage to \u0027[]\u0027 (or \u0027nil\u0027 or \u002742\u0027), the parse call will NOT fail but will return something that is not an object really.\n\nIt\u0027s weird that the typescript compiler didn\u0027t realize this. \n- JSON.parse returns \"any\" from lib.es5.d.ts\n- your method returns object\n- How is that okay from a type checking viewpoint? 42 is a valid \"any\" but is not an object",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df18597_77c76949",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "can we call this featureFlags?\n\n1. when used in the code makes it a bit more obvious to tell what\u0027s going on\n2. makes codesearch easier\n\nFurther question: should this be in globals? no big reason other than, now we have two types of globals \"global variables\" and \"variables in the |globals| container\".",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 18
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99939165_546367d2",
+        "filename": "ui/src/frontend/flags_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "small note for a follow up CL: could we have the channel here as well?\nI don\u0027t mean we need to retrofit the channel into a feature flag. I am really just thinking about special-casing the UI here to deal with the channel selection.",
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fec1e6e_ef875ceb",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T11:56:36Z",
+      "side": 1,
+      "message": "can we avoid the moral equivalent of static initialiers?\nCould we do this in some constructor? or worst case a function that does a lazy initialization (mimicing a bit static-locals in C++)",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
