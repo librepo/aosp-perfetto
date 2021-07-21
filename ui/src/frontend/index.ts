@@ -22,6 +22,7 @@ import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
 import {tryGetTrace} from '../common/cache_manager';
+import {initializeImmerJs} from '../common/immer_init';
 import {createEmptyState, State} from '../common/state';
 import {
   ControllerWorkerInitMessage,
@@ -232,6 +233,7 @@ function setupContentSecurityPolicy() {
 
 function main() {
   setupContentSecurityPolicy();
+  initializeImmerJs();
 
   // Load the css. The load is asynchronous and the CSS is not ready by the time
   // appenChild returns.
