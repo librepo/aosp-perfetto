@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484d74d5_a0bd0039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-21T15:01:05Z",
+      "side": 1,
+      "message": "Sami -- this isn\u0027t really ready yet.. But the first test seems to be passing now, and before I dig further, probably worth a look in terms of overall approach 😊 ",
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
