@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "c8b7a171dee75928c428c02c2fb8629b3c7d0e3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3663570d_f8a53a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T14:50:58Z",
+      "side": 1,
+      "message": "May the force be with us. LGTM with one comment",
+      "revId": "c8b7a171dee75928c428c02c2fb8629b3c7d0e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dbbe3e_9acadd73",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T14:50:58Z",
+      "side": 1,
+      "message": "can you move to line 282, just before initController.\nI\u0027d prefer this happens after the error handler is setup",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 22
+      },
+      "revId": "c8b7a171dee75928c428c02c2fb8629b3c7d0e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
