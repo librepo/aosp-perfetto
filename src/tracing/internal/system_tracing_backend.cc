@@ -38,6 +38,8 @@ std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
   PERFETTO_DCHECK(args.task_runner->RunsTasksOnCurrentThread());
 
+  // TODO(eseckler): Honor args.use_producer_provided_smb.
+
   auto endpoint = ProducerIPCClient::Connect(
       GetProducerSocket(), args.producer, args.producer_name, args.task_runner,
       TracingService::ProducerSMBScrapingMode::kEnabled,
