@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "49da98de7f7f420ed4d0147d324d6254d573bbb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbf965d_051eea36",
+        "filename": "infra/luci/recipes/perfetto.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T07:45:38Z",
+      "side": 1,
+      "message": "nit: artifact",
+      "range": {
+        "startLine": 104,
+        "startChar": 48,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "49da98de7f7f420ed4d0147d324d6254d573bbb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
