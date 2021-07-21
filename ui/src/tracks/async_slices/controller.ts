@@ -110,8 +110,6 @@ class AsyncSliceTrackController extends TrackController<Config, Data> {
       let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
       endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
 
-      assertTrue(startNsQ !== endNsQ);
-
       slices.starts[row] = fromNs(startNsQ);
       slices.ends[row] = fromNs(endNsQ);
       slices.depths[row] = it.depth;
