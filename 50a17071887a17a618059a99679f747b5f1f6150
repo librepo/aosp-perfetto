@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9961c374_cf2f63d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-21T11:41:47Z",
+      "side": 1,
+      "message": "+hector I think this is ready for your general review.\n\n+Lalit to cc in case you want to look at pivot_table_query_generator.ts (and unittests) and check out the queries and see if you have any thoughts on the pivot table queries, but they are exactly like the use case doc so probably fine at this time.",
+      "revId": "50a17071887a17a618059a99679f747b5f1f6150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f8e0df_13ca03cb",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-21T11:41:47Z",
+      "side": 1,
+      "message": "nit: can be split this over two lines?\n\n`${i + 1 + pivots.length} ` +\n    `${aggregations[Math.floor(i / Math.max(pivots.length, 1))].order}`;",
+      "range": {
+        "startLine": 170,
+        "startChar": 67,
+        "endLine": 171,
+        "endChar": 75
+      },
+      "revId": "50a17071887a17a618059a99679f747b5f1f6150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b122bd_e80f2b5a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-21T11:41:47Z",
+      "side": 1,
+      "message": "Could this be a dictionary of tableName -\u003e columns[] ?\n\nThen the loop where we need to look up column relative to table just becomes\n\navailableColumns[tableName][i] right?",
+      "range": {
+        "startLine": 275,
+        "startChar": 1,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "50a17071887a17a618059a99679f747b5f1f6150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
