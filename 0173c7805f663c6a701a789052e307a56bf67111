@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc03d747_18c20604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-21T20:05:06Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0173c7805f663c6a701a789052e307a56bf67111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9749c125_8525517f",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-21T14:42:40Z",
       "side": 1,
       "message": "already included in the .h",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 39
+      },
+      "revId": "0173c7805f663c6a701a789052e307a56bf67111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27bdb0d_16e44f89",
+        "filename": "tools/proto_merger/allowlist.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-21T20:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9749c125_8525517f",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -81,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e672558_7b31eab2",
+        "filename": "tools/proto_merger/allowlist.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-21T20:05:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f1b2108_977bab93",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "0173c7805f663c6a701a789052e307a56bf67111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d53d8bbb_804b5692",
@@ -94,6 +159,30 @@
       "writtenOn": "2021-07-21T14:42:40Z",
       "side": 1,
       "message": "+const?",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "0173c7805f663c6a701a789052e307a56bf67111",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9439c282_799dd6d2",
+        "filename": "tools/proto_merger/allowlist.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-21T20:05:06Z",
+      "side": 1,
+      "message": "We call emplace on the reference returned here so non-const is correct.",
+      "parentUuid": "d53d8bbb_804b5692",
       "range": {
         "startLine": 38,
         "startChar": 18,
