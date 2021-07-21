@@ -197,6 +197,8 @@ perfetto_cc_binary(
         "tools/proto_merger/proto_file.h",
         "tools/proto_merger/proto_merger.cc",
         "tools/proto_merger/proto_merger.h",
+        "tools/proto_merger/proto_serializer.cc",
+        "tools/proto_merger/proto_serializer.h",
     ],
     deps = [
         ":src_base_base",
