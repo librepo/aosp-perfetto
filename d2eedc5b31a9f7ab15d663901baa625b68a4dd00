@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de11f1_81939d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T16:39:54Z",
+      "side": 1,
+      "message": "THanks, LG with a comment",
+      "revId": "d2eedc5b31a9f7ab15d663901baa625b68a4dd00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d2da87_5bc8f79b",
+        "filename": "protos/perfetto/trace/profiling/profile_packet.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T16:39:54Z",
+      "side": 1,
+      "message": "imho this is a bit reductive. THis makes it feel like it\u0027s just counters over time.\nMaybe call it \"call stack sampling \u0026 perf counters\"?\n\nIn my mind 90% of the value of traced_perf is really the callstack part, that\u0027s what everybody wants",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "d2eedc5b31a9f7ab15d663901baa625b68a4dd00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
