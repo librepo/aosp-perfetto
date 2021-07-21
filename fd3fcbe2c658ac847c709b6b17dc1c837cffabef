@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9f5169_c4a737e5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "They all have it, but without the check accessing \u0027aggregation\u0027 would cause this error\n\"Property \u0027aggregation\u0027 does not exist on type \u0027AggregationAttrs | PivotAttrs\u0027\"",
+      "parentUuid": "5e0cf27b_f7d065f2",
+      "range": {
+        "startLine": 931,
+        "startChar": 14,
+        "endLine": 931,
+        "endChar": 67
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4122ab_5e46f9ed",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T16:33:15Z",
       "side": 1,
       "message": "Do we need these variables? I think we could just pass them to all functions and it would probably be more readable since we can have shorter names (pivots and aggregations), and the type would be right there, and this generator would be completely stateless then.\n\ngetAliasedPivotColumns(pivots: PivotAttrs[], lastIndex: number) {\n  const pivotCols \u003d [];\n  for (i \u003d 0; i \u003c lastIndex; ++i) {\n    pivotCols.push(getPivotAlias(pivots[i]));\n  }\n  return pivotCols;\n}",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c375f0_bb779239",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4122ab_5e46f9ed",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61ea0d3_8ff2751f",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1c54f8_543c8f1d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fc0a14_0beabf6d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50600c6e_833ec5cf",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b827a3e3_cef12307",
@@ -110,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a6bec1_e5e8b973",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b827a3e3_cef12307",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33fa4f01_5dac37de",
@@ -123,6 +237,24 @@
       "writtenOn": "2021-07-20T16:33:15Z",
       "side": 1,
       "message": "nit: Add a function level comment something like this:\n\nPerforms the |aggregations| from the subquery generateJoinQuery, partitioning each aggregation over all sets of appended pivots ({pivot1}, {pivot1, pivot2}, etc).",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c271806a_048b8641",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33fa4f01_5dac37de",
       "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b291364e_76394491",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df15dcf1_7f7f51ac",
+      "range": {
+        "startLine": 116,
+        "startChar": 56,
+        "endLine": 116,
+        "endChar": 57
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167b32be_6ce8c17a",
@@ -163,6 +319,24 @@
       "writtenOn": "2021-07-20T16:33:15Z",
       "side": 1,
       "message": "nit: add a function comment something like this:\n\nTakes |pivots| and |aggregations| and constructs a query to extract each aggregation grouped by each pivot (in input order), and ordered as requested by each |aggregations|",
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6921031d_c7d8dbb9",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "167b32be_6ce8c17a",
       "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -190,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf34874_040132a3",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "The fill is needed because the new array is empty even if we assign a length and map runs on every object in the array, if we try to map without fill the array would still be empty after.",
+      "parentUuid": "72e63b1d_9643ad50",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e39531fa_69ed32c0",
@@ -203,6 +401,30 @@
       "writtenOn": "2021-07-20T16:33:15Z",
       "side": 1,
       "message": "I think this needs a similar treatment to be readable.\n\nSince this is just a template string we\u0027re making could we do something like:\n\n```\nconst size \u003d ...\nconst orderString \u003d (pivotLength, aggs, i) \u003d\u003e\n    `${i + 1 + pivotLength} ${aggs[Math.floor(i / pivotLength)].order}`;\nconst orderByQuery \u003d new Array(size).map(\n    (_, i) \u003d\u003e orderString(this.selectedPivots.length, this.selectedAggregations, i)\n    .join(\u0027, \u0027);\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 27
+      },
+      "revId": "fd3fcbe2c658ac847c709b6b17dc1c837cffabef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e50ebbc_ed3efdfe",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-21T11:23:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e39531fa_69ed32c0",
       "range": {
         "startLine": 167,
         "startChar": 4,
