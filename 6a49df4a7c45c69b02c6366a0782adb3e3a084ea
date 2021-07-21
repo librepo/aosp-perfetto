@@ -16,6 +16,69 @@
       "message": "PTAL thanks!",
       "revId": "6a49df4a7c45c69b02c6366a0782adb3e3a084ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e025c5_bacea160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T14:46:31Z",
+      "side": 1,
+      "message": "lg with some minor comments",
+      "revId": "6a49df4a7c45c69b02c6366a0782adb3e3a084ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9727c409_14d1f1bb",
+        "filename": "tools/proto_merger/proto_serializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T14:46:31Z",
+      "side": 1,
+      "message": "indent? (here and below)",
+      "range": {
+        "startLine": 80,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "6a49df4a7c45c69b02c6366a0782adb3e3a084ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561b77f9_ad395e3e",
+        "filename": "tools/proto_merger/proto_serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-21T14:46:31Z",
+      "side": 1,
+      "message": "is this a descriptor, a pbtx or waht? Would be nice to specify, not clear to me at this point ( Without looking at the .cc file). also add some example in the comment.\n\nalso probably the file and function name needs to be a bit more explicit, SerializeProtoFile sounds like the canonical proto serialization",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 59
+      },
+      "revId": "6a49df4a7c45c69b02c6366a0782adb3e3a084ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
