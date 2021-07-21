@@ -132,8 +132,6 @@ class ActualFramesSliceTrackController extends TrackController<Config, Data> {
       let endNsQ = Math.floor((endNs + bucketNs / 2 - 1) / bucketNs) * bucketNs;
       endNsQ = Math.max(endNsQ, startNsQ + bucketNs);
 
-      assertTrue(startNsQ !== endNsQ);
-
       slices.starts[i] = fromNs(startNsQ);
       slices.ends[i] = fromNs(endNsQ);
       slices.depths[i] = it.layoutDepth;
