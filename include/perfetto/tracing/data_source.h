@@ -121,6 +121,46 @@ class PERFETTO_EXPORT DataSourceBase {
     uint32_t internal_instance_index = 0;
   };
   virtual void OnStop(const StopArgs&);
+
+  // TODO?: A method to ask if a service-provided config can take over an
+  // existing startup tracing data source instance (with a slightly different
+  // config).
+
+  // TODO?: A method to connect a startup tracing instance to a service - which
+  // may be a no-op for simple data sources... or could just be a call to reset
+  // incremental state?
+
+  // Here's how I see startup tracing working:
+  //  - Client lib is initialized with option to enable producer-provided SMB
+  //    for (some) backends.
+  //  - Embedder says it wants to start a startup session with a perfetto config
+  //    and a specific backend.
+  //  - Perfetto config doesn't contain target buffer associations.
+  //  - Muxer creates and starts a data source instance for each data source
+  //    specified in the config. The data sources use the producer-provided SMB
+  //    if the backend doesn't yet have a connected endpoint. The muxer creates
+  //    and associates a separate target buffer reservation for each data source
+  //    instance.
+  //  - When muxer receives a request to create a trace writer for one of the
+  //    data source instances, it creates a startup trace writer assigned to the
+  //    instance's target buffer reservation.
+  // Then either:
+  // A) Muxer connects backend to service and SMB is accepted, the endpoint is
+  //    connected. Eventually, a session is started by the backend service.
+  //    The muxer receives Setup/StartDataSource() requests and attempts to
+  //    match them with the active startup-tracing data source instances (by
+  //    asking the data source if the session's data source config is compatible
+  //    with their startup config?). If it matches, the muxer resolves the
+  //    SharedMemoryArbiter reservations and notifies the data source instances
+  //    about the service connection (maybe just by clearing incremental state).
+  // B) SMB is not accepted by service when the muxer connects to it. The muxer
+  //    tears down the session by stopping the data source instances. The SMB is
+  //    saved similar to a dead ProducerEndpoint.
+  // C) A timeout occurs before the muxer connects to the service or before a
+  //    matching data source is started by the backend. The muxer aborts the
+  //    data source and clears the target buffer reservation. In the former
+  //    case, it will still try to get the service to adopt the existing SMB
+  //    eventually.
 };
 
 struct DefaultDataSourceTraits {

@@ -4053,6 +4053,50 @@ TEST_P(PerfettoApiTest, Counters) {
                           "Voltage = 220", "Power = 1.21"));
 }
 
+TEST_P(PerfettoApiTest, StartupTracing) {
+  // Start and tear down a first session, just to set up the SMB.
+  // TODO(eseckler): Make it possible to use startup tracing when connected but
+  // the SMB was not set up yet.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+  tracing_session->get()->StopBlocking();
+
+  // Setup startup tracing in the current process.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("track_event");
+
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_disabled_categories("*");
+  te_cfg.add_enabled_categories("test");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
+
+  perfetto::Tracing::SetupStartupTracing(cfg, /*backend_type=*/GetParam());
+  // Round-trip to ensure that the muxer has enabled startup tracing.
+  // TODO(eseckler): Is there a way to enable startup tracing faster / from the
+  // current thread?
+  perfetto::test::SyncProducers();
+
+  // Emit an event before the session is really started by the consumer.
+  EXPECT_EQ(TRACE_EVENT_CATEGORY_ENABLED("test"), true);
+  TRACE_EVENT_BEGIN("test", "Event");
+
+  // Create a new trace session.
+  tracing_session = NewTraceWithCategories({"test"});
+  tracing_session->get()->StartBlocking();
+
+  // Emit another event after starting.
+  TRACE_EVENT_END("test");
+  perfetto::TrackEvent::Flush();
+
+  tracing_session->get()->StopBlocking();
+  // Both events should be retained.
+  auto slices = ReadSlicesFromTrace(tracing_session->get());
+  EXPECT_THAT(slices, ElementsAre("B:test.Event", "E"));
+}
+
 struct BackendTypeAsString {
   std::string operator()(
       const ::testing::TestParamInfo<perfetto::BackendType>& info) const {
