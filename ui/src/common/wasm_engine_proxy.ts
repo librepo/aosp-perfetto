@@ -14,6 +14,35 @@
 
 import {assertTrue} from '../base/logging';
 import {Engine, LoadingTracker} from './engine';
+import {EngineWorkerInitMessage} from './worker_messages';
+
+let idleWasmWorker: Worker;
+let activeWasmWorker: Worker;
+
+export function initWasm() {
+  idleWasmWorker = new Worker(globals.root + 'engine_bundle.js');
+}
+
+// This method is called trace_controller whenever a new trace is loaded.
+export function resetEngineWorker(): MessagePort {
+  const channel = new MessageChannel();
+  const port = chan.port1;
+
+  // We keep always an idle worker around, the first one is created by the
+  // main() below, so we can hide the latency of the Wasm initialization.
+  if (activeWasmWorker !== undefined) {
+    activeWasmWorker.terminate();
+  }
+
+  // Swap the active worker with the idle one and create a new idle worker
+  // for the next trace.
+  activeWasmWorker = assertExists(idleWasmWorker);
+  const msg: EngineWorkerInitMessage = {enginePort: port};
+  activeWasmWorker.postMessage(msg, [port]);
+  idleWasmWorker = new Worker(globals.root + 'engine_bundle.js');
+
+  return chan.port2;
+}
 
 /**
  * This implementation of Engine uses a WASM backend hosted in a separate
