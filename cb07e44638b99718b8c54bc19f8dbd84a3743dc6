@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64cccb66_da1a3712",
+        "filename": "tools/proto_merger/proto_file_serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2021-07-22T14:51:08Z",
+      "side": 1,
+      "message": "We\u0027re checking deleted_enums twice here, and not checking deleted_messages.  This seems likely to be a bug, so I\u0027ve put up a follow-up fix: https://android-review.googlesource.com/c/platform/external/perfetto/+/1775025",
+      "revId": "cb07e44638b99718b8c54bc19f8dbd84a3743dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
