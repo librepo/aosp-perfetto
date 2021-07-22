@@ -16,6 +16,46 @@
       "message": "ptal, thanks!",
       "revId": "7676fb9b1d888f2d2b37077739c9b8b5989c7d9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18a6edb_840b5d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-22T17:07:33Z",
+      "side": 1,
+      "message": "aaaaah that explains most of the races on permalink. thanks for tracking this down.",
+      "revId": "7676fb9b1d888f2d2b37077739c9b8b5989c7d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6c54be_eee7b761",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-22T17:07:33Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 449,
+        "startChar": 41,
+        "endLine": 449,
+        "endChar": 48
+      },
+      "revId": "7676fb9b1d888f2d2b37077739c9b8b5989c7d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
