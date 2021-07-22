@@ -89,10 +89,10 @@ class ThreadStateTrack extends Track<Config, Data> {
 
       const color = colorForState(state);
 
-      let colorStr = `hsl(${color.h},${color.s}%,${color.l}%)`;
-      if (color.a) {
-        colorStr = `hsla(${color.h},${color.s}%,${color.l}%, ${color.a})`;
-      }
+      const colorStr = `hsl(${color.h},${color.s}%,${color.l}%)`;
+      // if (color.a) {
+      //   colorStr = `hsla(${color.h},${color.s}%,${color.l}%, ${color.a})`;
+      // }
       ctx.fillStyle = colorStr;
 
       const rectWidth = rectEnd - rectStart;

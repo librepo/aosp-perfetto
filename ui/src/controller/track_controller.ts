@@ -93,7 +93,8 @@ export abstract class TrackController<
 
   publish(data: Data): void {
     this.data = data;
-    globals.publish('TrackData', {id: this.trackId, data});
+    // tslint:disable-next-line no-any
+    (window as any).frontendApi.publishTrackData({id: this.trackId, data});
   }
 
   /**
