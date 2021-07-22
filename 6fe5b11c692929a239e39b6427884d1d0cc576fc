@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f28feae_58ebcac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-22T19:35:54Z",
+      "side": 1,
+      "message": "Seems reasonable but a couple of comments.",
+      "revId": "6fe5b11c692929a239e39b6427884d1d0cc576fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3675a1ea_c1de76aa",
+        "filename": "tools/prebuilt_template.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-22T19:35:54Z",
+      "side": 1,
+      "message": "I have a pet peeve against creating . files in home directory. Can we move this to .local/share/perfetto instead?",
+      "range": {
+        "startLine": 50,
+        "startChar": 47,
+        "endLine": 50,
+        "endChar": 56
+      },
+      "revId": "6fe5b11c692929a239e39b6427884d1d0cc576fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d08a30e_b1b8e3cc",
+        "filename": "tools/roll-prebuilts",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-22T19:35:54Z",
+      "side": 1,
+      "message": "This isn\u0027t going to work for the heap_profile script btw which is significantly more complicated.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "6fe5b11c692929a239e39b6427884d1d0cc576fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
