@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f120c5_f2291f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-23T18:55:45Z",
+      "side": 1,
+      "message": "just some changes in the filepath function. Thanks for fixing this!",
+      "revId": "943035990794a943bef09959128f3436209854be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db5486d_dd85c3d8",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-23T18:55:45Z",
+      "side": 1,
+      "message": "it is a bit weird to find all possible size and add here. maybe just change this to use std::string instead?\n\nstd::string file_path;\nfile_path.append();\n\nit is not efficient, but this is done once per file, so should not affect performance much.",
+      "revId": "943035990794a943bef09959128f3436209854be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd9d970_fbf27ea0",
+        "filename": "src/profiling/symbolizer/breakpad_symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-07-23T18:55:45Z",
+      "side": 1,
+      "message": "since you are here can you also fix this?\n```\n#include \"perfetto/base/build_config.h\"\n\n// TODO: Add a path utility to perfetto to use here.\nif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)\nwriter.append(\u0027\\\u0027)\n#else\nwriter.append(\u0027/\u0027)\n#endif\n```",
+      "revId": "943035990794a943bef09959128f3436209854be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
