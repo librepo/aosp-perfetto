@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2e8407_86c19097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-23T00:12:10Z",
+      "side": 1,
+      "message": "have a cursory look and let\u0027s chat about this at some point.\nMainly look at the TODOs, I annotated most of my doubts there.\nJust look at cpu_slices/frontend.ts, the rest is just hacks to make\nthe rest compile.",
+      "revId": "1c28a00820c320d6167bd9d939444d880f93805b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
