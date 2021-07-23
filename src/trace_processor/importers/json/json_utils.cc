@@ -52,6 +52,7 @@ base::Optional<int64_t> CoerceToTs(TimeUnit unit, const Json::Value& value) {
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
   switch (static_cast<size_t>(value.type())) {
     case Json::realValue:
+      PERFETTO_ELOG("<-------------------------- 1");
       return static_cast<int64_t>(value.asDouble() *
                                   static_cast<double>(TimeUnitToNs(unit)));
     case Json::uintValue:
@@ -209,6 +210,7 @@ bool AddJsonValueToArgs(const Json::Value& value,
                        Variadic::UnsignedInteger(value.asUInt64()));
       return true;
     case Json::ValueType::realValue:
+      PERFETTO_ELOG("<-------------------------- 2");
       inserter->AddArg(flat_key_id, key_id, Variadic::Real(value.asDouble()));
       return true;
     case Json::ValueType::stringValue:
