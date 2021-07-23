@@ -231,6 +231,7 @@ export class TraceController extends Controller<States> {
       this.engine = new WasmEngineProxy(
           this.engineId, enginePort, LoadingManager.getInstance);
     }
+    (window as {} as {engine: Engine}).engine = this.engine;  // TODO unhack.
 
     globals.dispatch(Actions.setEngineReady({
       engineId: this.engineId,
@@ -550,16 +551,16 @@ export class TraceController extends Controller<States> {
       );
     `);
 
-    for (const metric
-             of ['android_startup',
-                 'android_ion',
-                 'android_dma_heap',
-                 'android_thread_time_in_state',
-                 'android_surfaceflinger',
-                 'android_batt',
-                 'android_sysui_cuj',
-                 'android_jank',
-                 'trace_metadata']) {
+    for (const metric of [/*'android_startup',
+                          'android_ion',
+                          'android_dma_heap',
+                          'android_thread_time_in_state',
+                          'android_surfaceflinger',
+                          'android_batt',
+                          'android_sysui_cuj',
+                          'android_jank',
+             'trace_metadata'*/
+    ]) {
       this.updateStatus(`Computing ${metric} metric`);
       try {
         // We don't care about the actual result of metric here as we are just
