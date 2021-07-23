@@ -30,7 +30,7 @@ namespace {
 // Returns the file path for a breakpad symbol file with the given |build_id|.
 std::string MakeFilePath(const std::string& build_id,
                          const std::string& symbol_dir_path) {
-  char file_path[1000];
+  char file_path[1024];
   // The directory of the symbol file is stored in an environment variable.
   constexpr char kBreakpadSuffix[] = ".breakpad";
   // Append file name to symbol directory path using |build_id| and
