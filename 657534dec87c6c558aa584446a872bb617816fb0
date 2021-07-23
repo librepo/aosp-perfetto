@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e99c5be_2625abb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-23T18:23:54Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "657534dec87c6c558aa584446a872bb617816fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337eaca9_5ef24c68",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-23T18:23:54Z",
+      "side": 1,
+      "message": "typo: originaly",
+      "range": {
+        "startLine": 34,
+        "startChar": 65,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "657534dec87c6c558aa584446a872bb617816fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
