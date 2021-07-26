@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b79ebb0_5b269774",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-26T16:56:12Z",
+      "side": 1,
+      "message": "I kind of like the idea to disconnect and reconnect when starting a startup tracing session if we\u0027re already connected but don\u0027t have an SMB (with the approriate warning about that in the documentation). I can\u0027t really think of any major downsides with that approach -- mainly just that if there\u0027s another session starting in the service at the same time, we might lose a bit of data while we reconnect.",
+      "parentUuid": "0a3ed1b6_79be600f",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "688c70b1_88bada90",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 3
@@ -228,6 +252,30 @@
       "side": 1,
       "message": "I don\u0027t think we need to. You shouldn\u0027t be able to get here in any build -- the CHECKs in CreateTraceWriterInternal() ensure that.\n\n(Also not sure about mixing stalling and non-stalling modes automatically somehow, seems easy to forget about some interleaving, e.g. what if you\u0027re already stalling somewhere and then create an unbound writer?)",
       "parentUuid": "9f15c678_6d2b8b88",
+      "range": {
+        "startLine": 119,
+        "startChar": 22,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3b7afd_886c5079",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-07-26T16:56:12Z",
+      "side": 1,
+      "message": "Yeah, fair enough. As long as the behavior in release builds won\u0027t let you silently shoot yourself in the foot, then this seems fine :)",
+      "parentUuid": "a31cb69d_1a2337b4",
       "range": {
         "startLine": 119,
         "startChar": 22,
