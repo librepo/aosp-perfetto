@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406b1958_c0fed95d",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-26T12:28:53Z",
+      "side": 1,
+      "message": "probably don\u0027t need this part",
+      "range": {
+        "startLine": 35,
+        "startChar": 84,
+        "endLine": 35,
+        "endChar": 101
+      },
+      "revId": "dc617810faaa163c241737c5ea1843101fffb455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
