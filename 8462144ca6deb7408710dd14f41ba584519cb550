@@ -211,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10898875_a70a8c66",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-26T12:36:33Z",
+      "side": 1,
+      "message": "I fully agree with the rationale but... can\u0027t that be achieved by:\n1. Having the implementation in a function within one class.\n2. Subclassing the implementation in the test?\n\nimho the balance between loss-of-readability and the goal (testing) is a bit too heavy in this case. So many layers to go through a bunch of key value pairs in the end.\n\nAnyhow probably not worth spending too much time on this, so fine.",
+      "parentUuid": "e483d29d_c7160a4f",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b930fe_92c970c5",
@@ -366,6 +390,30 @@
       "side": 1,
       "message": "name is the unique id we use to identify the flag (\u0027myMagicSortingFlag\u0027) and niceName is what we show to the user (\u0027New track sorting algorithm\u0027) and description is more detail: (\u0027Sort tracks using an embedded tfLite model based on your expression while waiting for the trace to load.\u0027)\n\nI added some comments, and also renamed the variables:\n- name -\u003e id\n- niceName -\u003e name\n- description -\u003e description",
       "parentUuid": "a1911bb1_79020aa0",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0a23e9_98309f92",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-26T12:36:33Z",
+      "side": 1,
+      "message": "yeah this makes way more sense, thanks.",
+      "parentUuid": "cea35a1c_71e6fb2d",
       "range": {
         "startLine": 119,
         "startChar": 11,
@@ -590,6 +638,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c30cae95_7a342363",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-26T12:36:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81bcadd8_09bc7625",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 18
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "99939165_546367d2",
         "filename": "ui/src/frontend/flags_page.ts",
         "patchSetId": 1
@@ -660,6 +732,30 @@
       "side": 1,
       "message": "I also would like to avoid them but I can\u0027t think of an alternative here. My problem is that I want to register the flags up front. Like if there is a flag like \"Sort the flags in a magic order\" (e.g. one that we won\u0027t try to read until we load a trace) the user should be able to go to the flags page and toggle that on before they load any trace.",
       "parentUuid": "8fec1e6e_ef875ceb",
+      "range": {
+        "startLine": 54,
+        "startChar": 28,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "8462144ca6deb7408710dd14f41ba584519cb550",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d319e3_002ea890",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-07-26T12:36:33Z",
+      "side": 1,
+      "message": "agreed on the use case but the more i think about this the more I feel we should have a way to register initializers like this that are run in a very specific point (i.e. soon after all frontend.ts has initialized all the rest).\nMy fear is that at some point somebody will do something that depends on other things that might or might not be there and it will cause hard to debug bugs.\n\nFor now this is fine but I\u0027d add some very big warning to register() to make it expliit that it needs to be fully hermetic (i.e. not depend on globals or the like)",
+      "parentUuid": "559e477e_6f06cc34",
       "range": {
         "startLine": 54,
         "startChar": 28,
