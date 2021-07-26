@@ -39,6 +39,30 @@
       },
       "revId": "657534dec87c6c558aa584446a872bb617816fb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b10dbc4_13407ec3",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank_cause_queuing_delay.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-26T12:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337eaca9_5ef24c68",
+      "range": {
+        "startLine": 34,
+        "startChar": 65,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "657534dec87c6c558aa584446a872bb617816fb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
