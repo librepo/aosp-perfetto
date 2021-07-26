@@ -26,6 +26,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "569b1b4e_db83853a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-26T11:59:25Z",
+      "side": 1,
+      "message": "For posterity: We also looked at alternative ways we could write such a unit test and it seems like the simplest mechanism may be to support a ReconnectBackendForTesting(bool producer_provided_smb) or similar, which disconnects a backend and reconnects it with a producer-provided SMB.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "484d74d5_a0bd0039",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +77,23 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "Looks less scary than I thought :) Some first impressions below.",
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53ba425_840f701a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-26T11:59:25Z",
+      "side": 1,
+      "message": "(just answers for now)",
       "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a3ed1b6_79be600f",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-26T11:59:25Z",
+      "side": 1,
+      "message": "Two aspects here:\n- Even if you don\u0027t enable producer provided SMBs, you can use startup tracing as long as there\u0027s an SMB available for the backend (e.g. there was a prior session with the same backend).\n- Enabling producer-provided SMBs currently requires allocating the SMB when *connecting* to the service. That\u0027s unfortunate, because we shouldn\u0027t allocate the SMB when we don\u0027t need to trace (ever).\n\nWhat we discussed offline is that we could, in the future, support an IPC that allows providing a producer-allocated SMB after connecting to the backend, but before the backend calls SetupTracing().\n\nAn alternative would be to force-disconnect the backend when startup tracing is started for the backend and the backend doesn\u0027t have an SMB yet. Thinking about it, this might be the simplest option of them all unless I\u0027m forgetting something.\n\nI\u0027m open to any of these 😊 WDYT?",
+      "parentUuid": "a5be3bdd_e155eede",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "688c70b1_88bada90",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 3
@@ -140,6 +204,30 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "For non-debug builds, should we automatically revert to the kDrop policy?",
+      "range": {
+        "startLine": 119,
+        "startChar": 22,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31cb69d_1a2337b4",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-07-26T11:59:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to. You shouldn\u0027t be able to get here in any build -- the CHECKs in CreateTraceWriterInternal() ensure that.\n\n(Also not sure about mixing stalling and non-stalling modes automatically somehow, seems easy to forget about some interleaving, e.g. what if you\u0027re already stalling somewhere and then create an unbound writer?)",
+      "parentUuid": "9f15c678_6d2b8b88",
       "range": {
         "startLine": 119,
         "startChar": 22,
