@@ -22,6 +22,30 @@
       },
       "revId": "dc617810faaa163c241737c5ea1843101fffb455",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1680e21_4d2c88c3",
+        "filename": "protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-27T11:11:41Z",
+      "side": 1,
+      "message": "Fair removed.",
+      "parentUuid": "406b1958_c0fed95d",
+      "range": {
+        "startLine": 35,
+        "startChar": 84,
+        "endLine": 35,
+        "endChar": 101
+      },
+      "revId": "dc617810faaa163c241737c5ea1843101fffb455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
