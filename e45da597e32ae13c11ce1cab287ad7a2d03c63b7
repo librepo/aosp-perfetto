@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aeeff4b_86d49571",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-27T11:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acd786b_a089e6b3",
+      "revId": "e45da597e32ae13c11ce1cab287ad7a2d03c63b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c7a8f04_81274a66",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-26T12:36:33Z",
       "side": 1,
       "message": "out of curiosity, why the id is not just in FlagSettings?",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "e45da597e32ae13c11ce1cab287ad7a2d03c63b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6d5a33_35a296c9",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-27T11:57:20Z",
+      "side": 1,
+      "message": "Initially the setting were all optional. No strong reason any longer so I made id part of the settings.",
+      "parentUuid": "9c7a8f04_81274a66",
       "range": {
         "startLine": 63,
         "startChar": 11,
