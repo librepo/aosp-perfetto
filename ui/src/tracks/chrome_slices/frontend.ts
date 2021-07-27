@@ -24,7 +24,7 @@ import {globals} from '../../frontend/globals';
 import {SliceRect, Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
-import {Config, Data, SLICE_TRACK_KIND} from './common';
+import {CHROME_SLICE_TRACK_KIND, Config, Data} from './common';
 
 const SLICE_HEIGHT = 18;
 const TRACK_PADDING = 4;
@@ -35,7 +35,7 @@ const INNER_CHEVRON_SCALE =
     (SLICE_HEIGHT - 2 * INNER_CHEVRON_OFFSET) / SLICE_HEIGHT;
 
 export class ChromeSliceTrack extends Track<Config, Data> {
-  static readonly kind: string = SLICE_TRACK_KIND;
+  static readonly kind: string = CHROME_SLICE_TRACK_KIND;
   static create(trackState: TrackState): Track {
     return new ChromeSliceTrack(trackState);
   }

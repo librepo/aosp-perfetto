@@ -14,7 +14,9 @@
 
 import {TrackData} from '../../common/track_data';
 
-export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
+// TODO leave only CHROME_SLICE_TRACK_KIND.
+export const CHROME_SLICE_TRACK_KIND = 'ChromeSliceTrack';
+export const SLICE_TRACK_KIND = CHROME_SLICE_TRACK_KIND;
 
 export interface Config {
   maxDepth: number;

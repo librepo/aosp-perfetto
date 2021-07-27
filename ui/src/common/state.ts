@@ -12,6 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {TrackInfo} from '../tracks/track_types';
+
+export {SCROLLING_TRACK_GROUP, TrackKindPriority} from '../tracks/track_types';
+
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
  * We use this instead of using |Map| object since it is simpler and faster to
@@ -55,18 +59,9 @@ export const MAX_TIME = 180;
 // 5: Move a large number of items off frontendLocalState and onto state
 export const STATE_VERSION = 5;
 
-export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
-
 export type EngineMode = 'WASM'|'HTTP_RPC';
 
 export type NewEngineMode = 'USE_HTTP_RPC_IF_AVAILABLE'|'FORCE_BUILTIN_WASM';
-
-export enum TrackKindPriority {
-  'MAIN_THREAD' = 0,
-  'RENDER_THREAD' = 1,
-  'GPU_COMPLETION' = 2,
-  'ORDINARY' = 3
-}
 
 export type HeapProfileFlamegraphViewingOption =
     'SPACE'|'ALLOC_SPACE'|'OBJECTS'|'ALLOC_OBJECTS';
@@ -109,14 +104,8 @@ export interface TraceHttpRpcSource {
 export type TraceSource =
     TraceFileSource|TraceArrayBufferSource|TraceUrlSource|TraceHttpRpcSource;
 
-export interface TrackState {
+export interface TrackState extends TrackInfo {
   id: string;
-  engineId: string;
-  kind: string;
-  name: string;
-  trackKindPriority: TrackKindPriority;
-  trackGroup?: string;
-  config: {};
 }
 
 export interface TrackGroupState {

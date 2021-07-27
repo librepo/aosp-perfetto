@@ -20,7 +20,7 @@ import './counter/frontend';
 import './heap_profile/frontend';
 import './cpu_freq/frontend';
 import './cpu_profile/frontend';
-import './cpu_slices/frontend';
+import './cpu_slices/cpu_slice_track';
 import './process_scheduling/frontend';
 import './process_summary/frontend';
 import './thread_state/frontend';
@@ -28,3 +28,7 @@ import './async_slices/frontend';
 import './debug_slices/frontend';
 import './actual_frames/frontend';
 import './expected_frames/frontend';
+
+// New controller-less tracks.
+import './cpu_slices/cpu_slice_track';
+import './chrome_slices/chrome_slice_track';

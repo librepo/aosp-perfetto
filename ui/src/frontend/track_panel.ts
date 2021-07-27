@@ -16,7 +16,9 @@ import {hex} from 'color-convert';
 import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
+import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
+import {TrackRegistryV2} from '../tracks/track_registry';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
@@ -280,8 +282,16 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
     this.trackState = globals.state.tracks[vnode.attrs.id];
-    const trackCreator = trackRegistry.get(this.trackState.kind);
-    this.track = trackCreator.create(this.trackState);
+
+    const engine = (window as {} as {engine: Engine}).engine;  // TODO unhack.
+    const track =
+        TrackRegistryV2.forEngine(engine).createTrack(this.trackState);
+    if (track !== undefined) {
+      this.track = track;
+    } else {
+      const trackCreator = trackRegistry.get(this.trackState.kind);
+      this.track = trackCreator.create(this.trackState);
+    }
   }
 
   view() {
