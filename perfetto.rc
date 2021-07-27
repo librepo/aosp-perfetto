@@ -85,7 +85,8 @@ service mm_events /system/bin/mm_events
     user nobody
     group nobody
 
-on property:persist.mm_events.enabled=true && property:persist.traced.enable=1
+on property:persist.mm_events.trace_instance.enabled=true && \
+        property:persist.mm_events.enabled=true && property:persist.traced.enable=1
     restart mm_events   # Restart to reset backoff interval
 
 on property:persist.mm_events.enabled=false
