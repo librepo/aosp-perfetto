@@ -31,14 +31,6 @@ import time
 import uuid
 import platform
 
-
-TRACE_TO_TEXT_SHAS = {
-    'linux': '150d8e65b8173c317642abfc44f3861832fbcd4e',
-    'mac': '818143f3283559a89c311e7e506d0099d1f6408c',
-}
-TRACE_TO_TEXT_PATH = tempfile.gettempdir()
-TRACE_TO_TEXT_BASE_URL = ('https://storage.googleapis.com/perfetto/')
-
 NULL = open(os.devnull)
 NOOUT = {
     'stdout': NULL,
@@ -46,6 +38,7 @@ NOOUT = {
 }
 
 UUID = str(uuid.uuid4())[-6:]
+
 
 def check_hash(file_name, sha_value):
   file_hash = hashlib.sha1()
@@ -56,26 +49,6 @@ def check_hash(file_name, sha_value):
         break
       file_hash.update(chunk)
     return file_hash.hexdigest() == sha_value
-
-
-def load_trace_to_text(os_name):
-  sha_value = TRACE_TO_TEXT_SHAS[os_name]
-  file_name = 'trace_to_text-' + os_name + '-' + sha_value
-  local_file = os.path.join(TRACE_TO_TEXT_PATH, file_name)
-
-  if os.path.exists(local_file):
-    if not check_hash(local_file, sha_value):
-      os.remove(local_file)
-    else:
-      return local_file
-
-  url = TRACE_TO_TEXT_BASE_URL + file_name
-  subprocess.check_call(['curl', '-L', '-#', '-o', local_file, url])
-  if not check_hash(local_file, sha_value):
-    os.remove(local_file)
-    raise ValueError("Invalid signature.")
-  os.chmod(local_file, 0o755)
-  return local_file
 
 
 PACKAGES_LIST_CFG = '''data_sources {
@@ -120,6 +93,7 @@ PROFILE_LOCAL_PATH = os.path.join(tempfile.gettempdir(), UUID)
 
 IS_INTERRUPTED = False
 
+
 def sigint_handler(sig, frame):
   global IS_INTERRUPTED
   IS_INTERRUPTED = True
@@ -128,43 +102,51 @@ def sigint_handler(sig, frame):
 def print_no_profile_error():
   print("No profiles generated", file=sys.stderr)
   print(
-    "If this is unexpected, check "
-    "https://perfetto.dev/docs/data-sources/native-heap-profiler#troubleshooting.",
-    file=sys.stderr)
+      "If this is unexpected, check "
+      "https://perfetto.dev/docs/data-sources/native-heap-profiler#troubleshooting.",
+      file=sys.stderr)
+
 
 def known_issues_url(number):
   return ('https://perfetto.dev/docs/data-sources/native-heap-profiler'
           '#known-issues-android{}'.format(number))
 
+
 KNOWN_ISSUES = {
-  '10': known_issues_url(10),
-  'Q': known_issues_url(10),
-  '11': known_issues_url(11),
-  'R': known_issues_url(11),
+    '10': known_issues_url(10),
+    'Q': known_issues_url(10),
+    '11': known_issues_url(11),
+    'R': known_issues_url(11),
 }
+
 
 def maybe_known_issues():
   release_or_codename = subprocess.check_output(
-    ['adb', 'shell', 'getprop', 'ro.build.version.release_or_codename']
-  ).decode('utf-8').strip()
+      ['adb', 'shell', 'getprop',
+       'ro.build.version.release_or_codename']).decode('utf-8').strip()
   return KNOWN_ISSUES.get(release_or_codename, None)
+
 
 SDK = {
     'R': 30,
 }
 
+
 def release_or_newer(release):
-  sdk = int(subprocess.check_output(
-    ['adb', 'shell', 'getprop', 'ro.system.build.version.sdk']
-  ).decode('utf-8').strip())
+  sdk = int(
+      subprocess.check_output(
+          ['adb', 'shell', 'getprop',
+           'ro.system.build.version.sdk']).decode('utf-8').strip())
   if sdk >= SDK[release]:
     return True
   codename = subprocess.check_output(
-    ['adb', 'shell', 'getprop', 'ro.build.version.codename']
-  ).decode('utf-8').strip()
+      ['adb', 'shell', 'getprop',
+       'ro.build.version.codename']).decode('utf-8').strip()
   return codename == release
 
+
 ORDER = ['-n', '-p', '-i', '-o']
+
 
 def arg_order(action):
   result = len(ORDER)
@@ -173,15 +155,17 @@ def arg_order(action):
       result = min(ORDER.index(opt), result)
   return result, action.option_strings[0].strip('-')
 
+
 def print_options(parser):
   for action in sorted(parser._actions, key=arg_order):
     if action.help is argparse.SUPPRESS:
       continue
     opts = ', '.join('`' + x + '`' for x in action.option_strings)
-    metavar = '' if action.metavar is None else ' _'     + action.metavar + '_'
+    metavar = '' if action.metavar is None else ' _' + action.metavar + '_'
     print('{}{}'.format(opts, metavar))
     print(':    {}'.format(action.help))
     print()
+
 
 def main(argv):
   parser = argparse.ArgumentParser()
@@ -229,14 +213,12 @@ def main(argv):
   parser.add_argument(
       "--all-heaps",
       action="store_true",
-      help="Collect allocations from all heaps registered by target."
-  )
+      help="Collect allocations from all heaps registered by target.")
   parser.add_argument(
       "--no-android-tree-symbolization",
       action="store_true",
       help="Do not symbolize using currently lunched target in the "
-      "Android tree."
-  )
+      "Android tree.")
   parser.add_argument(
       "--disable-selinux",
       action="store_true",
@@ -314,10 +296,7 @@ def main(argv):
       metavar="DIRECTORY",
       default=None)
   parser.add_argument(
-      "--print-options",
-      action="store_true",
-      help=argparse.SUPPRESS
-  )
+      "--print-options", action="store_true", help=argparse.SUPPRESS)
 
   args = parser.parse_args()
   if args.print_options:
@@ -352,8 +331,8 @@ def main(argv):
     target_cfg += CFG_INDENT + "block_client: true\n"
   if args.block_client_timeout:
     target_cfg += (
-      CFG_INDENT + "block_client_timeout_us: %s\n" % args.block_client_timeout
-    )
+        CFG_INDENT +
+        "block_client_timeout_us: %s\n" % args.block_client_timeout)
   if args.no_startup:
     target_cfg += CFG_INDENT + "no_startup: true\n"
   if args.no_running:
@@ -401,25 +380,9 @@ def main(argv):
 
   # Do this AFTER print_config so we do not download trace_to_text only to
   # print out the config.
-  has_trace_to_text = True
   if trace_to_text_binary is None:
-    os_name = None
-    if sys.platform.startswith('linux'):
-      os_name = 'linux'
-    elif sys.platform.startswith('darwin'):
-      os_name = 'mac'
-    elif sys.platform.startswith('win32'):
-      has_trace_to_text = False
-    else:
-      print("Invalid platform: {}".format(sys.platform), file=sys.stderr)
-      return 1
-
-    arch = platform.machine()
-    if arch not in ['x86_64', 'amd64']:
-      has_trace_to_text = False
-
-    if has_trace_to_text:
-      trace_to_text_binary = load_trace_to_text(os_name)
+    trace_to_text_binary = get_perfetto_prebuilt(
+        MANIFEST, 'trace_to_text', soft_fail=True)
 
   known_issues = maybe_known_issues()
   if known_issues:
@@ -432,8 +395,8 @@ def main(argv):
   if uuid_trace:
     profile_device_path = '/data/misc/perfetto-traces/profile-' + UUID
   else:
-    user = subprocess.check_output(
-      ['adb', 'shell', 'whoami']).decode('utf-8').strip()
+    user = subprocess.check_output(['adb', 'shell',
+                                    'whoami']).decode('utf-8').strip()
     profile_device_path = '/data/misc/perfetto-traces/profile-' + user
 
   perfetto_cmd = ('CFG=\'{cfg}\'; echo ${{CFG}} | '
@@ -461,18 +424,17 @@ def main(argv):
     os.mkdir(profile_target)
 
   if not os.path.isdir(profile_target):
-    print("Output directory {} not found".format(profile_target),
-            file=sys.stderr)
+    print(
+        "Output directory {} not found".format(profile_target), file=sys.stderr)
     return 1
 
   if os.listdir(profile_target):
-    print("Output directory {} not empty".format(profile_target),
-            file=sys.stderr)
+    print(
+        "Output directory {} not empty".format(profile_target), file=sys.stderr)
     return 1
 
   perfetto_pid = subprocess.check_output(
-      ['adb', 'exec-out',
-       perfetto_cmd.format(cfg=cfg)]).strip()
+      ['adb', 'exec-out', perfetto_cmd.format(cfg=cfg)]).strip()
   try:
     perfetto_pid = int(perfetto_pid.strip())
   except ValueError:
@@ -503,8 +465,8 @@ def main(argv):
       time.sleep(1)
     subprocess.check_call(
         ['adb', 'pull', '/data/local/tmp/heapprofd_profile', profile_target])
-    print(
-      "Pulled simpleperf profile to " + profile_target + "/heapprofd_profile")
+    print("Pulled simpleperf profile to " + profile_target +
+          "/heapprofd_profile")
 
   # Wait for perfetto cmd to return.
   while exists:
@@ -513,15 +475,17 @@ def main(argv):
     time.sleep(1)
 
   profile_host_path = os.path.join(profile_target, 'raw-trace')
-  subprocess.check_call(
-    ['adb', 'pull', profile_device_path, profile_host_path], stdout=NULL)
+  subprocess.check_call(['adb', 'pull', profile_device_path, profile_host_path],
+                        stdout=NULL)
   if uuid_trace:
-    subprocess.check_call(
-          ['adb', 'shell', 'rm', profile_device_path], stdout=NULL)
+    subprocess.check_call(['adb', 'shell', 'rm', profile_device_path],
+                          stdout=NULL)
 
-  if not has_trace_to_text:
+  if trace_to_text_binary is None:
     print('Wrote profile to {}'.format(profile_host_path))
-    print('This file can be opened using the Perfetto UI, https://ui.perfetto.dev')
+    print(
+        'This file can be opened using the Perfetto UI, https://ui.perfetto.dev'
+    )
     return 0
 
   binary_path = os.getenv('PERFETTO_BINARY_PATH')
@@ -544,29 +508,32 @@ def main(argv):
     with open(os.path.join(profile_target, 'symbols'), 'w') as fd:
       ret = subprocess.call([
           trace_to_text_binary, 'symbolize',
-          os.path.join(profile_target, 'raw-trace')],
-          env=dict(os.environ, PERFETTO_BINARY_PATH=binary_path),
-          stdout=fd)
+          os.path.join(profile_target, 'raw-trace')
+      ],
+                            env=dict(
+                                os.environ, PERFETTO_BINARY_PATH=binary_path),
+                            stdout=fd)
     if ret == 0:
       concat_files.append(os.path.join(profile_target, 'symbols'))
     else:
-      print("Failed to symbolize. Continuing without symbols.",
-      file=sys.stderr)
+      print("Failed to symbolize. Continuing without symbols.", file=sys.stderr)
 
   proguard_map = os.getenv('PERFETTO_PROGUARD_MAP')
   if proguard_map is not None:
     with open(os.path.join(profile_target, 'deobfuscation-packets'), 'w') as fd:
       ret = subprocess.call([
           trace_to_text_binary, 'deobfuscate',
-          os.path.join(profile_target, 'raw-trace')],
-          env=dict(os.environ, PERFETTO_PROGUARD_MAP=proguard_map),
-          stdout=fd)
+          os.path.join(profile_target, 'raw-trace')
+      ],
+                            env=dict(
+                                os.environ, PERFETTO_PROGUARD_MAP=proguard_map),
+                            stdout=fd)
     if ret == 0:
-      concat_files.append(
-        os.path.join(profile_target, 'deobfuscation-packets'))
+      concat_files.append(os.path.join(profile_target, 'deobfuscation-packets'))
     else:
-      print("Failed to deobfuscate. Continuing without deobfuscated.",
-      file=sys.stderr)
+      print(
+          "Failed to deobfuscate. Continuing without deobfuscated.",
+          file=sys.stderr)
 
   if len(concat_files) > 1:
     with open(os.path.join(profile_target, 'symbolized-trace'), 'wb') as out:
@@ -598,26 +565,152 @@ def main(argv):
     shutil.copy(os.path.join(profile_path, profile_file), profile_target)
 
   subprocess.check_call(
-      ['gzip'] +
-      [os.path.join(profile_target, x) for x in profile_files])
+      ['gzip'] + [os.path.join(profile_target, x) for x in profile_files])
 
   symlink_path = None
   if args.output is None:
     symlink_path = os.path.join(
-      os.path.dirname(profile_target), "heap_profile-latest")
+        os.path.dirname(profile_target), "heap_profile-latest")
     if os.path.lexists(symlink_path):
       os.unlink(symlink_path)
     os.symlink(profile_target, symlink_path)
 
   if symlink_path is not None:
-    print("Wrote profiles to {} (symlink {})".format(
-        profile_target, symlink_path))
+    print("Wrote profiles to {} (symlink {})".format(profile_target,
+                                                     symlink_path))
   else:
     print("Wrote profiles to {}".format(profile_target))
 
   print("These can be viewed using pprof. Googlers: head to pprof/ and "
         "upload them.")
 
+
+# BEGIN_SECTION_GENERATED_BY(roll-prebuilts)
+MANIFEST = [{
+    'tool':
+        'trace_to_text',
+    'arch':
+        'mac-amd64',
+    'file_name':
+        'trace_to_text',
+    'file_size':
+        7087080,
+    'url':
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/aab2d4af0bbce0d8d5cc45202d6eec8d130dbea5/mac-amd64/trace_to_text',
+    'sha256':
+        '7d957c005b0dc130f5bd855d6cec27e060d38841b320d04840afc569f9087490',
+    'platform':
+        'darwin',
+    'machine':
+        'x86_64'
+}, {
+    'tool':
+        'trace_to_text',
+    'arch':
+        'linux-amd64',
+    'file_name':
+        'trace_to_text',
+    'file_size':
+        7427784,
+    'url':
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/aab2d4af0bbce0d8d5cc45202d6eec8d130dbea5/linux-amd64/trace_to_text',
+    'sha256':
+        'a9844325d74bcc0e301981f2f4518119a7559cb69bc698d3fb4cdf83a7d7a07e',
+    'platform':
+        'linux',
+    'machine':
+        'x86_64'
+}, {
+    'tool':
+        'trace_to_text',
+    'arch':
+        'windows-amd64',
+    'file_name':
+        'trace_to_text.exe',
+    'file_size':
+        6695936,
+    'url':
+        'https://commondatastorage.googleapis.com/perfetto-luci-artifacts/aab2d4af0bbce0d8d5cc45202d6eec8d130dbea5/windows-amd64/trace_to_text.exe',
+    'sha256':
+        'c39cbf058238da75c60edff36a0318ca0438c47a373b22d4c67c92304724e226',
+    'platform':
+        'win32',
+    'machine':
+        'amd64'
+}]
+
+
+# This function is copy/pasted by tools/roll-prebuilts in different places:
+# - Into the tools/{trace_processor, traceconv} scripts, which are just plain
+#   wrappers around executables.
+# - Into the tools/{heap_profiler, record_android_trace} scripts, which are hand
+#   edited for the rest.
+# If you wish to make edits to this code, you need to change only
+# /tools/get_perfetto_prebuilt.py and run /tools/roll-prebuilts to regenerate
+# all the others scripts this is embedded into.
+def get_perfetto_prebuilt(manifest, tool_name, soft_fail=False):
+  """ Downloads the prebuilt, if necessary, and returns its path on disk. """
+
+  # The first time this is invoked, it downloads the |url| and caches it into
+  # ~/.perfetto/prebuilts/$tool_name. On subsequent invocations it just runs the
+  # cached version.
+  def download_or_get_cached(file_name, url, sha256):
+    import os, hashlib, subprocess
+    dir = os.path.join(
+        os.path.expanduser('~'), '.local', 'share', 'perfetto', 'prebuilts')
+    os.makedirs(dir, exist_ok=True)
+    bin_path = os.path.join(dir, file_name)
+    sha256_path = os.path.join(dir, file_name + '.sha256')
+    needs_download = True
+
+    # Avoid recomputing the SHA-256 on each invocation. The SHA-256 of the last
+    # download is cached into file_name.sha256, just check if that matches.
+    if os.path.exists(bin_path) and os.path.exists(sha256_path):
+      with open(sha256_path, 'rb') as f:
+        digest = f.read().decode()
+        if digest == sha256:
+          needs_download = False
+
+    if needs_download:
+      # Either the filed doesn't exist or the SHA256 doesn't match.
+      tmp_path = bin_path + '.tmp'
+      print('Downloading ' + url)
+      subprocess.check_call(['curl', '-f', '-L', '-#', '-o', tmp_path, url])
+      with open(tmp_path, 'rb') as fd:
+        actual_sha256 = hashlib.sha256(fd.read()).hexdigest()
+      if actual_sha256 != sha256:
+        raise 'Checksum mismatch for %s (actual: %s, expected: %s)' % (
+            url, actual_sha256, sha256)
+      os.chmod(tmp_path, 0o755)
+      os.rename(tmp_path, bin_path)
+      with open(sha256_path, 'w') as f:
+        f.write(sha256)
+    return bin_path
+    # --- end of download_or_get_cached() ---
+
+  # --- get_perfetto_prebuilt() function starts here. ---
+  import os, platform, sys
+  plat = sys.platform.lower()
+  machine = platform.machine().lower()
+  manifest_entry = None
+  for entry in manifest:
+    if entry.get('tool') == tool_name and entry.get(
+        'platform') == plat and entry.get('machine') == machine:
+      manifest_entry = entry
+      break
+  if manifest_entry is None:
+    if soft_fail:
+      return None
+    raise ('No prebuilts available for %s/%s\n' % (plat, machine) +
+           'See https://perfetto.dev/docs/contributing/build-instructions')
+
+  return download_or_get_cached(
+      file_name=manifest_entry['file_name'],
+      url=manifest_entry['url'],
+      sha256=manifest_entry['sha256'])
+
+
+# END_SECTION_GENERATED_BY(roll-prebuilts)
 
 if __name__ == '__main__':
   sys.exit(main(sys.argv))
