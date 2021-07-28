@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "5c11db4ea7be6761aec1983253d658b3302146b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8395b45_2a1d5653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-28T13:59:31Z",
+      "side": 1,
+      "message": "Actually, I was a bit premature with the LGTM, let me check whether any of the C++ code (e.g. flamegraph tables) makes implied assumptions about timestamps being sorted.\n\nWill reply by EOD.",
+      "revId": "5c11db4ea7be6761aec1983253d658b3302146b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
