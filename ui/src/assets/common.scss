@@ -207,15 +207,18 @@ button.close {
 
 .query-table-container {
   width: 100%;
-  overflow-x: auto;
 }
 
 .query-table {
     width: 100%;
-    border-collapse: collapse;
     font-size: 14px;
     border: 0;
+    thead.pivot-table-header{
+      cursor: pointer;
+    }
     thead td {
+        position: sticky;
+        top: 0;
         background-color: hsl(214, 22%, 90%);
         color: #262f3c;
         text-align: center;
@@ -618,4 +621,85 @@ button.query-ctrl {
 
 .disallow-selection {
   user-select: none;
+}
+
+.pivot-table-status-container {
+  font: inherit;
+  table:first-child {
+    float: left;
+    margin-right:50px;
+  }
+  td {
+    min-width: 150px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  th, h2 {
+    font-weight: bold;
+    text-align: left;
+    min-width: 150px;
+  }
+  label {
+    cursor: pointer;
+  }
+  select {
+    font-weight: 100;
+    margin: 3px;
+    color: #333;
+    font-size: 15px;
+    align-items: center;
+  }
+  span:nth-of-type(2) {
+    margin-left: 1rem;
+  }
+  section.button-group {
+    text-align: center;
+    button {
+      background-color: #262f3c;
+      color: #fff;
+      border-radius: 10px;
+      padding: 2px 5px;
+      font-weight: bold;
+      font-size: 13px;
+      min-width: 7em;
+      margin-right: 1rem;
+    }
+  }
+  section {
+    margin: 1rem;
+  }
+}
+
+div.pivot-table-tab {
+  button {
+    background: #262f3c;
+    color: white;
+    border-radius: 10px;
+    font-size: 12px;
+    height: 20px;
+    line-height: 18px;
+    min-width: 7em;
+    margin: 0.2rem;
+  }
+  span {
+    user-select: text;
+    flex-grow: 1;
+  }
+}
+
+.spinner {
+    display: inline-block;
+    vertical-align: middle;
+    box-sizing: border-box;
+      width: 18px;
+      height: 18px;
+      margin-left: 10px;
+      border-radius: 50%;
+      border: 2px solid #408ee0;
+      border-color: #408ee0 transparent #408ee0 transparent;
+      animation: spinner 1.25s linear infinite;
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 }

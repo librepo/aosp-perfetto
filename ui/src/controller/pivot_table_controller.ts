@@ -15,7 +15,11 @@
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
 import {PivotTableQueryGenerator} from '../common/pivot_table_query_generator';
-import {runQuery} from '../common/queries';
+import {
+  PivotTableQueryResponse,
+  QueryResponse,
+  runQuery,
+} from '../common/queries';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -26,6 +30,51 @@ const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
 export interface PivotTableControllerArgs {
   pivotTableId: string;
   engine: Engine;
+}
+
+function getPivotTableQueryResponse(
+    pivotTableId: string, queryResp: QueryResponse): PivotTableQueryResponse {
+  const columns = [];
+  for (const column of queryResp.columns) {
+    let tableName: string;
+    let columnName: string;
+    let aggregation: string|undefined;
+    try {
+      tableName = column.split(' ')[0];
+      columnName = column.split(' ')[1];
+      if (column.split(' ').length === 3) {
+        aggregation = column.split(' ')[2].split('_')[0].replace(/[()]/g, '');
+      }
+    } catch {
+      // Naming based on getPivotAlias and getAggregationAlias in
+      // PivotTableQueryGenerator.
+      throw Error(
+          'Column name should at least include tableName and columnName' +
+          ' separated by space');
+    }
+
+    let order = 'DESC';
+    if (aggregation !== undefined) {
+      const column =
+          globals.state.pivotTable[pivotTableId].selectedAggregations.find(
+              element => element.tableName === tableName &&
+                  element.columnName === columnName &&
+                  element.aggregation === aggregation);
+      if (column === undefined) {
+        throw Error(
+            'Aggregation in query response not in selectedAggregations.');
+      }
+      order = column.order;
+    }
+    columns.push({name: column, tableName, columnName, aggregation, order});
+  }
+
+  return {
+    columns,
+    rows: queryResp.rows,
+    error: queryResp.error,
+    durationMs: queryResp.durationMs
+  };
 }
 
 export class PivotTableController extends Controller<'main'> {
@@ -52,7 +101,7 @@ export class PivotTableController extends Controller<'main'> {
 
     switch (requestedAction) {
       case 'UPDATE':
-        globals.dispatch(Actions.toggleRequestedPivotTablePivot(
+        globals.dispatch(Actions.updatePivotTableColumnOnSelectedIndex(
             {pivotTableId: this.pivotTableId}));
         break;
 
@@ -72,10 +121,16 @@ export class PivotTableController extends Controller<'main'> {
             globals.state.pivotTable[this.pivotTableId].selectedPivots,
             globals.state.pivotTable[this.pivotTableId].selectedAggregations);
         if (query !== this.previousQuery) {
+          globals.dispatch(
+              Actions.toggleQueryLoading({pivotTableId: this.pivotTableId}));
           runQuery(this.pivotTableId, query, this.engine).then(resp => {
             console.log(`Query ${query} took ${resp.durationMs} ms`);
-            globals.dispatch(Actions.setPivotTableQueryResponse(
-                {pivotTableId: this.pivotTableId, resp}));
+            globals.dispatch(Actions.setPivotTableQueryResponse({
+              pivotTableId: this.pivotTableId,
+              resp: getPivotTableQueryResponse(this.pivotTableId, resp)
+            }));
+            globals.dispatch(
+                Actions.toggleQueryLoading({pivotTableId: this.pivotTableId}));
           });
           this.previousQuery = query;
         }
@@ -88,7 +143,7 @@ export class PivotTableController extends Controller<'main'> {
         break;
 
       default:
-        throw new Error(`Unexpected state ${this.state}`);
+        throw new Error(`Unexpected requested action ${requestedAction}`);
     }
   }
 

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {AggregationAttrs, PivotAttrs} from './pivot_table_query_generator';
-import {QueryResponse} from './queries';
+import {PivotTableQueryResponse} from './queries';
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -290,7 +290,8 @@ export interface PivotTableState {
   isPivot: boolean;
   requestedAction?:
       string;  // Unset after pivot table column request is handled.
-  queryResp?: QueryResponse;
+  queryResp?: PivotTableQueryResponse;
+  isLoadingQuery: boolean;
 }
 
 export interface State {

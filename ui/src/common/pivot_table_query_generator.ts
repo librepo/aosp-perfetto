@@ -25,16 +25,17 @@ export interface PivotAttrs {
 }
 
 function getPivotAlias(pivot: PivotAttrs): string {
-  return `${pivot.tableName}_${pivot.columnName}`;
+  return `"${pivot.tableName} ${pivot.columnName}"`;
 }
 
 function getAggregationAlias(
     aggregation: AggregationAttrs, index?: number): string {
-  let alias = `${aggregation.aggregation}_${aggregation.tableName}_${
-      aggregation.columnName}`;
+  let alias = `"${aggregation.tableName} ${aggregation.columnName} (${
+      aggregation.aggregation}`;
   if (index !== undefined) {
     alias += `_${index}`;
   }
+  alias += ')"';
   return alias;
 }
 

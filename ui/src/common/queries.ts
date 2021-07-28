@@ -18,6 +18,20 @@ import {Row} from './query_result';
 
 const MAX_DISPLAY_ROWS = 10000;
 
+export interface ColumnAttrs {
+  name: string;
+  columnName: string;
+  tableName: string;
+  aggregation?: string;
+  order: string;
+}
+export interface PivotTableQueryResponse {
+  columns: ColumnAttrs[];
+  rows: Row[];
+  error?: string;
+  durationMs: number;
+}
+
 export interface QueryResponse {
   id: string;
   query: string;

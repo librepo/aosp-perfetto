@@ -31,7 +31,7 @@ import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
 import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
 import {AggregationAttrs, PivotAttrs} from './pivot_table_query_generator';
-import {QueryResponse} from './queries';
+import {PivotTableQueryResponse} from './queries';
 import {
   AdbRecordingTarget,
   Area,
@@ -165,6 +165,28 @@ function getSelectedPivotTableColumnAttrs(
   }
 
   return {aggregation, tableName, columnName};
+}
+
+// Gets index of requested column in selectedPivots or selectedAggregations
+// if exists.
+function getselectedPivotTableColumnIndex(state: StateDraft, args: {
+  pivotTableId: string,
+  tableName: string,
+  columnName: string,
+  aggregation?: string
+}) {
+  let storage: Array<PivotAttrs|AggregationAttrs>;
+  if (args.aggregation === undefined) {
+    storage = state.pivotTable[args.pivotTableId].selectedPivots;
+  } else {
+    storage = state.pivotTable[args.pivotTableId].selectedAggregations;
+  }
+
+  return storage.findIndex(
+      element => element.columnName === args.columnName &&
+          element.tableName === args.tableName &&
+          ('aggregation' in element ? element.aggregation === args.aggregation :
+                                      true));
 }
 
 export const StateActions = {
@@ -907,6 +929,7 @@ export const StateActions = {
       selectedPivots: args.selectedPivots,
       selectedAggregations: args.selectedAggregations,
       isPivot: true,
+      isLoadingQuery: false,
     };
   },
 
@@ -914,9 +937,9 @@ export const StateActions = {
     delete state.pivotTable[args.pivotTableId];
   },
 
-  // Adds column to selectedPivots or selectedAggregations if it doesn't
-  // already exist, remove otherwise.
-  toggleRequestedPivotTablePivot(
+  // Adds column based on selected index to selectedPivots or
+  // selectedAggregations if it doesn't already exist, remove otherwise.
+  updatePivotTableColumnOnSelectedIndex(
       state: StateDraft, args: {pivotTableId: string}): void {
     const {aggregation, tableName, columnName} =
         getSelectedPivotTableColumnAttrs(
@@ -931,20 +954,94 @@ export const StateActions = {
       object = {tableName, columnName, aggregation, order: 'DESC'};
     }
 
-    // Gets index of requested column in selectedPivots or selectedAggregations
-    // if exists.
-    const index = storage.findIndex(
-        element => element.columnName === object.columnName &&
-            element.tableName === object.tableName &&
-            (('aggregation' in object && 'aggregation' in element) ?
-                 element.aggregation === object.aggregation :
-                 true));
+    const index = getselectedPivotTableColumnIndex(
+        state,
+        {pivotTableId: args.pivotTableId, tableName, columnName, aggregation});
 
     if (index === -1) {
       storage.push(object);
     } else {
       storage.splice(index, 1);
     }
+  },
+
+  // Adds column based on column attributes to selectedPivots or
+  // selectedAggregations if it doesn't already exist, remove otherwise.
+  updatePivotTableColumnOnColumnAttributes(state: StateDraft, args: {
+    pivotTableId: string,
+    tableName: string,
+    columnName: string,
+    aggregation?: string
+  }) {
+    let storage: Array<PivotAttrs|AggregationAttrs>;
+    let object: PivotAttrs|AggregationAttrs;
+    if (args.aggregation === undefined) {
+      storage = state.pivotTable[args.pivotTableId].selectedPivots;
+      object = {tableName: args.tableName, columnName: args.columnName};
+    } else {
+      storage = state.pivotTable[args.pivotTableId].selectedAggregations;
+      object = {
+        tableName: args.tableName,
+        columnName: args.columnName,
+        aggregation: args.aggregation,
+        order: 'DESC'
+      };
+    }
+    const index = getselectedPivotTableColumnIndex(state, {
+      pivotTableId: args.pivotTableId,
+      tableName: args.tableName,
+      columnName: args.columnName,
+      aggregation: args.aggregation
+    });
+
+    if (index === -1) {
+      storage.push(object);
+    } else {
+      storage.splice(index, 1);
+    }
+  },
+
+  // Moves target column to the requested destination.
+  reorderPivotTableDraggedColumn(state: StateDraft, args: {
+    pivotTableId: string,
+    targetColumnAttrs:
+        {tableName: string, columnName: string, aggregation?: string},
+    destinationColumnAttrs:
+        {tableName: string, columnName: string, aggregation?: string}
+  }) {
+    // Cannot switch between pivots and aggregations.
+    if (args.targetColumnAttrs.aggregation === undefined &&
+        args.destinationColumnAttrs.aggregation !== undefined) {
+      return;
+    }
+    if (args.targetColumnAttrs.aggregation !== undefined &&
+        args.destinationColumnAttrs.aggregation === undefined) {
+      return;
+    }
+
+    let storage: Array<PivotAttrs|AggregationAttrs>;
+    if (args.targetColumnAttrs.aggregation === undefined) {
+      storage = state.pivotTable[args.pivotTableId].selectedPivots;
+    } else {
+      storage = state.pivotTable[args.pivotTableId].selectedAggregations;
+    }
+    const oldIndex = getselectedPivotTableColumnIndex(state, {
+      pivotTableId: args.pivotTableId,
+      tableName: args.targetColumnAttrs.tableName,
+      columnName: args.targetColumnAttrs.columnName,
+      aggregation: args.targetColumnAttrs.aggregation
+    });
+
+    const newIndex = getselectedPivotTableColumnIndex(state, {
+      pivotTableId: args.pivotTableId,
+      tableName: args.destinationColumnAttrs.tableName,
+      columnName: args.destinationColumnAttrs.columnName,
+      aggregation: args.destinationColumnAttrs.aggregation
+    });
+
+    const targetColumn = storage[oldIndex];
+    storage.splice(oldIndex, 1);
+    storage.splice(newIndex, 0, targetColumn);
   },
 
   clearPivotTableColumns(state: StateDraft, args: {pivotTableId: string}):
@@ -975,10 +1072,10 @@ export const StateActions = {
   },
 
   setPivotTableQueryResponse(
-      state: StateDraft, args: {pivotTableId: string, resp: QueryResponse}):
-      void {
-        state.pivotTable[args.pivotTableId].queryResp = args.resp;
-      },
+      state: StateDraft,
+      args: {pivotTableId: string, resp: PivotTableQueryResponse}): void {
+    state.pivotTable[args.pivotTableId].queryResp = args.resp;
+  },
 
   // Dictates if the selected indexes refer to a pivot or aggregation.
   togglePivotSelection(state: StateDraft, args: {pivotTableId: string}): void {
@@ -1003,6 +1100,29 @@ export const StateActions = {
       throw Error('Aggregation selection out of bounds');
     }
     state.pivotTable[args.pivotTableId].selectedAggregationIndex = args.index;
+  },
+
+  toggleQueryLoading(state: StateDraft, args: {pivotTableId: string}): void {
+    state.pivotTable[args.pivotTableId].isLoadingQuery =
+        !state.pivotTable[args.pivotTableId].isLoadingQuery;
+  },
+
+  togglePivotTableAggregationSorting(state: StateDraft, args: {
+    pivotTableId: string,
+    tableName: string,
+    columnName: string,
+    aggregation: string
+  }): void {
+    const element =
+        state.pivotTable[args.pivotTableId].selectedAggregations.find(
+            element => element.columnName === args.columnName &&
+                element.tableName === args.tableName &&
+                element.aggregation === args.aggregation);
+    if (element === undefined) {
+      throw Error(
+          'Requested column to sort does not exist in selectedAggregations');
+    }
+    element.order === 'DESC' ? element.order = 'ASC' : element.order = 'DESC';
   },
 };
 
