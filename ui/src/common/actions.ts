@@ -28,6 +28,7 @@ import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
+import {TrackConfig} from '../tracks/track_types';
 
 import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
 import {
@@ -196,7 +197,7 @@ export const StateActions = {
       name: args.name,
       trackKindPriority: args.trackKindPriority,
       trackGroup: args.trackGroup,
-      config: args.config,
+      config: args.config as TrackConfig,
     };
     if (args.trackGroup === SCROLLING_TRACK_GROUP) {
       state.scrollingTracks.push(id);

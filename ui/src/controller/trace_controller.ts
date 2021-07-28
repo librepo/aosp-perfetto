@@ -34,6 +34,7 @@ import {
   publishOverviewData,
   publishThreads
 } from '../frontend/publish';
+import {TrackRegistryV2} from '../tracks/track_registry';
 
 import {
   CounterAggregationController
@@ -67,6 +68,7 @@ import {
 import {LoadingManager} from './loading_manager';
 import {LogsController} from './logs_controller';
 import {MetricsController} from './metrics_controller';
+import {NoopController} from './noop_controller';
 import {QueryController, QueryControllerArgs} from './query_controller';
 import {SearchController} from './search_controller';
 import {
@@ -130,14 +132,21 @@ export class TraceController extends Controller<States> {
       case 'ready':
         // At this point we are ready to serve queries and handle tracks.
         const engine = assertExists(this.engine);
+        const trackRegistry = TrackRegistryV2.forEngine(engine);
         const childControllers: Children = [];
 
         // Create a TrackController for each track.
         for (const trackId of Object.keys(globals.state.tracks)) {
           const trackCfg = globals.state.tracks[trackId];
           if (trackCfg.engineId !== this.engineId) continue;
-          if (!trackControllerRegistry.has(trackCfg.kind)) continue;
-          const trackCtlFactory = trackControllerRegistry.get(trackCfg.kind);
+
+          let trackCtlFactory;
+          if (trackRegistry.canHandleTrack(trackCfg)) {
+            trackCtlFactory = NoopController;
+          } else {
+            if (!trackControllerRegistry.has(trackCfg.kind)) continue;
+            trackCtlFactory = trackControllerRegistry.get(trackCfg.kind);
+          }
           const trackArgs: TrackControllerArgs = {trackId, engine};
           childControllers.push(Child(trackId, trackCtlFactory, trackArgs));
         }
@@ -230,6 +239,7 @@ export class TraceController extends Controller<States> {
       this.engine = new WasmEngineProxy(
           this.engineId, enginePort, LoadingManager.getInstance);
     }
+    (window as {} as {engine: Engine}).engine = this.engine;  // TODO unhack.
 
     globals.dispatch(Actions.setEngineReady({
       engineId: this.engineId,
@@ -549,16 +559,16 @@ export class TraceController extends Controller<States> {
       );
     `);
 
-    for (const metric
-             of ['android_startup',
-                 'android_ion',
-                 'android_dma_heap',
-                 'android_thread_time_in_state',
-                 'android_surfaceflinger',
-                 'android_batt',
-                 'android_sysui_cuj',
-                 'android_jank',
-                 'trace_metadata']) {
+    for (const metric of [/*'android_startup',
+                          'android_ion',
+                          'android_dma_heap',
+                          'android_thread_time_in_state',
+                          'android_surfaceflinger',
+                          'android_batt',
+                          'android_sysui_cuj',
+                          'android_jank',
+             'trace_metadata'*/
+    ]) {
       this.updateStatus(`Computing ${metric} metric`);
       try {
         // We don't care about the actual result of metric here as we are just

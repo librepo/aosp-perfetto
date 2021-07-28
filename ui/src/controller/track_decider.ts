@@ -35,7 +35,6 @@ import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_PROFILE_TRACK_KIND} from '../tracks/cpu_profile/common';
-import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
 import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND
 } from '../tracks/expected_frames/common';
@@ -45,6 +44,7 @@ import {
 } from '../tracks/process_scheduling/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
+import {TrackRegistryV2} from '../tracks/track_registry';
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
@@ -62,10 +62,12 @@ class TrackDecider {
   private utidToUuid = new Map<number, string>();
   private tracksToAdd: AddTrackArgs[] = [];
   private addTrackGroupActions: DeferredAction[] = [];
+  private trackRegistry: TrackRegistryV2;
 
   constructor(engineId: string, engine: Engine) {
     this.engineId = engineId;
     this.engine = engine;
+    this.trackRegistry = TrackRegistryV2.forEngine(engine);
   }
 
   static getTrackName(args: Partial<{
@@ -126,22 +128,6 @@ class TrackDecider {
       return `Unnamed ${kind}`;
     }
     return 'Unknown';
-  }
-
-  async addCpuSchedulingTracks(): Promise<void> {
-    const cpus = await this.engine.getCpus();
-    for (const cpu of cpus) {
-      this.tracksToAdd.push({
-        engineId: this.engineId,
-        kind: CPU_SLICE_TRACK_KIND,
-        trackKindPriority: TrackKindPriority.ORDINARY,
-        name: `Cpu ${cpu}`,
-        trackGroup: SCROLLING_TRACK_GROUP,
-        config: {
-          cpu,
-        }
-      });
-    }
   }
 
   async addCpuFreqTracks(): Promise<void> {
@@ -1085,33 +1071,36 @@ class TrackDecider {
   }
 
   async decideTracks(): Promise<DeferredAction[]> {
-    // Add first the global tracks that don't require per-process track groups.
-    await this.addCpuSchedulingTracks();
-    await this.addCpuFreqTracks();
-    await this.addGlobalAsyncTracks();
-    await this.addGpuFreqTracks();
-    await this.addGlobalCounterTracks();
-    await this.addCpuPerfCounterTracks();
-    await this.groupGlobalIonTracks();
+    for (const trackInfo of await this.trackRegistry.listAvailableTracks()) {
+      this.tracksToAdd.push(trackInfo);
+    }
 
-    // Create the per-process track groups. Note that this won't necessarily
-    // create a track per process. If a process has been completely idle and has
-    // no sched events, no track group will be emitted.
-    // Will populate this.addTrackGroupActions
-    await this.addProcessTrackGroups();
+    if (performance.now() === 0) {  // TODO comment out the rest for now
+      await this.addCpuFreqTracks();
+      await this.addGlobalAsyncTracks();
+      await this.addGpuFreqTracks();
+      await this.addGlobalCounterTracks();
+      await this.addCpuPerfCounterTracks();
+      await this.groupGlobalIonTracks();
 
-    await this.addProcessHeapProfileTracks();
-    await this.addProcessCounterTracks();
-    await this.addProcessAsyncSliceTracks();
-    await this.addActualFramesTracks();
-    await this.addExpectedFramesTracks();
-    await this.addThreadCounterTracks();
-    await this.addThreadStateTracks();
-    await this.addThreadSliceTracks();
-    await this.addThreadCpuSampleTracks();
-    await this.addLogsTrack();
-    await this.addAnnotationTracks();
+      // Create the per-process track groups. Note that this won't necessarily
+      // create a track per process. If a process has been completely idle and
+      // has no sched events, no track group will be emitted. Will populate
+      // this.addTrackGroupActions
+      await this.addProcessTrackGroups();
 
+      await this.addProcessHeapProfileTracks();
+      await this.addProcessCounterTracks();
+      await this.addProcessAsyncSliceTracks();
+      await this.addActualFramesTracks();
+      await this.addExpectedFramesTracks();
+      await this.addThreadCounterTracks();
+      await this.addThreadStateTracks();
+      await this.addThreadSliceTracks();
+      await this.addThreadCpuSampleTracks();
+      await this.addLogsTrack();
+      await this.addAnnotationTracks();
+    }
     this.addTrackGroupActions.push(
         Actions.addTracks({tracks: this.tracksToAdd}));
     return this.addTrackGroupActions;

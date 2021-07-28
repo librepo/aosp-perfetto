@@ -19,11 +19,11 @@ import {
   trackControllerRegistry,
 } from '../../controller/track_controller';
 
-import {Config, Data, SLICE_TRACK_KIND} from './common';
+import {CHROME_SLICE_TRACK_KIND, Config, Data} from './common';
 
 
 class ChromeSliceTrackController extends TrackController<Config, Data> {
-  static readonly kind = SLICE_TRACK_KIND;
+  static readonly kind = CHROME_SLICE_TRACK_KIND;
   private maxDurNs = 0;
 
   async onBoundsChange(start: number, end: number, resolution: number):

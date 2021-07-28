@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {assertExists, assertTrue} from '../base/logging';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
 import {checkerboard} from './checkerboard';
@@ -43,27 +44,31 @@ export interface SliceRect {
   visible: boolean;
 }
 
+
+
 /**
  * The abstract class that needs to be implemented by all tracks.
  */
+// TODO remove both template arguments after all tracks are switched over.
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
-  private trackId: string;
-  constructor(trackState: TrackState) {
-    this.trackId = trackState.id;
+  readonly trackId: string;
+  private trackType: 'LEGACY'|'NEW';
+
+  // TODO this is to deal with both tracks that passed the state or new tracks.
+  // A lot of tracks/*/frontend.ts do super(trackState) in their ctor.
+  // Eventually the TrackState argument will go away after all tracks are
+  // switched over to the new simpler controller-less way.
+  constructor(arg: string|TrackState) {
+    if (typeof arg === 'string') {
+      this.trackId = arg;
+      this.trackType = 'NEW';
+    } else {
+      this.trackId = assertExists(arg.id);
+      this.trackType = 'LEGACY';
+    }
   }
+
   protected abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
-
-  protected get trackState(): TrackState {
-    return globals.state.tracks[this.trackId];
-  }
-
-  get config(): Config {
-    return globals.state.tracks[this.trackId].config as Config;
-  }
-
-  data(): Data|undefined {
-    return globals.trackDataStore.get(this.trackId) as Data;
-  }
 
   getHeight(): number {
     return 40;
@@ -84,18 +89,6 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   }
 
   onMouseOut() {}
-
-  render(ctx: CanvasRenderingContext2D) {
-    globals.frontendLocalState.addVisibleTrack(this.trackState.id);
-    if (this.data() === undefined) {
-      const {visibleWindowTime, timeScale} = globals.frontendLocalState;
-      const startPx = Math.floor(timeScale.timeToPx(visibleWindowTime.start));
-      const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));
-      checkerboard(ctx, this.getHeight(), startPx, endPx);
-    } else {
-      this.renderCanvas(ctx);
-    }
-  }
 
   drawTrackHoverTooltip(
       ctx: CanvasRenderingContext2D, xPos: number, text: string,
@@ -141,5 +134,30 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
   getSliceRect(_tStart: number, _tEnd: number, _depth: number): SliceRect
       |undefined {
     return undefined;
+  }
+
+  protected get trackState(): TrackState {
+    return globals.state.tracks[this.trackId];
+  }
+
+  get config(): Config {
+    return globals.state.tracks[this.trackId].config as Config;
+  }
+
+  data(): Data|undefined {
+    assertTrue(this.trackType === 'LEGACY');
+    return globals.trackDataStore.get(this.trackId) as Data;
+  }
+
+  render(ctx: CanvasRenderingContext2D) {
+    globals.frontendLocalState.addVisibleTrack(this.trackState.id);
+    if (this.trackType === 'LEGACY' && this.data() === undefined) {
+      const {visibleWindowTime, timeScale} = globals.frontendLocalState;
+      const startPx = Math.floor(timeScale.timeToPx(visibleWindowTime.start));
+      const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));
+      checkerboard(ctx, this.getHeight(), startPx, endPx);
+    } else {
+      this.renderCanvas(ctx);
+    }
   }
 }
