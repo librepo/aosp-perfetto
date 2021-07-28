@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8f342d_fba412da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "As discussed lets create a one sentence summary about the new pop up window for selecting slices.",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fbb455_5d1fd08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "I haven\u0027t fully played around with this. Need to do some sheriff work. But this is looking really exciting and I\u0027ll do a larger review first thing tomorrow.",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10761e70_7d234d31",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "How about\n\nbool both_agg \u003d args.targetColumnAttrs.aggregation !\u003d\u003d undefined \u0026\u0026\n        args.destinationColumnAttrs.aggregation !\u003d\u003d undefined;\nbool both_pivot \u003d args.targetColumnAttrs.aggregation \u003d\u003d\u003d undefined \u0026\u0026\n        args.destinationColumnAttrs.aggregation \u003d\u003d\u003d undefined;\nif (!both_agg \u0026\u0026 !both_pivot) {\n  return;\n}\n\nThen you can do\n\nif (both_pivot) {\n  storage \u003d selectedPivots;\n} ...",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1020,
+        "endChar": 5
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e4999d_1fffd69a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Is this just\nindex \u003d getselectedPivotTableColumnIndex(args);\nif (index \u003d\u003d\u003d -1) {\n  throw Error(...);\n}\nstate.pivotTable[Id].selectedAggregations[index].order \u003d ?",
+      "range": {
+        "startLine": 1116,
+        "startChar": 3,
+        "endLine": 1120,
+        "endChar": 58
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fef4600_8c73cfe0",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Should this be written like:\n\nelement.order \u003d element.order \u003d\u003d\u003d \u0027ASC\u0027 ? \u0027ASC\u0027 : \u0027DESC\u0027;\n\n?",
+      "range": {
+        "startLine": 1125,
+        "startChar": 4,
+        "endLine": 1125,
+        "endChar": 78
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cbe337_159ca60b",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Is this intentional? Do we want a space instead of a underscore?\n\nI see you are string parsing below perhaps \n\ntableName:columnName\n\nmakes more sense? or period?\n\ntableName.columnName",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4e597b_e3e1e305",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Could requestedAction and clearing it also set and unset the loading?\n\nI.E. show the spinner while there is a pending action?",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1adf4b94_c4146caf",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "If we really need to do this parsing lets make sure it lives in a function that lives right besides the alias function that generates them. I.E. a function that takes a string and returns the parsed tableName, columnName, and aggregation.\n\nIdeally we wouldn\u0027t need it though. Could we just do:\n\n\nselectedAggregations.find(element \u003d\u003e column.startsWith(getAggregationAlias(element.tableName, element.columnName)));\n\n?",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc51e70_53d61921",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "nit: column is shadowing the column of the for loop above. I got confused originally. lets choose a different name.",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc1bb68_d13917e6",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "This is the same find function I think right? Perhaps we need a helper function?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4b7f4b_d7d02aca",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "It would be really neat that if you \"clicked\" this it would auto set your menu.\n\nI.E. if I click on slice cat in this image https://screenshot.googleplex.com/BBojUqvybf4HN3z\n\nIt should change column type to pivot, and select slice cat in the drop down so then I can easily click add/remove.",
+      "range": {
+        "startLine": 233,
+        "startChar": 15,
+        "endLine": 240,
+        "endChar": 18
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e377f8c6_b4492377",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Can we add a clickable area to set the sort order in the picker?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 63
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0427009e_31869c86",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "Should these tables have a border: https://screenshot.googleplex.com/BBojUqvybf4HN3z\n\nI found when dragging and dropping into the last position I often overshot and dropped it outside the table which didn\u0027t work.\n\nWe should either make the table visible so users naturally stay in it, or if they drop it outside the end we just pop it into the top or bottom (if they dropped it above or below), though that might be complex given they could drop it right or left as well.\n\nOr perhaps we could highlight the index its going to drop into would also work? So users can tell when they aren\u0027t over an index.",
+      "range": {
+        "startLine": 296,
+        "startChar": 7,
+        "endLine": 299,
+        "endChar": 52
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180b4a73_2205be5d",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "This modal has weird behaviour as you add and remove columns that either extend it (length wise) or width wise (as you add long aggregation names).\n\nShould we set a max size based on the longest column name so the popup doesn\u0027t change shape as you select and remove things.\n\nFor length perhaps we need some sort of scrollable div if they add to many columns?",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 20
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a112be_49cda6f9",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T15:19:36Z",
+      "side": 1,
+      "message": "I think querying as a result of pushing \"x\" is a bit confusing.\n\nI feel like we should have a button that is like \"finish \u0026 query\"\n\nIt would also be nice to have a \"cancel\" (and the \"X\" to exit default to cancel).\n\nCould we store the state locally when we originally pop up the window? And then restore it? Either by iterating through and adding/removing anything that was changed?\n\nThe cancel is definitely optional, since its not the end of the world if you can\u0027t return it back to normal.\n\nHowever would be nice, but lets definitely get a \"Finish \u0026 query\" like button so the users don\u0027t need to feel brave enough to click the \"X\"",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 1
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
