@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f57cd9_ee7d0118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-28T13:36:58Z",
+      "side": 1,
+      "message": "Friendly ping Hector, since we\u0027re moving onto the next don\u0027t want to get to out of sync 😊",
+      "revId": "167e15030bc05c4a6661038cdcae642d03279f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
