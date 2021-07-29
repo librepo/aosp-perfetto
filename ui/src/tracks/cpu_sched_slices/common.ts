@@ -1,4 +1,5 @@
-// Copyright (C) 2019 The Android Open Source Project
+
+// Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,17 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NewTrackArgs, Track} from '../../frontend/track';
-import {trackRegistry} from '../../frontend/track_registry';
-import {ChromeSliceTrack} from '../chrome_slices/frontend';
+export const CPU_SCHED_SLICE_TRACK_KIND = 'CpuSchedSliceTrack';
 
-import {ASYNC_SLICE_TRACK_KIND} from './common';
-
-export class AsyncSliceTrack extends ChromeSliceTrack {
-  static readonly kind = ASYNC_SLICE_TRACK_KIND;
-  static create(args: NewTrackArgs): Track {
-    return new AsyncSliceTrack(args);
-  }
+export interface CpuSchedSliceTrackConfig {
+  cpu: number;
 }
-
-trackRegistry.register(AsyncSliceTrack);

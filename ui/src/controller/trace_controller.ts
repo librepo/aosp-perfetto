@@ -28,7 +28,11 @@ import {NUM, NUM_NULL, STR, STR_NULL} from '../common/query_result';
 import {EngineMode} from '../common/state';
 import {TimeSpan, toNs, toNsCeil, toNsFloor} from '../common/time';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
-import {QuantizedLoad, ThreadDesc} from '../frontend/globals';
+import {
+  globals as frontendGlobals,
+  QuantizedLoad,
+  ThreadDesc
+} from '../frontend/globals';
 import {
   publishHasFtrace,
   publishMetricError,
@@ -88,15 +92,15 @@ import {decideTracks} from './track_decider';
 
 type States = 'init'|'loading_trace'|'ready';
 
-const METRICS = [
-  'android_startup',
-  'android_ion',
-  'android_dma_heap',
+const METRICS: string[] = [
+  // 'android_startup',
+  // 'android_ion',
+  // 'android_dma_heap',
   'android_thread_time_in_state',
-  'android_surfaceflinger',
-  'android_batt',
-  'android_sysui_cuj',
-  'android_jank',
+  // 'android_surfaceflinger',
+  // 'android_batt',
+  // 'android_sysui_cuj',
+  // 'android_jank',
   'trace_metadata',
 ];
 const FLAGGED_METRICS: Array<[Flag, string]> = METRICS.map(m => {
@@ -229,6 +233,10 @@ export class TraceController extends Controller<States> {
     return;
   }
 
+  onDestroy() {
+    frontendGlobals.engines.delete(this.engineId);
+  }
+
   private async loadTrace(): Promise<EngineMode> {
     this.updateStatus('Creating trace processor');
     // Check if there is any instance of the trace_processor_shell running in
@@ -256,6 +264,7 @@ export class TraceController extends Controller<States> {
       this.engine = new WasmEngineProxy(
           this.engineId, enginePort, LoadingManager.getInstance);
     }
+    frontendGlobals.engines.set(this.engineId, assertExists(this.engine));
 
     globals.dispatch(Actions.setEngineReady({
       engineId: this.engineId,

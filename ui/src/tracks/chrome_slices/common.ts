@@ -14,6 +14,7 @@
 
 import {TrackData} from '../../common/track_data';
 
+// TODO this is a mess.
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
 export interface Config {

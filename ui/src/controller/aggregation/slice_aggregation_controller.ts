@@ -18,7 +18,7 @@ import {Area, Sorting} from '../../common/state';
 import {toNs} from '../../common/time';
 import {
   ASYNC_SLICE_TRACK_KIND,
-  Config as AsyncSliceConfig
+  AsyncSliceTrackConfig
 } from '../../tracks/async_slices/common';
 import {
   Config as SliceConfig,
@@ -41,7 +41,7 @@ export class SliceAggregationController extends AggregationController {
           selectedTrackIds.push((track.config as SliceConfig).trackId);
         }
         if (track.kind === ASYNC_SLICE_TRACK_KIND) {
-          const config = track.config as AsyncSliceConfig;
+          const config = track.config as AsyncSliceTrackConfig;
           for (const id of config.trackIds) {
             selectedTrackIds.push(id);
           }

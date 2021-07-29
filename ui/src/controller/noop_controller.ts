@@ -1,4 +1,4 @@
-// Copyright (C) 2018 The Android Open Source Project
+// Copyright (C) 2021 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,16 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackData} from '../../common/track_data';
+import {Controller} from './controller';
 
-export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
+export class NoopController extends Controller<'init'> {
+  constructor(_: {}) {
+    super('init');
+  }
 
-export interface Data extends TrackData {
-  // Slices are stored in a columnar fashion. All fields have the same length.
-  ids: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
-  utids: Uint32Array;
+  run() {}
 }
-
-export interface Config { cpu: number; }

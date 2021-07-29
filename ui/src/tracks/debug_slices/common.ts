@@ -14,9 +14,3 @@
 // import {Data as ChromeSlicesData} from '../chrome_slices/common';
 
 export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
-
-export interface Config {
-  maxDepth: number;
-}
-
-export {Data} from '../chrome_slices/common';
