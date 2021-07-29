@@ -33,6 +33,23 @@
       "message": "Actually, I was a bit premature with the LGTM, let me check whether any of the C++ code (e.g. flamegraph tables) makes implied assumptions about timestamps being sorted.\n\nWill reply by EOD.",
       "revId": "5c11db4ea7be6761aec1983253d658b3302146b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a0730c_5b0c873a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-07-29T13:42:48Z",
+      "side": 1,
+      "message": "Took a closer look, I think it\u0027ll work. Let\u0027s merge this (as a hopefully temporary mitigation), thanks. One minor point: consider adding a \"if performance of profiling-related queries regresses too much, this is your culprit\" statement somewhere in the description.",
+      "revId": "5c11db4ea7be6761aec1983253d658b3302146b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
