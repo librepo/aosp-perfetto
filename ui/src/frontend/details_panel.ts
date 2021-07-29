@@ -16,6 +16,7 @@ import * as m from 'mithril';
 import {QueryResponse} from 'src/common/queries';
 
 import {Actions} from '../common/actions';
+import {featureFlags} from '../common/feature_flags';
 import {LogExists, LogExistsKey} from '../common/logs';
 
 import {AggregationPanel} from './aggregation_panel';
@@ -41,6 +42,13 @@ const UP_ICON = 'keyboard_arrow_up';
 const DOWN_ICON = 'keyboard_arrow_down';
 const DRAG_HANDLE_HEIGHT_PX = 28;
 const DEFAULT_DETAILS_HEIGHT_PX = 230 + DRAG_HANDLE_HEIGHT_PX;
+
+const PIVOT_TABLE_FLAG = featureFlags.register({
+  id: 'pivotTables',
+  name: 'Pivot tables',
+  description: 'Show experimental pivot table details tab.',
+  defaultValue: false,
+});
 
 function getFullScreenHeight() {
   const panelContainer =
@@ -284,7 +292,7 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
-    if (globals.frontendLocalState.showPivotTable) {
+    if (PIVOT_TABLE_FLAG.get()) {
       detailsPanels.push({
         key: 'pivot_table',
         name: 'Pivot Table',

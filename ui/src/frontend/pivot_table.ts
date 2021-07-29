@@ -89,18 +89,18 @@ export class PivotTable extends Panel<PivotTableAttrs> {
 
     return m(
         'div',
-        m(
-            'header.overview',
-            m(
-                'span.code',
-                m('input', {
-                  placeholder: PLACEHOLDER,
-                  oninput: (e: InputEvent) => {
-                    this.pivotTableQuery.setQuery(
-                        (e.target as HTMLInputElement).value);
-                  }
-                }),
-                m('button.query-ctrl',
+        m('header.overview',
+          m(
+              'span.code',
+              m('input', {
+                placeholder: PLACEHOLDER,
+                oninput: (e: InputEvent) => {
+                  this.pivotTableQuery.setQuery(
+                      (e.target as HTMLInputElement).value);
+                }
+              }),
+              m(
+                  'button.query-ctrl',
                   {
                     onclick: () => {
                       if (this.pivotTableQuery.getQuery().length === 0) return;
@@ -112,28 +112,20 @@ export class PivotTable extends Panel<PivotTableAttrs> {
                     }
                   },
                   'Query'),
-                ),
-            (resp === undefined || resp.error) ?
-                null :
-                m('button.query-ctrl',
-                  {
-                    onclick: () => {
-                      queryResponseToClipboard(resp);
-                    },
+              ),
+          (resp === undefined || resp.error) ?
+              null :
+              m('button.query-ctrl',
+                {
+                  onclick: () => {
+                    queryResponseToClipboard(resp);
                   },
-                  'Copy as .tsv'),
-            m('button.query-ctrl',
-              {
-                onclick: () => {
-                  globals.frontendLocalState.togglePivotTable();
-                }
-              },
-              'Close'),
-            ),
-        (resp !== undefined && resp.error) ?
-            m('.query-error', `SQL error: ${resp.error}`) :
-            m('query-table-container',
-              m('table.query-table', m('thead', header), m('tbody', rows))));
+                },
+                'Copy as .tsv'),
+          (resp !== undefined && resp.error) ?
+              m('.query-error', `SQL error: ${resp.error}`) :
+              m('query-table-container',
+                m('table.query-table', m('thead', header), m('tbody', rows)))));
   }
 
   renderCanvas() {}
