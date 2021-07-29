@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d415145_40a1df49",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-29T12:47:32Z",
+      "side": 1,
+      "message": "nit: roll-prebuilts",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "4bfb5f0610cdc45c84194bdea69babd66008ae0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0632854a_a0264407",
+        "filename": "tools/get_perfetto_prebuilt.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-29T12:47:32Z",
+      "side": 1,
+      "message": "nit: checking",
+      "range": {
+        "startLine": 25,
+        "startChar": 30,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "4bfb5f0610cdc45c84194bdea69babd66008ae0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
