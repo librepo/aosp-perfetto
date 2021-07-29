@@ -21,7 +21,7 @@ import {TrackState} from '../../common/state';
 import {toNs} from '../../common/time';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {Track} from '../../frontend/track';
+import {NewTrackArgs, Track} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
 
@@ -81,8 +81,8 @@ function getCounterScaleAttribute(scale?: CounterScaleOptions):
 
 class CounterTrack extends Track<Config, Data> {
   static readonly kind = COUNTER_TRACK_KIND;
-  static create(trackState: TrackState): CounterTrack {
-    return new CounterTrack(trackState);
+  static create(args: NewTrackArgs): CounterTrack {
+    return new CounterTrack(args.trackState);
   }
 
   private mouseXpos = 0;

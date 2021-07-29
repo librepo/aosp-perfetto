@@ -19,7 +19,7 @@ import {fromNs, toNs} from '../../common/time';
 import {HEAP_PROFILE_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {globals} from '../../frontend/globals';
 import {TimeScale} from '../../frontend/time_scale';
-import {Track} from '../../frontend/track';
+import {NewTrackArgs, Track} from '../../frontend/track';
 import {trackRegistry} from '../../frontend/track_registry';
 
 import {Config, Data, HEAP_PROFILE_TRACK_KIND} from './common';
@@ -32,8 +32,8 @@ const RECT_HEIGHT = 30.5;
 
 class HeapProfileTrack extends Track<Config, Data> {
   static readonly kind = HEAP_PROFILE_TRACK_KIND;
-  static create(trackState: TrackState): HeapProfileTrack {
-    return new HeapProfileTrack(trackState);
+  static create(args: NewTrackArgs): HeapProfileTrack {
+    return new HeapProfileTrack(args.trackState);
   }
 
   private centerY = this.getHeight() / 2;

@@ -281,7 +281,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     super();
     this.trackState = globals.state.tracks[vnode.attrs.id];
     const trackCreator = trackRegistry.get(this.trackState.kind);
-    this.track = trackCreator.create(this.trackState);
+    this.track = trackCreator.create({trackState: this.trackState});
   }
 
   view() {
