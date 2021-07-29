@@ -114,6 +114,7 @@ class TracingMuxerImpl : public TracingMuxer {
                            InterceptorBase::TracePacketCallback) override;
 
   std::unique_ptr<TracingSession> CreateTracingSession(BackendType);
+  void CreateStartupTracingSession(const TraceConfig&, BackendType);
 
   // Producer-side bookkeeping methods.
   void UpdateDataSourcesOnAllBackends();
@@ -197,7 +198,10 @@ class TracingMuxerImpl : public TracingMuxer {
     TracingMuxerImpl* const muxer_;
     TracingBackendId const backend_id_;
     bool connected_ = false;
-    uint32_t connection_id_ = 0;
+    std::atomic<uint32_t> connection_id_{0};
+    uint16_t last_startup_target_buffer_reservation_ = 0;
+    bool producer_provided_smb_ = false;
+    bool producer_provided_smb_failed_ = false;
 
     const uint32_t shmem_batch_commits_duration_ms_ = 0;
 
@@ -395,6 +399,16 @@ class TracingMuxerImpl : public TracingMuxer {
     uint32_t instance_idx = 0;
   };
   FindDataSourceRes FindDataSource(TracingBackendId, DataSourceInstanceID);
+
+  FindDataSourceRes SetupDataSourceImpl(const RegisteredDataSource&,
+                                        TracingBackendId,
+                                        uint32_t backend_connection_id,
+                                        DataSourceInstanceID,
+                                        const DataSourceConfig&,
+                                        uint64_t config_hash,
+                                        uint64_t startup_config_hash,
+                                        bool is_startup_tracing);
+  void StartDataSourceImpl(const FindDataSourceRes& ds);
 
   std::unique_ptr<base::TaskRunner> task_runner_;
   std::vector<RegisteredDataSource> data_sources_;
