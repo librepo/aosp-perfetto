@@ -20,12 +20,12 @@ import {Flow} from '../frontend/globals';
 import {publishConnectedFlows, publishSelectedFlows} from '../frontend/publish';
 import {
   ACTUAL_FRAMES_SLICE_TRACK_KIND,
-  Config as ActualConfig
-} from '../tracks/actual_frames/common';
+  FrameTimelineSliceTrackConfig
+} from '../tracks/frame_timeline_slices/common';
 import {
-  Config as SliceConfig,
-  SLICE_TRACK_KIND
-} from '../tracks/chrome_slices/common';
+  THREAD_SLICE_TRACK_KIND,
+  ThreadSliceTrackConfig
+} from '../tracks/thread_slices/common';
 
 import {Controller} from './controller';
 import {globals} from './globals';
@@ -174,10 +174,10 @@ export class FlowEventsController extends Controller<'main'> {
       if (track === undefined) {
         continue;
       }
-      if (track.kind === SLICE_TRACK_KIND) {
-        trackIds.push((track.config as SliceConfig).trackId);
+      if (track.kind === THREAD_SLICE_TRACK_KIND) {
+        trackIds.push((track.config as ThreadSliceTrackConfig).sqlTrackId);
       } else if (track.kind === ACTUAL_FRAMES_SLICE_TRACK_KIND) {
-        const actualConfig = track.config as ActualConfig;
+        const actualConfig = track.config as FrameTimelineSliceTrackConfig;
         for (const trackId of actualConfig.trackIds) {
           trackIds.push(trackId);
         }
