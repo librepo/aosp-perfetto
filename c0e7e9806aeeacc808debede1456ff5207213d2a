@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbd1f6f_14b8f969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "This is super cool! Left a couple of small comments. The main thing is I think we should avoid storing QueryResponse in the state. I think that does not involve major changes to the design, just a bit of extra plumbing.",
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aced1e2_17bfdf81",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "nit: attrs or settings might be a more descriptive name",
+      "range": {
+        "startLine": 925,
+        "startChar": 8,
+        "endLine": 925,
+        "endChar": 14
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8307e0_c33d7ec6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "This is a little hard to read. It might be good to extract a function here for example you could have something like:\n\n  equalTableAttrs(left: PivotAttrs|AggregationAttrs, right: PivotAttrs|AggregationAttrs) {\n    if (left.columnName !\u003d\u003d right.columnName) {\n      return false;\n    }\n    if (left.tableName !\u003d\u003d right.tableName) {\n      return false;\n    }\n    // ... etc\n    return true;\n  }\n  \nthen here do:\n  \n  storage.findIndex(e \u003d\u003e equalTableAttrs(e, object));",
+      "range": {
+        "startLine": 937,
+        "startChar": 19,
+        "endLine": 941,
+        "endChar": 22
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bae6df2_a1ee9332",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "Please bump this number and leave a comment saying what you added to the state",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1444f8ea_28f394d4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure you are able to serialise the QueryResponse here. I think if you create a permalink this might break (since QueryReponse is a complex object with methods etc). It looks like you are using this to get the information back to the frontend, for that you could instead use publishQueryResult() or create your own publishBlah method for the pivot tables.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4125a121_cda697e9",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "Do you want `then` here rather than `finally` it seems like if setup failure we don\u0027t want to suppress the failure",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c66aee2_8a49e11b",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "nit: there is a lot of globals.state.pivotTable[this.pivotTableId] in this method, it might be nice to extract that into a temporary",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb179d5_d8b095b7",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-07-29T11:18:29Z",
+      "side": 1,
+      "message": "nit: I think you only use i to index AVAILABLE_TABLES so this could be:\n\n  fot (const table of AVAILABLE_TABLES)",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
