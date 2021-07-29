@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb76ba09_cbb67133",
+        "filename": "ui/src/tracks/base_slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-29T10:20:23Z",
+      "side": 1,
+      "message": "😊",
+      "revId": "55daa0efb8312bf8a4e6a09b0e4c3826b73a04d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
