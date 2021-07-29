@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e840ff_537b200f",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-07-29T13:08:27Z",
+      "side": 1,
+      "message": "Do we want to replace a ctrl-P here? Or should we just replace the isInternal check with a feature flag check? Is the plan to only have pivot tables pop up in context?\n\nSo the way I was thinking about this was ctrl-P would be a free pivot table the user could pop in/out of existence, and then we could add other pivot tables (like slice or thread state aggregations) based on selections.\n\nThis would mean that the details panel would always be there with the pivot table flag. Not sure your thoughts on this in general, but for development this seems fine.",
+      "revId": "c27c03516b5e40d6f27592dd43d04ea5cbc1b87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
