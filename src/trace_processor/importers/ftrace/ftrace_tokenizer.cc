@@ -61,7 +61,6 @@ void FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
     size_t off = bundle.offset_of(event.data);
     TokenizeFtraceEvent(cpu, bundle.slice(off, event.size), state);
   }
-  context_->sorter->FinalizeFtraceEventBatch(cpu);
 }
 
 PERFETTO_ALWAYS_INLINE
