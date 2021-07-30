@@ -16,6 +16,23 @@
       "message": "Some questions I have for the current implementation\n\nI removed the get_cell_list() and cells() functions, although I think they were technically a part of the public API (although not really in the documentation) do they need to be back in for backwards compatibility? I also removed the member variables that were not needed as a result of this change as well\n\nThere\u0027s also a question I have about whether you think it\u0027s redundant to have the random access, list-like implementation of QueryResultIterator if you can get the pandas dataframe view which provides the same thing? Would it be better to keep QueryResultIterator as it was, just an iterator, and have people use the pandas dataframe for their random access needs?\n\nThanks for taking a look :) ",
       "revId": "dd555b605fe9e65b9f27147b11562cdca2c08f87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d65dbc_f169eda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-30T16:22:25Z",
+      "side": 1,
+      "message": "Overall looks reasonable but before I do a review: can you please run `git cl format` and use `git cl upload` to upload this patch as described in https://perfetto.dev/docs/contributing/getting-started#code-reviews?\n\nThe code is pretty hard to read right now and a format pass would definitely help :) ",
+      "revId": "dd555b605fe9e65b9f27147b11562cdca2c08f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
