@@ -2,6 +2,12 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
+    * Overhauled windowed sorting to be based on packet ordering and
+      lifecycle events inside the trace instead of time-based ordering. 
+    * Deprecated |SortingMode::kForceFlushPeriodWindowedSort| due to
+      windowed sorting chagnes. Embedders should switch to
+      |SortingMode::kDefaultHeuristics|; this option will be removed
+      in v19.
     * Removed the RawQuery RPC interface.
   UI:
     * Added a highlighted section to thread slices to visualize CPU time

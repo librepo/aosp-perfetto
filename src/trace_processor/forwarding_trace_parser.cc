@@ -55,7 +55,6 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
                                           size_t size) {
   // If this is the first Parse() call, guess the trace type and create the
   // appropriate parser.
-  static const int64_t kMaxWindowSize = std::numeric_limits<int64_t>::max();
   if (!reader_) {
     TraceType trace_type;
     {
@@ -70,8 +69,8 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
           reader_ = std::move(context_->json_trace_tokenizer);
 
           // JSON traces have no guarantees about the order of events in them.
-          context_->sorter.reset(new TraceSorter(
-              std::move(context_->json_trace_parser), kMaxWindowSize));
+          context_->sorter.reset(
+              new TraceSorter(std::move(context_->json_trace_parser), true));
         } else {
           return util::ErrStatus("JSON support is disabled");
         }
@@ -81,10 +80,12 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
         PERFETTO_DLOG("Proto trace detected");
         // This will be reduced once we read the trace config and we see flush
         // period being set.
+        bool full_sort =
+            context_->config.sorting_mode == SortingMode::kForceFullSort;
         reader_.reset(new ProtoTraceReader(context_));
         context_->sorter.reset(new TraceSorter(
             std::unique_ptr<TraceParser>(new ProtoTraceParser(context_)),
-            kMaxWindowSize));
+            full_sort));
         context_->process_tracker->SetPidZeroIgnoredForIdleProcess();
         break;
       }
@@ -100,8 +101,8 @@ util::Status ForwardingTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
           reader_ = std::move(context_->fuchsia_trace_tokenizer);
 
           // Fuschia traces can have massively out of order events.
-          context_->sorter.reset(new TraceSorter(
-              std::move(context_->fuchsia_trace_parser), kMaxWindowSize));
+          context_->sorter.reset(
+              new TraceSorter(std::move(context_->fuchsia_trace_parser), true));
         } else {
           return util::ErrStatus("Fuchsia support is disabled");
         }
