@@ -1,3 +1,4 @@
+
 // Copyright (C) 2018 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,27 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {TrackData} from '../../common/track_data';
+export const CPU_SCHED_SLICE_TRACK_KIND = 'CpuSchedSliceTrack';
 
-export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
-
-export interface Config {
-  maxDepth: number;
-  namespace: string;
-  trackId: number;
-  isThreadSlice?: boolean;
-}
-
-export interface Data extends TrackData {
-  // Slices are stored in a columnar fashion.
-  strings: string[];
-  sliceIds: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
-  depths: Uint16Array;
-  titles: Uint16Array;  // Index into strings.
-  colors?: Uint16Array;  // Index into strings.
-  isInstant: Uint16Array;
-  isIncomplete: Uint16Array;
-  cpuTimeRatio?: Float64Array;
+export interface CpuSchedSliceTrackConfig {
+  cpu: number;
 }

@@ -15,7 +15,6 @@
 import {hsl} from 'color-convert';
 
 export interface Color {
-  c: string;
   h: number;
   s: number;
   l: number;
@@ -23,28 +22,27 @@ export interface Color {
 }
 
 const MD_PALETTE: Color[] = [
-  {c: 'red', h: 4, s: 90, l: 58},
-  {c: 'pink', h: 340, s: 82, l: 52},
-  {c: 'purple', h: 291, s: 64, l: 42},
-  {c: 'deep purple', h: 262, s: 52, l: 47},
-  {c: 'indigo', h: 231, s: 48, l: 48},
-  {c: 'blue', h: 207, s: 90, l: 54},
-  {c: 'light blue', h: 199, s: 98, l: 48},
-  {c: 'cyan', h: 187, s: 100, l: 42},
-  {c: 'teal', h: 174, s: 100, l: 29},
-  {c: 'green', h: 122, s: 39, l: 49},
-  {c: 'light green', h: 88, s: 50, l: 53},
-  {c: 'lime', h: 66, s: 70, l: 54},
-  {c: 'amber', h: 45, s: 100, l: 51},
-  {c: 'orange', h: 36, s: 100, l: 50},
-  {c: 'deep orange', h: 14, s: 100, l: 57},
-  {c: 'brown', h: 16, s: 25, l: 38},
-  {c: 'blue gray', h: 200, s: 18, l: 46},
-  {c: 'yellow', h: 54, s: 100, l: 62},
+  {h: 4, s: 90, l: 58},     // 'red',
+  {h: 340, s: 82, l: 52},   // 'pink',
+  {h: 291, s: 64, l: 42},   // 'purple',
+  {h: 262, s: 52, l: 47},   // 'deep purple'
+  {h: 231, s: 48, l: 48},   // 'indigo',
+  {h: 207, s: 90, l: 54},   // 'blue',
+  {h: 199, s: 98, l: 48},   // 'light blue'
+  {h: 187, s: 100, l: 42},  // 'cyan',
+  {h: 174, s: 100, l: 29},  // 'teal',
+  {h: 122, s: 39, l: 49},   // 'green',
+  {h: 88, s: 50, l: 53},    // 'light green'
+  {h: 66, s: 70, l: 54},    // 'lime',
+  {h: 45, s: 100, l: 51},   // 'amber',
+  {h: 36, s: 100, l: 50},   // 'orange',
+  {h: 14, s: 100, l: 57},   // 'deep orange'
+  {h: 16, s: 25, l: 38},    // 'brown',
+  {h: 200, s: 18, l: 46},   // 'blue gray'
+  {h: 54, s: 100, l: 62},   // 'yellow',
 ];
 
 const GREY_COLOR: Color = {
-  c: 'grey',
   h: 0,
   s: 0,
   l: 62
@@ -63,42 +61,66 @@ export function hueForCpu(cpu: number): number {
   return (128 + (32 * cpu)) % 256;
 }
 
-const DESAT_RED: Color = {
-  c: 'desat red',
+export const DESAT_RED: Color = {
   h: 3,
   s: 30,
   l: 49
 };
-const DARK_GREEN: Color = {
-  c: 'dark green',
+export const DARK_GREEN: Color = {
   h: 120,
   s: 44,
   l: 34
 };
-const LIME_GREEN: Color = {
-  c: 'lime green',
+export const LIME_GREEN: Color = {
   h: 75,
   s: 55,
   l: 47
 };
-const TRANSPARENT_WHITE: Color = {
-  c: 'white',
+export const TRANSPARENT_WHITE: Color = {
   h: 0,
   s: 1,
   l: 97,
   a: 0.55,
 };
-const ORANGE: Color = {
-  c: 'orange',
+export const ORANGE: Color = {
   h: 36,
   s: 100,
   l: 50
 };
-const INDIGO: Color = {
-  c: 'indigo',
+export const INDIGO: Color = {
   h: 231,
   s: 48,
   l: 48
+};
+export const GREEN_500: Color = {
+  h: 122,
+  s: 39,
+  l: 49
+};
+export const BLUE_500: Color = {
+  h: 199,
+  s: 98,
+  l: 48
+};
+export const YELLOW_500: Color = {
+  h: 54,
+  s: 100,
+  l: 62
+};
+export const RED_500: Color = {
+  h: 14,
+  s: 100,
+  l: 57
+};
+export const LIGHT_GREEN_500: Color = {
+  h: 76,
+  s: 48,
+  l: 68
+};
+export const PINK_500: Color = {
+  h: 306,
+  s: 92,
+  l: 52
 };
 
 export function colorForState(state: string): Readonly<Color> {
@@ -171,4 +193,15 @@ export function hslForThreadIdleSlice(
   let newLightness = isSelected ? lightness * 1.8 : lightness * 1.4;
   newLightness = Math.min(newLightness, 88);
   return [hue, saturation, newLightness];
+}
+
+export function colorToStr(color: Color) {
+  if (color.a !== undefined) {
+    return `hsla(${color.h}, ${color.s}%, ${color.l}%, ${color.a})`;
+  }
+  return `hsl(${color.h}, ${color.s}%, ${color.l}%)`;
+}
+
+export function colorCompare(x: Color, y: Color) {
+  return (x.h - y.h) || (x.s - y.s) || (x.l - y.l);
 }

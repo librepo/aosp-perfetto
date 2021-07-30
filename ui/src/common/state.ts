@@ -233,7 +233,7 @@ export interface ThreadStateSelection {
   id: number;
 }
 
-type Selection =
+export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
      AreaSelection)&{trackId?: string};

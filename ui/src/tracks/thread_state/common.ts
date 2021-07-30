@@ -12,19 +12,9 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {TrackData} from '../../common/track_data';
 
 export const THREAD_STATE_TRACK_KIND = 'ThreadStateTrack';
 
-export interface Data extends TrackData {
-  strings: string[];
-  ids: Float64Array;
-  starts: Float64Array;
-  ends: Float64Array;
-  cpu: Int8Array;
-  state: Uint16Array;  // Index into |strings|.
-}
-
-export interface Config {
+export interface ThreadStateTrackConfig {
   utid: number;
 }
