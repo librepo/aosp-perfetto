@@ -33,6 +33,23 @@
       "message": "Overall looks reasonable but before I do a review: can you please run `git cl format` and use `git cl upload` to upload this patch as described in https://perfetto.dev/docs/contributing/getting-started#code-reviews?\n\nThe code is pretty hard to read right now and a format pass would definitely help :) ",
       "revId": "dd555b605fe9e65b9f27147b11562cdca2c08f87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c60aed_58155590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-07-30T16:23:32Z",
+      "side": 1,
+      "message": "Also seems like some tests are failing - you might want to check that as well :) ",
+      "revId": "dd555b605fe9e65b9f27147b11562cdca2c08f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
