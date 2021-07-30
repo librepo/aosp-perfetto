@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11615d85_7930b229",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aced1e2_17bfdf81",
+      "range": {
+        "startLine": 925,
+        "startChar": 8,
+        "endLine": 925,
+        "endChar": 14
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8307e0_c33d7ec6",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-29T11:18:29Z",
       "side": 1,
       "message": "This is a little hard to read. It might be good to extract a function here for example you could have something like:\n\n  equalTableAttrs(left: PivotAttrs|AggregationAttrs, right: PivotAttrs|AggregationAttrs) {\n    if (left.columnName !\u003d\u003d right.columnName) {\n      return false;\n    }\n    if (left.tableName !\u003d\u003d right.tableName) {\n      return false;\n    }\n    // ... etc\n    return true;\n  }\n  \nthen here do:\n  \n  storage.findIndex(e \u003d\u003e equalTableAttrs(e, object));",
+      "range": {
+        "startLine": 937,
+        "startChar": 19,
+        "endLine": 941,
+        "endChar": 22
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "624742e2_4c53e48a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8307e0_c33d7ec6",
       "range": {
         "startLine": 937,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323b7975_1057d439",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bae6df2_a1ee9332",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1444f8ea_28f394d4",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-29T11:18:29Z",
       "side": 1,
       "message": "I\u0027m not sure you are able to serialise the QueryResponse here. I think if you create a permalink this might break (since QueryReponse is a complex object with methods etc). It looks like you are using this to get the information back to the frontend, for that you could instead use publishQueryResult() or create your own publishBlah method for the pivot tables.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 28
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af42343f_5142b9cb",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1444f8ea_28f394d4",
       "range": {
         "startLine": 293,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef33ba50_71f6f9c9",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4125a121_cda697e9",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c66aee2_8a49e11b",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc6cc60_1bc21fda",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c66aee2_8a49e11b",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bb179d5_d8b095b7",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-07-29T11:18:29Z",
       "side": 1,
       "message": "nit: I think you only use i to index AVAILABLE_TABLES so this could be:\n\n  fot (const table of AVAILABLE_TABLES)",
+      "range": {
+        "startLine": 100,
+        "startChar": 20,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "c0e7e9806aeeacc808debede1456ff5207213d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e676fa_038d5852",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-07-30T12:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bb179d5_d8b095b7",
       "range": {
         "startLine": 100,
         "startChar": 20,
