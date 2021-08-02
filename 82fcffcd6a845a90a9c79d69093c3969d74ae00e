@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bcf4864_5f36672f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-02T15:03:02Z",
+      "side": 1,
+      "message": "Thanks for the heads up about the upload process, hopefully everything should be formatted properly now!\n\nAs for the tests, I had to change some of them as the errors they check for now happen in the constructor of the QueryResultIterator - so I also updated the tests accordingly as well",
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
