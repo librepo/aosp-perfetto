@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b55acc_b5032b80",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10761e70_7d234d31",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1020,
+        "endChar": 5
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2e4999d_1fffd69a",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "Is this just\nindex \u003d getselectedPivotTableColumnIndex(args);\nif (index \u003d\u003d\u003d -1) {\n  throw Error(...);\n}\nstate.pivotTable[Id].selectedAggregations[index].order \u003d ?",
+      "range": {
+        "startLine": 1116,
+        "startChar": 3,
+        "endLine": 1120,
+        "endChar": 58
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f833a1_e9f1dcdc",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e4999d_1fffd69a",
       "range": {
         "startLine": 1116,
         "startChar": 3,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6aeec9_11bffe62",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fef4600_8c73cfe0",
+      "range": {
+        "startLine": 1125,
+        "startChar": 4,
+        "endLine": 1125,
+        "endChar": 78
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48cbe337_159ca60b",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "971c94e1_fed00fe2",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cbe337_159ca60b",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c4e597b_e3e1e305",
@@ -140,6 +236,24 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "Could requestedAction and clearing it also set and unset the loading?\n\nI.E. show the spinner while there is a pending action?",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89209834_45035261",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4e597b_e3e1e305",
       "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -191,6 +305,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1e2bc6_e3d5e431",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f848bb94_a83e8eb9",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc51e70_53d61921",
@@ -208,6 +346,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d470000c_18c02379",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc51e70_53d61921",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc1bb68_d13917e6",
@@ -221,6 +377,30 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "This is the same find function I think right? Perhaps we need a helper function?",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6a78f3_dcef2d53",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc1bb68_d13917e6",
       "range": {
         "startLine": 58,
         "startChar": 5,
@@ -254,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e389e094_298aa08a",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec4b7f4b_d7d02aca",
+      "range": {
+        "startLine": 233,
+        "startChar": 15,
+        "endLine": 240,
+        "endChar": 18
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e377f8c6_b4492377",
@@ -267,6 +471,30 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "Can we add a clickable area to set the sort order in the picker?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 63
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aea3e40_a69fa16e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e377f8c6_b4492377",
       "range": {
         "startLine": 287,
         "startChar": 0,
@@ -313,6 +541,30 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "This modal has weird behaviour as you add and remove columns that either extend it (length wise) or width wise (as you add long aggregation names).\n\nShould we set a max size based on the longest column name so the popup doesn\u0027t change shape as you select and remove things.\n\nFor length perhaps we need some sort of scrollable div if they add to many columns?",
+      "range": {
+        "startLine": 384,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 20
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8447078c_35024d50",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-02T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180b4a73_2205be5d",
       "range": {
         "startLine": 384,
         "startChar": 1,
