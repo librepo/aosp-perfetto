@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "0f637ca5b6db27fd80fd4abf486ea02867956561",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd7c800_4bfc5714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-08-02T15:54:16Z",
+      "side": 1,
+      "message": "non-actionable: Going to start a quick internal chat thread on this, but is this fallback something we definitely want? Technically thread and process names are distinct, so I can see `thread.name` being null if the trace doesn\u0027t supply the comm string. On the other hand I could also see how it could be an unnecessary complication for users that just want to query threads without explicit `ifnull()` fallbacks onto `process.name`.\n\nSide-note: if we do want to minimise null thread names, we should probably also include a constant thread name for the kernel thread (kthreadd) case.",
+      "revId": "0f637ca5b6db27fd80fd4abf486ea02867956561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94902dac_7b189628",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-08-02T15:54:16Z",
+      "side": 1,
+      "message": "Potential corner case: since SetProcessMetadata now sets the main thread\u0027s name (to /proc/pid/cmdline contnents) using ThreadNamePriority::kProcessTree, this rename will now be discarded due to ftrace being lower priority, right?\n\nI don\u0027t think there\u0027s an obviously correct answer here, but I\u0027d probably prefer the more specific/fresh comm name for the thread, over the original fallback of the /proc/pid/cmdline.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 17,
+        "endLine": 1153,
+        "endChar": 44
+      },
+      "revId": "0f637ca5b6db27fd80fd4abf486ea02867956561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
