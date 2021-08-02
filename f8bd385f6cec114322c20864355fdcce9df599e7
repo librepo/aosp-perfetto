@@ -16,6 +16,144 @@
       "message": "ptal, thanks!",
       "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369e3e50_9a77d86d",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "TBH I was initially confused by this (But then eventually figured what it does).\nThe confusing part is that currentChannel is really \"set once\" as a variable, while nextChannel is not.\n\nIMHO I\u0027d find more readable if this function didn\u0027t exist and this logic was spread in the two functions below, like:\n\nexport function getCurrentChannel(): string {\n  if (currentChannel \u003d\u003d\u003d undefined) {\n    currentChannel \u003d localStorage.getItem(CHANNEL_KEY) || DEFAULT_CHANNEL;\n  }\n  return currentChannel;\n}\n\nand then\n\nexport function getChannel(): string {\n  if (nextChannel !\u003d\u003d undefined)\n    return nextChannel;\n  return getCurrentChannel();  ​\n}\n\nexport function setChannel(channel: string): void {\n getCurrentChannel();  // Cache the current channel before mangling next one.\n nextChannel \u003d channel;\n ​localStorage.setItem(CHANNEL_KEY, channel);\n}",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1acfb7_5ee5b45b",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "maybe this should be called getNextChannel(). I understand that some part of the UI wnat to know the current ones and some other the next one, but naming this getChannel() somehow make it feel this is \"the good one to call by default\" which is not true. Actually if I had to pick one to name \"getChannel()\" would be the \"current\" one, because that represents the current state of the ui.\nBUt I am fine calling them explicitly current and next.\n\nAlso add a comment saying smtg like: \"this is the channel that will be applied the next time the UI is loaded.\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c601cfd_a30620f9",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "add a comment saying: this returns the channel that the UI is currently running on. It doesn\u0027t change once the UI has been loaded.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "851cc208_42ca7fcf",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "overriddenState ? (otherwise seems like an action)",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863bb826_2b788662",
+        "filename": "ui/src/frontend/flags_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "nit: swap \"Stable (default)\" ?\nOtherwise seems that the channel is named \"Default\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30475cb_bd65f195",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T14:19:31Z",
+      "side": 1,
+      "message": "Remove this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
