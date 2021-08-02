@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5fc2fee_7bf3059a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-02T17:45:18Z",
+      "side": 1,
+      "message": "Lalit: PTAL\n\nChing-Lin, Matt FYI: this shouldn\u0027t disrupt any existing workflow (I am only changing the default behavior when sysroot/triplet is unspecified) but FYI.\n\nAlso I have a question on whether we really need to support non-hw-FPU armel, or we can use armhf for 32-bit.",
+      "revId": "43726f79950198d53d20a7dbfa714a3208b5906e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
