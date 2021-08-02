@@ -58,11 +58,10 @@ declare_args() {
 
   if (is_linux_host) {
     linker = "gold"
-    strip = "strip"
+    strip = "eu-strip"
   } else if (is_mac_host) {
     strip = "strip -x"
   }
-
   if (is_clang) {
     if (is_linux_host && !is_system_compiler) {
       cc = linux_clang_bin
@@ -177,6 +176,7 @@ declare_args() {
     } else {
       assert(_target_triplet != "",
              "target_triplet must be non-empty when cross-compiling")
+      target_strip = strip
       if (is_clang) {
         if (is_linux_host) {
           target_cc = "${linux_clang_bin} --target=${_target_triplet}"
@@ -230,6 +230,7 @@ template("gcc_like_toolchain") {
     if (defined(invoker.external_ldflags)) {
       external_ldflags = invoker.external_ldflags
     }
+
     if (defined(invoker.strip)) {
       strip = invoker.strip
     }
