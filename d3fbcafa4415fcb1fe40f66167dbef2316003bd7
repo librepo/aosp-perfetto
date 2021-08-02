@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a49a09_38154dc1",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-02T12:05:47Z",
+      "side": 1,
+      "message": "Nit: Remove commented out code?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 77
+      },
+      "revId": "d3fbcafa4415fcb1fe40f66167dbef2316003bd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
