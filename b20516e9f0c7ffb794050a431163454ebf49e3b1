@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae4e532_f207f350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-02T19:51:47Z",
+      "side": 1,
+      "message": "LGTM % a couple of nits.",
+      "revId": "b20516e9f0c7ffb794050a431163454ebf49e3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cacff7b_61d25e30",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-02T19:51:47Z",
+      "side": 1,
+      "message": "This should be in trace processor section.",
+      "range": {
+        "startLine": 15,
+        "startChar": 77,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "b20516e9f0c7ffb794050a431163454ebf49e3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "972d2016_9d8512bc",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-02T19:51:47Z",
+      "side": 1,
+      "message": "This should be in the UI section AFAIK?",
+      "range": {
+        "startLine": 17,
+        "startChar": 72,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "b20516e9f0c7ffb794050a431163454ebf49e3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
