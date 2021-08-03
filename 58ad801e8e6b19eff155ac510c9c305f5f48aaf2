@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dd8fcf_52ff053b",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T21:59:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4482530_c3e6a492",
+      "range": {
+        "startLine": 68,
+        "startChar": 69,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "411fd9a0_864661c8",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "I was using this for cases when you have a NULL field there would be nothing added to the list, so it would IndexError, but I actually think it would be more efficient having a single [None] value in the data_list that we could use so I implemented that in the new CL, avoiding this try-except entirely\n\nlet me know what you think!",
       "parentUuid": "380f4d65_f2a93f4c",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a46325_770ffb71",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T21:59:54Z",
+      "side": 1,
+      "message": "This looks great.",
+      "parentUuid": "ab1cc192_8592f2e5",
       "range": {
         "startLine": 122,
         "startChar": 1,
