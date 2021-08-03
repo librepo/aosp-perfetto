@@ -87,6 +87,24 @@
       "parentUuid": "b9885d83_d48b7b1c",
       "revId": "001623fee2b6cea916d6ed0926e9604afa912047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b58b7f_6c2ffdca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-03T08:28:58Z",
+      "side": 1,
+      "message": "I am snapshoting the SDK today.\nHowever yesterday I did trigger already some builds which should be good, see:\n\nhttps://chrome-infra-packages.appspot.com/p/perfetto/trace_to_text",
+      "parentUuid": "a7c5e9e0_fec980d0",
+      "revId": "001623fee2b6cea916d6ed0926e9604afa912047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
