@@ -16,6 +16,184 @@
       "message": "Thanks for the heads up about the upload process, hopefully everything should be formatted properly now!\n\nAs for the tests, I had to change some of them as the errors they check for now happen in the constructor of the QueryResultIterator - so I also updated the tests accordingly as well",
       "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4294b106_8abc56a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "Overall looks reasonable but a few comments.",
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf25e32d_ef8202c5",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "For clarity, can we make this a temp variable.",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7958a6_7421ba2e",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "nit: these can be combined into one line.",
+      "range": {
+        "startLine": 75,
+        "startChar": 63,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a0150c_aabc2de6",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove brackets here and also use an early return by inverting this if condition.",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b41d7d5_976303e8",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "I\u0027d use i here to make it clear it\u0027s the loop variable.",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e97edb2_d8785b2a",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "int: make this a temp variable?",
+      "range": {
+        "startLine": 117,
+        "startChar": 53,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7341f817_be2199d9",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "nit: brackets not needed.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a6f1d7_07999317",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T13:46:10Z",
+      "side": 1,
+      "message": "nit: make a temp variable as before.",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 153,
+        "endChar": 74
+      },
+      "revId": "82fcffcd6a845a90a9c79d69093c3969d74ae00e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
