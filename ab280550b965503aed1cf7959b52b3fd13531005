@@ -33,6 +33,23 @@
       "message": "This is great thanks - much cleaner than the early patchsets!",
       "revId": "ab280550b965503aed1cf7959b52b3fd13531005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef70d001_c3b10bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-03T22:44:31Z",
+      "side": 1,
+      "message": "It looks like the integration test is still failing - I wasn\u0027t able to get that test to run locally as I don\u0027t think I have the test trace that it uses - is there a way for me to download that trace so that I can debug the test locally? Thanks!",
+      "revId": "ab280550b965503aed1cf7959b52b3fd13531005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
