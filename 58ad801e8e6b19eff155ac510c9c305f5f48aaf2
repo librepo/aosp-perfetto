@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c85f27c_28d842d5",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-03T18:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411fd9a0_864661c8",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380f4d65_f2a93f4c",
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab1cc192_8592f2e5",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-03T18:45:07Z",
+      "side": 1,
+      "message": "I was using this for cases when you have a NULL field there would be nothing added to the list, so it would IndexError, but I actually think it would be more efficient having a single [None] value in the data_list that we could use so I implemented that in the new CL, avoiding this try-except entirely\n\nlet me know what you think!",
+      "parentUuid": "380f4d65_f2a93f4c",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef1f5bc2_8b858858",
         "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
         "patchSetId": 3
@@ -100,6 +148,30 @@
       "writtenOn": "2021-08-03T15:24:08Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea31327c_f1e74043",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-03T18:45:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef1f5bc2_8b858858",
       "range": {
         "startLine": 158,
         "startChar": 0,
