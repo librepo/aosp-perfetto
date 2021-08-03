@@ -72,15 +72,23 @@ SCRIPTS_TO_UPDATE = [
 ARCH_TO_PYTHON = {
     'mac-amd64': {
         'platform': 'darwin',
-        'machine': 'x86_64'
-    },
-    'linux-amd64': {
-        'platform': 'linux',
-        'machine': 'x86_64'
+        'machine': ['x86_64'],
     },
     'windows-amd64': {
         'platform': 'win32',
-        'machine': 'amd64'
+        'machine': ['amd64'],
+    },
+    'linux-amd64': {
+        'platform': 'linux',
+        'machine': ['x86_64'],
+    },
+    'linux-arm': {
+        'platform': 'linux',
+        'machine': ['armv6l', 'armv7l', 'armv8l'],
+    },
+    'linux-arm64': {
+        'platform': 'linux',
+        'machine': ['aarch64'],
     },
 }
 
