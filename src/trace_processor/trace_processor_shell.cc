@@ -21,6 +21,7 @@
 #include <cinttypes>
 #include <functional>
 #include <iostream>
+#include <set>
 #include <vector>
 
 #include <google/protobuf/compiler/parser.h>
@@ -42,6 +43,7 @@
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/trace_processor/metrics/chrome/all_chrome_metrics.descriptor.h"
 #include "src/trace_processor/metrics/metrics.descriptor.h"
+#include "src/trace_processor/metrics/metrics.h"
 #include "src/trace_processor/util/proto_to_json.h"
 #include "src/trace_processor/util/status_macros.h"
 
@@ -381,47 +383,32 @@ enum OutputFormat {
 
 util::Status RunMetrics(const std::vector<std::string>& metric_names,
                         OutputFormat format,
-                        const google::protobuf::DescriptorPool& pool) {
-  std::vector<uint8_t> metric_result;
-  util::Status status = g_tp->ComputeMetric(metric_names, &metric_result);
-  if (!status.ok()) {
-    return util::ErrStatus("Error when computing metrics: %s",
-                           status.c_message());
-  }
-  if (format == OutputFormat::kNone) {
-    return util::OkStatus();
-  }
-  if (format == OutputFormat::kBinaryProto) {
-    fwrite(metric_result.data(), sizeof(uint8_t), metric_result.size(), stdout);
-    return util::OkStatus();
-  }
-
-  google::protobuf::DynamicMessageFactory factory(&pool);
-  auto* descriptor = pool.FindMessageTypeByName("perfetto.protos.TraceMetrics");
-  std::unique_ptr<google::protobuf::Message> metrics(
-      factory.GetPrototype(descriptor)->New());
-  metrics->ParseFromArray(metric_result.data(),
-                          static_cast<int>(metric_result.size()));
-
+                        const google::protobuf::DescriptorPool&) {
   switch (format) {
     case OutputFormat::kTextProto: {
       std::string out;
-      google::protobuf::TextFormat::PrintToString(*metrics, &out);
+      util::Status status = g_tp->ComputeMetricText(
+          metric_names, TraceProcessor::kProtoText, &out);
+      if (!status.ok()) {
+        return util::ErrStatus("Error when computing metrics: %s",
+                               status.c_message());
+      }
       fwrite(out.c_str(), sizeof(char), out.size(), stdout);
       break;
     }
-    case OutputFormat::kJson: {
-      // We need to instantiate field options from dynamic message factory
-      // because otherwise it cannot parse our custom extensions.
-      const google::protobuf::Message* field_options_prototype =
-          factory.GetPrototype(
-              pool.FindMessageTypeByName("google.protobuf.FieldOptions"));
-      auto out = proto_to_json::MessageToJsonWithAnnotations(
-          *metrics, field_options_prototype, 0);
-      fwrite(out.c_str(), sizeof(char), out.size(), stdout);
+    case OutputFormat::kJson:
+      // TODO: Implement this.
+      break;
+    case OutputFormat::kBinaryProto: {
+      std::vector<uint8_t> out;
+      util::Status status = g_tp->ComputeMetric(metric_names, &out);
+      if (!status.ok()) {
+        return util::ErrStatus("Error when computing metrics: %s",
+                               status.c_message());
+      }
+      fwrite(out.data(), sizeof(uint8_t), out.size(), stdout);
       break;
     }
-    case OutputFormat::kBinaryProto:
     case OutputFormat::kNone:
       PERFETTO_FATAL("Unsupported output format.");
   }
@@ -656,6 +643,13 @@ util::Status PrintPerfFile(const std::string& perf_file_path,
   return util::OkStatus();
 }
 
+struct MetricExtension {
+  // Disk location. Ends with a trailing slash.
+  std::string disk_path;
+  // Virtual location. Ends with a trailing slash.
+  std::string virtual_path;
+};
+
 struct CommandLineOptions {
   std::string perf_file_path;
   std::string query_file_path;
@@ -665,6 +659,7 @@ struct CommandLineOptions {
   std::string metric_output;
   std::string trace_file_path;
   std::string port_number;
+  std::vector<std::string> raw_metric_extensions;
   bool launch_shell = false;
   bool enable_httpd = false;
   bool wide = false;
@@ -716,7 +711,9 @@ Options:
                                       writing the resulting trace into FILE.
  --full-sort                          Forces the trace processor into performing
                                       a full sort ignoring any windowing
-                                      logic.)",
+                                      logic.
+ --metric-extensions                  External directory to load metrics from in
+                                      the format disk_path:virtual_path.)",
                 argv[0]);
 }
 
@@ -728,6 +725,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     OPT_METRICS_OUTPUT,
     OPT_FORCE_FULL_SORT,
     OPT_HTTP_PORT,
+    OPT_METRIC_EXTENSION,
   };
 
   static const option long_options[] = {
@@ -746,6 +744,7 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       {"metrics-output", required_argument, nullptr, OPT_METRICS_OUTPUT},
       {"full-sort", no_argument, nullptr, OPT_FORCE_FULL_SORT},
       {"http-port", required_argument, nullptr, OPT_HTTP_PORT},
+      {"metric-extension", required_argument, nullptr, OPT_METRIC_EXTENSION},
       {nullptr, 0, nullptr, 0}};
 
   bool explicit_interactive = false;
@@ -832,6 +831,11 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
       continue;
     }
 
+    if (option == OPT_METRIC_EXTENSION) {
+      command_line_options.raw_metric_extensions.push_back(optarg);
+      continue;
+    }
+
     PrintUsage(argv);
     exit(option == 'h' ? 0 : 1);
   }
@@ -858,17 +862,8 @@ CommandLineOptions ParseCommandLineOptions(int argc, char** argv) {
     PrintUsage(argv);
     exit(1);
   }
-  return command_line_options;
-}
 
-void ExtendPoolWithBinaryDescriptor(google::protobuf::DescriptorPool& pool,
-                                    const void* data,
-                                    int size) {
-  google::protobuf::FileDescriptorSet desc_set;
-  desc_set.ParseFromArray(data, size);
-  for (const auto& desc : desc_set.file()) {
-    pool.BuildFile(desc);
-  }
+  return command_line_options;
 }
 
 util::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
@@ -941,16 +936,61 @@ util::Status RunQueries(const std::string& query_file_path,
   return util::OkStatus();
 }
 
+// Puts the path to all files under |dir_path| in |output|, recursively walking
+// subdirectories. File paths are relative to |dir_path|. Only files are
+// included, not directories.
+util::Status WalkAllFilesUnderDirectory(const std::string& dir_path,
+                                        std::vector<std::string>& output) {
+  // TODO: Wrap it in ifdef to prevent breaking windows.
+  DIR* dir = opendir(dir_path.c_str());
+  if (dir == nullptr) {
+    return util::ErrStatus("Warning: Failed to open directory %s",
+                           dir_path.c_str());
+  }
+  for (auto* dirent = readdir(dir); dirent != nullptr; dirent = readdir(dir)) {
+    if (strcmp(dirent->d_name, ".") == 0 || strcmp(dirent->d_name, "..") == 0) {
+      continue;
+    }
+    if (dirent->d_type == DT_DIR) {
+      std::string full_path = dir_path + '/' + dirent->d_name;
+      RETURN_IF_ERROR(WalkAllFilesUnderDirectory(full_path, output));
+    } else if (dirent->d_type == DT_REG) {
+      output.push_back(dirent->d_name);
+    }
+  }
+  return util::OkStatus();
+}
+
+std::string GetFileExtension(const std::string& filename) {
+  auto ext_idx = filename.rfind('.');
+  if (ext_idx == std::string::npos)
+    return std::string();
+  return filename.substr(ext_idx);
+}
+
+util::Status ParseFileToFileDescriptor(
+    std::string filename,
+    google::protobuf::FileDescriptorProto* file_desc) {
+  base::ScopedFile file(base::OpenFile(filename, O_RDONLY));
+  if (file.get() == -1) {
+    return util::ErrStatus("Failed to open proto file %s", filename.c_str());
+  }
+
+  google::protobuf::io::FileInputStream stream(file.get());
+  ErrorPrinter printer;
+  google::protobuf::io::Tokenizer tokenizer(&stream, &printer);
+
+  google::protobuf::compiler::Parser parser;
+  parser.Parse(&tokenizer, file_desc);
+  return util::OkStatus();
+}
+
 util::Status RunMetrics(const CommandLineOptions& options) {
   // Descriptor pool used for printing output as textproto.
   // Building on top of generated pool so default protos in
   // google.protobuf.descriptor.proto are available.
   google::protobuf::DescriptorPool pool(
       google::protobuf::DescriptorPool::generated_pool());
-  ExtendPoolWithBinaryDescriptor(pool, kMetricsDescriptor.data(),
-                                 kMetricsDescriptor.size());
-  ExtendPoolWithBinaryDescriptor(pool, kAllChromeMetricsDescriptor.data(),
-                                 kAllChromeMetricsDescriptor.size());
 
   std::vector<std::string> metrics;
   for (base::StringSplitter ss(options.metric_names, ','); ss.Next();) {
@@ -995,6 +1035,7 @@ util::Status RunMetrics(const CommandLineOptions& options) {
   } else {
     format = OutputFormat::kTextProto;
   }
+
   return RunMetrics(std::move(metrics), format, pool);
 }
 
@@ -1050,6 +1091,118 @@ util::Status StartInteractiveShell(uint32_t column_width) {
   return util::OkStatus();
 }
 
+util::Status ParseSingleMetricExtensionPath(const std::string& raw_extension,
+                                            MetricExtension& parsed_extension) {
+  std::vector<std::string> parts = base::SplitString(raw_extension, "c");
+  if (parts.size() != 2 || parts[0].length() == 0 || parts[1].length() == 0) {
+    return util::ErrStatus(
+        "--metric-extension-dir must be of format disk_path:virtual_path");
+  }
+
+  for (auto& path : parts) {
+    if (path[path.length() - 1] != '/') {
+      path.push_back('/');
+    }
+  }
+
+  parsed_extension.disk_path = std::move(parts[0]);
+  parsed_extension.virtual_path = std::move(parts[0]);
+  return util::OkStatus();
+}
+
+util::Status LoadMetricExtensionSql(const std::string& sql_root,
+                                    const std::string& mount_path) {
+  // Load the external metrics.
+  std::vector<std::string> sql_files;
+  RETURN_IF_ERROR(WalkAllFilesUnderDirectory(sql_root, sql_files));
+  for (const auto& file_path : sql_files) {
+    if (GetFileExtension(file_path) != ".sql")
+      continue;
+    std::string file_contents;
+    if (!base::ReadFile(sql_root + file_path, &file_contents)) {
+      return util::ErrStatus("Cannot read file %s", file_path.c_str());
+    }
+    RETURN_IF_ERROR(
+        g_tp->RegisterMetric(mount_path + file_path, file_contents));
+  }
+  return util::OkStatus();
+}
+
+util::Status LoadMetricExtensionProtos(const std::string& proto_root,
+                                       const std::string& mount_path) {
+  std::vector<std::string> proto_files;
+  RETURN_IF_ERROR(WalkAllFilesUnderDirectory(proto_root, proto_files));
+
+  google::protobuf::FileDescriptorSet parsed_protos;
+  for (const auto& file_path : proto_files) {
+    if (GetFileExtension(file_path) != ".proto")
+      continue;
+    auto* file_desc = parsed_protos.add_file();
+    ParseFileToFileDescriptor(proto_root + file_path, file_desc);
+    file_desc->set_name(mount_path + file_path);
+  }
+
+  std::vector<uint8_t> serialized_filedescset;
+  serialized_filedescset.resize(parsed_protos.ByteSizeLong());
+  parsed_protos.SerializeToArray(
+      serialized_filedescset.data(),
+      static_cast<int>(serialized_filedescset.size()));
+
+  RETURN_IF_ERROR(g_tp->ExtendMetricsProto(serialized_filedescset.data(),
+                                           serialized_filedescset.size()));
+
+  return util::OkStatus();
+}
+
+util::Status LoadMetricExtension(const MetricExtension& extension) {
+  const std::string& disk_path = extension.disk_path;
+  const std::string& virtual_path = extension.virtual_path;
+  PERFETTO_CHECK(disk_path.length() > 0 && disk_path.back() == '/');
+  PERFETTO_CHECK(virtual_path.length() > 0 && virtual_path.back() == '/');
+
+  PERFETTO_ELOG("Parsed disk_path: %s", disk_path.c_str());
+  PERFETTO_ELOG("Parsed virtual_path: %s", virtual_path.c_str());
+
+  RETURN_IF_ERROR(LoadMetricExtensionSql(disk_path + "sql/", virtual_path));
+  RETURN_IF_ERROR(
+      LoadMetricExtensionProtos(disk_path + "proto/", virtual_path));
+
+  return util::OkStatus();
+}
+
+util::Status CheckForDuplicateMetricExtension(
+    const std::vector<MetricExtension> metric_extensions) {
+  std::set<std::string> disk_paths;
+  std::set<std::string> virtual_paths;
+  for (const auto& extension : metric_extensions) {
+    auto ret = disk_paths.insert(extension.disk_path);
+    if (ret.second == true) {
+      return util::ErrStatus(
+          "Another metric extension is already using disk path %s",
+          extension.disk_path.c_str());
+    }
+    ret = virtual_paths.insert(extension.virtual_path);
+    if (ret.second == true) {
+      return util::ErrStatus(
+          "Another metric extension is already using virtual path %s",
+          extension.virtual_path.c_str());
+    }
+  }
+  return util::OkStatus();
+}
+
+util::Status ParseMetricExtensionPaths(
+    const std::vector<std::string>& raw_metric_extensions,
+    std::vector<MetricExtension> metric_extensions) {
+  for (const auto& raw_extension : raw_metric_extensions) {
+    metric_extensions.push_back({});
+    RETURN_IF_ERROR(ParseSingleMetricExtensionPath(raw_extension,
+                                                   metric_extensions.back()));
+  }
+  RETURN_IF_ERROR(CheckForDuplicateMetricExtension(metric_extensions));
+  return util::OkStatus();
+}
+
 util::Status TraceProcessorMain(int argc, char** argv) {
   CommandLineOptions options = ParseCommandLineOptions(argc, argv);
 
@@ -1058,12 +1211,20 @@ util::Status TraceProcessorMain(int argc, char** argv) {
                             ? SortingMode::kForceFullSort
                             : SortingMode::kDefaultHeuristics;
 
+  std::vector<MetricExtension> metric_extensions;
+  RETURN_IF_ERROR(ParseMetricExtensionPaths(options.raw_metric_extensions,
+                                            metric_extensions));
+
   std::unique_ptr<TraceProcessor> tp = TraceProcessor::CreateInstance(config);
   g_tp = tp.get();
 
   // Enable metatracing as soon as possible.
   if (!options.metatrace_path.empty()) {
     tp->EnableMetatrace();
+  }
+
+  for (const auto& extension : metric_extensions) {
+    RETURN_IF_ERROR(LoadMetricExtension(extension));
   }
 
   base::TimeNanos t_load{};
