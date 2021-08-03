@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71063446_12c4bae9",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369e3e50_9a77d86d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1acfb7_5ee5b45b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-02T14:19:31Z",
       "side": 1,
       "message": "maybe this should be called getNextChannel(). I understand that some part of the UI wnat to know the current ones and some other the next one, but naming this getChannel() somehow make it feel this is \"the good one to call by default\" which is not true. Actually if I had to pick one to name \"getChannel()\" would be the \"current\" one, because that represents the current state of the ui.\nBUt I am fine calling them explicitly current and next.\n\nAlso add a comment saying smtg like: \"this is the channel that will be applied the next time the UI is loaded.\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b07f7b8_c23b1771",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "It\u0027s funny I actually had them the other way round initially, but then I decided to swap them XD. Having the explicit next, current makes sense - I renamed getChannel() -\u003e getNextChannel()",
+      "parentUuid": "cf1acfb7_5ee5b45b",
       "range": {
         "startLine": 41,
         "startChar": 16,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7efd3af_d32f18a0",
+        "filename": "ui/src/common/channels.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c601cfd_a30620f9",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "851cc208_42ca7fcf",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-02T14:19:31Z",
       "side": 1,
       "message": "overriddenState ? (otherwise seems like an action)",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 15
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600cd394_bd0b9a8e",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "851cc208_42ca7fcf",
       "range": {
         "startLine": 185,
         "startChar": 2,
@@ -133,6 +229,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df96f395_6ddd9e31",
+        "filename": "ui/src/frontend/flags_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863bb826_2b788662",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d2dfb2_4ed52307",
+        "filename": "ui/src/frontend/flags_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863bb826_2b788662",
+      "range": {
+        "startLine": 123,
+        "startChar": 38,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30475cb_bd65f195",
@@ -146,6 +290,30 @@
       "writtenOn": "2021-08-02T14:19:31Z",
       "side": 1,
       "message": "Remove this?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "f8bd385f6cec114322c20864355fdcce9df599e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff518967_23cfed8a",
+        "filename": "ui/src/frontend/home_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-03T12:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30475cb_bd65f195",
       "range": {
         "startLine": 56,
         "startChar": 0,
