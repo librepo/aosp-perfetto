@@ -282,6 +282,12 @@ UniquePid ProcessTracker::SetProcessMetadata(uint32_t pid,
   if (pupid)
     process_table->mutable_parent_upid()->Set(upid, *pupid);
 
+  // Update the main thread name but with a low priority so it's overriden
+  // by all other sources of information - we should only use the process name
+  // as the main thread name as a last resort.
+  UpdateThreadName(pid, proc_name_id,
+                   ThreadNamePriority::kProcessNameProcessTree);
+
   return upid;
 }
 

@@ -32,15 +32,16 @@ namespace trace_processor {
 // different sources.
 enum class ThreadNamePriority {
   kOther = 0,
-  kFtrace = 1,
-  kProcessTree = 2,
-  kTrackDescriptorThreadType = 3,
-  kTrackDescriptor = 4,
+  kProcessNameProcessTree = 1,
+  kFtrace = 2,
+  kProcessTree = 3,
+  kTrackDescriptorThreadType = 4,
+  kTrackDescriptor = 5,
 
   // Priority when trace processor hardcodes a name for a process (e.g. calling
   // the idle thread "swapper" when parsing ftrace).
   // Keep this last.
-  kTraceProcessorConstant = 5,
+  kTraceProcessorConstant = 6,
 };
 
 class ProcessTracker {
