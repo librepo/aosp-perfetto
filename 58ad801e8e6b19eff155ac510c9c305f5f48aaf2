@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4482530_c3e6a492",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-03T18:45:37Z",
+      "side": 1,
+      "message": "This is because when you do the string split on the null terminator as a delimiter, the last element will be an empty string, as it splits the final null-terminated string into a before and after portion\n\nExample:\n\n  \"foo\\0bar\\b\".split(\u0027\\0\u0027) \u003d\u003d [\"foo\", \"bar\", \"\"]",
+      "parentUuid": "4abe126b_7fc91a26",
+      "range": {
+        "startLine": 68,
+        "startChar": 69,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "411fd9a0_864661c8",
         "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
         "patchSetId": 3
