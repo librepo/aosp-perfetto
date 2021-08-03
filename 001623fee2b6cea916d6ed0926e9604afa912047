@@ -51,6 +51,24 @@
       "message": "\u003e SG but ssid@ wanted updated traceconv script so can we at least roll that?\n\n\nAh +ssid how urgent is that?",
       "revId": "001623fee2b6cea916d6ed0926e9604afa912047",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9885d83_d48b7b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-08-03T01:07:33Z",
+      "side": 1,
+      "message": "We plan to update chromium doc before next week without instructions to build trace_to_text. it would be good to have this week so the interns can demo, show stuff without saying \"but this wont work yet\"",
+      "parentUuid": "be6562f2_7afe8170",
+      "revId": "001623fee2b6cea916d6ed0926e9604afa912047",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
