@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6a7658_a40cb0f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-03T14:48:55Z",
+      "side": 1,
+      "message": "Looks like you didn\u0027t upload the new patchset when you replied to the comments? 😊",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10761e70_7d234d31",
