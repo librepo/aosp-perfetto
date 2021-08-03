@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b79e64_c3f04b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T15:24:08Z",
+      "side": 1,
+      "message": "Almost there - another few small nits.\n\nAlso, can you add some comments to explain the big picture of what you\u0027re doing. Some of the code is non-obvious and comments would definitely help with clarity.",
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abe126b_7fc91a26",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T15:24:08Z",
+      "side": 1,
+      "message": "I\u0027m not 100% clear why this [:-1] is needed? Is the last value bad for some reason?",
+      "range": {
+        "startLine": 68,
+        "startChar": 69,
+        "endLine": 68,
+        "endChar": 74
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411fd9a0_864661c8",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T15:24:08Z",
+      "side": 1,
+      "message": "nit: just \u003d\u003d 0 - we should never have \u003c 0 for a count :)",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 24
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f4d65_f2a93f4c",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T15:24:08Z",
+      "side": 1,
+      "message": "I\u0027m not clear on why exactly this would happen? Maybe add a comment?",
+      "range": {
+        "startLine": 122,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1f5bc2_8b858858",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-03T15:24:08Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 44
+      },
+      "revId": "58ad801e8e6b19eff155ac510c9c305f5f48aaf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
