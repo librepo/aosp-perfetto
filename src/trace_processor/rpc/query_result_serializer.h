@@ -62,7 +62,7 @@ class QueryResultSerializer {
   QueryResultSerializer& operator=(const QueryResultSerializer&) = delete;
 
   // Appends the data to the passed protozero message. It returns true if more
-  // chunks are available (i.e. it returns NOT(|eof_reached_||)). The caller is
+  // chunks are available (i.e. it returns NOT(|eof_reached_|). The caller is
   // supposed to keep calling this function until it returns false.
   bool Serialize(protos::pbzero::QueryResult*);
 

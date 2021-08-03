@@ -14,11 +14,12 @@
 
 import {produce} from 'immer';
 
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
+
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
 import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
+import {THREAD_SLICE_TRACK_KIND} from '../tracks/thread_slices/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
 import {StateActions} from './actions';
@@ -359,28 +360,30 @@ test('sortTracksByPriorityAndKindAndName', () => {
       state, {id: 'a', kind: PROCESS_SCHEDULING_TRACK_KIND, trackGroup: 'g'});
   state = fakeTrack(state, {
     id: 'b',
-    kind: SLICE_TRACK_KIND,
+    kind: THREAD_SLICE_TRACK_KIND,
     trackGroup: 'g',
     trackKindPriority: TrackKindPriority.MAIN_THREAD
   });
   state = fakeTrack(state, {
     id: 'c',
-    kind: SLICE_TRACK_KIND,
+    kind: THREAD_SLICE_TRACK_KIND,
     trackGroup: 'g',
     trackKindPriority: TrackKindPriority.RENDER_THREAD
   });
   state = fakeTrack(state, {
     id: 'd',
-    kind: SLICE_TRACK_KIND,
+    kind: THREAD_SLICE_TRACK_KIND,
     trackGroup: 'g',
     trackKindPriority: TrackKindPriority.GPU_COMPLETION
   });
   state = fakeTrack(
       state, {id: 'e', kind: HEAP_PROFILE_TRACK_KIND, trackGroup: 'g'});
   state = fakeTrack(
-      state, {id: 'f', kind: SLICE_TRACK_KIND, trackGroup: 'g', name: 'T2'});
+      state,
+      {id: 'f', kind: THREAD_SLICE_TRACK_KIND, trackGroup: 'g', name: 'T2'});
   state = fakeTrack(
-      state, {id: 'g', kind: SLICE_TRACK_KIND, trackGroup: 'g', name: 'T10'});
+      state,
+      {id: 'g', kind: THREAD_SLICE_TRACK_KIND, trackGroup: 'g', name: 'T10'});
 
   const after = produce(state, draft => {
     StateActions.sortThreadTracks(draft, {});
@@ -400,14 +403,14 @@ test('sortTracksByTidThenName', () => {
   state = fakeTrackGroup(state, {id: 'g', summaryTrackId: 'a'});
   state = fakeTrack(state, {
     id: 'a',
-    kind: SLICE_TRACK_KIND,
+    kind: THREAD_SLICE_TRACK_KIND,
     trackGroup: 'g',
     name: 'aaa',
     tid: '1'
   });
   state = fakeTrack(state, {
     id: 'b',
-    kind: SLICE_TRACK_KIND,
+    kind: THREAD_SLICE_TRACK_KIND,
     trackGroup: 'g',
     name: 'bbb',
     tid: '2'

@@ -255,6 +255,7 @@ void QueryResultSerializer::MaybeSerializeError(
   // the client can tell some error happened.
   if (err.empty())
     err = "Unknown error";
+  PERFETTO_ELOG("QUERY ERROR: %s", err.c_str());
   res->set_error(err);
 }
 

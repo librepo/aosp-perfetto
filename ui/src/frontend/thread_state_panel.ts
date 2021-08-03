@@ -16,6 +16,7 @@ import * as m from 'mithril';
 
 import {Actions} from '../common/actions';
 import {timeToCode, toNs} from '../common/time';
+import {CPU_SCHED_SLICE_TRACK_KIND} from '../tracks/cpu_sched_slices/common';
 
 import {globals} from './globals';
 import {Panel, PanelSize} from './panel';
@@ -82,7 +83,7 @@ export class ThreadStatePanel extends Panel {
               // TODO(hjd): Use trackId from TP.
               let trackId;
               for (const track of Object.values(globals.state.tracks)) {
-                if (track.kind === 'CpuSliceTrack' &&
+                if (track.kind === CPU_SCHED_SLICE_TRACK_KIND &&
                     (track.config as {cpu: number}).cpu === cpu) {
                   trackId = track.id;
                 }
