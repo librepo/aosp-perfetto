@@ -284,8 +284,9 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
-    if (globals.frontendLocalState.showPivotTable) {
-      const pivotTableId = 'pivot-table';
+    const pivotTableId = 'pivot-table';
+    if (globals.frontendLocalState.showPivotTable &&
+        globals.state.pivotTable[pivotTableId] !== undefined) {
       detailsPanels.push({
         key: pivotTableId,
         name: globals.state.pivotTable[pivotTableId].name,
