@@ -651,10 +651,23 @@ void FtraceConfigMuxer::SetupClock(const FtraceConfig&) {
     std::string clock = std::string(kClocks[i]);
     if (!clocks.count(clock))
       continue;
+
     if (current_clock == clock)
       break;
     ftrace_->SetClock(clock);
+    current_clock = clock;
     break;
+  }
+
+  namespace pb0 = protos::pbzero;
+  if (current_clock == "boot") {
+    current_state_.ftrace_clock = pb0::FTRACE_CLOCK_UNSPECIFIED;
+  } else if (current_clock == "global") {
+    current_state_.ftrace_clock = pb0::FTRACE_CLOCK_GLOBAL;
+  } else if (current_clock == "local") {
+    current_state_.ftrace_clock = pb0::FTRACE_CLOCK_LOCAL;
+  } else {
+    current_state_.ftrace_clock = pb0::FTRACE_CLOCK_UNKNOWN;
   }
 }
 
