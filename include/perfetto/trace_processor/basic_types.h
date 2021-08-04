@@ -23,6 +23,7 @@
 #include <stdint.h>
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
@@ -106,6 +107,8 @@ struct PERFETTO_EXPORT Config {
   // the trace before that event. See the ennu documenetation for more details.
   DropFtraceDataBefore drop_ftrace_data_before =
       DropFtraceDataBefore::kTracingStarted;
+
+  std::vector<std::string> metric_extension_mount_paths;
 };
 
 // Represents a dynamically typed value returned by SQL.
