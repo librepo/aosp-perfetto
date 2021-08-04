@@ -20,7 +20,7 @@ import {
   LogEntriesKey,
   LogExistsKey
 } from '../common/logs';
-import {NUM, STR} from '../common/query_result';
+import {NUM, STR, STR_NULL} from '../common/query_result';
 import {fromNs, TimeSpan, toNsCeil, toNsFloor} from '../common/time';
 import {publishTrackData} from '../frontend/publish';
 
@@ -76,11 +76,17 @@ async function updateLogEntries(
   const vizEndNs = toNsCeil(span.end);
   const vizSqlBounds = `ts >= ${vizStartNs} and ts <= ${vizEndNs}`;
 
-  const rowsResult =
-      await engine.queryV2(`select ts, prio, tag, msg from android_logs
+  const rowsResult = await engine.queryV2(`
+        select
+          ts,
+          prio,
+          ifnull(tag, '[NULL]') as tag,
+          msg
+        from android_logs
         where ${vizSqlBounds}
         order by ts
-        limit ${pagination.start}, ${pagination.count}`);
+        limit ${pagination.start}, ${pagination.count}
+    `);
 
   const timestamps = [];
   const priorities = [];
