@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fc27b4d_6b69686d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-04T17:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8f342d_fba412da",
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "01fbb455_5d1fd08e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -545,6 +563,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded854b5_da4a22b3",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-04T17:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0427009e_31869c86",
+      "range": {
+        "startLine": 296,
+        "startChar": 7,
+        "endLine": 299,
+        "endChar": 52
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180b4a73_2205be5d",
@@ -605,6 +647,30 @@
       "writtenOn": "2021-07-28T15:19:36Z",
       "side": 1,
       "message": "I think querying as a result of pushing \"x\" is a bit confusing.\n\nI feel like we should have a button that is like \"finish \u0026 query\"\n\nIt would also be nice to have a \"cancel\" (and the \"X\" to exit default to cancel).\n\nCould we store the state locally when we originally pop up the window? And then restore it? Either by iterating through and adding/removing anything that was changed?\n\nThe cancel is definitely optional, since its not the end of the world if you can\u0027t return it back to normal.\n\nHowever would be nice, but lets definitely get a \"Finish \u0026 query\" like button so the users don\u0027t need to feel brave enough to click the \"X\"",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 1
+      },
+      "revId": "a3a0a37a1c599891c6a43f74cf64d32a2023c76f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7730116_5751cdd3",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-04T17:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a112be_49cda6f9",
       "range": {
         "startLine": 391,
         "startChar": 0,
