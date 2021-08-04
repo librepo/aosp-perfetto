@@ -50,6 +50,24 @@
       "message": "It looks like the integration test is still failing - I wasn\u0027t able to get that test to run locally as I don\u0027t think I have the test trace that it uses - is there a way for me to download that trace so that I can debug the test locally? Thanks!",
       "revId": "ab280550b965503aed1cf7959b52b3fd13531005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b9d209_dcba9191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-04T13:30:13Z",
+      "side": 1,
+      "message": "You need to run tools/install-build-deps to download the test traces before you run\n`tools/run_python_api_tests.py`.",
+      "parentUuid": "ef70d001_c3b10bd0",
+      "revId": "ab280550b965503aed1cf7959b52b3fd13531005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
