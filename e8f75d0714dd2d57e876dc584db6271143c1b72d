@@ -33,6 +33,24 @@
       "message": "Looks sensible to me.",
       "revId": "e8f75d0714dd2d57e876dc584db6271143c1b72d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77f2bb8_7c2b0b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-04T09:54:12Z",
+      "side": 1,
+      "message": "Thanks.\nFYI I just tried the tools/tracebox script (which downloads these prebuilts) on a raspberry pi 4 (both with a 32-bit and 64-bit-beta image), works like a charm.\n\nHere\u0027s a trace from my RPI4:\nhttps://ui.perfetto.dev/#!/?s\u003d272c49383c2a8b892221a5bee98759a4894bc2f3111d5d816244fccd3764d",
+      "parentUuid": "a7c56fa1_a175ea26",
+      "revId": "e8f75d0714dd2d57e876dc584db6271143c1b72d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
