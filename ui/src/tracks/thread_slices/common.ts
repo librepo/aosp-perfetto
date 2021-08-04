@@ -1,4 +1,6 @@
+
 // Copyright (C) 2021 The Android Open Source Project
+//
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
@@ -11,17 +13,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {NewTrackArgs, Track} from '../../frontend/track';
-import {trackRegistry} from '../../frontend/track_registry';
-import {ChromeSliceTrack} from '../chrome_slices/frontend';
+export const THREAD_SLICE_TRACK_KIND = 'ThreadSliceTrack';
 
-import {EXPECTED_FRAMES_SLICE_TRACK_KIND} from './common';
-
-export class ExpectedFramesSliceTrack extends ChromeSliceTrack {
-  static readonly kind = EXPECTED_FRAMES_SLICE_TRACK_KIND;
-  static create(args: NewTrackArgs): Track {
-    return new ExpectedFramesSliceTrack(args);
-  }
+export interface ThreadSliceTrackConfig {
+  sqlTrackId: number;
+  utid: number;
+  useThreadSliceTable: boolean;
 }
-
-trackRegistry.register(ExpectedFramesSliceTrack);

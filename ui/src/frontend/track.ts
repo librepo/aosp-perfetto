@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {assertExists, assertFalse} from '../base/logging';
+import {Engine} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
 import {checkerboard} from './checkerboard';
@@ -54,22 +56,38 @@ export interface SliceRect {
  * The abstract class that needs to be implemented by all tracks.
  */
 export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
-  private trackId: string;
+  // The UI-generated track ID (not to be confused with the SQL track.id).
+  readonly trackId: string;
+  protected frontendOnly = false;
+  private lastTrackState: TrackState;
+
   constructor(trackId: string) {
     this.trackId = trackId;
+    this.lastTrackState = assertExists(globals.state.tracks[this.trackId]);
   }
 
   protected abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
 
   protected get trackState(): TrackState {
-    return globals.state.tracks[this.trackId];
+    // TODO explain why... lifecycle when destroying.
+    const trackState = globals.state.tracks[this.trackId];
+    if (trackState === undefined) {
+      return this.lastTrackState;
+    }
+    this.lastTrackState = trackState;
+    return trackState;
+  }
+
+  protected get engine(): Engine {
+    return assertExists(globals.engines.get(this.trackState.engineId));
   }
 
   get config(): Config {
-    return globals.state.tracks[this.trackId].config as Config;
+    return this.trackState.config as Config;
   }
 
   data(): Data|undefined {
+    assertFalse(this.frontendOnly);
     return globals.trackDataStore.get(this.trackId) as Data;
   }
 
@@ -95,7 +113,9 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData> {
 
   render(ctx: CanvasRenderingContext2D) {
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
-    if (this.data() === undefined) {
+    // Rationale for !this.frontendOnly: newer controller-less tracks don't make
+    // any use of data(). Prevent auto-checkerboarding in that case.
+    if (!this.frontendOnly && this.data() === undefined) {
       const {visibleWindowTime, timeScale} = globals.frontendLocalState;
       const startPx = Math.floor(timeScale.timeToPx(visibleWindowTime.start));
       const endPx = Math.ceil(timeScale.timeToPx(visibleWindowTime.end));

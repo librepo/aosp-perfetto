@@ -16,7 +16,10 @@ import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
 import {Area, Sorting} from '../../common/state';
 import {toNs} from '../../common/time';
-import {Config, CPU_SLICE_TRACK_KIND} from '../../tracks/cpu_slices/common';
+import {
+  CPU_SCHED_SLICE_TRACK_KIND,
+  CpuSchedSliceTrackConfig
+} from '../../tracks/cpu_sched_slices/common';
 import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
@@ -29,8 +32,8 @@ export class CpuByProcessAggregationController extends AggregationController {
     for (const trackId of area.tracks) {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
-      if (track !== undefined && track.kind === CPU_SLICE_TRACK_KIND) {
-        selectedCpus.push((track.config as Config).cpu);
+      if (track !== undefined && track.kind === CPU_SCHED_SLICE_TRACK_KIND) {
+        selectedCpus.push((track.config as CpuSchedSliceTrackConfig).cpu);
       }
     }
     if (selectedCpus.length === 0) return false;

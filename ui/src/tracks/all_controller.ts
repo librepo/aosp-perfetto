@@ -15,16 +15,8 @@
 // Import all currently implemented tracks. After implemeting a new track, an
 // import statement for it needs to be added here.
 import './android_log/controller';
-import './chrome_slices/controller';
 import './counter/controller';
 import './heap_profile/controller';
 import './cpu_freq/controller';
 import './cpu_profile/controller';
-import './cpu_slices/controller';
-import './process_scheduling/controller';
 import './process_summary/controller';
-import './thread_state/controller';
-import './async_slices/controller';
-import './debug_slices/controller';
-import './actual_frames/controller';
-import './expected_frames/controller';

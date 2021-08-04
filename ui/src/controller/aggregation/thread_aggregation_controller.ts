@@ -19,8 +19,8 @@ import {Area, Sorting} from '../../common/state';
 import {translateState} from '../../common/thread_state';
 import {toNs} from '../../common/time';
 import {
-  Config,
-  THREAD_STATE_TRACK_KIND
+  THREAD_STATE_TRACK_KIND,
+  ThreadStateTrackConfig
 } from '../../tracks/thread_state/common';
 import {globals} from '../globals';
 
@@ -35,7 +35,7 @@ export class ThreadAggregationController extends AggregationController {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track !== undefined && track.kind === THREAD_STATE_TRACK_KIND) {
-        this.utids.push((track.config as Config).utid);
+        this.utids.push((track.config as ThreadStateTrackConfig).utid);
       }
     }
   }

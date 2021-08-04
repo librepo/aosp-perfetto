@@ -73,9 +73,11 @@ export function drawIncompleteSlice(
     y: number,
     length: number,
     width: number,
-    color: string) {
+    color?: string) {
   ctx.beginPath();
-  ctx.fillStyle = color;
+  if (color !== undefined) {
+    ctx.fillStyle = color;
+  }
   const triangleSize = width / 4;
   ctx.moveTo(x, y);
   ctx.lineTo(x + length, y);

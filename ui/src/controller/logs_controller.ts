@@ -77,7 +77,7 @@ async function updateLogEntries(
   const vizSqlBounds = `ts >= ${vizStartNs} and ts <= ${vizEndNs}`;
 
   const rowsResult =
-      await engine.queryV2(`select ts, prio, tag, msg from android_logs
+      await engine.queryV2(`select ts, prio, ifnull(tag, '') as tag, msg from android_logs
         where ${vizSqlBounds}
         order by ts
         limit ${pagination.start}, ${pagination.count}`);

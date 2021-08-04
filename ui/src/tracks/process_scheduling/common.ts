@@ -15,6 +15,9 @@
 import {TrackData} from '../../common/track_data';
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
+export interface ProcessSchedulingOverviewTrackConfig {
+  upid: number;
+}
 
 export interface Data extends TrackData {
   kind: 'slice';
