@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a607761f_3273c02c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-04T18:11:54Z",
+      "side": 1,
+      "message": "Thanks for helping get me setup with the testing locally, after doing some debugging, I found that my assumption that all rows in the query result would be the same was incorrect because any cell (and thus column of a row) can be set to the NULL field, so I can\u0027t assume that number_of_proto_type_per_row * number_of_rows \u003d\u003d total_number_of_proto_type\n\nI had to rework the bookkeeping (now I also keep a list of all the cells and iterate through that) and get rid of the random access abilities for the QueryResultsIterator itself since the math doesn\u0027t work out anymore (but as you mentioned previously, the pandas dataframe fulfills that that need)\n\nI also wrote a new unit test that checks for this null cell case\n\nLet me know what you think!",
+      "revId": "7c13e6949aad93f4fa7f38969667411360d8d1e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b8349a_c407aa88",
+        "filename": "src/trace_processor/python/perfetto/trace_processor/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1578313
+      },
+      "writtenOn": "2021-08-04T18:11:54Z",
+      "side": 1,
+      "message": "One other thing I noticed - here there was mention that CELL_INVALID will get mapped to None, but the tests expect that a CELL_INVALID will raise a trace processor exception (see test_invalid_cell_type) which is why I have an additional check for a CELL_INVALID field in the __next__ and as_pandas_dataframe functions\n\nI was wondering if this update to the comment was accurate, or could there be a scenario where a CELL_INVALID is, well, a valid thing to see in a returned query result?",
+      "revId": "7c13e6949aad93f4fa7f38969667411360d8d1e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
