@@ -4169,3 +4169,15 @@ perfetto_py_binary(
     python_version = "PY3",
     legacy_create_init = 0,
 )
+
+perfetto_py_binary(
+    name = "experimental_startup_trace_diff",
+    srcs = glob(["tools/startup_trace_diff/*.py"]),
+    main = "tools/startup_trace_diff/main.py",
+    deps = [
+        ":experimental_slice_breakdown_lib",
+        ":trace_processor_py",
+    ],
+    python_version = "PY3",
+    legacy_create_init = 0,
+)
