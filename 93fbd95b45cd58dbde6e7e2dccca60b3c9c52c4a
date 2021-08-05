@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512f1138_6911f42e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-05T17:08:54Z",
+      "side": 0,
+      "message": "Somewhat tangential, but what does this import do?\n\nI pulled the code locally and removed this line and it seems there is no error.",
+      "revId": "93fbd95b45cd58dbde6e7e2dccca60b3c9c52c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
