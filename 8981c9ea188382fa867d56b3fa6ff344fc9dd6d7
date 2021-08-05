@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ce1d95_0091f2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1448247
+      },
+      "writtenOn": "2021-08-05T15:30:37Z",
+      "side": 1,
+      "message": "This is the first time I\u0027m touching a proto file in perfetto. Maybe I\u0027m doing it completely wrong :-) Can you please take a look?",
+      "revId": "8981c9ea188382fa867d56b3fa6ff344fc9dd6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
