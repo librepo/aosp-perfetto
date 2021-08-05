@@ -52,6 +52,24 @@
       "parentUuid": "61a7a474_438ec0eb",
       "revId": "c27c03516b5e40d6f27592dd43d04ea5cbc1b87b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb68c82_c9e260cf",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-05T14:49:43Z",
+      "side": 1,
+      "message": "There is some issue where the js test runner we use (jest) hangs forever which no one on the internet can figure out... One of these days I will replace it in anger",
+      "parentUuid": "23a61369_0d1e016b",
+      "revId": "c27c03516b5e40d6f27592dd43d04ea5cbc1b87b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
