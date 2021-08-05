@@ -96,6 +96,29 @@ group by
 order by total_self_size desc
 limit 100;`;
 
+const  LOCK_CONTENTIONS_UNDER_LAUNCH = `
+SELECT
+        slice.id as id,
+        slice.ts as ts,
+        slice.dur as dur,
+        slice.track_id as track_id,
+        process.name as process_name,
+        thread.name as thread_name,
+        process.pid as pid,
+        thread.tid as tid,
+        (slice.ts - trace_bounds.start_ts)/1000000000.0 as start_time_in_sec,
+        slice.dur/1000000.0 as duration_in_millisec,
+        slice.name as slice_name,
+        (SELECT ts from android_startup_event LIMIT 1) as app_start_time,
+        (SELECT dur from android_startup_event LIMIT 1) as app_start_duration
+FROM slice
+INNER JOIN thread_track on slice.track_id = thread_track.id
+INNER JOIN thread USING(utid)
+INNER JOIN process USING(upid)
+INNER JOIN trace_bounds
+WHERE (slice_name LIKE "%Lock contention%") AND (pid==tid) AND (process_name LIKE "%deskclock%") AND (ts >= app_start_time) AND (ts <= (app_start_time+app_start_duration))
+ORDER BY duration_in_millisec DESC;`;
+
 const SQL_STATS = `
 with first as (select started as ts from sqlstats limit 1)
 select query,
@@ -286,6 +309,11 @@ const SECTIONS: Section[] = [
       {
         t: 'Heap Graph: Bytes per type',
         a: createCannedQuery(HEAP_GRAPH_BYTES_PER_TYPE),
+        i: 'search',
+      },
+      {
+        t: 'Lock contention under launch',
+        a: createCannedQuery(LOCK_CONTENTIONS_UNDER_LAUNCH),
         i: 'search',
       },
       {
