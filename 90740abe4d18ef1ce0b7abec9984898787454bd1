@@ -16,6 +16,23 @@
       "message": "Stephen, Lalit: This is the first step to implementing go/perfetto-runtime-metrics-import. Please take a look! \n\nI realized the directory listing code I wrote won\u0027t work on windows so I if-defed it out for now. I\u0027m working on getting access to a windows dev environment and will write windows equivalent of that code in a subsequent CL. I *think* it should compile for windows as it\u0027s written because of the if-def, but I\u0027m still working on verifying that. \n\nApart from windows support, the other work to do in future CLs is fixing the output  textproto/json formatting for extension metrics. The\nlibprotobuf DescriptorPool cannot handle metric extension protos\nproperly, and currently just prints field numbers instead of field names:\n  1001 {\n    1: 42\n  }\n  \nAs discussed in the doc, we will switch the formatter over the using the internal DescriptorPool to fix that.",
       "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc21018b_cc22c7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-05T20:26:57Z",
+      "side": 1,
+      "message": "Update: Verified that this compiles on windows. ",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
