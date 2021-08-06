@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1a839a_345adaaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:10:02Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "02e0cc1c4e700e14bb199812db3ae084d86eb24d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919adab5_88cbcb17",
+        "filename": "src/trace_processor/importers/systrace/systrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:10:02Z",
+      "side": 1,
+      "message": "Can we be a bit more specific with the naming here: maybe PostProcessSpecialSliceBegin or similar?",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 23
+      },
+      "revId": "02e0cc1c4e700e14bb199812db3ae084d86eb24d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
