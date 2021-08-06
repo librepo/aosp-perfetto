@@ -40,12 +40,19 @@ DROP VIEW IF EXISTS android_lmk_event;
 CREATE VIEW android_lmk_event AS
 WITH raw_events AS (
   SELECT
-    ts,
-    LEAD(ts) OVER (ORDER BY ts) - ts AS dur,
-    value AS tid
-  FROM counter c
-  JOIN counter_track t ON t.id = c.track_id
-  WHERE t.name = 'kill_one_process'
+      ts,
+      LEAD(ts) OVER (ORDER BY ts) - ts AS dur,
+      value AS tid
+    FROM counter c
+    JOIN counter_track t ON t.id = c.track_id
+    WHERE t.name = 'kill_one_process'
+  UNION ALL
+  SELECT
+      slice.ts,
+      slice.dur,
+      STR_SPLIT(slice.name, ",", 1) AS tid
+    FROM slice
+    WHERE slice.name LIKE 'lmk,%'
 ),
 lmks_with_proc_name AS (
   SELECT
@@ -53,8 +60,9 @@ lmks_with_proc_name AS (
     process.name as process_name
   FROM raw_events
   LEFT JOIN thread ON
-    thread.tid = raw_events.tid AND
-    raw_events.ts BETWEEN thread.start_ts AND thread.end_ts
+    thread.tid = raw_events.tid
+    AND (raw_events.ts >= thread.start_ts OR thread.start_ts IS NULL)
+    AND (raw_events.ts < thread.end_ts OR thread.end_ts IS NULL)
   LEFT JOIN process USING(upid)
   WHERE raw_events.tid != 0
 )
