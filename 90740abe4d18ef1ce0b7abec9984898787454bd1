@@ -52,6 +52,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52b1403_7015019a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "Did a first pass - looks reasonable but some comments. My main concern ATM is making sure this code translates over to Google3 which has different prefixes.",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84da13dd_5b6f2c55",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "Can you please add a comment explaining what this variable is and make clear this is not a real path but instead a \"VFS\" path.\n\nI\u0027d also consider changing the variable to make clear it\u0027s a VFS path and not a filesystem path.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0568ce3c_e668c486",
@@ -77,6 +117,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c0e82c9_c6fb9333",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "I\u0027d add another overload in this case to make sure we don\u0027t break existing embedders.",
+      "parentUuid": "0568ce3c_e668c486",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95dec9b2_616278f0",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 7
@@ -88,6 +152,139 @@
       "writtenOn": "2021-08-06T10:09:37Z",
       "side": 1,
       "message": "DCHECK?\n\nAlso ending without a \u0027/\u0027 is a handle-able error right? We could just add it to save the user a rerun.\n\nActually reading the rest of the files looks like you already do this with SanitizeMetricMountPaths right? So definitely maybe just leave this as a DCHECK.",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba643e11_33632d49",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "I\u0027d always prefer to be explicit if possible so I\u0027m fine with the requirement to end with /\n\nHowever, DCHECKing here feels wrong - we should instead maybe change this function to return base::Status instead and return the error explicitly?",
+      "parentUuid": "95dec9b2_616278f0",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e802b5_75d7e60d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure how this will translate into Google3 where this path will be different (it will include third_party/perfetto in-front as well).\n\nCan we do something which fits both?",
+      "range": {
+        "startLine": 644,
+        "startChar": 4,
+        "endLine": 644,
+        "endChar": 63
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d32939_64a73eb8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "nit: add a variable here to show that this takes an argument right now, it seems like you can just pass no arguments.",
+      "range": {
+        "startLine": 735,
+        "startChar": 21,
+        "endLine": 735,
+        "endChar": 22
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdb7656_b51f2e2b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "As before.",
+      "range": {
+        "startLine": 984,
+        "startChar": 28,
+        "endLine": 984,
+        "endChar": 55
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4678e35_8bea226e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "here and throughout: can we switch to base::Status - I\u0027m slowly moving pieces of TP over to base::Status and seems like we can move a bunch here.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 0,
+        "endLine": 1091,
+        "endChar": 12
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ec6beb_7433b211",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-06T16:33:33Z",
+      "side": 1,
+      "message": "We should also ban shell/ as a VFS path because shell uses that to mount --run-metrics .sql files right now - trying to figure out clashes between the two will be a pain if we don\u0027t make it an explicit error.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 13,
+        "endLine": 1091,
+        "endChar": 43
+      },
       "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
