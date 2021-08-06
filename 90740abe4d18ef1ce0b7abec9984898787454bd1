@@ -33,6 +33,132 @@
       "message": "Update: Verified that this compiles on windows. ",
       "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc49bec0_3748e7a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "Since i\u0027m not super familiar with trace_processor_shell I mainly looked for general flow, and I\u0027ll let Lalit do a detailed review.",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0568ce3c_e668c486",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "nit: https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Default_Arguments\n\nDefault arguments are banned on virtual functions.",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95dec9b2_616278f0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "DCHECK?\n\nAlso ending without a \u0027/\u0027 is a handle-able error right? We could just add it to save the user a rerun.\n\nActually reading the rest of the files looks like you already do this with SanitizeMetricMountPaths right? So definitely maybe just leave this as a DCHECK.",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1c38f1_96fbebb6",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "This sort of feels like it should live if base/file_utils.h and related files.\n\nPerhaps a base::Dir\n\nThen the implementation for windows will live inside there, and this code doesn\u0027t need to worry about it.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 0,
+        "endLine": 1156,
+        "endChar": 79
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1558b6_fb6c2820",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "This seems like it belongs in base/file_utils.h",
+      "range": {
+        "startLine": 1171,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 1
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3695b4_95b220fd",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T10:09:37Z",
+      "side": 1,
+      "message": "Seems like we have a lot of these checks. Since we are enforcing this as part of our parsing of metric extensions these should probably be DCHECKS just to capture if a new path opens that doesn\u0027t normalize them.",
+      "range": {
+        "startLine": 1241,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 74
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
