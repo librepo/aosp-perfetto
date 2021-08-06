@@ -16,6 +16,7 @@ import {Row} from './query_result';
 
 export const AVAILABLE_TABLES = ['slice'];
 export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
+export const WHERE_FILTERS = ['slice.dur != -1'];
 
 export interface AggregationAttrs {
   tableName: string;
@@ -39,9 +40,16 @@ export interface ColumnAttrs {
   attrs: PivotAttrs|AggregationAttrs;
 }
 
+export interface RowAttrs {
+  row: Row;
+  isExpanded: boolean;
+  expandablePosition: number;
+  rows?: RowAttrs[];
+}
+
 export interface PivotTableQueryResponse {
   columns: ColumnAttrs[];
-  rows: Row[];
   error?: string;
   durationMs: number;
+  rows: RowAttrs[];
 }
