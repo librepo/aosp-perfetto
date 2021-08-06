@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fe24f8_cfb49082",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T18:07:31Z",
+      "side": 1,
+      "message": "We\u0027ll want to expand this, in particular we\u0027ll want to call out that you can now expand and collapse pivots columns to expand/collapse the various aggregations with each row showing a unique value.",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f17b02b_a4190617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T18:07:31Z",
+      "side": 1,
+      "message": "I\u0027m going to do another review of the actual code tomorrow, this was just my result of playing around with it tonight.\n\nLooks absolutely amazing, getting me super excited to see slice stacks implemented.",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152656be_21faddc3",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T18:07:31Z",
+      "side": 1,
+      "message": "This where clause isn\u0027t quite correct (or rather its lacking an addition conditional), note that expanding LatencyInfo.Flow here generates the query below, but that the individual rows don\u0027t sum up to the top level value: https://screenshot.googleplex.com/87gi3uQXEiY9Vux\n\nThis is because we don\u0027t have a restriction on the track_id, we need to generate a restriction on each previous pivot column.\n\n\n```\nSELECT\n\"slice cat\",\n  \"slice dur (COUNT)\",\n  \"slice dur (SUM)\"\nFROM (\nSELECT\n\"slice cat\",\n  COUNT(\"slice dur (COUNT)\") OVER (PARTITION BY \"slice cat\") AS \"slice dur (COUNT)\",\n  SUM(\"slice dur (SUM)\") OVER (PARTITION BY \"slice cat\") AS \"slice dur (SUM)\"\nFROM (\nSELECT\nslice.cat AS \"slice cat\",\n  slice.dur AS \"slice dur (COUNT)\",\n  slice.dur AS \"slice dur (SUM)\"\nFROM slice\nWHERE\nslice.dur !\u003d -1 AND\n  CAST(slice.name AS varchar) \u003d \"LatencyInfo.Flow\"\n)\n)\nGROUP BY 1,  2,  3\nORDER BY 2 DESC,  3 DESC\n took 192.4000000357628 ms\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 67
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa0d473_d00d4480",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T18:07:31Z",
+      "side": 1,
+      "message": "Can we flip this? Have the expansion be on the left side of the data?\n\nWith it being on the right side you get arrows in a lot of different places: https://screenshot.googleplex.com/88MYc92Un98fjx7\n\nI think it would look better if they were all in a row on the left hand side of their cells.",
+      "range": {
+        "startLine": 495,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be26faa_720b5cfb",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-06T18:07:31Z",
+      "side": 1,
+      "message": "For expanded columns can we indent the value perhaps? like this: https://screenshot.googleplex.com/3W7aP7sjfHfdVNB\n\nI think that would make it easy to visually see the depth you are at and make it visually distinct.\n\nWe could also do something more fancy, like colouring the cell\u0027s background as a percentage of the level above it, but I think just adding spaces would be enough to make it immediately visually clear which number belongs where.",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 7
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
