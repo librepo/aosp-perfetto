@@ -21,9 +21,9 @@ import {
   ColumnAttrs,
   PivotAttrs,
   PivotTableQueryResponse,
+  RowAttrs,
   TableAttrs
 } from '../common/pivot_table_data';
-import {Row} from '../common/query_result';
 
 import {globals} from './globals';
 import {hideModel, showModal} from './modal';
@@ -32,13 +32,21 @@ import {
   PivotTableHelper,
 } from './pivot_table_helper';
 
-interface PivotTableRowAttrs {
-  row: Row;
-  columns: ColumnAttrs[];
-}
-
 interface PivotTableAttrs {
   pivotTableId: string;
+}
+interface PivotTableRowAttrs {
+  pivotTableId: string;
+  row: RowAttrs;
+  columns: ColumnAttrs[];
+  rowIndices: number[];
+}
+
+interface PivotTableBodyAttrs {
+  pivotTableId: string;
+  rows: RowAttrs[];
+  columns: ColumnAttrs[];
+  rowIndices: number[];
 }
 
 interface PivotTableEditAttrs {
@@ -447,6 +455,7 @@ class PivotTableHeader implements m.ClassComponent<PivotTableAttrs> {
               helper.reorderPivotTableDraggedColumn(
                   targetColumnAttrs.attrs, resp.columns[i].attrs);
               queryPivotTableChanges(pivotTableId);
+              helper.resetPivotTable();
             },
           },
           resp.columns[i].name,
@@ -457,6 +466,7 @@ class PivotTableHeader implements m.ClassComponent<PivotTableAttrs> {
                      if ('aggregation' in attrs) {
                        helper.togglePivotTableAggregationSorting(attrs);
                        queryPivotTableChanges(pivotTableId);
+                       helper.resetPivotTable();
                      }
                    }
                  },
@@ -470,12 +480,78 @@ class PivotTableHeader implements m.ClassComponent<PivotTableAttrs> {
 class PivotTableRow implements m.ClassComponent<PivotTableRowAttrs> {
   view(vnode: m.Vnode<PivotTableRowAttrs>) {
     const cells = [];
-    const {row, columns} = vnode.attrs;
-    for (const col of columns) {
-      cells.push(m('td', row[col.name]));
-    }
+    const {pivotTableId, row, columns, rowIndices} = vnode.attrs;
+    const expandIcon = row.isExpanded ? 'expand_less' : 'expand_more';
 
+    for (let i = 0; i < columns.length; ++i) {
+      if (row.row[columns[i].name] === undefined &&
+          row.expandablePosition === i) {
+        throw Error('Cannot expand on empty row data');
+      } else if (row.row[columns[i].name] === undefined) {
+        cells.push(m('td', ''));
+      } else if (row.expandablePosition === i) {
+        cells.push(
+            m('td',
+              row.row[columns[i].name],
+              ' ',
+              m('i.material-icons',
+                {
+                  onclick: () => {
+                    if (!row.isExpanded) {
+                      globals.dispatch(Actions.setPivotTableRequest({
+                        pivotTableId,
+                        action: 'EXPAND',
+                        attrs: {
+                          rowIndices,
+                          columnIdx: i,
+                          value: row.row[columns[i].name]
+                        }
+                      }));
+                    } else {
+                      globals.dispatch(Actions.setPivotTableRequest({
+                        pivotTableId,
+                        action: 'UNEXPAND',
+                        attrs: {
+                          rowIndices,
+                        }
+                      }));
+                    }
+                  },
+                },
+                expandIcon)));
+      } else {
+        cells.push(m('td', row.row[columns[i].name]));
+      }
+    }
     return m('tr', cells);
+  }
+}
+
+class PivotTableBody implements m.ClassComponent<PivotTableBodyAttrs> {
+  view(vnode: m.Vnode<PivotTableBodyAttrs>): any {
+    const pivotTableRows = [];
+    const {pivotTableId, rows, columns, rowIndices} = vnode.attrs;
+    for (let i = 0; i < rows.length; ++i) {
+      pivotTableRows.push(m(PivotTableRow, {
+        pivotTableId,
+        row: rows[i],
+        columns,
+        rowIndices: rowIndices.concat(i)
+      }));
+      if (rows[i].isExpanded) {
+        const expandedRows = rows[i].rows;
+        if (expandedRows === undefined) {
+          throw Error('Expanded row cannot have undefined rows');
+        }
+        pivotTableRows.push(m(PivotTableBody, {
+          pivotTableId,
+          rows: expandedRows,
+          columns,
+          rowIndices: rowIndices.concat(i)
+        }));
+      }
+    }
+    return pivotTableRows;
   }
 }
 
@@ -556,15 +632,17 @@ export class PivotTable extends Panel<PivotTableAttrs> {
       throw Error(`Pivot table query resulted in SQL error: ${resp.error}`);
     }
 
-    const rows = [];
+    let body;
     let header;
 
     if (resp !== undefined) {
       header = m(PivotTableHeader, {pivotTableId});
-
-      for (let i = 0; i < resp.rows.length; i++) {
-        rows.push(m(PivotTableRow, {row: resp.rows[i], columns: resp.columns}));
-      }
+      body = m(PivotTableBody, {
+        pivotTableId,
+        rows: resp.rows,
+        columns: resp.columns,
+        rowIndices: []
+      });
     }
 
     if (editPivotTableModalOpen) {
@@ -601,9 +679,9 @@ export class PivotTable extends Panel<PivotTableAttrs> {
               'Close'),
             ),
         m('.query-table-container',
-          m('table.query-table',
-            m('thead.pivot-table-header', header),
-            m('tbody', rows))));
+          m('table.query-table.pivot-table',
+            m('thead', header),
+            m('tbody', body))));
   }
 
   renderCanvas() {}

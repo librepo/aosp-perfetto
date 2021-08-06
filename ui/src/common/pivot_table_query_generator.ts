@@ -18,15 +18,9 @@ export function getPivotAlias(pivot: PivotAttrs): string {
   return `"${pivot.tableName} ${pivot.columnName}"`;
 }
 
-export function getAggregationAlias(
-    aggregation: AggregationAttrs, index?: number): string {
-  let alias = `"${aggregation.tableName} ${aggregation.columnName} (${
-      aggregation.aggregation})`;
-  if (index !== undefined) {
-    alias += ` ${index}`;
-  }
-  alias += '"';
-  return alias;
+export function getAggregationAlias(aggregation: AggregationAttrs): string {
+  return `"${aggregation.tableName} ${aggregation.columnName} (${
+      aggregation.aggregation})"`;
 }
 
 function getAliasedPivotColumns(
@@ -47,7 +41,7 @@ function getAliasedAggregationColumns(
       continue;
     }
     for (let j = 0; j < pivots.length; ++j) {
-      aggCols.push(getAggregationAlias(aggregations[i], j + 1));
+      aggCols.push(getAggregationAlias(aggregations[i]));
     }
   }
   return aggCols;
@@ -60,7 +54,8 @@ export class PivotTableQueryGenerator {
   // aggregation_tableName_columnName (see getPivotAlias or
   // getAggregationAlias).
   private generateJoinQuery(
-      pivots: PivotAttrs[], aggregations: AggregationAttrs[]): string {
+      pivots: PivotAttrs[], aggregations: AggregationAttrs[],
+      whereFilters: string[]): string {
     let joinQuery = 'SELECT\n';
 
     const pivotCols = [];
@@ -79,17 +74,21 @@ export class PivotTableQueryGenerator {
 
     joinQuery += pivotCols.concat(aggCols).join(',\n  ');
     joinQuery += '\n';
-    joinQuery += 'FROM slice WHERE slice.dur != -1\n';
+    joinQuery += 'FROM slice\n';
+    joinQuery += 'WHERE\n';
+    joinQuery += whereFilters.join(' AND\n  ');
+    joinQuery += '\n';
     return joinQuery;
   }
 
   // Partitions the aggregations from the subquery generateJoinQuery over
   // all sets of appended pivots ({pivot1}, {pivot1, pivot2}, etc).
   private generateAggregationQuery(
-      pivots: PivotAttrs[], aggregations: AggregationAttrs[]): string {
+      pivots: PivotAttrs[], aggregations: AggregationAttrs[],
+      whereFilters: string[]): string {
     // No need for this query if there are no aggregations.
     if (aggregations.length === 0) {
-      return this.generateJoinQuery(pivots, aggregations);
+      return this.generateJoinQuery(pivots, aggregations, whereFilters);
     }
 
     let aggQuery = 'SELECT\n';
@@ -107,18 +106,16 @@ export class PivotTableQueryGenerator {
         continue;
       }
 
-      for (let j = 0; j < pivots.length; ++j) {
-        aggCols.push(
-            `${aggColPrefix} OVER (PARTITION BY ` +
-            `${getAliasedPivotColumns(pivots, j + 1).join(',  ')}) AS ` +
-            `${getAggregationAlias(aggregations[i], j + 1)}`);
-      }
+      aggCols.push(
+          `${aggColPrefix} OVER (PARTITION BY ` +
+          `${getAliasedPivotColumns(pivots, pivots.length).join(',  ')}) AS ` +
+          `${getAggregationAlias(aggregations[i])}`);
     }
 
     aggQuery += pivotCols.concat(aggCols).join(',\n  ');
     aggQuery += '\n';
     aggQuery += 'FROM (\n';
-    aggQuery += `${this.generateJoinQuery(pivots, aggregations)}`;
+    aggQuery += `${this.generateJoinQuery(pivots, aggregations, whereFilters)}`;
     aggQuery += ')\n';
     return aggQuery;
   }
@@ -126,8 +123,9 @@ export class PivotTableQueryGenerator {
   // Takes a list of pivots and aggregations and generates a query that
   // extracts all pivots and aggregation partitions and groups by all
   // columns and orders by each aggregation as requested.
-  generateQuery(pivots: PivotAttrs[], aggregations: AggregationAttrs[]):
-      string {
+  generateQuery(
+      pivots: PivotAttrs[], aggregations: AggregationAttrs[],
+      whereFilters: string[]): string {
     // No need to generate query if there is no selected pivots or
     // aggregations.
     if (pivots.length === 0 && aggregations.length === 0) {
@@ -142,7 +140,8 @@ export class PivotTableQueryGenerator {
     query += pivotCols.concat(aggCols).join(',\n  ');
     query += '\n';
     query += 'FROM (\n';
-    query += `${this.generateAggregationQuery(pivots, aggregations)}`;
+    query +=
+        `${this.generateAggregationQuery(pivots, aggregations, whereFilters)}`;
     query += ')\n';
     query += 'GROUP BY ';
 

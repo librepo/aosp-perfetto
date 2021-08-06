@@ -213,8 +213,10 @@ button.close {
     width: 100%;
     font-size: 14px;
     border: 0;
-    thead.pivot-table-header{
-      cursor: pointer;
+    &.pivot-table{
+      thead, i {
+        cursor: pointer;
+      }
     }
     thead td {
         position: sticky;
