@@ -16,6 +16,362 @@
       "message": "PTAL thanks!",
       "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b77a67c_a78ec2e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d56b4f_3a97ba88",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "bit lost on exactly what we are trying to compute where and what the expected format of r and s is.",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af16468_219d6349",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "What are r and s? \u0027before\u0027, \u0027after\u0027 might be clearer to match everything else or a and b with a comment about what they are.",
+      "range": {
+        "startLine": 70,
+        "startChar": 23,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85fd68d_ac6ed4f8",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "I think you can do this diffing operation a bit easier using indexes, something like:\n\n  r_with_index \u003d r.set_index(breakdown_dims) \n  s_with_index \u003d s.set_index(breakdown_dims) \n  diff \u003d r_with_index - s_with_index\n\nSee:\nhttps://screenshot.googleplex.com/LybXHNpdmcjrBpA\nhttps://colab.corp.google.com/drive/1zW37w1O3-5t-UdD55XVQYCSG_wzDGadp?resourcekey\u003d0-PyGz4yKslFpm-qXpKobUzA\u0026usp\u003dsharing",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e5f07e_f3aeb725",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something but for me it seems like it would be clearer to do the same thing for r and s then do something like:\n\n  for key in set(r_map.keys()) | set(s_map.keys()):\n    r_sum \u003d r_map.get(key, None)\n    s_sum \u003d s_map.get(key, None)\n    d \u003d None if r_sum is None or s_sum is None else s_sum - r_sum\n    df.loc[len(df)] \u003d key + (r_sum, s_sum, d)\n\nthat would avoid having to mutate r_map and triplicate the logic for writing into df",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3751f10d_d43eb922",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "This could do with a help string (e.g. \"Path to a directory containing \u0027before\u0027 traces. The traces should have the suffix .trace\")",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68670902_d4a93c98",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "dito here",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "871221d9_7c85311a",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "Should probably check here that we have at least one before and one after trace and if not throw an error.",
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1117e39d_d70cef31",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "nit: list comprehension might be nicer here, then you can avoid the lambda",
+      "range": {
+        "startLine": 114,
+        "startChar": 16,
+        "endLine": 114,
+        "endChar": 30
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c3533c_9828501b",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 119,
+        "startChar": 19,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d900373d_cc1b1c86",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "nit: \"Selecting representative before trace\" might be a bit clearer about what is happening",
+      "range": {
+        "startLine": 123,
+        "startChar": 9,
+        "endLine": 123,
+        "endChar": 51
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1312574d_38beb843",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "this is also:\n\n  before_metrics, before_breakdowns \u003d list(zip(*before_out))\n\nbut up to you",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db10615_52bfc0b7",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 129,
+        "startChar": 9,
+        "endLine": 129,
+        "endChar": 50
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a47f93f_76b2c010",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 65
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6d153a_9b67ffba",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "I feel like:\n\n  (_, before) \u003d sorted(before_metrics)[len(before_metrics) // 2]\n  (_, after) \u003d sorted(after_metrics)[len(after_metrics) // 2]\n  \nmight be easier that this since it seems like the indexes aren\u0027t used for anything else.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 76
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f76d7a_23a98d4e",
+        "filename": "tools/startup_trace_diff/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T13:56:02Z",
+      "side": 1,
+      "message": "nit: just \u0027w\u0027 if you are only going to write to the file",
+      "range": {
+        "startLine": 142,
+        "startChar": 32,
+        "endLine": 142,
+        "endChar": 33
+      },
+      "revId": "e823475c65aefbfdc79ab432107391f2f31f86c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
