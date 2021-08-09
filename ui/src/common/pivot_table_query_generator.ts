@@ -12,29 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export interface AggregationAttrs {
-  tableName: string;
-  columnName: string;
-  aggregation: string;
-  order: string;
+import {AggregationAttrs, PivotAttrs} from './pivot_table_data';
+
+export function getPivotAlias(pivot: PivotAttrs): string {
+  return `"${pivot.tableName} ${pivot.columnName}"`;
 }
 
-export interface PivotAttrs {
-  tableName: string;
-  columnName: string;
-}
-
-function getPivotAlias(pivot: PivotAttrs): string {
-  return `${pivot.tableName}_${pivot.columnName}`;
-}
-
-function getAggregationAlias(
+export function getAggregationAlias(
     aggregation: AggregationAttrs, index?: number): string {
-  let alias = `${aggregation.aggregation}_${aggregation.tableName}_${
-      aggregation.columnName}`;
+  let alias = `"${aggregation.tableName} ${aggregation.columnName} (${
+      aggregation.aggregation})`;
   if (index !== undefined) {
-    alias += `_${index}`;
+    alias += ` ${index}`;
   }
+  alias += '"';
   return alias;
 }
 
