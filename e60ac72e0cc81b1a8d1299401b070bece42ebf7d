@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "959d2c2a_227b44f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "nit: sp",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "31a42374_0135a693",
@@ -14,6 +37,109 @@
       "writtenOn": "2021-08-04T16:50:51Z",
       "side": 1,
       "message": "PTAL thanks!",
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53b02e6_7f5be348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a318021_b2c94801",
+        "filename": "tools/slice_breakdown/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "nit: might be nice to have some help/docstring that says what this script does. Could be as minimal as: \"Given a trace computes summary statistics of the slices [...]\"",
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37b3409_f6e0c529",
+        "filename": "tools/slice_breakdown/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "nit: just \u0027w\u0027 if you are only going to write to the file",
+      "range": {
+        "startLine": 51,
+        "startChar": 31,
+        "endLine": 51,
+        "endChar": 33
+      },
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0936be_4636a911",
+        "filename": "tools/slice_breakdown/perfetto/slice_breakdown/breakdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "nit: could be a f\"\" string also but up to you.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7add79e5_bdc45404",
+        "filename": "tools/slice_breakdown/perfetto/slice_breakdown/breakdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-09T12:06:07Z",
+      "side": 1,
+      "message": "nit: This could be an f\"SELECT {select_process} ...\" string also but up to you.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 8
+      },
       "revId": "e60ac72e0cc81b1a8d1299401b070bece42ebf7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
