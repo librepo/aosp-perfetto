@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c6469c_540f5406",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "The getAggregationAlias and getPivotAlias return the alias with quotation, that\u0027s why I am using slice. \nI can remove the quotation from the functions and add them in the query instead so we wouldn\u0027t have to use slice here.",
+      "parentUuid": "37b6581d_0305f8ea",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d5d5e357_926a18c3",
@@ -81,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbef02b2_ce28c631",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bcf53ff_1e89bb4e",
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7979a5a2_fd568219",
@@ -98,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb6fee2_5a462f4e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7979a5a2_fd568219",
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b954949d_804ca65c",
@@ -111,6 +171,24 @@
       "writtenOn": "2021-08-05T18:25:46Z",
       "side": 1,
       "message": "Should this move into PivotTableHelper\u0027s file/class?\n\nSo the pivot_table.ts is for the details panel, and pivot_table_editor.ts is for the modal to edit the pivot tabl?",
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c2f871_9f6a9dde",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "I made pivot_table_editor.ts hold the modal information and pivot_table_helper.ts hold the functions needed by the pivotTable and the editor since it\u0027s used in both.",
+      "parentUuid": "b954949d_804ca65c",
       "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -164,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13e39adb_377cc960",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "This was due to me using a label, so when you drag over a label the ondragleave fires and removes the highlight.\nI removed the label and it works fine unless you drag over the remove or arrow icon. I don\u0027t think that\u0027s too much of an issue since they only take up a small space on the edges, what do you think?",
+      "parentUuid": "1b1dcfa4_dbe8a169",
+      "range": {
+        "startLine": 300,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 15
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8810d06_b9c7f9a6",
         "filename": "ui/src/frontend/pivot_table.ts",
         "patchSetId": 6
@@ -175,6 +277,30 @@
       "writtenOn": "2021-08-05T17:38:29Z",
       "side": 1,
       "message": "These tables seem to be perhaps not accounting for the scrollbar taking a bit of width (or the height was slightly to small and which added a scrollbar which isn\u0027t supposed to be there because I see the tables of pivots have scrollbars themselve): https://screenshot.googleplex.com/8QfZoBxQcSkTrbK\n\nI believe you wanted them side by side?",
+      "range": {
+        "startLine": 377,
+        "startChar": 6,
+        "endLine": 384,
+        "endChar": 71
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1402f1_582460ef",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8810d06_b9c7f9a6",
       "range": {
         "startLine": 377,
         "startChar": 6,
@@ -198,6 +324,30 @@
       "writtenOn": "2021-08-05T18:25:46Z",
       "side": 1,
       "message": "Unsure the exact sequence, but I think I hit cancel and then drag and dropped a aggregation column into the query results (so the drop failed) then I picked the same column and dragged into the aggregation again and dropped it properly, and hit this error.\n\nI was unable to replicate this when reloading the same trace and attempting to, should we expand this error message to make this debuggable? value of isPivot?\n\n\n```\nTo assist with debugging please attach or link to the trace you were viewing.\n\nViewed on: https://storage.googleapis.com\n\nUncaught Error: SelectedPivots or SelectedAggregations was not assigned before reorder request.\nError: SelectedPivots or SelectedAggregations was not assigned before reorder request.\n    at PivotTableHelper.reorderPivotTableDraggedColumn (https://storage.googleapis.com/perfetto-ci-artifacts/20210805092729--cls-1780029-6--ui-clang-x86_64-release/ui/v18.0/frontend_bundle.js:102438:19)\n    at HTMLTableCellElement.ondrop (https://storage.googleapis.com/perfetto-ci-artifacts/20210805092729--cls-1780029-6--ui-clang-x86_64-release/ui/v18.0/frontend_bundle.js:102774:28)\n    at EventDict.handleEvent (https://storage.googleapis.com/perfetto-ci-artifacts/20210805092729--cls-1780029-6--ui-clang-x86_64-release/ui/v18.0/frontend_bundle.js:5058:55)\n\nv18.0 7b2ffc33d0bce84daf403ecffcbee7535b14238c\nUA: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.107 Safari/537.36\n```",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 5
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edc45a3_46b48d70",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-09T12:17:01Z",
+      "side": 1,
+      "message": "So it turns out the error was caused because when you click away from the modal the pivot table does not regenerate so the helper does not get initialized again, but when you click cancel or query it does.\nFixed now :)",
+      "parentUuid": "19e90907_33817aba",
       "range": {
         "startLine": 218,
         "startChar": 0,
