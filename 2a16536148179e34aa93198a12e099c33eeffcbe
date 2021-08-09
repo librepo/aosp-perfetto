@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26e656d_fd23e5a5",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Should this be exported? Or should this be a variable in the PivotTableHelper, and showEditPivotTableModel is also a member function?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8e2a43_08c1a192",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Should this be a member function on PivotTableHelper?\n\nI believe it only needs data from helper and parameters right?\n\nOr is this so we don\u0027t have to have the concept of events in the helper?",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 10
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3300de53_e7b9d5a2",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Same here this seems to be a function that only deals with variables inside helper and provided params?",
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e733f11_2aba174a",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Could we write tests for PivotTableHelper?\n\ninitalizePivotTable just takes a bunch of strings for columns and the like which we can inject.\n\ngetSelectedPivotTableColumnAttrs just works on the injected data, so testable.\n\ntoggle sorting, and etc just all modify the state inside the PivotTableHelper, and since we\u0027ve abstracted away the UI view this is unit testable.\n\nWe should be able to test the happy case at least through all these functions.\n\nAs well as perhaps some bad cases as well as potentially multiple concurrent pivot tables?",
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

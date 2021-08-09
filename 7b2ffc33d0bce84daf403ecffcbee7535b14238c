@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e5c487_483be97f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "I see, the quotation does seem to be part of the alias in the sql query so makes sense to leave it in. This is probably efficient enough. Can you add a comment about what the slice is removing?\n\n```\n// slice(1, -1) is needed remove the quotation mark \u0027\"\u0027 wrapping the alias\n// which is needed in sql to allow spaces.\n```",
+      "parentUuid": "15c6469c_540f5406",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d5d5e357_926a18c3",
@@ -193,6 +217,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "466b3356_485e310a",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Ack, that is exactly what I was thinking.",
+      "parentUuid": "67c2f871_9f6a9dde",
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e1a53e_ae5c595f",
@@ -254,6 +296,30 @@
       "side": 1,
       "message": "This was due to me using a label, so when you drag over a label the ondragleave fires and removes the highlight.\nI removed the label and it works fine unless you drag over the remove or arrow icon. I don\u0027t think that\u0027s too much of an issue since they only take up a small space on the edges, what do you think?",
       "parentUuid": "1b1dcfa4_dbe8a169",
+      "range": {
+        "startLine": 300,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 15
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d363cd_30d2d063",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-09T15:01:06Z",
+      "side": 1,
+      "message": "Yeah this seems to work a lot better for keeping it highlighted, as you say it fails on the remove and sort but that is pretty small area and you aren\u0027t hovering likely over it as you scroll.\n\nThough I noticed that you can still drag an aggregation over a pivot and it will highlight the pivot like if it would accept the drop. We should probably prevent it from highlighting so its clear you can\u0027t drag between them (or support that by removing the aggregation if its aggregation -\u003e pivot, and defaulting it to like SUM if pivot -\u003e aggregation).",
+      "parentUuid": "13e39adb_377cc960",
       "range": {
         "startLine": 300,
         "startChar": 13,
