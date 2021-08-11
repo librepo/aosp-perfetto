@@ -1,4 +1,5 @@
 /*
+
  * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -21,9 +22,11 @@
 #include <stddef.h>
 
 #include <string>
+#include <vector>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/utils.h"
 
@@ -77,6 +80,14 @@ bool Rmdir(const std::string& path);
 
 // Wrapper around access(path, F_OK).
 bool FileExists(const std::string& path);
+
+std::string GetFileExtension(const std::string& filename);
+
+// Puts the path to all files under |dir_path| in |output|, recursively walking
+// subdirectories. File paths are relative to |dir_path|. Only files are
+// included, not directories.
+base::Status ListFilesRecursive(const std::string& dir_path,
+                                std::vector<std::string>& output);
 
 }  // namespace base
 }  // namespace perfetto
