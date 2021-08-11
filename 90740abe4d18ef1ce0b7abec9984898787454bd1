@@ -92,6 +92,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f28c04_cfe5af4c",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84da13dd_5b6f2c55",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 56
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0568ce3c_e668c486",
@@ -139,6 +163,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3993f48_1f6f4aef",
+        "filename": "include/perfetto/trace_processor/trace_processor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Added an overload.",
+      "parentUuid": "1c0e82c9_c6fb9333",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95dec9b2_616278f0",
@@ -174,6 +222,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "353f8ba7_7f50280e",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "I moved the SanitizeMetricMountPaths call inside SetupMetrics - there was no reason to do that outside and CHECK for this condition inside. \n\nWe do add the trailing slash automatically if it\u0027s not there. Seems consistent with most CLI tools I\u0027ve used, where passing in \u0027dir\u0027 vs \u0027dir/\u0027 behaves the same way.",
+      "parentUuid": "ba643e11_33632d49",
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80e802b5_75d7e60d",
@@ -187,6 +253,30 @@
       "writtenOn": "2021-08-06T16:33:33Z",
       "side": 1,
       "message": "I\u0027m not sure how this will translate into Google3 where this path will be different (it will include third_party/perfetto in-front as well).\n\nCan we do something which fits both?",
+      "range": {
+        "startLine": 644,
+        "startChar": 4,
+        "endLine": 644,
+        "endChar": 63
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b99c90_5c56c484",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "I put the path in a constant in basic_types.h now. That should be easy to regex and replace as per our chat conversation.",
+      "parentUuid": "80e802b5_75d7e60d",
       "range": {
         "startLine": 644,
         "startChar": 4,
@@ -220,6 +310,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d52fae_74164855",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d32939_64a73eb8",
+      "range": {
+        "startLine": 735,
+        "startChar": 21,
+        "endLine": 735,
+        "endChar": 22
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bdb7656_b51f2e2b",
@@ -233,6 +347,30 @@
       "writtenOn": "2021-08-06T16:33:33Z",
       "side": 1,
       "message": "As before.",
+      "range": {
+        "startLine": 984,
+        "startChar": 28,
+        "endLine": 984,
+        "endChar": 55
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e41d1bb_14fcfcdc",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Replaced with the constant; see other comment.",
+      "parentUuid": "1bdb7656_b51f2e2b",
       "range": {
         "startLine": 984,
         "startChar": 28,
@@ -289,6 +427,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9484098_77172241",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4678e35_8bea226e",
+      "range": {
+        "startLine": 1091,
+        "startChar": 0,
+        "endLine": 1091,
+        "endChar": 12
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41336d14_8f06ceda",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ec6beb_7433b211",
+      "range": {
+        "startLine": 1091,
+        "startChar": 13,
+        "endLine": 1091,
+        "endChar": 43
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1c38f1_96fbebb6",
@@ -302,6 +488,30 @@
       "writtenOn": "2021-08-06T10:09:37Z",
       "side": 1,
       "message": "This sort of feels like it should live if base/file_utils.h and related files.\n\nPerhaps a base::Dir\n\nThen the implementation for windows will live inside there, and this code doesn\u0027t need to worry about it.",
+      "range": {
+        "startLine": 1152,
+        "startChar": 0,
+        "endLine": 1156,
+        "endChar": 79
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb287cb_ec91cecf",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1c38f1_96fbebb6",
       "range": {
         "startLine": 1152,
         "startChar": 0,
@@ -335,6 +545,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e32d3c0_27e98696",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "Done - feels a bit iffy that file_utils.h is in the include/ dir, but I guess incldue/perfetto/ext is not really a public API",
+      "parentUuid": "ed1558b6_fb6c2820",
+      "range": {
+        "startLine": 1171,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 1
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3695b4_95b220fd",
@@ -348,6 +582,30 @@
       "writtenOn": "2021-08-06T10:09:37Z",
       "side": 1,
       "message": "Seems like we have a lot of these checks. Since we are enforcing this as part of our parsing of metric extensions these should probably be DCHECKS just to capture if a new path opens that doesn\u0027t normalize them.",
+      "range": {
+        "startLine": 1241,
+        "startChar": 0,
+        "endLine": 1242,
+        "endChar": 74
+      },
+      "revId": "90740abe4d18ef1ce0b7abec9984898787454bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85c0001_8d0363c1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-11T01:27:50Z",
+      "side": 1,
+      "message": "I just added getters/setters in the MetricExtension struct to make sure the paths end with slash, and removed these checks.\n\nThere is still two different places I\u0027m adding a trailing slash to the virtual paths, once in shell and once internally. I think that\u0027s inevitable; shell needs it to load files properly, and I want to guarantee that the internal paths in trace_processor will also always be valid in case we use it outside of shell (through the python API in the future, for example).",
+      "parentUuid": "9c3695b4_95b220fd",
       "range": {
         "startLine": 1241,
         "startChar": 0,
