@@ -1498,6 +1498,7 @@ cc_defaults {
     "-Wno-sign-compare",
     "-Wno-sign-promo",
     "-Wno-unused-parameter",
+    "-fno-finite-loops",
     "-fvisibility=hidden",
   ],
   include_dirs: [

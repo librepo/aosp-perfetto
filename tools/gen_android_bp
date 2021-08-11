@@ -983,6 +983,7 @@ def create_blueprint_for_targets(gn, desc, targets):
       '-Wno-sign-compare',
       '-Wno-sign-promo',
       '-Wno-unused-parameter',
+      '-fno-finite-loops',
       '-fvisibility=hidden',
       '-O2',
   ]
