@@ -12,37 +12,31 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export interface AggregationAttrs {
-  tableName: string;
-  columnName: string;
-  aggregation: string;
-  order: string;
+import {AggregationAttrs, PivotAttrs} from './pivot_table_data';
+
+export function getPivotAlias(pivot: PivotAttrs): string {
+  return `${pivot.tableName} ${pivot.columnName}`;
 }
 
-export interface PivotAttrs {
-  tableName: string;
-  columnName: string;
-}
-
-function getPivotAlias(pivot: PivotAttrs): string {
-  return `${pivot.tableName}_${pivot.columnName}`;
-}
-
-function getAggregationAlias(
+export function getAggregationAlias(
     aggregation: AggregationAttrs, index?: number): string {
-  let alias = `${aggregation.aggregation}_${aggregation.tableName}_${
-      aggregation.columnName}`;
+  let alias = `${aggregation.tableName} ${aggregation.columnName} (${
+      aggregation.aggregation})`;
   if (index !== undefined) {
-    alias += `_${index}`;
+    alias += ` ${index}`;
   }
   return alias;
+}
+
+function wrapSqlAlias(alias: string) {
+  return `"${alias}"`;
 }
 
 function getAliasedPivotColumns(
     pivots: PivotAttrs[], lastIndex: number): string[] {
   const pivotCols = [];
   for (let i = 0; i < lastIndex; ++i) {
-    pivotCols.push(getPivotAlias(pivots[i]));
+    pivotCols.push(wrapSqlAlias(getPivotAlias(pivots[i])));
   }
   return pivotCols;
 }
@@ -52,11 +46,11 @@ function getAliasedAggregationColumns(
   const aggCols = [];
   for (let i = 0; i < aggregations.length; ++i) {
     if (pivots.length === 0) {
-      aggCols.push(getAggregationAlias(aggregations[i]));
+      aggCols.push(wrapSqlAlias(getAggregationAlias(aggregations[i])));
       continue;
     }
     for (let j = 0; j < pivots.length; ++j) {
-      aggCols.push(getAggregationAlias(aggregations[i], j + 1));
+      aggCols.push(wrapSqlAlias(getAggregationAlias(aggregations[i], j + 1)));
     }
   }
   return aggCols;
@@ -76,14 +70,14 @@ export class PivotTableQueryGenerator {
     for (let i = 0; i < pivots.length; ++i) {
       pivotCols.push(
           `${pivots[i].tableName}.${pivots[i].columnName} AS ` +
-          `${getPivotAlias(pivots[i])}`);
+          `${wrapSqlAlias(getPivotAlias(pivots[i]))}`);
     }
 
     const aggCols = [];
     for (let i = 0; i < aggregations.length; ++i) {
       aggCols.push(
           `${aggregations[i].tableName}.${aggregations[i].columnName} AS ` +
-          `${getAggregationAlias(aggregations[i])}`);
+          `${wrapSqlAlias(getAggregationAlias(aggregations[i]))}`);
     }
 
     joinQuery += pivotCols.concat(aggCols).join(',\n  ');
@@ -107,12 +101,12 @@ export class PivotTableQueryGenerator {
     const aggCols = [];
     for (let i = 0; i < aggregations.length; ++i) {
       const aggColPrefix = `${aggregations[i].aggregation}(${
-          getAggregationAlias(aggregations[i])})`;
+          wrapSqlAlias(getAggregationAlias(aggregations[i]))})`;
 
       if (pivots.length === 0) {
         // Don't partition over pivots if there are no pivots.
-        aggCols.push(
-            `${aggColPrefix} AS ${getAggregationAlias(aggregations[i])}`);
+        aggCols.push(`${aggColPrefix} AS ${
+            wrapSqlAlias(getAggregationAlias(aggregations[i]))}`);
         continue;
       }
 
@@ -120,7 +114,7 @@ export class PivotTableQueryGenerator {
         aggCols.push(
             `${aggColPrefix} OVER (PARTITION BY ` +
             `${getAliasedPivotColumns(pivots, j + 1).join(',  ')}) AS ` +
-            `${getAggregationAlias(aggregations[i], j + 1)}`);
+            `${wrapSqlAlias(getAggregationAlias(aggregations[i], j + 1))}`);
       }
     }
 

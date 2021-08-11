@@ -284,11 +284,12 @@ export class DetailsPanel implements m.ClassComponent {
       });
     }
 
-    if (globals.frontendLocalState.showPivotTable) {
-      const pivotTableId = 'pivot-table';
+    const pivotTableId = 'pivot-table';
+    const pivotTable = globals.state.pivotTable[pivotTableId];
+    if (globals.frontendLocalState.showPivotTable && pivotTable !== undefined) {
       detailsPanels.push({
         key: pivotTableId,
-        name: globals.state.pivotTable[pivotTableId].name,
+        name: pivotTable.name,
         vnode: m(PivotTable, {key: pivotTableId, pivotTableId})
       });
     }
