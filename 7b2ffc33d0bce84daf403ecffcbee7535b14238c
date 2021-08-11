@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a6f0762f_8d9c73db",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-11T12:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e5c487_483be97f",
+      "range": {
+        "startLine": 52,
+        "startChar": 62,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d5d5e357_926a18c3",
         "filename": "ui/src/controller/pivot_table_controller.ts",
         "patchSetId": 6
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "Yeah this seems to work a lot better for keeping it highlighted, as you say it fails on the remove and sort but that is pretty small area and you aren\u0027t hovering likely over it as you scroll.\n\nThough I noticed that you can still drag an aggregation over a pivot and it will highlight the pivot like if it would accept the drop. We should probably prevent it from highlighting so its clear you can\u0027t drag between them (or support that by removing the aggregation if its aggregation -\u003e pivot, and defaulting it to like SUM if pivot -\u003e aggregation).",
       "parentUuid": "13e39adb_377cc960",
+      "range": {
+        "startLine": 300,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 15
+      },
+      "revId": "7b2ffc33d0bce84daf403ecffcbee7535b14238c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3444ab4f_011524a6",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-11T12:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d363cd_30d2d063",
       "range": {
         "startLine": 300,
         "startChar": 13,
