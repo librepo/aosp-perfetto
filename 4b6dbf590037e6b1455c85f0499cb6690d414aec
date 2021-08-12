@@ -33,6 +33,24 @@
       "message": "Hi, just wanted to add something since I helped colindr@ debug b/196398762.\n\nThis change is better but due to the way protobuf is encoded, there still a small chance that the next character could be a `\"`, and it would fail again. \n\nIn my opinion, a better approach would be to look at the first few characters of the file (say 8 or 10 chars), and see if they\u0027re all text (ie between 0x20 and 0x7e), or if there\u0027s any \"binary\" character.\n\nAnyway, just a suggestion.",
       "revId": "4b6dbf590037e6b1455c85f0499cb6690d414aec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46297c7_843af04d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T20:30:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion :) I\u0027ve updated the change with this idea.",
+      "parentUuid": "64faacaa_040b6503",
+      "revId": "4b6dbf590037e6b1455c85f0499cb6690d414aec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
