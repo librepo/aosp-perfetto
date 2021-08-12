@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efea704e_396041d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:55:26Z",
+      "side": 1,
+      "message": "Over to Lalit 😊",
+      "revId": "c14e84c8c1949149a5d9b218bef2551ccff85fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5638d6f_3ef3fd0a",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:55:26Z",
+      "side": 1,
+      "message": "nit: extra line added.",
+      "revId": "c14e84c8c1949149a5d9b218bef2551ccff85fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff9e74d_58b7b339",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:55:26Z",
+      "side": 1,
+      "message": "nit typo: virtual",
+      "range": {
+        "startLine": 115,
+        "startChar": 9,
+        "endLine": 115,
+        "endChar": 16
+      },
+      "revId": "c14e84c8c1949149a5d9b218bef2551ccff85fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e381169_c3c09d4a",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:55:26Z",
+      "side": 1,
+      "message": "nit optional: I prefer TODO(b/182165266) todo\u0027s especially when we have a bug but that is my own preference. Your call.",
+      "range": {
+        "startLine": 217,
+        "startChar": 10,
+        "endLine": 217,
+        "endChar": 15
+      },
+      "revId": "c14e84c8c1949149a5d9b218bef2551ccff85fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a271dc_9e213917",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:55:26Z",
+      "side": 1,
+      "message": "algorithm is  being included twice if this is being built on OS_APPLE. Should we remove this one and just always include?",
+      "revId": "c14e84c8c1949149a5d9b218bef2551ccff85fe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
