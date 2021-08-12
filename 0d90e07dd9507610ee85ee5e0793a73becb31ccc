@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982dfe98_506e6f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "Overall looks good - just a few more comments and we should be good.",
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8859dd5f_58a4fd6d",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "nit: please add a comment for this.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 58
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936210e9_49fa440d",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "Looking more at how this field is used, I think we might be misnamed because any code which actually uses it has no knowledge of metric extensions.\n\nReally this field is more a \"skip_metric_paths\" or similar. I would remove any reference to extensions here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cb23d1_3589dc9e",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "nit: as this is not sanatized here, could the path also be just \"shell\"?",
+      "range": {
+        "startLine": 1007,
+        "startChar": 7,
+        "endLine": 1007,
+        "endChar": 49
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6abd95e_5d51dc19",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "nit: !ret.second",
+      "range": {
+        "startLine": 1020,
+        "startChar": 4,
+        "endLine": 1020,
+        "endChar": 30
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93d1190_c87f03e6",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 5,
+        "endLine": 1026,
+        "endChar": 30
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa2f336_cd0cf0c8",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T14:52:44Z",
+      "side": 1,
+      "message": "nit: both of these lines can be combined.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 32,
+        "endLine": 1044,
+        "endChar": 26
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
