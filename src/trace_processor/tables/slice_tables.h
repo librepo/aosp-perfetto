@@ -33,8 +33,8 @@ namespace tables {
   C(int64_t, ts, Column::Flag::kSorted)              \
   C(int64_t, dur)                                    \
   C(TrackTable::Id, track_id)                        \
-  C(StringPool::Id, category)                        \
-  C(StringPool::Id, name)                            \
+  C(base::Optional<StringPool::Id>, category)        \
+  C(base::Optional<StringPool::Id>, name)            \
   C(uint32_t, depth)                                 \
   C(int64_t, stack_id)                               \
   C(int64_t, parent_stack_id)                        \
