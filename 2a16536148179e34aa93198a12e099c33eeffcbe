@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e92a8590_27abbb42",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:29:34Z",
+      "side": 1,
+      "message": "I think of this as follows:\n\nUI: \u003cPivot Table Details Panel\u003e      UI: \u003cPivot Table Editor Panel\u003e\n                \\                         /\n                  State: PivotTableHelper    \n                            |\n                           \\|/\n             controller: PivotTableController\n\n\nWhere the UI parts handle just displaying the data that they receive from PivotTableHelper, and PivotTableHelper handles all operations on the frontend and uses controller for querying data (once the controller and frontend become one they will collapse into a single PivotTableController).\n\nDoes this make sense? That way the UI code remains UI, and we can test the pivot table states. So telling the PivotTableHelper that it should pop up a model box feels like the right path rather then adding a side channel from the Details panel -\u003e Editor Panel. Thoughts?",
+      "parentUuid": "eb86fea6_5c602144",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc8e2a43_08c1a192",
         "filename": "ui/src/frontend/pivot_table_editor.ts",
         "patchSetId": 10
@@ -408,6 +432,30 @@
       "side": 1,
       "message": "I want them to be undefined so I know when to sync the selected pivots and aggregations in the helper class with the ones in the state.\nIf the modal is open and the user is still editing, I don\u0027t want to reset the selected pivots and aggregations when I do scheduleFullRedraw after every action.",
       "parentUuid": "2bf9af9c_fe098aef",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eed02c4_8cdf888a",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:29:34Z",
+      "side": 1,
+      "message": "I think we can get ride of a lot of these undefined by only allowing the PivotControllerHelper to be initialized with valid arrays or empty, syncing only needs to be done when we\u0027re querying. If this is just during editing could we use the showEditModel instead to determine about syncing? Lets discuss this a bit more and see if we can par down the amount of undefined.",
+      "parentUuid": "2cd09e8c_b0f54cf7",
       "range": {
         "startLine": 44,
         "startChar": 0,
