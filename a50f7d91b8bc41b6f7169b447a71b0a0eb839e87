@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58d1342_19ecb307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-08-12T17:38:22Z",
+      "side": 1,
+      "message": "We should probably file a bug to clean this up and get rid of the loops, as they aren\u0027t standard compliant.",
+      "revId": "a50f7d91b8bc41b6f7169b447a71b0a0eb839e87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
