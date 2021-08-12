@@ -16,6 +16,23 @@
       "message": "ps2: also update tools/gen_android_bp",
       "revId": "b9190017334ad687a462a570f2ed2f2a389ea7dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a032397_7b4f89fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T09:42:31Z",
+      "side": 1,
+      "message": "I\u0027m going to defer here, I don\u0027t think we need all of these reviewers, I think since Primiano is out lalit would be the best bet here.\n\nBut my overall question is should this really be a default for all code? Or just the failing test. Side effect free loops sound like a thing we might have in benchmarks and tests but not real code. So perhaps this flag should only be applied at the test level?\n\n",
+      "revId": "b9190017334ad687a462a570f2ed2f2a389ea7dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
