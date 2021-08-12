@@ -308,6 +308,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a36812fc_bcf4ae82",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "I would definitely test the desired usage of the class. So if multiple pivot tables share one we should absolutely do that. Can the helper notice when it wasn\u0027t properly initialized? Seems like something you would want to guard against.\n\nOr perhaps we should make it impossible to use wrong?\n\nRather then a single pivot table we have a map of \"PivotTableId\" -\u003e PivotTableHelper in the frontend?\n\nThen you initialize it with the ID and available columns and all operations just use that pivot ID by default?\n\nThen we don\u0027t need to test multiple pivot tables cause the helper can only have one. I think I prefer that because it prevents errors, and removes a bunch of \"undefined\" initialization errors.",
+      "parentUuid": "cb600e0c_2452eb8f",
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cd33b4_398be8b1",
         "filename": "ui/src/frontend/pivot_table_helper.ts",
         "patchSetId": 10

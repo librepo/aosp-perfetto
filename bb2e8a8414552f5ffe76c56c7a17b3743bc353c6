@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601424a5_22076259",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "Is wrapSqlAlias better then\n\nfunction SqlPivotAlias(pivot) {\n  return \u0027\"\u0027 + getPivotAlias(pivot) + \"\u0027\";\n}\n\nfunction SqlAggregationAlias(aggregation, index) {\n  return \u0027\"\u0027 + getAggregationAlias(aggregaton, index) + \"\u0027\";\n}\n\nSeems like it would be pretty readable, with dedicated functions whereas wrap seems to take more space then just going \n\n\u0027\"\u0027 + getPivotAlias() + \u0027\"\u0027 at each call site.\n\nThoughts?",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd2607f_e6630a3c",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "This could be a for each loop over aggregations.",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b62201_510434fd",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "This could be a for each loop over aggregations.",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a878ae32_86ce359a",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "does it ever make sense to initialize with undefined? Why not an empty array?",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34c2e35_d52cedce",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "Keep these as separate lines to make this clear.",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e834cc96_ee855036",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T11:22:15Z",
+      "side": 1,
+      "message": "This could be a for each lop over columns.",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
