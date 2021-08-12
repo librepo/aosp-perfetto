@@ -40,6 +40,15 @@ std::string RemoveWhitespace(std::string str) {
   return str;
 }
 
+bool HasJsonControlCharacter(const std::string& str) {
+  // According to the JSON spec, these are the only characters
+  // which are not allowed to appear unescaped inside JSON strings (not
+  // including other JSON delimiters like " which we ignore for the purposes
+  // of this function).
+  return std::any_of(str.begin(), str.end(),
+                     [](char c) { return c >= 0x0 && c <= 0x20; });
+}
+
 // Fuchsia traces have a magic number as documented here:
 // https://fuchsia.googlesource.com/fuchsia/+/HEAD/docs/development/tracing/trace-format/README.md#magic-number-record-trace-info-type-0
 constexpr uint64_t kFuchsiaMagicNumber = 0x0016547846040010;
@@ -155,9 +164,10 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
       return kFuchsiaTraceType;
   }
   std::string start_minus_white_space = RemoveWhitespace(start);
-  if (base::StartsWith(start_minus_white_space, "{"))
+  bool has_json_ctrl_char = HasJsonControlCharacter(start_minus_white_space);
+  if (base::StartsWith(start_minus_white_space, "{\"") && !has_json_ctrl_char)
     return kJsonTraceType;
-  if (base::StartsWith(start_minus_white_space, "[{"))
+  if (base::StartsWith(start_minus_white_space, "[{\"") && !has_json_ctrl_char)
     return kJsonTraceType;
 
   // Systrace with header but no leading HTML.
