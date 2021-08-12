@@ -151,6 +151,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a773577_96cce0dd",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-12T14:29:02Z",
+      "side": 1,
+      "message": "if (valid index) then\n  if (getPivotAlias(selectedPivots[i]) \u003d\u003d columns[i])\n  \nShould work to remove this findIndex.",
+      "parentUuid": "ddbe4435_c3e55a58",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "947ac2a5_cee17a5e",
         "filename": "ui/src/controller/pivot_table_controller.ts",
         "patchSetId": 1
