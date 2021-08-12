@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83033604_017a2561",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8859dd5f_58a4fd6d",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 58
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "936210e9_49fa440d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-12T14:52:44Z",
       "side": 1,
       "message": "Looking more at how this field is used, I think we might be misnamed because any code which actually uses it has no knowledge of metric extensions.\n\nReally this field is more a \"skip_metric_paths\" or similar. I would remove any reference to extensions here.",
+      "range": {
+        "startLine": 117,
+        "startChar": 27,
+        "endLine": 118,
+        "endChar": 58
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2920ea_1c5aeee7",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936210e9_49fa440d",
       "range": {
         "startLine": 117,
         "startChar": 27,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b303123_f8ba565f",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "SetVirtualPath sanitizes the path, so it will always be shell/.",
+      "parentUuid": "11cb23d1_3589dc9e",
+      "range": {
+        "startLine": 1007,
+        "startChar": 7,
+        "endLine": 1007,
+        "endChar": 49
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6abd95e_5d51dc19",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-12T14:52:44Z",
       "side": 1,
       "message": "nit: !ret.second",
+      "range": {
+        "startLine": 1020,
+        "startChar": 4,
+        "endLine": 1020,
+        "endChar": 30
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fcda78_6568280b",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6abd95e_5d51dc19",
       "range": {
         "startLine": 1020,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dec2263_6de3b577",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93d1190_c87f03e6",
+      "range": {
+        "startLine": 1026,
+        "startChar": 5,
+        "endLine": 1026,
+        "endChar": 30
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa2f336_cd0cf0c8",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-12T14:52:44Z",
       "side": 1,
       "message": "nit: both of these lines can be combined.",
+      "range": {
+        "startLine": 1043,
+        "startChar": 32,
+        "endLine": 1044,
+        "endChar": 26
+      },
+      "revId": "0d90e07dd9507610ee85ee5e0793a73becb31ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f351c60_b58a4920",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-12T15:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa2f336_cd0cf0c8",
       "range": {
         "startLine": 1043,
         "startChar": 32,
