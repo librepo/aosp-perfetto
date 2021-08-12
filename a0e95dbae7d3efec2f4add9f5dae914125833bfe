@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a69cff_a55439ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T16:33:02Z",
+      "side": 1,
+      "message": "LGTM thanks!",
+      "revId": "a0e95dbae7d3efec2f4add9f5dae914125833bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483067ca_f8f303e2",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-12T16:33:02Z",
+      "side": 1,
+      "message": "skip_builtin_metric_paths might be a bit more precise?",
+      "range": {
+        "startLine": 117,
+        "startChar": 31,
+        "endLine": 117,
+        "endChar": 43
+      },
+      "revId": "a0e95dbae7d3efec2f4add9f5dae914125833bfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
