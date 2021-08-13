@@ -4139,6 +4139,11 @@ perfetto_py_library(
     srcs = [],
 )
 
+perfetto_py_library(
+    name = "pandas_noop",
+    srcs = [],
+)
+
 perfetto_py_binary(
     name = "trace_processor_py_example",
     srcs = ["src/trace_processor/python/example.py"],
@@ -4161,6 +4166,7 @@ perfetto_py_library(
         ":protobuf_noop",
         ":protobuf_descriptor_pb2_noop",
         ":pyglib_noop",
+        ":pandas_noop",
     ],
     imports = [
         "src/trace_processor/python",
@@ -4181,7 +4187,7 @@ perfetto_py_library(
 
 perfetto_py_binary(
     name = "experimental_slice_breakdown_bin",
-    srcs = glob(["tools/slice_breakdown/main.py"]),
+    srcs = ["tools/slice_breakdown/main.py"],
     main = "tools/slice_breakdown/main.py",
     deps = [
         ":experimental_slice_breakdown_lib",
