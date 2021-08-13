@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "27b3743f_1cac76b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-13T12:35:07Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "98c56788_7215c688",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "c078f50feac7d9938abe727b99585e8d8ba59e01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "215d3c2d_46c958bb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
