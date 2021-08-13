@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888eb522_814959b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-13T12:30:20Z",
+      "side": 1,
+      "message": "You\u0027ll need to wait for this CL to actually land before getting the SHA - it can change when it\u0027s merged by Gerrit.",
+      "revId": "71bcb9aa95b237656a928fffcb680be39647dc31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
