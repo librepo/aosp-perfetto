@@ -4111,34 +4111,6 @@ perfetto_py_binary(
     python_version = "PY3",
 )
 
-# Noop targets used to represent targets of the protobuf library.
-# These will be rewritten in Google3 to be dependencies on the real targets.
-
-perfetto_py_library(
-    name = "pyglib_noop",
-    srcs = [],
-)
-
-perfetto_py_library(
-    name = "protobuf_noop",
-    srcs = [],
-)
-
-perfetto_py_library(
-    name = "protobuf_descriptor_pb2_noop",
-    srcs = [],
-)
-
-perfetto_py_library(
-    name = "gfile_noop",
-    srcs = [],
-)
-
-perfetto_py_library(
-    name = "trace_processor_init_noop",
-    srcs = [],
-)
-
 perfetto_py_binary(
     name = "trace_processor_py_example",
     srcs = ["src/trace_processor/python/example.py"],
@@ -4156,12 +4128,11 @@ perfetto_py_library(
         "src/trace_processor/python/perfetto/trace_processor/metrics.descriptor",
         ":trace_processor_shell",
     ],
-    deps = [
-        ":gfile_noop",
-        ":protobuf_noop",
-        ":protobuf_descriptor_pb2_noop",
-        ":pyglib_noop",
-    ],
+    deps = PERFETTO_CONFIG.deps.gfile_py + 
+        PERFETTO_CONFIG.deps.protobuf_py + 
+        PERFETTO_CONFIG.deps.protobuf_descriptor_pb2_py + 
+        PERFETTO_CONFIG.deps.pyglib_py + 
+        PERFETTO_CONFIG.deps.pandas_py,
     imports = [
         "src/trace_processor/python",
     ],
@@ -4181,7 +4152,7 @@ perfetto_py_library(
 
 perfetto_py_binary(
     name = "experimental_slice_breakdown_bin",
-    srcs = glob(["tools/slice_breakdown/main.py"]),
+    srcs = ["tools/slice_breakdown/main.py"],
     main = "tools/slice_breakdown/main.py",
     deps = [
         ":experimental_slice_breakdown_lib",
