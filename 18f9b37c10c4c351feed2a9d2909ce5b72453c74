@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670c13e5_02ef8d6d",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-13T12:55:55Z",
+      "side": 1,
+      "message": "nit: drop the in?",
+      "range": {
+        "startLine": 218,
+        "startChar": 59,
+        "endLine": 218,
+        "endChar": 61
+      },
+      "revId": "18f9b37c10c4c351feed2a9d2909ce5b72453c74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
