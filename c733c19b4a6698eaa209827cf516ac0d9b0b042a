@@ -16,6 +16,24 @@
       "message": "0x20 is the regular space (\u0027 \u0027) - does that mean that there can\u0027t be any space in the JSON string? That seems wrong, no?\n\nHonestly, this code is hard to reason about and I think the version you had before was better. It wasn\u0027t 100% accurate, but it was good enough. This seems like it opens the door for more bugs than it solves, in particular because it scans the entire string.\n\nMy original suggestion was to just scan the first few characters, like the first 8 or 10. If you scan the whole string, you never know what you\u0027re going to find. It\u0027s not unlikely that some \u0027binary\u0027 character will pop up, for example in case of UTF-8 strings, and it would be a shame to not categorize what would otherwise clearly be valid JSON just because of 1 invalid character. Also, it\u0027s wasteful in terms of performance, especially because those strings are large.\n\nAlso, the idea of my original suggestion was to detect if the string was \"binary\", or pure text. If it\u0027s binary, then it must be proto. If it\u0027s text, then you go on to check if it\u0027s JSON, or systrace with or without HTML, etc... But this approach is different, it\u0027s trying to detect if the string is 100% valid JSON. I wouldn\u0027t do that for the reason I explain above: it might be 99% valid JSON, and if that\u0027s the case, you don\u0027t want to miscategorize as protobuf or something.\n\nI would suggest doing one of the following:\n\n- Either revert this and go back to your original change - it\u0027s not 100% accurate but it\u0027s good enough. Maybe 99.999% accurate (making this number up, not an actual statistic).\n\n- Or implement my suggestion and scan the first 10 characters to see if there\u0027s anything outside the printable ASCII range. But do not scan the entire string for the reasons explained above.\n\nSorry, I didn\u0027t mean to do a review of this cl. I was just trying to be helpful, but I guess my original suggestion created more confusion than it solved. Apologies for that.",
       "revId": "c733c19b4a6698eaa209827cf516ac0d9b0b042a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f98df2_6e46a7cb",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-13T12:55:45Z",
+      "side": 1,
+      "message": "Thanks for the detailed comment - a few responses:\n* You\u0027re right about 0x20 - I should really be including it. However, the string passed to this function is also stripped of whitespace so 0x20 would never actually be including it.\n* The string passed to this function is only the first 32 bytes of the trace so the algorithm you were suggesting is what is implemented here.\n* No character from 0x0 - 0x19 can appear in any JSON blob regardless of UTF-8 encoding so checking for the existence of those characters is really the only way I can see to verify whether a string is *not* JSON. Pretty much any other UTF-8 character can appear.\n\nHowever, given all this discussion I think the previous approach is \"good enough\" and this check is probably more trouble than it\u0027s worth given the subtlety so I will revert to what we had before.",
+      "parentUuid": "70284c04_5e0f0131",
+      "revId": "c733c19b4a6698eaa209827cf516ac0d9b0b042a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
