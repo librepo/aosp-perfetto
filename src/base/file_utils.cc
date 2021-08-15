@@ -213,20 +213,49 @@ int ClosePlatformHandle(PlatformHandle handle) {
 
 base::Status ListFilesRecursive(const std::string& dir_path,
                                 std::vector<std::string>& output) {
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) || PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
-  // TODO(b/182165266): Write the windows equivalent of this function.
-  return base::ErrStatus("ListFilesRecursive not supported yet");
-#else
-  const std::string root_dir_path =
-      dir_path.back() == '/' ? dir_path : dir_path + '/';
+  std::string root_dir_path = dir_path;
+  if (root_dir_path.back() == '\\') {
+    root_dir_path.back() = '/';
+  } else if (root_dir_path.back() != '/') {
+    root_dir_path.push_back('/');
+  }
 
   // dir_stack contains full paths to the directories. The paths include the
-  // root_dir_path at the beginning and the trailing slash at the end.
+  // root_dir_path at the beginning and the trailing path separator at the end.
   std::vector<std::string> dir_stack = {root_dir_path};
 
   while (!dir_stack.empty()) {
     const std::string cur_dir = dir_stack.back();
     dir_stack.pop_back();
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
+    return base::ErrStatus("ListFilesRecursive not supported yet");
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+    std::string glob_path = cur_dir + "*";
+    // + 1 because we also have to count the NULL terminator.
+    if (glob_path.length() + 1 > MAX_PATH)
+      return base::ErrStatus("Directory path %s is too long", dir_path.c_str());
+    WIN32_FIND_DATAA ffd;
+    HANDLE hFind = INVALID_HANDLE_VALUE;
+    hFind = FindFirstFileA(glob_path.c_str(), &ffd);
+    if (hFind == INVALID_HANDLE_VALUE)
+      // For empty directories, there should be at least one entry '.'.
+      // If FindFirstFileA returns INVALID_HANDLE_VALUE, this means directory
+      // couldn't be accessed.
+      return base::ErrStatus("Failed to open directory %s", cur_dir.c_str());
+    do {
+      if (strcmp(ffd.cFileName, ".") == 0 || strcmp(ffd.cFileName, "..") == 0)
+        continue;
+      if (ffd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+        std::string subdir_path = cur_dir + ffd.cFileName + '/';
+        dir_stack.push_back(subdir_path);
+      } else if (ffd.dwFileAttributes & FILE_ATTRIBUTE_NORMAL) {
+        const std::string full_path = cur_dir + ffd.cFileName;
+        PERFETTO_CHECK(full_path.length() > root_dir_path.length());
+        std::string rel_path = full_path.substr(root_dir_path.length());
+        output.push_back(rel_path);
+      }
+    } while (FindNextFileA(hFind, &ffd));
+#else
     DIR* dir = opendir(cur_dir.c_str());
     if (dir == nullptr) {
       return base::ErrStatus("Failed to open directory %s", cur_dir.c_str());
@@ -245,9 +274,9 @@ base::Status ListFilesRecursive(const std::string& dir_path,
         output.push_back(full_path.substr(root_dir_path.length()));
       }
     }
+#endif
   }
   return base::OkStatus();
-#endif
 }
 
 std::string GetFileExtension(const std::string& filename) {
