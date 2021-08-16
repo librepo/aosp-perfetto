@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8de80e_93436e12",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T12:43:15Z",
+      "side": 1,
+      "message": "I have to preserve root_dir_path, because I\u0027m using it later to make the relative path. The rest I can move.",
+      "parentUuid": "b0a0dabc_b266e802",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a4ad92_785df2e5",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-16T11:00:07Z",
       "side": 1,
       "message": "Perhaps better switching this to a std::stack, might make this clearer that you are using it as one (pushing back and popping back).\n\nstd::stack\u003cstd::string\u003e dir_stack;\n\nThough obviously not everyone feels the same since vectors are very familiar data structures so optional.",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1822b0d_aeb99db9",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T12:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a4ad92_785df2e5",
       "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a2de7e_1845e8e4",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T12:43:15Z",
+      "side": 1,
+      "message": "I added the std::move. It doesn\u0027t require the left side to be const, right?",
+      "parentUuid": "d4fa394f_ea63c613",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbfb4f78_9d26b264",
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28013bf8_e46e8dca",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T12:43:15Z",
+      "side": 1,
+      "message": "I thought we should always use CHECK unless it\u0027s a measurable performance concern? To me, this is an assert statement, and it should never happen. If it does because we introduced a bug, then it\u0027s much better to crash (even on non-debug builds), because probably all paths returned by this function are wrong at this point and we shouldn\u0027t accidentally operate on the wrong files.",
+      "parentUuid": "fbfb4f78_9d26b264",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f1f50cf_4ad33ad5",
@@ -99,6 +171,30 @@
       "writtenOn": "2021-08-16T11:00:07Z",
       "side": 1,
       "message": "if cur_dir is made by a move operator we should build it up and then push_back.\n\nI.E.\ncur_dur +\u003d dirent-\u003ed_name;\nif (dirent-\u003ed_type \u003d\u003d DT_DIR) {\n  dir_stack.push(std::move(cur_dur) + \u0027/\u0027);\n} else {\n  output.push_back(std::move(cur_dur));\n}",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 7
+      },
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3af1318_3d4771e1",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T12:43:15Z",
+      "side": 1,
+      "message": "I can\u0027t modify cur_dir, because it\u0027s used in every iteration of the inner loop.",
+      "parentUuid": "8f1f50cf_4ad33ad5",
       "range": {
         "startLine": 240,
         "startChar": 3,
