@@ -673,6 +673,9 @@ class Trace(object):
         "InputLatency::" + name, ts=ts, dur=dur, track=track)
     packet.track_event.chrome_latency_info.trace_id = trace_id
     packet.track_event.chrome_latency_info.gesture_scroll_id = gesture_scroll_id
+    component = packet.track_event.chrome_latency_info.component_info.add()
+    # 13 is id of COMPONENT_INPUT_EVENT_GPU_SWAP_BUFFER
+    component.component_type = 13
     if is_coalesced is not None:
       packet.track_event.chrome_latency_info.is_coalesced = is_coalesced
     return packet
