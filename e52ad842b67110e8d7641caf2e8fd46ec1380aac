@@ -16,6 +16,97 @@
       "message": "Realized there was a bug in ListFilesRecursive implementation (forgot to test for nested subdirectories). We\u0027ll have better test coverage once I set up something based on diff tests soon. PTAL.",
       "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a0dabc_b266e802",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:00:07Z",
+      "side": 1,
+      "message": "This makes a copy and then will make another copy when you put it into the vector. Perhaps make this non-const and std::move?\n\nOr if this is always created by a temporary, you could take it in by value and modify it and move it into the vector.\n\nI.E.\nListFilesRecursive(std::string dir_path, ...) {\n  if (dir_path.back() !\u003d \u0027/\u0027) {\n    dir_path.push_back(\u0027/\u0027);\n  }\n  dir_stack \u003d {std::move(dir_path)};",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a4ad92_785df2e5",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:00:07Z",
+      "side": 1,
+      "message": "Perhaps better switching this to a std::stack, might make this clearer that you are using it as one (pushing back and popping back).\n\nstd::stack\u003cstd::string\u003e dir_stack;\n\nThough obviously not everyone feels the same since vectors are very familiar data structures so optional.",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fa394f_ea63c613",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:00:07Z",
+      "side": 1,
+      "message": "This probably shouldn\u0027t be const. We immediately pop_back(), which means we\u0027re making a copy and just destorying the old one.\n\nPerhaps instead we could do.\n\nstd::string cur_dir \u003d std::move(dir_stack.back());\ndir_stack.pop_back();",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfb4f78_9d26b264",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:00:07Z",
+      "side": 1,
+      "message": "DCHECK? This seems obviously required given we started with root_dir_path and unless we never added anything, or dirent-\u003ed_name was empty string (if that is possible we shouldn\u0027t CHECK fail we should handle it instead).",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1f50cf_4ad33ad5",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:00:07Z",
+      "side": 1,
+      "message": "if cur_dir is made by a move operator we should build it up and then push_back.\n\nI.E.\ncur_dur +\u003d dirent-\u003ed_name;\nif (dirent-\u003ed_type \u003d\u003d DT_DIR) {\n  dir_stack.push(std::move(cur_dur) + \u0027/\u0027);\n} else {\n  output.push_back(std::move(cur_dur));\n}",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 7
+      },
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
