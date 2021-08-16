@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca98e83_ad387f0c",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:18:32Z",
+      "side": 1,
+      "message": "Should this function be implemented more generically?\n\nFor example Should we be using ScopedPlatformHandle since the comment says to use it for HANDLE on windows? Or perhaps add a window\u0027s definition for ScopedDir so we could use that in both algorithms.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/scoped_file.h;l\u003d103;drc\u003d442d3ef52602a9851e845fea1639b68b0ce33e64\n\nIf we use handle that and add some helper functions like.\n\nScopedPlatformHande (has a bool operator to check if valid).\nbool isDirectory(const ScopedPlatformHandle\u0026 file);\nbool isFile(const ScopedPlatformHandle\u0026 file);\n\nThis whole algorithm then just needs a way to get the next file.\n\nFindFirstFileA on windows and opendir on others.\n\nSo we could have something like \n\n```\n#if windows\nWIN32_FIND_DATAA ffd;\nauto getNextFile \u003d [\u0026ffd](const char* dir) { \n  return FindNextFileA(dir, \u0026ffd);\n};\nScopedDir dir \u003d getNextFile(...);\n#elseif\nScopedDir dir \u003d opendir(...);\nauto getNextFile \u003d [\u0026dir](const char* directory) { \n  return readdir(directory);\n};\n#endif\n```\n\nI believe besides that 100% of your function and algorithm is exactly the same right?",
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd310f8d_28b096c1",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T11:18:32Z",
+      "side": 1,
+      "message": "These seem the same in windows and other platforms should we make helper functions.\n\nbool isCurrentDirectory(const char* str)\n\u0026\u0026\nbool isParentDirectory(const char* str);\n\n?",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 77
+      },
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
