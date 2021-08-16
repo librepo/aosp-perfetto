@@ -16,6 +16,29 @@
       "message": "haven\u0027t touched ftrace code in a while. Brace for impact.",
       "revId": "866aad3d03498a8203f9ce713f31b96f5e98c7b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c545c0b1_ba3054c2",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-16T10:27:12Z",
+      "side": 1,
+      "message": "nit: sp",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 44
+      },
+      "revId": "866aad3d03498a8203f9ce713f31b96f5e98c7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
