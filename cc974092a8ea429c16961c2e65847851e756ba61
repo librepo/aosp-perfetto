@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8be5e2_1511fe82",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-16T14:00:32Z",
+      "side": 1,
+      "message": "This is misnamed imo - this is not a stack so much as a queue and we should probably be using deque as a data structure.",
+      "range": {
+        "startLine": 226,
+        "startChar": 26,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "cc974092a8ea429c16961c2e65847851e756ba61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
