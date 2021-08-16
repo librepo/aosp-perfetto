@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a337040_32c7754c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T16:56:18Z",
+      "side": 1,
+      "message": "Thanks! Lalit did you have any other comments before LGTM? ",
+      "revId": "aba4a2e509e62dfa8141030e388f750e394316f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

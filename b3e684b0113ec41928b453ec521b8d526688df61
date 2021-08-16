@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea0fc81_49b689a6",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T16:56:18Z",
+      "side": 1,
+      "message": "Yeah it would have been really nice to share more code, and I tried for a bit this morning to see what can be done, but I think I\u0027ll have to add enough helper functions / structs to abstract away the differences that in the end it\u0027s unclear if that would be a net readability win. So I also prefer keeping it the way it is.",
+      "parentUuid": "cf27fda1_4ad34d73",
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd310f8d_28b096c1",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "As above.",
       "parentUuid": "cd310f8d_28b096c1",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 77
+      },
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6633897c_7b361741",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T16:56:18Z",
+      "side": 1,
+      "message": "We\u0027re leaving it unchanged, right?",
+      "parentUuid": "8c872d19_9cea464a",
       "range": {
         "startLine": 246,
         "startChar": 10,
