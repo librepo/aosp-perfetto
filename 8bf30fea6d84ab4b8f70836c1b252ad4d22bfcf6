@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f920ce_e6ac738f",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-16T18:29:06Z",
+      "side": 1,
+      "message": "I added a ScopedFindHandle here instead of in scoped_file.h because looks like we go through a lot of trouble to not leak windows.h headers, and there\u0027s no equivalent of this function in linux so defining a PlatformFindHandle (this is the trick we do for regular file handles there) felt weird. Given file_util.cc is the only place right now where we need it, I\u0027m defining the scoped type here. We can expose it if we find another need for it. \n\nLalit/Stephen: Could one of you double check my thinking here before I submit?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "8bf30fea6d84ab4b8f70836c1b252ad4d22bfcf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
