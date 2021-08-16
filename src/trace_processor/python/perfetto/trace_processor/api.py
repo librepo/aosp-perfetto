@@ -112,7 +112,7 @@ class TraceProcessor:
         import numpy as np
         import pandas as pd
 
-        df = pd.DataFrame(columns=self.__column_names)
+        rows = []
 
         # Populate the dataframe with the query results
         for i in range(0, self.__count):
@@ -129,8 +129,8 @@ class TraceProcessor:
             else:
               row.append(None)
 
-          df.loc[-1] = row
-          df.index = df.index + 1
+          rows.append(row)
+        df = pd.DataFrame(data=rows, columns=self.__column_names)
         ordered_df = df.reset_index(drop=True)
         return ordered_df
 
