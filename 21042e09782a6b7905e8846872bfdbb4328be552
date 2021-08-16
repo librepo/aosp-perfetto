@@ -39,6 +39,30 @@
       },
       "revId": "21042e09782a6b7905e8846872bfdbb4328be552",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45157977_f13846ab",
+        "filename": "tools/slice_breakdown/perfetto/slice_breakdown/breakdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-16T13:16:29Z",
+      "side": 1,
+      "message": "Yup probably something to look at for a fixit - filed b/196805289",
+      "parentUuid": "8ed4e1b5_8d10460b",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "21042e09782a6b7905e8846872bfdbb4328be552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
