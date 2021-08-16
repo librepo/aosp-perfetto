@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb79858c_11e5ef29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-16T16:42:49Z",
+      "side": 1,
+      "message": "Whoops didn\u0027t actually send the important comment.",
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca98e83_ad387f0c",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-08-16T11:18:32Z",
       "side": 1,
       "message": "Should this function be implemented more generically?\n\nFor example Should we be using ScopedPlatformHandle since the comment says to use it for HANDLE on windows? Or perhaps add a window\u0027s definition for ScopedDir so we could use that in both algorithms.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/scoped_file.h;l\u003d103;drc\u003d442d3ef52602a9851e845fea1639b68b0ce33e64\n\nIf we use handle that and add some helper functions like.\n\nScopedPlatformHande (has a bool operator to check if valid).\nbool isDirectory(const ScopedPlatformHandle\u0026 file);\nbool isFile(const ScopedPlatformHandle\u0026 file);\n\nThis whole algorithm then just needs a way to get the next file.\n\nFindFirstFileA on windows and opendir on others.\n\nSo we could have something like \n\n```\n#if windows\nWIN32_FIND_DATAA ffd;\nauto getNextFile \u003d [\u0026ffd](const char* dir) { \n  return FindNextFileA(dir, \u0026ffd);\n};\nScopedDir dir \u003d getNextFile(...);\n#elseif\nScopedDir dir \u003d opendir(...);\nauto getNextFile \u003d [\u0026dir](const char* directory) { \n  return readdir(directory);\n};\n#endif\n```\n\nI believe besides that 100% of your function and algorithm is exactly the same right?",
+      "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf27fda1_4ad34d73",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-16T16:42:49Z",
+      "side": 1,
+      "message": "While I agree with the spirit of the approach of unifying the implementation on both OSes, I think it\u0027s probably more trouble than it\u0027s worth. These low-level OS functions will surely have some subtle differences we will discover down the line and when that happens, we will regret not separating the implementations.\n\nIMO, keeping the two algorithms totally separate would be my preference.",
+      "parentUuid": "aca98e83_ad387f0c",
       "revId": "b3e684b0113ec41928b453ec521b8d526688df61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
