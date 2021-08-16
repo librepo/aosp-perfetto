@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7115cbe_91907534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T15:18:52Z",
+      "side": 1,
+      "message": "Can you also load up a trace from chrometto and check that this metric works as expected? Sometimes fields can be missing versus slow reports traces.",
+      "revId": "4d5cd9e0165af38fba3d3b9aeea820dedff0732e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f174ea7_d4a362aa",
+        "filename": "test/synth_common.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-16T15:18:52Z",
+      "side": 1,
+      "message": "We should probably make this configurable (in the parameters above)\n\nAnd then add a test to verify this behaviour (probably just need to add a single InputLatency::GestureScrollUpdate that will then be ignored).",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 33
+      },
+      "revId": "4d5cd9e0165af38fba3d3b9aeea820dedff0732e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
