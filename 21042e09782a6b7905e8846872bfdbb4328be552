@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "21042e09782a6b7905e8846872bfdbb4328be552",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed4e1b5_8d10460b",
+        "filename": "tools/slice_breakdown/perfetto/slice_breakdown/breakdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-16T10:21:16Z",
+      "side": 1,
+      "message": "I can see this getting out of date with the UI version, we should consider putting this in the trace_processor one day.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 19
+      },
+      "revId": "21042e09782a6b7905e8846872bfdbb4328be552",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
