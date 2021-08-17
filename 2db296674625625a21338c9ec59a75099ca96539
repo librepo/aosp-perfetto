@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf4b7c3_64985dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-17T00:49:05Z",
+      "side": 1,
+      "message": "PTAL! \n\nBy the way, here is my plan for CL sequencing for this work: https://docs.google.com/document/d/13jZHGV_CTOxnZuP2kubFt_AgEYRiOSwCUw7AeYS2tk0/edit# \n\nIf you have any comments on that / any better ideas, let me know as well :) ",
+      "revId": "2db296674625625a21338c9ec59a75099ca96539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
