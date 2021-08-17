@@ -22,6 +22,30 @@
       },
       "revId": "6571e2cc99e8c31c1ccb55bd361a2d847b40bb97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd32c6ba_7ab5de23",
+        "filename": "test/trace_processor/chrome/scroll_flow_event.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-08-17T12:23:26Z",
+      "side": 1,
+      "message": "Yup, 0.5006874999999997 frames of difference on 16ms, recomputing on 16.66ms threshold gives ~0.48 frames",
+      "parentUuid": "6ed4ebe4_c5b873a3",
+      "range": {
+        "startLine": 755,
+        "startChar": 27,
+        "endLine": 755,
+        "endChar": 28
+      },
+      "revId": "6571e2cc99e8c31c1ccb55bd361a2d847b40bb97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
