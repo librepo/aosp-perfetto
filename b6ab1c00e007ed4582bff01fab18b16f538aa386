@@ -39,6 +39,30 @@
       },
       "revId": "b6ab1c00e007ed4582bff01fab18b16f538aa386",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9817c9b6_81f2f883",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-17T18:21:56Z",
+      "side": 1,
+      "message": "I don\u0027t want to use PlatformHandle unless there\u0027s a reason to hide the fact it\u0027s HANDLE. Since it\u0027s the cc file and we\u0027re not concerned about Windows.h leaking, I wanted to use the real type (this also matches it up with the type I\u0027m using in ScopedResource).",
+      "parentUuid": "661117c1_c55fc656",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "b6ab1c00e007ed4582bff01fab18b16f538aa386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
