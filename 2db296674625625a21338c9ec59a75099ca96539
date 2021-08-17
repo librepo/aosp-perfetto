@@ -16,6 +16,23 @@
       "message": "PTAL! \n\nBy the way, here is my plan for CL sequencing for this work: https://docs.google.com/document/d/13jZHGV_CTOxnZuP2kubFt_AgEYRiOSwCUw7AeYS2tk0/edit# \n\nIf you have any comments on that / any better ideas, let me know as well :) ",
       "revId": "2db296674625625a21338c9ec59a75099ca96539",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6985691c_ec534fb1",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T09:56:27Z",
+      "side": 1,
+      "message": "Why do we need a new line here, but not for ComputeMetric? Should ComputeMetricText be adding this?",
+      "revId": "2db296674625625a21338c9ec59a75099ca96539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
