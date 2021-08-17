@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947992b3_1b581a5a",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-17T18:17:50Z",
+      "side": 1,
+      "message": "Oh wow yeah thanks for catching this. Looks like I forgot to turn it back after I did a quick local test of the json output. I assumed diff tests use the textproto output so thought everything was fine after they passed, but clearly they do not.\n\nI also changed the CL description so it no longer mentions output format is the same. In reality, and actual output format may change a little (e.g. fields being printed in a different order.)",
+      "parentUuid": "cc4e89ba_e4bb90b2",
+      "range": {
+        "startLine": 396,
+        "startChar": 62,
+        "endLine": 396,
+        "endChar": 67
+      },
+      "revId": "2db296674625625a21338c9ec59a75099ca96539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6985691c_ec534fb1",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "6985691c_ec534fb1",
+      "revId": "2db296674625625a21338c9ec59a75099ca96539",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7e7c2f_4a558101",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-17T18:17:50Z",
+      "side": 1,
+      "message": "I prefer not returning the newline from ComputeMetricText so that the trace processor API user has more choice (e.g. when ComputeMetricText returns json, the UI may not want the newline if it\u0027s immediately passing the result to JSON.parse).\n\nThe json format is including a newline currently due to how proto_to_json works, and I\u0027ll change that behavior when I switch it to ComputeMetricText and then it will behave the same and we\u0027ll have the explicit newline added in shell. \n\nI wish I could also add a newline for the binary format output for consistency (it currently has doesn\u0027t output a newline at the end), but looks like that breaks parsing in diff tests, so I\u0027ll leave it be. \n\nDoes that sound fair?",
+      "parentUuid": "5cb36ca5_208d7b1c",
       "revId": "2db296674625625a21338c9ec59a75099ca96539",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
