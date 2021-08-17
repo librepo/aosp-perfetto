@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed4ebe4_c5b873a3",
+        "filename": "test/trace_processor/chrome/scroll_flow_event.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T10:00:32Z",
+      "side": 1,
+      "message": "Did you load up this trace and verify that these were right on the edge and the 4% difference was the only cause?\n\nSeems reasonable given the scope of changes here. But nice to verify with a simple SELECT RUN_METRIC(\u0027chrome/scroll_jank.sql\u0027);\nSELECT * FROM scroll_jank WHERE id IN (...);\n\nAnd just look at next and previous frames times.",
+      "range": {
+        "startLine": 755,
+        "startChar": 27,
+        "endLine": 755,
+        "endChar": 28
+      },
+      "revId": "6571e2cc99e8c31c1ccb55bd361a2d847b40bb97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
