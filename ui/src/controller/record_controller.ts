@@ -47,6 +47,7 @@ import {
   RecordingTarget
 } from '../common/state';
 import {publishBufferUsage, publishTrackData} from '../frontend/publish';
+import {Router} from '../frontend/router';
 
 import {AdbOverWebUsb} from './adb';
 import {AdbConsumerPort} from './adb_shell_controller';
@@ -728,6 +729,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
       buffer: trace.buffer,
       fileName: `recorded_trace${this.recordedTraceSuffix}`,
     }));
+    Router.navigate('#!/viewer');
     this.traceBuffer = [];
   }
 

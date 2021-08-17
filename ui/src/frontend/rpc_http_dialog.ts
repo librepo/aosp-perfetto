@@ -25,6 +25,7 @@ import {perfetto} from '../gen/protos';
 
 import {globals} from './globals';
 import {showModal} from './modal';
+import {Router} from './router';
 
 const CURRENT_API_VERSION = perfetto.protos.TraceProcessorApiVersion
                                 .TRACE_PROCESSOR_CURRENT_API_VERSION;
@@ -141,6 +142,7 @@ async function showDialogToUsePreloadedTrace(tpStatus: StatusResult) {
         id: 'rpc_load',
         action: () => {
           globals.dispatch(Actions.openTraceFromHttpRpc({}));
+          Router.navigate('#!/viewer');
         }
       },
       {

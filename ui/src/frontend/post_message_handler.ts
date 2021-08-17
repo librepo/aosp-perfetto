@@ -18,6 +18,7 @@ import {Actions, PostedTrace} from '../common/actions';
 
 import {globals} from './globals';
 import {showModal} from './modal';
+import {Router} from './router';
 
 interface PostedTraceWrapped {
   perfetto: PostedTrace;
@@ -96,6 +97,7 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     // downloading and sharing a trace.
     globals.frontendLocalState.localOnlyMode = true;
     globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
+    Router.navigate('#!/viewer');
   };
 
   // If the origin is trusted open the trace directly.

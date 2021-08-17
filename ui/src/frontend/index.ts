@@ -21,7 +21,7 @@ import {defer} from '../base/deferred';
 import {assertExists, reportError, setErrorHandler} from '../base/logging';
 import {forwardRemoteCalls} from '../base/remote';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
-import {tryGetTrace} from '../common/cache_manager';
+import {maybeLoadCachedTrace} from '../common/cache_manager';
 import {initializeImmerJs} from '../common/immer_init';
 import {createEmptyState, State} from '../common/state';
 import {initWasm} from '../common/wasm_engine_proxy';
@@ -57,12 +57,10 @@ function isLocalhostTraceUrl(url: string): boolean {
  * The API the main thread exposes to the controller.
  */
 class FrontendApi {
-  private router: Router;
   private port: MessagePort;
   private state: State;
 
-  constructor(router: Router, port: MessagePort) {
-    this.router = router;
+  constructor(port: MessagePort) {
     this.state = createEmptyState();
     this.port = port;
   }
@@ -95,7 +93,7 @@ class FrontendApi {
     for (const key in this.state) {
       if (key !== 'frontendLocalState' && key !== 'visibleTracks' &&
           oldState[key] !== this.state[key]) {
-        this.redraw();
+        globals.rafScheduler.scheduleFullRedraw();
         break;
       }
     }
@@ -140,22 +138,12 @@ class FrontendApi {
     for (const key in globals.state) {
       if (key !== 'frontendLocalState' && key !== 'visibleTracks' &&
           oldState[key] !== globals.state[key]) {
-        this.redraw();
+        globals.rafScheduler.scheduleFullRedraw();
         return;
       }
     }
   }
 
-  redraw(): void {
-    const traceIdString =
-        globals.state.traceUuid ? `?trace_id=${globals.state.traceUuid}` : '';
-    if (globals.state.route &&
-        globals.state.route + traceIdString !==
-            this.router.getFullRouteFromHash()) {
-      this.router.setRouteOnHash(globals.state.route, traceIdString);
-    }
-    globals.rafScheduler.scheduleFullRedraw();
-  }
 }
 
 function setExtensionAvailability(available: boolean) {
@@ -262,9 +250,6 @@ function main() {
     frontendApi.dispatchMultiple([action]);
   };
 
-  globals.initialize(dispatch);
-  globals.serviceWorkerController.install();
-
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', HomePage);
   routes.set('/viewer', ViewerPage);
@@ -273,9 +258,12 @@ function main() {
   routes.set('/flags', FlagsPage);
   routes.set('/metrics', MetricsPage);
   routes.set('/info', TraceInfoPage);
-  const router = new Router('/', routes, dispatch, globals.logging);
-  const frontendApi = new FrontendApi(router, controllerChannel.port2);
-  globals.publishRedraw = () => frontendApi.redraw();
+  globals.initialize(dispatch, new Router('/', routes));
+  globals.serviceWorkerController.install();
+
+  const frontendApi = new FrontendApi(controllerChannel.port2);
+  globals.publishRedraw = () => globals.rafScheduler.scheduleFullRedraw();
+
   forwardRemoteCalls(frontendChannel.port2, frontendApi);
 
   // We proxy messages between the extension and the controller because the
@@ -314,21 +302,21 @@ function main() {
     if (e.ctrlKey) e.preventDefault();
   }, {passive: false});
 
-  cssLoadPromise.then(() => onCssLoaded(router));
+  cssLoadPromise.then(() => onCssLoaded());
 
   if (globals.testing) {
     document.body.classList.add('testing');
   }
 }
 
-function onCssLoaded(router: Router) {
+function onCssLoaded() {
   initCssConstants();
   // Clear all the contents of the initial page (e.g. the <pre> error message)
   // And replace it with the root <main> element which will be used by mithril.
   document.body.innerHTML = '<main></main>';
   const main = assertExists(document.body.querySelector('main'));
   globals.rafScheduler.domRedraw = () => {
-    m.render(main, router.resolve(globals.state.route));
+    m.render(main, globals.router.resolve());
   };
 
   /**
@@ -340,8 +328,6 @@ function onCssLoaded(router: Router) {
     window.location.hash = window.location.hash.replace('?p=', '/');
   }
   // end of hack for backwards compatibility
-
-  router.navigateToCurrentHash();
 
   // /?s=xxxx for permalinks.
   const stateHash = Router.param('s');
@@ -361,6 +347,7 @@ function onCssLoaded(router: Router) {
                             globals.dispatch(Actions.openTraceFromFile({
                               file: new File([blob], fileName),
                             }));
+                            Router.navigate('#!/viewer');
                           })
                           .catch(e => alert(`Could not load local trace ${e}`));
       taskTracker.trackPromise(request, 'Downloading local trace');
@@ -368,6 +355,7 @@ function onCssLoaded(router: Router) {
       globals.dispatch(Actions.openTraceFromUrl({
         url: urlHash,
       }));
+      Router.navigate('#!/viewer');
     }
   } else if (androidBugTool) {
     // TODO(hjd): Unify updateStatus and TaskTracker
@@ -382,6 +370,7 @@ function onCssLoaded(router: Router) {
           globals.dispatch(Actions.openTraceFromFile({
             file: info.file,
           }));
+          Router.navigate('#!/viewer');
         })
         .catch(e => {
           console.error(e);
@@ -409,12 +398,6 @@ function onCssLoaded(router: Router) {
     console.error('WebUSB API not supported');
   }
   installFileDropHandler();
-}
-
-async function maybeLoadCachedTrace(traceUuid: string) {
-  const trace = await tryGetTrace(traceUuid);
-  if (trace === undefined) return;
-  globals.dispatch(Actions.openTraceFromBuffer(trace));
 }
 
 main();

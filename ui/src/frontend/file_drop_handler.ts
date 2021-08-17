@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {globals} from './globals';
+import {Router} from './router';
 
 let lastDragTarget: EventTarget|null = null;
 
@@ -44,6 +45,7 @@ export function installFileDropHandler() {
       if (file) {
         globals.frontendLocalState.localOnlyMode = false;
         globals.dispatch(Actions.openTraceFromFile({file}));
+        Router.navigate('#!/viewer');
       }
     }
     evt.preventDefault();

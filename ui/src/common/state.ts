@@ -296,7 +296,6 @@ export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
   version: number;
-  route?: string;
   nextId: number;
   nextNoteId: number;
   nextAreaId: number;

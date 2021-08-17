@@ -19,8 +19,10 @@
  * long time) or when the user accidentally hits reload.
  */
 import {assertExists} from '../base/logging';
+import {globals} from '../frontend/globals';
 
-import {TraceArrayBufferSource, TraceSource} from './state';
+import {Actions} from './actions';
+import {TraceSource} from './state';
 
 const TRACE_CACHE_NAME = 'cached_traces';
 const TRACE_CACHE_SIZE = 10;
@@ -65,20 +67,20 @@ export async function cacheTrace(
       `/_${TRACE_CACHE_NAME}/${traceUuid}`, new Response(trace, {headers}));
 }
 
-export async function tryGetTrace(traceUuid: string):
-    Promise<TraceArrayBufferSource|undefined> {
+export async function maybeLoadCachedTrace(traceUuid: string): Promise<void> {
   await deleteStaleEntries(await caches.open(TRACE_CACHE_NAME));
   const response = await caches.match(
       `/_${TRACE_CACHE_NAME}/${traceUuid}`, {cacheName: TRACE_CACHE_NAME});
 
   if (!response) return undefined;
-  return {
+  const trace = {
     type: 'ARRAY_BUFFER',
     buffer: await response.arrayBuffer(),
     title: response.headers.get('x-trace-title') || '',
     fileName: response.headers.get('x-trace-filename') || undefined,
     url: response.headers.get('x-trace-url') || undefined,
   };
+  globals.dispatch(Actions.openTraceFromBuffer(trace));
 }
 
 async function deleteStaleEntries(traceCache: Cache) {
