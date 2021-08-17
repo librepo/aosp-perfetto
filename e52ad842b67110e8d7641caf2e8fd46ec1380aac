@@ -123,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29ff304_f84d815c",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T10:03:13Z",
+      "side": 1,
+      "message": "Yeah the left side could be const or not const, but I had thought we could move it again below, but I see now its used repeatedly so yeah can\u0027t be moved from.",
+      "parentUuid": "f7a2de7e_1845e8e4",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbfb4f78_9d26b264",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I thought we should always use CHECK unless it\u0027s a measurable performance concern? To me, this is an assert statement, and it should never happen. If it does because we introduced a bug, then it\u0027s much better to crash (even on non-debug builds), because probably all paths returned by this function are wrong at this point and we shouldn\u0027t accidentally operate on the wrong files.",
       "parentUuid": "fbfb4f78_9d26b264",
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b477be1_b84dd179",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T10:03:13Z",
+      "side": 1,
+      "message": "Fair enough, I\u0027m not sure what perfetto\u0027s thoughts on CHECK vs DCHECKs are, this is  a binary so having a CHECK failure is a lot safer then in the service so seems fine. Unlikely to be a performance issue here.",
+      "parentUuid": "28013bf8_e46e8dca",
       "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -195,6 +231,30 @@
       "side": 1,
       "message": "I can\u0027t modify cur_dir, because it\u0027s used in every iteration of the inner loop.",
       "parentUuid": "8f1f50cf_4ad33ad5",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 246,
+        "endChar": 7
+      },
+      "revId": "e52ad842b67110e8d7641caf2e8fd46ec1380aac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8481f80e_3f6ab4d8",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T10:03:13Z",
+      "side": 1,
+      "message": "Ah so it is. Fair enough.",
+      "parentUuid": "d3af1318_3d4771e1",
       "range": {
         "startLine": 240,
         "startChar": 3,
