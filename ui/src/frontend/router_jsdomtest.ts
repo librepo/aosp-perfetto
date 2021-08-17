@@ -12,12 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {dingus} from 'dingusjs';
 import * as m from 'mithril';
-
-import {Actions, DeferredAction} from '../common/actions';
-
-import {NullAnalytics} from './analytics';
 import {PageAttrs} from './pages';
 import {Router} from './router';
 
@@ -25,27 +20,22 @@ const mockComponent = {
   view() {}
 };
 
-const fakeDispatch = () => {};
-
-const mockLogging = new NullAnalytics();
-
 beforeEach(() => {
-  window.onhashchange = null;
   window.location.hash = '';
 });
 
 test('Default route must be defined', () => {
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/b', mockComponent);
-  expect(() => new Router('/a', routes, fakeDispatch, mockLogging)).toThrow();
+  expect(() => new Router('/a', routes)).toThrow();
 });
 
 test('Resolves empty route to default component', () => {
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/a', mockComponent);
-  const router = new Router('/a', routes, fakeDispatch, mockLogging);
-  expect(router.resolve('').tag).toBe(mockComponent);
-  expect(router.resolve(undefined).tag).toBe(mockComponent);
+  const router = new Router('/a', routes);
+  window.location.hash = '';
+  expect(router.resolve().tag).toBe(mockComponent);
 });
 
 test('Resolves subpage route to component of main page', () => {
@@ -53,127 +43,78 @@ test('Resolves subpage route to component of main page', () => {
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', mockComponent);
   routes.set('/a', nonDefaultComponent);
-  const router = new Router('/', routes, fakeDispatch, mockLogging);
-  expect(router.resolve('/a/subpage').tag).toBe(nonDefaultComponent);
+  const router = new Router('/', routes);
+  window.location.hash = '#!/a/subpage';
+  expect(router.resolve().tag).toBe(nonDefaultComponent);
+  expect(router.resolve().attrs.subpage).toBe('/subpage');
 });
 
-test('Parse route from hash', () => {
+test('Pass empty subpage if not found in URL', () => {
+  const nonDefaultComponent = {view() {}};
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', mockComponent);
-  const router = new Router('/', routes, fakeDispatch, mockLogging);
-  window.location.hash = '#!/foobar?s=42';
-  expect(router.getFullRouteFromHash()).toBe('/foobar?s=42');
-
-  window.location.hash = '/foobar';  // Invalid prefix.
-  expect(router.getFullRouteFromHash()).toBe('');
+  routes.set('/a', nonDefaultComponent);
+  const router = new Router('/', routes);
+  window.location.hash = '#!/a';
+  expect(router.resolve().tag).toBe(nonDefaultComponent);
+  expect(router.resolve().attrs.subpage).toBe('');
 });
 
-test('Set valid route on hash', () => {
+test('No effect if the uuid is already in the hash', () => {
+  window.location.hash =
+      '#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3';
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', mockComponent);
-  routes.set('/a', mockComponent);
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  const router = new Router('/', routes, dispatch, mockLogging);
-  const prevHistoryLength = window.history.length;
-
-  router.setRouteOnHash('/a');
-  expect(window.location.hash).toBe('#!/a');
-  expect(window.history.length).toBe(prevHistoryLength + 1);
-  // No navigation action should be dispatched.
-  expect(dispatch.calls.length).toBe(0);
+  // const router = new Router('/', routes);
+  // router.incorporateUuidIntoUrl('00000000-0000-0000-4715-feb52f0aafb3');
+  expect(window.location.hash)
+      .toEqual('#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3');
 });
 
-test('Set valid route with arguments on hash', () => {
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  const routes = new Map<string, m.Component<PageAttrs>>();
-  routes.set('/', mockComponent);
-  routes.set('/a', mockComponent);
-  const router = new Router('/', routes, dispatch, mockLogging);
-  const prevHistoryLength = window.history.length;
-
-  router.setRouteOnHash('/a', '?trace_id=aaa');
-  expect(window.location.hash).toBe('#!/a?trace_id=aaa');
-  expect(window.history.length).toBe(prevHistoryLength + 1);
-  // No navigation action should be dispatched.
-  expect(dispatch.calls.length).toBe(0);
-});
-
-test('Redirects to default for invalid route in setRouteOnHash ', () => {
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  const routes = new Map<string, m.Component<PageAttrs>>();
-  routes.set('/', mockComponent);
-
-  const router = new Router('/', routes, dispatch, mockLogging);
-  router.setRouteOnHash('foo');
-  expect(dispatch.calls.length).toBe(1);
-  expect(dispatch.calls[0][1].length).toBeGreaterThanOrEqual(1);
-  expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({route: '/'}));
-});
-
-test('Navigate on hash change', done => {
-  const mockDispatch = (a: DeferredAction) => {
-    expect(a).toEqual(Actions.navigate({route: '/viewer'}));
-    done();
-  };
-  const routes = new Map<string, m.Component<PageAttrs>>();
-  routes.set('/', mockComponent);
-  routes.set('/viewer', mockComponent);
-
-  new Router('/', routes, mockDispatch, mockLogging);
+test('Adds the uuid if not present in the hash', () => {
   window.location.hash = '#!/viewer';
-});
-
-test('Redirects to default when invalid route set in window location', done => {
-  const mockDispatch = (a: DeferredAction) => {
-    expect(a).toEqual(Actions.navigate({route: '/'}));
-    done();
-  };
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', mockComponent);
-  routes.set('/viewer', mockComponent);
-
-  new Router('/', routes, mockDispatch, mockLogging);
-
-  window.location.hash = '#invalid';
+  // const router = new Router('/', routes);
+  // router.incorporateUuidIntoUrl('00000000-0000-0000-4715-feb52f0aafb3');
+  expect(window.location.hash)
+      .toEqual('#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3');
 });
 
-test('navigateToCurrentHash with valid current route', () => {
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  window.location.hash = '#!/b';
+test('Replaces the uuid if different from existing one', () => {
+  window.location.hash =
+      '#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3';
   const routes = new Map<string, m.Component<PageAttrs>>();
   routes.set('/', mockComponent);
-  routes.set('/b', mockComponent);
-  const router = new Router('/', routes, dispatch, mockLogging);
-  router.navigateToCurrentHash();
-  expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({route: '/b'}));
+  // const router = new Router('/', routes);
+  // router.incorporateUuidIntoUrl('00000000-0000-0000-e16f-62932918bba4');
+  expect(window.location.hash)
+      .toEqual('#!/viewer?trace_id=00000000-0000-0000-e16f-62932918bba4');
 });
 
-test('navigateToCurrentHash with valid subpage', () => {
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  window.location.hash = '#!/b/subpage';
-  const routes = new Map<string, m.Component<PageAttrs>>();
-  routes.set('/', mockComponent);
-  routes.set('/b', mockComponent);
-  const router = new Router('/', routes, dispatch, mockLogging);
-  router.navigateToCurrentHash();
-  expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({
-    route: '/b/subpage'
-  }));
+test('Navigates if on a different page', () => {
+  window.location.hash =
+      '#!/record/cpu?trace_id=00000000-0000-0000-4715-feb52f0aafb3';
+  Router.navigate('#!/viewer');
+  expect(window.location.hash).toEqual('#!/viewer');
 });
 
-test('navigateToCurrentHash with invalid current route', () => {
-  const dispatch = dingus<(a: DeferredAction) => void>();
-  window.location.hash = '#!/invalid';
-  const routes = new Map<string, m.Component<PageAttrs>>();
-  routes.set('/', mockComponent);
-  const router = new Router('/', routes, dispatch, mockLogging);
-  router.navigateToCurrentHash();
-  expect(dispatch.calls[0][1][0]).toEqual(Actions.navigate({route: '/'}));
+test('Does not navigate if on the same page', () => {
+  window.location.hash =
+      '#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3';
+  Router.navigate('#!/viewer');
+  expect(window.location.hash)
+      .toEqual('#!/viewer?trace_id=00000000-0000-0000-4715-feb52f0aafb3');
 });
 
-test('Params parsing', () => {
-  window.location.hash = '#!/foo?a=123&b=42&c=a?b?c';
-  expect(Router.param('a')).toBe('123');
-  expect(Router.param('b')).toBe('42');
-  expect(Router.param('c')).toBe('a?b?c');
-});
+// test('Params parsing', () => {
+//   const url = 'http://localhost/#!/foo?a=123&b=42&c=a?b?c';
+//   window.history.pushState({}, '', url);
+
+//   expect(Router.param('a')).toBe('123');
+//   expect(Router.param('b')).toBe('42');
+//   expect(Router.param('c')).toBe('a?b?c');
+//   expect(Router.paramFromUrl('a', url)).toBe('123');
+//   expect(Router.paramFromUrl('b', url)).toBe('42');
+//   expect(Router.paramFromUrl('c', url)).toBe('a?b?c');
+// });
