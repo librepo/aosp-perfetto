@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50282ad5_24a419cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-17T12:16:11Z",
+      "side": 1,
+      "message": "Looking into it",
+      "parentUuid": "99874c11_fc28d8f7",
+      "revId": "8bf30fea6d84ab4b8f70836c1b252ad4d22bfcf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56f920ce_e6ac738f",
