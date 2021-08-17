@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6d7d806b_8d53c028",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07fe24f8_cfb49082",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9f17b02b_a4190617",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03180048_06b98a9a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326022c4_38216f30",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78afa9d_f04ef544",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-08-09T16:35:06Z",
       "side": 1,
       "message": "Can we add comment to each of these variables and what they are used for?\n\nWhen is rows set? how is expandablePosition used?",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62939019_cd8a4592",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78afa9d_f04ef544",
       "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf7c34c_91c4b83c",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb866f5_afa3b717",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4adb6834_d21d3aef",
@@ -109,6 +187,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bee1ba4_a5ded922",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4adb6834_d21d3aef",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9deccfc5_38ab1aaa",
@@ -122,6 +218,24 @@
       "writtenOn": "2021-08-09T16:35:06Z",
       "side": 1,
       "message": "for each loop here.",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc65c79f_8f16f4e1",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9deccfc5_38ab1aaa",
       "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -175,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7929e231_add6a308",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "The \"columns\" that I am using here are the columns from the query result, so it only includes the queried pivot and the aggregations, so it\u0027s not really equivalent to selectedPivots + selectedAggregations.\nI am using these columns because there is currently no other way for me to know which pivot was last queried to determine if I can expand or not.",
+      "parentUuid": "3a773577_96cce0dd",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "947ac2a5_cee17a5e",
         "filename": "ui/src/controller/pivot_table_controller.ts",
         "patchSetId": 1
@@ -186,6 +324,30 @@
       "writtenOn": "2021-08-09T16:35:06Z",
       "side": 1,
       "message": "If we\u0027re going to do this slice multiple times perhaps it does make sense to not include the quotation, and make private helper function to \"sqlize\" it by wrapping it in quotes like.\n\n```\nfunction GetSqlPivotAlias(pivot) {\n  return \u0027\"\u0027 + getPivotAlias(pivot) + \u0027\"\u0027;\n}\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a941696_03680b86",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "947ac2a5_cee17a5e",
       "range": {
         "startLine": 78,
         "startChar": 23,
@@ -213,6 +375,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8517d67a_6a7443a9",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dee4226_ee78286f",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152656be_21faddc3",
@@ -226,6 +406,30 @@
       "writtenOn": "2021-08-06T18:07:31Z",
       "side": 1,
       "message": "This where clause isn\u0027t quite correct (or rather its lacking an addition conditional), note that expanding LatencyInfo.Flow here generates the query below, but that the individual rows don\u0027t sum up to the top level value: https://screenshot.googleplex.com/87gi3uQXEiY9Vux\n\nThis is because we don\u0027t have a restriction on the track_id, we need to generate a restriction on each previous pivot column.\n\n\n```\nSELECT\n\"slice cat\",\n  \"slice dur (COUNT)\",\n  \"slice dur (SUM)\"\nFROM (\nSELECT\n\"slice cat\",\n  COUNT(\"slice dur (COUNT)\") OVER (PARTITION BY \"slice cat\") AS \"slice dur (COUNT)\",\n  SUM(\"slice dur (SUM)\") OVER (PARTITION BY \"slice cat\") AS \"slice dur (SUM)\"\nFROM (\nSELECT\nslice.cat AS \"slice cat\",\n  slice.dur AS \"slice dur (COUNT)\",\n  slice.dur AS \"slice dur (SUM)\"\nFROM slice\nWHERE\nslice.dur !\u003d -1 AND\n  CAST(slice.name AS varchar) \u003d \"LatencyInfo.Flow\"\n)\n)\nGROUP BY 1,  2,  3\nORDER BY 2 DESC,  3 DESC\n took 192.4000000357628 ms\n```",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 67
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6a5a6d_46051efa",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152656be_21faddc3",
       "range": {
         "startLine": 148,
         "startChar": 0,
@@ -253,6 +457,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7accc4d_6e83dcc6",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687c2736_d5f7f357",
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa0d473_d00d4480",
@@ -276,6 +498,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17ae46b9_f6dc6640",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa0d473_d00d4480",
+      "range": {
+        "startLine": 495,
+        "startChar": 14,
+        "endLine": 519,
+        "endChar": 20
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be26faa_720b5cfb",
@@ -289,6 +535,30 @@
       "writtenOn": "2021-08-06T18:07:31Z",
       "side": 1,
       "message": "For expanded columns can we indent the value perhaps? like this: https://screenshot.googleplex.com/3W7aP7sjfHfdVNB\n\nI think that would make it easy to visually see the depth you are at and make it visually distinct.\n\nWe could also do something more fancy, like colouring the cell\u0027s background as a percentage of the level above it, but I think just adding spaces would be enough to make it immediately visually clear which number belongs where.",
+      "range": {
+        "startLine": 541,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 7
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1953ba4_32a6bc51",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T18:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be26faa_720b5cfb",
       "range": {
         "startLine": 541,
         "startChar": 2,
