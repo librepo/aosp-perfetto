@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89de7dc3_4ebf63aa",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92a8590_27abbb42",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8e2a43_08c1a192",
@@ -348,6 +372,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f649dcc_d4afedca",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36812fc_bcf4ae82",
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7cd33b4_398be8b1",
@@ -456,6 +498,30 @@
       "side": 1,
       "message": "I think we can get ride of a lot of these undefined by only allowing the PivotControllerHelper to be initialized with valid arrays or empty, syncing only needs to be done when we\u0027re querying. If this is just during editing could we use the showEditModel instead to determine about syncing? Lets discuss this a bit more and see if we can par down the amount of undefined.",
       "parentUuid": "2cd09e8c_b0f54cf7",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "2a16536148179e34aa93198a12e099c33eeffcbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623c5d10_2613df96",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eed02c4_8cdf888a",
       "range": {
         "startLine": 44,
         "startChar": 0,

@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc4a0ad_2fb36610",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "601424a5_22076259",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd2607f_e6630a3c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-12T11:22:15Z",
       "side": 1,
       "message": "This could be a for each loop over aggregations.",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "785bee6c_523b102d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd2607f_e6630a3c",
       "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a448c52_01595399",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b62201_510434fd",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a878ae32_86ce359a",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-08-12T11:22:15Z",
       "side": 1,
       "message": "does it ever make sense to initialize with undefined? Why not an empty array?",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72939e82_0b0e4a80",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a878ae32_86ce359a",
       "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "183b110c_85a97ad3",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d34c2e35_d52cedce",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 77
+      },
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e834cc96_ee855036",
@@ -105,6 +201,24 @@
       "writtenOn": "2021-08-12T11:22:15Z",
       "side": 1,
       "message": "This could be a for each lop over columns.",
+      "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f074ce_2efc491a",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-17T16:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e834cc96_ee855036",
       "revId": "bb2e8a8414552f5ffe76c56c7a17b3743bc353c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
