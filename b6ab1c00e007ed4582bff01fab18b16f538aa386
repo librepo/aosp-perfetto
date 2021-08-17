@@ -16,6 +16,29 @@
       "message": "Unbreaking the windows roll. Will land after LGTM from any one of you. Thanks! ",
       "revId": "b6ab1c00e007ed4582bff01fab18b16f538aa386",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661117c1_c55fc656",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-17T18:17:38Z",
+      "side": 1,
+      "message": "PlatformHandle?",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "b6ab1c00e007ed4582bff01fab18b16f538aa386",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
