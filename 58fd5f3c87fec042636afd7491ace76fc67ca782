@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f471f4_937eb0a5",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Add a comment here saying this prevents pivot -\u003e aggregation drops and vice versa.",
+      "revId": "58fd5f3c87fec042636afd7491ace76fc67ca782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

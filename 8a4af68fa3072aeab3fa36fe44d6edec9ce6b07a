@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ffd9b9_095bb42f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Can we utilize the order that we issue queries here to make this more efficient?\n\nWon\u0027t Pivots be the first columns? So We should always check selectedPivots first, and then once we\u0027ve reached aggregations we can just assume all future ones are aggregations right?\n\nOr is the order of the QueryResponse not defined?\n\nI.E\n\n```\nisPivot \u003d true\nfor (column of queryResp.columns) {\n  let index \u003d -1;\n  if (isPivot) {\n    index \u003d SelectedPivots.findIndex()\n  }\n  if (index \u003d\u003d\u003d -1) {\n    isPivot \u003d false;\n    index \u003d selectedAggregations.findIndex()\n  }\n}\n```",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba0b09f_c871b3cc",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Should the helper just store the result of this? seems like we don\u0027t need to recompute it each time.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 3
+      },
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117e9e75_9c4d4068",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Thanks for the tests! Looks good.",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a358f9b8_4690cba3",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Rather then hiding this should we make a\n\nlet helper \u003d createPivotTableHelper();\n\nSo its clear we aren\u0027t resetting we\u0027re testing a new instance?",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f9d500_26b3f68f",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "These would probably be more readable as constants.\n\nSo up near TableAttrs[]\n\nDeclare\nconst ID_COL \u003d 0;\nconst TYPE_COL \u003d 1;\nconst DUR_COL \u003d 2;\n\nThen you can go setSelectedPivotTableColumnIndex(ID_COL);",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ff7f9d_2a60aa88",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "Same here for Aggregation\n\nset...(SUM_IDX);\n\nalthough it looks like aggregation index is dependent on an external variable. So to prevent this test being brittle it might be better to do something like.\n\nfunction aggSumIdx() {\n  return AVAILABLE_AGGREGATIONS.find(...);\n}\n\nSo it keeps working even if people add new aggregations or reorder the list.",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b33fb9_e016bf02",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:16:01Z",
+      "side": 1,
+      "message": "You should expect the current state before the reorder as well. To really show the expectation before and after the swap.",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
