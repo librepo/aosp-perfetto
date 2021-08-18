@@ -86,7 +86,9 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           {
             title: attrs.trackState.name,
           },
-          attrs.trackState.name),
+          attrs.trackState.name
+          attrs.trackState.config.namespace && m('span.chip', 'metric'),
+        ),
         m('.track-buttons',
           attrs.track.getTrackShellButtons(),
           m(TrackButton, {
