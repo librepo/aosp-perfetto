@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c48ede6_c6da4bd0",
+        "filename": "test/trace_processor/chrome/scroll_jank_gpu_check.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:38:11Z",
+      "side": 1,
+      "message": "We should not rely on slice-id, its technically implementation defined so we could assign them differently in the future.\n\nPerhaps ts which is something we control?",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 2,
+        "endChar": 9
+      },
+      "revId": "d17c68dcb887b64933cc56b0b2dde0568f5eae40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09395caf_a10be8d1",
+        "filename": "test/trace_processor/chrome/scroll_jank_gpu_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:38:11Z",
+      "side": 1,
+      "message": "Helper(trace, /* start_id \u003d */ 1234, /* start_gesture_id \u003d */ 5678)",
+      "revId": "d17c68dcb887b64933cc56b0b2dde0568f5eae40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293a5456_1b150e74",
+        "filename": "test/trace_processor/chrome/scroll_jank_gpu_check.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:38:11Z",
+      "side": 1,
+      "message": "from_ms\u003d0, dur_ms\u003d10\n\nat least for the first one of each type, after which the reader should know. Right now I look at the test and immediately need to scroll up to find the function to check.",
+      "revId": "d17c68dcb887b64933cc56b0b2dde0568f5eae40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
