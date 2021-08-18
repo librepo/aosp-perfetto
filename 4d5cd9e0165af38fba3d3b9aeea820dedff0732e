@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1166f39_3510b5aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-08-18T12:18:22Z",
+      "side": 1,
+      "message": "Checked the query on three random traces from RandomScrollPool on chrometto.googleplex.com, the change is in small amount of slices (0-2 in what I\u0027ve seen), all of them at the end of a gesture, which looks correct to me.",
+      "parentUuid": "e7115cbe_91907534",
+      "revId": "4d5cd9e0165af38fba3d3b9aeea820dedff0732e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f174ea7_d4a362aa",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-16T15:18:52Z",
       "side": 1,
       "message": "We should probably make this configurable (in the parameters above)\n\nAnd then add a test to verify this behaviour (probably just need to add a single InputLatency::GestureScrollUpdate that will then be ignored).",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 33
+      },
+      "revId": "4d5cd9e0165af38fba3d3b9aeea820dedff0732e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f8af03_c52c844e",
+        "filename": "test/synth_common.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-08-18T12:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f174ea7_d4a362aa",
       "range": {
         "startLine": 676,
         "startChar": 0,
