@@ -19,7 +19,6 @@
  * long time) or when the user accidentally hits reload.
  */
 import {assertExists} from '../base/logging';
-
 import {TraceArrayBufferSource, TraceSource} from './state';
 
 const TRACE_CACHE_NAME = 'cached_traces';
@@ -78,6 +77,7 @@ export async function tryGetTrace(traceUuid: string):
     title: response.headers.get('x-trace-title') || '',
     fileName: response.headers.get('x-trace-filename') || undefined,
     url: response.headers.get('x-trace-url') || undefined,
+    uuid: traceUuid,
   };
 }
 
