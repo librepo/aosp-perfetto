@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080fe95e_55a5978d",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:31:44Z",
+      "side": 1,
+      "message": "Lets ask lalit if varchar is really the best way to duck type everything for matches.",
+      "range": {
+        "startLine": 172,
+        "startChar": 29,
+        "endLine": 172,
+        "endChar": 39
+      },
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d9f49d_1a231a26",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:31:44Z",
+      "side": 1,
+      "message": "So it appears javascript returns an empty array if the indexes are out of bounds, and this is spec defined: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice\n\nIf we are relying on this lets make the comment call out that this is safe.",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d67ba6_c6c65e78",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:31:44Z",
+      "side": 1,
+      "message": "Should the row itself show the spinner when expanding and collapsing? If I was scrolled down such that the edit button wasn\u0027t visible there was no spinner visible (since the edit bar isn\u0027t sticky itself).",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1ba31e_b61243be",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:31:44Z",
+      "side": 1,
+      "message": "Is it easy to make aggregation columns be a fixed size? \n\nWhen collapsed they have way to much space: https://screenshot.googleplex.com/6XZEd3sv3U4vucG\n\nand expanded still a bit to much: https://screenshot.googleplex.com/AnP8tYQz8ZwKcro\n\nAnd its visually jarring to see them shift so much. Perhaps we could make the aggregation and the pivots be separate tables so the aggregation tables don\u0027t change size based on the pivots? \n\nThis might also be a reasonble bug to file for a future UI improvement, because the CSS is probably complex.",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

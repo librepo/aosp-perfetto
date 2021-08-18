@@ -311,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33a3705_4e98bfbc",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T12:31:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7929e231_add6a308",
+      "range": {
+        "startLine": 49,
+        "startChar": 18,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "c86ce9e556f94c59de08cbc5abf215bf0a9ba19d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947ac2a5_cee17a5e",
