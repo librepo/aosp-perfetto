@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17b7266b_b2484a80",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "Because we\u0027re using startsWith, if we have a pivot and an aggregation that have the same table and column name, it will detect both as pivots.\nBut we changed how we get the columns in the expandable table CL, so there is no need to spend time optimizing this I guess :)",
+      "parentUuid": "57ffd9b9_095bb42f",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ba0b09f_c871b3cc",
         "filename": "ui/src/frontend/pivot_table_helper.ts",
         "patchSetId": 14
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-18T10:16:01Z",
       "side": 1,
       "message": "Should the helper just store the result of this? seems like we don\u0027t need to recompute it each time.",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 3
+      },
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab704bb9_57e9e5a8",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba0b09f_c871b3cc",
       "range": {
         "startLine": 291,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a134df32_712e8f89",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a358f9b8_4690cba3",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8f9d500_26b3f68f",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-08-18T10:16:01Z",
       "side": 1,
       "message": "These would probably be more readable as constants.\n\nSo up near TableAttrs[]\n\nDeclare\nconst ID_COL \u003d 0;\nconst TYPE_COL \u003d 1;\nconst DUR_COL \u003d 2;\n\nThen you can go setSelectedPivotTableColumnIndex(ID_COL);",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda873b9_c9d198ed",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f9d500_26b3f68f",
       "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b86a0d0_74002305",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "I created a separate availableAggregations list for testing (like the availableColumns), I think that\u0027s better than doing a findIndex every test and having to account for -1 if an aggregation was removed.",
+      "parentUuid": "c0ff7f9d_2a60aa88",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9b33fb9_e016bf02",
         "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
         "patchSetId": 14
@@ -122,6 +218,24 @@
       "writtenOn": "2021-08-18T10:16:01Z",
       "side": 1,
       "message": "You should expect the current state before the reorder as well. To really show the expectation before and after the swap.",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e904756_98efefcd",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-18T11:57:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b33fb9_e016bf02",
       "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
