@@ -145,7 +145,6 @@ export abstract class Engine {
         };
 
     const rpc = TraceProcessorRpc.decode(rpcMsgEncoded);
-    this.loadingTracker.endLoading();
 
     if (rpc.fatalError !== undefined && rpc.fatalError.length > 0) {
       throw new Error(`${rpc.fatalError}`);
@@ -163,6 +162,7 @@ export abstract class Engine {
 
     switch (rpc.response) {
       case TPM.TPM_APPEND_TRACE_DATA:
+        this.loadingTracker.endLoading();
         const appendResult = assertExists(rpc.appendResult);
         const pendingPromise = assertExists(this.pendingParses.shift());
         if (appendResult.error && appendResult.error.length > 0) {
@@ -172,9 +172,11 @@ export abstract class Engine {
         }
         break;
       case TPM.TPM_FINALIZE_TRACE_DATA:
+        this.loadingTracker.endLoading();
         assertExists(this.pendingEOFs.shift()).resolve();
         break;
       case TPM.TPM_RESTORE_INITIAL_TABLES:
+        this.loadingTracker.endLoading();
         assertExists(this.pendingRestoreTables.shift()).resolve();
         break;
       case TPM.TPM_QUERY_STREAMING:
@@ -182,11 +184,13 @@ export abstract class Engine {
         const pendingQuery = assertExists(this.pendingQueries[0]);
         pendingQuery.appendResultBatch(qRes.rawQueryResult);
         if (pendingQuery.isComplete()) {
+          this.loadingTracker.endLoading();
           this.pendingQueries.shift();
         }
         break;
       case TPM.TPM_COMPUTE_METRIC:
         const metricRes = assertExists(rpc.metricResult) as ComputeMetricResult;
+        this.loadingTracker.endLoading();
         if (metricRes.error && metricRes.error.length > 0) {
           throw new QueryError(`ComputeMetric() error: ${metricRes.error}`);
         }
