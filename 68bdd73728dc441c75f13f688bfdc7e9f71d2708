@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "68bdd73728dc441c75f13f688bfdc7e9f71d2708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053a14be_59a7079f",
+        "filename": "ui/src/common/engine.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T17:25:43Z",
+      "side": 1,
+      "message": "given this is the only odd one out, can we set a boolean in the top, toggle it only here, and at the end do if (endLoading) loadingTracker.endloading()\n\nso we don\u0027t have to call on each case",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "68bdd73728dc441c75f13f688bfdc7e9f71d2708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
