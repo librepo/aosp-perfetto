@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47725a7a_e7c358da",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-18T10:26:29Z",
+      "side": 1,
+      "message": "These headers seem to be not quite pinned close enough?\n\nhttps://screenshot.googleplex.com/BNXByo3z3jgX8Sq\n\nYou can see a little bit of text, perhaps move it up a pixel or two? Or make it so there is no content underneath?",
+      "revId": "58fd5f3c87fec042636afd7491ace76fc67ca782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52f471f4_937eb0a5",
         "filename": "ui/src/frontend/pivot_table_editor.ts",
         "patchSetId": 15
