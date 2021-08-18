@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57972d1d_99ec088a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-18T20:00:22Z",
+      "side": 1,
+      "message": "ptal (I will rewrite the script Python in a follow up since the evidence shows cross platform bash is too hard, at the same time I\u0027ll add an option or something for whole directory vs. single file)",
+      "revId": "6082bb8018e8d61c94a9c57ff56b9aacaef341e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
