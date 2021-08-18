@@ -16,6 +16,115 @@
       "message": "ptal, thanks!",
       "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431d0ea1_c1aa4cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:17:31Z",
+      "side": 1,
+      "message": "I would have probably just done that in the build.js file given that it\u0027s more code for plumbing and cmdline parsing, but okay anyways. ",
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8db835f_fec7556f",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:17:31Z",
+      "side": 1,
+      "message": "some index file",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0495001_e9064503",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:17:31Z",
+      "side": 1,
+      "message": "if the file isn\u0027t checked in (which I think it\u0027s the case here, as it\u0027s run at build time), you don\u0027t really need the copyright header.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a336a7_02ca1206",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:17:31Z",
+      "side": 1,
+      "message": "do we need the chck-only logic? this is ran only at build time right? I guess this was for the git cl presuibmit case",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab95bb9_e9fb2ee1",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:17:31Z",
+      "side": 1,
+      "message": "than",
+      "range": {
+        "startLine": 310,
+        "startChar": 52,
+        "endLine": 310,
+        "endChar": 56
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
