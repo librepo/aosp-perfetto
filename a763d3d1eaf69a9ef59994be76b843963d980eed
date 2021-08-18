@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31b403c_59aac491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:23:01Z",
+      "side": 1,
+      "message": "very Nice. Although I guess you\u0027ll have to run ui_integration_tests --rebaseline",
+      "revId": "a763d3d1eaf69a9ef59994be76b843963d980eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baaf57db_c66ea2c4",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-18T15:23:01Z",
+      "side": 1,
+      "message": "missing \u0027,\u0027 at the end here?",
+      "revId": "a763d3d1eaf69a9ef59994be76b843963d980eed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
