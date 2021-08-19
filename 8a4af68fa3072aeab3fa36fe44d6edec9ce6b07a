@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbefc88e_46e95755",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-19T12:45:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17b7266b_b2484a80",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba0b09f_c871b3cc",
@@ -201,6 +219,24 @@
       "side": 1,
       "message": "I created a separate availableAggregations list for testing (like the availableColumns), I think that\u0027s better than doing a findIndex every test and having to account for -1 if an aggregation was removed.",
       "parentUuid": "c0ff7f9d_2a60aa88",
+      "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94609e15_49cde627",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-19T12:45:03Z",
+      "side": 1,
+      "message": "Yeah that looks good to probably better (though handling -1 is easy its just a test failure 😄 )",
+      "parentUuid": "9b86a0d0_74002305",
       "revId": "8a4af68fa3072aeab3fa36fe44d6edec9ce6b07a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

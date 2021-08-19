@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b05eeb6_7317ad7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-19T12:45:03Z",
+      "side": 1,
+      "message": "Hector PTAL I\u0027m good with this as is now.",
+      "revId": "7f37d9c244ff624fb4f1cd034428c68d1c842c54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

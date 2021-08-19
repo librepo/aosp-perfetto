@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b3e6e4_e902069d",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-19T12:45:03Z",
+      "side": 1,
+      "message": "Update with the bug number here once you file it if as we discussed we\u0027ll come back to figuring out why its visible on mine and not yours.",
+      "parentUuid": "47725a7a_e7c358da",
+      "revId": "58fd5f3c87fec042636afd7491ace76fc67ca782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52f471f4_937eb0a5",
         "filename": "ui/src/frontend/pivot_table_editor.ts",
         "patchSetId": 15
