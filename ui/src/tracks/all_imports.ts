@@ -12,17 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import './actual_frames';
 import './android_log';
-import './async_slices';
-import './chrome_slices';
+import './annotation_slices/annotation_slice_track';
+import './async_slices/async_slice_track';
 import './counter';
 import './cpu_freq';
 import './cpu_profile';
-import './cpu_slices';
-import './debug_slices';
-import './expected_frames';
+import './cpu_sched_slices/cpu_sched_slice_track';
+import './debug_slices/debug_slice_track';
+import './frame_timeline_slices/actual_frame_timeline_slice_track';
+import './frame_timeline_slices/expected_frame_timeline_slice_track';
 import './heap_profile';
-import './process_scheduling';
+import './process_scheduling/process_scheduling_overview_track';
 import './process_summary';
-import './thread_state';
+import './slice_track_common/generic_slice_track';
+import './thread_state/thread_state_track';

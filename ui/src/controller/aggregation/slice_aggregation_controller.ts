@@ -18,12 +18,12 @@ import {Area, Sorting} from '../../common/state';
 import {toNs} from '../../common/time';
 import {
   ASYNC_SLICE_TRACK_KIND,
-  Config as AsyncSliceConfig
+  AsyncSliceTrackConfig
 } from '../../tracks/async_slices/common';
 import {
-  Config as SliceConfig,
-  SLICE_TRACK_KIND
-} from '../../tracks/chrome_slices/common';
+  THREAD_SLICE_TRACK_KIND,
+  ThreadSliceTrackConfig
+} from '../../tracks/thread_slices/common';
 import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
@@ -37,11 +37,12 @@ export class SliceAggregationController extends AggregationController {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track !== undefined) {
-        if (track.kind === SLICE_TRACK_KIND) {
-          selectedTrackIds.push((track.config as SliceConfig).trackId);
+        if (track.kind === THREAD_SLICE_TRACK_KIND) {
+          selectedTrackIds.push(
+              (track.config as ThreadSliceTrackConfig).sqlTrackId);
         }
         if (track.kind === ASYNC_SLICE_TRACK_KIND) {
-          const config = track.config as AsyncSliceConfig;
+          const config = track.config as AsyncSliceTrackConfig;
           for (const id of config.trackIds) {
             selectedTrackIds.push(id);
           }

@@ -18,6 +18,7 @@ import {NUM, STR} from '../common/query_result';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {TimeSpan} from '../common/time';
 import {publishSearch, publishSearchResult} from '../frontend/publish';
+import {CPU_SCHED_SLICE_TRACK_KIND} from '../tracks/cpu_sched_slices/common';
 
 import {Controller} from './controller';
 import {App} from './globals';
@@ -213,7 +214,7 @@ export class SearchController extends Controller<'main'> {
     const cpuToTrackId = new Map();
     const engineTrackIdToTrackId = new Map();
     for (const track of Object.values(this.app.state.tracks)) {
-      if (track.kind === 'CpuSliceTrack') {
+      if (track.kind === CPU_SCHED_SLICE_TRACK_KIND) {
         cpuToTrackId.set((track.config as {cpu: number}).cpu, track.id);
         continue;
       }

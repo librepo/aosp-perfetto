@@ -34,7 +34,6 @@ import {
   publishSliceDetails,
   publishThreadStateDetails
 } from '../frontend/publish';
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
 
 import {parseArgs} from './args_parser';
 import {Controller} from './controller';
@@ -241,13 +240,15 @@ export class SelectionController extends Controller<'main'> {
     const trackIdQuery = `select track_id as trackId from slice
     where slice_id = ${sliceId}`;
     const result = await this.args.engine.queryV2(trackIdQuery);
-    const trackIdTp = result.firstRow({trackId: NUM}).trackId;
+    const trackIdTpStr = result.firstRow({trackId: NUM}).trackId;
+    const trackIdTp = Number(trackIdTpStr);
     // TODO(hjd): If we had a consistent mapping from TP track_id
     // UI track id for slice tracks this would be unnecessary.
     let trackId = '';
     for (const track of Object.values(globals.state.tracks)) {
-      if (track.kind === SLICE_TRACK_KIND &&
-          (track.config as {trackId: number}).trackId === Number(trackIdTp)) {
+      // TODO(primiano): I feel at very least here we should have compound types
+      // so we can avoid the cast (like we do for type Selection in state.ts).
+      if ((track.config as {sqlTrackId?: number}).sqlTrackId === trackIdTp) {
         trackId = track.id;
         break;
       }

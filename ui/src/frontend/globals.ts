@@ -20,6 +20,7 @@ import {
   ConversionJobName,
   ConversionJobStatus
 } from '../common/conversion_jobs';
+import {Engine} from '../common/engine';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, createEmptyState, State} from '../common/state';
@@ -199,6 +200,8 @@ class Globals {
     tsEnds: new Float64Array(0),
     count: new Uint8Array(0),
   };
+
+  engines = new Map<string, Engine>();
 
   initialize(dispatch: Dispatch) {
     this._dispatch = dispatch;
@@ -484,6 +487,7 @@ class Globals {
     this._frontendLocalState = undefined;
     this._rafScheduler = undefined;
     this._serviceWorkerController = undefined;
+    this.engines.clear();
 
     // TODO(hjd): Unify trackDataStore, queryResults, overviewStore, threads.
     this._trackDataStore = undefined;
