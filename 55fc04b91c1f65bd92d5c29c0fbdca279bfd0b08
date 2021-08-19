@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dba505_e101d15b",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-08-19T18:23:14Z",
+      "side": 1,
+      "message": "have you ever seen this in the wild? every device available to me reports \"aarch64\" here... did you only test on 32-bit arm and over-generalize?\n\n(in particular, compiler-rt believes that just the \"64\" strstr() is sufficient, so i\u0027d definitely like to know if this is real :-) )",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
