@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f14f526_5b966389",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T09:49:33Z",
+      "side": 1,
+      "message": "Back on this! Can this be landed (% few comments perf wise below)?",
+      "revId": "1ac0622e0500446151f33ef4c5ef23c3a2c2e82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbce0f7e_8eab0dd2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T09:49:33Z",
+      "side": 1,
+      "message": "hmm can we do this only if clock_id !\u003d unspecified.\nThese are really fastpaths and I really worry (perf wise) about doing a call to ClockTracker for every ftrace event, especially given in 99% of the cases (i.e. on all recent traces) it\u0027s going to be a no-op (but still the function call and return adds a cost)\n\nCan we do this like:\n\n1. Introduce an inline function in the anonymous namespace here like inline ResolveTraceTime(clock_id, timestamp) {\n  if (clock_id \u003d\u003d\u003d BOOT) return timestap;  // avoid useless calls for the common case\n   return clock tracker....\n}",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "1ac0622e0500446151f33ef4c5ef23c3a2c2e82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
