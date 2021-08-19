@@ -56,6 +56,30 @@
       },
       "revId": "5ac1b1133ed44dfca26e43f19f51832c1fb56893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68116e3b_ae525904",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-19T14:34:46Z",
+      "side": 1,
+      "message": "Discussed offline - because the timestamp goes into the sorter, returning zero is not an option. Let\u0027s keep it as is because it\u0027s likely the compiler will be able to optimize this pretty well;",
+      "parentUuid": "9295b15c_d8d6415b",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "5ac1b1133ed44dfca26e43f19f51832c1fb56893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
