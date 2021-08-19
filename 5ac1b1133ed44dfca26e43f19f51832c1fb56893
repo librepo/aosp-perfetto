@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "5ac1b1133ed44dfca26e43f19f51832c1fb56893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bb4285_1e682574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:25:16Z",
+      "side": 1,
+      "message": "LGTM with a final comment, thanks.",
+      "revId": "5ac1b1133ed44dfca26e43f19f51832c1fb56893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9295b15c_d8d6415b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:25:16Z",
+      "side": 1,
+      "message": "one quesiton: do we rally need the optional here. imho it adds extra instructions with little benefits.\nIn the unlikely case where a trace contains a ftrace clock that can\u0027t be solved I see two options here:\n\n1. use optional and \"skip\" the event\n2. insert with 0 timestamp\n\nNone of them is great, but 2 has striclty less instruction/boilerplate than 1, so maybe I\u0027d just return an int64 here and return 0 if ToTraceTime fails (because that\u0027s a slowpath not expected to be hit)",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "5ac1b1133ed44dfca26e43f19f51832c1fb56893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
