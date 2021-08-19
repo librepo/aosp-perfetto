@@ -22,6 +22,30 @@
       },
       "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31228dca_e9ed3cd9",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T18:57:28Z",
+      "side": 1,
+      "message": "So I can definitely repro this.\nThe data returned by uname() (the syscall) changes depending on the bitness of the calling process.\n\nGiven this simple source:\n```\n#include \u003cstdio.h\u003e\n#include \u003csys/utsname.h\u003e\n\nint main() {\n  struct utsname sysinfo{};\n  uname(\u0026sysinfo);\n  printf(\"%s\\n\", sysinfo.machine);\n}\n```\n\nOn the same device (my blueline running S) it prints:\n\"armv8l\" if you build it as a 32-bit arm executable (in this case I am using an armv7l toolchain)\n\"aarch64\" if you build it as a a 64-it arm executable\n(see https://paste.googleplex.com/5779480321720320)\n\nIn essence it seems to reflect the execution mode of the calling process, not the kernel.\n\nBack then my rationale was:\n\nif the current process is running in 32 bit mode (by looking sizeof(userspace pointer)) there are two options:\nA) We are running on an old 32-bit device running a 32-bit kernel (e.g. an armv7l)\nB) This is a Go device where the userspace is built and runs in 32-bit mode but the kernel runs in 64 bit mode.\n\nRemember that my goal was guessing what was the sizeof(void*) in the kernel code (because that affects some ftrace buffer memory layout)\n\nTo be completely honest I think that \"the kernel runs in 64 bit mode\" above is not guaranteed and is an adventurous assumption I made (i.e. on newer devices we always run 64-bit kernels if available).\n\nIn other words, I think that if you take a recent device, build a 32-bit kernel with an armv8l toolchain, and run the code above you end up in a state where: the kernel has 32 bit pointers and uname still prints \"armv8l\" (in which case my reasoning about \"armv8l implies that the size of a kernel pointer is 64-bit\" would be wrong).",
+      "parentUuid": "76dba505_e101d15b",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
