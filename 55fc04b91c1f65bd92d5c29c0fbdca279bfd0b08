@@ -46,6 +46,30 @@
       },
       "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ffd321_907f6402",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-19T19:02:58Z",
+      "side": 1,
+      "message": "We saw armv8l before https://b.corp.google.com/issues/171978070#comment4\n\nhttps://source.corp.google.com/android/external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d3076;bpv\u003d1;bpt\u003d0;rcl\u003dHEAD?q\u003dset_machine\u0026sq\u003dpackage:android$%20f:external%2Fperfetto\n\nI don\u0027t know if that is relevant.",
+      "parentUuid": "76dba505_e101d15b",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
