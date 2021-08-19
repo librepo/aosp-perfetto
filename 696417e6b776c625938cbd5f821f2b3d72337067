@@ -16,6 +16,144 @@
       "message": "Reviving this change again for a review - PTAL.",
       "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16ee715_204b42d2",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "v19 now",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f5fd0c_123497c7",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "v20.",
+      "range": {
+        "startLine": 69,
+        "startChar": 47,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ba5350_94267b99",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "Not having this forces a full in-memory pre-buffering of the trace which increases the likeliness of OOMs?",
+      "range": {
+        "startLine": 238,
+        "startChar": 39,
+        "endLine": 240,
+        "endChar": 28
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b31c21_f42a853c",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "I\u0027m not a native english speaker but this read a bit weird to me.\nHow about : \"We can determine that it\u0027s safe to extract events by observing TracingServiceEvent flush  and readbuffer events (details below).\" or smtg like that?",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a3799b_906bf123",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "Can this be a Flags / SortingFlags enum?\nI am not a huge fan of bool args, especially when converting an existing argument.it\u0027s too easy to accidentally have code around which passes 42 and gets magically turned into a \"true\".",
+      "range": {
+        "startLine": 87,
+        "startChar": 51,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937aa874_408ca662",
+        "filename": "src/trace_processor/trace_sorter.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T14:46:59Z",
+      "side": 1,
+      "message": "NotifyFlushEvent or someting similar (same below)? This sounds too much like a callback",
+      "range": {
+        "startLine": 161,
+        "startChar": 7,
+        "endLine": 161,
+        "endChar": 14
+      },
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
