@@ -94,6 +94,30 @@
       },
       "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0068a25_2d660dce",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-19T19:16:07Z",
+      "side": 1,
+      "message": "\u003e \u003e In essence it seems to reflect the execution mode of the calling process, not the kernel.\n\u003e \n\u003e yeah, i think that\u0027s what the personality check in compiler-rt is about:\n\u003e ```\n\u003e   // Uname may report misleading results if personality type\n\u003e   // is modified (e.g. under schroot) so check this as well.\n\u003e   struct utsname uname_info;\n\u003e   int pers \u003d personality(0xffffffffUL);\n\u003e   if (!(pers \u0026 PER_MASK) \u0026\u0026 internal_uname(\u0026uname_info) \u003d\u003d 0 \u0026\u0026\n\u003e       internal_strstr(uname_info.machine, \"64\"))\n\u003e ```\n\u003e \n\u003e \u003e in which case my reasoning about \"armv8l implies that the size of a kernel pointer is 64-bit\" would be wrong\n\u003e \n\u003e do you know what a 32-bit kernel running on the same hardware says? i\u0027d assume \"arvm8\" would be correct there too, no?\n\n\nGreat question. I have two plausible answers (I don\u0027t know what the real answer is):\n\nA) The kernel returns either armv7l or armv8l depending on which toolchain / -march flags) was used to build the kernel.\n\nB) the kernel returns always armv8l because does some CPU detection at runtime.\n\nI don\u0027t seem to be able to find uname() code in kernel sources :/ \n\n\u003e \n\u003e (the context is https://buganizer.corp.google.com/issues/195716186 where there\u0027s a similar problem to solve, and i was curious who else was relying on the strstr(uname.machine) trick...)\n\nYeah I figured.",
+      "parentUuid": "7b1c4302_65cba37f",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
