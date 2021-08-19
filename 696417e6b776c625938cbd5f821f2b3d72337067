@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3300f61f_8af3ccbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-19T14:13:13Z",
+      "side": 1,
+      "message": "Reviving this change again for a review - PTAL.",
+      "revId": "696417e6b776c625938cbd5f821f2b3d72337067",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
