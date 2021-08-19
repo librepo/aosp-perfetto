@@ -39,6 +39,30 @@
       },
       "revId": "1ac0622e0500446151f33ef4c5ef23c3a2c2e82e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c413c17_8b329219",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-19T14:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbce0f7e_8eab0dd2",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 11
+      },
+      "revId": "1ac0622e0500446151f33ef4c5ef23c3a2c2e82e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
