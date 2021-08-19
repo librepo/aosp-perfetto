@@ -70,6 +70,30 @@
       },
       "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1c4302_65cba37f",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2021-08-19T19:06:53Z",
+      "side": 1,
+      "message": "\u003e In essence it seems to reflect the execution mode of the calling process, not the kernel.\n\nyeah, i think that\u0027s what the personality check in compiler-rt is about:\n```\n  // Uname may report misleading results if personality type\n  // is modified (e.g. under schroot) so check this as well.\n  struct utsname uname_info;\n  int pers \u003d personality(0xffffffffUL);\n  if (!(pers \u0026 PER_MASK) \u0026\u0026 internal_uname(\u0026uname_info) \u003d\u003d 0 \u0026\u0026\n      internal_strstr(uname_info.machine, \"64\"))\n```\n\n\u003e in which case my reasoning about \"armv8l implies that the size of a kernel pointer is 64-bit\" would be wrong\n\ndo you know what a 32-bit kernel running on the same hardware says? i\u0027d assume \"arvm8\" would be correct there too, no?\n\n(the context is https://buganizer.corp.google.com/issues/195716186 where there\u0027s a similar problem to solve, and i was curious who else was relying on the strstr(uname.machine) trick...)",
+      "parentUuid": "24ffd321_907f6402",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 50
+      },
+      "revId": "55fc04b91c1f65bd92d5c29c0fbdca279bfd0b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
