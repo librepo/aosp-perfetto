@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f785f3b_056b41e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-20T16:44:52Z",
+      "side": 1,
+      "message": "Thanks for sending this over. I only have 2 small nits.",
+      "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff59eeb9_62d1cc14",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-20T16:44:52Z",
+      "side": 1,
+      "message": "Nit:\nCould the following be more consistent with other assignments in the codebase?:\n\n```\nconst component \u003d this.routes[route.page] || this.routes[DEFAULT_ROUTE];\n```\n\nI think `assertExists` is not necessary here because there already is one in the constructor on line 96.",
+      "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ab367d_f831549a",
+        "filename": "ui/src/frontend/trace_url_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-20T16:44:52Z",
+      "side": 1,
+      "message": "Nit \u0027dicarding\u0027 -\u003e \u0027discarding\u0027",
+      "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
