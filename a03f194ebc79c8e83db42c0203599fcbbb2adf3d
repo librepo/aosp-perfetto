@@ -16,6 +16,24 @@
       "message": "Overall makes sense. Two requests, on top of some small comments.\n\n1) Can we do some smoke testing across some trace corpus to check that it doesn\u0027t break thing.\n\n2) Also would be nice to have a way to cross-check here that we don\u0027t get out of orders because of this. I am pretty sure that some month from now somebody will file a bug with some trace that has some weirdness and we will start thinking \"hmm maybe it was this change\". It would be nice if there was a way  (even with some optional cmdline flag) to tell if our reasoning here works or we are messing up something by breaking sorting.",
       "revId": "a03f194ebc79c8e83db42c0203599fcbbb2adf3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f28d54_4ab162bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-20T14:52:24Z",
+      "side": 1,
+      "message": "1) I verified with a bunch of traces I\u0027ve accumulated in the S timeframe that this doesn\u0027t break. The main problem with doing a more complex analysis is that:\na) we need S+ traces since R traces don\u0027t have lifecycle events\nb) we cannot use most field/lab traces because they don\u0027t have write_into_file so will be sorted fully in memory.\n\nThe smoke testing I\u0027ve done seems to show no problems so I\u0027d be inclined to merge + try it out for real (in combination with response to 2)\n\n2) I\u0027ve added a new error stat which tracks whether any thing was pushed from the sorter out of order. This should make it easier to see if we\u0027ve broken anything because of this. We\u0027ll have some duplication with the other stats (slices out of order etc) but that\u0027s probably fine.",
+      "parentUuid": "da639078_b2405427",
+      "revId": "a03f194ebc79c8e83db42c0203599fcbbb2adf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
