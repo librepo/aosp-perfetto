@@ -16,6 +16,29 @@
       "message": "PTAL, I think this is the third compiler bug tickled by TrackEvent :D",
       "revId": "d212bf54262ce8c311819f733798a5b63dad7e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "633cdce9_be3b833e",
+        "filename": "include/perfetto/tracing/internal/track_event_macros.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-20T15:22:14Z",
+      "side": 1,
+      "message": "Its never a compiler bug 😄",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "d212bf54262ce8c311819f733798a5b63dad7e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
