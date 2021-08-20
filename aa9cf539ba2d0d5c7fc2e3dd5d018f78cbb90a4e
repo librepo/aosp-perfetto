@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed94a04_8532d684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-20T15:53:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the CI fails here. There seem to be small differences on every test. For example:\n\n1.https://storage.googleapis.com/perfetto-ci-artifacts/20210820142339--cls-1802349-16--ui-clang-x86_64-release/ui-test-artifacts/ui-routing_go_to_page_with_no_trace-diff.png\n\n2.https://storage.googleapis.com/perfetto-ci-artifacts/20210820142339--cls-1802349-16--ui-clang-x86_64-release/ui-test-artifacts/ui-routing_open_invalid_trace_from_another_page_-_graceful_error_dialog-diff.png",
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
