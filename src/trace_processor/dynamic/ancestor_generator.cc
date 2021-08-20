@@ -31,6 +31,8 @@ uint32_t GetConstraintColumnIndex(AncestorGenerator::Ancestor type,
       return context->storage->slice_table().GetColumnCount();
     case AncestorGenerator::Ancestor::kStackProfileCallsite:
       return context->storage->stack_profile_callsite_table().GetColumnCount();
+    case AncestorGenerator::Ancestor::kStack:
+      return context->storage->slice_table().GetColumnCount();
   }
   return 0;
 }
@@ -62,7 +64,8 @@ base::Optional<RowMap> BuildAncestorsRowMap(const T& table,
 }
 
 template <typename T>
-std::unique_ptr<Table> BuildAncestorsTable(const T& table,
+std::unique_ptr<Table> BuildAncestorsTable(int64_t start_id,
+                                           const T& table,
                                            typename T::Id starting_id) {
   // Build up all the parents row ids.
   auto ancestors = BuildAncestorsRowMap(table, starting_id);
@@ -70,10 +73,10 @@ std::unique_ptr<Table> BuildAncestorsTable(const T& table,
     return nullptr;
   }
   // Add a new column that includes the constraint.
-  std::unique_ptr<NullableVector<uint32_t>> child_ids(
-      new NullableVector<uint32_t>());
+  std::unique_ptr<NullableVector<int64_t>> child_ids(
+      new NullableVector<int64_t>());
   for (uint32_t i = 0; i < ancestors->size(); ++i)
-    child_ids->Append(starting_id.value);
+    child_ids->Append(start_id);
   return std::unique_ptr<Table>(
       new Table(table.Apply(std::move(*ancestors))
                     .ExtendWithColumn("start_id", std::move(child_ids),
@@ -107,16 +110,27 @@ std::unique_ptr<Table> AncestorGenerator::ComputeTable(
     return c.col_idx == column && c.op == FilterOp::kEq;
   });
   PERFETTO_DCHECK(it != cs.end());
+  auto start_id = it->value.AsLong();
 
-  auto start_id = static_cast<uint32_t>(it->value.AsLong());
   switch (type_) {
     case Ancestor::kSlice:
-      return BuildAncestorsTable(context_->storage->slice_table(),
-                                 SliceId(start_id));
+      return BuildAncestorsTable(start_id, context_->storage->slice_table(),
+                                 SliceId(static_cast<uint32_t>(start_id)));
     case Ancestor::kStackProfileCallsite:
       return BuildAncestorsTable(
-          context_->storage->stack_profile_callsite_table(),
-          CallsiteId(start_id));
+          start_id, context_->storage->stack_profile_callsite_table(),
+          CallsiteId(static_cast<uint32_t>(start_id)));
+    case Ancestor::kStack:
+      // Find the first slice id that has the stack id and find ancestors
+      // through slice id.
+      auto row = context_->storage->slice_table().stack_id().IndexOf(start_id);
+      if (!row) {
+        // Invalid stack id.
+        return nullptr;
+      }
+      auto sliceId = SliceId(context_->storage->slice_table().id()[*row].value);
+      return BuildAncestorsTable(start_id, context_->storage->slice_table(),
+                                 sliceId);
   }
   return nullptr;
 }
@@ -129,6 +143,9 @@ Table::Schema AncestorGenerator::CreateSchema() {
       break;
     case Ancestor::kStackProfileCallsite:
       final_schema = tables::StackProfileCallsiteTable::Schema();
+      break;
+    case Ancestor::kStack:
+      final_schema = tables::SliceTable::Schema();
       break;
   }
   final_schema.columns.push_back(Table::Schema::Column{
@@ -143,6 +160,8 @@ std::string AncestorGenerator::TableName() {
       return "ancestor_slice";
     case Ancestor::kStackProfileCallsite:
       return "experimental_ancestor_stack_profile_callsite";
+    case Ancestor::kStack:
+      return "ancestor_stack";
   }
   return "ancestor_unknown";
 }
