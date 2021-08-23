@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e791d07d_9ef7fa19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T16:33:03Z",
+      "side": 1,
+      "message": "Sorry was out Friday and all the meetings today. Will look through in more detail tomorrow. ",
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1efe9a11_ef60c5ee",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T16:33:03Z",
+      "side": 1,
+      "message": "nit: drop-location to match style of other names",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dac4372_1b30b3a2",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T16:33:03Z",
+      "side": 1,
+      "message": "nit: drop-location",
+      "range": {
+        "startLine": 670,
+        "startChar": 10,
+        "endLine": 670,
+        "endChar": 22
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a116455_e316697a",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T16:33:03Z",
+      "side": 1,
+      "message": "is this duplicated from the other .spinner?",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 8
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb76e8c_2b7b0bc6",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T16:33:03Z",
+      "side": 1,
+      "message": "nit: this all seems to have an extra indent",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 47
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
