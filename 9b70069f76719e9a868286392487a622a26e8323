@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c91f76_fca3d081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-23T23:42:57Z",
+      "side": 1,
+      "message": "Verified that this fixes b/197345544. PTAL.",
+      "revId": "9b70069f76719e9a868286392487a622a26e8323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
