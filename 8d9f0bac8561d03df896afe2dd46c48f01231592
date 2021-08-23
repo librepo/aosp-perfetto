@@ -22,6 +22,30 @@
       },
       "revId": "8d9f0bac8561d03df896afe2dd46c48f01231592",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8763c517_5b07c80c",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T12:47:48Z",
+      "side": 1,
+      "message": "It also causes a re-layout of the column so it jumps to the right and then jumps back when it disappears, if it was always there but hidden perhaps that wouldn\u0027t happen?",
+      "parentUuid": "b1088049_c0551f81",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "8d9f0bac8561d03df896afe2dd46c48f01231592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
