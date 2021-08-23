@@ -46,6 +46,30 @@
       },
       "revId": "8d9f0bac8561d03df896afe2dd46c48f01231592",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1358b9bf_90df89bc",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-23T12:57:31Z",
+      "side": 1,
+      "message": "How can we know which cell is active without comparing against the list of expanded rows?",
+      "parentUuid": "8763c517_5b07c80c",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "8d9f0bac8561d03df896afe2dd46c48f01231592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
