@@ -871,8 +871,12 @@ export const StateActions = {
       },
 
   setPivotTableRequest(
-      state: StateDraft, args: {pivotTableId: string, action: string}): void {
-    state.pivotTable[args.pivotTableId].requestedAction = args.action;
+      state: StateDraft,
+      args: {pivotTableId: string, action: string, attrs?: {}}): void {
+    state.pivotTable[args.pivotTableId].requestedAction = {
+      action: args.action,
+      attrs: args.attrs
+    };
   },
 
   setAvailablePivotTableColumns(
@@ -887,6 +891,18 @@ export const StateActions = {
   toggleQueryLoading(state: StateDraft, args: {pivotTableId: string}): void {
     state.pivotTable[args.pivotTableId].isLoadingQuery =
         !state.pivotTable[args.pivotTableId].isLoadingQuery;
+  },
+
+  toggleExpandQueryLoading(
+      state: StateDraft,
+      args: {pivotTableId: string, rowIndicies: number[]}): void {
+    if (state.pivotTable[args.pivotTableId].expandQueryRowIndicies ===
+        undefined) {
+      state.pivotTable[args.pivotTableId].expandQueryRowIndicies =
+          args.rowIndicies;
+    } else {
+      state.pivotTable[args.pivotTableId].expandQueryRowIndicies = undefined;
+    }
   },
 
   setSelectedPivotsAndAggregations(state: StateDraft, args: {
