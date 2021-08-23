@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1088049_c0551f81",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T12:41:49Z",
+      "side": 1,
+      "message": "Lets put this into a helper function.\n\nisEqual/arrayEqual(a, b) ? m() : null\n\nAlso a comment saying we add a Spinner element if this is an expandable column.\n\nCould we just put it on all pivot columns and hide it until its active? Or does that have some performance cost? Seems like doing that would be less then checking the whole array of expanded rows?",
+      "range": {
+        "startLine": 154,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 61
+      },
+      "revId": "8d9f0bac8561d03df896afe2dd46c48f01231592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
