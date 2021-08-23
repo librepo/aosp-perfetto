@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e274610_8deb1730",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T10:31:36Z",
+      "side": 1,
+      "message": "I\u0027ve just realized looking at the diff test why we can\u0027t just return slice (unless we want to change our algorithm).\n\nThis is because well this gives us one example of each stack_id, it doesn\u0027t give us all slices WITH that stack ID. \n\nSo either we need to call BuildAncestorsRowMap for EACH slice ID that matches. Or we need to collect all the stack_ids and then issue a query for ALL slices that matches.\n\nOR we can change the output of ANCESTOR_STACK(id) to just be a list of IDs, which then the user could join to slice to limit the scope. and then GROUP by id to remove duplicates in the controller for displaying name.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81168c45_2bdbbe3d",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T10:31:36Z",
+      "side": 1,
+      "message": "Why are we passing this? Is this because if child_ids isn\u0027t equal to the original sql will filter it out?\n\nLets call this `constraint_value` if that is the reason.\n\nOtherwise can you try just using |starting_id| and if that works we don\u0027t need it.",
+      "range": {
+        "startLine": 67,
+        "startChar": 43,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2c3008_ecfeb342",
+        "filename": "test/trace_processor/dynamic/index",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T10:31:36Z",
+      "side": 1,
+      "message": "I think maybe we should modify or more likely make a new one for stacks. \n\nThis is sort of testing the uninteresting case where there is only ever one stack to consider (because each event has a completely unique name).\n\nbut in reality a trace will have multiple stacks that share names.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
