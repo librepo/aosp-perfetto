@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5ba1c5_6d4c1346",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T10:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8db835f_fec7556f",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0495001_e9064503",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-18T15:17:31Z",
       "side": 1,
       "message": "if the file isn\u0027t checked in (which I think it\u0027s the case here, as it\u0027s run at build time), you don\u0027t really need the copyright header.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8979cf97_7d1122c6",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T10:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0495001_e9064503",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa11a328_e26596e9",
+        "filename": "tools/gen_ui_imports",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T10:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a336a7_02ca1206",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 7
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab95bb9_e9fb2ee1",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-08-18T15:17:31Z",
       "side": 1,
       "message": "than",
+      "range": {
+        "startLine": 310,
+        "startChar": 52,
+        "endLine": 310,
+        "endChar": 56
+      },
+      "revId": "0c57e4ad80b785ea1eb17c1daf7b4058ed533abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fb6303_ef925868",
+        "filename": "ui/build.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-23T10:13:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab95bb9_e9fb2ee1",
       "range": {
         "startLine": 310,
         "startChar": 52,
