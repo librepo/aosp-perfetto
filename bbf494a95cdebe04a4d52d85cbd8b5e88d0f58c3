@@ -151,6 +151,24 @@
       "parentUuid": "ae1ba31e_b61243be",
       "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be054d6e_26267176",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-23T12:33:43Z",
+      "side": 1,
+      "message": "Two separate bugs makes sense. With screenshots and details related to what would need to be adjusted to fix.",
+      "parentUuid": "2d79f67c_a599cb25",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
