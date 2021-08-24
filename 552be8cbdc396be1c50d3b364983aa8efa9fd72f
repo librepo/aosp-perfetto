@@ -70,6 +70,30 @@
       },
       "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6741376_400f8755",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-24T13:29:21Z",
+      "side": 1,
+      "message": "I looked into a little bit why that\u0027s the case, and it\u0027s probably because you can have multiple extensions of the same name in different scopes: \n\nhttps://developers.google.com/protocol-buffers/docs/reference/python-generated#:~:text\u003dmultiple%20extensions%20with%20the%20same%20name%20to%20be%20specified%20in%20different%20scopes\n\nSince they\u0027re using the word \"Scope\" instead of package, I think the name will also be more complicated if you have an extension defined inside a message:\n\n```\npackage bar;\nBMessage {\n  extends AMessage {\n    optional int64 some_field;\n  }\n}\n```\n\nNow the field name is probably \"bar.BMessage.some_field\", and I don\u0027t think we support these.",
+      "parentUuid": "e49653a1_09a2bc98",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
