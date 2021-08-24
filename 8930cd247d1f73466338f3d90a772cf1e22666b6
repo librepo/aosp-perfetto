@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f61c223_1a27e0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-24T12:51:05Z",
+      "side": 1,
+      "message": "Deferring to Hector on whether this is good to include in stable branch :)",
+      "revId": "8930cd247d1f73466338f3d90a772cf1e22666b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
