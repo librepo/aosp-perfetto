@@ -22,6 +22,30 @@
       },
       "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4887789e_e7b2beef",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-24T13:23:18Z",
+      "side": 1,
+      "message": "This is the proto descriptor of the extendee message right? The extension field could be in a different package? \n\nFor example:\n```\n// A.proto\npackage foo;\nAMessage { ... }\n\n// B.proto\npackage bar; \nextend foo.A {\n  optional int64 some_field \u003d 1;\n}\n```\n\nI assume the full name of some_field will be bar.some_field, not foo.some_field.\n\nThe package in the ProtoDescriptor below is foo, not bar. We don\u0027t keep track of bar.",
+      "parentUuid": "32587122_96a4c4db",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
