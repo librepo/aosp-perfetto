@@ -512,8 +512,10 @@ int TemplateReplace(
     out->insert(out->end(), start, raw_text.begin() + it->position(0));
 
     auto value_it = substitutions.find(it->str(1));
-    if (value_it == substitutions.end())
+    if (value_it == substitutions.end()) {
+      printf("Can't substitute '%s'\n", it->str(1).c_str());
       return 1;
+    }
 
     const auto& value = value_it->second;
     std::copy(value.begin(), value.end(), std::back_inserter(*out));
