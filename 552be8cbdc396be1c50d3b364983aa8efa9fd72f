@@ -118,6 +118,30 @@
       },
       "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "767e20aa_4aada2a9",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1320215
+      },
+      "writtenOn": "2021-08-24T14:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04bc3ccd_07738240",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
