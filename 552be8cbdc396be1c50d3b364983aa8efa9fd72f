@@ -94,6 +94,30 @@
       },
       "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bc3ccd_07738240",
+        "filename": "src/trace_processor/util/protozero_to_text.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-08-24T13:52:03Z",
+      "side": 1,
+      "message": "Ah I see. Makes sense. Can we add a TODO for this to make sure it\u0027s easily searchable when we inevitably forget about this down the line.",
+      "parentUuid": "a6741376_400f8755",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "552be8cbdc396be1c50d3b364983aa8efa9fd72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
