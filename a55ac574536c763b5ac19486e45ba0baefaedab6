@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e16572f_0501c47e",
+        "filename": "ui/src/frontend/router.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-24T10:25:05Z",
+      "side": 1,
+      "message": "the only reason for that assertExist is to keep the typescript compiler happy.\nAs you say, we do that in the ctor and there is no need to assert twice. but then the compiler cannot reason about it, so the assertExist make it non-ambiguous for the compiler.",
+      "parentUuid": "ff59eeb9_62d1cc14",
+      "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ab367d_f831549a",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-20T16:44:52Z",
       "side": 1,
       "message": "Nit \u0027dicarding\u0027 -\u003e \u0027discarding\u0027",
+      "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180e211f_c32b9e16",
+        "filename": "ui/src/frontend/trace_url_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-24T10:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ab367d_f831549a",
       "revId": "a55ac574536c763b5ac19486e45ba0baefaedab6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
