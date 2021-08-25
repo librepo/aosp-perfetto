@@ -244,6 +244,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e926c8e9_2bbc8ac3",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-25T13:45:25Z",
+      "side": 1,
+      "message": "\u003eI could try grouping these tests a bit, but I think they will start losing their modularity. \n\nIn my mind the modularity is at the outer describe() level not at the test() level. The test() is really a checkpoint which generates a snapshot at the end.\n \n\u003e they can be grouped into nested \u0027describe\u0027 clauses but this seems to complicate the code structure\n\nHow? (other than with one indentation level?)\n\n\u003e The advantage of grouping these tests does not seem to be a massive time saver, \n\nIsn\u0027t not just about saving time. It\u0027s about:\n- Actually taking screenshots in the intermediate states that really matter\n- Avoid unnecessary steps. Every step can increase the risk of flakes.\n\n\u003e Are we very preoccupied about how long these tests take?\n\nThat-s not the primary concern but also we shouldn\u0027t waste time needlessly when the doing otherwise is virtually free.",
+      "parentUuid": "46d8f1e9_68e9fdbb",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4295d0ca_ecfb01c6",
         "filename": "ui/src/test/ui_integrationtest.ts",
         "patchSetId": 16
