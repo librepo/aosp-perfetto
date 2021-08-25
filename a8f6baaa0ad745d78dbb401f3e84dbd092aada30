@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e1955f_41ce0fdd",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T15:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e274610_8deb1730",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81168c45_2bdbbe3d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e724d687_8e377e09",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T15:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81168c45_2bdbbe3d",
+      "range": {
+        "startLine": 67,
+        "startChar": 43,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d2c3008_ecfeb342",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-23T10:31:36Z",
       "side": 1,
       "message": "I think maybe we should modify or more likely make a new one for stacks. \n\nThis is sort of testing the uninteresting case where there is only ever one stack to consider (because each event has a completely unique name).\n\nbut in reality a trace will have multiple stacks that share names.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "a8f6baaa0ad745d78dbb401f3e84dbd092aada30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ab367e_f97f3d78",
+        "filename": "test/trace_processor/dynamic/index",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T15:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d2c3008_ecfeb342",
       "range": {
         "startLine": 10,
         "startChar": 0,
