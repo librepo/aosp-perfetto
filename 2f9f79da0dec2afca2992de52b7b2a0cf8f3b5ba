@@ -22,6 +22,30 @@
       },
       "revId": "2f9f79da0dec2afca2992de52b7b2a0cf8f3b5ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53066f89_8518d69f",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-08-25T15:00:49Z",
+      "side": 0,
+      "message": "Yes, that\u0027s right. Sadly diff gets pretty confused when everything reflows together with the terminating backslashes changing positions.",
+      "parentUuid": "81c3b768_15e71b86",
+      "range": {
+        "startLine": 456,
+        "startChar": 4,
+        "endLine": 456,
+        "endChar": 33
+      },
+      "revId": "2f9f79da0dec2afca2992de52b7b2a0cf8f3b5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
