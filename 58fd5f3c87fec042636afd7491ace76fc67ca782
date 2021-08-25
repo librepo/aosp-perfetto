@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b5ddbb_864a3312",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:59:59Z",
+      "side": 1,
+      "message": "https://buganizer.corp.google.com/issues/197738772",
+      "parentUuid": "6d4aff94_353465f1",
+      "revId": "58fd5f3c87fec042636afd7491ace76fc67ca782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f471f4_937eb0a5",
