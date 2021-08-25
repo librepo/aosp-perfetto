@@ -2,7 +2,8 @@ Unreleased:
   Tracing service and probes:
     *
   Trace Processor:
-    *
+    * Added "ancestor_stack" table function to lookup slice ancestors based on
+      their stack_id.
   UI:
     *
   SDK:
