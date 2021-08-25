@@ -864,8 +864,12 @@ export const StateActions = {
       },
 
   setPivotTableRequest(
-      state: StateDraft, args: {pivotTableId: string, action: string}): void {
-    state.pivotTable[args.pivotTableId].requestedAction = args.action;
+      state: StateDraft,
+      args: {pivotTableId: string, action: string, attrs?: {}}): void {
+    state.pivotTable[args.pivotTableId].requestedAction = {
+      action: args.action,
+      attrs: args.attrs
+    };
   },
 
   setAvailablePivotTableColumns(
