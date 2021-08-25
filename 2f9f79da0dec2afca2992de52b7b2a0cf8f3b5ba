@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c3b768_15e71b86",
+        "filename": "include/perfetto/tracing/track_event_legacy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-08-25T14:55:25Z",
+      "side": 0,
+      "message": "Not having this definition is the only change, right? I had to look through two versions manually because diff doesn\u0027t highlight any similarities, just want to make sure I haven\u0027t missed anything",
+      "range": {
+        "startLine": 456,
+        "startChar": 4,
+        "endLine": 456,
+        "endChar": 33
+      },
+      "revId": "2f9f79da0dec2afca2992de52b7b2a0cf8f3b5ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
