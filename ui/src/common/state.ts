@@ -289,8 +289,8 @@ export interface PivotTableState {
   name: string;
   selectedPivots: PivotAttrs[];
   selectedAggregations: AggregationAttrs[];
-  requestedAction?:
-      string;  // Unset after pivot table column request is handled.
+  requestedAction?:  // Unset after pivot table column request is handled.
+      {action: string, attrs?: {}};
   isLoadingQuery: boolean;
 }
 
