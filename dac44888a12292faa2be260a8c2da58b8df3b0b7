@@ -16,6 +16,24 @@
       "message": "This is what scroll_jank/touch_jank look like with templated metrics. Assuming that looks reasonable to you, I\u0027ll write some tests and move onto the metrics that used scroll_jank.sql.",
       "revId": "dac44888a12292faa2be260a8c2da58b8df3b0b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea17afd_a6f152f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "It doesn\u0027t look that bad to be honest. And the code duplication would be terrible to have to support if we didn\u0027t go this route.",
+      "parentUuid": "eaf98ed4_f9b42826",
+      "revId": "dac44888a12292faa2be260a8c2da58b8df3b0b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

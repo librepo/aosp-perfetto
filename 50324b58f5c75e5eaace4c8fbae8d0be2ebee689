@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb27ca1_31f3c530",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "refreshing",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b14c2dc_91186b6a",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "gestures",
+      "range": {
+        "startLine": 82,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e37690_bc819d26",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "gesture",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 83,
+        "endChar": 25
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9aa7b3_e843d464",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "I know the id is shared, but is this more readable as {{id_field}} ?\n\nThere is one spot where you name a view {{id_prefix}}_update, but would it be terrible if it was {id_field}}_update? Seems equally readable.",
+      "range": {
+        "startLine": 92,
+        "startChar": 49,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa1923f_9d82f15c",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "gesture here and rest of paragraph.",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16dd5f0_2de38aad",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "{{gesture_update}}",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa758a97_0742f9e8",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "gestures",
+      "range": {
+        "startLine": 233,
+        "startChar": 18,
+        "endLine": 233,
+        "endChar": 25
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74dd828_0c77549b",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "maybe_scroll_end -\u003e maybe_gesture_end",
+      "range": {
+        "startLine": 245,
+        "startChar": 25,
+        "endLine": 245,
+        "endChar": 41
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b966e42_2ff26ab8",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "Rename these as well.",
+      "range": {
+        "startLine": 249,
+        "startChar": 15,
+        "endLine": 249,
+        "endChar": 34
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4724bdf_96a26f05",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "gesture_dur",
+      "range": {
+        "startLine": 302,
+        "startChar": 19,
+        "endLine": 302,
+        "endChar": 29
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e198277d_7829f726",
+        "filename": "src/trace_processor/metrics/chrome/scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "optional nit: I sort of like the order \n\ngesture_start\ngesture_update\ngesture_end",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc0486f_15c921d0",
+        "filename": "src/trace_processor/metrics/metrics.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-25T13:39:21Z",
+      "side": 1,
+      "message": "Is this intended? If it is should probably use PERFETTO_LOG, PERFETTO_DLOG, or PERFETTO_ELOG?",
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
