@@ -29,7 +29,6 @@ declare var global: {__BROWSER__: puppeteer.Browser;};
 const browser = assertExists(global.__BROWSER__);
 const expectedScreenshotPath = path.join('test', 'data', 'ui-screenshots');
 
-
 async function getPage(): Promise<puppeteer.Page> {
   const pages = (await browser.pages());
   expect(pages.length).toBe(1);
@@ -42,7 +41,7 @@ beforeAll(async () => {
   jest.setTimeout(60000);
   const page = await getPage();
   await page.setViewport({width: 1920, height: 1080});
-  await page.goto('http://localhost:10000/#!/?testing=1');
+  await page.goto('http://localhost:10000/?testing=1');
 });
 
 // After each test (regardless of nesting) capture a screenshot named after the
@@ -102,22 +101,6 @@ describe('android_trace_30s', () => {
   });
 });
 
-describe('navigation', () => {
-  beforeAll(async () => {
-    const page = await getPage();
-    // go to blank page, to allow page reloading when only the fragment changes
-    await page.goto('about:blank');
-  });
-
-  test('trace_from_url', async () => {
-    const page = await getPage();
-    await page.goto(
-        'http://localhost:10000/#!/?testing=1&url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
-    await waitForPerfettoIdle(page);
-  });
-});
-
-
 describe('chrome_rendering_desktop', () => {
   test('load', async () => {
     const page = await getPage();
@@ -146,6 +129,174 @@ describe('chrome_rendering_desktop', () => {
     await waitForPerfettoIdle(page);
     await page.focus('canvas');
     await page.keyboard.type('f');  // Zoom to selection
+    await waitForPerfettoIdle(page);
+  });
+});
+
+describe('routing', () => {
+  beforeAll(async () => {
+    // load two traces to have them in cache and then access them by trace id
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/?url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
+    await waitForPerfettoIdle(page);
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/?url=http://localhost:10000/test/data/chrome_memory_snapshot.pftrace');
+    await waitForPerfettoIdle(page);
+  });
+
+  beforeEach(async () => {
+    const page = await getPage();
+    // go to blank page, to have a clean slate for the router
+    await page.goto('about:blank');
+  });
+
+  test('go to page with no trace', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1#!/record');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace from blank page', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace from landing page', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1#!/record');
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open two traces', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=00000000-0000-0000-e13c-bd7db4ff646f');
+    await waitForPerfettoIdle(page);
+
+    // click on the 'Continue' button in the interstitial
+    await page.click('[id="trace_id_open"]');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace and go back', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1#!/record');
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goBack();
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace and go back to landing page', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1');
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goBack();
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open two traces and go back', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=00000000-0000-0000-e13c-bd7db4ff646f');
+    await waitForPerfettoIdle(page);
+    await page.click('[id="trace_id_open"]');
+    await waitForPerfettoIdle(page);
+    await page.goBack();
+    await waitForPerfettoIdle(page);
+    await page.click('[id="trace_id_open"]');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open invalid trace from blank page', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=invalid');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open invalid trace from another page', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/?testing=1');
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=invalid');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open valid trace and refresh', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.reload();
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open valid trace navigate back and forward', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000?testing=1/#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goto('http://localhost:10000/?testing=1#!/info');
+    await page.goto('http://localhost:10000/?testing=1#!/metrics');
+    await page.goBack();
+    await page.goBack();
+    await waitForPerfettoIdle(page);  // wait for trace to load
+    await page.goBack();
+    await page.goForward();
+    await waitForPerfettoIdle(page);  // wait for trace to load
+    await page.goForward();
+    await page.goForward();
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open two traces, go to metrics, go back twice', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=76c25a80-25dd-1eb7-2246-d7b3c7a10f91');
+    await waitForPerfettoIdle(page);
+    await page.goto(
+        'http://localhost:10000/?testing=1#!/viewer?trace_id=00000000-0000-0000-e13c-bd7db4ff646f');
+    await waitForPerfettoIdle(page);
+    await page.goto('http://localhost:10000/?testing=1/#!/metrics');
+    await page.goBack();
+    await page.goBack();
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace from url', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1/#!/viewer?url=https://storage.googleapis.com/perfetto-ui-data/d2d6cb30-44db-447d-acc9-5e6f46928cc0');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace from permalink starting from the blank page', async () => {
+    const page = await getPage();
+    await page.goto(
+        'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
+    await waitForPerfettoIdle(page);
+  });
+
+  test('open trace from permalink', async () => {
+    const page = await getPage();
+    await page.goto('http://localhost:10000/#!/?testing=1');
+    await page.goto(
+        'http://localhost:10000/?testing=1/#!/?url=http://localhost:10000/test/data/chrome_scroll_without_vsync.pftrace');
     await waitForPerfettoIdle(page);
   });
 });
