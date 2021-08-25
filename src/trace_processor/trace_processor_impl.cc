@@ -654,7 +654,6 @@ void SetupMetrics(TraceProcessor* tp,
   const std::vector<std::string> sanitized_extension_paths =
       SanitizeMetricMountPaths(extension_paths);
   std::vector<std::string> skip_prefixes;
-  skip_prefixes.reserve(sanitized_extension_paths.size());
   for (const auto& path : sanitized_extension_paths) {
     skip_prefixes.push_back(kMetricProtoRoot + path);
   }
@@ -787,6 +786,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       new AncestorGenerator(AncestorGenerator::Ancestor::kSlice, &context_)));
   RegisterDynamicTable(std::unique_ptr<AncestorGenerator>(new AncestorGenerator(
       AncestorGenerator::Ancestor::kStackProfileCallsite, &context_)));
+  RegisterDynamicTable(std::unique_ptr<AncestorGenerator>(
+      new AncestorGenerator(AncestorGenerator::Ancestor::kStack, &context_)));
   RegisterDynamicTable(std::unique_ptr<DescendantSliceGenerator>(
       new DescendantSliceGenerator(&context_)));
   RegisterDynamicTable(

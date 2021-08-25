@@ -110,12 +110,19 @@ class PivotTableHeader implements m.ClassComponent<PivotTableHeaderAttrs> {
   }
 }
 
+function isArrayEqual(a: number[], b: number[]) {
+  if (a.length !== b.length) {
+    return false;
+  }
+  return a.every((element, i) => element === b[i]);
+}
+
 class ExpandableCell implements m.ClassComponent<ExpandableCellAttrs> {
   view(vnode: m.Vnode<ExpandableCellAttrs>) {
     const {pivotTableId, row, column, rowIndices} = vnode.attrs;
     const pivotTable = globals.state.pivotTable[pivotTableId];
     const expandIcon = row.isExpanded ? 'expand_less' : 'expand_more';
-    const spinnerVsibility = row.isLoadingQuery ? 'visible' : 'hidden';
+
     return m(
         'td',
         m('i.material-icons',
@@ -151,7 +158,10 @@ class ExpandableCell implements m.ClassComponent<ExpandableCellAttrs> {
         row.row[column.name],
         ' ',
         // Adds a loading spinner while querying the expanded column.
-        m('div.spinner', {style: {visibility: spinnerVsibility}}));
+        (pivotTable.expandQueryRowIndicies &&
+                 isArrayEqual(pivotTable.expandQueryRowIndicies, rowIndices) ?
+             m('div.spinner') :
+             null));
   }
 }
 

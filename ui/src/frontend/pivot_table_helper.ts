@@ -262,11 +262,11 @@ export class PivotTableHelper {
     if (!e.dataTransfer.types.includes(getDataTransferType(isPivot))) {
       return;
     }
-    (e.target as HTMLTableDataCellElement).classList.add('drop-location');
+    (e.target as HTMLTableDataCellElement).classList.add('dropLocation');
   }
 
   removeHighlightFromDropLocation(e: DragEvent) {
-    (e.target as HTMLTableDataCellElement).classList.remove('drop-location');
+    (e.target as HTMLTableDataCellElement).classList.remove('dropLocation');
   }
 
   // Gets column index in availableColumns based on its attributes.

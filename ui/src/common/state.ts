@@ -94,18 +94,10 @@ export interface TraceFileSource {
 
 export interface TraceArrayBufferSource {
   type: 'ARRAY_BUFFER';
-  buffer: ArrayBuffer;
   title: string;
   url?: string;
   fileName?: string;
-
-  // |uuid| is set only when loading from the cache via ?trace_id=123. When set,
-  // this matches global.state.traceUuid, with the exception of the following
-  // time window: When a trace T1 is loaded and the user loads another trace T2,
-  // this |uuid| will be == T2, but the globals.state.traceUuid will be
-  // temporarily == T1 until T2 has been loaded (consistently to what happens
-  // with all other state fields).
-  uuid?: string;
+  buffer: ArrayBuffer;
 }
 
 export interface TraceUrlSource {
@@ -292,12 +284,14 @@ export interface PivotTableState {
   requestedAction?:  // Unset after pivot table column request is handled.
       {action: string, attrs?: {}};
   isLoadingQuery: boolean;
+  expandQueryRowIndicies?: number[];
 }
 
 export interface State {
   // tslint:disable-next-line:no-any
   [key: string]: any;
   version: number;
+  route?: string;
   nextId: number;
   nextNoteId: number;
   nextAreaId: number;

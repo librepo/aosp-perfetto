@@ -51,7 +51,6 @@ export interface RowAttrs {
   rows?:
       RowAttrs[];  // Contains the expanded rows, set after the row is expanded.
   whereFilter?: string;  // Where filter that joins the row with its parent.
-  isLoadingQuery: boolean;
 }
 
 export interface PivotTableQueryResponse {

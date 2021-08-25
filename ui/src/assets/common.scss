@@ -216,7 +216,7 @@ button.close {
     &.pivot-table{
       thead, i {
         cursor: pointer;
-        td.drop-location {
+        td.dropLocation {
           background-color: hsla(210, 38%, 95%, 1);
         }
       }
@@ -669,7 +669,7 @@ button.query-ctrl {
         width: 300px;
         font-size: 17px;
         cursor: pointer;
-        &.drop-location {
+        &.dropLocation {
           background-color: hsla(0, 0%, 85%, 1);
         }
       }
@@ -730,18 +730,18 @@ button.query-ctrl {
 }
 
 .spinner {
-  display: inline-block;
-  vertical-align: middle;
-  box-sizing: border-box;
-  width: 18px;
-  height: 18px;
-  margin-left: 10px;
-  border-radius: 50%;
-  border: 2px solid #408ee0;
-  border-color: #408ee0 transparent #408ee0 transparent;
-  animation: spinner 1.25s linear infinite;
-  @keyframes spinner {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
+    display: inline-block;
+    vertical-align: middle;
+    box-sizing: border-box;
+      width: 18px;
+      height: 18px;
+      margin-left: 10px;
+      border-radius: 50%;
+      border: 2px solid #408ee0;
+      border-color: #408ee0 transparent #408ee0 transparent;
+      animation: spinner 1.25s linear infinite;
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 }

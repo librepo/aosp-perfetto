@@ -62,13 +62,7 @@ function getPivotTableQueryResponseRows(
   const expandableColumn = getExpandableColumn(pivotTableId, columns);
   const newRows: RowAttrs[] = [];
   for (const row of rows) {
-    newRows.push({
-      row,
-      isExpanded: false,
-      expandableColumn,
-      rows: undefined,
-      isLoadingQuery: false
-    });
+    newRows.push({row, isExpanded: false, expandableColumn, rows: undefined});
   }
   return newRows;
 }
@@ -195,23 +189,29 @@ export class PivotTableController extends Controller<'main'> {
         const expandQuery = this.pivotTableQueryGenerator.generateQuery(
             pivots, pivotTable.selectedAggregations, whereFilters);
 
-        expandRow.isLoadingQuery = true;
-
+        globals.dispatch(Actions.toggleExpandQueryLoading({
+          pivotTableId: this.pivotTableId,
+          rowIndicies: expandAttrs.rowIndices
+        }));
         runQuery(this.pivotTableId, expandQuery, this.engine).then(resp => {
           // Query resulting from query generator should always be valid.
           if (resp.error) {
             throw Error(`Pivot table expand query ${
                 expandQuery} resulted in SQL error: ${resp.error}`);
           }
-          console.log(`Expand query ${expandQuery} took ${resp.durationMs} ms`);
 
+          console.log(`Expand query ${expandQuery} took ${resp.durationMs} ms`);
           expandRow.rows = getPivotTableQueryResponseRows(
               this.pivotTableId, resp.rows, resp.columns);
           expandRow.isExpanded = true;
           expandRow.whereFilter = whereFilter;
-          expandRow.isLoadingQuery = false;
-
           this.queryResp!.durationMs += resp.durationMs;
+          publishQueryResult({id: this.pivotTableId, data: this.queryResp});
+
+          globals.dispatch(Actions.toggleExpandQueryLoading({
+            pivotTableId: this.pivotTableId,
+            rowIndicies: expandAttrs.rowIndices
+          }));
         });
         break;
 
@@ -230,6 +230,7 @@ export class PivotTableController extends Controller<'main'> {
                 this.queryResp, unexpandAttrs.rowIndices);
 
         unexpandRow.isExpanded = false;
+        publishQueryResult({id: this.pivotTableId, data: this.queryResp});
         break;
 
       case 'QUERY':

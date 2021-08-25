@@ -31,7 +31,6 @@ import {
   openFileWithLegacyTraceViewer,
 } from './legacy_trace_viewer';
 import {showModal} from './modal';
-import {Router} from './router';
 import {isDownloadable, isShareable} from './trace_attrs';
 import {
   convertToJson,
@@ -521,32 +520,32 @@ function openInOldUIWithSizeCheck(trace: Blob) {
 
 function navigateRecord(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/record');
+  globals.dispatch(Actions.navigate({route: '/record'}));
 }
 
 function navigateAnalyze(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/query');
+  globals.dispatch(Actions.navigate({route: '/query'}));
 }
 
 function navigateFlags(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/flags');
+  globals.dispatch(Actions.navigate({route: '/flags'}));
 }
 
 function navigateMetrics(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/metrics');
+  globals.dispatch(Actions.navigate({route: '/metrics'}));
 }
 
 function navigateInfo(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/info');
+  globals.dispatch(Actions.navigate({route: '/info'}));
 }
 
 function navigateViewer(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/viewer');
+  globals.dispatch(Actions.navigate({route: '/viewer'}));
 }
 
 function shareTrace(e: Event) {
