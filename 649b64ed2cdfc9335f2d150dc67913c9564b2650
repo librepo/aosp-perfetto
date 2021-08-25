@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aea0da2_49cd04a6",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1efe9a11_ef60c5ee",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dac4372_1b30b3a2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-23T16:33:03Z",
       "side": 1,
       "message": "nit: drop-location",
+      "range": {
+        "startLine": 670,
+        "startChar": 10,
+        "endLine": 670,
+        "endChar": 22
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6170b1_cf115168",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dac4372_1b30b3a2",
       "range": {
         "startLine": 670,
         "startChar": 10,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfd4a3cf_5760681c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:58:21Z",
+      "side": 1,
+      "message": "Yeah basically, I changed the color to make it more noticeable. Also, the other one was nested in another class.",
+      "parentUuid": "2a116455_e316697a",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 8
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbb76e8c_2b7b0bc6",
         "filename": "ui/src/assets/common.scss",
         "patchSetId": 18
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-23T16:33:03Z",
       "side": 1,
       "message": "nit: this all seems to have an extra indent",
+      "range": {
+        "startLine": 734,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 47
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ddb9e2_f1a9d00b",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb76e8c_2b7b0bc6",
       "range": {
         "startLine": 734,
         "startChar": 0,

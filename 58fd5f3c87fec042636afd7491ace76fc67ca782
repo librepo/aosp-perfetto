@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d4aff94_353465f1",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-25T14:58:21Z",
+      "side": 1,
+      "message": "Bug number: 197738772",
+      "parentUuid": "81b3e6e4_e902069d",
+      "revId": "58fd5f3c87fec042636afd7491ace76fc67ca782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52f471f4_937eb0a5",
         "filename": "ui/src/frontend/pivot_table_editor.ts",
         "patchSetId": 15
