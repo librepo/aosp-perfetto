@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc02731c_40d657cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "1.linux\n\n2.Oh, I forgot about `?testing\u003d1`.",
+      "parentUuid": "8250199e_fd0e519e",
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ab506a_30d2e27a",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-08-24T14:31:19Z",
       "side": 1,
       "message": "note: I think Hector recently update the archive, you might need to reset to origin/master, re-baseline and re-run tools/add...",
+      "range": {
+        "startLine": 238,
+        "startChar": 9,
+        "endLine": 238,
+        "endChar": 73
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f323715_e246363a",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 16
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ab506a_30d2e27a",
       "range": {
         "startLine": 238,
         "startChar": 9,
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c71d9f_1f754fdf",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "I\u0027ll switch the logic back `location.href` -\u003e `location.search`.",
+      "parentUuid": "76b58c84_e907e21e",
+      "range": {
+        "startLine": 156,
+        "startChar": 43,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d428c718_e0a3d1ac",
@@ -95,6 +161,30 @@
       "writtenOn": "2021-08-24T14:31:19Z",
       "side": 1,
       "message": "keep these shorter as they become file names. IMHO \u0027open two traces\u0027 is fine\n\nSame elsewhere below",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 50
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec5863e_9a3a6922",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d428c718_e0a3d1ac",
       "range": {
         "startLine": 176,
         "startChar": 8,
@@ -130,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46d8f1e9_68e9fdbb",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "1.Thanks, I\u0027ll remove the first `page.goto(\u0027http://localhost:10000\u0027)` as I realised it\u0027s redundant here.\n\n2.Re:\n\n```\nInstead I\u0027d do something like:\n\ntest(\u0027landing page\u0027) Open first trace from landing page (take a screenshot)\ntest(\u0027another trace\u0027): pass the second trace_uuid\ntest(\u0027go_back\u0027): press backwards\ni.e. make the tests incremental (and hence depend on each other) so you get a screenshot for each intermediate state rather than repeating everything from scratch.\n```\n\nI could try grouping these tests a bit, but I think they will start losing their modularity. If someone would come along and write a test between some of these, then the original condition won\u0027t hold(true, they can be grouped into nested \u0027describe\u0027 clauses but this seems to complicate the code structure).\n\nThe advantage of grouping these tests does not seem to be a massive time saver, because some of the tests can\u0027t be easily grouped(for instance where I load several pages and go back and forth).\n\nAre we very preoccupied about how long these tests take? If we are, then I could investigate more into reducing the time they take. Otherwise, it seems like we could lose more than we gain.",
+      "parentUuid": "b7635331_88fc8c2f",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4295d0ca_ecfb01c6",
         "filename": "ui/src/test/ui_integrationtest.ts",
         "patchSetId": 16
@@ -141,6 +255,30 @@
       "writtenOn": "2021-08-24T14:31:19Z",
       "side": 1,
       "message": "what does this do?",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "aa9cf539ba2d0d5c7fc2e3dd5d018f78cbb90a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b5f8ec_6aac4c60",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-25T13:25:45Z",
+      "side": 1,
+      "message": "It\u0027s this button: https://screenshot.googleplex.com/4qP9wBDiq5mZqjd. I\u0027ll add a comment.",
+      "parentUuid": "4295d0ca_ecfb01c6",
       "range": {
         "startLine": 185,
         "startChar": 4,
