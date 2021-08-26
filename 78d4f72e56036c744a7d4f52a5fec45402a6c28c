@@ -16,6 +16,24 @@
       "message": "Thanks.\n\nTime to write a test",
       "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d717a90b_f36ddc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T12:12:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9388a667_a1ea5180",
+      "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

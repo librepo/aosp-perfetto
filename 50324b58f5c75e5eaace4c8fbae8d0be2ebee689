@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6092df6b_b8f0d832",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T12:12:18Z",
+      "side": 1,
+      "message": "I tend to write my metrics on the assumption that all but the last two tables are internal details. \n\nI.E. the view with the name of the file scroll_jank and the proto output scroll_jank_output are the only things I consider \"visible\" Keeps me sane at night even if nothing in SQL promises that (I suppose I could drop their views if I made the output a table). So if I need a previous table I would split it into a different RUN_METRIC.",
+      "parentUuid": "7d446a75_39ad2a11",
+      "range": {
+        "startLine": 92,
+        "startChar": 49,
+        "endLine": 92,
+        "endChar": 65
+      },
+      "revId": "50324b58f5c75e5eaace4c8fbae8d0be2ebee689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fa1923f_9d82f15c",
