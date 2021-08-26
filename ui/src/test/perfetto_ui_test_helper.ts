@@ -19,6 +19,9 @@ import * as path from 'path';
 import * as pixelmatch from 'pixelmatch';
 import * as puppeteer from 'puppeteer';
 
+import {globals} from '../frontend/globals';
+import {taskTracker} from '../frontend/task_tracker';
+
 // These constants have been hand selected by comparing the diffs of screenshots
 // between Linux on Mac. Unfortunately font-rendering is platform-specific.
 // Even though we force the same antialiasing and hinting settings, some minimal
@@ -44,11 +47,14 @@ export async function waitForPerfettoIdle(
     const isShowingMsg = !!(await page.$('.omnibox.message-mode'));
     const isShowingAnim = !!(await page.$('.progress.progress-anim'));
     const hasPendingRedraws =
-        await (
-            await page.evaluateHandle('globals.rafScheduler.hasPendingRedraws'))
-            .jsonValue<number>();
+        await (await page.evaluateHandle(
+                   () => globals.rafScheduler.hasPendingRedraws))
+            .jsonValue<boolean>();
+    const hasPendingTask =
+        await (await page.evaluateHandle(taskTracker.hasPendingTasks))
+            .jsonValue<boolean>();
 
-    if (isShowingAnim || isShowingMsg || hasPendingRedraws) {
+    if (isShowingAnim || isShowingMsg || hasPendingRedraws || hasPendingTask) {
       consecutiveIdleTicks = 0;
       continue;
     }
