@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23501e0a_435b052e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T11:57:42Z",
+      "side": 1,
+      "message": "Hmm I like that the UI doesn\u0027t jump around, but if you use the UI at version 10 versus version 12, the scrolling is a LOT more janky, perhaps having all these hidden objects isn\u0027t working very well?\n\nThis seems to be the only substantiation change beside rebasing, would be a bit disappointed if the hidden spinners are the case.\n\nAre they animating when hidden? If so perhaps we should really be disabling the animations while its hidden. Do we need to set something like https://drafts.csswg.org/css-animations/#animation-play-state ?\n\nCan you confirm it looks janky to you? and if you go back to doing a div or null it stops being janky? I.E. its just the hidden fields we add and not some performance regression in the rebase\u0027d CL?",
+      "revId": "4a6c932b49ee26792f60e180e4637812dfe8c2ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

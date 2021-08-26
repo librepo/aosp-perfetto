@@ -187,6 +187,24 @@
       "parentUuid": "be054d6e_26267176",
       "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b084626e_48a9a81f",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T11:57:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5568a48a_4b2b50fa",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
