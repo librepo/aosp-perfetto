@@ -123,6 +123,30 @@
       },
       "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a278c3_9b5163cc",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T15:29:58Z",
+      "side": 1,
+      "message": "Can you add a `TODO(b/182160743): Refactor or remove this table.` here in the code?\n\nWait is that the right bug? That is the \"Create a metric for websites that implement their own scrolling.\" bug, not a TouchMove one.",
+      "parentUuid": "178fd610_a6df3c8b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

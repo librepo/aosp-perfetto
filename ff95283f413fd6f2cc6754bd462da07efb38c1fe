@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e475af9_0f70ead2",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T15:29:58Z",
+      "side": 1,
+      "message": "gesture",
+      "range": {
+        "startLine": 232,
+        "startChar": 70,
+        "endLine": 232,
+        "endChar": 76
+      },
+      "revId": "ff95283f413fd6f2cc6754bd462da07efb38c1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ef462c_808fb26c",
+        "filename": "test/trace_processor/chrome/scroll_jank_general_validation.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-08-26T15:29:58Z",
+      "side": 1,
+      "message": "Should we do a touch_jank_general_validation.sql on a tiktok trace?\n\nI know you made the synth one which is great, since its nice and small but it might not really look like real traces which means it won\u0027t catch weird edge cases when we change metric definitions (or other people change trace processor)\n\nWould be good to check in a tiktok or google maps trace that we test and we could just do the same general validation of total count and things that we do here to ensure the metric is stable.\n\nThe validating one or two is fine to leave in the synth one.",
+      "revId": "ff95283f413fd6f2cc6754bd462da07efb38c1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
