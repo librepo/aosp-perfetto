@@ -289,6 +289,7 @@ def enable_libunwindstack(module):
     module.static_libs.add('libbase')
     module.static_libs.add('liblzma')
     module.static_libs.add('libdexfile_support')
+    module.runtime_libs.add('libdexfile') # libdexfile_support dependency
 
 
 def enable_libunwind(module):
