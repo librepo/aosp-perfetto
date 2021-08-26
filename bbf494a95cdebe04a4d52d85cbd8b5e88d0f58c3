@@ -169,6 +169,24 @@
       "parentUuid": "2d79f67c_a599cb25",
       "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5568a48a_4b2b50fa",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-08-26T09:23:33Z",
+      "side": 1,
+      "message": "https://buganizer.corp.google.com/issues/197827535",
+      "parentUuid": "be054d6e_26267176",
+      "revId": "bbf494a95cdebe04a4d52d85cbd8b5e88d0f58c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
