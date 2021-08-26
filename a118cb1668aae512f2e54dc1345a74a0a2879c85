@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "a118cb1668aae512f2e54dc1345a74a0a2879c85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db5777a_c1f3fa2a",
+        "filename": "src/trace_processor/importers/proto/metadata_module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-26T18:07:07Z",
+      "side": 1,
+      "message": "tbh given how rare that packet is, repeating the lookup wasn\u0027t terrible.\nBUt given you have done this there is no reason for going back.\nalthough mark it as const or zero initialize it",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 40
+      },
+      "revId": "a118cb1668aae512f2e54dc1345a74a0a2879c85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
