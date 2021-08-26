@@ -30,11 +30,16 @@ class TraceProcessorContext;
 // Implements the following dynamic tables:
 // * ancestor_slice
 // * experimental_ancestor_stack_profile_callsite
+// * ancestor_stack_slice
 //
 // See docs/analysis/trace-processor for usage.
 class AncestorGenerator : public DbSqliteTable::DynamicTableGenerator {
  public:
-  enum class Ancestor { kSlice = 1, kStackProfileCallsite = 2 };
+  enum class Ancestor {
+    kSlice = 1,
+    kStackProfileCallsite = 2,
+    kStackSlice = 3
+  };
 
   AncestorGenerator(Ancestor type, TraceProcessorContext* context);
 
