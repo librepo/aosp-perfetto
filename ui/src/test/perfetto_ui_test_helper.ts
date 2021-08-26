@@ -18,6 +18,7 @@ import * as libpng from 'node-libpng';
 import * as path from 'path';
 import * as pixelmatch from 'pixelmatch';
 import * as puppeteer from 'puppeteer';
+import {taskTracker} from '../frontend/task_tracker';
 
 // These constants have been hand selected by comparing the diffs of screenshots
 // between Linux on Mac. Unfortunately font-rendering is platform-specific.
@@ -46,9 +47,12 @@ export async function waitForPerfettoIdle(
     const hasPendingRedraws =
         await (
             await page.evaluateHandle('globals.rafScheduler.hasPendingRedraws'))
-            .jsonValue<number>();
+            .jsonValue<boolean>();
+    const hasPendingTask =
+        await (await page.evaluateHandle(taskTracker.hasPendingTasks))
+            .jsonValue<boolean>();
 
-    if (isShowingAnim || isShowingMsg || hasPendingRedraws) {
+    if (isShowingAnim || isShowingMsg || hasPendingRedraws || hasPendingTask) {
       consecutiveIdleTicks = 0;
       continue;
     }
