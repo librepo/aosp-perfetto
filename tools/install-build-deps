@@ -234,8 +234,8 @@ BUILD_DEPS_HOST = [
     # Example traces for regression tests.
     Dependency(
         'test/data.zip',
-        'https://storage.googleapis.com/perfetto/test-data-20210823-102422.zip',
-        '341d545f30ed04a75412662daae0e12adb31247419969e1953b6da99f1314d26',
+        'https://storage.googleapis.com/perfetto/test-data-20210826-150400.zip',
+        'bf9c865c4737d99dabd85bfab65f2b161ccc1c7982e99f466a4834a40bd6c4bf',
         'all', 'all',
     ),
 
