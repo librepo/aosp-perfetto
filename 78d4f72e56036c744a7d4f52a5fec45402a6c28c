@@ -34,6 +34,29 @@
       "parentUuid": "9388a667_a1ea5180",
       "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de82ce9a_d09f6a07",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-08-26T12:14:22Z",
+      "side": 1,
+      "message": "In terms of artifacts used outside this file, we also have this one.\n\nIt\u0027s not even used inside this file...",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
