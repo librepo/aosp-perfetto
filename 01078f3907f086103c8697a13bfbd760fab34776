@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e89688_cc083b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-08-27T20:48:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "01078f3907f086103c8697a13bfbd760fab34776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff092b4_7d246d0a",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-08-27T20:48:25Z",
+      "side": 1,
+      "message": "typo: crashes",
+      "range": {
+        "startLine": 3,
+        "startChar": 38,
+        "endLine": 3,
+        "endChar": 45
+      },
+      "revId": "01078f3907f086103c8697a13bfbd760fab34776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
