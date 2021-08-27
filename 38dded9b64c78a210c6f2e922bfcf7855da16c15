@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db350c2d_ce17ba48",
+        "filename": "ui/src/base/remote.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-08-27T08:40:14Z",
+      "side": 0,
+      "message": "this was an extremely clever piece of TS, probably the most clever I have seen.\nIt has solved many problems allowing us to do lot of things transparently.\nAt the same time, I am not that sad about seeing this going away 😊",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "38dded9b64c78a210c6f2e922bfcf7855da16c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
