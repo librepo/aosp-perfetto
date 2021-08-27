@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838e7c50_75fa15a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2021-08-27T21:26:50Z",
+      "side": 1,
+      "message": "Hello Mikhail,\n\nCould you please take a look? (it took me a while to realize not all owners were shown by default)\n\nThanks!",
+      "revId": "536ca0600fb503ad850b642c23b766a3b0bf3f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
