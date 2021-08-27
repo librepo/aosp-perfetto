@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af997b1e_e8c5551f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1278673
+      },
+      "writtenOn": "2021-08-27T18:25:56Z",
+      "side": 1,
+      "message": "Adding better reviewer, I only know about the chrome related code.",
+      "revId": "fa6d0412e07d88fa6e3f1138fd4646148af0ada2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
