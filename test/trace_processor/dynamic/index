@@ -7,7 +7,10 @@ relationship_tables.textproto ancestor_slice.sql ancestor_slice.out
 relationship_tables.textproto descendant_slice.sql descendant_slice.out
 
 # Ancestor stack slice table.
-ancestor_stack_slice.textproto ancestor_stack_slice.sql ancestor_stack_slice.out
+slice_stacks.textproto ancestor_stack_slice.sql ancestor_stack_slice.out
+
+# Descendant stack slice table.
+slice_stacks.textproto descendant_stack_slice.sql descendant_stack_slice.out
 
 # Connected/Following/Perceeding flow table.
 connected_flow_data.json connected_flow.sql connected_flow.out
