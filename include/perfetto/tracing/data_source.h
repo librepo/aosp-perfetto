@@ -536,11 +536,7 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 #define PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(...)              \
   template <>                                                         \
   PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_;               \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT PERFETTO_THREAD_LOCAL                     \
-      perfetto::internal::DataSourceThreadLocalState*                 \
-          perfetto::DataSource<__VA_ARGS__>::tls_state_
+      perfetto::DataSource<__VA_ARGS__>::static_state_
 
 // MSVC has a bug where explicit template member specialization declarations
 // can't have thread_local as the storage class specifier. The generated code
@@ -563,10 +559,6 @@ PERFETTO_THREAD_LOCAL internal::DataSourceThreadLocalState*
 #define PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(...)               \
   template <>                                                         \
   PERFETTO_COMPONENT_EXPORT perfetto::internal::DataSourceStaticState \
-      perfetto::DataSource<__VA_ARGS__>::static_state_{};             \
-  template <>                                                         \
-  PERFETTO_COMPONENT_EXPORT PERFETTO_TEMPLATE_THREAD_LOCAL            \
-      perfetto::internal::DataSourceThreadLocalState*                 \
-          perfetto::DataSource<__VA_ARGS__>::tls_state_ = nullptr
+      perfetto::DataSource<__VA_ARGS__>::static_state_ {}
 
 #endif  // INCLUDE_PERFETTO_TRACING_DATA_SOURCE_H_
