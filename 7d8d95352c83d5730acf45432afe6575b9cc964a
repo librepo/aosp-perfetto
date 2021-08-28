@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ab0170_ef62cfcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-08-28T21:47:37Z",
+      "side": 1,
+      "message": "Another fun adventure with dllexport and templates :P I thought I should write this down while I still have all the pieces to the puzzle cached in my head. PTAL :)",
+      "revId": "7d8d95352c83d5730acf45432afe6575b9cc964a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
