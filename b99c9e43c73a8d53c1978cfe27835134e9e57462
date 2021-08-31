@@ -34,6 +34,24 @@
       "parentUuid": "4f864be3_890d3ba6",
       "revId": "b99c9e43c73a8d53c1978cfe27835134e9e57462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e42bd9_0673513d",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-08-31T12:39:16Z",
+      "side": 0,
+      "message": "Thanks! Was able to verify that this change works.",
+      "parentUuid": "93bcea4a_5d58bb06",
+      "revId": "b99c9e43c73a8d53c1978cfe27835134e9e57462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
