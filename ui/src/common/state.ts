@@ -106,6 +106,9 @@ export interface TraceArrayBufferSource {
   // temporarily == T1 until T2 has been loaded (consistently to what happens
   // with all other state fields).
   uuid?: string;
+  // |localOnly| indicates whether the trace can be shared and stored in the
+  // browser cache
+  localOnly?: boolean;
 }
 
 export interface TraceUrlSource {
