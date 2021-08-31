@@ -106,6 +106,9 @@ export interface TraceArrayBufferSource {
   // temporarily == T1 until T2 has been loaded (consistently to what happens
   // with all other state fields).
   uuid?: string;
+  // |reshareable| indicates whether the trace can shared and stored in the
+  // browser cache
+  reshareable?: boolean;
 }
 
 export interface TraceUrlSource {
