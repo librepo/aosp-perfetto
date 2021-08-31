@@ -16,6 +16,24 @@
       "message": "I\u0027ve somewhat tested this E2E by hacking the code to trigger parts of the new logic but that\u0027s not a proper test.\n\nOtherwise, I don\u0027t know how to trigger a `message` event on `localhost`. I could test this E2E when it gets to `autopush`.",
       "revId": "b99c9e43c73a8d53c1978cfe27835134e9e57462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bcea4a_5d58bb06",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-31T12:29:59Z",
+      "side": 0,
+      "message": "sent you a message about this over chat",
+      "parentUuid": "4f864be3_890d3ba6",
+      "revId": "b99c9e43c73a8d53c1978cfe27835134e9e57462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
