@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "d8b2636a54a8b126fe5bcea23d6e8541d957fe2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c25dbaa_04240b4e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-08-31T12:26:02Z",
+      "side": 1,
+      "message": "nit: If |localOnly| is true then the trace should not be shared or stored in the browser cache.\n\nAt the moment it sounds a bit like the opposite.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 18
+      },
+      "revId": "d8b2636a54a8b126fe5bcea23d6e8541d957fe2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
