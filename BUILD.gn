@@ -299,3 +299,15 @@ if (build_with_chromium) {
     deps = [ "src/tracing/test:test_support" ]
   }
 }
+
+executable("demo_srv") {
+  deps = [
+    ":libperfetto_client_experimental",
+    "gn:default_deps",
+    "protos/perfetto/trace:zero",
+    "src/base",
+    "src/base:unix_socket",
+  ]
+  configs -= [ "//gn/standalone:extra_warnings" ]
+  sources = [ "src/demo_srv.cc" ]
+}
