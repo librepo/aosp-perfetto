@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa94c6d_8d54eaea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-08-31T16:36:39Z",
+      "side": 1,
+      "message": "Thanks for doing this. Does this line need to be removed as well to avoid runtime assertions?\nhttps://github.com/google/perfetto/blob/dd6f2bc226b22086345c7da0ae62bbc3c3ff850a/src/tracing/tracing.cc#L46\n",
+      "revId": "01078f3907f086103c8697a13bfbd760fab34776",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff092b4_7d246d0a",
