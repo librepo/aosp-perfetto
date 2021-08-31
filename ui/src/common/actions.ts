@@ -80,6 +80,7 @@ export interface PostedTrace {
   fileName?: string;
   url?: string;
   uuid?: string;
+  reshareable?: boolean;
 }
 
 function clearTraceState(state: StateDraft) {

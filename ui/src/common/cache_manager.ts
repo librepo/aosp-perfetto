@@ -26,7 +26,8 @@ const TRACE_CACHE_SIZE = 10;
 
 export async function cacheTrace(
     traceSource: TraceSource, traceUuid: string): Promise<boolean> {
-  let trace, title = '', fileName = '', url = '', contentLength = 0;
+  let trace, title = '', fileName = '', url = '', contentLength = 0,
+             reshareable;
   switch (traceSource.type) {
     case 'ARRAY_BUFFER':
       trace = traceSource.buffer;
@@ -34,6 +35,7 @@ export async function cacheTrace(
       fileName = traceSource.fileName || '';
       url = traceSource.url || '';
       contentLength = traceSource.buffer.byteLength;
+      reshareable = traceSource.reshareable || true;
       break;
     case 'FILE':
       trace = await traceSource.file.arrayBuffer();
@@ -49,6 +51,7 @@ export async function cacheTrace(
     ['x-trace-title', title],
     ['x-trace-url', url],
     ['x-trace-filename', fileName],
+    ['x-trace-reshareable', `${reshareable}`],
     ['content-type', 'application/octet-stream'],
     ['content-length', `${contentLength}`],
     [
@@ -72,6 +75,7 @@ export async function tryGetTrace(traceUuid: string):
       `/_${TRACE_CACHE_NAME}/${traceUuid}`, {cacheName: TRACE_CACHE_NAME});
 
   if (!response) return undefined;
+
   return {
     type: 'ARRAY_BUFFER',
     buffer: await response.arrayBuffer(),
@@ -79,6 +83,7 @@ export async function tryGetTrace(traceUuid: string):
     fileName: response.headers.get('x-trace-filename') || undefined,
     url: response.headers.get('x-trace-url') || undefined,
     uuid: traceUuid,
+    reshareable: Boolean(response.headers.get('x-trace-is-local-only'))
   };
 }
 
