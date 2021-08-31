@@ -19,8 +19,11 @@ export function isShareable() {
 }
 
 export function isDownloadable() {
-  if (globals.frontendLocalState.localOnlyMode) return false;
   const engine = Object.values(globals.state.engines)[0];
+  if (engine && engine.source.type === 'ARRAY_BUFFER' &&
+      engine.source.reshareable !== undefined) {
+    return engine.source.reshareable;
+  }
   if (engine && engine.source.type === 'HTTP_RPC') return false;
   return true;
 }
