@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bfc72df_22f729d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:20:41Z",
+      "side": 1,
+      "message": "+lalitm for final look over.",
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a49fbc5_99c1dc5b",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:20:41Z",
+      "side": 1,
+      "message": "Lets leave a function comment explaining that starting_id will be used to look up through the id field of the table, and constraint_value will be used to construct the hidden column needed by SQL.",
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620ad0f9_3a57835a",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:20:41Z",
+      "side": 1,
+      "message": "nit: add a comment since its confusing passing start_id twice: /* constraint_id \u003d */",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd32d93e_943c4e5f",
+        "filename": "test/trace_processor/dynamic/ancestor_stack_slice.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:20:41Z",
+      "side": 1,
+      "message": "Can we do this without exposing the exact id, which is an implementation detail. Perhaps\n\nANCESTOR_STACK_SLICE((SELECT stack_id FROM slice WHERE name \u003d \"\" LIMIT 1))\n\n?",
+      "range": {
+        "startLine": 1,
+        "startChar": 42,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eacf548_ef56c5e9",
+        "filename": "test/trace_processor/dynamic/ancestor_stack_slice.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:20:41Z",
+      "side": 1,
+      "message": "id is an implementation detail, we should probably use ts instead since we control it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
