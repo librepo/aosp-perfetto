@@ -16,6 +16,362 @@
       "message": "Ready for review Hector.",
       "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da993ff7_c1240d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8edb85_f0c757c3",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: I think this is the same as:\n  \n\n  return pivotCols.map(getSqlPivotAlias);",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c970579_453d32fe",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: I think this is the same as:\n  \n  return aggregations.map(getSqlAggregationAlias);",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d527bbc2_0f68360b",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: you could inline the map here",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b766ddf_2945086a",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "Is this the same as pivotCols from above?",
+      "range": {
+        "startLine": 112,
+        "startChar": 13,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d113df02_3933d368",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: the backticks strings are multiline e.g.\n\n  aggCols.push(`foo\n    bar\n    baz`);\n\nso that might be cleaner but up to you",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 50
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b009fd8_2b93cb34",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think you need the format string here, could it be:\n\n  aggQuery +\u003d this.generateJoinQuery(pivots, aggregations, whereFilters);\n  \ninstead?",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9ef1bb_15ce0f49",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "you could maybe inline aggregations.map(getSqlAggregationAlias); here",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3863abd_9ea173be",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "What is the return type of this one? :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 68,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59635149_d0fc1838",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "What is the return type of this one? :)",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481cd495_681a5ca8",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "It would be nice if we could avoid this cast, happy to message over chat if you have questions",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 156,
+        "endChar": 68
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04757d6_3a680a37",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "It would be nice if we could avoid this cast, happy to message over chat if you have questions",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2bcd782_c939ae17",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: missing newline",
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbef1d4_8ff8e899",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: since you have the else statement instead of:\n\n  if (!foo) {\n    baz();\n  } else {\n    bar();\n  }\n  \nyou could have:\n\n  if (foo) {\n    bar();\n  } else {\n    baz();\n  }\n  \nand then it\u0027s one less condition for people to flip in in their heads while reading.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edfc7214_6e70f290",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need the div here",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 14
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da17166f_a6755e8d",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-01T10:19:21Z",
+      "side": 1,
+      "message": "nit: could this be a class?",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 49
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
