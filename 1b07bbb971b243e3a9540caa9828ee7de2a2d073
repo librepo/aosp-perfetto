@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c78bd6_bd1d4d17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-01T11:52:46Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "1b07bbb971b243e3a9540caa9828ee7de2a2d073",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530d92b9_51e3e013",
+        "filename": "tools/write_version_header.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-01T11:52:46Z",
+      "side": 1,
+      "message": "nit: update this comment",
+      "range": {
+        "startLine": 106,
+        "startChar": 38,
+        "endLine": 106,
+        "endChar": 55
+      },
+      "revId": "1b07bbb971b243e3a9540caa9828ee7de2a2d073",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
