@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8430b3bf_26331ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:24:34Z",
+      "side": 1,
+      "message": "Oh also can you add documentation about this operator here: https://perfetto.dev/docs/analysis/trace-processor#operator-tables",
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a49fbc5_99c1dc5b",
         "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
         "patchSetId": 10
