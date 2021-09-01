@@ -39,6 +39,30 @@
       },
       "revId": "f03bba563ce745406c388fa3e54f4785502bcb09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1cae625_1f641d08",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-01T11:55:52Z",
+      "side": 1,
+      "message": "I think it\u0027s worth keeping that still. I can imagine that we will want to use base::PeriodicTask in the future in places where we still want to use a non-suspend aware clock (i.e. if we were migrating a data source we have today and wanted to preserve the behaviour).",
+      "parentUuid": "09c9ed4c_53157a42",
+      "range": {
+        "startLine": 1109,
+        "startChar": 21,
+        "endLine": 1109,
+        "endChar": 44
+      },
+      "revId": "f03bba563ce745406c388fa3e54f4785502bcb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
