@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "f03bba563ce745406c388fa3e54f4785502bcb09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c9ed4c_53157a42",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-01T10:08:16Z",
+      "side": 1,
+      "message": "can we ditch this use_suspend_aware_timer variable and remove the branches that depend on this (I thik there is only one, in periodic_task.cc).\nI am not a fan of having to reason about some code and then go \"oh this is an if(true)\" really.\n\nIf something goes wrong we can revert this CL.\n\nSince you are there, in the \"if (timer_fd_) {\" add a comment explaining that will only work for android and linux.",
+      "range": {
+        "startLine": 1109,
+        "startChar": 21,
+        "endLine": 1109,
+        "endChar": 44
+      },
+      "revId": "f03bba563ce745406c388fa3e54f4785502bcb09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
