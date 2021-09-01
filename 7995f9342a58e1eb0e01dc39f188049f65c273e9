@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f5d7dd_9a133b4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-01T15:28:20Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "2a812f7f_5aee01fa",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "7995f9342a58e1eb0e01dc39f188049f65c273e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5972c320_8f59c4f8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-01T15:25:07Z",
       "side": 1,
       "message": "nit: maybe mention the bug number here (b/197203390)",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "7995f9342a58e1eb0e01dc39f188049f65c273e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e770b36_5b2e431f",
+        "filename": "test/trace_processor/track_event/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-01T15:28:20Z",
+      "side": 1,
+      "message": "Yeah good point, added a link",
+      "parentUuid": "5972c320_8f59c4f8",
       "range": {
         "startLine": 45,
         "startChar": 32,
