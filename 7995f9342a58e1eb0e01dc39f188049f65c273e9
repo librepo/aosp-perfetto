@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a812f7f_5aee01fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-01T15:25:07Z",
+      "side": 1,
+      "message": "the CL number is missing here I think 😊",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "7995f9342a58e1eb0e01dc39f188049f65c273e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5972c320_8f59c4f8",
+        "filename": "test/trace_processor/track_event/index",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-01T15:25:07Z",
+      "side": 1,
+      "message": "nit: maybe mention the bug number here (b/197203390)",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "7995f9342a58e1eb0e01dc39f188049f65c273e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
