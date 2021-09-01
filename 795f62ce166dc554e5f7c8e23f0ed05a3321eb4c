@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229770e2_36f39525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:29:10Z",
+      "side": 1,
+      "message": "Also add docs to https://perfetto.dev/docs/analysis/trace-processor#operator-tables",
+      "revId": "795f62ce166dc554e5f7c8e23f0ed05a3321eb4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13712c12_dc496071",
+        "filename": "src/trace_processor/dynamic/descendant_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:29:10Z",
+      "side": 1,
+      "message": "This file is not branched from the old implementation, so it should use 2021, if this is branched its fine to keep this 2020, but perhaps we should ensure git realized this was a file rename?",
+      "revId": "795f62ce166dc554e5f7c8e23f0ed05a3321eb4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35179dbf_6f37d2b9",
+        "filename": "test/trace_processor/dynamic/descendant_stack_slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:29:10Z",
+      "side": 1,
+      "message": "Same comment here, lets use ts instead of id.",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "795f62ce166dc554e5f7c8e23f0ed05a3321eb4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b53560_abefbc74",
+        "filename": "test/trace_processor/dynamic/descendant_stack_slice.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-01T14:29:10Z",
+      "side": 1,
+      "message": "Lets select the id by something we control rather then the hash which could change if the hashing function changes.",
+      "range": {
+        "startLine": 1,
+        "startChar": 44,
+        "endLine": 1,
+        "endChar": 59
+      },
+      "revId": "795f62ce166dc554e5f7c8e23f0ed05a3321eb4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
