@@ -66,62 +66,50 @@ void StrAppend(std::string* out, const T& first, strings... values) {
   StrAppendInternal(out, values...);
 }
 
-void ConvertProtoTypeToFieldAndValueString(const FieldDescriptor& fd,
-                                           const protozero::Field& field,
-                                           const std::string& separator,
-                                           const std::string& indent,
-                                           const DescriptorPool& pool,
-                                           std::string* out) {
+// Output field values where the JSON and Prototext representations are the
+// same.
+void AppendSimpleFieldValue(const FieldDescriptor& fd,
+                            const protozero::Field& field,
+                            const DescriptorPool& pool,
+                            std::string* out) {
   using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
   switch (fd.type()) {
     case FieldDescriptorProto::TYPE_INT32:
     case FieldDescriptorProto::TYPE_SFIXED32:
     case FieldDescriptorProto::TYPE_FIXED32:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_int32()));
+      StrAppend(out, std::to_string(field.as_int32()));
       return;
     case FieldDescriptorProto::TYPE_SINT32:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_sint32()));
+      StrAppend(out, std::to_string(field.as_sint32()));
       return;
     case FieldDescriptorProto::TYPE_INT64:
     case FieldDescriptorProto::TYPE_SFIXED64:
     case FieldDescriptorProto::TYPE_FIXED64:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_int64()));
+      StrAppend(out, std::to_string(field.as_int64()));
       return;
     case FieldDescriptorProto::TYPE_SINT64:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_sint64()));
+      StrAppend(out, std::to_string(field.as_sint64()));
       return;
     case FieldDescriptorProto::TYPE_UINT32:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_uint32()));
+      StrAppend(out, std::to_string(field.as_uint32()));
       return;
     case FieldDescriptorProto::TYPE_UINT64:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_uint64()));
-      return;
-    case FieldDescriptorProto::TYPE_BOOL:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                field.as_bool() ? "true" : "false");
+      StrAppend(out, std::to_string(field.as_uint64()));
       return;
     case FieldDescriptorProto::TYPE_DOUBLE:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_double()));
+      StrAppend(out, std::to_string(field.as_double()));
       return;
     case FieldDescriptorProto::TYPE_FLOAT:
-      StrAppend(out, separator, indent, fd.name(), ": ",
-                std::to_string(field.as_float()));
+      StrAppend(out, std::to_string(field.as_float()));
       return;
     case FieldDescriptorProto::TYPE_STRING: {
       auto s = base::QuoteAndEscapeControlCodes(field.as_std_string());
-      StrAppend(out, separator, indent, fd.name(), ": ", s);
+      StrAppend(out, s);
       return;
     }
     case FieldDescriptorProto::TYPE_BYTES: {
       std::string value = BytesToHexEncodedString(field.as_std_string());
-      StrAppend(out, separator, indent, fd.name(), ": \"", value, "\"");
+      StrAppend(out, "\"", value, "\"");
       return;
     }
     case FieldDescriptorProto::TYPE_ENUM: {
@@ -132,14 +120,14 @@ void ConvertProtoTypeToFieldAndValueString(const FieldDescriptor& fd,
           pool.descriptors()[*opt_enum_descriptor_idx].FindEnumString(
               field.as_int32());
       PERFETTO_DCHECK(opt_enum_string);
-      StrAppend(out, separator, indent, fd.name(), ": ", *opt_enum_string);
+      StrAppend(out, *opt_enum_string);
       return;
     }
     default: {
       PERFETTO_FATAL(
-          "Tried to write value of type field %s (in proto type "
-          "%s) which has type enum %d",
-          fd.name().c_str(), fd.resolved_type_name().c_str(), fd.type());
+          "Field type %d %s (for field %s) is not handled in "
+          "AppendSimpleFieldValue.",
+          fd.type(), fd.resolved_type_name().c_str(), fd.name().c_str());
     }
   }
 }
@@ -183,26 +171,35 @@ void ProtozeroToTextInternal(const std::string& type,
   bool include_new_lines = new_lines_mode == kIncludeNewLines;
 
   protozero::ProtoDecoder decoder(protobytes.data, protobytes.size);
+  int fields_printed = 0;
   for (auto field = decoder.ReadField(); field.valid();
        field = decoder.ReadField()) {
+    // Print the field separator.
+    if (fields_printed > 0) {
+      if (include_new_lines) {
+        StrAppend(output, "\n", *indents);
+      } else {
+        StrAppend(output, " ");
+      }
+    }
+
     auto opt_field_descriptor = proto_descriptor.FindFieldByTag(field.id());
     if (!opt_field_descriptor) {
-      StrAppend(
-          output, output->empty() ? "" : "\n", *indents,
-          "# Ignoring unknown field with id: ", std::to_string(field.id()));
+      StrAppend(output, "# Ignoring unknown field with id: ",
+                std::to_string(field.id()));
       continue;
     }
-    const auto& field_descriptor = *opt_field_descriptor;
 
-    if (field_descriptor.type() ==
-        protos::pbzero::FieldDescriptorProto::TYPE_MESSAGE) {
+    const auto& field_descriptor = *opt_field_descriptor;
+    StrAppend(output, FormattedFieldDescriptorName(field_descriptor), ": ");
+
+    using FieldDescriptorProto = protos::pbzero::FieldDescriptorProto;
+    if (field_descriptor.type() == FieldDescriptorProto::TYPE_MESSAGE) {
       if (include_new_lines) {
-        StrAppend(output, output->empty() ? "" : "\n", *indents,
-                  FormattedFieldDescriptorName(field_descriptor), ": {");
         IncreaseIndents(indents);
+        StrAppend(output, "{\n", *indents);
       } else {
-        StrAppend(output, output->empty() ? "" : " ",
-                  FormattedFieldDescriptorName(field_descriptor), ": {");
+        StrAppend(output, "{ ", *indents);
       }
       ProtozeroToTextInternal(field_descriptor.resolved_type_name(),
                               field.as_bytes(), new_lines_mode, pool, indents,
@@ -213,12 +210,12 @@ void ProtozeroToTextInternal(const std::string& type,
       } else {
         StrAppend(output, " }");
       }
+    } else if (field_descriptor.type() == FieldDescriptorProto::TYPE_BOOL) {
+      StrAppend(output, field.as_bool() ? "true" : "false");
     } else {
-      ConvertProtoTypeToFieldAndValueString(
-          field_descriptor, field,
-          output->empty() ? "" : include_new_lines ? "\n" : " ", *indents, pool,
-          output);
+      AppendSimpleFieldValue(field_descriptor, field, pool, output);
     }
+    fields_printed++;
   }
   PERFETTO_DCHECK(decoder.bytes_left() == 0);
 }
