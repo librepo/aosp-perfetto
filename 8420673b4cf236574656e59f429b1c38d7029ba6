@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8de046e_7939a358",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-02T17:21:58Z",
+      "side": 0,
+      "message": "The editor highlighted that this assignment has no effect because `parent_idx` will be reassigned underneath `parent_idx \u003d it-\u003esecond;`.\n\nAnd there is no need to `std::move` because `Insert` will convert the pointer back to l-value: http://shortn/_jwr3DKmw15.",
+      "revId": "8420673b4cf236574656e59f429b1c38d7029ba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

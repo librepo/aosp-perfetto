@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d215bf1_b7636bde",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-02T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c327f4ec_dbf0ca82",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09e78924_4035cd04",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "798ae39d_e962ac8b",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-02T17:21:58Z",
+      "side": 1,
+      "message": "Maybe \u0027BuildFlamegraphTableTreeStructure\u0027 because the method creates the tree structure.",
+      "parentUuid": "09e78924_4035cd04",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0f59332_bd08d29c",
         "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
         "patchSetId": 2
@@ -94,6 +142,30 @@
       "writtenOn": "2021-09-02T14:32:52Z",
       "side": 1,
       "message": "nit: underscore_case not camelCase in C++",
+      "range": {
+        "startLine": 273,
+        "startChar": 20,
+        "endLine": 273,
+        "endChar": 37
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b23fa6f_fdc86035",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-02T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f59332_bd08d29c",
       "range": {
         "startLine": 273,
         "startChar": 20,
