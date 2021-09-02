@@ -18,6 +18,7 @@
 
 #include <signal.h>
 
+#include <memory>
 #include <thread>
 
 #include "perfetto/base/thread_utils.h"
@@ -50,12 +51,13 @@ TEST(ClientTest, GetThreadStackRangeBase) {
 #endif
 
 TEST(ClientTest, MAYBE_GetSigaltStackRange) {
-  char stack[4096];
+  std::unique_ptr<void, decltype(&free)> stack(memalign(getpagesize(), MINSIGSTKSZ), free);
+  ASSERT_TRUE(stack.get() != nullptr);
   stack_t altstack{};
   stack_t old_altstack{};
-  altstack.ss_sp = stack;
-  altstack.ss_size = sizeof(stack);
-  ASSERT_NE(sigaltstack(&altstack, &old_altstack), -1);
+  altstack.ss_sp = stack.get();
+  altstack.ss_size = MINSIGSTKSZ;
+  ASSERT_NE(sigaltstack(&altstack, &old_altstack), -1) << strerror(errno);
 
   struct sigaction oldact;
   struct sigaction newact {};
@@ -75,8 +77,9 @@ TEST(ClientTest, MAYBE_GetSigaltStackRange) {
   PERFETTO_CHECK(sigaction(SIGUSR1, &oldact, nullptr) != -1);
   PERFETTO_CHECK(sigaltstack(&old_altstack, nullptr) != -1);
 
-  ASSERT_EQ(stackrange.begin, stack);
-  ASSERT_EQ(stackrange.end, &stack[4096]);
+  char* stack_start = reinterpret_cast<char*>(stack.get());
+  ASSERT_EQ(stackrange.begin, stack_start);
+  ASSERT_EQ(stackrange.end, &stack_start[MINSIGSTKSZ]);
   ASSERT_LT(stackrange.begin, stackptr);
   ASSERT_GT(stackrange.end, stackptr);
 }
