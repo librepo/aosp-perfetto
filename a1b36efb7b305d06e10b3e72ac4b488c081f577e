@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51160988_33b5ef0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-02T19:04:44Z",
+      "side": 1,
+      "message": "Does this make any sense? It seems to satisfy my shared library needs, but maybe there\u0027s another way to do this.",
+      "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
