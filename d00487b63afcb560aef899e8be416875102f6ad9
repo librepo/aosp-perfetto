@@ -16,6 +16,92 @@
       "message": "Please take a look.",
       "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9893fd13_cecbc4f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-02T14:32:52Z",
+      "side": 1,
+      "message": "LG % a couple of nits",
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c327f4ec_dbf0ca82",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-02T14:32:52Z",
+      "side": 1,
+      "message": "nit: a better name here would be good. Maybe something like FlamegraphTableAndMergedCallsites",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09e78924_4035cd04",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-02T14:32:52Z",
+      "side": 1,
+      "message": "I\u0027d change this name to be a bit more descriptive",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 49
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f59332_bd08d29c",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-02T14:32:52Z",
+      "side": 1,
+      "message": "nit: underscore_case not camelCase in C++",
+      "range": {
+        "startLine": 273,
+        "startChar": 20,
+        "endLine": 273,
+        "endChar": 37
+      },
+      "revId": "d00487b63afcb560aef899e8be416875102f6ad9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
