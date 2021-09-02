@@ -147,6 +147,30 @@
       },
       "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc0ff4a_73491821",
+        "filename": "src/trace_processor/metrics/chrome/gesture_jank.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-02T15:46:00Z",
+      "side": 1,
+      "message": "Oh I\u0027ve copied the wrong bug. Added the correct one as a TODO.",
+      "parentUuid": "01a278c3_9b5163cc",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "78d4f72e56036c744a7d4f52a5fec45402a6c28c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
