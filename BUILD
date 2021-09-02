@@ -3830,9 +3830,9 @@ perfetto_cc_binary(
     ],
 )
 
-# GN target: //src/traced/probes:traced_probes
+# GN target: //src/traced/probes:perfetto_traced_probes
 perfetto_cc_binary(
-    name = "traced_probes",
+    name = "perfetto_traced_probes",
     srcs = [
         ":include_perfetto_ext_traced_traced",
         "src/traced/probes/main.cc",
@@ -3845,9 +3845,9 @@ perfetto_cc_binary(
     ],
 )
 
-# GN target: //src/traced/service:traced
+# GN target: //src/traced/service:perfetto_traced
 perfetto_cc_binary(
-    name = "traced",
+    name = "perfetto_traced",
     srcs = [
         ":include_perfetto_ext_traced_traced",
         "src/traced/service/main.cc",
