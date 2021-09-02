@@ -2329,6 +2329,20 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
                 producer_id, desc.name().c_str());
 
   PERFETTO_DCHECK(!desc.name().empty());
+
+#if 0
+  // If this producer has already registered a matching descriptor name, just
+  // update the descriptor.
+  auto range = data_sources_.equal_range(desc.name());
+  for (auto it = range.first; it != range.second; ++it) {
+    if (it->second.producer_id == producer_id &&
+        it->second.descriptor.name() == desc.name()) {
+      it->second.descriptor = desc;
+      return;
+    }
+  }
+#endif
+
   auto reg_ds = data_sources_.emplace(desc.name(),
                                       RegisteredDataSource{producer_id, desc});
 
