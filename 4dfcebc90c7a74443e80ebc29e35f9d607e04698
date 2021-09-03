@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c8b1a83_a1a8372f",
+        "filename": "src/trace_processor/metrics/chrome/touch_flow_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-03T15:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff38106_ecfcf48f",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aca20c24_5e3545ce",
         "filename": "test/trace_processor/chrome/touch_flow_event_synth.out",
         "patchSetId": 2
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-03T13:54:00Z",
       "side": 1,
       "message": "Should we add some intermediate steps here to the touch_jank.py? So its not just begin end begin end?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 79
+      },
+      "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec38ec1f_dffa826e",
+        "filename": "test/trace_processor/chrome/touch_flow_event_synth.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-03T15:57:05Z",
+      "side": 1,
+      "message": "Ah I looked at these and saw the AsyncBegins and thought there was actually a 3rd event.\n\nI\u0027ve added another flow event and also added the ability to access the Step values directly from the protos (same for LatencyComponentInfo).",
+      "parentUuid": "1f61fe55_86d78f18",
       "range": {
         "startLine": 5,
         "startChar": 0,
