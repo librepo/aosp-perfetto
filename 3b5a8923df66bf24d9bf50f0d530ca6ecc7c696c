@@ -16,6 +16,24 @@
       "message": "There is only this many touch moves in the tik tok one? seems like not a lot to be honest.\n\nNothing to do about it just surprising.",
       "revId": "3b5a8923df66bf24d9bf50f0d530ca6ecc7c696c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "119d4360_12a56ef0",
+        "filename": "test/trace_processor/chrome/touch_jank.out",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-03T10:22:40Z",
+      "side": 1,
+      "message": "As discussed offline, it appears that this is down to the recent change to the scroll_jank metric that makes it only track updates that end up going to the GPU.\n\nUnlike the scroll_jank metric, we are actually interested in events that don\u0027t reach the GPU, but we should bifurcate the data so that we don\u0027t compare GPU updates with non-GPU updates as that would probably lead to a bimodal data set with the jank primarily on the GPU events.",
+      "parentUuid": "de08b039_a94bff60",
+      "revId": "3b5a8923df66bf24d9bf50f0d530ca6ecc7c696c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
