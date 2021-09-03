@@ -81,6 +81,24 @@
       "parentUuid": "92ef462c_808fb26c",
       "revId": "ff95283f413fd6f2cc6754bd462da07efb38c1fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41fe6e4_6dfd6098",
+        "filename": "test/trace_processor/chrome/scroll_jank_general_validation.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-03T09:09:49Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "parentUuid": "1cea2b95_7b342b0f",
+      "revId": "ff95283f413fd6f2cc6754bd462da07efb38c1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
