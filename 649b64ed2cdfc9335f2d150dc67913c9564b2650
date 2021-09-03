@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90b3dce_c056935f",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 18
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd4a3cf_5760681c",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 8
+      },
+      "revId": "649b64ed2cdfc9335f2d150dc67913c9564b2650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbb76e8c_2b7b0bc6",
