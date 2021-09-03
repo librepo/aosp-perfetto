@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44cde0a9_8190969b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-03T15:14:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d0e5addb907f84ee1fa035dd423bce32ed508ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c53d2e24_7175778a",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-09-03T15:02:22Z",
       "side": 1,
       "message": "You might want to keep the `|| \u0027/\u0027` at the end because Router.parseUrl(window.location.href).page will return \u0027\u0027 as a fallback:\n\nhttp://shortn/_LZVjWcmlcC",
+      "revId": "d0e5addb907f84ee1fa035dd423bce32ed508ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db965bc3_63d93045",
+        "filename": "ui/src/frontend/analytics.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-03T15:14:54Z",
+      "side": 1,
+      "message": "Good catch - done.",
+      "parentUuid": "c53d2e24_7175778a",
       "revId": "d0e5addb907f84ee1fa035dd423bce32ed508ba4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
