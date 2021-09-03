@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "721027f3_df74f875",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0044b05_2cdfa897",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e09228aa_a1973d75",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-26T12:25:24Z",
       "side": 1,
       "message": "nit: could this be\n\n  if (isPivot) {\n    return \"perfetto/pivot-table-dragged-pivot\";\n  } else {\n    return \"perfetto/pivot-table-dragged-aggregation\";\n  }\n  \nit doesn\u0027t seem worth it just to avoid duplicating \"perfetto\" in the string",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cece110_a7f6d026",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e09228aa_a1973d75",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58200e07_a1da4817",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35244d9e_b42e05e3",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7affd580_210190fc",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-26T12:25:24Z",
       "side": 1,
       "message": "Is this to make a copy? If so would be nice to have a comment explaining why.",
+      "range": {
+        "startLine": 84,
+        "startChar": 38,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a398173_fb0161ae",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7affd580_210190fc",
       "range": {
         "startLine": 84,
         "startChar": 38,
@@ -139,6 +235,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4da7e8_c6502774",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd443eb_1c07d010",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 26
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f7ddef_4b5701c8",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978716f7_d434d4c8",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 22
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5552959c_f21b54a9",
@@ -180,6 +324,54 @@
         "startChar": 14,
         "endLine": 105,
         "endChar": 30
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f9b69d_5f3cfcb4",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1b6cb5_130c004b",
+      "range": {
+        "startLine": 105,
+        "startChar": 14,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc37f5eb_8cc0182e",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5552959c_f21b54a9",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 105,
+        "endChar": 65
       },
       "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -231,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "704e5c67_e1e9d969",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4292cab5_ec47a022",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb59b57_b666a5fb",
@@ -244,6 +460,30 @@
       "writtenOn": "2021-08-26T12:25:24Z",
       "side": 1,
       "message": "Since you have this already we could maybe also check also for negative numbers? I don\u0027t know if that is a likely error condition for callers.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78eb586_cac07e09",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb59b57_b666a5fb",
       "range": {
         "startLine": 112,
         "startChar": 0,
@@ -277,6 +517,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2ef57c_2ab6f7ce",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc4e4259_d94e4a63",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74e8aa2e_402b83de",
@@ -290,6 +554,30 @@
       "writtenOn": "2021-08-26T12:25:24Z",
       "side": 1,
       "message": "I\u0027m finding this condition a bit hard to read, is this the same as\n\n  this.isPivot \u0026\u0026 isAggregationAttrs(columnAttrs)\n  \n?\n\nAlso maybe I\u0027m misunderstanding this code a bit but since this conditionally calls this.togglePivotSelection(); based on this.isPivot it seems like this could be simplified to:\n\n  this.isPivot \u003d isAggregationAttrs(columnAttrs)\n  \n(or this.isPivot \u003d !isAggregationAttrs(columnAttrs) if I got it backwards)",
+      "range": {
+        "startLine": 287,
+        "startChar": 8,
+        "endLine": 287,
+        "endChar": 57
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82dd82b8_faaf0120",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74e8aa2e_402b83de",
       "range": {
         "startLine": 287,
         "startChar": 8,
@@ -323,6 +611,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28016ce1_4ec125cc",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c893bf_d59aeccf",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f24f9bde_6f439782",
@@ -336,6 +648,30 @@
       "writtenOn": "2021-08-26T12:25:24Z",
       "side": 1,
       "message": "nit: SHOUTY_SNAKE_CASE for constants",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "57890da3412fcd14204bcf01299c02bffc5b04ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851173c1_fcdc699d",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T13:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f24f9bde_6f439782",
       "range": {
         "startLine": 24,
         "startChar": 6,
