@@ -22,6 +22,69 @@
       },
       "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff38106_ecfcf48f",
+        "filename": "src/trace_processor/metrics/chrome/touch_flow_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-03T13:54:00Z",
+      "side": 1,
+      "message": "nit: remove unneeded space.",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca20c24_5e3545ce",
+        "filename": "test/trace_processor/chrome/touch_flow_event_synth.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-03T13:54:00Z",
+      "side": 1,
+      "message": "So hard to review without the synth code since you submitted it last CL lol",
+      "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61fe55_86d78f18",
+        "filename": "test/trace_processor/chrome/touch_flow_event_synth.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-03T13:54:00Z",
+      "side": 1,
+      "message": "Should we add some intermediate steps here to the touch_jank.py? So its not just begin end begin end?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 79
+      },
+      "revId": "4dfcebc90c7a74443e80ebc29e35f9d607e04698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
