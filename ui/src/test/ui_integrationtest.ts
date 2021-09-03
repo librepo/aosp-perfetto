@@ -41,7 +41,14 @@ beforeAll(async () => {
   jest.setTimeout(60000);
   const page = await getPage();
   await page.setViewport({width: 1920, height: 1080});
+});
+
+// starts from the landing page to prevent leaked state between 'describe'
+// statements
+beforeEach(async () => {
+  const page = await getPage();
   await page.goto('http://localhost:10000/?testing=1');
+  await waitForPerfettoIdle(page);
 });
 
 // After each test (regardless of nesting) capture a screenshot named after the
