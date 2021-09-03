@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59aa7a80_fcd5278d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8430b3bf_26331ce1",
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7251f5_332200a9",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-09-02T14:37:56Z",
       "side": 1,
       "message": "nit: change this name to match the table name change as above.",
+      "range": {
+        "startLine": 34,
+        "startChar": 38,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8095fd2e_508ba95c",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7251f5_332200a9",
       "range": {
         "startLine": 34,
         "startChar": 38,
@@ -92,6 +134,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66783d96_6259e9e7",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a49fbc5_99c1dc5b",
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620ad0f9_3a57835a",
@@ -115,6 +175,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6340b609_e88c4786",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620ad0f9_3a57835a",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 41
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3ed76b7_1bccb5b8",
@@ -128,6 +212,30 @@
       "writtenOn": "2021-09-02T14:37:56Z",
       "side": 1,
       "message": "I\u0027m not a fan of this naming. I can easily imagine confusing this with ancestors of stack profiling slices.\n\nI\u0027d suggest renaming to ancestor_slice_by_stack or similar?",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2ebbde_b4f9e061",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3ed76b7_1bccb5b8",
       "range": {
         "startLine": 33,
         "startChar": 5,
@@ -227,6 +335,54 @@
         "startChar": 42,
         "endLine": 1,
         "endChar": 58
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39552a58_6ccb846b",
+        "filename": "test/trace_processor/dynamic/ancestor_stack_slice.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5d5ada_de928b6f",
+      "range": {
+        "startLine": 1,
+        "startChar": 42,
+        "endLine": 1,
+        "endChar": 58
+      },
+      "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fe2261_80d0f894",
+        "filename": "test/trace_processor/dynamic/ancestor_stack_slice.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T21:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eacf548_ef56c5e9",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 9
       },
       "revId": "089a80db3c7310c8fb94a6c15bf135b6b50db528",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
