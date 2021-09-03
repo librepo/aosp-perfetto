@@ -34,6 +34,24 @@
       "parentUuid": "23501e0a_435b052e",
       "revId": "4a6c932b49ee26792f60e180e4637812dfe8c2ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00dc105e_d1db067c",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23501e0a_435b052e",
+      "revId": "4a6c932b49ee26792f60e180e4637812dfe8c2ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

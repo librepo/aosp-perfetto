@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f3357d_b2173dc0",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8edb85_f0c757c3",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c970579_453d32fe",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "nit: I think this is the same as:\n  \n  return aggregations.map(getSqlAggregationAlias);",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79617c2_1ee5fa73",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c970579_453d32fe",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02c6c87_c26f77d9",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d527bbc2_0f68360b",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 44
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b766ddf_2945086a",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "Is this the same as pivotCols from above?",
+      "range": {
+        "startLine": 112,
+        "startChar": 13,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c1fa7d_e9df900a",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b766ddf_2945086a",
       "range": {
         "startLine": 112,
         "startChar": 13,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b514a5_704b9eaf",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d113df02_3933d368",
+      "range": {
+        "startLine": 111,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 50
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b009fd8_2b93cb34",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "nit: I don\u0027t think you need the format string here, could it be:\n\n  aggQuery +\u003d this.generateJoinQuery(pivots, aggregations, whereFilters);\n  \ninstead?",
+      "range": {
+        "startLine": 119,
+        "startChar": 16,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c31fb16_48587071",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b009fd8_2b93cb34",
       "range": {
         "startLine": 119,
         "startChar": 16,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec57053a_50274df4",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9ef1bb_15ce0f49",
+      "range": {
+        "startLine": 139,
+        "startChar": 20,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3863abd_9ea173be",
@@ -209,6 +377,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "What is the return type of this one? :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 68,
+        "endLine": 45,
+        "endChar": 70
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5748e995_b50fb104",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3863abd_9ea173be",
       "range": {
         "startLine": 45,
         "startChar": 68,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61cce6d_7d8e8f64",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59635149_d0fc1838",
+      "range": {
+        "startLine": 61,
+        "startChar": 56,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "481cd495_681a5ca8",
@@ -255,6 +471,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "It would be nice if we could avoid this cast, happy to message over chat if you have questions",
+      "range": {
+        "startLine": 155,
+        "startChar": 49,
+        "endLine": 156,
+        "endChar": 68
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27badf20_d46d860a",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "481cd495_681a5ca8",
       "range": {
         "startLine": 155,
         "startChar": 49,
@@ -288,6 +528,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8314ae12_eee10068",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e04757d6_3a680a37",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 78
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2bcd782_c939ae17",
@@ -305,6 +569,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f1ac31_71db710f",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2bcd782_c939ae17",
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cbef1d4_8ff8e899",
@@ -318,6 +600,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "nit: since you have the else statement instead of:\n\n  if (!foo) {\n    baz();\n  } else {\n    bar();\n  }\n  \nyou could have:\n\n  if (foo) {\n    bar();\n  } else {\n    baz();\n  }\n  \nand then it\u0027s one less condition for people to flip in in their heads while reading.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e71a33_153b909c",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cbef1d4_8ff8e899",
       "range": {
         "startLine": 130,
         "startChar": 6,
@@ -351,6 +657,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf13306_6bf5e140",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edfc7214_6e70f290",
+      "range": {
+        "startLine": 156,
+        "startChar": 11,
+        "endLine": 156,
+        "endChar": 14
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da17166f_a6755e8d",
@@ -364,6 +694,30 @@
       "writtenOn": "2021-09-01T10:19:21Z",
       "side": 1,
       "message": "nit: could this be a class?",
+      "range": {
+        "startLine": 184,
+        "startChar": 24,
+        "endLine": 184,
+        "endChar": 49
+      },
+      "revId": "be4f5a0fb6d39e784f757c9c3da4f2cc321f63ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e34571a_2c173c00",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-03T16:06:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da17166f_a6755e8d",
       "range": {
         "startLine": 184,
         "startChar": 24,
