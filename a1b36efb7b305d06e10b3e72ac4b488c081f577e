@@ -56,6 +56,30 @@
       },
       "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debb125f_ecb42dc5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-03T14:41:00Z",
+      "side": 1,
+      "message": "I would be concerned that we might race with the collection of important process-startup events if we unregister first.\n\nIn my testing, I\u0027m seeing only one DataSourceDescriptor (the latest one) reported back from `perfetto --query-raw` despite an app calling this UpdateDescriptor method and the underlying second call to RegisterDataSource, so it seems that the tracing service is already somehow handling this case. It\u0027s a bit strange to me though because it looks like the service just adds the new DSD into a multimap, implying that there should be duplicates in there. But when I tried to make TracingServiceImpl::RegisterDataSource smarter by first searching for a matching producer/DSD.name and updating it instead, it broke a few of the TrackEvent tests.",
+      "parentUuid": "04d5b635_a1e352ea",
+      "range": {
+        "startLine": 1185,
+        "startChar": 32,
+        "endLine": 1185,
+        "endChar": 53
+      },
+      "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
