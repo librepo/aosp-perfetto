@@ -162,7 +162,8 @@ export class ColumnDisplay implements m.ClassComponent<PivotTableEditorAttrs> {
               },
               'remove'),
             ' ',
-            `${columnAttrs.tableName} ${columnAttrs.columnName}`)));
+            `${columnAttrs.tableName} ${columnAttrs.columnName} ${
+                columnAttrs.isStackPivot ? ' (stack)' : ''}`)));
     }
 
     for (let i = 0; i < helper.selectedAggregations.length; ++i) {
