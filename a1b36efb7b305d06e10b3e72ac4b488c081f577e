@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf04eee_6e601990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-06T13:01:26Z",
+      "side": 1,
+      "message": "(I\u0027ve added a suggestion in the linked bug.)",
+      "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04d5b635_a1e352ea",
