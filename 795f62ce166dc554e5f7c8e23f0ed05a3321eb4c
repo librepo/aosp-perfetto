@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1d39a8_57cfeb2e",
+        "filename": "src/trace_processor/dynamic/descendant_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-06T13:49:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13712c12_dc496071",
+      "revId": "795f62ce166dc554e5f7c8e23f0ed05a3321eb4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35179dbf_6f37d2b9",
