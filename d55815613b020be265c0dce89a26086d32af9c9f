@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732270cb_3d111f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-06T10:30:04Z",
+      "side": 1,
+      "message": "Few more small nits but LGTM otherwise.",
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55440732_0683a692",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-06T10:30:04Z",
+      "side": 1,
+      "message": "nit: lower case ancestor",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 15
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303f1835_6c25771d",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-06T10:30:04Z",
+      "side": 1,
+      "message": "nit: Capitalize",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37daa9bb_113e5923",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-06T10:30:04Z",
+      "side": 1,
+      "message": "nit: slice_id",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 20
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336f6ae9_2d419629",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-06T10:30:04Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need to do this. Just slice_table.id()[id_it.row()] should work",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 67
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
