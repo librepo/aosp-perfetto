@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b046a6c_e1f1f4f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-06T15:35:03Z",
+      "side": 1,
+      "message": "Same on rerunning the CI after its fixed.",
+      "revId": "b54a69469647d1dc1083b312de788b27c35e002f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
