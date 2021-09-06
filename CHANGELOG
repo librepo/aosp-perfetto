@@ -26,6 +26,11 @@ v19.0 - 2021-09-02:
   SDK:
     * Added some missing NESTABLE_ASYNC legacy trace macros
     * Fixed reporting of producer uid in --query
+		* Fixed version numbering scheme for minor versions. Previously versions
+		  were numbered as like v19.0.42 where 42 represented the number of commits
+			since the last major version release. This was ambiguous in the presence 
+			of branches. Now versions are numbered like v19.0-ab12cd34 where ab12cd34
+			is the prefix of the commit at which we are building.
 
 
 v18.0 - 2021-08-02:
