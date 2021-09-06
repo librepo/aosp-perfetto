@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "b01cc020c1b9531763e69ed5925ae45b73547c62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8493a5_1d46ec04",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-06T20:10:58Z",
+      "side": 1,
+      "message": "wait we still want that part. we should only block share and download.\nalthough looking at the code i think only the comment is off, I don\u0027t see code that gates the caching?",
+      "range": {
+        "startLine": 109,
+        "startChar": 64,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "b01cc020c1b9531763e69ed5925ae45b73547c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
