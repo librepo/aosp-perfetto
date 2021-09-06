@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8902e0b2_dcc282f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-06T12:34:57Z",
+      "side": 1,
+      "message": "rechecked failures:\nNon-UI ones are caused by https://android-review.googlesource.com/c/platform/external/perfetto/+/1818127 and Latlit has a fix\nThe UI ones have been failing for a week now and Octavian is fixing",
+      "revId": "15780abd918f1f2f0a87ef52faaeb20779fb5dfa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
