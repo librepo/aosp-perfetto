@@ -14,6 +14,7 @@
 
 import {
   AggregationAttrs,
+  JOIN_CONDITIONS,
   PivotAttrs,
   STACK_ADDITIONAL_COLUMNS
 } from './pivot_table_data';
@@ -89,10 +90,24 @@ export class PivotTableQueryGenerator {
           `${getSqlAggregationAlias(aggregation)}`);
     }
 
+    const tracks = `(
+      SELECT
+      track.id,
+        process_track.upid,
+        thread_track.utid
+      FROM
+      track LEFT JOIN
+        thread_track ON thread_track.id = track.id LEFT JOIN
+        process_track ON track.id = process_track.id
+    ) AS tracks`;
+
     joinQuery += pivotCols.concat(aggCols).join(',\n  ');
     joinQuery += '\n';
     joinQuery += 'FROM\n';
-    joinQuery += joinTables.join(',\n  ');
+    joinQuery += [tracks].concat(joinTables).join(' JOIN\n  ');
+    joinQuery += '\n';
+    joinQuery += 'ON\n';
+    joinQuery += JOIN_CONDITIONS.join(' AND\n  ');
     joinQuery += '\n';
     joinQuery += 'WHERE\n';
     joinQuery += whereFilters.join(' AND\n  ');

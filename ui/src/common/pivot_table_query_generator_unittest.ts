@@ -14,6 +14,7 @@
 
 import {
   AggregationAttrs,
+  AVAILABLE_TABLES,
   PivotAttrs,
   WHERE_FILTERS,
 } from './pivot_table_data';
@@ -22,40 +23,61 @@ import {PivotTableQueryGenerator} from './pivot_table_query_generator';
 test('Generate query with pivots and aggregations', () => {
   const pivotTableQueryGenerator = new PivotTableQueryGenerator();
   const selectedPivots: PivotAttrs[] = [
-    {tableName: 'slice', columnName: 'type', isStackPivot: false},
-    {tableName: 'slice', columnName: 'id', isStackPivot: false}
+    {tableName: 'process', columnName: 'name', isStackPivot: false},
+    {tableName: 'thread', columnName: 'name', isStackPivot: false},
+    {tableName: 'slice', columnName: 'name', isStackPivot: false}
   ];
   const selectedAggregations: AggregationAttrs[] = [
     {aggregation: 'SUM', tableName: 'slice', columnName: 'dur', order: 'DESC'}
   ];
   const expectedQuery = '\nSELECT\n' +
-      '"slice type",\n' +
-      '  "slice id",\n' +
+      '"process name",\n' +
+      '  "thread name",\n' +
+      '  "slice name",\n' +
       '  "slice dur (SUM)"\n' +
       'FROM (\n' +
       'SELECT\n' +
-      '"slice type",\n' +
-      '  "slice id",\n' +
-      '  SUM("slice dur (SUM)") OVER (PARTITION BY "slice type",  "slice id")' +
-      ' AS "slice dur (SUM)"\n' +
+      '"process name",\n' +
+      '  "thread name",\n' +
+      '  "slice name",\n' +
+      '  SUM("slice dur (SUM)") OVER (PARTITION BY "process name",  ' +
+      '"thread name",  "slice name") AS "slice dur (SUM)"\n' +
       'FROM (\n' +
       'SELECT\n' +
-      'slice.type AS "slice type",\n' +
-      '  slice.id AS "slice id",\n' +
+      'process.name AS "process name",\n' +
+      '  thread.name AS "thread name",\n' +
+      '  slice.name AS "slice name",\n' +
       '  slice.dur AS "slice dur (SUM)"\n' +
       'FROM\n' +
-      'slice\n' +
+      '(\n' +
+      '      SELECT\n' +
+      '      track.id,\n' +
+      '        process_track.upid,\n' +
+      '        thread_track.utid\n' +
+      '      FROM\n' +
+      '      track LEFT JOIN\n' +
+      '        thread_track ON thread_track.id = track.id LEFT JOIN\n' +
+      '        process_track ON track.id = process_track.id\n' +
+      '    ) AS tracks JOIN\n' +
+      '  process JOIN\n' +
+      '  thread JOIN\n' +
+      '  slice\n' +
+      'ON\n' +
+      'process.upid = thread.upid AND\n' +
+      '  thread.utid = tracks.utid AND\n' +
+      '  tracks.id = slice.track_id\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
       ')\n' +
-      'GROUP BY "slice type",  "slice id",  "slice dur (SUM)"\n' +
+      'GROUP BY "process name",  "thread name",  "slice name",  ' +
+      '"slice dur (SUM)"\n' +
       'ORDER BY "slice dur (SUM)" DESC\n';
   expect(pivotTableQueryGenerator.generateQuery(
              selectedPivots,
              selectedAggregations,
              WHERE_FILTERS,
-             ['slice'],
+             AVAILABLE_TABLES,
              false))
       .toEqual(expectedQuery);
 });
@@ -75,7 +97,23 @@ test('Generate query with pivots', () => {
       'slice.type AS "slice type",\n' +
       '  slice.id AS "slice id"\n' +
       'FROM\n' +
-      'slice\n' +
+      '(\n' +
+      '      SELECT\n' +
+      '      track.id,\n' +
+      '        process_track.upid,\n' +
+      '        thread_track.utid\n' +
+      '      FROM\n' +
+      '      track LEFT JOIN\n' +
+      '        thread_track ON thread_track.id = track.id LEFT JOIN\n' +
+      '        process_track ON track.id = process_track.id\n' +
+      '    ) AS tracks JOIN\n' +
+      '  process JOIN\n' +
+      '  thread JOIN\n' +
+      '  slice\n' +
+      'ON\n' +
+      'process.upid = thread.upid AND\n' +
+      '  thread.utid = tracks.utid AND\n' +
+      '  tracks.id = slice.track_id\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
@@ -84,7 +122,7 @@ test('Generate query with pivots', () => {
              selectedPivots,
              selectedAggregations,
              WHERE_FILTERS,
-             ['slice'],
+             AVAILABLE_TABLES,
              false))
       .toEqual(expectedQuery);
 });
@@ -108,7 +146,23 @@ test('Generate query with aggregations', () => {
       'slice.dur AS "slice dur (SUM)",\n' +
       '  slice.dur AS "slice dur (MAX)"\n' +
       'FROM\n' +
-      'slice\n' +
+      '(\n' +
+      '      SELECT\n' +
+      '      track.id,\n' +
+      '        process_track.upid,\n' +
+      '        thread_track.utid\n' +
+      '      FROM\n' +
+      '      track LEFT JOIN\n' +
+      '        thread_track ON thread_track.id = track.id LEFT JOIN\n' +
+      '        process_track ON track.id = process_track.id\n' +
+      '    ) AS tracks JOIN\n' +
+      '  process JOIN\n' +
+      '  thread JOIN\n' +
+      '  slice\n' +
+      'ON\n' +
+      'process.upid = thread.upid AND\n' +
+      '  thread.utid = tracks.utid AND\n' +
+      '  tracks.id = slice.track_id\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
@@ -119,7 +173,7 @@ test('Generate query with aggregations', () => {
              selectedPivots,
              selectedAggregations,
              WHERE_FILTERS,
-             ['slice'],
+             AVAILABLE_TABLES,
              false))
       .toEqual(expectedQuery);
 });

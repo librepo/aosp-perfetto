@@ -14,11 +14,16 @@
 
 import {Row} from './query_result';
 
-export const AVAILABLE_TABLES = ['slice'];
+export const AVAILABLE_TABLES = ['process', 'thread', 'slice'];
 export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
 export const WHERE_FILTERS = ['slice.dur != -1'];
 export const STACK_ADDITIONAL_COLUMNS =
     ['depth', 'stack_id', 'parent_stack_id'];
+export const JOIN_CONDITIONS = [
+  'process.upid = thread.upid',
+  'thread.utid = tracks.utid',
+  'tracks.id = slice.track_id'
+];
 
 export interface AggregationAttrs {
   tableName: string;
