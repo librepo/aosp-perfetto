@@ -16,6 +16,86 @@
       "message": "ptal, thanks!",
       "revId": "b86ff20fe75692911bce4657d152ab60fffd7809",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0600195e_18c73fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-06T11:56:27Z",
+      "side": 1,
+      "message": "LG % whitespaces.",
+      "revId": "b86ff20fe75692911bce4657d152ab60fffd7809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58378c7_ad984a4a",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-06T11:56:27Z",
+      "side": 1,
+      "message": "can you use whitespaces rather than tabs?",
+      "revId": "b86ff20fe75692911bce4657d152ab60fffd7809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3c67b5_38cb0509",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-06T11:56:27Z",
+      "side": 1,
+      "message": "nit: stray space.",
+      "range": {
+        "startLine": 31,
+        "startChar": 75,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "b86ff20fe75692911bce4657d152ab60fffd7809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a485ff3_66202b29",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-06T11:56:27Z",
+      "side": 1,
+      "message": "abbrev commit-ish",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "b86ff20fe75692911bce4657d152ab60fffd7809",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
