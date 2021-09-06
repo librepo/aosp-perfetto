@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe1892c_21761770",
+        "filename": "docs/analysis/trace-processor.md",
+        "patchSetId": 15
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-06T13:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55440732_0683a692",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 15
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "303f1835_6c25771d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-06T10:30:04Z",
       "side": 1,
       "message": "nit: Capitalize",
+      "range": {
+        "startLine": 41,
+        "startChar": 6,
+        "endLine": 41,
+        "endChar": 7
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729ffe11_c8d5a12a",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-06T13:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303f1835_6c25771d",
       "range": {
         "startLine": 41,
         "startChar": 6,
@@ -100,6 +148,54 @@
       "writtenOn": "2021-09-06T10:30:04Z",
       "side": 1,
       "message": "You shouldn\u0027t need to do this. Just slice_table.id()[id_it.row()] should work",
+      "range": {
+        "startLine": 142,
+        "startChar": 23,
+        "endLine": 142,
+        "endChar": 67
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59127cee_6fffaefb",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-06T13:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37daa9bb_113e5923",
+      "range": {
+        "startLine": 142,
+        "startChar": 13,
+        "endLine": 142,
+        "endChar": 20
+      },
+      "revId": "d55815613b020be265c0dce89a26086d32af9c9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee87e52_7322c3e8",
+        "filename": "src/trace_processor/dynamic/ancestor_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-06T13:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336f6ae9_2d419629",
       "range": {
         "startLine": 142,
         "startChar": 23,
