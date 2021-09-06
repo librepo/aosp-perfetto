@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a1474f_0bd61f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-06T10:51:18Z",
+      "side": 1,
+      "message": "bypassing presubmit since CI is still broken",
+      "revId": "75ec5d0f3a83ab59f56274cbaf884c218721503f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
