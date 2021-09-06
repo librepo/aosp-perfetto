@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "c676500fd51d72c2763f16b541c72fa55689bfd8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70b9e66_7e2fd433",
+        "filename": "ui/src/test/ui_integrationtest.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-06T10:13:37Z",
+      "side": 1,
+      "message": "Maybe I\u0027m just being slow because it\u0027s monday morning but I\u0027m not sure I quite follow the issue. Is the problem that the beforeAll below is ran once per describe block rather than once per test?\n\nIf the beforeAll below is run once per test then it seems to me like this should be the same (% the extra waitForPerfettoIdle)",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "c676500fd51d72c2763f16b541c72fa55689bfd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
