@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e11724f_58bfad18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-07T14:42:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e013ebb618f03dd6f13a285a9eff4d3e23c55be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbb1b89_55dc6f3f",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-07T14:42:05Z",
+      "side": 1,
+      "message": "typo: ALWAYS",
+      "range": {
+        "startLine": 222,
+        "startChar": 9,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "e013ebb618f03dd6f13a285a9eff4d3e23c55be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
