@@ -1,0 +1,313 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e0ccdc_37c5181c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "First round, I need to do more in depth in the controller and pivot table, but I have a class so figured better to get you some comments now to look at.",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c4e7a0_4f1a80e9",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "STACK_HELPER_COLUMNS ?\n\nAlso these are only true for slice stacks so SLICE_STACK_HELPER_COLUMNS?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91a072c_170cdad2",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Perhaps \"name (stack)\"\n\nso its \"slice name (stack)\"\n\nSimilarly perhaps SLICE_STACK_COLUMN",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e178a4_54a118ca",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Why do we pass false here? and not true? \n\nCould we use this field of the PivotAttr instead of the boolean to getPivotAlias? Then we wouldn\u0027t need the boolean \u0027true\u0027 we could just have the alias function append the required _stack then when its true no?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91fb6aa_4d25e843",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "It seems like this boolean is more of a \"isHiddenColumn\" then \"isStackColumn\" perhaps a rename is in order?",
+      "range": {
+        "startLine": 73,
+        "startChar": 39,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c033784_b6dfc2ac",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Could this just be.\n\nconst pivotCols \u003d getAliasedPivotColumns(pivots)\nfor (int i \u003d 0; i \u003c pivots.length; ++i) {\n  pivot \u003d pivots[i];\n  pivotCols[i] \u003d `${pivot.tableName}.${pivot.columnName} AS ${pivotCols[i]}`\n}\n\n?\n\nSince it appears to be doing the same work except we add the field select AS alias rather then just get all the aliases.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3f054d_f7e840ae",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Has anything changed between pivotCols (which calls this function) and pivotsGroupBy (which calls the same function)?\n\nCan we just use pivotCols again?",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e15453_8f0c96b9",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "nit: perhaps expand this comment, we want to do this because then the results will be returned in the proper order and its parent will always been seen first in our data structure, so we can nest the results properly.",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985f469d_e2373e06",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "nit: unneeded new line added.",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760436ab_27472177",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Should we add a test case that does include a stack pivot?",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94655f0_9acff456",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "nit: We should use a named constant in all of these tests\n\n```\nNON_STACK_QUERY\n```\n\nOR a comment that gives us the parameter names so we don\u0027t need to look up what this parameter does.\n\n```\n/* isStackQuery \u003d */ false\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f287ab2c_dcbc6a47",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "I think something is going wrong around here, we can\u0027t seem to have a slice stack column expanded as well as the pivot column after it expanded : https://screenshot.googleplex.com/5MtkeYZTDV4smZE",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0fd3c6_400c8888",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "Should this be pivots.tablename? or should we do a",
+      "range": {
+        "startLine": 582,
+        "startChar": 28,
+        "endLine": 582,
+        "endChar": 33
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81114b07_5c25e8aa",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "I think we should add a pad value to cover the expand icon as well: https://screenshot.googleplex.com/oQWK9f843hp2sCm",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f15bf6_ee1f6a46",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T12:50:10Z",
+      "side": 1,
+      "message": "not using the name column anymore.",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
