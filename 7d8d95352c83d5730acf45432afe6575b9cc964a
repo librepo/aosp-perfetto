@@ -50,6 +50,41 @@
       "message": "Uh looks like really a nightmare. BUt if this works, this code seems strictly less complicated than the original. LGTM\n\nOne note: maybe we should first unstuck the autoroller before landing this otherwise too many things pile up.\nThe autosubmit is the only reason why I am not +2, consider this effectively +2ed",
       "revId": "7d8d95352c83d5730acf45432afe6575b9cc964a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea1a376_79c55990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-07T08:14:54Z",
+      "side": 1,
+      "message": "Yeah, definitely discovering the dark corners of clang-cl here :P\n\nThe autoroller is now green again: https://autoroll.skia.org/r/perfetto-chromium-autoroll?tab\u003dstatus -- I\u0027ll still give it a little time to settle before landing this.",
+      "parentUuid": "f50f76e0_c69d5e8c",
+      "revId": "7d8d95352c83d5730acf45432afe6575b9cc964a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0eeda2c_462e8acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-07T08:14:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7d8d95352c83d5730acf45432afe6575b9cc964a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
