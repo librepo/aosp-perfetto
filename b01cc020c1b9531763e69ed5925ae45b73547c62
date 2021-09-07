@@ -39,6 +39,30 @@
       },
       "revId": "b01cc020c1b9531763e69ed5925ae45b73547c62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c3a1d_ca4a3d17",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-07T07:57:52Z",
+      "side": 1,
+      "message": "Thanks for spotting this.\nI\u0027ll move the change over to aosp/1818005.",
+      "parentUuid": "7c8493a5_1d46ec04",
+      "range": {
+        "startLine": 109,
+        "startChar": 64,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "b01cc020c1b9531763e69ed5925ae45b73547c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
