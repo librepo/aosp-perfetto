@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d35041c5_e19e396d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-07T12:01:30Z",
+      "side": 1,
+      "message": "Might be useful to write in the description why this is not flaky anymore, in case similar issues happen to other tests in the future.",
+      "revId": "e311b215e2ad9ea6d53e590860a600ae6c5574fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
