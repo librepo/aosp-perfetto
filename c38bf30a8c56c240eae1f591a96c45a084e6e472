@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2016be_9c249555",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-07T00:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc62181_9ac856c2",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "c38bf30a8c56c240eae1f591a96c45a084e6e472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce4c56b6_21d025de",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-06T16:01:06Z",
       "side": 1,
       "message": "Again haven\u0027t reviewed code just played with the UI, we definitely don\u0027t want to prevent slice \u0027name\u0027 from being selected.\n\nInstead we should probably hide stack_id and parent_stack_id and replace them with a new option to select.",
+      "revId": "c38bf30a8c56c240eae1f591a96c45a084e6e472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4d6c44_3ce4cd0f",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-07T00:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce4c56b6_21d025de",
       "revId": "c38bf30a8c56c240eae1f591a96c45a084e6e472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
