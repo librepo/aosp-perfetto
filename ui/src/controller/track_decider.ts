@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import * as uuidv4 from 'uuid/v4';
-import {assertExists} from '../base/logging';
 
+import {assertExists} from '../base/logging';
 import {
   Actions,
   AddTrackArgs,
@@ -28,22 +28,36 @@ import {
   STR_NULL,
 } from '../common/query_result';
 import {SCROLLING_TRACK_GROUP, TrackKindPriority} from '../common/state';
-import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ANDROID_LOGS_TRACK_KIND} from '../tracks/android_log/common';
-import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
-import {SLICE_TRACK_KIND} from '../tracks/chrome_slices/common';
+import {
+  ANNOTATION_SLICE_TRACK_KIND,
+  AnnotationSliceTrackConfig
+} from '../tracks/annotation_slices/common';
+import {
+  ASYNC_SLICE_TRACK_KIND,
+  AsyncSliceTrackConfig
+} from '../tracks/async_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq/common';
 import {CPU_PROFILE_TRACK_KIND} from '../tracks/cpu_profile/common';
-import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices/common';
 import {
-  EXPECTED_FRAMES_SLICE_TRACK_KIND
-} from '../tracks/expected_frames/common';
+  CPU_SCHED_SLICE_TRACK_KIND,
+  CpuSchedSliceTrackConfig
+} from '../tracks/cpu_sched_slices/common';
+import {
+  ACTUAL_FRAMES_SLICE_TRACK_KIND,
+  EXPECTED_FRAMES_SLICE_TRACK_KIND,
+  FrameTimelineSliceTrackConfig
+} from '../tracks/frame_timeline_slices/common';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
 import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
+import {
+  THREAD_SLICE_TRACK_KIND,
+  ThreadSliceTrackConfig
+} from '../tracks/thread_slices/common';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state/common';
 
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
@@ -133,13 +147,13 @@ class TrackDecider {
     for (const cpu of cpus) {
       this.tracksToAdd.push({
         engineId: this.engineId,
-        kind: CPU_SLICE_TRACK_KIND,
+        kind: CPU_SCHED_SLICE_TRACK_KIND,
         trackKindPriority: TrackKindPriority.ORDINARY,
         name: `Cpu ${cpu}`,
         trackGroup: SCROLLING_TRACK_GROUP,
         config: {
           cpu,
-        }
+        } as CpuSchedSliceTrackConfig
       });
     }
   }
@@ -204,8 +218,7 @@ class TrackDecider {
     const rawGlobalAsyncTracks = await this.engine.query(`
     SELECT
       t.name as name,
-      t.track_ids as trackIds,
-      MAX(experimental_slice_layout.layout_depth) as maxDepth
+      t.track_ids as trackIds
     FROM (
       SELECT name, GROUP_CONCAT(track.id) AS track_ids
       FROM track
@@ -219,14 +232,12 @@ class TrackDecider {
     const it = rawGlobalAsyncTracks.iter({
       name: STR_NULL,
       trackIds: STR,
-      maxDepth: NUM,
     });
 
     for (; it.valid(); it.next()) {
       const name = it.name === null ? undefined : it.name;
       const rawTrackIds = it.trackIds;
       const trackIds = rawTrackIds.split(',').map(v => Number(v));
-      const maxDepth = it.maxDepth;
       const kind = ASYNC_SLICE_TRACK_KIND;
       const track = {
         engineId: this.engineId,
@@ -234,10 +245,7 @@ class TrackDecider {
         trackKindPriority: TrackDecider.inferTrackKindPriority(name),
         trackGroup: SCROLLING_TRACK_GROUP,
         name: TrackDecider.getTrackName({name, kind}),
-        config: {
-          maxDepth,
-          trackIds,
-        },
+        config: {trackIds} as AsyncSliceTrackConfig,
       };
       this.tracksToAdd.push(track);
     }
@@ -430,16 +438,14 @@ class TrackDecider {
       const upid = sliceIt.upid;
       this.tracksToAdd.push({
         engineId: this.engineId,
-        kind: SLICE_TRACK_KIND,
+        kind: ANNOTATION_SLICE_TRACK_KIND,
         name,
         trackKindPriority: TrackDecider.inferTrackKindPriority(name),
         trackGroup: upid === 0 ? SCROLLING_TRACK_GROUP :
                                  this.upidToUuid.get(upid),
         config: {
-          maxDepth: 0,
-          namespace: 'annotation',
-          trackId: id,
-        },
+          sqlTrackId: id,
+        } as AnnotationSliceTrackConfig,
       });
     }
 
@@ -658,14 +664,6 @@ class TrackDecider {
       const pid = it.pid;
 
       const uuid = this.getUuid(0, upid);
-
-      // TODO(hjd): 1+N queries are bad in the track_decider
-      const depthResult = await this.engine.query(`
-      SELECT IFNULL(MAX(layout_depth), 0) as depth
-      FROM experimental_slice_layout('${rawTrackIds}');
-    `);
-      const maxDepth = depthResult.firstRow({depth: NUM}).depth;
-
       const kind = ASYNC_SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
@@ -675,10 +673,7 @@ class TrackDecider {
         name,
         trackKindPriority: TrackDecider.inferTrackKindPriority(name),
         trackGroup: uuid,
-        config: {
-          trackIds,
-          maxDepth,
-        }
+        config: {trackIds} as AsyncSliceTrackConfig
       });
     }
   }
@@ -720,14 +715,6 @@ class TrackDecider {
       const pid = it.pid;
 
       const uuid = this.getUuid(0, upid);
-
-      // TODO(hjd): 1+N queries are bad in the track_decider
-      const depthResult = await this.engine.query(`
-      SELECT IFNULL(MAX(layout_depth), 0) as depth
-      FROM experimental_slice_layout('${rawTrackIds}');
-    `);
-      const maxDepth = depthResult.firstRow({depth: NUM}).depth;
-
       const kind = ACTUAL_FRAMES_SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
@@ -737,10 +724,7 @@ class TrackDecider {
         name,
         trackKindPriority: TrackDecider.inferTrackKindPriority(trackName),
         trackGroup: uuid,
-        config: {
-          trackIds,
-          maxDepth,
-        }
+        config: {trackIds} as FrameTimelineSliceTrackConfig
       });
     }
   }
@@ -781,16 +765,7 @@ class TrackDecider {
       const trackIds = rawTrackIds.split(',').map(v => Number(v));
       const processName = it.processName;
       const pid = it.pid;
-
       const uuid = this.getUuid(0, upid);
-
-      // TODO(hjd): 1+N queries are bad in the track_decider
-      const depthResult = await this.engine.query(`
-      SELECT IFNULL(MAX(layout_depth), 0) as depth
-      FROM experimental_slice_layout('${rawTrackIds}');
-    `);
-      const maxDepth = depthResult.firstRow({depth: NUM}).depth;
-
       const kind = EXPECTED_FRAMES_SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, upid, pid, processName, kind});
@@ -800,10 +775,7 @@ class TrackDecider {
         name,
         trackKindPriority: TrackDecider.inferTrackKindPriority(trackName),
         trackGroup: uuid,
-        config: {
-          trackIds,
-          maxDepth,
-        }
+        config: {trackIds} as FrameTimelineSliceTrackConfig
       });
     }
   }
@@ -816,7 +788,6 @@ class TrackDecider {
           thread_track.name as trackName,
           tid,
           thread.name as threadName,
-          max(slice.depth) as maxDepth,
           count(thread_slice.id) > 0 as hasThreadSlice,
           process.upid as upid,
           process.pid as pid
@@ -834,7 +805,6 @@ class TrackDecider {
       trackName: STR_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
-      maxDepth: NUM,
       upid: NUM_NULL,
       pid: NUM_NULL,
       hasThreadSlice: NUM,
@@ -847,14 +817,13 @@ class TrackDecider {
       const threadName = it.threadName;
       const upid = it.upid;
       const pid = it.pid;
-      const maxDepth = it.maxDepth;
       const hasThreadSlice = it.hasThreadSlice;
       const trackKindPriority =
           TrackDecider.inferTrackKindPriority(threadName, tid, pid);
 
       const uuid = this.getUuid(utid, upid);
 
-      const kind = SLICE_TRACK_KIND;
+      const kind = THREAD_SLICE_TRACK_KIND;
       const name = TrackDecider.getTrackName(
           {name: trackName, utid, tid, threadName, kind});
       this.tracksToAdd.push({
@@ -863,7 +832,11 @@ class TrackDecider {
         name,
         trackGroup: uuid,
         trackKindPriority,
-        config: {trackId, maxDepth, tid, isThreadSlice: hasThreadSlice === 1}
+        config: {
+          sqlTrackId: trackId,
+          utid,
+          useThreadSliceTable: hasThreadSlice === 1,
+        } as ThreadSliceTrackConfig
       });
     }
   }

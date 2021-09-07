@@ -12,5 +12,5 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import './controller';
-import './frontend';
+import './async_slice_track';
+import './common';

@@ -12,5 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import './controller';
-import './frontend';
+import {AsyncSliceTrackConfig} from '../async_slices/common';
+
+export const EXPECTED_FRAMES_SLICE_TRACK_KIND = 'ExpectedFramesSliceTrack';
+export const ACTUAL_FRAMES_SLICE_TRACK_KIND = 'ActualFramesSliceTrack';
+
+export type FrameTimelineSliceTrackConfig = AsyncSliceTrackConfig;

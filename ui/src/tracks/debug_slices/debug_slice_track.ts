@@ -1,4 +1,4 @@
-// Copyright (C) 2020 The Android Open Source Project
+// Copyright (C) 2021 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -16,18 +16,40 @@ import * as m from 'mithril';
 
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
-import {NewTrackArgs, Track} from '../../frontend/track';
+import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {trackRegistry} from '../../frontend/track_registry';
-import {ChromeSliceTrack} from '../chrome_slices/frontend';
-
+import {
+  NamedSliceTrack,
+  NamedSliceTrackTypes
+} from '../slice_track_common/named_slice_track';
 import {DEBUG_SLICE_TRACK_KIND} from './common';
 
-export class DebugSliceTrack extends ChromeSliceTrack {
-  static readonly kind = DEBUG_SLICE_TRACK_KIND;
-  static create(args: NewTrackArgs): Track {
-    return new DebugSliceTrack(args);
+// Nothign to extend really.
+interface DebugSliceTrackTypes extends NamedSliceTrackTypes {}
+
+export class DebugSliceTrack extends NamedSliceTrack<DebugSliceTrackTypes> {
+  static readonly kind: string = DEBUG_SLICE_TRACK_KIND;
+  static create(args: NewTrackArgs) {
+    return new DebugSliceTrack(args.trackId);
   }
+
+  constructor(trackId: string) {
+    super(trackId);
+  }
+
+  async initSqlTable(tableName: string): Promise<void> {
+    const sql = `create view ${tableName} as
+    select
+      ts,
+      ifnull(dur, -1) as dur,
+      ifnull(id, -1) as id,
+      ifnull(depth, 0) as depth,
+      ifnull(name, 'NULL') as name
+    from debug_slices`;
+    await this.engine.query(sql);
+  }
+
 
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
     const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
