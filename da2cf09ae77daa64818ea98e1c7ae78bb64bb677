@@ -39,6 +39,30 @@
       },
       "revId": "da2cf09ae77daa64818ea98e1c7ae78bb64bb677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44b8d39_ab147dcc",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-07T08:12:49Z",
+      "side": 1,
+      "message": "Ok, but the trace can be downloaded from browser cache.(just not from the UI)",
+      "parentUuid": "4ce1c12a_6bee43d9",
+      "range": {
+        "startLine": 109,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "da2cf09ae77daa64818ea98e1c7ae78bb64bb677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
