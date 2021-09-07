@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f49d344_b10974c9",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 23
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-07T15:52:30Z",
+      "side": 1,
+      "message": ".spinner is already used elsewhere unfortunately: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/frontend/record_widgets.ts;l\u003d212?q\u003d%22.spinner%22%20f:perfetto",
+      "revId": "ddf3aa9733598e5e0e1a9bf519c06bfa9a4b3bd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
