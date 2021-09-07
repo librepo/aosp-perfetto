@@ -92,18 +92,17 @@ def main():
   args = parser.parse_args()
 
   release = get_latest_release(args.changelog)
+
   if args.no_git:
     head_sha1 = SCM_REV_NOT_AVAILABLE
-    release_sha1 = SCM_REV_NOT_AVAILABLE
   else:
-    head_sha1 = get_git_sha1('HEAD')
-    release_sha1 = get_git_sha1(release)
+    head_sha1 = get_git_sha1('HEAD')  # Returns SCM_REV_NOT_AVAILABLE if fails.
 
-  if head_sha1 == release_sha1 or head_sha1 == SCM_REV_NOT_AVAILABLE:
+  if head_sha1 == SCM_REV_NOT_AVAILABLE:
     version = release  # e.g., 'v9.0'.
   else:
-    prefix = head_sha1[:9]
-    version = f'{release}-{prefix}'  # e.g., 'v9.0-adeadbeef'.
+    sha1_abbrev = head_sha1[:9]
+    version = f'{release}-{sha1_abbrev}'  # e.g., 'v9.0-adeadbeef'.
 
   if args.cpp_out:
     guard = '%s_' % args.cpp_out.upper()
