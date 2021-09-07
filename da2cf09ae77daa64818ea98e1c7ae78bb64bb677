@@ -63,6 +63,30 @@
       },
       "revId": "da2cf09ae77daa64818ea98e1c7ae78bb64bb677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478c359b_2d7caeb4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-07T08:25:04Z",
+      "side": 1,
+      "message": "yeah but what you can do with devtools doesn\u0027t matter (i.e. this is about not makeing it easy, not making it impossible).\nAt some point it\u0027s impossible to prevent that one can download the trace in some form anyways, if we display it the data must be \"somewhere\" in memory.\n\nIn other word, this is not about DRM, this is simply to avoid that people break internal rules by accident, causing some traces to outlive the TTL by downloading in their own home directory when they shouldn\u0027t.",
+      "parentUuid": "d44b8d39_ab147dcc",
+      "range": {
+        "startLine": 109,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "da2cf09ae77daa64818ea98e1c7ae78bb64bb677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
