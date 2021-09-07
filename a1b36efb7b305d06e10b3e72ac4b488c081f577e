@@ -97,6 +97,30 @@
       },
       "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e380e323_5a8a75df",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-07T08:22:27Z",
+      "side": 1,
+      "message": "Are you really sure? I looked at the code in tracing_service_impl.cc and nothing seems to special case the case of re-registering a data source.\nIn other words, it seems the service happily takes two data sources with the same name for the same process and treats them distinctly.\n\nWe seem to put care to do that explicitly and not by accident, e.g. when I look at code that does:\n```\n// Scan all the registered data sources with a matching name.\nauto range \u003d data_sources_.equal_range(cfg_data_source.config().name());\n```\n\nwhich is probably why some track event test fails when you try to change that.\n\nDo you have a minified repro for this? Would be curious to see why --query returns only one.\n\nIn any case, even if there is a bug, we should rely on this behaviour. \n\nThe proper way to do this would be adding an UpdateDataSourceDescriptor method in producer_port.proto (i.e. at the IPC level) and doing checks to make sure that only the inner fields change (i.e. the name doesn\u0027t change, but track_event_descriptor can change)\n\n\nThe other alternative, as Sami suggested in the bug, is to treat every new module as a new track event data source instance.",
+      "parentUuid": "debb125f_ecb42dc5",
+      "range": {
+        "startLine": 1185,
+        "startChar": 32,
+        "endLine": 1185,
+        "endChar": 53
+      },
+      "revId": "a1b36efb7b305d06e10b3e72ac4b488c081f577e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
