@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1af3fdc_ba0ec30b",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-07T15:38:33Z",
+      "side": 1,
+      "message": "These should be LEFT JOIN so we don\u0027t lose rows from the slice table.",
+      "range": {
+        "startLine": 107,
+        "startChar": 52,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "4479d828f858132c18d978b29893ac6cbad031b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
