@@ -39,6 +39,30 @@
       },
       "revId": "e013ebb618f03dd6f13a285a9eff4d3e23c55be9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a931871_d828e89a",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-07T14:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbb1b89_55dc6f3f",
+      "range": {
+        "startLine": 222,
+        "startChar": 9,
+        "endLine": 222,
+        "endChar": 24
+      },
+      "revId": "e013ebb618f03dd6f13a285a9eff4d3e23c55be9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
