@@ -22,8 +22,8 @@ import {PivotTableQueryGenerator} from './pivot_table_query_generator';
 test('Generate query with pivots and aggregations', () => {
   const pivotTableQueryGenerator = new PivotTableQueryGenerator();
   const selectedPivots: PivotAttrs[] = [
-    {tableName: 'slice', columnName: 'type'},
-    {tableName: 'slice', columnName: 'id'}
+    {tableName: 'slice', columnName: 'type', isStackPivot: false},
+    {tableName: 'slice', columnName: 'id', isStackPivot: false}
   ];
   const selectedAggregations: AggregationAttrs[] = [
     {aggregation: 'SUM', tableName: 'slice', columnName: 'dur', order: 'DESC'}
@@ -43,23 +43,28 @@ test('Generate query with pivots and aggregations', () => {
       'slice.type AS "slice type",\n' +
       '  slice.id AS "slice id",\n' +
       '  slice.dur AS "slice dur (SUM)"\n' +
-      'FROM slice\n' +
+      'FROM\n' +
+      'slice\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
       ')\n' +
-      'GROUP BY 1,  2,  3\n' +
-      'ORDER BY 3 DESC\n';
+      'GROUP BY "slice type",  "slice id",  "slice dur (SUM)"\n' +
+      'ORDER BY "slice dur (SUM)" DESC\n';
   expect(pivotTableQueryGenerator.generateQuery(
-             selectedPivots, selectedAggregations, WHERE_FILTERS))
+             selectedPivots,
+             selectedAggregations,
+             WHERE_FILTERS,
+             ['slice'],
+             false))
       .toEqual(expectedQuery);
 });
 
 test('Generate query with pivots', () => {
   const pivotTableQueryGenerator = new PivotTableQueryGenerator();
   const selectedPivots: PivotAttrs[] = [
-    {tableName: 'slice', columnName: 'type'},
-    {tableName: 'slice', columnName: 'id'}
+    {tableName: 'slice', columnName: 'type', isStackPivot: false},
+    {tableName: 'slice', columnName: 'id', isStackPivot: false}
   ];
   const selectedAggregations: AggregationAttrs[] = [];
   const expectedQuery = '\nSELECT\n' +
@@ -69,13 +74,18 @@ test('Generate query with pivots', () => {
       'SELECT\n' +
       'slice.type AS "slice type",\n' +
       '  slice.id AS "slice id"\n' +
-      'FROM slice\n' +
+      'FROM\n' +
+      'slice\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
-      'GROUP BY 1,  2\n';
+      'GROUP BY "slice type",  "slice id"\n';
   expect(pivotTableQueryGenerator.generateQuery(
-             selectedPivots, selectedAggregations, WHERE_FILTERS))
+             selectedPivots,
+             selectedAggregations,
+             WHERE_FILTERS,
+             ['slice'],
+             false))
       .toEqual(expectedQuery);
 });
 
@@ -97,14 +107,19 @@ test('Generate query with aggregations', () => {
       'SELECT\n' +
       'slice.dur AS "slice dur (SUM)",\n' +
       '  slice.dur AS "slice dur (MAX)"\n' +
-      'FROM slice\n' +
+      'FROM\n' +
+      'slice\n' +
       'WHERE\n' +
       'slice.dur != -1\n' +
       ')\n' +
       ')\n' +
-      'GROUP BY 1,  2\n' +
-      'ORDER BY 1 DESC,  2 ASC\n';
+      'GROUP BY "slice dur (SUM)",  "slice dur (MAX)"\n' +
+      'ORDER BY "slice dur (SUM)" DESC,  "slice dur (MAX)" ASC\n';
   expect(pivotTableQueryGenerator.generateQuery(
-             selectedPivots, selectedAggregations, WHERE_FILTERS))
+             selectedPivots,
+             selectedAggregations,
+             WHERE_FILTERS,
+             ['slice'],
+             false))
       .toEqual(expectedQuery);
 });

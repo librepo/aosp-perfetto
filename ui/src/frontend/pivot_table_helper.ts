@@ -16,6 +16,7 @@ import {Actions} from '../common/actions';
 import {
   AggregationAttrs,
   PivotAttrs,
+  STACK_COLUMN,
   TableAttrs
 } from '../common/pivot_table_data';
 import {globals} from './globals';
@@ -131,10 +132,14 @@ export class PivotTableHelper {
     if (!this._isPivot) {
       const aggregation =
           this.availableAggregations[this._selectedAggregationIndex];
-      return {tableName, columnName, aggregation};
+      return {tableName, columnName, aggregation, order: 'DESC'};
     }
 
-    return {tableName, columnName};
+    if (columnName === STACK_COLUMN) {
+      return {tableName, columnName, isStackPivot: true};
+    }
+
+    return {tableName, columnName, isStackPivot: false};
   }
 
   // Adds column based on selected index to selectedPivots or
@@ -148,7 +153,7 @@ export class PivotTableHelper {
   // selectedAggregations if it doesn't already exist, remove otherwise.
   updatePivotTableColumnOnColumnAttributes(columnAttrs: PivotAttrs|
                                            AggregationAttrs) {
-    let storage: Array<PivotAttrs|AggregationAttrs>|undefined;
+    let storage: Array<PivotAttrs|AggregationAttrs>;
     let attrs: PivotAttrs|AggregationAttrs;
     if (isAggregationAttrs(columnAttrs)) {
       storage = this._selectedAggregations;
@@ -156,13 +161,14 @@ export class PivotTableHelper {
         tableName: columnAttrs.tableName,
         columnName: columnAttrs.columnName,
         aggregation: columnAttrs.aggregation,
-        order: 'DESC'
+        order: columnAttrs.order
       };
     } else {
       storage = this._selectedPivots;
       attrs = {
         tableName: columnAttrs.tableName,
-        columnName: columnAttrs.columnName
+        columnName: columnAttrs.columnName,
+        isStackPivot: columnAttrs.isStackPivot
       };
     }
     const index =
@@ -192,7 +198,7 @@ export class PivotTableHelper {
   // Moves target column to the requested destination.
   reorderPivotTableDraggedColumn(
       isPivot: boolean, targetColumnIdx: number, destinationColumnIdx: number) {
-    let storage;
+    let storage: Array<PivotAttrs|AggregationAttrs>;
     if (isPivot) {
       storage = this._selectedPivots;
     } else {
@@ -207,7 +213,7 @@ export class PivotTableHelper {
           `Destination column index "${destinationColumnIdx}" out of bounds.`);
     }
 
-    const targetColumn = storage[targetColumnIdx];
+    const targetColumn: PivotAttrs|AggregationAttrs = storage[targetColumnIdx];
     storage.splice(targetColumnIdx, 1);
     storage.splice(destinationColumnIdx, 0, targetColumn);
   }
