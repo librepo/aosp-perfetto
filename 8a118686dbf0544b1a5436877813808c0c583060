@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "810c41ca_47ab2f9f",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c4e7a0_4f1a80e9",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91a072c_170cdad2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "Perhaps \"name (stack)\"\n\nso its \"slice name (stack)\"\n\nSimilarly perhaps SLICE_STACK_COLUMN",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88026405_f2042b15",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91a072c_170cdad2",
       "range": {
         "startLine": 21,
         "startChar": 29,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3b4dccd_e2284ed9",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "The field in PivotAttrs refers to whether the pivot is the stack pivot (for now only \u0027stack\u0027). The one in getPivotAlias means stack helper columns or hidden columns basically.",
+      "parentUuid": "54e178a4_54a118ca",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d91fb6aa_4d25e843",
         "filename": "ui/src/common/pivot_table_query_generator.ts",
         "patchSetId": 3
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "It seems like this boolean is more of a \"isHiddenColumn\" then \"isStackColumn\" perhaps a rename is in order?",
+      "range": {
+        "startLine": 73,
+        "startChar": 39,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40efb6d_05ff4bf5",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91fb6aa_4d25e843",
       "range": {
         "startLine": 73,
         "startChar": 39,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8d1d99e_944b3137",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "getAliasedPivotColumns returns pivots + additional columns, so pivots[i] !\u003d pivotCols[i].\nWe\u0027d also have to modify the way we add the stack pivot and helper columns.",
+      "parentUuid": "2c033784_b6dfc2ac",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3f054d_f7e840ae",
         "filename": "ui/src/common/pivot_table_query_generator.ts",
         "patchSetId": 3
@@ -146,6 +266,24 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "Has anything changed between pivotCols (which calls this function) and pivotsGroupBy (which calls the same function)?\n\nCan we just use pivotCols again?",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749f4a09_ea2ae56e",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3f054d_f7e840ae",
       "revId": "8a118686dbf0544b1a5436877813808c0c583060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -167,6 +305,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bd8275_03833619",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e15453_8f0c96b9",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "985f469d_e2373e06",
@@ -180,6 +336,24 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "nit: unneeded new line added.",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b81a8f7_9a55c3b5",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "985f469d_e2373e06",
       "revId": "8a118686dbf0544b1a5436877813808c0c583060",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -201,6 +375,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78df80b6_2c87b3bf",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760436ab_27472177",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94655f0_9acff456",
@@ -214,6 +406,30 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "nit: We should use a named constant in all of these tests\n\n```\nNON_STACK_QUERY\n```\n\nOR a comment that gives us the parameter names so we don\u0027t need to look up what this parameter does.\n\n```\n/* isStackQuery \u003d */ false\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b369b6f8_7af3e69b",
+        "filename": "ui/src/common/pivot_table_query_generator_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94655f0_9acff456",
       "range": {
         "startLine": 59,
         "startChar": 13,
@@ -247,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de5571c_c3d1126b",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f287ab2c_dcbc6a47",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 286,
+        "endChar": 40
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0fd3c6_400c8888",
@@ -260,6 +500,30 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "Should this be pivots.tablename? or should we do a",
+      "range": {
+        "startLine": 582,
+        "startChar": 28,
+        "endLine": 582,
+        "endChar": 33
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acff391c_f2f59872",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0fd3c6_400c8888",
       "range": {
         "startLine": 582,
         "startChar": 28,
@@ -287,6 +551,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1f13a5_a17e1d40",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81114b07_5c25e8aa",
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f15bf6_ee1f6a46",
@@ -300,6 +582,30 @@
       "writtenOn": "2021-09-07T12:50:10Z",
       "side": 1,
       "message": "not using the name column anymore.",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 20
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6689e4d1_639fdf1b",
+        "filename": "ui/src/frontend/pivot_table_helper_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f15bf6_ee1f6a46",
       "range": {
         "startLine": 131,
         "startChar": 16,
