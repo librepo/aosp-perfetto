@@ -47,7 +47,8 @@ function isStatus(obj: Typed): obj is ChromeExtensionStatus {
   return obj.type === 'ChromeExtensionStatus';
 }
 
-function isGetCategoriesResponse(obj: Typed): obj is GetCategoriesResponse {
+export function isGetCategoriesResponse(obj: Typed):
+    obj is GetCategoriesResponse {
   return obj.type === 'GetCategoriesResponse';
 }
 

@@ -753,7 +753,13 @@ export const StateActions = {
   },
 
   setChromeCategories(state: StateDraft, args: {categories: string[]}): void {
-    state.chromeCategories = args.categories;
+    // Sometimes categories in the extension response are undefined.
+    // This might better be fixed in extension but a simple workaround prevents
+    // the list of acquired categories to be emptied due to categories missing
+    // from the response.
+    if (args.categories !== undefined) {
+      state.chromeCategories = args.categories;
+    }
   },
 
   setLastRecordingError(state: StateDraft, args: {error?: string}): void {
