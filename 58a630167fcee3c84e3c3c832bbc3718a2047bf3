@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb273bcb_de131cff",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-08T17:29:55Z",
+      "side": 1,
+      "message": "If we add a name (stack) as an aggregation we hit a query error: https://screenshot.googleplex.com/ARyqDRVPCHSf9WY\n\nShould probably just prevent it from being added? Or remove it from the list if aggregation is selected.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 8
+      },
+      "revId": "58a630167fcee3c84e3c3c832bbc3718a2047bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

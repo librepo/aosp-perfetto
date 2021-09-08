@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd8e4b5a_134fd244",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-08T17:29:55Z",
+      "side": 1,
+      "message": "Makes sense, lets add a `/* isHiddenColumn \u003d */ true` rather than a plain `true` so its clear what this means.\n\nOr actually perhaps it would be clearer to have it as a separate function? Since it appears we never use a variable as a parameter we could just call the right function.\n\n```\nexport getPivotAlias(pivot) {\n// same\n}\n\nexport getHiddenPivotAlias(pivot) {\n  return getPivotAlias(pivot) + \u0027(hidden)\u0027;\n}\n\nexport getSqlPivotAlias(pivot) {\n  // same\n}\n\nexport getsqlHiddenAlias(pivot) {\n  return \u0027\"\u0027 + getHiddenPivotAlias(pivot) + \u0027\"\u0027;\n}\n```",
+      "parentUuid": "f3b4dccd_e2284ed9",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d91fb6aa_4d25e843",
         "filename": "ui/src/common/pivot_table_query_generator.ts",
         "patchSetId": 3
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "getAliasedPivotColumns returns pivots + additional columns, so pivots[i] !\u003d pivotCols[i].\nWe\u0027d also have to modify the way we add the stack pivot and helper columns.",
       "parentUuid": "2c033784_b6dfc2ac",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "8a118686dbf0544b1a5436877813808c0c583060",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beb726b_9deee785",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-08T17:29:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a8d1d99e_944b3137",
       "range": {
         "startLine": 68,
         "startChar": 1,
