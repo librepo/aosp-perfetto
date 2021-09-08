@@ -16,6 +16,24 @@
       "message": ".spinner is already used elsewhere unfortunately: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/ui/src/frontend/record_widgets.ts;l\u003d212?q\u003d%22.spinner%22%20f:perfetto",
       "revId": "ddf3aa9733598e5e0e1a9bf519c06bfa9a4b3bd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b1b66b_dd247cf5",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 23
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-08T12:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f49d344_b10974c9",
+      "revId": "ddf3aa9733598e5e0e1a9bf519c06bfa9a4b3bd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
