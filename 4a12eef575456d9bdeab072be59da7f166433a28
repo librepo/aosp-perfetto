@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baaca16_2a381eee",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-08T15:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8bb887_f36afa74",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87a91e21_c40ec2ba",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-09-08T15:34:14Z",
       "side": 1,
       "message": "nit: early return after this?",
+      "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bf008a_8d602f70",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-08T15:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87a91e21_c40ec2ba",
       "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
