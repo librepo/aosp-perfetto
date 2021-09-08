@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5491ac88_c77dea6e",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-08T17:21:50Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to `categories?` (which seems more accurate to me: key is not present, instead of being present and set to `undefined`) but this doesn\u0027t help much because State\u0027s chromeCategories can be undefined\n\nThis can be changed as well but from cursory glance would require more changes - I\u0027d prefer to do a clean-up pass in a follow up instead",
+      "parentUuid": "ccee4141_77d3fafa",
+      "range": {
+        "startLine": 755,
+        "startChar": 60,
+        "endLine": 755,
+        "endChar": 68
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2a96ef1_af922759",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "982dff1e_f60cfb48",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-08T17:21:50Z",
+      "side": 1,
+      "message": "I think I\u0027ve managed to get out something not particularly repetitive, but requiring somewhat cursed generics in order to make everything actually typecheck.\n\nThe only thing I\u0027m not sure about is whether I should bother checking whether obj.categories is an array of strings: once you\u0027ve checked that it\u0027s an array the only way to verify that it\u0027s an array of strings is to iterate through all of them and this doesn\u0027t look like a great idea IMO",
+      "parentUuid": "a2a96ef1_af922759",
+      "range": {
+        "startLine": 48,
+        "startChar": 45,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33cd8609_735b4f04",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-08T16:01:50Z",
       "side": 1,
       "message": "Would be really nice to avoid any here if possible (we have it all over the code base I know but no day I will spend some time trying to remove them). Could this be `unknown` instead?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14151a4_7ebf759a",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-08T17:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33cd8609_735b4f04",
       "range": {
         "startLine": 257,
         "startChar": 0,
