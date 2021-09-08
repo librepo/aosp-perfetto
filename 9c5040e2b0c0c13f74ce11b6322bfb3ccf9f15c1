@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccee4141_77d3fafa",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-08T16:01:50Z",
+      "side": 1,
+      "message": "could the this be string[]|undefined that way the check will be enforced :)",
+      "range": {
+        "startLine": 755,
+        "startChar": 60,
+        "endLine": 755,
+        "endChar": 68
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a96ef1_af922759",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-08T16:01:50Z",
+      "side": 1,
+      "message": "Could this be `unknown` and the checks in this method be stronger (e.g. checking that categories is actually present and is a list of strings etc). That way I think we could avoid the undefined in Actions. I realise that breaks the pattern with the other methods this the other methods are used differently from this after this CL.",
+      "range": {
+        "startLine": 48,
+        "startChar": 45,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cd8609_735b4f04",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-08T16:01:50Z",
+      "side": 1,
+      "message": "Would be really nice to avoid any here if possible (we have it all over the code base I know but no day I will spend some time trying to remove them). Could this be `unknown` instead?",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "9c5040e2b0c0c13f74ce11b6322bfb3ccf9f15c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

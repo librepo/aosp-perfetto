@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da46df80_9470e3f5",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-08T16:01:50Z",
+      "side": 0,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 624,
+        "startChar": 45,
+        "endLine": 624,
+        "endChar": 54
+      },
+      "revId": "82baca0964ffd50899d002c966b0ece7bd3319d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
