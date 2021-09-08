@@ -781,6 +781,13 @@ function AdvancedSettings(cssClass: string) {
           set: (cfg, val) => cfg.ftraceDrainPeriodMs = val,
           get: (cfg) => cfg.ftraceDrainPeriodMs
         } as SliderAttrs),
+        m(Toggle, {
+          title: 'Symbolize ksyms',
+          cssClass: '.thin',
+          descr: `Enable ksyms symbolization.`,
+          setEnabled: (cfg, val) => cfg.symbolizeKsyms = val,
+          isEnabled: (cfg) => cfg.symbolizeKsyms
+        } as ToggleAttrs),
         m(Dropdown, {
           title: 'Event groups',
           cssClass: '.multicolumn.ftrace-events',
