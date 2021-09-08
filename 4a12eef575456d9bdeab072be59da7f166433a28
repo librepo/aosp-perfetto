@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187db1e2_505676e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-08T15:34:14Z",
+      "side": 1,
+      "message": "Seems reasonable, let\u0027s make sure Hector agrees before we land it 😊\n\nThanks for fixing this!",
+      "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8bb887_f36afa74",
+        "filename": "ui/src/controller/chrome_proxy_record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-08T15:34:14Z",
+      "side": 1,
+      "message": "Can we remove this part here to avoid the duplicate handling?",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a91e21_c40ec2ba",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-08T15:34:14Z",
+      "side": 1,
+      "message": "nit: early return after this?",
+      "revId": "4a12eef575456d9bdeab072be59da7f166433a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
