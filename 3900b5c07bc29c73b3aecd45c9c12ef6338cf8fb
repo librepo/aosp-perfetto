@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68badfe0_cc573e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-09T08:18:55Z",
+      "side": 1,
+      "message": "lgtm with 1 question",
+      "revId": "3900b5c07bc29c73b3aecd45c9c12ef6338cf8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a02b0d_f1316ac5",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-09T08:18:55Z",
+      "side": 1,
+      "message": "Is this still needed after the changes to isGetCategoriesResponse? I don\u0027t see how you could reach here with args.categories set to undefined but maybe I\u0027m missing something.",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 40
+      },
+      "revId": "3900b5c07bc29c73b3aecd45c9c12ef6338cf8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
