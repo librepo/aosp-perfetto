@@ -22,6 +22,30 @@
       },
       "revId": "4479d828f858132c18d978b29893ac6cbad031b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf3db3b_724756c6",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-09T09:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1af3fdc_ba0ec30b",
+      "range": {
+        "startLine": 107,
+        "startChar": 52,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "4479d828f858132c18d978b29893ac6cbad031b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
