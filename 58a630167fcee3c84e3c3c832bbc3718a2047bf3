@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2535f7e_631d186e",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-09T09:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8e4b5a_134fd244",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "58a630167fcee3c84e3c3c832bbc3718a2047bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb273bcb_de131cff",
@@ -14,6 +38,30 @@
       "writtenOn": "2021-09-08T17:29:55Z",
       "side": 1,
       "message": "If we add a name (stack) as an aggregation we hit a query error: https://screenshot.googleplex.com/ARyqDRVPCHSf9WY\n\nShould probably just prevent it from being added? Or remove it from the list if aggregation is selected.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 8
+      },
+      "revId": "58a630167fcee3c84e3c3c832bbc3718a2047bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13c9c75_a9898a5a",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-09T09:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb273bcb_de131cff",
       "range": {
         "startLine": 160,
         "startChar": 0,
