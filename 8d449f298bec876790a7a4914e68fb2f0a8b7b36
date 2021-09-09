@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "8d449f298bec876790a7a4914e68fb2f0a8b7b36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9551f45a_dd30fbdd",
+        "filename": "ui/src/tracks/cpu_profile/frontend.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-09T11:31:49Z",
+      "side": 1,
+      "message": "Nit: you could have `leftPx` and `rightPx` be `const` and initialise them on one line.",
+      "revId": "8d449f298bec876790a7a4914e68fb2f0a8b7b36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
