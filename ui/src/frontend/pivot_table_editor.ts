@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import * as m from 'mithril';
+import {SLICE_STACK_COLUMN} from '../common/pivot_table_data';
 
 import {globals} from './globals';
 import {hideModel} from './modal';
@@ -41,6 +42,10 @@ export class ColumnPicker implements m.ClassComponent<PivotTableEditorAttrs> {
     for (const {tableName, columns} of helper.availableColumns) {
       const options = [];
       for (const column of columns) {
+        if (!helper.isPivot && tableName === 'slice' &&
+            column === SLICE_STACK_COLUMN) {
+          continue;
+        }
         options.push(m('option', {value: column, key: column}, column));
       }
       columnOptionGroup.push(m('optgroup', {label: tableName}, options));
