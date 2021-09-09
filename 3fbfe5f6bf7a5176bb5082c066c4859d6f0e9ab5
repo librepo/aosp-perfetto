@@ -16,6 +16,24 @@
       "message": "Just checking: Andrew should we submit these right? Will leave it up to you.",
       "revId": "3fbfe5f6bf7a5176bb5082c066c4859d6f0e9ab5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b07d3e_c2516bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-09T11:08:07Z",
+      "side": 1,
+      "message": "Yup, just submitting is fine - these changes have already been reviewed on Chromium code review\nThanks for letting me know - missed that one",
+      "parentUuid": "d4c1feee_138c5c1d",
+      "revId": "3fbfe5f6bf7a5176bb5082c066c4859d6f0e9ab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
