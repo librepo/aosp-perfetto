@@ -14,7 +14,7 @@
 
 import {Row} from './query_result';
 
-export const AVAILABLE_TABLES = ['slice'];
+export const AVAILABLE_TABLES = ['process', 'thread', 'slice', 'thread_slice'];
 export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
 export const WHERE_FILTERS = ['slice.dur != -1'];
 export const SLICE_STACK_HELPER_COLUMNS =
