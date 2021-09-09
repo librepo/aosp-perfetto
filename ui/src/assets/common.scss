@@ -644,7 +644,7 @@ button.query-ctrl {
 
 .pivot-table-editor-container {
   font: inherit;
-  width: 670px;
+  width: 930px;
   height: 420px;
   h2 {
     font-weight: bold;
@@ -669,7 +669,7 @@ button.query-ctrl {
     table {
       margin: 15px;
       td {
-        width: 300px;
+        width: 430px;
         font-size: 17px;
         cursor: pointer;
         &.drop-location {
@@ -678,7 +678,7 @@ button.query-ctrl {
       }
       th {
         text-align: center;
-        width: 300px;
+        width: 430px;
         border-bottom: 1px solid rgba(60, 76, 92, 0.4);
       }
       &:first-child {

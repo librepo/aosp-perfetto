@@ -80,10 +80,15 @@ function getRelatedWhereFilters(
     const pivot =
         selectedPivots.find(element => getPivotAlias(element) === column);
     if (pivot !== undefined && pivot.columnName !== SLICE_STACK_COLUMN) {
-      whereFilters.set(
-          column,
-          `CAST(${pivot.tableName}.${pivot.columnName} AS TEXT) = '${
-              row[column]!.toString()}'`);
+      if (row[column]!.toString() === 'NULL') {
+        whereFilters.set(
+            column, `${pivot.tableName}.${pivot.columnName} IS NULL`);
+      } else {
+        whereFilters.set(
+            column,
+            `CAST(${pivot.tableName}.${pivot.columnName} AS TEXT) = '${
+                row[column]!.toString()}'`);
+      }
     }
   }
 
@@ -120,7 +125,6 @@ function getPivotTableQueryResponseRows(
   if (expandableColumn !== undefined) {
     expandableColumns.add(expandableColumn);
   }
-
 
   const newRows: RowAttrs[] = [];
   for (const row of rows) {
@@ -371,7 +375,7 @@ export class PivotTableController extends Controller<'main'> {
         descendantsWhereFilters.push(...WHERE_FILTERS);
 
         // Decide which descendant operator to use.
-        const descendantsTables = [...AVAILABLE_TABLES];
+        let sliceTable = 'slice';
         const lastDescendantPivot =
             descendantsPivots[descendantsPivots.length - 1];
         if (lastDescendantPivot.columnName === 'id') {
@@ -385,11 +389,7 @@ export class PivotTableController extends Controller<'main'> {
           }
 
           if (lastDescendantPivot.tableName === 'slice') {
-            let sliceIdx = descendantsTables.length;
-            if (descendantsTables.includes('slice')) {
-              sliceIdx = descendantsTables.indexOf('slice');
-            }
-            descendantsTables[sliceIdx] = `descendant_slice(${id}) AS slice`;
+            sliceTable = `descendant_slice(${id}) AS slice`;
           }
         } else {
           const stackIdColumn = getHiddenPivotAlias({
@@ -407,12 +407,7 @@ export class PivotTableController extends Controller<'main'> {
           }
 
           if (lastDescendantPivot.tableName === 'slice') {
-            let sliceIdx = descendantsTables.length;
-            if (descendantsTables.includes('slice')) {
-              sliceIdx = descendantsTables.indexOf('slice');
-            }
-            descendantsTables[sliceIdx] =
-                `descendant_slice_by_stack(${stackId}) AS slice`;
+            sliceTable = `descendant_slice_by_stack(${stackId}) AS slice`;
           }
         }
 
@@ -421,8 +416,8 @@ export class PivotTableController extends Controller<'main'> {
             descendantsPivots,
             pivotTable.selectedAggregations,
             descendantsWhereFilters,
-            descendantsTables,
-            true);
+            sliceTable,
+            /* isStackQuery = */ true);
 
         ancestorRow.loadingColumn = getPivotAlias(
             pivotTable.selectedPivots[descendantsAttrs.columnIdx]);
@@ -506,8 +501,8 @@ export class PivotTableController extends Controller<'main'> {
             expandPivots,
             pivotTable.selectedAggregations,
             expandWhereFilters,
-            AVAILABLE_TABLES,
-            false);
+            /* sliceTable = */ 'slice',
+            /* isStackQuery = */ false);
 
         expandRow.loadingColumn =
             getPivotAlias(pivotTable.selectedPivots[expandAttrs.columnIdx]);
@@ -580,8 +575,8 @@ export class PivotTableController extends Controller<'main'> {
             pivots,
             pivotTable.selectedAggregations,
             whereFilers,
-            AVAILABLE_TABLES,
-            false);
+            /* sliceTable = */ 'slice',
+            /* isStackQuery = */ false);
 
         if (query !== '') {
           globals.dispatch(
@@ -648,6 +643,9 @@ export class PivotTableController extends Controller<'main'> {
       columns = columns.filter(
           column => column !== 'stack_id' && column !== 'parent_stack_id');
       columns.push(SLICE_STACK_COLUMN);
+    }
+    if (tableName === 'thread_slice') {
+      columns = columns.filter(column => column.startsWith('thread_'));
     }
     return columns;
   }
