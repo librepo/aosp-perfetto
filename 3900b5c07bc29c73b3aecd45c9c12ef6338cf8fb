@@ -39,6 +39,30 @@
       },
       "revId": "3900b5c07bc29c73b3aecd45c9c12ef6338cf8fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07acd92_34595eb1",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-09T12:27:38Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right - I\u0027ve cleaned that up",
+      "parentUuid": "d3a02b0d_f1316ac5",
+      "range": {
+        "startLine": 756,
+        "startChar": 0,
+        "endLine": 760,
+        "endChar": 40
+      },
+      "revId": "3900b5c07bc29c73b3aecd45c9c12ef6338cf8fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
