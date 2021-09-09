@@ -23,10 +23,9 @@ import {
   QueryArgs,
 } from './protos';
 import {NUM, NUM_NULL, STR} from './query_result';
-import {
+import {QueryError
+QueryResult, WritableQueryResult
   createQueryResult,
-  QueryResult,
-  WritableQueryResult
 } from './query_result';
 import {TimeSpan} from './time';
 
@@ -44,7 +43,6 @@ export class NullLoadingTracker implements LoadingTracker {
   endLoading(): void {}
 }
 
-export class QueryError extends Error {}
 
 // This is used to skip the decoding of queryResult from protobufjs and deal
 // with it ourselves. See the comment below around `QueryResult.decode = ...`.
