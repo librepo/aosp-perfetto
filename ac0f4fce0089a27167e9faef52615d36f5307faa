@@ -16,6 +16,23 @@
       "message": "Please take a look.",
       "revId": "ac0f4fce0089a27167e9faef52615d36f5307faa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d61975e_a5672282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-09T13:54:18Z",
+      "side": 1,
+      "message": "This is fun. While I was rewriting this class in aosp/1772573 I ended up concluding the same.\n\nFrom:\n\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1772573/14/ui/src/tracks/thread_state/thread_state_track.ts#103\n\n\"\"\"\n// TODO the old code was doing `group by tsq, state, ioWait` when querying\n// I am not sure that was necessary. Yeah I think it\u0027s fine actually.\n\"\"\"\n\nI\u0027d ask Hector or Lalit for a 2nd opinion, but I tend to agree with this decision (on the basis that I ended up doing the same :P).",
+      "revId": "ac0f4fce0089a27167e9faef52615d36f5307faa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
