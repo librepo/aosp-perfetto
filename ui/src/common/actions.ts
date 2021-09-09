@@ -847,7 +847,8 @@ export const StateActions = {
     name: string,
     pivotTableId: string,
     selectedPivots: PivotAttrs[],
-    selectedAggregations: AggregationAttrs[]
+    selectedAggregations: AggregationAttrs[],
+    whereFilters: string[]
   }): void {
     state.pivotTable[args.pivotTableId] = {
       id: args.pivotTableId,
@@ -855,6 +856,7 @@ export const StateActions = {
       selectedPivots: args.selectedPivots,
       selectedAggregations: args.selectedAggregations,
       isLoadingQuery: false,
+      whereFilters: args.whereFilters
     };
   },
 

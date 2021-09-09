@@ -372,7 +372,8 @@ export class PivotTableController extends Controller<'main'> {
 
         const descendantsWhereFilters =
             Array.from(descendantsTmpWhereFilters.values());
-        descendantsWhereFilters.push(...WHERE_FILTERS);
+        descendantsWhereFilters.push(
+            ...WHERE_FILTERS, ...pivotTable.whereFilters);
 
         // Decide which descendant operator to use.
         let sliceTable = 'slice';
@@ -474,7 +475,7 @@ export class PivotTableController extends Controller<'main'> {
         }
 
         const expandWhereFilters = Array.from(expandRow.whereFilters.values());
-        expandWhereFilters.push(...WHERE_FILTERS);
+        expandWhereFilters.push(...WHERE_FILTERS, ...pivotTable.whereFilters);
 
         // Query the column after the expanded column.
         // Slice returns an empty array if indexes are out of bounds.
@@ -561,7 +562,7 @@ export class PivotTableController extends Controller<'main'> {
 
         // Query the first column.
         const pivots = pivotTable.selectedPivots.slice(0, 1);
-        const whereFilers = [...WHERE_FILTERS];
+        const whereFilers = [...WHERE_FILTERS, ...pivotTable.whereFilters];
 
         if (pivots.length > 0 && pivots[0].isStackPivot) {
           pivots.push(...pivotTable.selectedPivots.slice(1, 2));
