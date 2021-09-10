@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b989e0_b53ef419",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "This join query isn\u0027t right, we\u0027re adding data that shouldn\u0027t be there.\n\nhttps://screenshot.googleplex.com/BcUgZ7xKmaEXReE\n\nFor the record the query is below (also took 5s so we\u0027re approaching where we\u0027ll need to think about performance).\n\nI\u0027m going to look at this next business day to determine what the correct query should look like if I built it from the ground up, but figured I should let you know now.\n\n```\nSELECT\n\"process pid\",\n  \"slice name (COUNT)\",\n  \"thread_slice thread_dur (SUM)\",\n  \"slice dur (SUM)\"\nFROM (\nSELECT\n\"process pid\",\n  COUNT(\"slice name (COUNT)\") OVER (PARTITION BY \"process pid\") AS \"slice name (COUNT)\",\n  SUM(\"thread_slice thread_dur (SUM)\") OVER (PARTITION BY \"process pid\") AS \"thread_slice thread_dur (SUM)\",\n  SUM(\"slice dur (SUM)\") OVER (PARTITION BY \"process pid\") AS \"slice dur (SUM)\"\nFROM (\nSELECT\nprocess.pid AS \"process pid\",\n  slice.name AS \"slice name (COUNT)\",\n  thread_slice.thread_dur AS \"thread_slice thread_dur (SUM)\",\n  slice.dur AS \"slice dur (SUM)\"\nFROM\n(\nslice LEFT JOIN\n  thread_slice ON slice.id \u003d thread_slice.id\n) LEFT JOIN (\n(\nSELECT\ntrack.id,\n  process_track.upid,\n  thread_track.utid\nFROM\ntrack LEFT JOIN\n  thread_track ON thread_track.id \u003d track.id LEFT JOIN\n  process_track ON track.id \u003d process_track.id\n) AS tracks LEFT JOIN (\nprocess LEFT JOIN\n  thread ON process.upid \u003d thread.upid\n) ON thread.utid \u003d tracks.utid\n) ON tracks.id \u003d slice.track_id\nWHERE\nCAST(process.name AS TEXT) \u003d \u0027org.chromium.chrome\u0027 AND\n  slice.dur !\u003d -1\nUNION ALL\nSELECT\nprocess.pid AS \"process pid\",\n  slice.name AS \"slice name (COUNT)\",\n  thread_slice.thread_dur AS \"thread_slice thread_dur (SUM)\",\n  slice.dur AS \"slice dur (SUM)\"\nFROM\n(\n(\nSELECT\ntrack.id,\n  process_track.upid,\n  thread_track.utid\nFROM\ntrack LEFT JOIN\n  thread_track ON thread_track.id \u003d track.id LEFT JOIN\n  process_track ON track.id \u003d process_track.id\n) AS tracks LEFT JOIN (\nprocess LEFT JOIN\n  thread ON process.upid \u003d thread.upid\n) ON thread.utid \u003d tracks.utid\n) LEFT JOIN (\nslice LEFT JOIN\n  thread_slice ON slice.id \u003d thread_slice.id\n) ON tracks.id \u003d slice.track_id\nWHERE\nslice.id IS NULL\n)\n)\nGROUP BY \"process pid\",  \"slice name (COUNT)\",  \"thread_slice thread_dur (SUM)\",  \"slice dur (SUM)\"\nORDER BY \"slice name (COUNT)\" DESC,  \"thread_slice thread_dur (SUM)\" DESC,  \"slice dur (SUM)\" DESC\n```",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63352ed4_fdd96066",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "nit: refactor to reduce nesting level\n\nif (pivot \u003d\u003d\u003d undefined || pivot.isStackPivot) {\n  return;\n}\nif (row \u003d\u003d\u003d \u0027NULL\u0027) {\n   ...\n} else {\n   ...\n}",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fefe9e_0dff523f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "Add a comment about what this function does.",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d9d89b_75d6f12b",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "This needs to be factored out as well since we will eventually add non-slice related stacks.",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfb5987_adfcb8c4",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "nit: This definitely deserves a comment. Something to explain why we\u0027re adding it and when.",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 9
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc19339d_e5b393db",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:09:14Z",
+      "side": 1,
+      "message": "I made this comment on the previous CL but we have a lot of common stuff (adding depth restrictions and slice.dur !\u003d -1.\n\nIt might be better to allow the generator to handle some of this, or factor our the parameter computation to some hlper functions.",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 0
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
