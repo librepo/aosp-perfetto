@@ -1,0 +1,445 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2e8781_7633682c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "So I ended up finding some more 😊 Still think most of these are just minor refactorings to make sure we\u0027re ready for more stack columns as we find them.",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e1aa3f_7d4103ec",
+        "filename": "ui/src/common/pivot_table_data.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "It appears we don\u0027t need name as hidden? In th\n\n```\nSELECT\nslice.name AS \"slice name (stack)\",\n  slice.name AS \"slice name (hidden)\",\n  slice.depth AS \"slice depth (hidden)\",\n  slice.stack_id AS \"slice stack_id (hidden)\",\n  slice.parent_stack_id AS \"slice parent_stack_id (hidden)\",\n  slice.id AS \"slice id (COUNT)\",\n  slice.dur AS \"slice dur (SUM)\"\nFROM\n```\n\n```\nGROUP BY \"slice name (stack)\",  \"slice name (hidden)\",\n```\n\nThe two slice names seem redundant, unless this greatly simplifies the code somehow?",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9406e09_4cdf7d48",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Lets make this a function and then we can use it below in generateJoinQuery as well.\n\nsomething like:\n\npivotCols.push(...getHiddenStackHelperColumns(pivot));\n\nAnd then inside we can figure out which stack column and list to use so in future when we add new tables/stack columns the code just needs to update the helper functions.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05ddecd_8192ad94",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Do we actually need to partition by all the hidden columns?\n\nI think we only need stack_id right?\n\nI think it doesn\u0027t matter because all stack_id\u0027s will have the same parent_stack_id, and the depth is sort of factored in based on the hashing of names, and obviously name will be factored in but there might be multiple slice names per stack_id which I think isn\u0027t what we want, but I suppose if you do name first you\u0027ll then partition it down to stack_id so it all sort of works out.\n\nThe following query in my test trace doesn\u0027t return any rows, which seems to validate this.\n\n```\nSELECT name\nFROM (\n  SELECT name,\n    SUM(dur) OVER (PARTITION BY name, stack_id) as sum_name_and_stack_id,\n    SUM(dur) OVER (PARTITION BY stack_id) as sum_stack_id\n  FROM slice WHERE track_id \u003d 71 AND dur !\u003d -1 AND depth \u003d 0\n)\nWHERE sum_name_and_stack_id !\u003d sum_stack_id;\n```\n\ncontext generated query:\n```\n  COUNT(\"slice id (COUNT)\") OVER (PARTITION BY \"slice name (stack)\",  \"slice name (hidden)\",  \"slice depth (hidden)\",  \"slice stack_id (hidden)\",  \"slice parent_stack_id (hidden)\") AS \"slice id (COUNT)\",\n  ```",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192a5c9a_d9b26652",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "This also should be factored out so we don\u0027t refer to SLICE_STACK_COLUMN directory but rather, we should make a function like\n\nif (pivot !\u003d\u003d undefined \u0026\u0026 !isStackPivot(pivot.tableName, pivot.columnName))",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbc97b0_0e4bcdf7",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Why do we add these? the comments imply we remove them later.\n\nAnd I don\u0027t seem to see any time we use this with these whereFilters so could we just not add them? in any generated query (when I was looking at the console).",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428c5e9b_6b6fb0e3",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "This is a very long case statement. Lets think about how we can factor this into functions so one case statement fits in one page.",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03585f2_0209b15a",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "nit: Do we need this? I think we decided now since you have it commented out 😊",
+      "range": {
+        "startLine": 336,
+        "startChar": 7,
+        "endLine": 338,
+        "endChar": 0
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8c2f7c_569122c3",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Probably after this line we\u0027ve done initial validation and could call a function to issue the descendants query.",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d49030f7_957a1a3d",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Why do we need this slice descendant_slice call? What uses it? I couldn\u0027t figure out how to trigger it in the UI?",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10248ca_db40a31d",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "This code is functionally repeated below except we use descendant_slice_by_stack. Perhaps we should just check that after the if/else so we only do it once?",
+      "range": {
+        "startLine": 387,
+        "startChar": 9,
+        "endLine": 393,
+        "endChar": 11
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807aabb9_1e04be76",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "nit: if it exists",
+      "range": {
+        "startLine": 419,
+        "startChar": 54,
+        "endLine": 419,
+        "endChar": 63
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b539285_53e821a3",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "nit: this needs a comment to inform use what this is. I.E.\n\n/* is_stack_query \u003d */ true",
+      "range": {
+        "startLine": 425,
+        "startChar": 12,
+        "endLine": 425,
+        "endChar": 16
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa47fcd_394cf832",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "nit: here also seems like this can be removed?",
+      "range": {
+        "startLine": 472,
+        "startChar": 4,
+        "endLine": 473,
+        "endChar": 77
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6b2277_8968e096",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "We can\u0027t assume that stackPivot -\u003e slice table.\n\nSo perhaps we need something like\n\n```\nexpandWhereFilters.push(...getPivotFilters(expandPivots[0]));\n```\n\nActually you do it generically below:\n\n```\n        // Only query top level slices, descendants can be generated\n          // when expanded.\n          whereFilers.push(`${pivots[0].tableName}.depth \u003d 0`);\n```\n\nI wonder how much we could clean this up to reduce these multiple cases. It might make sense \n\nto try and move this into a function so that it can share the code in the \u0027QUERY\u0027 action and the \u0027EXPAND\u0027",
+      "range": {
+        "startLine": 501,
+        "startChar": 0,
+        "endLine": 502,
+        "endChar": 53
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f45e5ba_707c856b",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "We should definitely comment where these numbers are coming from, and again call out what happens if it doesn\u0027t exist (we get an empty array and thus the push in the if will just append nothing).",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 64
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4eb1082_c84bb4f5",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "This need a comment to explain what parameter this is.\n\n/* columnIdx \u003d */",
+      "range": {
+        "startLine": 597,
+        "startChar": 77,
+        "endLine": 597,
+        "endChar": 78
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3d030d2_4b031d72",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "This is already in a function so it might be okay here, but we might want to move it to one close to all the others. so something like.\n\nRemoveHiddenAndAddStackColumns(columns);",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 651,
+        "endChar": 5
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd7f631_883fd143",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Lets clean this up. There are a lot of if\u0027 else if here.\n\n```\nif (erro checking) {\n  throw Error\n}\n// no new else if.\nif (row \u003d\u003d\u003d undefined) {\n  cells.push(m(\u0027td\u0027, \u0027\u0027));\n  continue;\n}\nif (has(column.name)) {\n  push(...);\n  continue;\n}\n// no else statement\nlet value \u003d row\nif (aggregation !\u003d\u003d undefined) {\n  value \u003d ...\n} else {\n  value \u003d row.depth * 2 + row.depth \u003e 0 ? EXPAND_ICON_SPACE : 0 + value.length, \u0027 \u0027)\n}\n```\n\nThen we don\u0027t have more then one if level of nesting which makes everything much more readable.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 53
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fcb5f2b_571aed0b",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "nit: Add a comment\n\n// We can\u0027t group by a stack column..\n\nAlso lets use the helper function we\u0027re adding.\n\n!helper.isPivot \u0026\u0026 isStackPivot(tableName, column)",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd0303a_4c406510",
+        "filename": "ui/src/frontend/pivot_table_helper.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T20:30:20Z",
+      "side": 1,
+      "message": "Should this be a function? As we add new stacks we\u0027re not going to just be slice table so we should really have this contained.\n\nLike\n\na function\n\n```\nbool isStackPivot(tableName, columnName) {\n  return tableName \u003d\u003d\u003d \u0027slice\u0027 \u0026\u0026 columnName \u003d\u003d\u003d SLICE_STACK_COLUMN;\n}\n```\n\nAnd then in future we just need to modify this function to add the new column.\n\nAlso you can then splify this as just a return below to\n\nreturn {tableName, columnName, isStackPivot: isStackPivot(tableName, columnName)};\n\nand the check above with the throw as well.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
