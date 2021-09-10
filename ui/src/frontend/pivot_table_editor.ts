@@ -42,11 +42,12 @@ export class ColumnPicker implements m.ClassComponent<PivotTableEditorAttrs> {
     for (const {tableName, columns} of helper.availableColumns) {
       const options = [];
       for (const column of columns) {
+        let hidden = false;
         if (!helper.isPivot && tableName === 'slice' &&
             column === SLICE_STACK_COLUMN) {
-          continue;
+          hidden = true;
         }
-        options.push(m('option', {value: column, key: column}, column));
+        options.push(m('option', {hidden, value: column, key: column}, column));
       }
       columnOptionGroup.push(m('optgroup', {label: tableName}, options));
     }
