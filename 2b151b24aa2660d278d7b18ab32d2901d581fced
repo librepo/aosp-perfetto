@@ -16,6 +16,23 @@
       "message": "Sami, PTAL 😊 -- or defer to Primiano I guess ;)",
       "revId": "2b151b24aa2660d278d7b18ab32d2901d581fced",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059c120b_0225ee2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-10T17:34:45Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2b151b24aa2660d278d7b18ab32d2901d581fced",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
