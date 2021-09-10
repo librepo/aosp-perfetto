@@ -15,13 +15,14 @@
 import {Actions} from '../common/actions';
 import {Engine} from '../common/engine';
 import {
+  AggregationAttrs,
   AVAILABLE_AGGREGATIONS,
   AVAILABLE_TABLES,
+  PivotAttrs,
   PivotTableQueryResponse,
   RowAttrs,
   SLICE_STACK_COLUMN,
   SLICE_STACK_HELPER_COLUMNS,
-  WHERE_FILTERS
 } from '../common/pivot_table_data';
 import {
   getAggregationAlias,
@@ -61,7 +62,7 @@ function getExpandableColumn(pivotTableId: string, columns: string[]): string|
   return undefined;
 }
 
-function getRelatedWhereFilters(
+function getRowWhereFilters(
     pivotTableId: string,
     columns: string[],
     row: Row,
@@ -79,11 +80,16 @@ function getRelatedWhereFilters(
   for (const column of columns) {
     const pivot =
         selectedPivots.find(element => getPivotAlias(element) === column);
-    if (pivot !== undefined && pivot.columnName !== SLICE_STACK_COLUMN) {
-      whereFilters.set(
-          column,
-          `CAST(${pivot.tableName}.${pivot.columnName} AS TEXT) = '${
-              row[column]!.toString()}'`);
+    if (pivot !== undefined && !pivot.isStackPivot) {
+      if (row[column]!.toString() === 'NULL') {
+        whereFilters.set(
+            column, `${pivot.tableName}.${pivot.columnName} IS NULL`);
+      } else {
+        whereFilters.set(
+            column,
+            `CAST(${pivot.tableName}.${pivot.columnName} AS TEXT) = '${
+                row[column]!.toString()}'`);
+      }
     }
   }
 
@@ -121,15 +127,14 @@ function getPivotTableQueryResponseRows(
     expandableColumns.add(expandableColumn);
   }
 
-
   const newRows: RowAttrs[] = [];
   for (const row of rows) {
     newRows.push({
       row,
       expandableColumns,
       depth: 0,
-      whereFilters: getRelatedWhereFilters(
-          pivotTableId, columns, row, columnIdx, parentRow),
+      whereFilters:
+          getRowWhereFilters(pivotTableId, columns, row, columnIdx, parentRow),
       expandedRows: new Map()
     });
   }
@@ -263,8 +268,8 @@ function getDescendantRows(
       isLoadingQuery: false,
       expandableColumns,
       depth: depth - parentDepth,
-      whereFilters: getRelatedWhereFilters(
-          pivotTableId, columns, row, columnIdx, parentRow),
+      whereFilters:
+          getRowWhereFilters(pivotTableId, columns, row, columnIdx, parentRow),
       expandedRows: new Map()
     };
 
@@ -291,6 +296,23 @@ function getDescendantRows(
   return Array.from(newRows.values())
       .filter(
           row => row.row[parentStackIdColumn]?.toString() === parentRowStackId);
+}
+
+function selectedFromSlice(
+    pivots: PivotAttrs[], aggregations: AggregationAttrs[]) {
+  for (const pivot of pivots) {
+    if (pivot.tableName === 'slice') {
+      return true;
+    }
+  }
+
+  for (const aggregation of aggregations) {
+    if (aggregation.tableName === 'slice') {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 export class PivotTableController extends Controller<'main'> {
@@ -333,8 +355,25 @@ export class PivotTableController extends Controller<'main'> {
             descendantsAttrs.rowIndices,
             descendantsAttrs.expandedRowColumns);
 
-        // Only one cell can be expanded at a time.
-        // ancestorRow.expandedRows.forEach(value => value.isExpanded = false);
+        let hasDefinedHelperCols = true;
+        for (const column of SLICE_STACK_HELPER_COLUMNS) {
+          const columnName = getHiddenPivotAlias({
+            tableName:
+                pivotTable.selectedPivots[descendantsAttrs.columnIdx].tableName,
+            columnName: column,
+            isStackPivot: false
+          });
+          if (ancestorRow.row[columnName]!.toString() === 'NULL') {
+            hasDefinedHelperCols = false;
+            break;
+          }
+        }
+
+        if (!hasDefinedHelperCols) {
+          ancestorRow.expandedRows.set(
+              stackColumnName, {isExpanded: true, rows: []});
+          break;
+        }
 
         // No need to query if the row has been expanded before.
         if (ancestorRow.expandedRows.has(stackColumnName)) {
@@ -359,7 +398,7 @@ export class PivotTableController extends Controller<'main'> {
 
         // Remove stack related where filters (name, stack_id, depth,
         // parent_stack_id).
-        getRelatedWhereFilters(
+        getRowWhereFilters(
             this.pivotTableId,
             descendantsPivots.map(pivot => getPivotAlias(pivot)),
             ancestorRow.row,
@@ -368,10 +407,9 @@ export class PivotTableController extends Controller<'main'> {
 
         const descendantsWhereFilters =
             Array.from(descendantsTmpWhereFilters.values());
-        descendantsWhereFilters.push(...WHERE_FILTERS);
 
         // Decide which descendant operator to use.
-        const descendantsTables = [...AVAILABLE_TABLES];
+        let sliceTable = 'slice';
         const lastDescendantPivot =
             descendantsPivots[descendantsPivots.length - 1];
         if (lastDescendantPivot.columnName === 'id') {
@@ -385,11 +423,7 @@ export class PivotTableController extends Controller<'main'> {
           }
 
           if (lastDescendantPivot.tableName === 'slice') {
-            let sliceIdx = descendantsTables.length;
-            if (descendantsTables.includes('slice')) {
-              sliceIdx = descendantsTables.indexOf('slice');
-            }
-            descendantsTables[sliceIdx] = `descendant_slice(${id}) AS slice`;
+            sliceTable = `descendant_slice(${id}) AS slice`;
           }
         } else {
           const stackIdColumn = getHiddenPivotAlias({
@@ -407,13 +441,13 @@ export class PivotTableController extends Controller<'main'> {
           }
 
           if (lastDescendantPivot.tableName === 'slice') {
-            let sliceIdx = descendantsTables.length;
-            if (descendantsTables.includes('slice')) {
-              sliceIdx = descendantsTables.indexOf('slice');
-            }
-            descendantsTables[sliceIdx] =
-                `descendant_slice_by_stack(${stackId}) AS slice`;
+            sliceTable = `descendant_slice_by_stack(${stackId}) AS slice`;
           }
+        }
+
+        if (selectedFromSlice(
+                descendantsPivots, pivotTable.selectedAggregations)) {
+          descendantsWhereFilters.push('slice.dur != -1');
         }
 
         // Query the descendants and the next column (if exists).
@@ -421,8 +455,8 @@ export class PivotTableController extends Controller<'main'> {
             descendantsPivots,
             pivotTable.selectedAggregations,
             descendantsWhereFilters,
-            descendantsTables,
-            true);
+            sliceTable,
+            /* isStackQuery = */ true);
 
         ancestorRow.loadingColumn = getPivotAlias(
             pivotTable.selectedPivots[descendantsAttrs.columnIdx]);
@@ -469,17 +503,14 @@ export class PivotTableController extends Controller<'main'> {
             expandAttrs.rowIndices,
             expandAttrs.expandedRowColumns);
 
-        // Only one cell can be expanded at a time.
-        // expandRow.expandedRows.forEach(value => value.isExpanded = false);
-
         // No need to query if the row has been expanded before.
         if (expandRow.expandedRows.has(expandColumnName)) {
           expandRow.expandedRows.get(expandColumnName)!.isExpanded = true;
           break;
         }
 
+        // Add parent whereFilters.
         const expandWhereFilters = Array.from(expandRow.whereFilters.values());
-        expandWhereFilters.push(...WHERE_FILTERS);
 
         // Query the column after the expanded column.
         // Slice returns an empty array if indexes are out of bounds.
@@ -502,12 +533,16 @@ export class PivotTableController extends Controller<'main'> {
           expandWhereFilters.push('slice.depth = 0');
         }
 
+        if (selectedFromSlice(expandPivots, pivotTable.selectedAggregations)) {
+          expandWhereFilters.push('slice.dur != -1');
+        }
+
         const expandQuery = this.pivotTableQueryGenerator.generateQuery(
             expandPivots,
             pivotTable.selectedAggregations,
             expandWhereFilters,
-            AVAILABLE_TABLES,
-            false);
+            /* sliceTable = */ 'slice',
+            /* isStackQuery = */ false);
 
         expandRow.loadingColumn =
             getPivotAlias(pivotTable.selectedPivots[expandAttrs.columnIdx]);
@@ -566,9 +601,11 @@ export class PivotTableController extends Controller<'main'> {
 
         // Query the first column.
         const pivots = pivotTable.selectedPivots.slice(0, 1);
-        const whereFilers = [...WHERE_FILTERS];
+
+        const whereFilers = [];
 
         if (pivots.length > 0 && pivots[0].isStackPivot) {
+          // Query the next column with the stack column.
           pivots.push(...pivotTable.selectedPivots.slice(1, 2));
 
           // Only query top level slices, descendants can be generated
@@ -576,12 +613,16 @@ export class PivotTableController extends Controller<'main'> {
           whereFilers.push(`${pivots[0].tableName}.depth = 0`);
         }
 
+        if (selectedFromSlice(pivots, pivotTable.selectedAggregations)) {
+          whereFilers.push('slice.dur != -1');
+        }
+
         const query = this.pivotTableQueryGenerator.generateQuery(
             pivots,
             pivotTable.selectedAggregations,
             whereFilers,
-            AVAILABLE_TABLES,
-            false);
+            /* sliceTable = */ 'slice',
+            /* isStackQuery = */ false);
 
         if (query !== '') {
           globals.dispatch(
@@ -648,6 +689,9 @@ export class PivotTableController extends Controller<'main'> {
       columns = columns.filter(
           column => column !== 'stack_id' && column !== 'parent_stack_id');
       columns.push(SLICE_STACK_COLUMN);
+    }
+    if (tableName === 'thread_slice') {
+      columns = columns.filter(column => column.startsWith('thread_'));
     }
     return columns;
   }

@@ -69,9 +69,8 @@ export class PivotTableQueryGenerator {
   // getAggregationAlias).
   private generateJoinQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[], joinTables: string[]): string {
-    let joinQuery = 'SELECT\n';
-
+      whereFilters: string[], sliceTable: string,
+      isStackQuery: boolean): string {
     const pivotCols = [];
     for (const pivot of pivots) {
       if (pivot.isStackPivot) {
@@ -102,14 +101,57 @@ export class PivotTableQueryGenerator {
           `${getSqlAggregationAlias(aggregation)}`);
     }
 
-    joinQuery += pivotCols.concat(aggCols).join(',\n  ');
+    let tracks = '(\n';
+    tracks += 'SELECT\n';
+    tracks += 'track.id,\n';
+    tracks += '  process_track.upid,\n';
+    tracks += '  thread_track.utid\n';
+    tracks += 'FROM\n';
+    tracks += 'track LEFT JOIN\n';
+    tracks += '  thread_track ON thread_track.id = track.id LEFT JOIN\n';
+    tracks += '  process_track ON track.id = process_track.id\n';
+    tracks += ') AS tracks';
+
+    let slices = '(\n';
+    slices += `${sliceTable} LEFT JOIN\n`;
+    slices += '  thread_slice ON slice.id = thread_slice.id\n';
+    slices += ')';
+
+    let tables = '(\n';
+    tables += 'process LEFT JOIN\n';
+    tables += '  thread ON process.upid = thread.upid\n';
+    tables += ')';
+
+    let joinQuery = 'SELECT\n';
+    joinQuery += `${pivotCols.concat(aggCols).join(',\n  ')}`;
     joinQuery += '\n';
     joinQuery += 'FROM\n';
-    joinQuery += joinTables.join(',\n  ');
-    joinQuery += '\n';
-    joinQuery += 'WHERE\n';
-    joinQuery += whereFilters.join(' AND\n  ');
-    joinQuery += '\n';
+    joinQuery += `${slices} LEFT JOIN (\n`;
+    joinQuery += `${tracks} LEFT JOIN ${tables} ON thread.utid = tracks.utid\n`;
+    joinQuery += ') ON tracks.id = slice.track_id\n';
+    if (whereFilters.length > 0) {
+      joinQuery += 'WHERE\n';
+      joinQuery += `${whereFilters.join(' AND\n  ')}`;
+      joinQuery += '\n';
+    }
+
+    if (!isStackQuery) {
+      joinQuery += 'UNION ALL\n';
+
+      joinQuery += 'SELECT\n';
+      joinQuery += `${pivotCols.concat(aggCols).join(',\n  ')}`;
+      joinQuery += '\n';
+      joinQuery += 'FROM\n';
+      joinQuery += '(\n';
+      joinQuery +=
+          `${tracks} LEFT JOIN ${tables} ON thread.utid = tracks.utid\n`;
+      joinQuery += `) LEFT JOIN ${slices} ON tracks.id = slice.track_id\n`;
+      joinQuery += 'WHERE\n';
+      joinQuery +=
+          `${['slice.id IS NULL'].concat(whereFilters).join(' AND\n  ')}`;
+      joinQuery += '\n';
+    }
+
     return joinQuery;
   }
 
@@ -117,11 +159,12 @@ export class PivotTableQueryGenerator {
   // all sets of appended pivots ({pivot1}, {pivot1, pivot2}, etc).
   private generateAggregationQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[], joinTables: string[]): string {
+      whereFilters: string[], sliceTable: string,
+      isStackQuery: boolean): string {
     // No need for this query if there are no aggregations.
     if (aggregations.length === 0) {
       return this.generateJoinQuery(
-          pivots, aggregations, whereFilters, joinTables);
+          pivots, aggregations, whereFilters, sliceTable, isStackQuery);
     }
 
     let aggQuery = 'SELECT\n';
@@ -148,8 +191,8 @@ export class PivotTableQueryGenerator {
     aggQuery += pivotCols.concat(aggCols).join(',\n  ');
     aggQuery += '\n';
     aggQuery += 'FROM (\n';
-    aggQuery +=
-        this.generateJoinQuery(pivots, aggregations, whereFilters, joinTables);
+    aggQuery += this.generateJoinQuery(
+        pivots, aggregations, whereFilters, sliceTable, isStackQuery);
     aggQuery += ')\n';
     return aggQuery;
   }
@@ -159,7 +202,7 @@ export class PivotTableQueryGenerator {
   // columns and orders by each aggregation as requested.
   generateQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[], joinTables: string[],
+      whereFilters: string[], sliceTable: string,
       isStackQuery: boolean): string {
     // No need to generate query if there is no selected pivots or
     // aggregations.
@@ -177,7 +220,7 @@ export class PivotTableQueryGenerator {
     query += '\n';
     query += 'FROM (\n';
     query += this.generateAggregationQuery(
-        pivots, aggregations, whereFilters, joinTables);
+        pivots, aggregations, whereFilters, sliceTable, isStackQuery);
     query += ')\n';
     query += 'GROUP BY ';
 
