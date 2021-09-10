@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfecfc4d_fe51cb26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-09-10T19:57:48Z",
+      "side": 1,
+      "message": "This is moving ag/15687352 to AOSP instead.",
+      "revId": "19a2fe2d68b67cf92b3643f18b68aa7d74612f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
