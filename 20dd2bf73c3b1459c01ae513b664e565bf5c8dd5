@@ -16,6 +16,69 @@
       "message": "Please take a look.",
       "revId": "20dd2bf73c3b1459c01ae513b664e565bf5c8dd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082317f5_a0d91626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-10T10:14:59Z",
+      "side": 1,
+      "message": "LGTM with minor comments on the labels\nthanks!",
+      "revId": "20dd2bf73c3b1459c01ae513b664e565bf5c8dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f7b723_d9b2c439",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-10T10:14:59Z",
+      "side": 1,
+      "message": "just \"Resolve kernel symbols\" (ksyms is too obscure)",
+      "range": {
+        "startLine": 769,
+        "startChar": 18,
+        "endLine": 769,
+        "endChar": 33
+      },
+      "revId": "20dd2bf73c3b1459c01ae513b664e565bf5c8dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adc886e_e8f55daa",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-10T10:14:59Z",
+      "side": 1,
+      "message": "Enables lookup via /proc/kallsyms for workqueue, sched_blocked_reason and other events (userdebug/eng only)",
+      "range": {
+        "startLine": 771,
+        "startChar": 18,
+        "endLine": 771,
+        "endChar": 44
+      },
+      "revId": "20dd2bf73c3b1459c01ae513b664e565bf5c8dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
