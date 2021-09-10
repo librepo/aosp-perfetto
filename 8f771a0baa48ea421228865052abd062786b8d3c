@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daa5803_446a5187",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:33:21Z",
+      "side": 1,
+      "message": "Should this be in the add new PivotTable? Or should it be something set after constructing the pivot table (defaulting to all time).\n\nThis would allow us to easily change it so we could filter by different time ranges (I.E. the filter to current time view).",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422f7817_4df2a8da",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:33:21Z",
+      "side": 1,
+      "message": "Why did this change? I don\u0027t see you changing the computation of area.",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911895eb_6fb7a83c",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:33:21Z",
+      "side": 1,
+      "message": "Rather then issuing a separate query to get the total aggregations, should we just add a \"SUM(dur) OVER ()\" in the query generator? This would be the same as a total I believe? and then we could always display it, and don\u0027t have to issue two queries (which seems to take a significant amount of time).",
+      "range": {
+        "startLine": 653,
+        "startChar": 14,
+        "endLine": 667,
+        "endChar": 66
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b930198e_511d819a",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:33:21Z",
+      "side": 1,
+      "message": "nit: place this first and return to reduce nesting.\n\nI.E.\n\nif (pivotTable.selectedAggregations.length \u003c\u003d 0) {\n  ...\n  return;\n}\n// selectedAggregations PivotTable.\n...",
+      "range": {
+        "startLine": 675,
+        "startChar": 13,
+        "endLine": 681,
+        "endChar": 13
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c57f3b_0c1b96f3",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-10T21:33:21Z",
+      "side": 1,
+      "message": "Lets add a function to reduce nesting\n\nShowPivotEditorModal(helper);\n\nShowPivotEditorModel(helper) {\n  if (helper \u003d\u003d undefined || !helper.editPivotTableModelOpen) {\n    return;\n  }\n  ...\n  showModal({...});\n}",
+      "range": {
+        "startLine": 306,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 9
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
