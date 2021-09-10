@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {CallsiteInfo} from '../common/state';
+import {CallsiteInfo} from './state';
 
 export const SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY = 'SPACE';
 export const ALLOC_SPACE_MEMORY_ALLOCATED_KEY = 'ALLOC_SPACE';
