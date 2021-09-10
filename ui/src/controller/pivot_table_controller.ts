@@ -408,6 +408,9 @@ export class PivotTableController extends Controller<'main'> {
         const descendantsWhereFilters =
             Array.from(descendantsTmpWhereFilters.values());
 
+        // Add table-wide whereFilters.
+        descendantsWhereFilters.push(...pivotTable.whereFilters);
+
         // Decide which descendant operator to use.
         let sliceTable = 'slice';
         const lastDescendantPivot =
@@ -512,6 +515,9 @@ export class PivotTableController extends Controller<'main'> {
         // Add parent whereFilters.
         const expandWhereFilters = Array.from(expandRow.whereFilters.values());
 
+        // Add table-wide whereFilters.
+        expandWhereFilters.push(...pivotTable.whereFilters);
+
         // Query the column after the expanded column.
         // Slice returns an empty array if indexes are out of bounds.
         const expandPivots = pivotTable.selectedPivots.slice(
@@ -602,7 +608,8 @@ export class PivotTableController extends Controller<'main'> {
         // Query the first column.
         const pivots = pivotTable.selectedPivots.slice(0, 1);
 
-        const whereFilers = [];
+        // Add table-wide whereFilters.
+        const whereFilers = [...pivotTable.whereFilters];
 
         if (pivots.length > 0 && pivots[0].isStackPivot) {
           // Query the next column with the stack column.
@@ -636,11 +643,42 @@ export class PivotTableController extends Controller<'main'> {
 
             console.log(`Query ${query} took ${resp.durationMs} ms`);
             const data = getPivotTableQueryResponse(this.pivotTableId, resp, 0);
-            publishQueryResult({id: this.pivotTableId, data});
+            if (pivotTable.selectedAggregations.length > 0) {
+              const totalAggQuery = this.pivotTableQueryGenerator.generateQuery(
+                  /* pivots = */[],
+                  pivotTable.selectedAggregations,
+                  whereFilers,
+                  /* sliceTable = */ 'slice',
+                  /* isStackQuery = */ false);
+              runQuery(this.pivotTableId, totalAggQuery, this.engine)
+                  .then(totalAggResp => {
+                    if (totalAggResp.error) {
+                      throw Error(`Total aggregations query ${
+                          totalAggQuery} resulted in SQL error: ${
+                          totalAggResp.error}`);
+                    }
+                    console.log(`Total aggregations query ${
+                        totalAggQuery} took ${totalAggResp.durationMs} ms`);
+                    if (totalAggResp.rows.length === 0) {
+                      throw Error(
+                          'Total aggregations query resulted in 0 rows');
+                    }
 
-            this.queryResp = data;
-            globals.dispatch(
-                Actions.toggleQueryLoading({pivotTableId: this.pivotTableId}));
+                    data.totalAggregations = totalAggResp.rows[0];
+
+                    publishQueryResult({id: this.pivotTableId, data});
+
+                    this.queryResp = data;
+                    globals.dispatch(Actions.toggleQueryLoading(
+                        {pivotTableId: this.pivotTableId}));
+                  });
+            } else {
+              publishQueryResult({id: this.pivotTableId, data});
+
+              this.queryResp = data;
+              globals.dispatch(Actions.toggleQueryLoading(
+                  {pivotTableId: this.pivotTableId}));
+            }
           });
         } else {
           publishQueryResult({id: this.pivotTableId, data: undefined});

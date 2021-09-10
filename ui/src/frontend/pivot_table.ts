@@ -108,6 +108,10 @@ class PivotTableHeader implements m.ClassComponent<PivotTableHeaderAttrs> {
                    }
                  },
                  sortIcon) :
+               null),
+          (!isPivot && resp.totalAggregations !== undefined ?
+               m('.total-aggregation',
+                 `(${resp.totalAggregations[column.name]})`) :
                null)));
     }
     return m('tr', cols);
@@ -295,7 +299,9 @@ export class PivotTable extends Panel<PivotTableAttrs> {
               (pivotTable.isLoadingQuery ? m('.pivot-table-spinner') : null),
               (resp !== undefined && !pivotTable.isLoadingQuery ?
                    m('span.code',
-                     `Query took ${Math.round(resp.durationMs)} ms`) :
+                     `Query took ${
+                         Math.round(resp.durationMs)} ms - Selected range: ${
+                         pivotTable.selectedRangeMs} ms`) :
                    null)),
             m('button',
               {

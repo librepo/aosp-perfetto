@@ -19,6 +19,8 @@ export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
 export const SLICE_STACK_HELPER_COLUMNS =
     ['name', 'depth', 'stack_id', 'parent_stack_id'];
 export const SLICE_STACK_COLUMN = 'name (stack)';
+export const DEFAULT_PIVOT_TABLE_ID = 'pivot-table';
+export const SLICE_AGGREGATION_PIVOT_TABLE_ID = 'pivot-table-slices';
 
 export interface AggregationAttrs {
   tableName: string;
@@ -79,4 +81,5 @@ export interface PivotTableQueryResponse {
   error?: string;
   durationMs: number;
   rows: RowAttrs[];
+  totalAggregations?: Row;
 }
