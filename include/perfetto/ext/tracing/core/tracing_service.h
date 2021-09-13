@@ -61,6 +61,7 @@ class PERFETTO_EXPORT ProducerEndpoint {
   // identified by their name (i.e. DataSourceDescriptor.name)
   virtual void RegisterDataSource(const DataSourceDescriptor&) = 0;
   virtual void UnregisterDataSource(const std::string& name) = 0;
+  virtual void UpdateDataSource(const DataSourceDescriptor&) = 0;
 
   // Associate the trace writer with the given |writer_id| with
   // |target_buffer|. The service may use this information to retrieve and

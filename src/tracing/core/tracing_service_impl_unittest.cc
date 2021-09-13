@@ -37,6 +37,7 @@
 #include "src/tracing/test/test_shared_memory.h"
 #include "test/gtest_and_gmock.h"
 
+#include "protos/perfetto/common/track_event_descriptor.gen.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.gen.h"
 #include "protos/perfetto/trace/test_event.gen.h"
 #include "protos/perfetto/trace/test_event.pbzero.h"
@@ -3546,6 +3547,8 @@ TEST_F(TracingServiceImplTest, QueryServiceState) {
   producer1->RegisterDataSource("p1_ds");
   producer2->RegisterDataSource("p2_ds");
 
+  producer2->RegisterDataSource("common_ds");
+
   TracingServiceState svc_state = consumer->QueryServiceState();
 
   EXPECT_EQ(svc_state.producers_size(), 2);
@@ -3570,6 +3573,9 @@ TEST_F(TracingServiceImplTest, QueryServiceState) {
   EXPECT_EQ(svc_state.data_sources().at(3).producer_id(), 2);
   EXPECT_EQ(svc_state.data_sources().at(3).ds_descriptor().name(), "p2_ds");
 
+  EXPECT_EQ(svc_state.data_sources().at(4).producer_id(), 2);
+  EXPECT_EQ(svc_state.data_sources().at(4).ds_descriptor().name(), "common_ds");
+
   // Test that descriptors are cleared when a producer disconnects.
   producer1.reset();
   svc_state = consumer->QueryServiceState();
@@ -3581,6 +3587,71 @@ TEST_F(TracingServiceImplTest, QueryServiceState) {
   EXPECT_EQ(svc_state.data_sources().at(0).ds_descriptor().name(), "common_ds");
   EXPECT_EQ(svc_state.data_sources().at(1).producer_id(), 2);
   EXPECT_EQ(svc_state.data_sources().at(1).ds_descriptor().name(), "p2_ds");
+}
+
+TEST_F(TracingServiceImplTest, UpdateDataSource) {
+  std::unique_ptr<MockConsumer> consumer = CreateMockConsumer();
+  consumer->Connect(svc.get());
+
+  std::unique_ptr<MockProducer> producer1 = CreateMockProducer();
+  producer1->Connect(svc.get(), "producer1", /*uid=*/0);
+
+  std::unique_ptr<MockProducer> producer2 = CreateMockProducer();
+  producer2->Connect(svc.get(), "producer2", /*uid=*/1002);
+
+  producer1->RegisterTrackEventDataSource({"cat1"});
+  producer2->RegisterTrackEventDataSource({});
+
+  TracingServiceState svc_state = consumer->QueryServiceState();
+
+  auto parse_desc = [](const perfetto::protos::gen::DataSourceDescriptor& dsd) {
+    perfetto::protos::gen::TrackEventDescriptor desc;
+    auto desc_raw = dsd.track_event_descriptor_raw();
+    EXPECT_TRUE(desc.ParseFromArray(desc_raw.data(), desc_raw.size()));
+    return desc;
+  };
+
+  EXPECT_EQ(svc_state.data_sources_size(), 2);
+
+  EXPECT_EQ(svc_state.data_sources().at(0).producer_id(), 1);
+  EXPECT_EQ(svc_state.data_sources().at(0).ds_descriptor().name(), "track_event");
+  auto ted = parse_desc(svc_state.data_sources().at(0).ds_descriptor());
+  EXPECT_EQ(ted.available_categories_size(), 1);
+  EXPECT_EQ(ted.available_categories()[0].name(), "cat1");
+
+  EXPECT_EQ(svc_state.data_sources().at(1).producer_id(), 2);
+  EXPECT_EQ(svc_state.data_sources().at(1).ds_descriptor().name(), "track_event");
+  ted = parse_desc(svc_state.data_sources().at(1).ds_descriptor());
+  EXPECT_EQ(ted.available_categories_size(), 0);
+
+  // Test that TrackEvent DataSource is updated.
+  producer2->UpdateTrackEventDataSource({"cat1", "cat2"});
+
+  svc_state = consumer->QueryServiceState();
+
+  EXPECT_EQ(svc_state.data_sources_size(), 2);
+
+  EXPECT_EQ(svc_state.data_sources().at(0).producer_id(), 1);
+  EXPECT_EQ(svc_state.data_sources().at(0).ds_descriptor().name(), "track_event");
+  ted = parse_desc(svc_state.data_sources().at(0).ds_descriptor());
+  EXPECT_EQ(ted.available_categories_size(), 1);
+
+  EXPECT_EQ(svc_state.data_sources().at(1).producer_id(), 2);
+  EXPECT_EQ(svc_state.data_sources().at(1).ds_descriptor().name(), "track_event");
+  ted = parse_desc(svc_state.data_sources().at(1).ds_descriptor());
+  EXPECT_EQ(ted.available_categories_size(), 2);
+  EXPECT_EQ(ted.available_categories()[0].name(), "cat1");
+  EXPECT_EQ(ted.available_categories()[1].name(), "cat2");
+
+  // Test removal of a category.
+  producer2->UpdateTrackEventDataSource({"cat2"});
+
+  svc_state = consumer->QueryServiceState();
+
+  EXPECT_EQ(svc_state.data_sources().at(1).producer_id(), 2);
+  ted = parse_desc(svc_state.data_sources().at(1).ds_descriptor());
+  EXPECT_EQ(ted.available_categories_size(), 1);
+  EXPECT_EQ(ted.available_categories()[0].name(), "cat2");
 }
 
 TEST_F(TracingServiceImplTest, LimitSessionsPerUid) {

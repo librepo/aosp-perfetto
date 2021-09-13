@@ -2329,6 +2329,7 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
                 producer_id, desc.name().c_str());
 
   PERFETTO_DCHECK(!desc.name().empty());
+
   auto reg_ds = data_sources_.emplace(desc.name(),
                                       RegisteredDataSource{producer_id, desc});
 
@@ -2436,6 +2437,26 @@ void TracingServiceImpl::UnregisterDataSource(ProducerID producer_id,
       "Tried to unregister a non-existent data source \"%s\" for "
       "producer %" PRIu16,
       name.c_str(), producer_id);
+}
+
+void TracingServiceImpl::UpdateDataSource(ProducerID producer_id,
+                                          const DataSourceDescriptor& desc) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_DLOG("Producer %" PRIu16 " updated data source \"%s\"",
+                producer_id, desc.name().c_str());
+
+  PERFETTO_DCHECK(!desc.name().empty());
+
+  // If this producer has already registered a matching descriptor name, just
+  // update the descriptor.
+  auto range = data_sources_.equal_range(desc.name());
+  for (auto it = range.first; it != range.second; ++it) {
+    if (it->second.producer_id == producer_id &&
+        it->second.descriptor.name() == desc.name()) {
+      it->second.descriptor = desc;
+      return;
+    }
+  }
 }
 
 TracingServiceImpl::DataSourceInstance* TracingServiceImpl::SetupDataSource(
@@ -3615,6 +3636,17 @@ void TracingServiceImpl::ProducerEndpointImpl::UnregisterDataSource(
     const std::string& name) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   service_->UnregisterDataSource(id_, name);
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::UpdateDataSource(
+    const DataSourceDescriptor& desc) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (desc.name().empty()) {
+    PERFETTO_DLOG("Received UpdateDataSource() with empty name");
+    return;
+  }
+
+  service_->UpdateDataSource(id_, desc);
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::RegisterTraceWriter(
