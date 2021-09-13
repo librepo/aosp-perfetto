@@ -114,7 +114,9 @@ export function genConfig(
   const atraceCats = new Set<string>(uiCfg.atrace ? uiCfg.atraceCats : []);
   const atraceApps = new Set<string>();
   const chromeCategories = new Set<string>();
-  uiCfg.chromeCategoriesSelected.forEach(it => chromeCategories.add(it));
+  uiCfg.defaultCategoriesSelected.forEach(it => chromeCategories.add(it));
+  uiCfg.disabledByDefaultCategoriesSelected.forEach(
+      it => chromeCategories.add(it));
 
   let procThreadAssociationPolling = false;
   let procThreadAssociationFtrace = false;

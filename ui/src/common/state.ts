@@ -495,7 +495,8 @@ export interface RecordConfig {
   procStats: boolean;
   procStatsPeriodMs: number;
 
-  chromeCategoriesSelected: string[];
+  defaultCategoriesSelected: string[];
+  disabledByDefaultCategoriesSelected: string[];
 
   chromeLogs: boolean;
   taskScheduling: boolean;
@@ -572,7 +573,8 @@ export function createEmptyRecordConfig(): RecordConfig {
     procStats: false,
     procStatsPeriodMs: 1000,
 
-    chromeCategoriesSelected: [],
+    defaultCategoriesSelected: [],
+    disabledByDefaultCategoriesSelected: [],
 
     chromeLogs: false,
     taskScheduling: false,

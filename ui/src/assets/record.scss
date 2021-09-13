@@ -820,6 +820,22 @@
       }
     }
 
+    &.singlecolumn {
+      padding: 0;
+      max-width: 100%;
+      width: 100%;
+      overflow-y: auto;
+      height: 400px;
+      optgroup {
+        display: grid;
+        padding: 0;
+        grid-template-columns: 1fr;
+      }
+      option {
+        margin: 0;
+      }
+    }
+
     &.multicolumn {
       padding: 0;
       max-width: 100%;
