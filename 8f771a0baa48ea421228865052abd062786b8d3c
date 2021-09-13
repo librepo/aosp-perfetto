@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebada766_800f6794",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:21:05Z",
+      "side": 1,
+      "message": "I couldn\u0027t see where selectedRangeMs is used in this CL. Is it going to be used in a follow up, or did I miss a use?",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 21
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a4cdd6_856be80d",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:21:05Z",
+      "side": 1,
+      "message": "given the types above area should never be undefined here right?",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "422f7817_4df2a8da",
         "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
         "patchSetId": 4
@@ -31,6 +77,29 @@
       "writtenOn": "2021-09-10T21:33:21Z",
       "side": 1,
       "message": "Why did this change? I don\u0027t see you changing the computation of area.",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12291cf_945aded2",
+        "filename": "ui/src/controller/aggregation/slice_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:21:05Z",
+      "side": 1,
+      "message": "We normally try to keep the times either in seconds or ns, would it be possible to do the same here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 19
+      },
       "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
