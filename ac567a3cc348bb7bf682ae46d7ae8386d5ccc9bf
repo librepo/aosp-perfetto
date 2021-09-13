@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d07f2d5_1dbb043e",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-13T10:37:42Z",
+      "side": 0,
+      "message": "This selector does not seem to have been used recently (all Dropdown component instances have had .multicolumn class before this CL) and it did not work correctly for single-column multiple selection list that this CL introduces, so I\u0027ve removed it.",
+      "revId": "ac567a3cc348bb7bf682ae46d7ae8386d5ccc9bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
