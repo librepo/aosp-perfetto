@@ -33,10 +33,8 @@
 #define PERFETTO_DCHECK_IS_ON() 1
 #elif PERFETTO_BUILDFLAG(PERFETTO_FORCE_DCHECK_OFF)
 #define PERFETTO_DCHECK_IS_ON() 0
-#elif defined(DCHECK_ALWAYS_ON) ||                                         \
-    (!defined(NDEBUG) && (PERFETTO_BUILDFLAG(PERFETTO_STANDALONE_BUILD) || \
-                          PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD) ||   \
-                          PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)))
+#elif (defined(DCHECK_ALWAYS_ON) || !defined(NDEBUG)) && \
+    PERFETTO_BUILDFLAG(PERFETTO_CHROMIUM_BUILD)
 #define PERFETTO_DCHECK_IS_ON() 1
 #else
 #define PERFETTO_DCHECK_IS_ON() 0
