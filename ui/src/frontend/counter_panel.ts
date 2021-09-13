@@ -34,6 +34,7 @@ export class CounterDetailsPanel extends Panel<CounterDetailsPanelAttrs> {
               '.details-table',
               [m('table.half-width',
                  [
+                   m('tr', m('th', `Name`), m('td', `${counterInfo.name}`)),
                    m('tr',
                      m('th', `Start time`),
                      m('td', `${timeToCode(counterInfo.startTime)}`)),
