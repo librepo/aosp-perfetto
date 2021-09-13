@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e61a284b_5c4be780",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:34:28Z",
+      "side": 1,
+      "message": "Could we avoid hard coding widths in px here if possible. I tried removing them in devtools and it didn\u0027t seem to change the layout. Maybe I was missing something though",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 16
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301c22a9_cebccf74",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:34:28Z",
+      "side": 1,
+      "message": "While I\u0027m looking at this we should avoid using a table for this layout but don\u0027t worry about that for this CL. I can send you a note on what I would suggest.",
+      "range": {
+        "startLine": 667,
+        "startChar": 0,
+        "endLine": 691,
+        "endChar": 3
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8b989e0_b53ef419",
         "filename": "ui/src/common/pivot_table_query_generator.ts",
         "patchSetId": 6
@@ -116,6 +162,29 @@
         "startChar": 0,
         "endLine": 539,
         "endChar": 0
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa61ebb5_7add85a4",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T10:34:28Z",
+      "side": 1,
+      "message": "nit: this is the same as:\n\n  const hidden \u003d !helper.isPivot \u0026\u0026 tableName \u003d\u003d\u003d \u0027slice\u0027 \u0026\u0026 column \u003d\u003d\u003d SLICE_STACK_COLUMN;",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 9
       },
       "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
