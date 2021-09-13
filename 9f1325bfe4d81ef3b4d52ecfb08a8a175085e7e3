@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a277f6fc_2e0a189d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Should this live somewhere else? I think all of these stackPivot helper functions should either live somewhere together like in a pivot_table_common.ts or in pivot_table_helper.ts.\n\nBasically when adding a new pivot stack column we would hopefully only need to edit a single file, and everything else will just \u0027work\u0027\n\nI.E. \n\nSLICE_STACK_HELPER_COLUMNS/SLICE_STACK_COLUMN would be defined in that file, and all the functions that used those arrays would be in that file. Then a new stack column would just be as simple as adding a new array of hidden values and checking the column name, and modifying all the helper functions to properly map restrictions (stack_id, etc).",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ecf4bed_245e2650",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "This should be hidden inside a function as well. stack_id is the right column for slice table, but might not be for say callstack table. So if we have a function like getStackPivotPartition(pivot); that assumption disappears from the generator.",
+      "range": {
+        "startLine": 149,
+        "startChar": 32,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10500b55_07e5a010",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "This function should also live with all other stack related functions.",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b30ff4e_892140d4",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "As discussed we\u0027ll need to remove this and go towards adding new rows to arrange the data instead.",
+      "range": {
+        "startLine": 318,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 5
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099dda54_f50bc925",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Should probably throw here right? Otherwise we\u0027ll through on a undefined table SQL error anyway.",
+      "range": {
+        "startLine": 335,
+        "startChar": 10,
+        "endLine": 335,
+        "endChar": 25
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84499a5c_866af17f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "This function should also live with all other stack related functions.",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44409d2_7f0db96c",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Don\u0027t we know this to always be true since AVAILABLE_TABLES is a constant we define?\n\nShould this be\n\nsliceIdx \u003d descendantsTables.indexOf(\u0027slice\u0027)\nif (sliceIdx \u003d\u003d -1) {\n  throw(\u0027\u0027);\n}\n\n?\n\n\nAlso can\u0027t this just be descendantsTables \u003d AVAILABLE_TABLES; Or does that make a shallow copy of the reference which we don\u0027t want?",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab0a502_161f796d",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "In this refactor something is going weird here: https://screenshot.googleplex.com/BJzRbshYMDh2acA\n\nI added track_id, name (stack), cat and then COUNT(cat)\n\nAnd we\u0027re generating:\n\n```\n...\nSELECT\nslice.name AS \"slice name (stack)\",\n  slice.depth AS \"slice depth (hidden)\",\n  slice.stack_id AS \"slice stack_id (hidden)\",\n  slice.parent_stack_id AS \"slice parent_stack_id (hidden)\",\n  slice.cat AS \"slice cat\",\n  slice.cat AS \"slice cat (COUNT)\"\nFROM\ndescendant_slice_by_stack(2156182190932930) AS slice\nWHERE\nCAST(slice.track_id AS TEXT) \u003d \u002771\u0027 AND\n  slice.dur !\u003d -1\n...\n```\n\nAnd then erroring with:  resulted in SQL error: no such column: slice.cat\n\nI switched it to COUNT(id) and still got the same no slice.cat\n\nAnd sure enough the column is called category, where are we getting cat from?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a62dc92_c3080d3e",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Would this be cleaner as:\n\n```\nlet expandIconSpace \u003d 0;\nlet indentationLevel \u003d 0;\nif (aggregation !\u003d\u003d undefined) {\n  indentationLevel \u003d rowIndicies.length - 1;\n} else {\n  indentationLevel \u003d row.depth;\n  if (row.depth \u003e 0) {\n    expandIconSpace \u003d 3;\n  }\n}\n// For each indentation level add 2 spaces, if we have an expansion button ensure\n// rows without one line up, and add the cell value.\nlet value \u003d\n    (indentationLevel * 2) + expandIconSpace + row.row[column.name]!.toString();\ncells.push(m(\u0027...\u0027, value));\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba4d984_c9de21c5",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Copying over Hector\u0027s comment here: this could be written as\n\n// We can\u0027t aggregate a stack column\nlet hidden \u003d !helper.isPivot \u0026\u0026 isStackPivot(tableName, column);",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

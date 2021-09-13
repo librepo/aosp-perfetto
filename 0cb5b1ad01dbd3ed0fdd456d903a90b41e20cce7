@@ -229,6 +229,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "723a337d_0ade7d04",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "Discussed offline, we could get away with just one, but would still effectivelly be doing the same thing. Probably fine to leave as is.",
+      "parentUuid": "ba974c2c_b0d36065",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "428c5e9b_6b6fb0e3",
@@ -377,6 +395,24 @@
       "side": 1,
       "message": "When we select a stack column, we query the next pivot with it, so if the next pivot is slice id, we get a row for each name + id combination. I felt like it was a bit misleading if we used descendant_slice_by_stack because it makes it look like the slice with that particular id has all these descendants when its not accurate. What do you think?",
       "parentUuid": "d49030f7_957a1a3d",
+      "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dda4c33_530d0052",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-13T16:59:48Z",
+      "side": 1,
+      "message": "As discussed I think we want one row per id rather then one stack_id per id\n\nSo likely don\u0027t need this slice ID unless we wanted a stack behaviour for ids.",
+      "parentUuid": "8d36d590_aa8c3e22",
       "revId": "0cb5b1ad01dbd3ed0fdd456d903a90b41e20cce7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
