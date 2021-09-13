@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c5be8e_ac7c34b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-13T07:31:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9c93aeb91948974d7a46ba2d3007454b8072e77e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7fd557_c2e7f213",
+        "filename": "src/profiling/common/unwind_support.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-13T07:31:23Z",
+      "side": 1,
+      "message": "optional nit: You could also fall back to the operator bool() and leave this out.",
+      "range": {
+        "startLine": 139,
+        "startChar": 16,
+        "endLine": 139,
+        "endChar": 27
+      },
+      "revId": "9c93aeb91948974d7a46ba2d3007454b8072e77e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
