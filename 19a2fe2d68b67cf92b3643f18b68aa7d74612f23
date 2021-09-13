@@ -16,6 +16,69 @@
       "message": "This is moving ag/15687352 to AOSP instead.",
       "revId": "19a2fe2d68b67cf92b3643f18b68aa7d74612f23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2926e2d7_8d3ab657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-13T13:53:12Z",
+      "side": 1,
+      "message": "LGTM with a couple of small points.",
+      "revId": "19a2fe2d68b67cf92b3643f18b68aa7d74612f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8529362_5b5b5ba3",
+        "filename": "protos/perfetto/metrics/android/multiuser_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-13T13:53:12Z",
+      "side": 1,
+      "message": "I\u0027d prefer to be consistent between metric name and proto so f possible can we change to AndroidMultiuserMetric?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "19a2fe2d68b67cf92b3643f18b68aa7d74612f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f73dc0_eedc08de",
+        "filename": "protos/perfetto/metrics/android/multiuser_metric.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-13T13:53:12Z",
+      "side": 1,
+      "message": "Convention is to use mcycles (megacyles) instead of giga in other metrics so I\u0027d suggest doing the same here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "19a2fe2d68b67cf92b3643f18b68aa7d74612f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
