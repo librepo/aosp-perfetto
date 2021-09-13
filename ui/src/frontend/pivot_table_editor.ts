@@ -17,6 +17,7 @@ import * as m from 'mithril';
 import {globals} from './globals';
 import {hideModel} from './modal';
 import {
+  isStackPivot,
   PivotTableHelper,
 } from './pivot_table_helper';
 
@@ -41,7 +42,12 @@ export class ColumnPicker implements m.ClassComponent<PivotTableEditorAttrs> {
     for (const {tableName, columns} of helper.availableColumns) {
       const options = [];
       for (const column of columns) {
-        options.push(m('option', {value: column, key: column}, column));
+        let hidden = false;
+        // We can't aggregate a stack column.
+        if (!helper.isPivot && isStackPivot(tableName, column)) {
+          hidden = true;
+        }
+        options.push(m('option', {value: column, key: column, hidden}, column));
       }
       columnOptionGroup.push(m('optgroup', {label: tableName}, options));
     }

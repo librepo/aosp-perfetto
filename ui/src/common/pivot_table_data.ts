@@ -17,6 +17,9 @@ import {Row} from './query_result';
 export const AVAILABLE_TABLES = ['slice'];
 export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
 export const WHERE_FILTERS = ['slice.dur != -1'];
+export const SLICE_STACK_HELPER_COLUMNS =
+    ['depth', 'stack_id', 'parent_stack_id'];
+export const SLICE_STACK_COLUMN = 'name (stack)';
 
 export interface AggregationAttrs {
   tableName: string;
@@ -28,6 +31,7 @@ export interface AggregationAttrs {
 export interface PivotAttrs {
   tableName: string;
   columnName: string;
+  isStackPivot: boolean;
 }
 
 export interface TableAttrs {
@@ -42,16 +46,27 @@ export interface ColumnAttrs {
   columnName: string;
   aggregation?: string;
   order?: string;
+  isStackColumn: boolean;
 }
 
 export interface RowAttrs {
   row: Row;
-  isExpanded: boolean;
-  expandableColumn?: string;  // Column at which the row can be expanded.
-  rows?:
-      RowAttrs[];  // Contains the expanded rows, set after the row is expanded.
-  whereFilter?: string;  // Where filter that joins the row with its parent.
-  isLoadingQuery: boolean;
+  expandableColumns: Set<string>;  // Columns at which the row can be expanded.
+  expandedRows: Map<string, {
+    isExpanded: boolean,
+    rows: RowAttrs[]
+  }>;  // Contains the expanded rows of each expanded expandableColumn.
+  whereFilters: Map<string, string>;  // Where filters of each column that
+                                      // joins the row with its parent.
+  loadingColumn?: string;
+  depth: number;
+}
+
+export interface SubQueryAttrs {
+  rowIndices: number[];
+  columnIdx: number;
+  value: string;
+  expandedRowColumns: string[];
 }
 
 export interface SubQueryAttrs {

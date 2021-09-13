@@ -16,6 +16,7 @@ import {Actions} from '../common/actions';
 import {
   AggregationAttrs,
   PivotAttrs,
+  SLICE_STACK_COLUMN,
   TableAttrs
 } from '../common/pivot_table_data';
 import {globals} from './globals';
@@ -48,6 +49,13 @@ export function getDataTransferType(isPivot: boolean) {
     return 'perfetto/pivot-table-dragged-pivot';
   }
   return 'perfetto/pivot-table-dragged-aggregation';
+}
+
+export function isStackPivot(tableName: string, columnName: string) {
+  if (tableName === 'slice' && columnName === SLICE_STACK_COLUMN) {
+    return true;
+  }
+  return false;
 }
 
 export class PivotTableHelper {
@@ -129,12 +137,21 @@ export class PivotTableHelper {
 
     // Get aggregation if selected column is not a pivot, undefined otherwise.
     if (!this._isPivot) {
+      if (isStackPivot(tableName, columnName)) {
+        throw Error(
+            `Stack column "${tableName} ${columnName}" should not ` +
+            `be added as an aggregation.`);
+      }
       const aggregation =
           this.availableAggregations[this._selectedAggregationIndex];
-      return {tableName, columnName, aggregation};
+      return {tableName, columnName, aggregation, order: 'DESC'};
     }
 
-    return {tableName, columnName};
+    return {
+      tableName,
+      columnName,
+      isStackPivot: isStackPivot(tableName, columnName)
+    };
   }
 
   // Adds column based on selected index to selectedPivots or
@@ -148,7 +165,7 @@ export class PivotTableHelper {
   // selectedAggregations if it doesn't already exist, remove otherwise.
   updatePivotTableColumnOnColumnAttributes(columnAttrs: PivotAttrs|
                                            AggregationAttrs) {
-    let storage: Array<PivotAttrs|AggregationAttrs>|undefined;
+    let storage: Array<PivotAttrs|AggregationAttrs>;
     let attrs: PivotAttrs|AggregationAttrs;
     if (isAggregationAttrs(columnAttrs)) {
       storage = this._selectedAggregations;
@@ -156,13 +173,14 @@ export class PivotTableHelper {
         tableName: columnAttrs.tableName,
         columnName: columnAttrs.columnName,
         aggregation: columnAttrs.aggregation,
-        order: 'DESC'
+        order: columnAttrs.order
       };
     } else {
       storage = this._selectedPivots;
       attrs = {
         tableName: columnAttrs.tableName,
-        columnName: columnAttrs.columnName
+        columnName: columnAttrs.columnName,
+        isStackPivot: columnAttrs.isStackPivot
       };
     }
     const index =
@@ -192,7 +210,7 @@ export class PivotTableHelper {
   // Moves target column to the requested destination.
   reorderPivotTableDraggedColumn(
       isPivot: boolean, targetColumnIdx: number, destinationColumnIdx: number) {
-    let storage;
+    let storage: Array<PivotAttrs|AggregationAttrs>;
     if (isPivot) {
       storage = this._selectedPivots;
     } else {
@@ -207,7 +225,7 @@ export class PivotTableHelper {
           `Destination column index "${destinationColumnIdx}" out of bounds.`);
     }
 
-    const targetColumn = storage[targetColumnIdx];
+    const targetColumn: PivotAttrs|AggregationAttrs = storage[targetColumnIdx];
     storage.splice(targetColumnIdx, 1);
     storage.splice(destinationColumnIdx, 0, targetColumn);
   }
