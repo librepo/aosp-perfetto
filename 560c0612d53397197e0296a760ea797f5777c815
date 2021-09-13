@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "560c0612d53397197e0296a760ea797f5777c815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b07df07_001a4771",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T17:44:26Z",
+      "side": 1,
+      "message": "\u0026\u0026 counterInfo.name !\u003d\u003d undefined\n  \nto match the others. Probably we should do something smarter than this one day.",
+      "range": {
+        "startLine": 27,
+        "startChar": 45,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "560c0612d53397197e0296a760ea797f5777c815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

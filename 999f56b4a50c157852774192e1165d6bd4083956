@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9f34ae_59a55504",
+        "filename": "ui/src/controller/selection_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T17:44:26Z",
+      "side": 0,
+      "message": "How odd, I have no memory of why we had this and the assign below.",
+      "revId": "999f56b4a50c157852774192e1165d6bd4083956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
