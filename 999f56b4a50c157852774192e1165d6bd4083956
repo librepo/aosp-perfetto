@@ -50,6 +50,24 @@
       "message": "This was highlighted by the static checker and has nothing to do with the main logic of the CL.",
       "revId": "999f56b4a50c157852774192e1165d6bd4083956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bea9481_acaf65b3",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-13T17:32:23Z",
+      "side": 0,
+      "message": "What exactly was the issue though? I seems like the new code is slightly less strict. Also which static checker?",
+      "parentUuid": "5995fd1e_7c0717d8",
+      "revId": "999f56b4a50c157852774192e1165d6bd4083956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
