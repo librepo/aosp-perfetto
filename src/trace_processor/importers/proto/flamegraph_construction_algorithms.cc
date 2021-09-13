@@ -272,9 +272,7 @@ BuildFlamegraphTableCallstackSizeAndCount(
                    tables::PerfSampleTable::ColumnIndex::callsite_id))
             .long_value;
 
-    uint32_t merged_idx =
-        callsite_to_merged_callsite[*callsites_tbl.id().IndexOf(
-            CallsiteId(static_cast<uint32_t>(callsite_id)))];
+    uint32_t merged_idx = callsite_to_merged_callsite[callsite_id];
     tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + 1);
     tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + 1);
   }
