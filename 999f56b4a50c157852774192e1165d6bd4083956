@@ -16,6 +16,40 @@
       "message": "```\n*callsites_tbl.id().IndexOf(\n            CallsiteId(static_cast\u003cuint32_t\u003e(callsite_id)))\n```\nwas equal with \n```\ncallsite_id\n```\nI think this is accidentally using the id to retrieve the id, so it\u0027s unnecessary. Therefore, I remove it.",
       "revId": "999f56b4a50c157852774192e1165d6bd4083956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2701790e_9ae4dcb6",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-13T15:30:42Z",
+      "side": 0,
+      "message": "```\n*callsites_tbl.id().IndexOf(\n            CallsiteId(static_cast\u003cuint32_t\u003e(callsite_id)))\n```           \nwas equal with \n`callsite_id`\nI think this is accidentally using the id to retrieve the id, so it\u0027s unnecessary. Therefore, I remove it.",
+      "revId": "999f56b4a50c157852774192e1165d6bd4083956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5995fd1e_7c0717d8",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-13T15:30:42Z",
+      "side": 0,
+      "message": "This was highlighted by the static checker and has nothing to do with the main logic of the CL.",
+      "revId": "999f56b4a50c157852774192e1165d6bd4083956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
