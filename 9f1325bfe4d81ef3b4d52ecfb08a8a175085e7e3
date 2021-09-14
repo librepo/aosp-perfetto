@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c198dd96_e2fd9660",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a277f6fc_2e0a189d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ecf4bed_245e2650",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-13T16:59:48Z",
       "side": 1,
       "message": "This should be hidden inside a function as well. stack_id is the right column for slice table, but might not be for say callstack table. So if we have a function like getStackPivotPartition(pivot); that assumption disappears from the generator.",
+      "range": {
+        "startLine": 149,
+        "startChar": 32,
+        "endLine": 153,
+        "endChar": 10
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1323eadc_46e89e72",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ecf4bed_245e2650",
       "range": {
         "startLine": 149,
         "startChar": 32,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6aafc6b_8b215ddf",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10500b55_07e5a010",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b30ff4e_892140d4",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-09-13T16:59:48Z",
       "side": 1,
       "message": "As discussed we\u0027ll need to remove this and go towards adding new rows to arrange the data instead.",
+      "range": {
+        "startLine": 318,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 5
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2e12d1_a833eaa8",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b30ff4e_892140d4",
       "range": {
         "startLine": 318,
         "startChar": 3,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50957cf_4d33f3cd",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099dda54_f50bc925",
+      "range": {
+        "startLine": 335,
+        "startChar": 10,
+        "endLine": 335,
+        "endChar": 25
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84499a5c_866af17f",
@@ -123,6 +237,42 @@
       "writtenOn": "2021-09-13T16:59:48Z",
       "side": 1,
       "message": "This function should also live with all other stack related functions.",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7d768f_c6fff9c2",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84499a5c_866af17f",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50c5db4_8f33d183",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dda4c33_530d0052",
       "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +294,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe7dbd8_88ad5e50",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44409d2_7f0db96c",
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab0a502_161f796d",
@@ -157,6 +325,30 @@
       "writtenOn": "2021-09-13T16:59:48Z",
       "side": 1,
       "message": "In this refactor something is going weird here: https://screenshot.googleplex.com/BJzRbshYMDh2acA\n\nI added track_id, name (stack), cat and then COUNT(cat)\n\nAnd we\u0027re generating:\n\n```\n...\nSELECT\nslice.name AS \"slice name (stack)\",\n  slice.depth AS \"slice depth (hidden)\",\n  slice.stack_id AS \"slice stack_id (hidden)\",\n  slice.parent_stack_id AS \"slice parent_stack_id (hidden)\",\n  slice.cat AS \"slice cat\",\n  slice.cat AS \"slice cat (COUNT)\"\nFROM\ndescendant_slice_by_stack(2156182190932930) AS slice\nWHERE\nCAST(slice.track_id AS TEXT) \u003d \u002771\u0027 AND\n  slice.dur !\u003d -1\n...\n```\n\nAnd then erroring with:  resulted in SQL error: no such column: slice.cat\n\nI switched it to COUNT(id) and still got the same no slice.cat\n\nAnd sure enough the column is called category, where are we getting cat from?",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7795b360_556990ec",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "This is weird, cat and slice_id are in the slice table, but they\u0027re not mentioned in the docs and they\u0027re not in the descendants tables which is supposed to be the same as slice.",
+      "parentUuid": "bab0a502_161f796d",
       "range": {
         "startLine": 411,
         "startChar": 0,
@@ -190,6 +382,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eddbc70_e62144de",
+        "filename": "ui/src/frontend/pivot_table.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a62dc92_c3080d3e",
+      "range": {
+        "startLine": 210,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 7
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba4d984_c9de21c5",
@@ -203,6 +419,30 @@
       "writtenOn": "2021-09-13T16:59:48Z",
       "side": 1,
       "message": "Copying over Hector\u0027s comment here: this could be written as\n\n// We can\u0027t aggregate a stack column\nlet hidden \u003d !helper.isPivot \u0026\u0026 isStackPivot(tableName, column);",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5acdd91_a8ab0c2f",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T13:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba4d984_c9de21c5",
       "range": {
         "startLine": 45,
         "startChar": 2,
