@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b68986_d190f05a",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "This is determined by the size of the longest selected column in the ColumnDisplay. To ensure that the pivot and aggregation display tables in the pop up fit side by side, without one being pushed down if the row is too big.",
+      "parentUuid": "e61a284b_5c4be780",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 16
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "301c22a9_cebccf74",
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d58ec9_416876f2",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b989e0_b53ef419",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63352ed4_fdd96066",
@@ -83,6 +131,24 @@
       "writtenOn": "2021-09-10T21:09:14Z",
       "side": 1,
       "message": "nit: refactor to reduce nesting level\n\nif (pivot \u003d\u003d\u003d undefined || pivot.isStackPivot) {\n  return;\n}\nif (row \u003d\u003d\u003d \u0027NULL\u0027) {\n   ...\n} else {\n   ...\n}",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fb6f8f_57a7d54c",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63352ed4_fdd96066",
       "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -104,6 +170,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e7cd25_9ce6330d",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0fefe9e_0dff523f",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d9d89b_75d6f12b",
@@ -121,6 +205,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23516e0f_ff3f3425",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d9d89b_75d6f12b",
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbfb5987_adfcb8c4",
@@ -134,6 +236,30 @@
       "writtenOn": "2021-09-10T21:09:14Z",
       "side": 1,
       "message": "nit: This definitely deserves a comment. Something to explain why we\u0027re adding it and when.",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 451,
+        "endChar": 9
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c3090f_f916507c",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfb5987_adfcb8c4",
       "range": {
         "startLine": 448,
         "startChar": 4,
@@ -167,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7202efe4_e603b7cc",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc19339d_e5b393db",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 0
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa61ebb5_7add85a4",
@@ -180,6 +330,30 @@
       "writtenOn": "2021-09-13T10:34:28Z",
       "side": 1,
       "message": "nit: this is the same as:\n\n  const hidden \u003d !helper.isPivot \u0026\u0026 tableName \u003d\u003d\u003d \u0027slice\u0027 \u0026\u0026 column \u003d\u003d\u003d SLICE_STACK_COLUMN;",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d455d0_c2dc5a36",
+        "filename": "ui/src/frontend/pivot_table_editor.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T17:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa61ebb5_7add85a4",
       "range": {
         "startLine": 45,
         "startChar": 0,
