@@ -22,8 +22,8 @@ import {copyToClipboard} from './clipboard';
 import {globals} from './globals';
 import {assertExists} from '../base/logging';
 
-declare type Setter<T> = (draft: Draft<RecordConfig>, val: T) => void;
-declare type Getter<T> = (cfg: RecordConfig) => T;
+export declare type Setter<T> = (draft: Draft<RecordConfig>, val: T) => void;
+export declare type Getter<T> = (cfg: RecordConfig) => T;
 
 function defaultSort(a: string, b: string) {
   return a.localeCompare(b);

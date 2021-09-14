@@ -41,8 +41,10 @@ import {
   CodeSnippet,
   Dropdown,
   DropdownAttrs,
+  Getter,
   Probe,
   ProbeAttrs,
+  Setter,
   Slider,
   SliderAttrs,
   Textarea,
@@ -712,6 +714,43 @@ function ChromeSettings(cssClass: string) {
       ChromeCategoriesSelection());
 }
 
+// Dropdown augmented with select all/none buttons
+function SelectAllNoneDropdown(args: {
+  categories: Map<string, string>,
+  title: string,
+  updateCategories: (categories: string[]) => void,
+  get: Getter<string[]>,
+  set: Setter<string[]>,
+}) {
+  return m(
+      'div.categories-list',
+      'Select',
+      m('input[type=button]', {
+        value: 'All',
+        onclick: () => {
+          args.updateCategories(Array.from(args.categories.keys()));
+        }
+      }),
+      m('input[type=button]', {
+        value: 'None',
+        onclick: () => {
+          args.updateCategories([]);
+        }
+      }),
+      m('br'),
+      m(Dropdown, {
+        cssClass: '.singlecolumn',
+        title: args.title,
+        options: args.categories,
+        set: args.set,
+        get: args.get,
+        sort: (a, b) => {
+          return a.localeCompare(b);
+        },
+      } as DropdownAttrs),
+  );
+}
+
 function ChromeCategoriesSelection() {
   // If we are attempting to record via the Chrome extension, we receive the
   // list of actually supported categories via DevTools. Otherwise, we fall back
@@ -733,28 +772,26 @@ function ChromeCategoriesSelection() {
   });
 
   return m(
-      'div',
-      m(Dropdown, {
-        cssClass: '.singlecolumn',
+      'div.chrome-categories',
+      SelectAllNoneDropdown({
+        categories: defaultCategories,
         title: 'Additional Chrome categories',
-        options: defaultCategories,
-        set: (cfg, val) => cfg.chromeCategoriesSelected = val,
+        updateCategories: (categories) => {
+          globals.dispatch(Actions.setChromeCategoriesSelected({categories}));
+        },
         get: (cfg) => cfg.chromeCategoriesSelected,
-        sort: (a, b) => {
-          return a.localeCompare(b);
-        },
-      } as DropdownAttrs),
-      m(Dropdown, {
-        cssClass: '.singlecolumn',
+        set: (cfg, val) => cfg.chromeCategoriesSelected = val,
+      }),
+      SelectAllNoneDropdown({
+        categories: disabledByDefaultCategories,
         title: 'Additional high overhead Chrome categories',
-        options: disabledByDefaultCategories,
-        set: (cfg, val) => cfg.chromeHighOverheadCategoriesSelected = val,
-        get: (cfg) => cfg.chromeHighOverheadCategoriesSelected,
-        sort: (a, b) => {
-          return a.localeCompare(b);
+        updateCategories: (categories) => {
+          globals.dispatch(
+              Actions.setChromeHighOverheadCategoriesSelected({categories}));
         },
-      } as DropdownAttrs),
-  );
+        get: (cfg) => cfg.chromeHighOverheadCategoriesSelected,
+        set: (cfg, val) => cfg.chromeHighOverheadCategoriesSelected = val,
+      }));
 }
 
 function AdvancedSettings(cssClass: string) {
