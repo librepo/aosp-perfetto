@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88271dc6_27ed54a4",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1daa5803_446a5187",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebada766_800f6794",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-13T10:21:05Z",
       "side": 1,
       "message": "I couldn\u0027t see where selectedRangeMs is used in this CL. Is it going to be used in a follow up, or did I miss a use?",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 21
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a52c8d_2e87c7f6",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "I use it to display the range in the pivot table similarly to the slice aggregations tab.\nSo I use it it pivot_table.ts",
+      "parentUuid": "ebada766_800f6794",
       "range": {
         "startLine": 861,
         "startChar": 6,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "879ae11f_f4a8804f",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a4cdd6_856be80d",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "422f7817_4df2a8da",
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c08f1bb_abc7b108",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Because I noticed that it was always returning true, since it was comparing the objects by reference instead of their values and we always create a new object when we save it, so it\u0027s always different.",
+      "parentUuid": "422f7817_4df2a8da",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f12291cf_945aded2",
         "filename": "ui/src/controller/aggregation/slice_aggregation_controller.ts",
         "patchSetId": 4
@@ -94,6 +178,30 @@
       "writtenOn": "2021-09-13T10:21:05Z",
       "side": 1,
       "message": "We normally try to keep the times either in seconds or ns, would it be possible to do the same here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f553b83_4998f8cc",
+        "filename": "ui/src/controller/aggregation/slice_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Sure, I set it in ms to keep it the same as slice aggregation.",
+      "parentUuid": "f12291cf_945aded2",
       "range": {
         "startLine": 56,
         "startChar": 4,
@@ -127,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042db57f_ca5b75dd",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911895eb_6fb7a83c",
+      "range": {
+        "startLine": 653,
+        "startChar": 14,
+        "endLine": 667,
+        "endChar": 66
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b930198e_511d819a",
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcdd17b_c8c9df5f",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b930198e_511d819a",
+      "range": {
+        "startLine": 675,
+        "startChar": 13,
+        "endLine": 681,
+        "endChar": 13
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25c57f3b_0c1b96f3",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-09-10T21:33:21Z",
       "side": 1,
       "message": "Lets add a function to reduce nesting\n\nShowPivotEditorModal(helper);\n\nShowPivotEditorModel(helper) {\n  if (helper \u003d\u003d undefined || !helper.editPivotTableModelOpen) {\n    return;\n  }\n  ...\n  showModal({...});\n}",
+      "range": {
+        "startLine": 306,
+        "startChar": 3,
+        "endLine": 324,
+        "endChar": 9
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a91cdd_a01c1da6",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-14T21:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c57f3b_0c1b96f3",
       "range": {
         "startLine": 306,
         "startChar": 3,
