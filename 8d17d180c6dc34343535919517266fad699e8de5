@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ce31b0_5a627acb",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T08:53:59Z",
+      "side": 0,
+      "message": "This is an unrelated simplification.",
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
