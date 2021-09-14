@@ -300,6 +300,9 @@ export interface PivotTableState {
   requestedAction?:  // Unset after pivot table column request is handled.
       {action: string, attrs?: SubQueryAttrs};
   isLoadingQuery: boolean;
+  startSec: number;
+  endSec: number;
+  selectedTrackIds?: number[];
 }
 
 export interface State {

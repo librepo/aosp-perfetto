@@ -31,6 +31,7 @@ import {
 } from '../common/pivot_table_common';
 import {
   getAggregationAlias,
+  getAggregationOverStackAlias,
   getAliasedPivotColumns,
   getHiddenPivotAlias,
   getPivotAlias,
@@ -42,6 +43,7 @@ import {
   runQuery,
 } from '../common/queries';
 import {Row} from '../common/query_result';
+import {toNs} from '../common/time';
 import {PivotTableHelper} from '../frontend/pivot_table_helper';
 import {publishPivotTableHelper, publishQueryResult} from '../frontend/publish';
 
@@ -301,11 +303,11 @@ function getDescendantRows(
         expandableColumns
       };
       newRow.row[nextColumnName] = null;
-      // Modify the parent row to show the total aggregation instead of the
-      // partitioned aggregations.
+      // Modify the parent row to show the aggregation over stack rows instead
+      // of the partitioned aggregations.
       for (const aggregation of queriedAggregations) {
         newRow.row[getAggregationAlias(aggregation)] =
-            newRow.row[getTotalAggregationAlias(aggregation)];
+            newRow.row[getAggregationOverStackAlias(aggregation)];
       }
       nextColumnRow.row[stackColumn] = null;
       if (nextColumnRow.row[nextColumnName] !== undefined) {
@@ -347,6 +349,7 @@ function getPivotColumns(
 }
 
 function getWhereFilters(
+    pivotTableId: string,
     parentRowWhereFilters: Map<string, string>,
     pivots: PivotAttrs[],
     aggregations: AggregationAttrs[],
@@ -370,6 +373,20 @@ function getWhereFilters(
   // slice table.
   if (selectedFromSlice(pivots, aggregations)) {
     whereFilters.push('slice.dur != -1');
+  }
+
+  // Add area restrictions where filters if they are not over the entire trace.
+  const pivotTable = globals.state.pivotTable[pivotTableId];
+  const traceStartSec = globals.state.traceTime.startSec;
+  const traceEndSec = globals.state.traceTime.endSec;
+  if (pivotTable.selectedTrackIds !== undefined ||
+      pivotTable.startSec !== traceStartSec ||
+      pivotTable.endSec !== traceEndSec) {
+    if (pivotTable.selectedTrackIds !== undefined) {
+      whereFilters.push(`slice.track_id IN (${pivotTable.selectedTrackIds})`);
+    }
+    whereFilters.push(`slice.ts + slice.dur > ${toNs(pivotTable.startSec)}`);
+    whereFilters.push(`slice.ts < ${toNs(pivotTable.endSec)}`);
   }
 
   return whereFilters;
@@ -470,6 +487,7 @@ export class PivotTableController extends Controller<'main'> {
         }
 
         const descendantsWhereFilters = getWhereFilters(
+            this.pivotTableId,
             ancestorRow.whereFilters,
             descendantsPivots,
             pivotTable.selectedAggregations,
@@ -577,6 +595,7 @@ export class PivotTableController extends Controller<'main'> {
         }
 
         const expandWhereFilters = getWhereFilters(
+            this.pivotTableId,
             expandRow.whereFilters,
             expandPivots,
             pivotTable.selectedAggregations,
@@ -658,6 +677,7 @@ export class PivotTableController extends Controller<'main'> {
             /* is_stack_query = */ false);
 
         const whereFilers = getWhereFilters(
+            this.pivotTableId,
             /*parent_row_where_Filters = */ new Map(),
             pivots,
             pivotTable.selectedAggregations,
@@ -684,9 +704,27 @@ export class PivotTableController extends Controller<'main'> {
             console.log(`Query ${query} took ${resp.durationMs} ms`);
             const data =
                 getPivotTableQueryResponse(this.pivotTableId, resp, pivots);
+
+            if (pivotTable.selectedAggregations.length > 0 &&
+                resp.rows.length > 0) {
+              const totalAggregationsRow = Object.assign({}, resp.rows[0]);
+
+              // Modify the total aggregations row to show the total
+              // aggregations.
+              if (pivotTable.selectedPivots.length > 0) {
+                for (const aggregation of pivotTable.selectedAggregations) {
+                  totalAggregationsRow[getAggregationAlias(aggregation)] =
+                      totalAggregationsRow[getTotalAggregationAlias(
+                          aggregation)];
+                }
+              }
+              data.totalAggregations = totalAggregationsRow;
+            }
+
             publishQueryResult({id: this.pivotTableId, data});
 
             this.queryResp = data;
+
             globals.dispatch(
                 Actions.toggleQueryLoading({pivotTableId: this.pivotTableId}));
           });

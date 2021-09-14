@@ -847,7 +847,10 @@ export const StateActions = {
     name: string,
     pivotTableId: string,
     selectedPivots: PivotAttrs[],
-    selectedAggregations: AggregationAttrs[]
+    selectedAggregations: AggregationAttrs[],
+    startSec: number,
+    endSec: number,
+    selectedTrackIds?: number[]
   }): void {
     state.pivotTable[args.pivotTableId] = {
       id: args.pivotTableId,
@@ -855,6 +858,9 @@ export const StateActions = {
       selectedPivots: args.selectedPivots,
       selectedAggregations: args.selectedAggregations,
       isLoadingQuery: false,
+      startSec: args.startSec,
+      endSec: args.endSec,
+      selectedTrackIds: args.selectedTrackIds
     };
   },
 
@@ -902,6 +908,18 @@ export const StateActions = {
         args.selectedAggregations.map(
             aggregation => Object.assign({}, aggregation));
   },
+
+  setPivotTableRange(state: StateDraft, args: {
+    pivotTableId: string,
+    startSec: number,
+    endSec: number,
+    selectedTrackIds?: number[]
+  }) {
+    const pivotTable = state.pivotTable[args.pivotTableId];
+    pivotTable.startSec = args.startSec;
+    pivotTable.endSec = args.endSec;
+    pivotTable.selectedTrackIds = args.selectedTrackIds;
+  }
 };
 
 // When we are on the frontend side, we don't really want to execute the
