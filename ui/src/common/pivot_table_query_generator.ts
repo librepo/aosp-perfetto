@@ -12,10 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AggregationAttrs, PivotAttrs} from './pivot_table_data';
+import {
+  AggregationAttrs,
+  getHiddenStackHelperColumns,
+  getStackColumn,
+  getStackDepthColumn,
+  PivotAttrs,
+} from './pivot_table_common';
 
 export function getPivotAlias(pivot: PivotAttrs): string {
   return `${pivot.tableName} ${pivot.columnName}`;
+}
+
+export function getHiddenPivotAlias(pivot: PivotAttrs) {
+  return getPivotAlias(pivot) + ' (hidden)';
 }
 
 export function getAggregationAlias(aggregation: AggregationAttrs): string {
@@ -27,8 +37,36 @@ export function getSqlPivotAlias(pivot: PivotAttrs): string {
   return `"${getPivotAlias(pivot)}"`;
 }
 
+export function getSqlHiddenPivotAlias(pivot: PivotAttrs): string {
+  return `"${getHiddenPivotAlias(pivot)}"`;
+}
+
 export function getSqlAggregationAlias(aggregation: AggregationAttrs): string {
   return `"${getAggregationAlias(aggregation)}"`;
+}
+
+// Returns an array of pivot aliases along with any additional pivot aliases.
+export function getSqlAliasedPivotColumns(pivots: PivotAttrs[]): string[] {
+  const pivotCols = [];
+  for (const pivot of pivots) {
+    pivotCols.push(getSqlPivotAlias(pivot));
+    if (pivot.isStackPivot) {
+      pivotCols.push(...getHiddenStackHelperColumns(pivot).map(
+          column => `"${column.columnAlias}"`));
+    }
+  }
+  return pivotCols;
+}
+
+export function getAliasedPivotColumns(pivots: PivotAttrs[]) {
+  const pivotCols: Array<{pivotAttrs: PivotAttrs, columnAlias: string}> = [];
+  for (const pivot of pivots) {
+    pivotCols.push({pivotAttrs: pivot, columnAlias: getPivotAlias(pivot)});
+    if (pivot.isStackPivot) {
+      pivotCols.push(...getHiddenStackHelperColumns(pivot));
+    }
+  }
+  return pivotCols;
 }
 
 export class PivotTableQueryGenerator {
@@ -39,14 +77,24 @@ export class PivotTableQueryGenerator {
   // getAggregationAlias).
   private generateJoinQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[]): string {
+      whereFilters: string[], joinTables: string[]): string {
     let joinQuery = 'SELECT\n';
 
     const pivotCols = [];
     for (const pivot of pivots) {
-      pivotCols.push(
-          `${pivot.tableName}.${pivot.columnName} AS ` +
-          `${getSqlPivotAlias(pivot)}`);
+      if (pivot.isStackPivot) {
+        pivotCols.push(
+            `${pivot.tableName}.name AS ` +
+            `${getSqlPivotAlias(pivot)}`);
+
+        pivotCols.push(...getHiddenStackHelperColumns(pivot).map(
+            column => `${column.pivotAttrs.tableName}.${
+                column.pivotAttrs.columnName} AS "${column.columnAlias}"`));
+      } else {
+        pivotCols.push(
+            `${pivot.tableName}.${pivot.columnName} AS ` +
+            `${getSqlPivotAlias(pivot)}`);
+      }
     }
 
     const aggCols = [];
@@ -58,7 +106,9 @@ export class PivotTableQueryGenerator {
 
     joinQuery += pivotCols.concat(aggCols).join(',\n  ');
     joinQuery += '\n';
-    joinQuery += 'FROM slice\n';
+    joinQuery += 'FROM\n';
+    joinQuery += joinTables.join(',\n  ');
+    joinQuery += '\n';
     joinQuery += 'WHERE\n';
     joinQuery += whereFilters.join(' AND\n  ');
     joinQuery += '\n';
@@ -69,14 +119,22 @@ export class PivotTableQueryGenerator {
   // all sets of appended pivots ({pivot1}, {pivot1, pivot2}, etc).
   private generateAggregationQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[]): string {
+      whereFilters: string[], joinTables: string[]): string {
     // No need for this query if there are no aggregations.
     if (aggregations.length === 0) {
-      return this.generateJoinQuery(pivots, aggregations, whereFilters);
+      return this.generateJoinQuery(
+          pivots, aggregations, whereFilters, joinTables);
     }
 
     let aggQuery = 'SELECT\n';
-    const pivotCols = pivots.map(pivot => getSqlPivotAlias(pivot));
+    const pivotCols = getSqlAliasedPivotColumns(pivots);
+    let partitionByPivotCols = pivotCols;
+    if (pivots.length > 0 && pivots[0].isStackPivot) {
+      partitionByPivotCols = [];
+      partitionByPivotCols.push(
+          getSqlHiddenPivotAlias(getStackColumn(pivots[0])));
+      partitionByPivotCols.push(...getSqlAliasedPivotColumns(pivots.slice(1)));
+    }
 
     const aggCols = [];
     for (const aggregation of aggregations) {
@@ -92,14 +150,15 @@ export class PivotTableQueryGenerator {
 
       aggCols.push(
           `${aggColPrefix} OVER (PARTITION BY ` +
-          `${pivotCols.join(',  ')}) AS ` +
+          `${partitionByPivotCols.join(',  ')}) AS ` +
           `${getSqlAggregationAlias(aggregation)}`);
     }
 
     aggQuery += pivotCols.concat(aggCols).join(',\n  ');
     aggQuery += '\n';
     aggQuery += 'FROM (\n';
-    aggQuery += this.generateJoinQuery(pivots, aggregations, whereFilters);
+    aggQuery +=
+        this.generateJoinQuery(pivots, aggregations, whereFilters, joinTables);
     aggQuery += ')\n';
     return aggQuery;
   }
@@ -109,7 +168,8 @@ export class PivotTableQueryGenerator {
   // columns and orders by each aggregation as requested.
   generateQuery(
       pivots: PivotAttrs[], aggregations: AggregationAttrs[],
-      whereFilters: string[]): string {
+      whereFilters: string[], joinTables: string[], isStackQuery: boolean,
+      order: boolean): string {
     // No need to generate query if there is no selected pivots or
     // aggregations.
     if (pivots.length === 0 && aggregations.length === 0) {
@@ -118,36 +178,45 @@ export class PivotTableQueryGenerator {
 
     let query = '\nSELECT\n';
 
-    const pivotCols = pivots.map(pivot => getSqlPivotAlias(pivot));
+    const pivotCols = getSqlAliasedPivotColumns(pivots);
     const aggCols =
         aggregations.map(aggregation => getSqlAggregationAlias(aggregation));
 
     query += pivotCols.concat(aggCols).join(',\n  ');
     query += '\n';
     query += 'FROM (\n';
-    query += this.generateAggregationQuery(pivots, aggregations, whereFilters);
+    query += this.generateAggregationQuery(
+        pivots, aggregations, whereFilters, joinTables);
     query += ')\n';
     query += 'GROUP BY ';
 
-    // Generate an array from 1 to size (number of pivots and aggregation
-    // partitions) into a string to group by all columns.
-    const size = pivots.length + aggregations.length;
-    const groupByQuery =
-        new Array(size).fill(1).map((_, i) => i + 1).join(',  ');
-    query += groupByQuery;
+    // Grouping by each pivot, additional pivots, and aggregations.
+    const aggregationsGroupBy =
+        aggregations.map(aggregation => getSqlAggregationAlias(aggregation));
+    query += pivotCols.concat(aggregationsGroupBy).join(',  ');
     query += '\n';
 
-    // For each aggregation partition (found after pivot columns) we order by
-    // either 'DESC' or 'ASC' as requested (DESC by default).
-    if (aggregations.length > 0) {
+    const pivotsOrderBy = [];
+
+    // Sort by depth first if generating a stack query, to ensure that the
+    // parents appear first before their children and allow us to nest the
+    // results into an expandable structure.
+    if (isStackQuery) {
+      pivotsOrderBy.push(
+          `${getSqlHiddenPivotAlias(getStackDepthColumn(pivots[0]))} ASC`);
+    }
+
+    // For each aggregation we order by either 'DESC' or 'ASC' as
+    // requested (DESC by default).
+    const orderString = (aggregation: AggregationAttrs) =>
+        `${getSqlAggregationAlias(aggregation)} ` +
+        `${aggregation.order}`;
+    const aggregationsOrderBy =
+        aggregations.map(aggregation => orderString(aggregation));
+
+    if (order && pivotsOrderBy.length + aggregationsOrderBy.length > 0) {
       query += 'ORDER BY ';
-      const orderString = (i: number) => `${i + 1 + pivots.length} ` +
-          `${aggregations[i].order}`;
-      const orderByQuery = new Array(aggregations.length)
-                               .fill(1)
-                               .map((_, i) => orderString(i))
-                               .join(',  ');
-      query += orderByQuery;
+      query += pivotsOrderBy.concat(aggregationsOrderBy).join(',  ');
       query += '\n';
     }
     return query;
