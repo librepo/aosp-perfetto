@@ -68,6 +68,24 @@
       "parentUuid": "5995fd1e_7c0717d8",
       "revId": "999f56b4a50c157852774192e1165d6bd4083956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756d6aa8_7d6d93db",
+        "filename": "ui/src/common/feature_flags.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 0,
+      "message": "So the issue is that `Object.entries` will always return a `string` as a key:\nhttp://shortn/_BL7cjTsbDs, so the first check is not needed.\n\n\nhttps://screenshot.googleplex.com/5MagpCYD4RjqRrv\n\nThe TypeScript checker in CLion, which they say it\u0027s actually the Language Service API: https://github.com/Microsoft/TypeScript/wiki/Using-the-Language-Service-API",
+      "parentUuid": "9bea9481_acaf65b3",
+      "revId": "999f56b4a50c157852774192e1165d6bd4083956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

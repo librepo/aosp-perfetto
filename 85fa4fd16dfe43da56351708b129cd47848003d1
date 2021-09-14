@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd7c69a_24ce3a40",
+        "filename": "ui/src/common/flamegraph_util.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "bdaef0c6_293ed5a2",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 35
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1100c9d4_922e8eab",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-13T17:32:23Z",
       "side": 1,
       "message": "super-nit: tiny thing, I know this code is only temporary but could we do:\n\n    await this.selectFirstHeapProfile();\n    if (CALLSTACK_SAMPLING_FLAG.get()) {\n      await this.selectCallstackSampling();\n    }\n    \n? That way I think we\u0027ll naturally override the heap profile selection with the call stack selection. So if you have CALLSTACK_SAMPLING_FLAG enabled but load a trace without call stacks but with heap profiles then this won\u0027t look like a weird bug where we regressed the heap selection.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 5
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4178d15a_99d5fef4",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "That makes more sense. Thanks!",
+      "parentUuid": "1100c9d4_922e8eab",
       "range": {
         "startLine": 402,
         "startChar": 0,
@@ -127,6 +175,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0549dbe0_568294c2",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43517b02_323d7dda",
+      "range": {
+        "startLine": 414,
+        "startChar": 41,
+        "endLine": 414,
+        "endChar": 42
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c54f73d_94ba255a",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d83a9956_915486e1",
+      "range": {
+        "startLine": 414,
+        "startChar": 20,
+        "endLine": 414,
+        "endChar": 54
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e4984d_2ef780ef",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-09-13T17:32:23Z",
       "side": 1,
       "message": "nit: trailing comma",
+      "range": {
+        "startLine": 46,
+        "startChar": 33,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b670e39b_a7fd6db9",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e4984d_2ef780ef",
       "range": {
         "startLine": 46,
         "startChar": 33,
@@ -175,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a367f7b4_f78caa7d",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll add an `assertExists` in the caller.",
+      "parentUuid": "aef66068_1d79381d",
+      "range": {
+        "startLine": 260,
+        "startChar": 49,
+        "endLine": 260,
+        "endChar": 50
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6655decf_3f9bef31",
         "filename": "ui/src/frontend/heap_profile_panel.ts",
         "patchSetId": 4
@@ -186,6 +330,30 @@
       "writtenOn": "2021-09-13T17:32:23Z",
       "side": 1,
       "message": "\u0027samples\u0027 to match the pitot traces: https://pprof.corp.google.com/?id\u003d%2Fplacer%2Fprod%2Fhome%2Fandroid-telemetry-traces-prod-data-owner%2Fprocessed%2Ffield_stack_sample_summary%2F2021-09-11%2F202109121150216010310a0d71352f056c75%2Fpprof%2F14%2F147f1326-2e6f-4a0a-842d-5ed3de915561.pprof.gz\u0026ignore\u003d%5Efd_hook%24\u0026hide\u003d%5E%5BmM%5Dterp%7Cart%3A%3Ainterpreter%24",
+      "range": {
+        "startLine": 263,
+        "startChar": 67,
+        "endLine": 263,
+        "endChar": 76
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19657a02_2d596993",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6655decf_3f9bef31",
       "range": {
         "startLine": 263,
         "startChar": 67,
@@ -219,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8636c68_e5cf7a91",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df4f8a2_e650721e",
+      "range": {
+        "startLine": 285,
+        "startChar": 57,
+        "endLine": 285,
+        "endChar": 69
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbb2d70e_16978e2b",
@@ -232,6 +424,30 @@
       "writtenOn": "2021-09-13T17:32:23Z",
       "side": 1,
       "message": "Since this is only called once now it can probably be inlined in buildButtonComponent :)",
+      "range": {
+        "startLine": 296,
+        "startChar": 17,
+        "endLine": 296,
+        "endChar": 36
+      },
+      "revId": "85fa4fd16dfe43da56351708b129cd47848003d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87bed77_0bec68d1",
+        "filename": "ui/src/frontend/heap_profile_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-14T11:36:13Z",
+      "side": 1,
+      "message": "Oh yes, didn\u0027t notice :)",
+      "parentUuid": "cbb2d70e_16978e2b",
       "range": {
         "startLine": 296,
         "startChar": 17,
