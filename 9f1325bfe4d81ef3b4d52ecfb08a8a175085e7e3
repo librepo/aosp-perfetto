@@ -383,6 +383,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267ddcf8_a3da79bf",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "Indeed its because slice is \"special\": https://source.chromium.org/chromium/_/android/platform/external/perfetto.git/+/7dac10b99b45e8efdc70f42a2ff681465ac937e3:src/trace_processor/trace_processor_impl.cc;l\u003d219;drc\u003d5ed83f9db2ab147bf12647083008ec5d1aec8152\n\nWe add slice_id and cat, they don\u0027t exist because they are just \"legacy\" columns, so lets just drop them.",
+      "parentUuid": "7795b360_556990ec",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 0
+      },
+      "revId": "9f1325bfe4d81ef3b4d52ecfb08a8a175085e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a62dc92_c3080d3e",

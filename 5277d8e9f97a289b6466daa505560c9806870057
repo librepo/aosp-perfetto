@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1afb96e_27fed480",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "Lets add some comments to each of these functions.",
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad5ce0f_4e528fc4",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "cat and slice_id desire a comment of why there are there.",
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f41bfb_d3e92dfb",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "If pivots.length \u003c\u003d 0 we\u0027ve index at -1 which is bad.\n\nif its not slice we\u0027ll index at -1 which is bad.\n\nPerhaps this should be\n\n\nlet replaceIdx \u003d descendantsTables.indexOf(\u0027slice\u0027);\nif (pivots.length \u003c\u003d 0 || !isStackPivot(pivots[0]) || replaceIdx \u003d\u003d -1) {\n  throw (\u0027Invalid Arguments to getDescendantsTables\u0027);\n}\n...",
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e7756b_5ede282a",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be true?",
+      "range": {
+        "startLine": 144,
+        "startChar": 72,
+        "endLine": 144,
+        "endChar": 77
+      },
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a77b26_87c6413c",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "This should probably just be\n\nif (pivot.tableName \u003d\u003d\u003d \u0027slice\u0027) {\n  return {...};\n}\nthrow(\u0027called on pivot that isn\u0027t a stackColumn\u0027);\nreturn undefined;\n\n\nright? We only call these on stackPivots so they should only be called in valid cases.\n\nHere and below.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 16
+      },
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bdfc53_bdffc2ef",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "All of these if (newRows.has(X) deserve a comment explaining what scenario we\u0027re in and what we\u0027re doing\n\n\nI.E.\n\n```\n// If we\u0027ve already seen this stack_id, then we are appending the next pivot\n// value as sub rows so we don\u0027t keep repeating the same |stack_id|\n// and thus will clear our that value.\n// I.E.\n// stack_id, val1, agg1 agg21\n// stack_id, val2, agg1 agg22\n// Will be converted to\n// stack_id, \"\"  , agg1\n// \"\"      , val1,   ag21\n// \"\"      , val1,   ag22\n```",
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd187926_d4b2a716",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:28:24Z",
+      "side": 1,
+      "message": "Do we need this order parameter?\n\nWe\u0027re already restricting on a single value (inside the getParentStackWhereFilter), a orderBy isn\u0027t going to run anything when we only have a single row right since we still do a GROUP BY. So ordering it isn\u0027t going to cause any problem right?\n\nAnd I don\u0027t see another case of false being added.",
+      "range": {
+        "startLine": 473,
+        "startChar": 14,
+        "endLine": 473,
+        "endChar": 33
+      },
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
