@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a6be5a_91b4d4d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-14T18:26:44Z",
+      "side": 1,
+      "message": "Very nice done! Looks great with few minor comments",
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64d90c0_2048b77f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-14T18:26:44Z",
+      "side": 1,
+      "message": "can we avoid this (And the BUILD.gn dep)?\n\nSo here\u0027s the tricky part:\n- in theory the tracing service should know nothing about IPC, because it is supposed to work (and it does, e.g. in chrome or in fullly-in-process-mode) without it.\n- On the other hand, it has to really given this bug.\n\nOne could argue that maybe we should plumb a runtime parameter (e.g. a ctor argument) and set it to kIpcBufferSize from the outside, but that is too much hassle and unnecessary code layers.\n\nWhat I usually do in these cases is:\n\n1. Define a constant in tracing_service_impl.h, something like kMaxTracePacketSliceSize \u003d 128 * 1024 - 512;   // This is ipc::kIPCBufferSize, see comment in service_ipc_host_impl.cc and b/xxxx.\n\n2. In a place that can depend on both layers (service_ipc_host_impl.cc) add a static_assert(TracingServiceImpl::kMaxTracePacketSliceSize \u003c kIPCBufferSize, \"\")\n\nto make sure we don\u0027t forget to keep it in sync.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18acbf34_4d3d7618",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-14T18:26:44Z",
+      "side": 1,
+      "message": "very minor thing: I tend to avoid editing function arguments (i.e. I almost always treat them as if they were const) for the only reason that it makes debugging sessions less confusing.\n\nCan we do something like\nfor (size_t size_left \u003d size; size_left \u003e 0; ) {...",
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee705f18_71df7e75",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-14T18:26:44Z",
+      "side": 1,
+      "message": "can we add a check testing that the size of each packet is exactly what we expoect (kMsgSize or whatever it is?)",
+      "range": {
+        "startLine": 1184,
+        "startChar": 14,
+        "endLine": 1184,
+        "endChar": 21
+      },
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
