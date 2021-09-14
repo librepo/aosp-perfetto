@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38eee585_7182825e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-14T16:18:57Z",
+      "side": 1,
+      "message": "This approach is quite different from what we have discussed previously regarding this problem, but the code is quite straigtforward and should unblock enabling profile saving without worrying about corrupted data somewhere deep in the UI, and not requiring extensive modifications that migrating to protos would entail. WDYT?",
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
