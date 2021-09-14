@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01da282_cb192e3a",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-14T18:35:22Z",
+      "side": 1,
+      "message": "Perhaps they should be defined as variables up at the top like sidebar-wdith is: https://source.chromium.org/chromium/_/android/platform/external/perfetto.git/+/7dac10b99b45e8efdc70f42a2ff681465ac937e3:ui/src/assets/common.scss;l\u003d14;drc\u003d9b580800f8d334663ad4a7c7db5f590085d20808",
+      "parentUuid": "39b68986_d190f05a",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 16
+      },
+      "revId": "7e73fe28413555f17f90fd037a69c66794aa06b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "301c22a9_cebccf74",
