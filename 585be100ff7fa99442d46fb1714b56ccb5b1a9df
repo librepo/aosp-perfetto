@@ -39,6 +39,30 @@
       },
       "revId": "585be100ff7fa99442d46fb1714b56ccb5b1a9df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebee8a5d_acbd4f9f",
+        "filename": "ui/release/channels.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-15T16:15:26Z",
+      "side": 1,
+      "message": "Thanks. It\u0027s good to know this and double check in the future.\n\nThe canary version is correct this time.",
+      "parentUuid": "73e8d9c3_62f2baa6",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "585be100ff7fa99442d46fb1714b56ccb5b1a9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
