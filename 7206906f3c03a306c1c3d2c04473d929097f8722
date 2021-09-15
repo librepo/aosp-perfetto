@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5c1d2a_85fc6e87",
+        "filename": "ui/src/frontend/help_modal.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T10:47:52Z",
+      "side": 1,
+      "message": "Should this be conditional on the feature flag?\n\nOr\n\nshould it mention you have to enable the flag.\n\nI.E.\n\n\u0027Show pivot table (experimental enable under Support \u003e Flags)\u0027\n\nI\u0027d probably lean towards the first, but might be hard since this is all just constructed in place in which case the second is fine and would show people where to find it.",
+      "revId": "7206906f3c03a306c1c3d2c04473d929097f8722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
