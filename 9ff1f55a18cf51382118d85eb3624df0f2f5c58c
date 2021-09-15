@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9479072d_667575a4",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-15T06:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01da282_cb192e3a",
+      "range": {
+        "startLine": 647,
+        "startChar": 0,
+        "endLine": 648,
+        "endChar": 16
+      },
+      "revId": "9ff1f55a18cf51382118d85eb3624df0f2f5c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee75d367_3a209e1f",
@@ -14,6 +38,30 @@
       "writtenOn": "2021-09-14T18:35:22Z",
       "side": 1,
       "message": "Should we be using filter? or find? looks like we just need to find a single existence right?\n\nI.E.\n\nlet idx \u003d getAlaisedPivotColumns(pivots).find(pivotAlias \u003d\u003e ...);\nreturn index !\u003d -1;",
+      "range": {
+        "startLine": 178,
+        "startChar": 61,
+        "endLine": 178,
+        "endChar": 67
+      },
+      "revId": "9ff1f55a18cf51382118d85eb3624df0f2f5c58c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdb7766_3eeea430",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-15T06:53:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee75d367_3a209e1f",
       "range": {
         "startLine": 178,
         "startChar": 61,
