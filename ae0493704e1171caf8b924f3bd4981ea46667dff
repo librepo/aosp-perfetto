@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a3fab4_3010cc71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-15T06:25:09Z",
+      "side": 1,
+      "message": "Also made the next pivot rows show up inline with the parent row if there is only one value :)",
+      "revId": "ae0493704e1171caf8b924f3bd4981ea46667dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
