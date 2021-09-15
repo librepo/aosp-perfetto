@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0cd3f6_e9898c36",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-15T14:43:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f496cfe4_18ae018e",
+      "revId": "dd367a88b6bc81a2dc47ce2969c426b3338fa21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c7493d_c7fc5b50",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-15T12:23:53Z",
       "side": 1,
       "message": "What is this copy used for since we\u0027re publishing it do we need it? (I know its not part of this CL but the new line made me see it 😄",
+      "revId": "dd367a88b6bc81a2dc47ce2969c426b3338fa21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d01d43_a1796735",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-15T14:43:47Z",
+      "side": 1,
+      "message": "because we cant access the published query result in the controller (its in frontend globals), and we need it in expand \u0026 descendants to get the target row.",
+      "parentUuid": "70c7493d_c7fc5b50",
       "revId": "dd367a88b6bc81a2dc47ce2969c426b3338fa21a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
