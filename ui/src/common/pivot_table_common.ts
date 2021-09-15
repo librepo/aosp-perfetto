@@ -12,12 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {getHiddenPivotAlias} from './pivot_table_query_generator';
+import {
+  getAliasedPivotColumns,
+  getHiddenPivotAlias
+} from './pivot_table_query_generator';
 import {Row} from './query_result';
 
-export const AVAILABLE_TABLES = ['slice'];
+export const AVAILABLE_TABLES = ['process', 'thread', 'slice', 'thread_slice'];
 export const AVAILABLE_AGGREGATIONS = ['COUNT', 'SUM', 'AVG', 'MIN', 'MAX'];
-export const WHERE_FILTERS = ['slice.dur != -1'];
 export const SLICE_STACK_HELPER_COLUMNS =
     ['depth', 'stack_id', 'parent_stack_id'];
 export const SLICE_STACK_COLUMN = 'name (stack)';
@@ -123,26 +125,21 @@ export function removeHiddenAndAddStackColumns(
   return columns;
 }
 
-// Get a list of tables that include the descendants that need to be queried.
-export function getDescendantsTables(pivots: PivotAttrs[], stackId: string) {
-  const descendantsTables = [...AVAILABLE_TABLES];
-  let descendantsTable = 'undefined_table';
-  let replaceIdx = -1;
-  if (pivots.length > 0 && pivots[0].tableName === 'slice') {
-    // Replace slice table with descendants table.
-    descendantsTable = `descendant_slice_by_stack(${stackId}) AS slice`;
-    replaceIdx = descendantsTables.indexOf('slice');
-    if (replaceIdx === -1) {
-      throw Error('Slice table not found.');
-    }
-  }
+// Get the descendant table that include the descendants that need to be
+// queried.
+export function getDescendantsTable(pivots: PivotAttrs[], stackId: string) {
+  let descendantsTable;
   if (pivots.length === 0 ||
-      !isStackPivot(pivots[0].tableName, pivots[0].columnName) ||
-      replaceIdx === -1) {
+      !isStackPivot(pivots[0].tableName, pivots[0].columnName)) {
     throw Error('Invalid Arguments to "getDescendantsTables"');
   }
-  descendantsTables[replaceIdx] = descendantsTable;
-  return descendantsTables;
+  if (pivots[0].tableName === 'slice') {
+    descendantsTable = `descendant_slice_by_stack(${stackId}) AS slice`;
+  }
+  if (descendantsTable === undefined) {
+    throw Error('No descendants table found.');
+  }
+  return descendantsTable;
 }
 
 // Get the stack id column in the stack pivot table.
@@ -179,4 +176,12 @@ export function getStackDepthColumn(pivot: PivotAttrs) {
 export function getParentStackWhereFilter(pivot: PivotAttrs, stackId: string) {
   const stackColumn = getStackColumn(pivot);
   return `${stackColumn.tableName}.${stackColumn.columnName} = ${stackId}`;
+}
+
+export function hasUndefinedStackColumns(
+    pivots: PivotAttrs[], parentRow: RowAttrs) {
+  const undefinedHelperCols = getAliasedPivotColumns(pivots).findIndex(
+      pivotAlias => parentRow.row[pivotAlias.columnAlias] &&
+          parentRow.row[pivotAlias.columnAlias]!.toString() === 'NULL');
+  return undefinedHelperCols !== -1;
 }

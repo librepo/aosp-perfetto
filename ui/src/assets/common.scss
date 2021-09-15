@@ -17,7 +17,10 @@
     --monospace-font: 'Roboto Mono', monospace;
     --track-shell-width: 250px;
     --track-border-color: #00000025;
-    --anim-easing: cubic-bezier(0.4, 0.0, 0.2, 1)
+    --anim-easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+    --pivot-table-column-display-cell-width: 430px;
+    --pivot-table-editor-width: 930px;
+    --pivot-table-editor-height: 420px;
 
 }
 
@@ -644,8 +647,8 @@ button.query-ctrl {
 
 .pivot-table-editor-container {
   font: inherit;
-  width: 670px;
-  height: 420px;
+  width: var(--pivot-table-editor-width);
+  height: var(--pivot-table-editor-height);
   h2 {
     font-weight: bold;
     text-align: left;
@@ -669,7 +672,7 @@ button.query-ctrl {
     table {
       margin: 15px;
       td {
-        width: 300px;
+        width: var(--pivot-table-column-display-cell-width);
         font-size: 17px;
         cursor: pointer;
         &.drop-location {
@@ -678,7 +681,7 @@ button.query-ctrl {
       }
       th {
         text-align: center;
-        width: 300px;
+        width: var(--pivot-table-column-display-cell-width);
         border-bottom: 1px solid rgba(60, 76, 92, 0.4);
       }
       &:first-child {

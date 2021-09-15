@@ -18,16 +18,16 @@ import {
   AggregationAttrs,
   AVAILABLE_AGGREGATIONS,
   AVAILABLE_TABLES,
-  getDescendantsTables,
+  getDescendantsTable,
   getParentStackColumn,
   getParentStackWhereFilter,
   getStackColumn,
   getStackDepthColumn,
+  hasUndefinedStackColumns,
   PivotAttrs,
   PivotTableQueryResponse,
   removeHiddenAndAddStackColumns,
   RowAttrs,
-  WHERE_FILTERS
 } from '../common/pivot_table_common';
 import {
   getAggregationAlias,
@@ -81,13 +81,20 @@ function getRowWhereFilters(
   // the stack pivots.
   getAliasedPivotColumns(queriedPivots)
       .filter(pivot => !pivot.pivotAttrs.isStackPivot)
-      .forEach(
-          pivot => whereFilters.set(
+      .forEach(pivot => {
+        if (row[pivot.columnAlias]!.toString() === 'NULL') {
+          whereFilters.set(
+              pivot.columnAlias,
+              `${pivot.pivotAttrs.tableName}.${
+                  pivot.pivotAttrs.columnName} IS NULL`);
+        } else {
+          whereFilters.set(
               pivot.columnAlias,
               `CAST(${pivot.pivotAttrs.tableName}.${
                   pivot.pivotAttrs.columnName} AS TEXT) = '${
-                  row[pivot.columnAlias]!.toString()}'`));
-
+                  row[pivot.columnAlias]!.toString()}'`);
+        }
+      });
   return whereFilters;
 }
 
@@ -357,6 +364,7 @@ function getPivotColumns(
 function getWhereFilters(
     parentRowWhereFilters: Map<string, string>,
     pivots: PivotAttrs[],
+    aggregations: AggregationAttrs[],
     isStackQuery: boolean) {
   const whereFiltersMap = new Map(parentRowWhereFilters);
 
@@ -373,10 +381,31 @@ function getWhereFilters(
     whereFilters.push(`${orderColumn.tableName}.${orderColumn.columnName} = 0`);
   }
 
-  // Add global where filters
-  whereFilters.push(...WHERE_FILTERS);
+  // Add slice table specific where filter if querying a column from
+  // slice table.
+  if (selectedFromSlice(pivots, aggregations)) {
+    whereFilters.push('slice.dur != -1');
+  }
 
   return whereFilters;
+}
+
+// Check if a column is selected from slice table.
+function selectedFromSlice(
+    pivots: PivotAttrs[], aggregations: AggregationAttrs[]) {
+  for (const pivot of pivots) {
+    if (pivot.tableName === 'slice') {
+      return true;
+    }
+  }
+
+  for (const aggregation of aggregations) {
+    if (aggregation.tableName === 'slice') {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 export class PivotTableController extends Controller<'main'> {
@@ -450,9 +479,16 @@ export class PivotTableController extends Controller<'main'> {
               `are more columns to query.`);
         }
 
+        if (hasUndefinedStackColumns(descendantsPivots, ancestorRow)) {
+          ancestorRow.expandedRows.set(
+              stackColumnName, {isExpanded: true, rows: []});
+          break;
+        }
+
         const descendantsWhereFilters = getWhereFilters(
             ancestorRow.whereFilters,
             descendantsPivots,
+            pivotTable.selectedAggregations,
             /* is_stack_query = */ true);
 
         const stackIdColumn = getHiddenPivotAlias(getStackColumn(stackPivot));
@@ -465,15 +501,14 @@ export class PivotTableController extends Controller<'main'> {
               stackIdColumn}".`);
         }
 
-        const descendantsTables =
-            getDescendantsTables(descendantsPivots, stackId);
+        const sliceTable = getDescendantsTable(descendantsPivots, stackId);
 
         // Query the descendants and the next column if it exists.
         let descendantsQuery = this.pivotTableQueryGenerator.generateQuery(
             descendantsPivots,
             pivotTable.selectedAggregations,
             descendantsWhereFilters,
-            descendantsTables,
+            sliceTable,
             /* is_stack_query = */ true,
             /* order = */ true);
 
@@ -484,7 +519,7 @@ export class PivotTableController extends Controller<'main'> {
               pivotTable.selectedAggregations,
               descendantsWhereFilters.concat(
                   getParentStackWhereFilter(stackPivot, stackId)),
-              AVAILABLE_TABLES,
+              /* slice_table = */ 'slice',
               /* is_stack_query = */ true,
               /* order = */ false);
           descendantsQuery = `${currStackQuery} UNION ALL ${descendantsQuery}`;
@@ -569,13 +604,14 @@ export class PivotTableController extends Controller<'main'> {
         const expandWhereFilters = getWhereFilters(
             expandRow.whereFilters,
             expandPivots,
+            pivotTable.selectedAggregations,
             /* is_stack_query = */ false);
 
         const expandQuery = this.pivotTableQueryGenerator.generateQuery(
             expandPivots,
             pivotTable.selectedAggregations,
             expandWhereFilters,
-            AVAILABLE_TABLES,
+            /* slice_table = */ 'slice',
             /* is_stack_query = */ false,
             /* order = */ true);
 
@@ -653,13 +689,14 @@ export class PivotTableController extends Controller<'main'> {
         const whereFilers = getWhereFilters(
             /*parent_row_where_Filters = */ new Map(),
             pivots,
+            pivotTable.selectedAggregations,
             /* is_stack_query = */ false);
 
         const query = this.pivotTableQueryGenerator.generateQuery(
             pivots,
             pivotTable.selectedAggregations,
             whereFilers,
-            AVAILABLE_TABLES,
+            /* slice_table = */ 'slice',
             /* is_stack_query = */ false,
             /* order = */ true);
 
@@ -724,6 +761,11 @@ export class PivotTableController extends Controller<'main'> {
   private async getColumnsForTable(tableName: string): Promise<string[]> {
     const query = `select * from ${tableName} limit 0;`;
     const resp = await runQuery(this.pivotTableId, query, this.engine);
-    return removeHiddenAndAddStackColumns(tableName, resp.columns);
+    let columns = resp.columns;
+    columns = removeHiddenAndAddStackColumns(tableName, columns);
+    if (tableName === 'thread_slice') {
+      columns = columns.filter(column => column.startsWith('thread_'));
+    }
+    return columns;
   }
 }
