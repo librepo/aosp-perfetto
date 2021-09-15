@@ -330,6 +330,8 @@ export class TraceController extends Controller<States> {
       endSec,
     };
     const actions: DeferredAction[] = [
+      Actions.setOmnibox(
+          {omnibox: '', mode: 'SEARCH', lastUpdate: Date.now() / 1000}),
       Actions.setTraceUuid({traceUuid}),
       Actions.setTraceTime(traceTimeState)
     ];
