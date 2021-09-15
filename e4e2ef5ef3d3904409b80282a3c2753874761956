@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2316bc_2e4d2514",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:43:56Z",
+      "side": 1,
+      "message": "As discussed this has gotten pretty expensive, even with area selection of less then a second it can a crazy long time to process, especially with slice stacks. (took 511873.60000000894 ms I.e 5 minutes and this was on a range of 0.7565563369898882 s)\n\nLets consider pre-computing all or some  of it.\n\nMy default would be to precompute everything, but I\u0027m worried about us issuing a super expensive query which will then cause any user queries to be blocked.\n\nWe could do something like:\n\n`CREATE metadata FROM SELECT * FROM \u003cfancy joining of track, thread_track, process_track, thread, process\u003e`\n(We\u0027d actually have to rename each column so we could refer to it properly.\n\nI.E. tracks.id AS SqlAlias(id), tracks.type AS sqlAlias(id), etc.\n\nThen this would become\n\nslices LEFT JOIN metadata UNION ALL metadata LEFT JOIN slice\n\nWhich I think would be faster (because we\u0027ve cut out like 7 joins), and we wouldn\u0027t need to pull all of slice into memory until we\u0027re querying it, which should help.\n\nI\u0027m going to try and check this out locally and play with this query and see if I can make it more efficient.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 0
+      },
+      "revId": "e4e2ef5ef3d3904409b80282a3c2753874761956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
