@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8aea1e6_a90ab861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T15:49:00Z",
+      "side": 1,
+      "message": "lgtm w/ comment",
+      "revId": "585be100ff7fa99442d46fb1714b56ccb5b1a9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e8d9c3_62f2baa6",
+        "filename": "ui/release/channels.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T15:49:00Z",
+      "side": 1,
+      "message": "Please double check that gerrit ends up landing the CL as exactly this before landing this, :) I don\u0027t trust it to not rebase the CL as it\u0027s landing it or something of that nature.",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "585be100ff7fa99442d46fb1714b56ccb5b1a9df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
