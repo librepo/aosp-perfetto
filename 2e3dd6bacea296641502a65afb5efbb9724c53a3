@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc036e51_e77dc8cf",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T14:43:14Z",
+      "side": 1,
+      "message": "doesn\u0027t SelectAllNoneDropdown wrap Dropdown though? I would understand more if the components where wholly separate but in this case set/get is already passed to SelectAllNoneDropdown which in turn passes it to Dropdown so it seems like they are already available to use.\n\nIn general the pattern is\n- some ui event happens (e.g. a button gets clicked)\n- so we dispatch an action\n- which updates the state\n- we observe the state updating and rerender everything\n\nThe record page is a little weird in that the action is almost always Actions.setRecordConfig({config}) which updates the whole config.\nThis is to avoid having 10s of actions for every individual control on the record page.\n\nMostly the ui components are stateless so you shouldn\u0027t have to worry about the internal state of the Dropdown going out of sync with the global state. The Dropdown component (and all other components) all ready have to deal with arbitrary state updates.\n\nDoes that help? I put some comments about where I was suggesting adding code but maybe I\u0027m missing something",
+      "parentUuid": "c30b9090_54e27425",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f57a26c5_32e345a0",
         "filename": "ui/src/frontend/record_page.ts",
         "patchSetId": 1
