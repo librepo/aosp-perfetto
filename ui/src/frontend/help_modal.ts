@@ -94,6 +94,7 @@ function showHelp() {
             m('tr',
               m('td', keycap('Ctrl'), ' + ', keycap('b')),
               m('td', 'Toggle display of sidebar')),
+            m('tr', m('td', keycap('p')), m('td', 'Show pivot table')),
             m('tr', m('td', keycap('?')), m('td', 'Show help')),
             )),
     buttons: [],

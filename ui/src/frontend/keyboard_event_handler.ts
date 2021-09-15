@@ -79,7 +79,7 @@ export function handleKey(e: KeyboardEvent, down: boolean) {
       moveByFocusedFlow('Backward');
     }
   }
-  if (down && 'p' === key && e.ctrlKey && PIVOT_TABLE_FLAG.get()) {
+  if (down && 'p' === key && !e.ctrlKey && PIVOT_TABLE_FLAG.get()) {
     e.preventDefault();
     globals.frontendLocalState.togglePivotTable();
     const pivotTableId = 'pivot-table';
