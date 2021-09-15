@@ -38,12 +38,14 @@ test('Generate query with pivots and aggregations', () => {
       '"process name",\n' +
       '  "thread name",\n' +
       '  "slice name",\n' +
-      '  "slice dur (SUM)"\n' +
+      '  "slice dur (SUM)",\n' +
+      '  "slice dur (SUM) (total)"\n' +
       'FROM (\n' +
       'SELECT\n' +
       '"process name",\n' +
       '  "thread name",\n' +
       '  "slice name",\n' +
+      '  SUM("slice dur (SUM)") OVER () AS "slice dur (SUM) (total)",\n' +
       '  SUM("slice dur (SUM)") OVER (PARTITION BY "process name",  ' +
       '"thread name",  "slice name") AS "slice dur (SUM)"\n' +
       'FROM (\n' +
@@ -275,7 +277,8 @@ test('Generate a query with stack pivot', () => {
       '  "slice stack_id (hidden)",\n' +
       '  "slice parent_stack_id (hidden)",\n' +
       '  "slice category",\n' +
-      '  "slice id (COUNT)"\n' +
+      '  "slice id (COUNT)",\n' +
+      '  "slice id (COUNT) (total)"\n' +
       'FROM (\n' +
       'SELECT\n' +
       '"slice name (stack)",\n' +
@@ -283,6 +286,7 @@ test('Generate a query with stack pivot', () => {
       '  "slice stack_id (hidden)",\n' +
       '  "slice parent_stack_id (hidden)",\n' +
       '  "slice category",\n' +
+      '  COUNT("slice id (COUNT)") OVER () AS "slice id (COUNT) (total)",\n' +
       '  COUNT("slice id (COUNT)") OVER (PARTITION BY' +
       ' "slice stack_id (hidden)",  "slice category") AS "slice id (COUNT)"\n' +
       'FROM (\n' +

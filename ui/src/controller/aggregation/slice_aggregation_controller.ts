@@ -12,8 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Actions} from '../../common/actions';
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
+import {
+  SLICE_AGGREGATION_PIVOT_TABLE_ID
+} from '../../common/pivot_table_common';
 import {Area, Sorting} from '../../common/state';
 import {toNs} from '../../common/time';
 import {
@@ -27,6 +31,30 @@ import {
 import {globals} from '../globals';
 
 import {AggregationController} from './aggregation_controller';
+
+function addPivotTableOnAreaSelection(
+    selectedTrackIds: number[], startSec: number, endSec: number) {
+  const selectedPivots =
+      [{tableName: 'slice', columnName: 'name', isStackPivot: false}];
+
+  const selectedAggregations = [
+    {tableName: 'slice', columnName: 'dur', aggregation: 'SUM', order: 'DESC'},
+    {tableName: 'slice', columnName: 'dur', aggregation: 'AVG', order: 'DESC'},
+    {tableName: 'slice', columnName: 'id', aggregation: 'COUNT', order: 'DESC'}
+  ];
+
+  globals.dispatch(Actions.addNewPivotTable({
+    name: 'Pivot Table - Slices',
+    pivotTableId: SLICE_AGGREGATION_PIVOT_TABLE_ID,
+    selectedPivots,
+    selectedAggregations,
+    traceTime: {startSec, endSec},
+    selectedTrackIds
+  }));
+
+  globals.dispatch(Actions.setPivotTableRequest(
+      {pivotTableId: SLICE_AGGREGATION_PIVOT_TABLE_ID, action: 'QUERY'}));
+}
 
 export class SliceAggregationController extends AggregationController {
   async createAggregateView(engine: Engine, area: Area) {
@@ -48,7 +76,10 @@ export class SliceAggregationController extends AggregationController {
         }
       }
     }
+
     if (selectedTrackIds.length === 0) return false;
+
+    addPivotTableOnAreaSelection(selectedTrackIds, area.startSec, area.endSec);
 
     const query = `create view ${this.kind} as
         SELECT
