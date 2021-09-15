@@ -2,11 +2,11 @@
   "channels": [
     {
       "name": "stable",
-      "rev": "448de39fa777ebfb143fb407b3f78ba6f422ae04"
+      "rev": "5958067b9deacabd88fa1952a011f6a3c98a238c"
     },
     {
       "name": "canary",
-      "rev": "e8ca899d9d2bfba9b68f8e05908372c1379c410b"
+      "rev": "311e85a62bea62fab7b7e52df80e0418513c7a29"
     },
     {
       "name": "autopush",
