@@ -16,6 +16,86 @@
       "message": "This approach is quite different from what we have discussed previously regarding this problem, but the code is quite straigtforward and should unblock enabling profile saving without worrying about corrupted data somewhere deep in the UI, and not requiring extensive modifications that migrating to protos would entail. WDYT?",
       "revId": "707e362728f43f313ec2c634c29896ba36155dad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957c12cd_fa4fa4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 1,
+      "message": "neat! I need to give this a deeper read but I left some surface level comments",
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9e6e1b_f2b3bac3",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 1,
+      "message": "I\u0027m confused about this, this doesn\u0027t seem like it should be needed",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed991604_a750a0aa",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 1,
+      "message": "The copyright headers stay at whatever year the file was initially added, see https://g3doc.corp.google.com/company/teams/opensource/copyright.md?cl\u003dhead",
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc27847_31f3923b",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 1,
+      "message": "nit: typeof val[i] !\u003d\u003d \u0027string\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

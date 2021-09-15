@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0534dbe_6837ac2e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 0,
+      "message": "yay!",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 53
+      },
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955e5a5b_72e613a4",
+        "filename": "ui/src/controller/validate_config_jsdomtest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 0,
+      "message": "Do these these tests no longer apply or were you waiting to see if this was a good direction before porting them over?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b979cc46_2f67cd9b",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:24:33Z",
+      "side": 0,
+      "message": "How do we handle validation failure now?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
