@@ -57,6 +57,24 @@
       "parentUuid": "c802385c_e50a7e29",
       "revId": "cea62ac7fc591212e7d010d32f6ca3f2a671e612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fb14da_0033dadc",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T14:51:00Z",
+      "side": 1,
+      "message": "Sorry I mean args. E.g.\n\n  const config \u003d produce(globals.state.recordConfig, draft \u003d\u003e {\n      args.set(draft, Array.from(args.categories.keys());\n    });\n    globals.dispatch(Actions.setRecordConfig({config}));",
+      "parentUuid": "ab3de685_3949bac7",
+      "revId": "cea62ac7fc591212e7d010d32f6ca3f2a671e612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
