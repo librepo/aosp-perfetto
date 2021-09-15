@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a002a9da_e85691f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T09:39:28Z",
+      "side": 1,
+      "message": " Seems reasonable, for reference the formatter is listed here: https://source.android.com/setup/build#formatter",
+      "revId": "84172337bfd265543a1c23edbe3f3b1db316ea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
