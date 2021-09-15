@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2d30bc_81e7dc6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:35:13Z",
+      "side": 1,
+      "message": "lgtm with a comment :)",
+      "revId": "7f2d3e4150bdf8d60d2355616e08ea4591ac7f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f878e8c_64e191e3",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:35:13Z",
+      "side": 1,
+      "message": "nit: if we do end up with this could you add a brief comment explaining this. (Even just \"This was used in Android S for testing see b/blah for context\" or something)",
+      "revId": "7f2d3e4150bdf8d60d2355616e08ea4591ac7f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18b09a4_331affac",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:35:13Z",
+      "side": 1,
+      "message": "so it\u0027s possible I\u0027m forgetting something that will make this a terrible idea - but could we do this:\n\n  reserved 1;\n  optional bytes bytecode \u003d 2;\n  \nMy thinking is:\n- This way we don\u0027t have to change any code (I\u0027m thinking specifically of the various .gcl and .cfg configs: https://source.corp.google.com/search?q\u003df:perfetto%20bytecode%20-f:third_party\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental as well as ilkos@\u0027s reverted cl)\n- We don\u0027t have have both `bytecode` and `code` and explain the difference. \n\nDownsides:\n- Android S will attempt to parse the bytecode for textual configs (possibly confusing people)\n\nAnyway up to you as I can see advantages either way.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 28
+      },
+      "revId": "7f2d3e4150bdf8d60d2355616e08ea4591ac7f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
