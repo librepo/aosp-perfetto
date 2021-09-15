@@ -23,10 +23,7 @@ import {
   PERF_SAMPLES_KEY,
   SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
 } from '../common/flamegraph_util';
-import {
-  CallsiteInfo,
-  HeapProfileFlamegraphViewingOption
-} from '../common/state';
+import {CallsiteInfo, FlamegraphViewingOption} from '../common/state';
 import {timeToCode} from '../common/time';
 
 import {PerfettoMouseEvent} from './events';
@@ -183,8 +180,7 @@ export class HeapProfileDetailsPanel extends
     if (this.profileType === undefined) {
       return {};
     }
-    const viewingOption =
-        globals.state.currentHeapProfileFlamegraph!.viewingOption;
+    const viewingOption = globals.state.currentFlamegraph!.viewingOption;
     switch (this.profileType) {
       case ProfileType.JAVA_HEAP_GRAPH:
         if (viewingOption === OBJECTS_ALLOCATED_NOT_FREED_KEY) {
@@ -234,7 +230,7 @@ export class HeapProfileDetailsPanel extends
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
     this.changeFlamegraphData();
-    const current = globals.state.currentHeapProfileFlamegraph;
+    const current = globals.state.currentFlamegraph;
     if (current === null) return;
     const unit =
         current.viewingOption === SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY ||
@@ -284,11 +280,10 @@ export class HeapProfileDetailsPanel extends
   }
 
   private static buildButtonComponent(
-      viewingOption: HeapProfileFlamegraphViewingOption, text: string) {
+      viewingOption: FlamegraphViewingOption, text: string) {
     const buttonsClass =
-        (globals.state.currentHeapProfileFlamegraph &&
-         globals.state.currentHeapProfileFlamegraph.viewingOption ===
-             viewingOption) ?
+        (globals.state.currentFlamegraph &&
+         globals.state.currentFlamegraph.viewingOption === viewingOption) ?
         '.chosen' :
         '';
     return m(
