@@ -76,7 +76,7 @@ export enum TrackKindPriority {
   'ORDINARY' = 3
 }
 
-export type HeapProfileFlamegraphViewingOption =
+export type FlamegraphViewingOption =
     'SPACE'|'ALLOC_SPACE'|'OBJECTS'|'ALLOC_OBJECTS'|'PERF_SAMPLES';
 
 export interface CallsiteInfo {
@@ -222,13 +222,21 @@ export interface HeapProfileSelection {
   type: string;
 }
 
-export interface HeapProfileFlamegraph {
-  kind: 'HEAP_PROFILE_FLAMEGRAPH';
+export interface PerfSamplesSelection {
+  kind: 'PERF_SAMPLES';
   id: number;
   upid: number;
   ts: number;
   type: string;
-  viewingOption: HeapProfileFlamegraphViewingOption;
+}
+
+export interface HeapProfileFlamegraph {
+  kind: 'FLAMEGRAPH';
+  id: number;
+  upid: number;
+  ts: number;
+  type: string;
+  viewingOption: FlamegraphViewingOption;
   focusRegex: string;
   expandedCallsite?: CallsiteInfo;
 }
@@ -254,7 +262,7 @@ export interface ThreadStateSelection {
 type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection)&{trackId?: string};
+     AreaSelection|PerfSamplesSelection)&{trackId?: string};
 
 export interface LogsPagination {
   offset: number;
@@ -337,7 +345,7 @@ export interface State {
   notes: ObjectById<Note|AreaNote>;
   status: Status;
   currentSelection: Selection|null;
-  currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
+  currentFlamegraph: HeapProfileFlamegraph|null;
   logsPagination: LogsPagination;
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
@@ -891,7 +899,7 @@ export function createEmptyState(): State {
 
     status: {msg: '', timestamp: 0},
     currentSelection: null,
-    currentHeapProfileFlamegraph: null,
+    currentFlamegraph: null,
     traceConversionInProgress: false,
 
     perfDebug: false,

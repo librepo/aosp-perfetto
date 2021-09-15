@@ -86,7 +86,7 @@ export class HeapProfileController extends Controller<'main'> {
   }
 
   run() {
-    const selection = globals.state.currentHeapProfileFlamegraph;
+    const selection = globals.state.currentFlamegraph;
 
     if (!selection) return;
 
@@ -177,7 +177,7 @@ export class HeapProfileController extends Controller<'main'> {
   }
 
   private shouldRequestData(selection: HeapProfileFlamegraph) {
-    return selection.kind === 'HEAP_PROFILE_FLAMEGRAPH' &&
+    return selection.kind === 'FLAMEGRAPH' &&
         (this.lastSelectedHeapProfile === undefined ||
          (this.lastSelectedHeapProfile !== undefined &&
           (this.lastSelectedHeapProfile.id !== selection.id ||

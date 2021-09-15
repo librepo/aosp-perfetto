@@ -24,12 +24,13 @@ import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND
 } from '../tracks/expected_frames/common';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile/common';
+import {PERF_SAMPLES_TRACK_KIND} from '../tracks/perf_samples/common';
 import {
   PROCESS_SCHEDULING_TRACK_KIND
 } from '../tracks/process_scheduling/common';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary/common';
 
-import {DEFAULT_VIEWING_OPTION} from './flamegraph_util';
+import {DEFAULT_VIEWING_OPTION, PERF_SAMPLES_KEY} from './flamegraph_util';
 import {
   AggregationAttrs,
   PivotAttrs,
@@ -42,7 +43,7 @@ import {
   CallsiteInfo,
   createEmptyState,
   EngineMode,
-  HeapProfileFlamegraphViewingOption,
+  FlamegraphViewingOption,
   LogsPagination,
   NewEngineMode,
   OmniboxState,
@@ -66,8 +67,12 @@ const highPriorityTrackOrder = [
   ACTUAL_FRAMES_SLICE_TRACK_KIND
 ];
 
-const lowPriorityTrackOrder =
-    [HEAP_PROFILE_TRACK_KIND, COUNTER_TRACK_KIND, ASYNC_SLICE_TRACK_KIND];
+const lowPriorityTrackOrder = [
+  PERF_SAMPLES_TRACK_KIND,
+  HEAP_PROFILE_TRACK_KIND,
+  COUNTER_TRACK_KIND,
+  ASYNC_SLICE_TRACK_KIND
+];
 
 export interface AddTrackArgs {
   id?: string;
@@ -576,13 +581,9 @@ export const StateActions = {
         };
       },
 
-  selectHeapProfile(state: StateDraft, args: {
-    id: number,
-    upid: number,
-    ts: number,
-    type: string,
-    viewingOption?: HeapProfileFlamegraphViewingOption
-  }): void {
+  selectHeapProfile(
+      state: StateDraft,
+      args: {id: number, upid: number, ts: number, type: string}): void {
     state.currentSelection = {
       kind: 'HEAP_PROFILE',
       id: args.id,
@@ -590,8 +591,32 @@ export const StateActions = {
       ts: args.ts,
       type: args.type,
     };
-    state.currentHeapProfileFlamegraph = {
-      kind: 'HEAP_PROFILE_FLAMEGRAPH',
+    this.openFlamegraph(
+        state, {...args, viewingOption: DEFAULT_VIEWING_OPTION});
+  },
+
+  selectPerfSamples(
+      state: StateDraft,
+      args: {id: number, upid: number, ts: number, type: string}): void {
+    state.currentSelection = {
+      kind: 'PERF_SAMPLES',
+      id: args.id,
+      upid: args.upid,
+      ts: args.ts,
+      type: args.type,
+    };
+    this.openFlamegraph(state, {...args, viewingOption: PERF_SAMPLES_KEY});
+  },
+
+  openFlamegraph(state: StateDraft, args: {
+    id: number,
+    upid: number,
+    ts: number,
+    type: string,
+    viewingOption: FlamegraphViewingOption
+  }): void {
+    state.currentFlamegraph = {
+      kind: 'FLAMEGRAPH',
       id: args.id,
       upid: args.upid,
       ts: args.ts,
@@ -613,21 +638,20 @@ export const StateActions = {
 
   expandHeapProfileFlamegraph(
       state: StateDraft, args: {expandedCallsite?: CallsiteInfo}): void {
-    if (state.currentHeapProfileFlamegraph === null) return;
-    state.currentHeapProfileFlamegraph.expandedCallsite = args.expandedCallsite;
+    if (state.currentFlamegraph === null) return;
+    state.currentFlamegraph.expandedCallsite = args.expandedCallsite;
   },
 
   changeViewHeapProfileFlamegraph(
-      state: StateDraft,
-      args: {viewingOption: HeapProfileFlamegraphViewingOption}): void {
-    if (state.currentHeapProfileFlamegraph === null) return;
-    state.currentHeapProfileFlamegraph.viewingOption = args.viewingOption;
+      state: StateDraft, args: {viewingOption: FlamegraphViewingOption}): void {
+    if (state.currentFlamegraph === null) return;
+    state.currentFlamegraph.viewingOption = args.viewingOption;
   },
 
   changeFocusHeapProfileFlamegraph(
       state: StateDraft, args: {focusRegex: string}): void {
-    if (state.currentHeapProfileFlamegraph === null) return;
-    state.currentHeapProfileFlamegraph.focusRegex = args.focusRegex;
+    if (state.currentFlamegraph === null) return;
+    state.currentFlamegraph.focusRegex = args.focusRegex;
   },
 
   selectChromeSlice(
