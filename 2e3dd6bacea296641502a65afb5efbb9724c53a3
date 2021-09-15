@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb4c4ad_17b8302f",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T15:08:09Z",
+      "side": 1,
+      "message": "That makes sense, thanks for detailed explanation!",
+      "parentUuid": "fc036e51_e77dc8cf",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f57a26c5_32e345a0",
