@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd329fe0_a4ae95a4",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cea11fd_443c120c",
+      "range": {
+        "startLine": 718,
+        "startChar": 9,
+        "endLine": 718,
+        "endChar": 30
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a74153a_235b6f40",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-15T13:23:09Z",
       "side": 1,
       "message": "I\u0027m a bit confused about this one? Doesn\u0027t this end up doing the same thing as the normal \u0027set\u0027 callback but plumbed via the Actions?\n\nI think you want to do something more like what Dropdown does for onchange. Current it does: \n\n  onChange(attrs: DropdownAttrs, e: Event) {\n    const dom \u003d e.target as HTMLSelectElement;\n    const selKeys: string[] \u003d [];\n    for (let i \u003d 0; i \u003c dom.selectedOptions.length; i++) {\n      const item \u003d assertExists(dom.selectedOptions.item(i));\n      selKeys.push(item.value);\n    }\n    const traceCfg \u003d produce(globals.state.recordConfig, draft \u003d\u003e {\n      attrs.set(draft, selKeys);\n    });\n    globals.dispatch(Actions.setRecordConfig({config: traceCfg}));\n  }\n\nyou want the second half of that ignoring the dom element stuff, so something like:\n\n    const selKeys \u003d Array.from(args.categories.keys(); // (or [])\n    const traceCfg \u003d produce(globals.state.recordConfig, draft \u003d\u003e {\n      attrs.set(draft, selKeys);\n    });\n    globals.dispatch(Actions.setRecordConfig({config: traceCfg}));\n\nthat will let you avoid all the extra plumbing in actions etc",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 51
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30b9090_54e27425",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "So the reason this is plumbed through actions is that the change is non-local to Dropdown component (I want to change its internal state from its parent), which is what I have assumed actions are for.\n\nE.g. in the alternative you propose, how I should get access to attrs from outside of Dropdown?",
+      "parentUuid": "7a74153a_235b6f40",
       "range": {
         "startLine": 721,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36217fc5_d8718a1b",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57a26c5_32e345a0",
+      "range": {
+        "startLine": 726,
+        "startChar": 7,
+        "endLine": 726,
+        "endChar": 10
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77409d36_d71ab1c7",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-15T13:23:09Z",
       "side": 1,
       "message": "I think `button` elements are prefered over `input[type\u003dbutton]` now but this is fine if that causes some issue.",
+      "range": {
+        "startLine": 728,
+        "startChar": 9,
+        "endLine": 728,
+        "endChar": 27
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ebfb3e_b2ae1f26",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77409d36_d71ab1c7",
       "range": {
         "startLine": 728,
         "startChar": 9,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0b6c1e_b983f04a",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeca26fb_ead3c8a4",
+      "range": {
+        "startLine": 734,
+        "startChar": 9,
+        "endLine": 734,
+        "endChar": 27
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56498be_e067c86c",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-09-15T13:23:09Z",
       "side": 1,
       "message": "nit: div no longer needed here",
+      "range": {
+        "startLine": 775,
+        "startChar": 7,
+        "endLine": 775,
+        "endChar": 10
+      },
+      "revId": "2e3dd6bacea296641502a65afb5efbb9724c53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7213d2e_37b2faec",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b56498be_e067c86c",
       "range": {
         "startLine": 775,
         "startChar": 7,
