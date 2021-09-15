@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f496cfe4_18ae018e",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:23:53Z",
+      "side": 1,
+      "message": "This causes a query over 28KB when you select a decent number of traces.\n\nCan we wrap all our logging to the console in a query \u003c\u003d 1024 characters check (and only log the time taken if the query is larger then that)? That should prevent us from spamming the console.\n\nThough with the join perhaps we\u0027re always bigger then that, and it would be better to just only log the time taken.",
+      "revId": "dd367a88b6bc81a2dc47ce2969c426b3338fa21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c7493d_c7fc5b50",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:23:53Z",
+      "side": 1,
+      "message": "What is this copy used for since we\u0027re publishing it do we need it? (I know its not part of this CL but the new line made me see it 😄",
+      "revId": "dd367a88b6bc81a2dc47ce2969c426b3338fa21a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

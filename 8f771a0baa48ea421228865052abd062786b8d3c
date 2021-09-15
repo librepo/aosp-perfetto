@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3521cbf9_72ffc101",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:23:53Z",
+      "side": 1,
+      "message": "I think thats okay, we\u0027ll likely want the ability to scope the pivot table so having some method to set traceTime makes sense.",
+      "parentUuid": "27a52c8d_2e87c7f6",
+      "range": {
+        "startLine": 861,
+        "startChar": 6,
+        "endLine": 861,
+        "endChar": 21
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a4cdd6_856be80d",
@@ -165,6 +189,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b06087e_90610794",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:23:53Z",
+      "side": 1,
+      "message": ":) good bug finding, probably should have sent a separate CL since its unrelated to your change.",
+      "parentUuid": "9c08f1bb_abc7b108",
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12291cf_945aded2",
@@ -202,6 +244,30 @@
       "side": 1,
       "message": "Sure, I set it in ms to keep it the same as slice aggregation.",
       "parentUuid": "f12291cf_945aded2",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "8f771a0baa48ea421228865052abd062786b8d3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532c6337_2db0a70f",
+        "filename": "ui/src/controller/aggregation/slice_aggregation_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T12:23:53Z",
+      "side": 1,
+      "message": "I think we often use fractional seconds is decently readable since 0.014 s for 14 ms is likely what we want.",
+      "parentUuid": "4f553b83_4998f8cc",
       "range": {
         "startLine": 56,
         "startChar": 4,
