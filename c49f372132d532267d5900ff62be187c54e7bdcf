@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4156289_14db3fe9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-15T09:15:25Z",
+      "side": 1,
+      "message": "Good idea thanks!\n\nI put the static_assert in tracing_integration_test.cc, since that already depends on tracing_service_impl.h, but please let me know if I should do it differently.",
+      "parentUuid": "c64d90c0_2048b77f",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18acbf34_4d3d7618",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c17126d_7ee532d6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-15T09:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18acbf34_4d3d7618",
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee705f18_71df7e75",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-14T18:26:44Z",
       "side": 1,
       "message": "can we add a check testing that the size of each packet is exactly what we expoect (kMsgSize or whatever it is?)",
+      "range": {
+        "startLine": 1184,
+        "startChar": 14,
+        "endLine": 1184,
+        "endChar": 21
+      },
+      "revId": "c49f372132d532267d5900ff62be187c54e7bdcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8960dc7d_b2fb4b79",
+        "filename": "test/end_to_end_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-15T09:15:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee705f18_71df7e75",
       "range": {
         "startLine": 1184,
         "startChar": 14,
