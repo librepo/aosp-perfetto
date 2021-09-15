@@ -429,8 +429,9 @@ message TraceConfig {
   // `-T filter_out.escaped_string` (for .pbtx).
   // Introduced in Android T. See go/trace-filtering for design.
   message TraceFilter {
-    optional bytes bytecode = 1 [deprecated = true];
     optional bytes code = 2;
+    // |bytecode|, `code` should be used instead.
+    reserved 1;
   }
   optional TraceFilter trace_filter = 32;
 }
