@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "837f99d0_a0f07a6c",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1896,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T16:35:57Z",
+      "side": 1,
+      "message": "Ah I see the comment is in a follow up, never mind in that case.",
+      "parentUuid": "2f878e8c_64e191e3",
+      "revId": "7f2d3e4150bdf8d60d2355616e08ea4591ac7f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18b09a4_331affac",
