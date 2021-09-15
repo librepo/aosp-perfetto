@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951e9031_e2ad4c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-15T09:53:33Z",
+      "side": 1,
+      "message": "LGTM but my 6th sense tells me there is a chance this will bounce back once the code rolls in chromium, as chromium has all sort of weird toolchain that pretend to be posix but they are not (e.g. NaCL)\n\nIn any case, not your problem, will deal with it. Thanks for the context in the commit message!",
+      "revId": "5255f0cd83a113c43ef1e64400647a57d3043890",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
