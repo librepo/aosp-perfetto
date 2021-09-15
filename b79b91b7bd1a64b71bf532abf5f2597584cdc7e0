@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead1188f_5d75630b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553715
+      },
+      "writtenOn": "2021-09-15T21:29:12Z",
+      "side": 1,
+      "message": "Forrest run http://ab/I88900009984451886 shows the test as still failing, so the CL does not need to be reverted.",
+      "revId": "b79b91b7bd1a64b71bf532abf5f2597584cdc7e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
