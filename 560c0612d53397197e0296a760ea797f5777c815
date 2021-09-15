@@ -39,6 +39,30 @@
       },
       "revId": "560c0612d53397197e0296a760ea797f5777c815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82762e69_3cd98672",
+        "filename": "ui/src/frontend/counter_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-15T08:41:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b07df07_001a4771",
+      "range": {
+        "startLine": 27,
+        "startChar": 45,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "560c0612d53397197e0296a760ea797f5777c815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
