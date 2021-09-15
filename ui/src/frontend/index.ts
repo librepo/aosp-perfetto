@@ -25,6 +25,7 @@ import {ControllerWorkerInitMessage} from '../common/worker_messages';
 import {
   isGetCategoriesResponse
 } from '../controller/chrome_proxy_record_controller';
+import {hasProperty} from '../controller/consumer_port_types';
 import {initController} from '../controller/index';
 
 import {AnalyzePage} from './analyze_page';
@@ -255,8 +256,17 @@ function main() {
     // This forwards the messages from the extension to the controller.
     extensionPort.onMessage.addListener(
         (message: object, _port: chrome.runtime.Port) => {
-          if (isGetCategoriesResponse(message)) {
-            globals.dispatch(Actions.setChromeCategories(message));
+          if (hasProperty(message, 'type') &&
+              message.type === 'GetCategoriesResponse') {
+            // Extension can send a message with type 'GetCategoriesResponse',
+            // that does not actually contain an array of categories. Following
+            // type guard is more strict, checking the existence of property in
+            // order to ensure correctness, but a separate check is needed to
+            // avoid passing an invalid response further.
+            if (isGetCategoriesResponse(message)) {
+              globals.dispatch(Actions.setChromeCategories(message));
+            }
+
             return;
           }
           extensionLocalChannel.port2.postMessage(message);
