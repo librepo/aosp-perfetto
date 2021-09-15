@@ -427,7 +427,10 @@ message TraceConfig {
   // case of IPC readback and write_into_file. This filter can be generated
   // using `tools/proto_filter -s schema.proto -F filter_out.bytes` or
   // `-T filter_out.escaped_string` (for .pbtx).
-  // Introduced in Android S. See go/trace-filtering for design.
-  message TraceFilter { optional bytes bytecode = 1; }
+  // Introduced in Android T. See go/trace-filtering for design.
+  message TraceFilter {
+    optional bytes bytecode = 1 [deprecated = true];
+    optional bytes code = 2;
+  }
   optional TraceFilter trace_filter = 32;
 }
