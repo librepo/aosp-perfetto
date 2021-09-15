@@ -39,6 +39,24 @@
       "message": "So here can you do:\n\n    const config \u003d produce(globals.state.recordConfig, draft \u003d\u003e {\n      attrs.set(draft, Array.from(args.categories.keys());\n    });\n    globals.dispatch(Actions.setRecordConfig({config}));",
       "revId": "cea62ac7fc591212e7d010d32f6ca3f2a671e612",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3de685_3949bac7",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-15T14:46:44Z",
+      "side": 1,
+      "message": "In your snippet, what `attrs` refers to?",
+      "parentUuid": "c802385c_e50a7e29",
+      "revId": "cea62ac7fc591212e7d010d32f6ca3f2a671e612",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
