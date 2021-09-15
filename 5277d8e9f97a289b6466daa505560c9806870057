@@ -153,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75c05ca_e7f7c0d5",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T10:07:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e424c966_a18b06a1",
+      "range": {
+        "startLine": 144,
+        "startChar": 72,
+        "endLine": 144,
+        "endChar": 77
+      },
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a77b26_87c6413c",
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "Because when I try to order before the union all I get an sql error.",
       "parentUuid": "dd187926_d4b2a716",
+      "range": {
+        "startLine": 473,
+        "startChar": 14,
+        "endLine": 473,
+        "endChar": 33
+      },
+      "revId": "5277d8e9f97a289b6466daa505560c9806870057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf2ea28_b9904dce",
+        "filename": "ui/src/controller/pivot_table_controller.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T10:07:22Z",
+      "side": 1,
+      "message": "Hmm its not clear from the name \"order\" what we\u0027re doing here.\n\nI\u0027m also wary of adding more parameters to this function, especially boolean ones.\n\nPerhaps it would be better to have more public generateQuery functions.\n\nGenerateQuery(...) -\u003e is_stack_query \u003d\u003d false \u0026\u0026 order \u003d\u003d true\nGenerateStackQuery(...) -\u003e is_stack_query \u003d\u003d true \u0026\u0026 order \u003d\u003d true;\nGenerateDescendantQuery(...) -\u003e is_stack_query \u003d\u003d true \u0026\u0026 order \u003d\u003d false (and perhaps also calls GenerateStackQuery and does the UNION all for us?\n\nInternally inside PivotTableQueryGenerator I think we can still use a common implementation (GenerateQueryImpl), but I think the public API is getting a bit hard to use and would be better this way.\n\nAlso we don\u0027t have any tests for order \u003d false so lets add a test for that (but as we switch to having separate functions it will be a lot clearer what is tested versus not).",
+      "parentUuid": "043274ce_526add0a",
       "range": {
         "startLine": 473,
         "startChar": 14,

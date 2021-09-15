@@ -16,6 +16,46 @@
       "message": "Also made the next pivot rows show up inline with the parent row if there is only one value :)",
       "revId": "ae0493704e1171caf8b924f3bd4981ea46667dff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eab66cd_4ef232c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T10:07:22Z",
+      "side": 1,
+      "message": "Sorry for the last nits, but I think we\u0027re done after this.",
+      "revId": "ae0493704e1171caf8b924f3bd4981ea46667dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b433b3b8_49011bb0",
+        "filename": "ui/src/common/pivot_table_common.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T10:07:22Z",
+      "side": 1,
+      "message": "This comment probably belongs inside the function, and we still need a general function comment.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 64
+      },
+      "revId": "ae0493704e1171caf8b924f3bd4981ea46667dff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
