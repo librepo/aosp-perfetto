@@ -1898,7 +1898,8 @@ message TraceConfig {
   message TraceFilter {
     optional bytes bytecode = 1;
   }
-  //optional TraceFilter trace_filter = 32 [deprecated = true];
+  // |trace_filter| use trace_filter_v2 instead.
+  reserved 32;
   optional TraceFilter trace_filter_v2 = 33;
 }
 
