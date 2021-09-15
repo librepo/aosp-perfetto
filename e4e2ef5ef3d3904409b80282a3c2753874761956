@@ -46,6 +46,30 @@
       },
       "revId": "e4e2ef5ef3d3904409b80282a3c2753874761956",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2508549f_8631aa6d",
+        "filename": "ui/src/common/pivot_table_query_generator.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-15T13:25:33Z",
+      "side": 1,
+      "message": "Okay so lets work on optimizing the query, going to spend today doing that.",
+      "parentUuid": "8a3cfa85_71a94067",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 0
+      },
+      "revId": "e4e2ef5ef3d3904409b80282a3c2753874761956",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
