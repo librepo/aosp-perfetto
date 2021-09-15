@@ -33,6 +33,24 @@
       "message": "presubmit just to kick off our CI on this",
       "revId": "b39ae485a46b1f17e32d498d70ef969d82e672c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b192784_61e1b1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-09-15T17:23:31Z",
+      "side": 1,
+      "message": "It\u0027s just the fts_* functions, which are a glibc extension.",
+      "parentUuid": "6c86eaea_82eb4f55",
+      "revId": "b39ae485a46b1f17e32d498d70ef969d82e672c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
