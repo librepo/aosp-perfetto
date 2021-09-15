@@ -16,6 +16,46 @@
       "message": "Please take a look.",
       "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0c122c_ff0bbd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T17:38:25Z",
+      "side": 1,
+      "message": "one small comment but otherwise looks great!",
+      "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87f805d_ee7a1fd1",
+        "filename": "ui/src/tracks/perf_samples/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-15T17:38:25Z",
+      "side": 1,
+      "message": "nit: Small thing, if I read the code correctly I think this is in ns. Most of the frontend (and in particular many of the tracks) the timestamps are in seconds so could this either be in seconds (in which case this name is fine) or be tsStartsNs or something.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
