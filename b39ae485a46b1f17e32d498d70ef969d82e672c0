@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c86eaea_82eb4f55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-15T09:50:33Z",
+      "side": 1,
+      "message": "LGTM\n\nOut of curiosity is this all about the fts_ functions or more?\nThe only result for fts_ seem to be used only by src/profiling/symbolizer/filesystem_posix.cc\n\nMaybe we (our team) should rewrite them and avoid one complication (that seems just a recursive directory walk which can be easily rewritten with opendir/readdir)\n",
+      "revId": "b39ae485a46b1f17e32d498d70ef969d82e672c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
