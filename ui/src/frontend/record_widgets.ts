@@ -340,3 +340,41 @@ export class CodeSnippet implements m.ClassComponent<CodeSnippetAttrs> {
     );
   }
 }
+
+// Dropdown augmented with select all/none buttons
+export function SelectAllNoneDropdown(args: {
+  categories: Map<string, string>,
+  title: string,
+  updateCategories: (categories: string[]) => void,
+  get: Getter<string[]>,
+  set: Setter<string[]>,
+}) {
+  return m(
+      '.categories-list',
+      m('button.config-button',
+        {
+          onclick: () => {
+            args.updateCategories(Array.from(args.categories.keys()));
+          }
+        },
+        'All'),
+      m('button.config-button',
+        {
+          onclick: () => {
+            args.updateCategories([]);
+          },
+        },
+        'None'),
+      m('br'),
+      m(Dropdown, {
+        cssClass: '.singlecolumn',
+        title: args.title,
+        options: args.categories,
+        set: args.set,
+        get: args.get,
+        sort: (a, b) => {
+          return a.localeCompare(b);
+        },
+      } as DropdownAttrs),
+  );
+}

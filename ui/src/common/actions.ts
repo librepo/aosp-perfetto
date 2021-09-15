@@ -761,6 +761,15 @@ export const StateActions = {
     state.chromeCategories = args.categories;
   },
 
+  setChromeCategoriesSelected(state: StateDraft, args: {categories: string[]}) {
+    state.recordConfig.chromeCategoriesSelected = args.categories;
+  },
+
+  setChromeHighOverheadCategoriesSelected(
+      state: StateDraft, args: {categories: string[]}): void {
+    state.recordConfig.chromeHighOverheadCategoriesSelected = args.categories;
+  },
+
   setLastRecordingError(state: StateDraft, args: {error?: string}): void {
     state.lastRecordingError = args.error;
     state.recordingStatus = undefined;
