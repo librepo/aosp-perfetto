@@ -22,6 +22,30 @@
       },
       "revId": "d4dac398dedcbe0d3f67eabf44aac3775ea27a06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3fa4d6_5f63d4d9",
+        "filename": "src/trace_processor/metrics/chrome/gesture_flow_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T14:45:33Z",
+      "side": 1,
+      "message": "Everyone loves a good flip flop. I think its fine either way. Really need to sit down and think these through so we can actually reason one who depends on what.",
+      "parentUuid": "6b7aec13_d4f07e11",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "d4dac398dedcbe0d3f67eabf44aac3775ea27a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
