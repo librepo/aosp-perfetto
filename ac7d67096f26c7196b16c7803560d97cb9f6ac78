@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f58e1d_cdb7df92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Writing interview feedback due today and saw this 😊\n\nThis is my quick notes, I\u0027ll do a further read in the morning.\n\nThanks for the docs!",
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e92864f_281a79ee",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Add the use cases dog but call out that its for googlers only.\n\nI.E. (for googlers see [Perfetto: Pivot Table Use Cases]())",
+      "range": {
+        "startLine": 3,
+        "startChar": 19,
+        "endLine": 4,
+        "endChar": 82
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb317863_60fe7723",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Lets keep lines to 80 characters: go/g3doc-style#80",
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f5b520_e834d092",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Lets also fill in all these alt texts.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cf18c2_526501eb",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Please like to the classes for all of these (at least the first time mentioning them). I.E.\n\n[PivotTable](https://cs.android.com/android/_/android/platform/external/perfetto/+/0ae7c36fd528824ee9fdea6cfd4494e9f05183b5:ui/src/frontend/pivot_table.ts)",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a87f719_05a8bce8",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "You should call out the 1 to 1 relationship that PivotTableHelper has with PivotTableController. In this section and in the PivotTableController section.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6232b1a8_932fe5d2",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "It would be nice to create some some of tree like view here in the doc that shows this nesting and the relationship of everything. I.E. how rowIndicies get collected, what stores what.\n\nI.E. Pick a small example screenshot with a stack partially expanded describe the data structure and what stores what.\n\nI.E.\n\n[0] \u003d {\n  \"first_pivot\"\n  rowIndicies \u003d []\n  \"expandedRows\" \u003d { }\n}\n\nThis doesn\u0027t need to be in expand section but since most of the complexity lives here thought I\u0027d call it out here. Would be good to have it all explained with an example.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 128
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3829b6ae_7bf316b5",
+        "filename": "docs/visualization/perfetto-ui.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-16T19:08:13Z",
+      "side": 1,
+      "message": "Please fill in these brackets, they provide the alt text which helps accessibility and if the internet fails to load.\n\nHere and below.",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "ac7d67096f26c7196b16c7803560d97cb9f6ac78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
