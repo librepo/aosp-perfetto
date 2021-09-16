@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b303e3ef_cdcff180",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-16T13:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29514134_43d03157",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 52
+      },
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1473803_dd9ba90f",
@@ -54,6 +78,54 @@
       "writtenOn": "2021-09-16T11:41:14Z",
       "side": 1,
       "message": "bytecode_v2 ? or bytecode_2 (just to make it clear it was the same thing really)",
+      "range": {
+        "startLine": 433,
+        "startChar": 19,
+        "endLine": 433,
+        "endChar": 23
+      },
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7928064f_12c99d6c",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-16T13:16:46Z",
+      "side": 1,
+      "message": "Makes sense, thanks! I actually had to rename trace_filter to trace_filter_v2",
+      "parentUuid": "f1473803_dd9ba90f",
+      "range": {
+        "startLine": 433,
+        "startChar": 19,
+        "endLine": 433,
+        "endChar": 23
+      },
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ecf143_d5dde041",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-16T13:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1473803_dd9ba90f",
       "range": {
         "startLine": 433,
         "startChar": 19,
