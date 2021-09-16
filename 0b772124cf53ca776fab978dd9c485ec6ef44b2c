@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738ff96e_01e97fb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-16T11:41:14Z",
+      "side": 1,
+      "message": "LG with a minor comment",
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29514134_43d03157",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-16T11:41:14Z",
+      "side": 1,
+      "message": "Add a comment here saying that this was initially introduced in S but was broken, pointing at the b/xxx bug. and as such has been deprecated and re-introduced in T",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 52
+      },
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1473803_dd9ba90f",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-16T11:41:14Z",
+      "side": 1,
+      "message": "bytecode_v2 ? or bytecode_2 (just to make it clear it was the same thing really)",
+      "range": {
+        "startLine": 433,
+        "startChar": 19,
+        "endLine": 433,
+        "endChar": 23
+      },
+      "revId": "0b772124cf53ca776fab978dd9c485ec6ef44b2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
