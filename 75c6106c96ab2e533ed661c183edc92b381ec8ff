@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bfc7f2_c3ec25af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-16T11:43:43Z",
+      "side": 1,
+      "message": "LGTM with a comment\nHowever this should wait before get landed. we need to do the N-way dance internally first, right?",
+      "revId": "75c6106c96ab2e533ed661c183edc92b381ec8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e4bdde_f9477f17",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-16T11:43:43Z",
+      "side": 1,
+      "message": "see my other comment in the parent CL.\nI would explicitly mention the fact that it used to exist but it was broken, hence was deprecated.",
+      "range": {
+        "startLine": 1897,
+        "startChar": 7,
+        "endLine": 1897,
+        "endChar": 49
+      },
+      "revId": "75c6106c96ab2e533ed661c183edc92b381ec8ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
