@@ -56,6 +56,54 @@
       },
       "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad004f0_70b75fc2",
+        "filename": "ui/src/tracks/perf_samples/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-16T09:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87f805d_ee7a1fd1",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d83ebc9_47abc0e1",
+        "filename": "ui/src/tracks/perf_samples/common.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-16T09:14:17Z",
+      "side": 1,
+      "message": "I\u0027ll make it `tsStartsNs`.",
+      "parentUuid": "f87f805d_ee7a1fd1",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "52a2e95e18c4449d0e3d8aee1369d035e0379b03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
