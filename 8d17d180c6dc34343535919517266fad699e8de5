@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e71b138_5b1ec660",
+        "filename": "ui/src/controller/validate_config_jsdomtest.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-16T09:31:18Z",
+      "side": 0,
+      "message": "No longer apply: e.g. the new function doesn\u0027t provide a list of invalid keys that is checked there; it\u0027s not necessary to check that the output is actually valid because the function that produces it is properly typechecked etc.",
+      "parentUuid": "955e5a5b_72e613a4",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b979cc46_2f67cd9b",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-09-15T16:24:33Z",
       "side": 0,
       "message": "How do we handle validation failure now?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 45
+      },
+      "revId": "8d17d180c6dc34343535919517266fad699e8de5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7af74a0_99c3dbe3",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-16T09:31:18Z",
+      "side": 0,
+      "message": "There can be no validation failure now: rather than \"validate\" the JSON object the function rebuilds the typed version, using default values for the missing keys and ignoring the extra ones. The reason is mostly that I haven\u0027t figured out how to implement the same functionality (e.g. keeping the list of invalid keys) while keeping the amount of per-key boilerplate to a minimum.\n\nI also don\u0027t think it\u0027s partucularly necessary to implement this. The scenarios where a key stored in local storage is not recognized in the new code are:\n1. The corresponding knob in the UI has been removed, and therefore user would not be able to do anything about it anyway\n2. The key was renamed during refactoring: this can be accomodated by changing the deserialization function to consider the old name as well (or we can just add a comment to the type \"do not rename these keys without a really good reason\" and avoid the problem completely)",
+      "parentUuid": "b979cc46_2f67cd9b",
       "range": {
         "startLine": 35,
         "startChar": 0,

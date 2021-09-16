@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd77957_b6b83435",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-16T09:31:18Z",
+      "side": 1,
+      "message": "By default `for (let key in config)` would have `key` to be `string`, which would cause index access on 430 to not typecheck. TypeScript doesn\u0027t allow type signature of element in iteration, therefore a separate declaration.",
+      "parentUuid": "4d9e6e1b_f2b3bac3",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 30
+      },
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed991604_a750a0aa",
@@ -75,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7383ce4c_a10cabdb",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-16T09:31:18Z",
+      "side": 1,
+      "message": "Oh, it was a new file at some point, I think I renamed it back to the same name later. Restored 2020",
+      "parentUuid": "ed991604_a750a0aa",
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc27847_31f3923b",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-15T16:24:33Z",
       "side": 1,
       "message": "nit: typeof val[i] !\u003d\u003d \u0027string\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "707e362728f43f313ec2c634c29896ba36155dad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cc79cd_fde3d59e",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-16T09:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc27847_31f3923b",
       "range": {
         "startLine": 64,
         "startChar": 12,
