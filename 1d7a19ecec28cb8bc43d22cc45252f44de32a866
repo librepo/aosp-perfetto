@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d50e13_c1e047a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1101620
+      },
+      "writtenOn": "2021-09-16T16:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9aef5ca_a144539c",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "1d7a19ecec28cb8bc43d22cc45252f44de32a866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc296df_214e5d53",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-16T16:32:52Z",
       "side": 1,
       "message": "oh wait there is more problems :/\nif you do this, this will make standalone builds NOT enabling dchecks in debug builds, which we don\u0027t want really.\nI was thinking about only conditioning DCHECK_ALWAYS_ON, not the NDEBUG part.\n\nBut as you found out, we can\u0027d do that. the issue is that PERFETTO_STANDALONE_BUILD is true also in bazel/blaze, so the 2 are indistinguishable.\n\nSry didn\u0027t think to this.\nMaybe for now we should use FORCE_DCHECK_OFF in bazel, by setting perfetto_force_dcheck\u003d\"off\" in tools/gen_bazel ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "1d7a19ecec28cb8bc43d22cc45252f44de32a866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1761e7_c0da8781",
+        "filename": "include/perfetto/base/logging.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101620
+      },
+      "writtenOn": "2021-09-16T16:45:16Z",
+      "side": 1,
+      "message": "Ahh, okay. Sorry for not catching it. I\u0027ve updated based on your suggestion.",
+      "parentUuid": "8bc296df_214e5d53",
       "range": {
         "startLine": 36,
         "startChar": 6,
