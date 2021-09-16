@@ -77,7 +77,7 @@ export enum TrackKindPriority {
   'ORDINARY' = 3
 }
 
-export type HeapProfileFlamegraphViewingOption =
+export type FlamegraphStateViewingOption =
     'SPACE'|'ALLOC_SPACE'|'OBJECTS'|'ALLOC_OBJECTS'|'PERF_SAMPLES';
 
 export interface CallsiteInfo {
@@ -231,13 +231,13 @@ export interface PerfSamplesSelection {
   type: string;
 }
 
-export interface HeapProfileFlamegraph {
-  kind: 'HEAP_PROFILE_FLAMEGRAPH';
+export interface FlamegraphState {
+  kind: 'FLAMEGRAPH_STATE';
   id: number;
   upid: number;
   ts: number;
   type: string;
-  viewingOption: HeapProfileFlamegraphViewingOption;
+  viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
   expandedCallsite?: CallsiteInfo;
 }
@@ -348,7 +348,7 @@ export interface State {
   notes: ObjectById<Note|AreaNote>;
   status: Status;
   currentSelection: Selection|null;
-  currentHeapProfileFlamegraph: HeapProfileFlamegraph|null;
+  currentFlamegraphState: FlamegraphState|null;
   logsPagination: LogsPagination;
   traceConversionInProgress: boolean;
   pivotTableConfig: PivotTableConfig;
@@ -901,7 +901,7 @@ export function createEmptyState(): State {
 
     status: {msg: '', timestamp: 0},
     currentSelection: null,
-    currentHeapProfileFlamegraph: null,
+    currentFlamegraphState: null,
     traceConversionInProgress: false,
 
     perfDebug: false,
