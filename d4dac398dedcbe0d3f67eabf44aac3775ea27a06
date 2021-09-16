@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7aec13_d4f07e11",
+        "filename": "src/trace_processor/metrics/chrome/gesture_flow_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-16T14:43:22Z",
+      "side": 1,
+      "message": "Or maybe given the number of other gesture_ prefixes the solution is to just to fix this on the chrometto side",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "d4dac398dedcbe0d3f67eabf44aac3775ea27a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
