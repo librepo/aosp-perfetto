@@ -46,6 +46,30 @@
       },
       "revId": "d4dac398dedcbe0d3f67eabf44aac3775ea27a06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e40de8_bd10f80f",
+        "filename": "src/trace_processor/metrics/chrome/gesture_flow_event.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1060304
+      },
+      "writtenOn": "2021-09-16T14:56:10Z",
+      "side": 1,
+      "message": "At this point, I just it to land. I don\u0027t think anyone uses the other fields so it\u0027s not a problem.",
+      "parentUuid": "bf3fa4d6_5f63d4d9",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "d4dac398dedcbe0d3f67eabf44aac3775ea27a06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
