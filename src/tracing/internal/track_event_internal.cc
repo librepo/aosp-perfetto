@@ -99,7 +99,7 @@ std::atomic<int> TrackEventInternal::session_count_{};
 
 // static
 bool TrackEventInternal::Initialize(
-    const TrackEventCategoryRegistry& registry,
+    TrackEventCategoryRegistry& registry,
     bool (*register_data_source)(const DataSourceDescriptor&)) {
   if (!g_main_thread)
     g_main_thread = perfetto::base::GetThreadId();
@@ -159,7 +159,7 @@ void TrackEventInternal::RemoveSessionObserver(
 
 // static
 void TrackEventInternal::EnableTracing(
-    const TrackEventCategoryRegistry& registry,
+    TrackEventCategoryRegistry& registry,
     const protos::gen::TrackEventConfig& config,
     const DataSourceBase::SetupArgs& args) {
   for (size_t i = 0; i < registry.category_count(); i++) {
@@ -184,9 +184,8 @@ void TrackEventInternal::OnStart(const DataSourceBase::StartArgs& args) {
 }
 
 // static
-void TrackEventInternal::DisableTracing(
-    const TrackEventCategoryRegistry& registry,
-    const DataSourceBase::StopArgs& args) {
+void TrackEventInternal::DisableTracing(TrackEventCategoryRegistry& registry,
+                                        const DataSourceBase::StopArgs& args) {
   ForEachObserver([&](TrackEventSessionObserver*& o) {
     if (o)
       o->OnStop(args);
@@ -198,7 +197,7 @@ void TrackEventInternal::DisableTracing(
 
 // static
 bool TrackEventInternal::IsCategoryEnabled(
-    const TrackEventCategoryRegistry& registry,
+    TrackEventCategoryRegistry& registry,
     const protos::gen::TrackEventConfig& config,
     const Category& category) {
   // If this is a group category, check if any of its constituent categories are

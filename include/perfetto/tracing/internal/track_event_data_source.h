@@ -102,7 +102,7 @@ template <typename CategoryType>
 struct CategoryTraits {
   static constexpr bool kIsDynamic = true;
   static constexpr const Category* GetStaticCategory(
-      const TrackEventCategoryRegistry*,
+      TrackEventCategoryRegistry*,
       const CategoryType&) {
     return nullptr;
   }
@@ -119,9 +119,8 @@ struct CategoryTraits {
 template <>
 struct CategoryTraits<size_t> {
   static constexpr bool kIsDynamic = false;
-  static const Category* GetStaticCategory(
-      const TrackEventCategoryRegistry* registry,
-      size_t category_index) {
+  static const Category* GetStaticCategory(TrackEventCategoryRegistry* registry,
+                                           size_t category_index) {
     return registry->GetCategory(category_index);
   }
   static constexpr size_t GetStaticIndex(size_t category_index) {
@@ -146,7 +145,7 @@ struct TrackEventDataSourceTraits : public perfetto::DefaultDataSourceTraits {
 
 // A generic track event data source which is instantiated once per track event
 // category namespace.
-template <typename DataSourceType, const TrackEventCategoryRegistry* Registry>
+template <typename DataSourceType, TrackEventCategoryRegistry* Registry>
 class TrackEventDataSource
     : public DataSource<DataSourceType, TrackEventDataSourceTraits> {
   using Base = DataSource<DataSourceType, TrackEventDataSourceTraits>;
@@ -346,6 +345,7 @@ class TrackEventDataSource
   // Initialize the track event library. Should be called before tracing is
   // enabled.
   static bool Register() {
+    Registry->Init();
     // Registration is performed out-of-line so users don't need to depend on
     // DataSourceDescriptor C++ bindings.
     return TrackEventInternal::Initialize(

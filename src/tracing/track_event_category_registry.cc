@@ -49,6 +49,8 @@ void TrackEventCategoryRegistry::EnableCategoryForInstance(
   // Matches the acquire_load in DataSource::Trace().
   state_storage_[category_index].fetch_or(
       static_cast<uint8_t>(1u << instance_index), std::memory_order_release);
+
+  CallInstancesCallbacks(category_index);
 }
 
 void TrackEventCategoryRegistry::DisableCategoryForInstance(
@@ -59,6 +61,18 @@ void TrackEventCategoryRegistry::DisableCategoryForInstance(
   // Matches the acquire_load in DataSource::Trace().
   state_storage_[category_index].fetch_and(
       static_cast<uint8_t>(~(1u << instance_index)), std::memory_order_release);
+
+  CallInstancesCallbacks(category_index);
+}
+
+void TrackEventCategoryRegistry::CallInstancesCallbacks(
+    size_t category_index) const {
+  auto category = GetCategory(category_index);
+  if (category->instances_callback) {
+    category->instances_callback(
+        state_storage_[category_index].load(std::memory_order_relaxed),
+        category->client_index);
+  }
 }
 
 }  // namespace internal

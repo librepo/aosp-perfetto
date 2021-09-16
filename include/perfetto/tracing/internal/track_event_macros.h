@@ -66,24 +66,30 @@
   /* https://bugs.llvm.org/show_bug.cgi?id=51558 */                           \
   /**/                                                                        \
   /* TODO(skyostil): Unify these using a C++17 inline constexpr variable. */  \
-  constexpr ::perfetto::internal::TrackEventCategoryRegistry                  \
-      kConstExprCategoryRegistry(kCategoryCount, &kCategories[0], nullptr);   \
-  PERFETTO_COMPONENT_EXPORT extern const ::perfetto::internal::               \
+  constexpr ::perfetto::internal::TrackEventCategoryFinder kCategoryFinder(   \
+      kCategoryCount,                                                         \
+      &kCategories[0],                                                        \
+      &g_category_state_storage[0]);                                          \
+  PERFETTO_COMPONENT_EXPORT extern ::perfetto::Category g_all_categories[];   \
+  PERFETTO_COMPONENT_EXPORT extern ::perfetto::internal::                     \
       TrackEventCategoryRegistry kCategoryRegistry;                           \
-  static_assert(kConstExprCategoryRegistry.ValidateCategories(),              \
+  static_assert(kCategoryFinder.ValidateCategories(),                         \
                 "Invalid category names found");                              \
   }  // namespace internal
 
 // In a .cc file, declares storage for each category's runtime state.
-#define PERFETTO_INTERNAL_CATEGORY_STORAGE()             \
-  namespace internal {                                   \
-  PERFETTO_COMPONENT_EXPORT std::atomic<uint8_t>         \
-      g_category_state_storage[kCategoryCount];          \
-  PERFETTO_COMPONENT_EXPORT const ::perfetto::internal:: \
-      TrackEventCategoryRegistry kCategoryRegistry(      \
-          kCategoryCount,                                \
-          &kCategories[0],                               \
-          &g_category_state_storage[0]);                 \
+#define PERFETTO_INTERNAL_CATEGORY_STORAGE()                                 \
+  namespace internal {                                                       \
+  PERFETTO_COMPONENT_EXPORT std::atomic<uint8_t>                             \
+      g_category_state_storage[kCategoryCount];                              \
+  PERFETTO_COMPONENT_EXPORT ::perfetto::Category                             \
+      g_all_categories[kCategoryCount];                                      \
+  PERFETTO_COMPONENT_EXPORT ::perfetto::internal::TrackEventCategoryRegistry \
+      kCategoryRegistry(kCategoryCount,                                      \
+                        kCategoryCount,                                      \
+                        &kCategories[0],                                     \
+                        &g_all_categories[0],                                \
+                        &g_category_state_storage[0]);                       \
   }  // namespace internal
 
 // Defines the TrackEvent data source for the current track event namespace.
@@ -95,9 +101,9 @@
 // index into the current category registry. A build error will be generated if
 // the category hasn't been registered or added to the list of allowed dynamic
 // categories. See PERFETTO_DEFINE_CATEGORIES.
-#define PERFETTO_GET_CATEGORY_INDEX(category)                                  \
-  ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::kConstExprCategoryRegistry.Find( \
-      category,                                                                \
+#define PERFETTO_GET_CATEGORY_INDEX(category)                       \
+  ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::kCategoryFinder.Find( \
+      category,                                                     \
       ::PERFETTO_TRACK_EVENT_NAMESPACE::internal::IsDynamicCategory(category))
 
 // Generate a unique variable name with a given prefix.

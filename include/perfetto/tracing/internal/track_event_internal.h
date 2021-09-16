@@ -124,19 +124,19 @@ struct TrackEventIncrementalState {
 class PERFETTO_EXPORT TrackEventInternal {
  public:
   static bool Initialize(
-      const TrackEventCategoryRegistry&,
+      TrackEventCategoryRegistry&,
       bool (*register_data_source)(const DataSourceDescriptor&));
 
   static bool AddSessionObserver(TrackEventSessionObserver*);
   static void RemoveSessionObserver(TrackEventSessionObserver*);
 
-  static void EnableTracing(const TrackEventCategoryRegistry& registry,
+  static void EnableTracing(TrackEventCategoryRegistry& registry,
                             const protos::gen::TrackEventConfig& config,
                             const DataSourceBase::SetupArgs&);
   static void OnStart(const DataSourceBase::StartArgs&);
-  static void DisableTracing(const TrackEventCategoryRegistry& registry,
+  static void DisableTracing(TrackEventCategoryRegistry& registry,
                              const DataSourceBase::StopArgs&);
-  static bool IsCategoryEnabled(const TrackEventCategoryRegistry& registry,
+  static bool IsCategoryEnabled(TrackEventCategoryRegistry& registry,
                                 const protos::gen::TrackEventConfig& config,
                                 const Category& category);
 

@@ -32,10 +32,13 @@ class DynamicCategory;
 struct PERFETTO_EXPORT Category {
   using Tags = std::array<const char*, 4>;
 
-  const char* const name = nullptr;
-  const char* const description = nullptr;
-  const Tags tags = {};
+  const char* name = nullptr;
+  const char* description = nullptr;
+  size_t client_index = 0;
+  void (*instances_callback)(uint32_t instances, size_t client_index) = nullptr;
+  Tags tags = {};
 
+  constexpr Category() = default;
   constexpr Category(const Category&) = default;
   constexpr explicit Category(const char* name_)
       : name(CheckIsValidCategory(name_)),
@@ -129,7 +132,7 @@ struct PERFETTO_EXPORT Category {
 
   static constexpr const char* CheckIsValidCategory(const char* n) {
     // We just replace invalid input with a nullptr here; it will trigger a
-    // static assert in TrackEventCategoryRegistry::ValidateCategories().
+    // static assert in TrackEventCategoryFinder::ValidateCategories().
     return GetNthNameSize(1, n, n) ? nullptr : n;
   }
 
@@ -143,7 +146,7 @@ struct PERFETTO_EXPORT Category {
   // An array of lengths of the different names associated with this category.
   // If this category doesn't represent a group of multiple categories, only the
   // first element is non-zero.
-  const NameSizes name_sizes_ = {};
+  NameSizes name_sizes_ = {};
 };
 
 // Dynamically constructed category names should marked as such through this
@@ -192,11 +195,16 @@ constexpr bool IsStringInPrefixList(const char* str,
 // PERFETTO_DEFINE_CATEGORIES for building the registry.
 class PERFETTO_EXPORT TrackEventCategoryRegistry {
  public:
-  constexpr TrackEventCategoryRegistry(size_t category_count,
-                                       const Category* categories,
+  constexpr TrackEventCategoryRegistry(size_t max_categories,
+                                       size_t category_count,
+                                       const Category* init_categories,
+                                       Category* all_categories,
                                        std::atomic<uint8_t>* state_storage)
-      : categories_(categories),
+      : max_categories_(max_categories),
         category_count_(category_count),
+        init_category_count_(category_count),
+        init_categories_(init_categories),
+        categories_(all_categories),
         state_storage_(state_storage) {
     static_assert(
         sizeof(state_storage[0].load()) * 8 >= kMaxDataSourceInstances,
@@ -204,10 +212,25 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
         "instances");
   }
 
+  // Copy init_categories_ into categories_. This operation is idempotent and
+  // threadsafe because the source is const and the destination (though not
+  // const) is only ever changed when used by the cperfetto shared library, in
+  // which case init_categories_ is empty and init_category_count_ is 0.
+  void Init() {
+    for (uint32_t i = 0; i < init_category_count_; i++) {
+      categories_[i] = init_categories_[i];
+    }
+  }
+
+  // The underlying category array has been modified, and now contains `count`
+  // valid categories. This is only used by the cperfetto shared library.
+  void SetCount(size_t count) { category_count_ = count; }
+
   size_t category_count() const { return category_count_; }
+  size_t max_categories() const { return max_categories_; }
 
   // Returns a category based on its index.
-  const Category* GetCategory(size_t index) const {
+  Category* GetCategory(size_t index) const {
     PERFETTO_DCHECK(index < category_count_);
     return &categories_[index];
   }
@@ -218,6 +241,47 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
                                  uint32_t instance_index) const;
   void DisableCategoryForInstance(size_t category_index,
                                   uint32_t instance_index) const;
+  void CallInstancesCallbacks(size_t category_index) const;
+
+  constexpr std::atomic<uint8_t>* GetCategoryState(
+      size_t category_index) const {
+    return &state_storage_[category_index];
+  }
+
+  static constexpr size_t kInvalidCategoryIndex = static_cast<size_t>(-1);
+  static constexpr size_t kDynamicCategoryIndex = static_cast<size_t>(-2);
+
+  const size_t max_categories_;
+  size_t category_count_;
+  size_t init_category_count_;
+  const Category* init_categories_;
+  Category* categories_;
+  std::atomic<uint8_t>* const state_storage_;
+};
+
+// Holds all the declared categories for one category namespace. This now
+// holds all the former const Category logic of TrackEventCategoryRegistry, and
+// is used to validate categories and map category strings to indexes at
+// compile time.
+class PERFETTO_EXPORT TrackEventCategoryFinder {
+ public:
+  constexpr TrackEventCategoryFinder(size_t category_count,
+                                     const Category* categories,
+                                     std::atomic<uint8_t>* state_storage)
+      : categories_(categories),
+        category_count_(category_count),
+        state_storage_(state_storage) {
+    static_assert(
+        sizeof(state_storage[0].load()) * 8 >= kMaxDataSourceInstances,
+        "The category state must have enough bits for all possible data source "
+        "instances");
+  }
+
+  // Returns a const category based on its index.
+  const Category* GetCategory(size_t index) const {
+    PERFETTO_DCHECK(index < category_count_);
+    return &categories_[index];
+  }
 
   constexpr std::atomic<uint8_t>* GetCategoryState(
       size_t category_index) const {
@@ -235,14 +299,12 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
   // Returns kInvalidCategoryIndex if the category was not found, or
   // kDynamicCategoryIndex if |is_dynamic| is true or a DynamicCategory was
   // passed in.
-  static constexpr size_t kInvalidCategoryIndex = static_cast<size_t>(-1);
-  static constexpr size_t kDynamicCategoryIndex = static_cast<size_t>(-2);
   constexpr size_t Find(const char* name, bool is_dynamic) const {
     return CheckIsValidCategoryIndex(FindImpl(name, is_dynamic));
   }
 
   constexpr size_t Find(const DynamicCategory&, bool) const {
-    return kDynamicCategoryIndex;
+    return TrackEventCategoryRegistry::kDynamicCategoryIndex;
   }
 
   constexpr bool ValidateCategories(size_t index = 0) const {
@@ -258,9 +320,9 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
   constexpr size_t FindImpl(const char* name,
                             bool is_dynamic,
                             size_t index = 0) const {
-    return is_dynamic ? kDynamicCategoryIndex
+    return is_dynamic ? TrackEventCategoryRegistry::kDynamicCategoryIndex
                       : (index == category_count_)
-                            ? kInvalidCategoryIndex
+                            ? TrackEventCategoryRegistry::kInvalidCategoryIndex
                             : StringEq(categories_[index].name, name)
                                   ? index
                                   : FindImpl(name, false, index + 1);
@@ -273,13 +335,14 @@ class PERFETTO_EXPORT TrackEventCategoryRegistry {
     // invalid. The funny formatting here is so that clang shows the comment
     // below as part of the error message.
     // clang-format off
-    return index != kInvalidCategoryIndex ? index : \
-        /* Invalid category -- add it to PERFETTO_DEFINE_CATEGORIES(). */ [] {
+    return index != TrackEventCategoryRegistry::kInvalidCategoryIndex \
+      ? index : [] {
+        /* Invalid category -- add it to PERFETTO_DEFINE_CATEGORIES(). */
         PERFETTO_CHECK(
             false &&
             "A track event used an unknown category. Please add it to "
             "PERFETTO_DEFINE_CATEGORIES().");
-        return kInvalidCategoryIndex;
+        return TrackEventCategoryRegistry::kInvalidCategoryIndex;
       }();
     // clang-format on
   }

@@ -58,7 +58,8 @@ namespace perfetto {
 namespace internal {
 class TracingMuxerImpl;
 class TrackEventCategoryRegistry;
-template <typename, const internal::TrackEventCategoryRegistry*>
+class TrackEventCategoryFinder;
+template <typename, internal::TrackEventCategoryRegistry*>
 class TrackEventDataSource;
 }  // namespace internal
 
@@ -237,7 +238,7 @@ class DataSource : public DataSourceBase {
 
    private:
     friend class DataSource;
-    template <typename, const internal::TrackEventCategoryRegistry*>
+    template <typename, internal::TrackEventCategoryRegistry*>
     friend class internal::TrackEventDataSource;
     TraceContext(internal::DataSourceInstanceThreadLocalState* tls_inst,
                  uint32_t instance_index)
