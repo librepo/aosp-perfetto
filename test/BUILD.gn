@@ -193,3 +193,18 @@ if (perfetto_build_with_android || (is_android && perfetto_build_standalone)) {
     ]
   }
 }
+
+source_set("tmpdir_test_helper") {
+  testonly = true
+  public_deps = [
+    "../gn:gtest_and_gmock",
+      "../include/perfetto/ext/base",
+  ]
+  deps = [
+    "../gn:default_deps",
+  ]
+  sources = [
+    "tmpdir_test_helper.cc",
+    "tmpdir_test_helper.h",
+  ]
+}

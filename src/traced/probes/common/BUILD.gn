@@ -41,8 +41,8 @@ perfetto_unittest_source_set("test_support") {
   testonly = true
   deps = [
     ":common",
+    "../../../../test:tmpdir_test_helper",
     "../../../../gn:default_deps",
-    "../../../base",
   ]
   sources = [
     "cpu_freq_info_for_testing.cc",

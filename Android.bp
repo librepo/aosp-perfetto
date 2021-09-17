@@ -8989,6 +8989,14 @@ filegroup {
     ],
 }
 
+// GN: //test:tmpdir_test_helper
+filegroup {
+    name: "perfetto_test_tmpdir_test_helper",
+    srcs: [
+        "test/tmpdir_test_helper.cc",
+    ],
+}
+
 // GN: //tools/sanitizers_unittests:sanitizers_unittests
 filegroup {
     name: "perfetto_tools_sanitizers_unittests_sanitizers_unittests",
@@ -9408,6 +9416,7 @@ cc_test {
         ":perfetto_src_tracing_test_test_support",
         ":perfetto_src_tracing_test_tracing_integration_test",
         ":perfetto_src_tracing_unittests",
+        ":perfetto_test_tmpdir_test_helper",
         ":perfetto_tools_sanitizers_unittests_sanitizers_unittests",
     ],
     shared_libs: [
