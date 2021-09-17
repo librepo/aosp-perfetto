@@ -52,6 +52,24 @@
       "parentUuid": "41dc8b76_d7dd5d61",
       "revId": "9b6362e5a4fd3fa98385450a1c8cbbcc62afdbac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f911a9d_dc8e93dc",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-17T12:47:43Z",
+      "side": 1,
+      "message": "So I\u0027m not a big fan of that because `isX` is the naming pattern of type guard functions, and having two `isX` and `isValidX`, only second of that being a type guard breaks that. This also going to be the only place where we would want to use the check for value of `type` without actually ensuring `categories` are in place.\n\nI\u0027ll look into other options",
+      "parentUuid": "5380269c_661c4f20",
+      "revId": "9b6362e5a4fd3fa98385450a1c8cbbcc62afdbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
