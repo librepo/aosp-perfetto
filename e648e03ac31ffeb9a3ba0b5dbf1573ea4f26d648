@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a92800_a98cf2f2",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T15:26:28Z",
+      "side": 1,
+      "message": "nit: Pivot tables are tables that give -\u003e Pivot tables give a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13c74551_ed9f9dfc",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T15:26:28Z",
+      "side": 1,
+      "message": "Where does these rowIndicies come from? They aren\u0027t in the inital Query data.",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7973ab34_8df128c6",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T15:26:28Z",
+      "side": 1,
+      "message": "nit: As recursively propagates throug the nested rows -\u003e As it goes through the nested rows.",
+      "range": {
+        "startLine": 180,
+        "startChar": 44,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4a7841_40609e0c",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T15:26:28Z",
+      "side": 1,
+      "message": "Saves it where?",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
