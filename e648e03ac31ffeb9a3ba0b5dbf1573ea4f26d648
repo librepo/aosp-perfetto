@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3ef464_8193a6d3",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a92800_a98cf2f2",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13c74551_ed9f9dfc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-17T15:26:28Z",
       "side": 1,
       "message": "Where does these rowIndicies come from? They aren\u0027t in the inital Query data.",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 42
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d42a3c4_e7faf85d",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13c74551_ed9f9dfc",
       "range": {
         "startLine": 120,
         "startChar": 19,
@@ -88,6 +136,54 @@
         "startChar": 30,
         "endLine": 181,
         "endChar": 39
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71df59b_a5556478",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac4a7841_40609e0c",
+      "range": {
+        "startLine": 181,
+        "startChar": 30,
+        "endLine": 181,
+        "endChar": 39
+      },
+      "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95592eff_1517d43a",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T16:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7973ab34_8df128c6",
+      "range": {
+        "startLine": 180,
+        "startChar": 44,
+        "endLine": 181,
+        "endChar": 15
       },
       "revId": "e648e03ac31ffeb9a3ba0b5dbf1573ea4f26d648",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
