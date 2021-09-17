@@ -16,6 +16,52 @@
       "message": "Hector should probably take a look at the docs as well.",
       "revId": "2070f392c93008606579abf29050e02f1b879f3c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a980f752_589f5ee3",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T10:08:06Z",
+      "side": 1,
+      "message": "This is really good for getting a handle of things in this expand section thanks!\n\nCan we add a section that just explains that whole picture of the data structure? I\u0027m also interested when reading this doc on how rowIndicies gets computed.\n\nI.E. use the same screenshot and explain what is stored where and why.\n\n\n[{\n  \"thread_slice\"\n   columnIdx: 0,\n   rowIndicies: [0, 3],\n   expandedRows: {\n     isExpanded: true,\n     rows: {\n       \u0027slice name\u0027,\n       [\n         \u0027\u0027,\n         ...\n       ]\n     }\n}, {\n  \"internal_slice\"\n  columnIdx: 1\n  expandedRows: {   \n  }\n}]\n\nDoes that make sense?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "2070f392c93008606579abf29050e02f1b879f3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e490b2_6d4a2cfe",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-17T10:08:06Z",
+      "side": 1,
+      "message": "Not strictly needed but might be nice to have a sort of similar to Expand where we explain the resulting values",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 145,
+        "endChar": 10
+      },
+      "revId": "2070f392c93008606579abf29050e02f1b879f3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
