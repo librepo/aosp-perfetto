@@ -16,6 +16,201 @@
       "message": "ptal - any remaining issues?",
       "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a669631_315ad7eb",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "nit: UpdateDataSourceDescriptor to keep the naming consistent.",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51654c50_2419dc75",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "I don\u0027t think you need this here again since we already reference these in the Register method.",
+      "range": {
+        "startLine": 439,
+        "startChar": 7,
+        "endLine": 439,
+        "endChar": 15
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcccbfb_a70b45e5",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "UpdateDataSourceDescriptor here too.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cac8ff_e235982a",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "I think we want a new request/response pair for this command.",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41072d0b_cbcec020",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "Accidental change?",
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d36d7f_f5fc6970",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "Should we also broadcast an event about the update? Otherwise consumers would need to poll for changes to these descriptors.",
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9665b189_843c6b62",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be calling the UpdateDataSourceDescriptor rpc here instead of RegisterDataSource?",
+      "range": {
+        "startLine": 809,
+        "startChar": 8,
+        "endLine": 809,
+        "endChar": 38
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98908046_68c70229",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "Looks like we should only clear this flag outside this loop, because otherwise the descriptor will only get updated for the first backend the data source is registered with.",
+      "range": {
+        "startLine": 1188,
+        "startChar": 10,
+        "endLine": 1188,
+        "endChar": 31
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f260ec11_c47b11e8",
+        "filename": "src/tracing/test/mock_producer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-17T14:37:39Z",
+      "side": 1,
+      "message": "nit: This repeated code could be factored out to a helper method.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
