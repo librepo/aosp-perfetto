@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6daf1ed2_39e463bb",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-17T11:40:22Z",
+      "side": 1,
+      "message": "Hmm, can we simplify these ifs to a single \"isTyped(message) \u0026\u0026 isGetCategoriesResponse(message)\" if? (probably don\u0027t even need a comment)\n\nI\u0027m a little surprised that the code before didn\u0027t trigger a type error, given that message is just an \"object\", but isGetCategoriesResponse() requires a \"Typed\": https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/controller/consumer_port_types.ts;l\u003d62?q\u003disGetCategoriesResponse\u0026sq\u003d\n\nEither way, I think checking message.type twice is unnecessary.",
+      "revId": "9b6362e5a4fd3fa98385450a1c8cbbcc62afdbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
