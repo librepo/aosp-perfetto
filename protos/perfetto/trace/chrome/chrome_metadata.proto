@@ -50,12 +50,21 @@ message BackgroundTracingMetadata {
 
     // Configuration of histogram trigger.
     message HistogramRule {
+      enum Units {
+        UNITS_UNSPECIFIED = 0;
+        UNITS_MILLISECONDS = 1;
+        UNITS_MICROSECONDS = 2;
+      }
+
       // UMA histogram name hash, same as HistogramEventProto.name_hash.
       optional fixed64 histogram_name_hash = 1;
 
       // Range of values of the histogram that activates trigger.
       optional int64 histogram_min_trigger = 2;
       optional int64 histogram_max_trigger = 3;
+
+      // Units for |histogram_min_trigger| and |histogram_max_trigger|.
+      optional Units units = 4;
     }
     optional HistogramRule histogram_rule = 2;
 
