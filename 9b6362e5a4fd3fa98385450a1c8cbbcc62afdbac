@@ -34,6 +34,24 @@
       "parentUuid": "6daf1ed2_39e463bb",
       "revId": "9b6362e5a4fd3fa98385450a1c8cbbcc62afdbac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5380269c_661c4f20",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-17T12:27:26Z",
+      "side": 1,
+      "message": "Sounds like there are a few issues we should address.\n\n\u003e So for some reason there are two isGetCategoriesResponse functions\nLet\u0027s rename one of them, e.g. to isValidGetCategoriesResponse() for the one that checks for a valid \"categories\" array or similar.\n\nAnd once we\u0027ve done that, we could use the type helpers (the simpler isTyped() / isGetCategoriesResponse()) to check for the type before checking for the validity -- I think I\u0027d prefer that over checking for \"type\" and \"GetCategoriesResponse\" strings manually.",
+      "parentUuid": "41dc8b76_d7dd5d61",
+      "revId": "9b6362e5a4fd3fa98385450a1c8cbbcc62afdbac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
