@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3148a334_174bf2c9",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T15:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a980f752_589f5ee3",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "2070f392c93008606579abf29050e02f1b879f3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e490b2_6d4a2cfe",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-17T10:08:06Z",
       "side": 1,
       "message": "Not strictly needed but might be nice to have a sort of similar to Expand where we explain the resulting values",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 145,
+        "endChar": 10
+      },
+      "revId": "2070f392c93008606579abf29050e02f1b879f3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a4f154_b3b5c800",
+        "filename": "docs/design-docs/pivot-tables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1884665
+      },
+      "writtenOn": "2021-09-17T15:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e490b2_6d4a2cfe",
       "range": {
         "startLine": 144,
         "startChar": 45,
