@@ -387,6 +387,7 @@ void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
 int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
                                   sqlite3_value** argv,
                                   FilterHistory history) {
+  //  printf("XXXZZZ in DbSqliteTable::Cursor::Filter\n");
   PERFETTO_TP_TRACE("DB_TABLE_XFILTER", [this](metatrace::Record* r) {
     r->AddArg("Table", db_sqlite_table_->name());
   });
@@ -438,6 +439,7 @@ int DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       });
       // If we have a dynamically created table, regenerate the table based on
       // the new constraints.
+      //      printf("XXXZZZ will compute table\n");
       dynamic_table_ =
           db_sqlite_table_->generator_->ComputeTable(constraints_, orders_);
       upstream_table_ = dynamic_table_.get();

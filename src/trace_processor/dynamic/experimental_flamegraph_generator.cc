@@ -29,12 +29,20 @@ namespace trace_processor {
 namespace {
 
 ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
-    const std::vector<Constraint>& cs) {
+    const std::vector<Constraint>& cs,
+    const std::set<FilterOp>& comparison_ops) {
   using T = tables::ExperimentalFlamegraphNodesTable;
 
-  auto ts_fn = [](const Constraint& c) {
+  //  for (auto const& c : cs) {
+  //    printf("XXXZZZ col_idx: %d, op: %d\n", c.col_idx, c.op);
+  //    fflush(stdout);
+  //  }
+
+  auto ts_fn = [&comparison_ops](const Constraint& c) {
+    //    printf("XXXZZZ c.op: %d\n", c.op);
+    fflush(stdout);
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::ts) &&
-           c.op == FilterOp::kEq;
+           comparison_ops.find(c.op) != comparison_ops.end();
   };
   auto upid_fn = [](const Constraint& c) {
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::upid) &&
@@ -61,13 +69,18 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
   PERFETTO_CHECK(upid_it != cs.end());
   PERFETTO_CHECK(profile_type_it != cs.end());
 
-  int64_t ts = ts_it->value.AsLong();
-  UniquePid upid = static_cast<UniquePid>(upid_it->value.AsLong());
+  std::vector<TimeBound> time_bounds = {};
+  for (; ts_it != cs.end(); ts_it++) {
+    if (ts_it->col_idx == static_cast<uint32_t>(T::ColumnIndex::ts)) {
+      time_bounds.push_back(TimeBound{ts_it->op, ts_it->value.AsLong()});
+    }
+  }
+  auto upid = static_cast<UniquePid>(upid_it->value.AsLong());
   std::string profile_type = profile_type_it->value.AsString();
   std::string focus_str =
       focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
-  return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type,
-                                                      focus_str};
+  return ExperimentalFlamegraphGenerator::InputValues{
+      std::move(time_bounds), upid, profile_type, focus_str};
 }
 
 class Matcher {
@@ -224,10 +237,14 @@ util::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
   using T = tables::ExperimentalFlamegraphNodesTable;
 
   const auto& cs = qc.constraints();
+  std::set<int> constraint_types{
+      SQLITE_INDEX_CONSTRAINT_EQ, SQLITE_INDEX_CONSTRAINT_GT,
+      SQLITE_INDEX_CONSTRAINT_LE, SQLITE_INDEX_CONSTRAINT_LT,
+      SQLITE_INDEX_CONSTRAINT_GE};
 
-  auto ts_fn = [](const QueryConstraints::Constraint& c) {
+  auto ts_fn = [&constraint_types](const QueryConstraints::Constraint& c) {
     return c.column == static_cast<int>(T::ColumnIndex::ts) &&
-           c.op == SQLITE_INDEX_CONSTRAINT_EQ;
+           constraint_types.find(c.op) != constraint_types.end();
   };
   bool has_ts_cs = std::find_if(cs.begin(), cs.end(), ts_fn) != cs.end();
 
@@ -252,19 +269,29 @@ util::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
 std::unique_ptr<Table> ExperimentalFlamegraphGenerator::ComputeTable(
     const std::vector<Constraint>& cs,
     const std::vector<Order>&) {
+  std::set<FilterOp> comparison_ops{
+      FilterOp::kGt, FilterOp::kLt, FilterOp::kGe, FilterOp::kLe,
+      FilterOp::kEq /*for backwards compatibility for heap profile queries*/};
+
   // Get the input column values and compute the flamegraph using them.
-  auto values = GetFlamegraphInputValues(cs);
+  auto values = GetFlamegraphInputValues(cs, comparison_ops);
 
   std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> table;
   if (values.profile_type == "graph") {
     auto* tracker = HeapGraphTracker::GetOrCreate(context_);
-    table = tracker->BuildFlamegraph(values.ts, values.upid);
+    table = tracker->BuildFlamegraph(values.time_bounds[0].value, values.upid);
   } else if (values.profile_type == "native") {
-    table = BuildNativeHeapProfileFlamegraph(context_->storage.get(),
-                                             values.upid, values.ts);
+    table = BuildNativeHeapProfileFlamegraph(
+        context_->storage.get(), values.upid, values.time_bounds[0].value);
   } else if (values.profile_type == "perf") {
-    table = BuildNativeCallStackSamplingFlamegraph(context_->storage.get(),
-                                                   values.upid, values.ts);
+    std::vector<Constraint> time_cs = {};
+    for (auto const& c : cs) {
+      if (comparison_ops.find(c.op) != comparison_ops.end()) {
+        time_cs.push_back(c);
+      }
+    }
+    table = BuildNativeCallStackSamplingFlamegraph(
+        context_->storage.get(), values.upid, values.time_bounds);
   }
   if (!values.focus_str.empty()) {
     table =

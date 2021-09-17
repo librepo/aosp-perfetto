@@ -356,15 +356,24 @@ export class HeapProfileController extends Controller<'main'> {
     // for each marker.
     let whereClause = '';
     if (focusRegex !== '') {
-      whereClause = `where focus_str = '${focusRegex}'`;
+      // whereClause = `where focus_str = '${focusRegex}'`;
+      whereClause = `and focus_str = '${focusRegex}'`;
     }
 
-    return this.cache.getTableName(
-        `select id, name, map_name, parent_id, depth, cumulative_size,
+    // return this.cache.getTableName(
+    //     `select id, name, map_name, parent_id, depth, cumulative_size,
+    //       cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
+    //       size, alloc_size, count, alloc_count, source_file, line_number
+    //       from experimental_flamegraph(${ts}, ${upid}, '${type}') ${
+    //         whereClause}`);
+    const query = `select id, name, map_name, parent_id, depth, cumulative_size,
           cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
           size, alloc_size, count, alloc_count, source_file, line_number
-          from experimental_flamegraph(${ts}, ${upid}, '${type}') ${
-            whereClause}`);
+          from experimental_flamegraph
+          where profile_type = "${type}" and ts <= ${ts} and upid = ${upid} 
+          ${whereClause}`;
+    console.log('XXX: ' + query);
+    return this.cache.getTableName(query);
   }
 
   getMinSizeDisplayed(flamegraphData: CallsiteInfo[], rootSize?: number):
