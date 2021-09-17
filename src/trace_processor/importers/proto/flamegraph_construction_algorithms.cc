@@ -86,9 +86,7 @@ std::vector<MergedCallsite> GetMergedCallsites(TraceStorage* storage,
 static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
     TraceStorage* storage,
     UniquePid upid,
-    int64_t timestamp,
-    StringId profile_type,
-    const Table& filtered) {
+    StringId profile_type) {
   const tables::StackProfileCallsiteTable& callsites_tbl =
       storage->stack_profile_callsite_table();
 
@@ -130,7 +128,6 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
         } else {
           row.depth = 0;
         }
-        row.ts = timestamp;
         row.upid = upid;
         row.profile_type = profile_type;
         row.name = merged_callsite.frame_name;
@@ -170,8 +167,7 @@ static FlamegraphTableAndMergedCallsites BuildFlamegraphTableTreeStructure(
     callsite_to_merged_callsite[i] = *parent_idx;
   }
 
-  return {filtered.row_count() == 0 ? nullptr : std::move(tbl),
-          callsite_to_merged_callsite};
+  return {std::move(tbl), callsite_to_merged_callsite};
 }
 
 static std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
@@ -193,6 +189,10 @@ BuildFlamegraphTableHeapSizeAndCount(
             .Get(static_cast<uint32_t>(
                 tables::HeapProfileAllocationTable::ColumnIndex::callsite_id))
             .long_value;
+    int64_t ts =
+        it.Get(static_cast<uint32_t>(
+                   tables::HeapProfileAllocationTable::ColumnIndex::ts))
+            .long_value;
 
     PERFETTO_CHECK((size <= 0 && count <= 0) || (size >= 0 && count >= 0));
     uint32_t merged_idx =
@@ -212,6 +212,7 @@ BuildFlamegraphTableHeapSizeAndCount(
 
     tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + size);
     tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + count);
+    tbl->mutable_ts()->Set(merged_idx, ts);
   }
 
   // BACKWARD PASS:
@@ -262,11 +263,15 @@ BuildFlamegraphTableCallstackSizeAndCount(
         it.Get(static_cast<uint32_t>(
                    tables::PerfSampleTable::ColumnIndex::callsite_id))
             .long_value;
+    int64_t ts =
+        it.Get(static_cast<uint32_t>(tables::PerfSampleTable::ColumnIndex::ts))
+            .long_value;
 
     uint32_t merged_idx =
         callsite_to_merged_callsite[static_cast<unsigned long>(callsite_id)];
     tbl->mutable_size()->Set(merged_idx, tbl->size()[merged_idx] + 1);
     tbl->mutable_count()->Set(merged_idx, tbl->count()[merged_idx] + 1);
+    tbl->mutable_ts()->Set(merged_idx, ts);
   }
 
   // BACKWARD PASS:
@@ -294,29 +299,65 @@ BuildFlamegraphTableCallstackSizeAndCount(
   return tbl;
 }
 
+static Table filterTableByTimebounds(const TypedColumn<int64_t>& typedColumn,
+                                     const std::vector<TimeBound>& time_bounds,
+                                     Table initial) {
+  Table table = std::move(initial);
+  for (const auto& tb : time_bounds) {
+    switch (tb.op) {
+      case FilterOp::kGt:
+        table = table.Filter({typedColumn.gt(tb.value)});
+        continue;
+      case FilterOp::kLt:
+        table = table.Filter({typedColumn.lt(tb.value)});
+        continue;
+      case FilterOp::kGe:
+        table = table.Filter({typedColumn.ge(tb.value)});
+        continue;
+      case FilterOp::kLe:
+        table = table.Filter({typedColumn.le(tb.value)});
+        continue;
+      case FilterOp::kEq:
+        table = table.Filter({typedColumn.eq(tb.value)});
+        continue;
+      case FilterOp::kNe:
+        table = table.Filter({typedColumn.ne(tb.value)});
+        continue;
+      case FilterOp::kIsNotNull:
+      case FilterOp::kIsNull:
+        continue;
+    }
+  }
+  return table;
+}
+
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                  UniquePid upid,
-                                 int64_t timestamp) {
+                                 const std::vector<TimeBound>& time_bounds) {
   const tables::HeapProfileAllocationTable& allocation_tbl =
       storage->heap_profile_allocation_table();
   // PASS OVER ALLOCATIONS:
   // Aggregate allocations into the newly built tree.
-  auto filtered = allocation_tbl.Filter(
-      {allocation_tbl.ts().le(timestamp), allocation_tbl.upid().eq(upid)});
+  auto filtered = allocation_tbl.Filter({allocation_tbl.upid().eq(upid)});
+  filtered = filterTableByTimebounds(allocation_tbl.ts(), time_bounds,
+                                     std::move(filtered));
+  if (filtered.row_count() == 0) {
+    return nullptr;
+  }
   StringId profile_type = storage->InternString("native");
   FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, timestamp, profile_type,
-                                        filtered);
+      BuildFlamegraphTableTreeStructure(storage, upid, profile_type);
   return BuildFlamegraphTableHeapSizeAndCount(
       std::move(table_and_callsites.tbl),
       table_and_callsites.callsite_to_merged_callsite, filtered);
 }
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
-BuildNativeCallStackSamplingFlamegraph(TraceStorage* storage,
-                                       UniquePid upid,
-                                       int64_t timestamp) {
+BuildNativeCallStackSamplingFlamegraph(
+    TraceStorage* storage,
+    UniquePid upid,
+    const std::vector<TimeBound>& time_bounds) {
   // 1.Create set of all utids mapped to the given upid
   std::set<tables::ThreadTable::Id> utids;
   RowMap threads_in_pid_rm = storage->thread_table().FilterToRowMap(
@@ -336,20 +377,21 @@ BuildNativeCallStackSamplingFlamegraph(TraceStorage* storage,
 
   // 3.Filter rows that correspond to the selected utids
   RowMap filtered_rm = RowMap(std::move(cs_rows));
-  Table filtered_by_pid =
-      storage->perf_sample_table().Apply(std::move(filtered_rm));
+  Table filtered = storage->perf_sample_table().Apply(std::move(filtered_rm));
 
   // 4.Filter rows by timestamp
-  Table filtered_fully =
-      filtered_by_pid.Filter({storage->perf_sample_table().ts().le(timestamp)});
+  filtered = filterTableByTimebounds(storage->perf_sample_table().ts(),
+                                     time_bounds, std::move(filtered));
 
+  if (filtered.row_count() == 0) {
+    return nullptr;
+  }
   StringId profile_type = storage->InternString("perf");
   FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, timestamp, profile_type,
-                                        filtered_fully);
+      BuildFlamegraphTableTreeStructure(storage, upid, profile_type);
   return BuildFlamegraphTableCallstackSizeAndCount(
       std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, filtered_fully);
+      table_and_callsites.callsite_to_merged_callsite, filtered);
 }
 
 }  // namespace trace_processor

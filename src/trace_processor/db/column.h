@@ -63,6 +63,12 @@ struct Constraint {
   SqlValue value;
 };
 
+// Represents a time boundary used in a query
+struct TimeBound {
+  FilterOp op;
+  int64_t value;
+};
+
 // Represents an order by operation on a column.
 struct Order {
   uint32_t col_idx;

@@ -27,12 +27,13 @@ namespace trace_processor {
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
 BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                  UniquePid upid,
-                                 int64_t timestamp);
+                                 const std::vector<TimeBound>& time_bounds);
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
-BuildNativeCallStackSamplingFlamegraph(TraceStorage* storage,
-                                       UniquePid upid,
-                                       int64_t timestamp);
+BuildNativeCallStackSamplingFlamegraph(
+    TraceStorage* storage,
+    UniquePid upid,
+    const std::vector<TimeBound>& time_bounds);
 }  // namespace trace_processor
 }  // namespace perfetto
 

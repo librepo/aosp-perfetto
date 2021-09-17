@@ -258,6 +258,7 @@ class SqliteTable : public sqlite3_vtab {
     };
     module->xFilter = [](sqlite3_vtab_cursor* vc, int i, const char* s, int a,
                          sqlite3_value** v) {
+      //      printf("XXXZZZ defining filter\n");
       // If the idxNum is equal to kSqliteConstraintBestIndexNum, that means
       // in BestIndexInternal, we tried to discourage the query planner from
       // chosing this plan. As the subclass has informed us that it cannot
@@ -270,6 +271,7 @@ class SqliteTable : public sqlite3_vtab {
 
       auto history = is_cached ? Cursor::FilterHistory::kSame
                                : Cursor::FilterHistory::kDifferent;
+      //      printf("XXXZZZ will filter\n");
       return static_cast<TCursor*>(c)->Filter(c->table_->qc_cache_, v, history);
     };
     module->xNext = [](sqlite3_vtab_cursor* c) {
