@@ -50,12 +50,30 @@ message BackgroundTracingMetadata {
 
     // Configuration of histogram trigger.
     message HistogramRule {
+      enum Units {
+        UNITS_UNSPECIFIED = 0;
+        UNITS_MILLISECONDS = 1;
+        UNITS_MICROSECONDS = 2;
+      }
+
       // UMA histogram name hash, same as HistogramEventProto.name_hash.
       optional fixed64 histogram_name_hash = 1;
 
       // Range of values of the histogram that activates trigger.
       optional int64 histogram_min_trigger = 2;
       optional int64 histogram_max_trigger = 3;
+
+      // Units for |histogram_min_trigger| and |histogram_max_trigger|.
+      //
+      // If this is set to a measure of duration, the trace will contain an
+      // event showing the duration the histogram measured. Only set this for
+      // histograms that are recorded shortly after the measurement, so that
+      // the event roughly covers the measurement period. (For example if
+      // histograms with the lengths of several stages of page loading are all
+      // recorded after the page load finishes, units would be misleading
+      // because all the trace events would end when the page load finishes
+      // instead of when each stage finishes.)
+      optional Units units = 4;
     }
     optional HistogramRule histogram_rule = 2;
 
