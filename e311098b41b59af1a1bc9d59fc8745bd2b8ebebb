@@ -51,6 +51,24 @@
       "parentUuid": "85d6f9d5_3affdbb9",
       "revId": "e311098b41b59af1a1bc9d59fc8745bd2b8ebebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defe3e4a_969c44ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-09-20T10:13:06Z",
+      "side": 1,
+      "message": "Ah interesting. I\u0027m still curious if there is a way for the reviewer to review without having to cherrypick in the changes. Like can I get to it from the UI link the CI provides? Or does it not run the docs server part?",
+      "parentUuid": "d1e7e9f5_c4bbf81a",
+      "revId": "e311098b41b59af1a1bc9d59fc8745bd2b8ebebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
