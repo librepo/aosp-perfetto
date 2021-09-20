@@ -66,6 +66,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de47d641_c4a90974",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3eefb3_dc7a9bb0",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2eef378_d0479e41",
         "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-20T10:54:14Z",
       "side": 1,
       "message": "fun: this seems to have unveiled some MSAN issue in WalkDirectories:\n\nhttps://ci.perfetto.dev/#!/logs/20210917165225--cls-1830077-1--linux-clang-x86_64-msan\n\n(I spotted this by looking at ci.perfetto.dev)\n\nBut then I think you are removing that class in the next CL, so not worth fixing it here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfdf9acb_a0612afc",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:46Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. It seems that there are multiple issues with WalkDirectories in linux:\n\n* I believe `ent-\u003efts_info \u0026 FTS_F` should be `ent-\u003efts_info \u003d\u003d FTS_F`\n* fts_read() from glibc does not work under msan. I guess this in not surprising given that glibc is linked dynamically. Probably msan doesn\u0027t have an interceptor.\n\nI disabled the test for msan on this commit and reenabled on the next.",
+      "parentUuid": "f2eef378_d0479e41",
       "range": {
         "startLine": 152,
         "startChar": 2,
