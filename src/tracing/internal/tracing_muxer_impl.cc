@@ -68,6 +68,8 @@ class NonReentrantTaskRunner : public base::TaskRunner {
                          std::unique_ptr<base::TaskRunner> task_runner)
       : muxer_(muxer), task_runner_(std::move(task_runner)) {}
 
+  ~NonReentrantTaskRunner() override { muxer_ = nullptr; }
+
   // base::TaskRunner implementation.
   void PostTask(std::function<void()> task) override {
     CallWithGuard([&] { task_runner_->PostTask(std::move(task)); });
@@ -97,6 +99,8 @@ class NonReentrantTaskRunner : public base::TaskRunner {
  private:
   template <typename T>
   void CallWithGuard(T lambda) const {
+    if (PERFETTO_UNLIKELY(!muxer_))
+      return;
     auto* root_tls = muxer_->GetOrCreateTracingTLS();
     if (PERFETTO_UNLIKELY(root_tls->is_in_trace_point)) {
       lambda();
@@ -106,7 +110,7 @@ class NonReentrantTaskRunner : public base::TaskRunner {
     lambda();
   }
 
-  TracingMuxer* const muxer_;
+  TracingMuxer* muxer_;
   std::unique_ptr<base::TaskRunner> task_runner_;
 };
 
@@ -259,7 +263,9 @@ TracingMuxerImpl::ConsumerImpl::ConsumerImpl(TracingMuxerImpl* muxer,
       backend_id_(backend_id),
       session_id_(session_id) {}
 
-TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() = default;
+TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() {
+  muxer_ = nullptr;
+}
 
 void TracingMuxerImpl::ConsumerImpl::Initialize(
     std::unique_ptr<ConsumerEndpoint> endpoint) {
@@ -300,6 +306,8 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
 
 void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (!muxer_)
+    return;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   if (!connected_ && backend_type_ == kSystemBackend) {
     PERFETTO_ELOG(
@@ -710,7 +718,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 
   policy_ = args.tracing_policy;
 
-  auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
+  auto add_backend = [this, &args](TracingBackend* backend, BackendType type,
+                                   bool owned) {
     if (!backend) {
       // We skip the log in release builds because the *_backend_fake.cc code
       // has already an ELOG before returning a nullptr.
@@ -721,6 +730,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     backends_.emplace_back();
     RegisteredBackend& rb = backends_.back();
     rb.backend = backend;
+    if (owned)
+      rb.owned_backend.reset(backend);
     rb.id = backend_id;
     rb.type = type;
     rb.producer.reset(new ProducerImpl(this, backend_id,
@@ -737,17 +748,18 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 
   if (args.backends & kSystemBackend) {
     PERFETTO_CHECK(args.system_backend_factory_);
-    add_backend(args.system_backend_factory_(), kSystemBackend);
+    add_backend(args.system_backend_factory_(), kSystemBackend, /*owned=*/true);
   }
 
   if (args.backends & kInProcessBackend) {
     PERFETTO_CHECK(args.in_process_backend_factory_);
-    add_backend(args.in_process_backend_factory_(), kInProcessBackend);
+    add_backend(args.in_process_backend_factory_(), kInProcessBackend,
+                /*owned=*/true);
   }
 
   if (args.backends & kCustomBackend) {
     PERFETTO_CHECK(args.custom_backend);
-    add_backend(args.custom_backend, kCustomBackend);
+    add_backend(args.custom_backend, kCustomBackend, /*owned=*/false);
   }
 
   if (args.backends & ~(kSystemBackend | kInProcessBackend | kCustomBackend)) {
@@ -758,7 +770,7 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   // This backend simply fails any attempt to start a tracing session.
   // NOTE: This backend instance has to be added last.
   add_backend(internal::TracingBackendFake::GetInstance(),
-              BackendType::kUnspecifiedBackend);
+              BackendType::kUnspecifiedBackend, /*owned=*/false);
 }
 
 // Can be called from any thread (but not concurrently).
@@ -1617,6 +1629,33 @@ void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
   if (instance_ != TracingMuxerFake::Get())
     PERFETTO_FATAL("Tracing already initialized");
   new TracingMuxerImpl(args);
+}
+
+TracingMuxerImpl::~TracingMuxerImpl() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  for (auto& ds : data_sources_) {
+    ds.static_state->index = kMaxDataSources;
+    ds.static_state->valid_instances.store(0);
+    ds.static_state->incremental_state_generation = {};
+  }
+  instance_ = TracingMuxerFake::Get();
+}
+
+// static
+void TracingMuxerImpl::ResetForTesting() {
+  printf("about to reset...\n");
+  base::WaitableEvent reset_done;
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
+  std::unique_ptr<base::TaskRunner> task_runner;
+  muxer->task_runner_->PostTask([muxer, &task_runner, &reset_done] {
+    // The task runner can't be deleted on the thread it's running on, so
+    // destroy it in the calling task instead.
+    task_runner = std::move(muxer->task_runner_);
+    delete muxer;
+    reset_done.Notify();
+  });
+  reset_done.Wait();
+  printf("reset done\n");
 }
 
 TracingMuxer::~TracingMuxer() = default;

@@ -96,7 +96,10 @@ class TracingMuxerImpl : public TracingMuxer {
   // backends. TracingSessionID is global only within the scope of one service.
   using TracingSessionGlobalID = uint64_t;
 
+  ~TracingMuxerImpl() override;
+
   static void InitializeInstance(const TracingInitArgs&);
+  static void ResetForTesting();
 
   // TracingMuxer implementation.
   bool RegisterDataSource(const DataSourceDescriptor&,
@@ -258,7 +261,7 @@ class TracingMuxerImpl : public TracingMuxer {
     // Will eventually inform the |muxer_| when it is safe to remove |this|.
     void Disconnect();
 
-    TracingMuxerImpl* const muxer_;
+    TracingMuxerImpl* muxer_;
     BackendType const backend_type_;
     TracingBackendId const backend_id_;
     TracingSessionGlobalID const session_id_;
@@ -364,8 +367,10 @@ class TracingMuxerImpl : public TracingMuxer {
   };
 
   struct RegisteredBackend {
-    // Backends are supposed to have static lifetime.
+    // Backends are supposed to have static lifetime. However some backends
+    // (in-process, system) are owned by the muxer through `owned_backend`.
     TracingBackend* backend = nullptr;
+    std::unique_ptr<TracingBackend> owned_backend;
     TracingBackendId id = 0;
     BackendType type{};
 

@@ -26,12 +26,6 @@
 namespace perfetto {
 namespace internal {
 
-// static
-TracingBackend* SystemTracingBackend::GetInstance() {
-  static auto* instance = new SystemTracingBackend();
-  return instance;
-}
-
 SystemTracingBackend::SystemTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> SystemTracingBackend::ConnectProducer(

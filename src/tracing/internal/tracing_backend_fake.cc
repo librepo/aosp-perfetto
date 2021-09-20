@@ -40,7 +40,9 @@ class UnsupportedProducerEndpoint : public ProducerEndpoint {
         weak_ptr->producer_->OnConnect();
     });
   }
-  ~UnsupportedProducerEndpoint() override { producer_->OnDisconnect(); }
+  ~UnsupportedProducerEndpoint()
+      override { /* FIXME producer_->OnDisconnect();*/
+  }
 
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string& /*name*/) override {}

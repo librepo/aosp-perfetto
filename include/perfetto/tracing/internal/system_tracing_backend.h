@@ -37,16 +37,13 @@ class Producer;
 namespace internal {
 class PERFETTO_EXPORT SystemTracingBackend : public TracingBackend {
  public:
-  static TracingBackend* GetInstance();
+  SystemTracingBackend();
 
   // TracingBackend implementation.
   std::unique_ptr<ProducerEndpoint> ConnectProducer(
       const ConnectProducerArgs&) override;
   std::unique_ptr<ConsumerEndpoint> ConnectConsumer(
       const ConnectConsumerArgs&) override;
-
- private:
-  SystemTracingBackend();
 };
 
 }  // namespace internal
