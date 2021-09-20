@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e7f26d_4cfae363",
+        "filename": "src/profiling/symbolizer/filesystem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T11:03:40Z",
+      "side": 1,
+      "message": "For another CL: given this is the only thing left here, maybe we should move this up to base/file_utils.h and kill this source (and the .cc file)",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "31f988036589a2b4271e8d3a77d0530ed65f1825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
