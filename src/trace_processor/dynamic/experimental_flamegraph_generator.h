@@ -30,7 +30,7 @@ class ExperimentalFlamegraphGenerator
     : public DbSqliteTable::DynamicTableGenerator {
  public:
   struct InputValues {
-    int64_t ts;
+    const std::vector<TimeBound> time_bounds;
     UniquePid upid;
     std::string profile_type;
     std::string focus_str;
