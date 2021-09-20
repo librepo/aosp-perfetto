@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec5159d_4457038a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2021-09-20T22:45:30Z",
+      "side": 1,
+      "message": "This commit and the following are a proof-of-concept implementation of a C-api shared library, based on the this original investigation here: https://android-review.googlesource.com/c/platform/external/perfetto/+/1567200",
+      "revId": "37dcb284c68ae8a4f2f01ffe4a7e48377b810537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
