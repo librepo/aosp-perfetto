@@ -798,6 +798,22 @@ bool TracingMuxerImpl::RegisterDataSource(
 }
 
 // Can be called from any thread (but not concurrently).
+void TracingMuxerImpl::UpdateDataSourceDescriptor(
+    const DataSourceDescriptor& descriptor,
+    const DataSourceStaticState* static_state) {
+  task_runner_->PostTask([this, descriptor, static_state] {
+    for (auto& rds : data_sources_) {
+      if (rds.static_state == static_state) {
+        rds.descriptor = descriptor;
+        rds.is_updated_descriptor = true;
+        UpdateDataSourcesOnAllBackends();
+        return;
+      }
+    }
+  });
+}
+
+// Can be called from any thread (but not concurrently).
 void TracingMuxerImpl::RegisterInterceptor(
     const InterceptorDescriptor& descriptor,
     InterceptorFactory factory,
@@ -1164,16 +1180,22 @@ void TracingMuxerImpl::UpdateDataSourcesOnAllBackends() {
         continue;
 
       PERFETTO_DCHECK(rds.static_state->index < kMaxDataSources);
-      if (backend.producer->registered_data_sources_.test(
-              rds.static_state->index))
+      bool is_registered = backend.producer->registered_data_sources_.test(
+          rds.static_state->index);
+      if (is_registered && !rds.is_updated_descriptor)
         continue;
 
       rds.descriptor.set_will_notify_on_start(true);
       rds.descriptor.set_will_notify_on_stop(true);
       rds.descriptor.set_handles_incremental_state_clear(true);
-      backend.producer->service_->RegisterDataSource(rds.descriptor);
-      backend.producer->registered_data_sources_.set(rds.static_state->index);
+      if (rds.is_updated_descriptor) {
+        backend.producer->service_->UpdateDataSourceDescriptor(rds.descriptor);
+      } else {
+        backend.producer->service_->RegisterDataSource(rds.descriptor);
+        backend.producer->registered_data_sources_.set(rds.static_state->index);
+      }
     }
+    rds.is_updated_descriptor = false;
   }
 }
 

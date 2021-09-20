@@ -44,6 +44,7 @@ class UnsupportedProducerEndpoint : public ProducerEndpoint {
 
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string& /*name*/) override {}
+  void UpdateDataSourceDescriptor(const DataSourceDescriptor&) override {}
 
   void RegisterTraceWriter(uint32_t /*writer_id*/,
                            uint32_t /*target_buffer*/) override {}

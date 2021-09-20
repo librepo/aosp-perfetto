@@ -37,6 +37,11 @@ service ProducerPort {
   rpc UnregisterDataSource(UnregisterDataSourceRequest)
       returns (UnregisterDataSourceResponse) {}
 
+  // Update a previous RegisterDataSource. Unlike RegisterDataSource, this will
+  // find a matching DataSourceDescriptor and update its data.
+  rpc UpdateDataSourceDescriptor(UpdateDataSourceDescriptorRequest)
+      returns (UpdateDataSourceDescriptorResponse) {}
+
   // Sent by the client to request the service to:
   // 1) Move some chunks from the shmem buffer into the logging buffer.
   // 2) Patch the content of some chunks previously moved.
@@ -201,6 +206,14 @@ message UnregisterDataSourceRequest {
 }
 
 message UnregisterDataSourceResponse {}
+
+// Arguments for rpc UpdateDataSourceDescriptor().
+
+message UpdateDataSourceDescriptorRequest {
+  optional protos.DataSourceDescriptor data_source_descriptor = 1;
+}
+
+message UpdateDataSourceDescriptorResponse {}
 
 // Arguments for rpc RegisterTraceWriter().
 

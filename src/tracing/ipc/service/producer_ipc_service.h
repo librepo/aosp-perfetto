@@ -50,6 +50,9 @@ class ProducerIPCService : public protos::gen::ProducerPort {
                           DeferredRegisterDataSourceResponse) override;
   void UnregisterDataSource(const protos::gen::UnregisterDataSourceRequest&,
                             DeferredUnregisterDataSourceResponse) override;
+  void UpdateDataSourceDescriptor(
+      const protos::gen::UpdateDataSourceDescriptorRequest&,
+      DeferredUpdateDataSourceDescriptorResponse) override;
   void RegisterTraceWriter(const protos::gen::RegisterTraceWriterRequest&,
                            DeferredRegisterTraceWriterResponse) override;
   void UnregisterTraceWriter(const protos::gen::UnregisterTraceWriterRequest&,

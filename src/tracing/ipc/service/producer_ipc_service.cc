@@ -209,6 +209,32 @@ void ProducerIPCService::UnregisterDataSource(
   }
 }
 
+// Called by the remote Producer through the IPC channel.
+void ProducerIPCService::UpdateDataSourceDescriptor(
+    const protos::gen::UpdateDataSourceDescriptorRequest& req,
+    DeferredUpdateDataSourceDescriptorResponse response) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked UpdateDataSourceDescriptor() before "
+        "InitializeConnection()");
+    if (response.IsBound())
+      response.Reject();
+    return;
+  }
+
+  const DataSourceDescriptor& dsd = req.data_source_descriptor();
+  GetProducerForCurrentRequest()->service_endpoint->UpdateDataSourceDescriptor(
+      dsd);
+
+  // UpdateDataSourceDescriptor doesn't expect any meaningful response.
+  if (response.IsBound()) {
+    response.Resolve(
+        ipc::AsyncResult<
+            protos::gen::UpdateDataSourceDescriptorResponse>::Create());
+  }
+}
+
 void ProducerIPCService::RegisterTraceWriter(
     const protos::gen::RegisterTraceWriterRequest& req,
     DeferredRegisterTraceWriterResponse response) {
