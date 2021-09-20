@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a315a0_fcbf7f83",
+        "filename": "test/tmpdir_test_helper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad559a6_55042bbd",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 13
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47c10233_dc050c31",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-20T10:43:38Z",
       "side": 1,
       "message": "-unit (there is no reason why you wouln\u0027t use this in integrationtests)",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c00684f_b2d166c0",
+        "filename": "test/tmpdir_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c10233_dc050c31",
       "range": {
         "startLine": 28,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae692d33_bae516dc",
+        "filename": "test/tmpdir_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e912a066_2285e1c6",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ec989b_1a832590",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-20T10:43:38Z",
       "side": 1,
       "message": "CHECK() ? (assert is a bit ambiguous as it makes me think about assert(), which is a debug only thing)",
+      "range": {
+        "startLine": 41,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 31
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b5348a_49218eb4",
+        "filename": "test/tmpdir_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ec989b_1a832590",
       "range": {
         "startLine": 41,
         "startChar": 24,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f9d833_158b2c42",
+        "filename": "test/tmpdir_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d6d09e_aab8c8fe",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68fd276c_fb994011",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-09-20T10:43:38Z",
       "side": 1,
       "message": "delete the copy and assignment ctor so this doesn\u0027t get copied by accident (this is really a screwup of C++ IMHO, at some point classes shoudl have been non-copiable by default and require explicit copy operators if you want them)",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "bded96a34878898715a54bdeb3cb0408af4af40d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8703b4e7_daa9e3f9",
+        "filename": "test/tmpdir_test_helper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:32Z",
+      "side": 1,
+      "message": "Ah, very good catch, thanks! Done.\n\nI think C++ is fine, I just forgot to delete the constructors 😊",
+      "parentUuid": "68fd276c_fb994011",
       "range": {
         "startLine": 47,
         "startChar": 1,
