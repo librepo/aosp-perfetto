@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79dbdfd9_4aa78541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:54:14Z",
+      "side": 1,
+      "message": "LGTM with minor comments",
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83701aa5_6c48767c",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:54:14Z",
+      "side": 1,
+      "message": "nice :)",
+      "range": {
+        "startLine": 104,
+        "startChar": 12,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3eefb3_dc7a9bb0",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:54:14Z",
+      "side": 1,
+      "message": "+Test (LocalBinaryIndexerTest)\n\nIn the past at some point we had a huge headache which ended up being caused by a symbol name collition between the gtest class that gtest generates and the actual class under test. At some point hjd rewrote all the tests and appended \"Test\" to the name to avoid that.",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eef378_d0479e41",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:54:14Z",
+      "side": 1,
+      "message": "fun: this seems to have unveiled some MSAN issue in WalkDirectories:\n\nhttps://ci.perfetto.dev/#!/logs/20210917165225--cls-1830077-1--linux-clang-x86_64-msan\n\n(I spotted this by looking at ci.perfetto.dev)\n\nBut then I think you are removing that class in the next CL, so not worth fixing it here.",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
