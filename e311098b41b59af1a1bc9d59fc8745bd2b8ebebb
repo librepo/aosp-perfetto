@@ -33,6 +33,24 @@
       "message": "So I wanted to test this myself, without actually building the UI is there a way I can check the docs? Like I want to preview the changes to make sure the links all work but I didn\u0027t know how?",
       "revId": "e311098b41b59af1a1bc9d59fc8745bd2b8ebebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e7e9f5_c4bbf81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-20T10:10:28Z",
+      "side": 1,
+      "message": "Are docs are build by the code under `./infra/perfetto.dev` to test them out you can run `./infra/perfetto.dev/run-dev-server` which starts a local server at http://localhost:8082. To deploy you can run `./infra/perfetto.dev/deploy`. It\u0027s not related to the ui.perfetto.dev build at all. Let me know if you have any questions :)",
+      "parentUuid": "85d6f9d5_3affdbb9",
+      "revId": "e311098b41b59af1a1bc9d59fc8745bd2b8ebebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
