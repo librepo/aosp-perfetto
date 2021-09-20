@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f56f8a_30fa3d63",
+        "filename": "src/profiling/symbolizer/elf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e76441_1e24dce9",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "19ff527da07654a8b17199ff1ce8ca8ac75e1257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a03f639_944ca2c2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-20T10:45:55Z",
       "side": 1,
       "message": "do we need this? This file seems to just declare a bunch of types and constants, I see no harm declaring these anyways (or is this to prevent some unused compiler error?)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "19ff527da07654a8b17199ff1ce8ca8ac75e1257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d4bcdf_a676874d",
+        "filename": "src/profiling/symbolizer/elf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:39Z",
+      "side": 1,
+      "message": "I added it just because inside local_symbolizer.cc these definitions were previously protected by PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER), but I don\u0027t think it\u0027s needed.\n\nLet me remove it.",
+      "parentUuid": "8a03f639_944ca2c2",
       "range": {
         "startLine": 24,
         "startChar": 0,
