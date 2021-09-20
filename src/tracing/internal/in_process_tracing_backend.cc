@@ -74,12 +74,6 @@ std::unique_ptr<SharedMemory> InProcessShmFactory::CreateSharedMemory(
 
 }  // namespace
 
-// static
-TracingBackend* InProcessTracingBackend::GetInstance() {
-  static auto* instance = new InProcessTracingBackend();
-  return instance;
-}
-
 InProcessTracingBackend::InProcessTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
