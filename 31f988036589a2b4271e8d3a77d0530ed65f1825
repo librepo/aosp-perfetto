@@ -22,6 +22,30 @@
       },
       "revId": "31f988036589a2b4271e8d3a77d0530ed65f1825",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc83b89e_2aeef2dd",
+        "filename": "src/profiling/symbolizer/filesystem.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-20T18:35:52Z",
+      "side": 1,
+      "message": "Good idea, thanks. I added\n\nhttps://android-review.googlesource.com/c/platform/external/perfetto/+/1831992",
+      "parentUuid": "72e7f26d_4cfae363",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "31f988036589a2b4271e8d3a77d0530ed65f1825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
