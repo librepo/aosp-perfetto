@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbc1503_6e035f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:45:55Z",
+      "side": 1,
+      "message": "lgtm with minor comments",
+      "revId": "19ff527da07654a8b17199ff1ce8ca8ac75e1257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e76441_1e24dce9",
+        "filename": "src/profiling/symbolizer/elf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:45:55Z",
+      "side": 1,
+      "message": "nit: 2021",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "19ff527da07654a8b17199ff1ce8ca8ac75e1257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a03f639_944ca2c2",
+        "filename": "src/profiling/symbolizer/elf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-20T10:45:55Z",
+      "side": 1,
+      "message": "do we need this? This file seems to just declare a bunch of types and constants, I see no harm declaring these anyways (or is this to prevent some unused compiler error?)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "19ff527da07654a8b17199ff1ce8ca8ac75e1257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
