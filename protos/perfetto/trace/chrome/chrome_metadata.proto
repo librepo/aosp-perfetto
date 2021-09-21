@@ -56,6 +56,21 @@ message BackgroundTracingMetadata {
       // Range of values of the histogram that activates trigger.
       optional int64 histogram_min_trigger = 2;
       optional int64 histogram_max_trigger = 3;
+
+      // Units for |histogram_min_trigger| and |histogram_max_trigger|. These
+      // should match unit strings from Chrome's histograms.xml (see the
+      // canonicalizeUnits function in
+      // https://source.chromium.org/chromium/chromium/src/+/main:tools/metrics/histograms/pretty_print.py).
+      //
+      // For units of time, the trace will contain an event showing the
+      // duration the histogram measured. Other units (or no units) will use an
+      // instant event.  Only set time units for histograms that are recorded
+      // shortly after the measurement, so that the event roughly covers the
+      // measurement period. (For example if histograms with the lengths of
+      // several stages of page loading are all recorded after the page load
+      // finishes, units would be misleading because all the trace events would
+      // end when the page load finishes instead of when each stage finishes.)
+      optional string units = 4;
     }
     optional HistogramRule histogram_rule = 2;
 
