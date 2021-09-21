@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db0e51e_e69bc477",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T09:26:33Z",
+      "side": 1,
+      "message": "not a big deal but you can use base::ScopedPlatformHandle for this here, and remove the CloseHandle below",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 15
+      },
+      "revId": "c09e01fb9abd6a947df17877fb4258ec60c4c000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e6a19c_7e896407",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T09:26:33Z",
+      "side": 1,
+      "message": "buf{}; so it gets zero-initialized?",
+      "range": {
+        "startLine": 315,
+        "startChar": 16,
+        "endLine": 315,
+        "endChar": 18
+      },
+      "revId": "c09e01fb9abd6a947df17877fb4258ec60c4c000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
