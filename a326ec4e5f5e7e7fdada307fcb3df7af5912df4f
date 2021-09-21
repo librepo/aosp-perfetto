@@ -16,6 +16,121 @@
       "message": "ptal, thanks!",
       "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32432e6c_df297ad9",
+        "filename": "ui/release/update",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T10:15:16Z",
+      "side": 1,
+      "message": "run yapf -i ...\n\nAlso should this live in tools/ui_release or tools/roll_ui or something like that?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5941952_25649cd9",
+        "filename": "ui/release/update",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T10:15:16Z",
+      "side": 1,
+      "message": "nit \" -\u003e \u0027\nAome below, quotes seem a bit mixed in this file",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f65f03b_383a3554",
+        "filename": "ui/release/update",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T10:15:16Z",
+      "side": 1,
+      "message": "Do you intend result to be the stdout (what it is right now) or the exit code (in which case you need check_call)",
+      "range": {
+        "startLine": 31,
+        "startChar": 24,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391c11e1_9eb02685",
+        "filename": "ui/release/update",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T10:15:16Z",
+      "side": 1,
+      "message": "does this really do what you want?\nstdout/err will be automatically redirected to stdout/err, unless you pass stdout\u003dsubprocess.PIPE subprocess.xxx\n\nbut then if you use check_output, the stdout is returned already ?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2146528f_3fe0b055",
+        "filename": "ui/release/update",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T10:15:16Z",
+      "side": 1,
+      "message": "I am not a fan of scripts that change my current branch or do git stuff.\nthat takes 2 seconds to do imho.\n\ncan this script just:\n\n1. Update the channels.json\n2. Write a commit message in /tmp/commitmsg.txt, so then we can copy-paste that.\n3. Just print what I am exepected to do next (git add, git cl upload, ...) if you really want (but do we really need it?)\n\nFor 2, run a git log --oneline with the right format would be nice, so we can tell which CLs are being rolled for each channel.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "a326ec4e5f5e7e7fdada307fcb3df7af5912df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
