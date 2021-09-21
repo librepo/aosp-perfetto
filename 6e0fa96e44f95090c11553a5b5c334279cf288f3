@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c3a93f0_f54fe9f9",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "nit: small naming thing, this makes it sound like there is always a lower and an upper bound. It might be better to stick to TimeConstraints matching the naming elsewhere since there can be an arbitrary number of constraints.",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c86e35_4808638c",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "nit: you lost the type here, so long as it still fits on one line it\u0027s nice to keep the type where possible.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc0708f_36840f3a",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "We should probably enforce the expectations we have around time bounds. For example when profile_type \u003d\u003d native or profile_type \u003d\u003d heap there should be exactly one time_bound of type kEq but when profile_type \u003d\u003d perf there can be zero or more time_bounds",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 63
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7279335_ed8193e8",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "nit: Could you add a note here (and on GetFlamegraphInputValues) that the two methods need to be kept in sync",
+      "range": {
+        "startLine": 228,
+        "startChar": 46,
+        "endLine": 228,
+        "endChar": 65
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f639cabb_21d7afef",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "nit: // style comments here",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9dad27_e718f9bc",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "nit: const auto\u0026 is the normal spelling see:\n- https://source.corp.google.com/search?q\u003dconst%5C%20auto%26\u0026sq\u003d\n- https://source.corp.google.com/search?q\u003dauto%5C%20const%26\u0026sq\u003d",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 20
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42aee76_3cc734dc",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "I\u0027m pretty lost here. time_cs does not seem used as far as I can see.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 7
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc737ed9_e3b5104b",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "It might be worth turning this into a discriminated union at some point, that way it would be easier to enforce that if type \u003d\u003d \u0027heap\u0027 then there must be exactly one timestamp etc",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b79d892_afd90424",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "is the timestamp actually used by anyone after this point? If not maybe we can remove it entirely.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142b0b0c_13616b22",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "We should either handle these cases or crash rather than silently fail.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 29
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961dfbaf_c52c5d10",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T14:26:11Z",
+      "side": 1,
+      "message": "lalitm@: Is there an easier way to apply a constraint to a column?",
+      "range": {
+        "startLine": 350,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 3
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
