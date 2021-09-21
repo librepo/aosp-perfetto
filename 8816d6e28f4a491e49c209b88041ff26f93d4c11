@@ -33,6 +33,52 @@
       "message": "Please take a look.",
       "revId": "8816d6e28f4a491e49c209b88041ff26f93d4c11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc54eca6_7b0cc82e",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T11:56:32Z",
+      "side": 1,
+      "message": "Should this be mode? I think omniboxState.omnibox is the content of the text box rather than the mode",
+      "range": {
+        "startLine": 339,
+        "startChar": 67,
+        "endLine": 339,
+        "endChar": 74
+      },
+      "revId": "8816d6e28f4a491e49c209b88041ff26f93d4c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146e3fc3_fde6b84c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-21T11:56:32Z",
+      "side": 1,
+      "message": "Hopefully after the above is resolved this should not be needed",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 38
+      },
+      "revId": "8816d6e28f4a491e49c209b88041ff26f93d4c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
