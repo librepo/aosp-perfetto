@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23d3a12_8e97f889",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-21T10:06:46Z",
+      "side": 1,
+      "message": "Good catch!\n\nI think I cannot use base::ScopedPlatformHandle (due to https://android-review.googlesource.com/c/platform/external/perfetto/+/1804099/), but I changed the code to make sure that CloseHandle() is always called.",
+      "parentUuid": "5db0e51e_e69bc477",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 15
+      },
+      "revId": "c09e01fb9abd6a947df17877fb4258ec60c4c000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e6a19c_7e896407",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T09:26:33Z",
       "side": 1,
       "message": "buf{}; so it gets zero-initialized?",
+      "range": {
+        "startLine": 315,
+        "startChar": 16,
+        "endLine": 315,
+        "endChar": 18
+      },
+      "revId": "c09e01fb9abd6a947df17877fb4258ec60c4c000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694a2b64_060dab9e",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-21T10:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e6a19c_7e896407",
       "range": {
         "startLine": 315,
         "startChar": 16,
