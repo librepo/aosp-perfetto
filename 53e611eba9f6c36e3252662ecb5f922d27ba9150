@@ -16,6 +16,46 @@
       "message": "thanks!",
       "revId": "53e611eba9f6c36e3252662ecb5f922d27ba9150",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa25121_9086ecc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T18:19:00Z",
+      "side": 1,
+      "message": "LG with one request",
+      "revId": "53e611eba9f6c36e3252662ecb5f922d27ba9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4589f71a_063129cd",
+        "filename": "tools/roll-ui",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T18:19:00Z",
+      "side": 1,
+      "message": "rather than doing this can you:\n\n1. For each channel remember the old and new SHA1\n2. FOr the changed channels, get the output of\n`git log --no-merges --oneline --format\u003d\u0027%cs %h %al %s\u0027  OLD..NEW`\n\nAnd use that to create the commit message?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "53e611eba9f6c36e3252662ecb5f922d27ba9150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
