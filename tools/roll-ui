@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+'''This sends a CL to update the channels in ui/release/channels.json
+to the versions currently pointed to by the ui-{stable, canary} branches.
+'''
+
+from datetime import datetime
+import difflib
+import tempfile
+import os
+import sys
+import subprocess
+import json
+import copy
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHANNELS_PATH = os.path.join(ROOT_DIR, 'ui', 'release', 'channels.json')
+
+
+def update_channel(channels, name, new_rev):
+  channels = copy.deepcopy(channels)
+  channel = [c for c in channels['channels'] if c['name'] == name][0]
+  channel['rev'] = new_rev
+  return channels
+
+
+def git(*cmd):
+  cmd = ['git'] + list(cmd)
+  print('Running ' + ' '.join(cmd))
+  try:
+    result = subprocess.check_output(cmd)
+  except subprocess.CalledProcessError as e:
+    print('Error while running "{}"'.format(' '.join(cmd)))
+    exit(1)
+
+  print('...done')
+  return result
+
+
+def get_sha(commitish):
+  return git('rev-parse', commitish).strip().decode('utf-8')
+
+
+def main():
+  if '--help' in sys.argv or '-h' in sys.argv:
+    print(__doc__)
+    exit(0)
+
+  git('fetch', 'origin')
+  stable_sha = get_sha('origin/ui-stable')
+  canary_sha = get_sha('origin/ui-canary')
+
+  with open(CHANNELS_PATH, 'rb') as f:
+    actual = f.read().decode('utf-8')
+
+  channels = json.loads(actual)
+  channels = update_channel(channels, 'stable', stable_sha)
+  channels = update_channel(channels, 'canary', canary_sha)
+  expected = json.dumps(
+      channels, sort_keys=True, indent=2, separators=(',', ': '))
+  expected += '\n\n'
+
+  if expected == actual:
+    print('No changes needed exiting.')
+    exit(0)
+
+  for line in difflib.unified_diff(actual.split('\n'), expected.split('\n')):
+    print(line)
+
+  branch = datetime.now().strftime('%Y-%M-%d-%H-%M-%S-update-channels')
+  with tempfile.TemporaryDirectory() as dir:
+    git('worktree', 'add', dir, 'origin/master')
+
+    git('-C', dir, 'checkout', '-b', branch)
+
+    path = os.path.join(dir, 'ui', 'release', 'channels.json')
+    with open(path, 'wb') as f:
+      f.write(expected.encode('utf-8'))
+
+    git('-C', dir, 'add', 'ui/release/channels.json')
+    print(git('-C', dir, 'status'))
+    git('-C', dir, 'commit', '-m', 'Update channels.json')
+    print(git('-C', dir, 'cl', 'upload', '--bypass-hooks', '--no-squash'))
+    git('worktree', 'remove', dir)
+    git('branch', '-D', branch)
+
+
+if __name__ == '__main__':
+  sys.exit(main())
