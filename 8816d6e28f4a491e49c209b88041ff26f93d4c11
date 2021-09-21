@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9806b761_cc2e58ae",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-21T14:44:49Z",
+      "side": 1,
+      "message": "Ah yes, thanks for noticing!",
+      "parentUuid": "cc54eca6_7b0cc82e",
+      "range": {
+        "startLine": 339,
+        "startChar": 67,
+        "endLine": 339,
+        "endChar": 74
+      },
+      "revId": "8816d6e28f4a491e49c209b88041ff26f93d4c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146e3fc3_fde6b84c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-21T11:56:32Z",
       "side": 1,
       "message": "Hopefully after the above is resolved this should not be needed",
+      "range": {
+        "startLine": 340,
+        "startChar": 23,
+        "endLine": 340,
+        "endChar": 38
+      },
+      "revId": "8816d6e28f4a491e49c209b88041ff26f93d4c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae61e841_1b9534a8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-21T14:44:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146e3fc3_fde6b84c",
       "range": {
         "startLine": 340,
         "startChar": 23,
