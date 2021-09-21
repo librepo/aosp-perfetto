@@ -16,6 +16,115 @@
       "message": "This commit and the previous are a proof-of-concept implementation of a C-api shared library, based on the this original investigation here: https://android-review.googlesource.com/c/platform/external/perfetto/+/1567200\n\nThis is mostly to get some feedback on general approach and get the discussion started on the shared library. ",
       "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd87ffd_74065dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-21T00:16:15Z",
+      "side": 1,
+      "message": "Running out of time for today so leaving a few notes. Thanks for splitting this from the API impl -- that allows me to experiment with porting perCetto to a cperfetto API to see if anything else is missing from the base perfetto C++ API. PerCetto has a few more of the perfetto track_event features so might be a more complete starting point for the API.",
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e371c8d_8014e54a",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-21T00:16:15Z",
+      "side": 1,
+      "message": "The perCetto API is a bit further along than this, and worth a look so we can combine the best of your learnings and ours for the official C API. For example, I ended up with a couple generic functions here to cover several types of event data including instant, counter, debug annotations, track IDs, etc. I think the main issue with percetto is that it does not support Windows. Anything else in there that is missing for your use cases?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b097f7ff_2bafd00b",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-21T00:16:15Z",
+      "side": 1,
+      "message": "Think underscore followed by capital is reserved for the compiler/stdlibs/headers. Maybe \"_cTRACE_...\"?",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009858e1_6f201750",
+        "filename": "include/perfetto/tracing/ctrace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-21T00:16:15Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 349,
+        "startChar": 2,
+        "endLine": 349,
+        "endChar": 6
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a99204_a03e37b1",
+        "filename": "src/tracing/test/ctrace_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-21T00:16:15Z",
+      "side": 1,
+      "message": "Note the bug that cat2 is called \"cat1\" -- can merge these into one (as done in percetto\u0027s API) to avoid the repetition.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "a9eb939cfbcfd6596af518c643ee9459d2ed8a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
