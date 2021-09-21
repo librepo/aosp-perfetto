@@ -133,6 +133,30 @@
       },
       "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b29b09_bb177b7c",
+        "filename": "src/profiling/symbolizer/local_symbolizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-21T09:21:34Z",
+      "side": 1,
+      "message": "\u003eProbably msan doesn\u0027t have an interceptor.\n\nAh yeah that. classic problem.\n\nSee, another reason for not using weird apis like fts :)",
+      "parentUuid": "dfdf9acb_a0612afc",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "75c144d3def88dc0015fbb4f1ffcd0d30d948352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
