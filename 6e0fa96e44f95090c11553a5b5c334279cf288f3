@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d439db1_b52a8755",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c3a93f0_f54fe9f9",
+      "range": {
+        "startLine": 65,
+        "startChar": 14,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c86e35_4808638c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T14:26:11Z",
       "side": 1,
       "message": "nit: you lost the type here, so long as it still fits on one line it\u0027s nice to keep the type where possible.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f908b14_318ad220",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "This is a Clang-Tidy warning http://shortn/_INujjZb0da. It makes sense to me to not specify the type if the type comes from a cast.",
+      "parentUuid": "a4c86e35_4808638c",
       "range": {
         "startLine": 71,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2228a5b_b1940ee6",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "I\u0027ve added this conditionality. It ended up a bit verbose though.",
+      "parentUuid": "bdc0708f_36840f3a",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 63
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7279335_ed8193e8",
         "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
         "patchSetId": 7
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-21T14:26:11Z",
       "side": 1,
       "message": "nit: Could you add a note here (and on GetFlamegraphInputValues) that the two methods need to be kept in sync",
+      "range": {
+        "startLine": 228,
+        "startChar": 46,
+        "endLine": 228,
+        "endChar": 65
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a0fc9a_db6f15d7",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7279335_ed8193e8",
       "range": {
         "startLine": 228,
         "startChar": 46,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58aef10_7dd28827",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f639cabb_21d7afef",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 8
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9dad27_e718f9bc",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942af351_e477e38a",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9dad27_e718f9bc",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 20
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42aee76_3cc734dc",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-09-21T14:26:11Z",
       "side": 1,
       "message": "I\u0027m pretty lost here. time_cs does not seem used as far as I can see.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 7
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888e4736_8a267193",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Oh sorry now I understand what you were saying previously. I must have forgotten this from when I was trying to do something else.",
+      "parentUuid": "a42aee76_3cc734dc",
       "range": {
         "startLine": 286,
         "startChar": 0,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fba4690_4219e01b",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "I implemented this but it didn\u0027t come out very simple.",
+      "parentUuid": "dc737ed9_e3b5104b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b79d892_afd90424",
         "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
         "patchSetId": 7
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "636f77e8_a4e6b85b",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "This would break existing queries of the form `select * from experimental_flamegraph(605908369259172, 1, \u0027native\u0027)` and heap profiles won\u0027t be shown anymore for these types of queries.\n\nI don\u0027t fully understand how this works, but I believe once the table is constructed from the above query, SQLite will do a filtering using the values (605908369259172, 1, \u0027native\u0027) so if a row won\u0027t have `ts \u003d\u003d 605908369259172`, it won\u0027t be selected.\n\nI should remove the timestamp, but I\u0027m thinking to do that as a separate change that breaks the existing constraints API. For now, I\u0027ll leave a comment.",
+      "parentUuid": "0b79d892_afd90424",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "142b0b0c_13616b22",
         "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
         "patchSetId": 7
@@ -221,6 +437,30 @@
       "writtenOn": "2021-09-21T14:26:11Z",
       "side": 1,
       "message": "We should either handle these cases or crash rather than silently fail.",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 29
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bc1985_74b9455b",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T12:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142b0b0c_13616b22",
       "range": {
         "startLine": 368,
         "startChar": 0,
