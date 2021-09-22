@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc2c40a_f21245aa",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-22T13:27:08Z",
+      "side": 1,
+      "message": "This can be simplified to one giant `\u0026\u0026` condition at the end, but I think it\u0027s more readable this way",
+      "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
