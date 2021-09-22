@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d017c1_3933f335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1072455
+      },
+      "writtenOn": "2021-09-22T00:14:07Z",
+      "side": 1,
+      "message": "Primiano, could you PTAL?  I just want to (very slightly) improve the documentation at https://perfetto.dev/docs/analysis/sql-tables#slice so that it explicitly says that `ts` value is in nanoseconds.",
+      "revId": "564f0f265d262e1acf3cf7a9a86dbce426d10269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
