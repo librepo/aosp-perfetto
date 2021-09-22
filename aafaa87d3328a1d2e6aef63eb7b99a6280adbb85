@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b87bd2a_5d610172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-22T14:28:20Z",
+      "side": 1,
+      "message": "sorry folks but I don\u0027t really have headspace to fit this right now. this is a wrong week for me (perf :/). would love to sit and think what happens in all the lifecycle events w.r.t this new entrypoint.\n\nShouldn\u0027t the UpdateDataSourceDescriptorRequest take some registration ID? what if you register 2 data soources with the same name? what will this do?",
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5587edbc_701d4204",
@@ -170,6 +187,24 @@
       "writtenOn": "2021-09-22T08:20:48Z",
       "side": 1,
       "message": "what happens with the async response if the service doesn\u0027t understand the request (e.g. because it\u0027s too old)? Just checking that we handle this appropriately and that we don\u0027t accumulate lots of pending responses in the port.\n\n(Primiano might know?)",
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13dec2d3_7b3c27e0",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-22T14:28:20Z",
+      "side": 1,
+      "message": "\u003e what happens with the async response if the service doesn\u0027t understand the request (e.g. because it\u0027s too old)? \n\nGoood question. I think what is goign to happen is:\n\n- When the client gets the BindService reply [1] the service will not emit a slot for the method name it doesn\u0027t know about.\n\n- Later in the client, you\u0027ll hit this:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/ipc/service_proxy.cc;drc\u003dc4c063b9f2f1b9cae25ba982d1ac8d9e3e4fd46d;l\u003d70\n\nBeginInvoke will early return without having std::move(d) the reply (which contains the bound callback).\nBy going out of scope, the |reply| will be auto rejected.\n\nSo I think this is going to be auto-rejected on the client-side.\n\n\n\n[1] https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/ipc/client_impl.cc;drc\u003d58d2dc6a4106c464aa3b346f3777a6b032411226;l\u003d254",
+      "parentUuid": "92631936_1b4682a5",
       "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
