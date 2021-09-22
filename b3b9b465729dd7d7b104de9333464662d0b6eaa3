@@ -16,6 +16,24 @@
       "message": "This can be simplified to one giant `\u0026\u0026` condition at the end, but I think it\u0027s more readable this way",
       "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc83c014_1ac01023",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-22T13:48:29Z",
+      "side": 1,
+      "message": "I wonder if we could have something more generic in the iteration above, e.g. detect if config[key] is an array (of strings?) and return true if at least one is in there? Not sure if that\u0027d make sense, would want hjd@\u0027s input on this 😊",
+      "parentUuid": "3cc2c40a_f21245aa",
+      "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
