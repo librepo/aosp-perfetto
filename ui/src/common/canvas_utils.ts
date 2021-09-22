@@ -71,8 +71,8 @@ export function drawIncompleteSlice(
     ctx: CanvasRenderingContext2D,
     x: number,
     y: number,
-    length: number,
     width: number,
+    length: number,
     color: string) {
   ctx.beginPath();
   ctx.fillStyle = color;
