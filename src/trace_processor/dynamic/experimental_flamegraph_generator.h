@@ -29,10 +29,13 @@ class TraceProcessorContext;
 class ExperimentalFlamegraphGenerator
     : public DbSqliteTable::DynamicTableGenerator {
  public:
+  enum class ProfileType { graph, native, perf };
+
   struct InputValues {
+    ProfileType profile_type;
     int64_t ts;
+    std::vector<TimeConstraints> time_bounds;
     UniquePid upid;
-    std::string profile_type;
     std::string focus_str;
   };
 
