@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39746488_02ae9955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "Thanks for the improvements!",
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5587edbc_701d4204",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "Could you add a new section for Android T below and move these there?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f851c3a9_7e32a6b6",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "One issue here is that one producer can register multiple data sources with the same name, and here we only update the first matching one. The main problem is that currently there\u0027s no way to uniquely refer to a registered data source. For that we\u0027d need to either pass an index or change the service to return a unique id for each registration. Since we\u0027re already changing the protocol here, maybe we should add that at the same time. Primiano and Eric, WDYT?",
+      "range": {
+        "startLine": 2457,
+        "startChar": 6,
+        "endLine": 2457,
+        "endChar": 12
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa96e6e_bce75601",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "I think this should be the other way around: if we haven\u0027t registered the data source yet, we should do that regardless of whether the descriptor was updated or not (and it\u0027s not necessary to update it again after that).",
+      "range": {
+        "startLine": 1194,
+        "startChar": 36,
+        "endLine": 1194,
+        "endChar": 54
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bb779c_cef73c49",
+        "filename": "src/tracing/test/mock_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "nit: CreateDataSourceDescriptor",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

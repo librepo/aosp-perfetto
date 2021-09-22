@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e98417_acc97896",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "I meant that we can also remove the two (void) lines below.",
+      "parentUuid": "0cfa2b88_b1937d4d",
+      "range": {
+        "startLine": 439,
+        "startChar": 7,
+        "endLine": 439,
+        "endChar": 15
+      },
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dcccbfb_a70b45e5",
@@ -272,6 +296,24 @@
       "side": 1,
       "message": "Not sure - I would like to understand more about what the update event broadcast change would look like and what use cases it is required for to estimate the time / risk / reward tradeoffs. My understanding is that consumers send out all the track_event categories they are interested regardless of what the producers have, so in that case the broadcast would have no effect on active tracing sessions.",
       "parentUuid": "88d36d7f_f5fc6970",
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8efca37_eac5795f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-22T07:37:46Z",
+      "side": 1,
+      "message": "The broadcast would basically amount to adding a new event for data source descriptor changes in observable_events.proto. However, since we don\u0027t really have too many other data source related events there yet (see the TODO in that file), I think it\u0027s fine to defer this one too. Let\u0027s still add a TODO here as a reminder though.\n\nThat brings up another question though: who\u0027s reading these updated descriptors anyway? Is it just so that `perfetto --query` returns an up-to-date view? It\u0027d be good to describe the full use case in the patch description.",
+      "parentUuid": "9c56cd58_8783bd03",
       "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
