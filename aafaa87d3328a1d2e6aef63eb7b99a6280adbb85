@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1be36227_b9288a39",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-22T17:53:25Z",
+      "side": 1,
+      "message": "Er, rather than the static_state pointer, DataSourceStaticState::index looks like a good candidate to add to DataSourceDescriptor?",
+      "parentUuid": "42162b4a_4522114f",
+      "range": {
+        "startLine": 2457,
+        "startChar": 6,
+        "endLine": 2457,
+        "endChar": 12
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fa96e6e_bce75601",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 7
