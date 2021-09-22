@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3895ea_efba1bc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T16:25:45Z",
+      "side": 1,
+      "message": "Please take a look(will only merge when the presubmit check is done on the original change).",
+      "revId": "bbb025d604073a713c6c345828aca916b5fa119c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
