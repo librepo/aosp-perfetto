@@ -16,6 +16,69 @@
       "message": "Primiano, could you PTAL?  I just want to (very slightly) improve the documentation at https://perfetto.dev/docs/analysis/sql-tables#slice so that it explicitly says that `ts` value is in nanoseconds.",
       "revId": "564f0f265d262e1acf3cf7a9a86dbce426d10269",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0474c53e_06aef3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-22T16:47:12Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "564f0f265d262e1acf3cf7a9a86dbce426d10269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a03e9c_c037e8e1",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-22T16:47:12Z",
+      "side": 1,
+      "message": "since you are touching this file, mind adding it also here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "564f0f265d262e1acf3cf7a9a86dbce426d10269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f4a014_5387b5fb",
+        "filename": "src/trace_processor/tables/slice_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-22T16:47:12Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "564f0f265d262e1acf3cf7a9a86dbce426d10269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
