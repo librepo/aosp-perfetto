@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d11e9b_656fe3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T16:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a727abe_77aca5e3",
+      "revId": "d43e699aac78928ff6a5ba97ed3023bf8b08ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ef9bf7c_e109d5ee",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-22T16:12:05Z",
       "side": 1,
       "message": "nit: ratio",
+      "range": {
+        "startLine": 159,
+        "startChar": 52,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "d43e699aac78928ff6a5ba97ed3023bf8b08ed1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbfee92_c28355b0",
+        "filename": "ui/src/tracks/chrome_slices/frontend.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-22T16:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef9bf7c_e109d5ee",
       "range": {
         "startLine": 159,
         "startChar": 52,
