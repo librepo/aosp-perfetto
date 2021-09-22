@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42162b4a_4522114f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-22T16:59:39Z",
+      "side": 1,
+      "message": "How about we add an optional data_source_id to DataSourceDescriptor that gets set to the RegisteredDataSource::static_state pointer value during TracingMuxerImpl::UpdateDataSourcesOnAllBackends? That way, it seems we don\u0027t even need the UpdateDataSourceDescriptor RPC, because we could just call RegisterDataSource with the same static_state pointer and it becomes an update. Then we could fix UnregisterDataSource by adding that same data_source_id as an optional. Backwards/forwards compat is attained by data_source_id becoming 0 (0 means it gets old register behavior).",
+      "parentUuid": "089c4327_5f50c71b",
+      "range": {
+        "startLine": 2457,
+        "startChar": 6,
+        "endLine": 2457,
+        "endChar": 12
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fa96e6e_bce75601",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 7
