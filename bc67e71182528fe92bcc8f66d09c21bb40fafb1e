@@ -16,6 +16,190 @@
       "message": "Please take a look.",
       "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1acc83_39a3b318",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be here; we can move to flamegrph header file",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0599d116_f7d47065",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "// comments here not /* */",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae01e6a_5bc2e70a",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "Instead of this, I\u0027d just have a function which does this implemented using a cascading if statement. Will be faster than using a map.",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 77,
+        "endChar": 54
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4888255b_f92da58a",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "As before // not /* */",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 3
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a3af71_1c8cfbb9",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "I\u0027d extract this into a static function in the anonymous namespace and instead of using std::set, just do a big || statement.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 4
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53dcf153_443475d8",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 293,
+        "startChar": 32,
+        "endLine": 299,
+        "endChar": 0
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a6e568_ac4c6bca",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "kGraph, kNative and kPerf is the code style",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae44951_e209d84c",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-22T13:40:53Z",
+      "side": 1,
+      "message": "Instead of this, create a Constraint using the FilterOp and tb.value and pass that directly to Filter instead of using le, gt functions.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
