@@ -113,6 +113,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d0a5d62_302f1e13",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-22T08:20:48Z",
+      "side": 1,
+      "message": "This probably deserves a comment, or a more indicative name (AFAICT this indicates that the descriptor update still needs to be synced to the tracing service?)",
+      "range": {
+        "startLine": 359,
+        "startChar": 9,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d9924e_57e1220a",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-22T08:20:48Z",
+      "side": 1,
+      "message": "Is this always the reason? Seems like there are other states in which the service might reject the response, e.g. if no matching data source was found maybe?\n\nAlternative is to just do what UnregisterDataSource() does, i.e. ignore the response for now.",
+      "range": {
+        "startLine": 380,
+        "startChar": 52,
+        "endLine": 380,
+        "endChar": 68
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92631936_1b4682a5",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-22T08:20:48Z",
+      "side": 1,
+      "message": "what happens with the async response if the service doesn\u0027t understand the request (e.g. because it\u0027s too old)? Just checking that we handle this appropriately and that we don\u0027t accumulate lots of pending responses in the port.\n\n(Primiano might know?)",
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11bb779c_cef73c49",
         "filename": "src/tracing/test/mock_producer.cc",
         "patchSetId": 7
