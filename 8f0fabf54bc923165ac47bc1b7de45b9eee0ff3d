@@ -16,6 +16,24 @@
       "message": "This is not part of the bugfix.\n\nHere, I was trying to make the interface consistent with:\nhttps://source.corp.google.com/piper///depot/google3/third_party/javascript/node_modules/typescript/stable/lib/lib.dom.d.ts;l\u003d3428",
       "revId": "8f0fabf54bc923165ac47bc1b7de45b9eee0ff3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e769bffd_8c51f110",
+        "filename": "ui/src/common/canvas_utils.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-22T16:12:05Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "1cbb22cd_feb092dd",
+      "revId": "8f0fabf54bc923165ac47bc1b7de45b9eee0ff3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
