@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "089c4327_5f50c71b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-22T08:09:12Z",
+      "side": 1,
+      "message": "Hm I think this would also be a problem for UnregisterDataSource() right? And AFAICT we remove the first matching one there as well .. but we also stop all data source instances with a matching name, regardless which data source they belong to.\n\nSo seems to me like that case (multiple data sources with the same name for the same producer) is already quite broken...",
+      "parentUuid": "f851c3a9_7e32a6b6",
+      "range": {
+        "startLine": 2457,
+        "startChar": 6,
+        "endLine": 2457,
+        "endChar": 12
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fa96e6e_bce75601",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 7
