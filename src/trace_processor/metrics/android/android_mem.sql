@@ -26,6 +26,8 @@ SELECT RUN_METRIC('android/span_view_stats.sql', 'table_name', 'anon_and_swap');
 
 SELECT RUN_METRIC('android/span_view_stats.sql', 'table_name', 'java_heap');
 
+SELECT RUN_METRIC('android/span_view_stats.sql', 'table_name', 'rss_and_dma');
+
 SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'anon_rss');
 
 SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'file_rss');
@@ -35,6 +37,8 @@ SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'swa
 SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'anon_and_swap');
 
 SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'java_heap');
+
+SELECT RUN_METRIC('android/mem_stats_priority_breakdown.sql', 'table_name', 'rss_and_dma');
 
 -- Find out all process + priority pairs with data to drive the joins (no outer join in sqlite).
 DROP VIEW IF EXISTS mem_all_processes;
@@ -47,8 +51,6 @@ FROM
   SELECT process_name FROM file_rss_stats_proto
   UNION
   SELECT process_name FROM swap_stats_proto
-  UNION
-  SELECT process_name FROM anon_and_swap_stats_proto
   UNION
   SELECT process_name FROM java_heap_stats_proto
 );
@@ -64,8 +66,6 @@ FROM
   UNION
   SELECT process_name, priority FROM swap_by_priority_stats_proto
   UNION
-  SELECT process_name, priority FROM anon_and_swap_by_priority_stats_proto
-  UNION
   SELECT process_name, priority FROM java_heap_by_priority_stats_proto
 );
 
@@ -80,7 +80,8 @@ SELECT
       'file_rss', file_rss_by_priority_stats_proto.proto,
       'swap', swap_by_priority_stats_proto.proto,
       'anon_and_swap', anon_and_swap_by_priority_stats_proto.proto,
-      'java_heap', java_heap_by_priority_stats_proto.proto
+      'java_heap', java_heap_by_priority_stats_proto.proto,
+      'rss_and_dma', rss_and_dma_by_priority_stats_proto.proto
     )
   ) AS priority_breakdown_proto
 FROM mem_all_process_priorities
@@ -88,7 +89,8 @@ LEFT JOIN anon_rss_by_priority_stats_proto USING (process_name, priority)
 LEFT JOIN file_rss_by_priority_stats_proto USING (process_name, priority)
 LEFT JOIN swap_by_priority_stats_proto USING (process_name, priority)
 LEFT JOIN anon_and_swap_by_priority_stats_proto USING (process_name, priority)
-LEFT JOIN java_heap_by_priority_stats_proto USING (process_name, priority);
+LEFT JOIN java_heap_by_priority_stats_proto USING (process_name, priority)
+LEFT JOIN rss_and_dma_by_priority_stats_proto USING (process_name, priority);
 
 DROP VIEW IF EXISTS process_metrics_view;
 CREATE VIEW process_metrics_view AS
@@ -100,7 +102,8 @@ SELECT
       'file_rss', file_rss_stats_proto.proto,
       'swap', swap_stats_proto.proto,
       'anon_and_swap', anon_and_swap_stats_proto.proto,
-      'java_heap', java_heap_stats_proto.proto
+      'java_heap', java_heap_stats_proto.proto,
+      'rss_and_dma', rss_and_dma_stats_proto.proto
     ),
     'priority_breakdown', (
       SELECT RepeatedField(priority_breakdown_proto)
@@ -114,7 +117,8 @@ FROM
   LEFT JOIN file_rss_stats_proto USING (process_name)
   LEFT JOIN swap_stats_proto USING (process_name)
   LEFT JOIN anon_and_swap_stats_proto USING (process_name)
-  LEFT JOIN java_heap_stats_proto USING (process_name);
+  LEFT JOIN java_heap_stats_proto USING (process_name)
+  LEFT JOIN rss_and_dma_stats_proto USING (process_name);
 
 DROP VIEW IF EXISTS android_mem_output;
 CREATE VIEW android_mem_output AS

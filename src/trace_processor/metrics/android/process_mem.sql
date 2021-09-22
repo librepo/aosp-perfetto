@@ -34,6 +34,11 @@ SELECT RUN_METRIC('android/process_counter_span_view.sql',
   'table_name', 'swap',
   'counter_name', 'mem.swap');
 
+-- DMA
+SELECT RUN_METRIC('android/global_counter_span_view.sql',
+  'table_name', 'dma',
+  'counter_name', 'mem.dma_heap');
+
 -- OOM score
 SELECT RUN_METRIC('android/process_oom_score.sql');
 
@@ -68,16 +73,20 @@ USING SPAN_OUTER_JOIN(
 DROP VIEW IF EXISTS rss_and_swap_span;
 CREATE VIEW rss_and_swap_span AS
 SELECT
-ts, dur, upid,
-CAST(IFNULL(file_rss_val, 0) AS INT) file_rss_val,
-CAST(IFNULL(anon_rss_val, 0) AS INT) anon_rss_val,
-CAST(IFNULL(shmem_rss_val, 0) AS INT) shmem_rss_val,
-CAST(IFNULL(swap_val, 0) AS INT) swap_val,
-CAST(
-  IFNULL(anon_rss_val, 0)
-  + IFNULL(swap_val, 0)
-  + IFNULL(file_rss_val, 0)
-  + IFNULL(shmem_rss_val, 0) AS int) AS rss_and_swap_val
+  ts, dur, upid,
+  CAST(IFNULL(file_rss_val, 0) AS INT) file_rss_val,
+  CAST(IFNULL(anon_rss_val, 0) AS INT) anon_rss_val,
+  CAST(IFNULL(shmem_rss_val, 0) AS INT) shmem_rss_val,
+  CAST(IFNULL(swap_val, 0) AS INT) swap_val,
+  CAST(
+    IFNULL(anon_rss_val, 0) +
+    IFNULL(file_rss_val, 0) +
+    IFNULL(shmem_rss_val, 0) AS int) AS rss_val,
+  CAST(
+    IFNULL(anon_rss_val, 0) +
+    IFNULL(swap_val, 0) +
+    IFNULL(file_rss_val, 0) +
+    IFNULL(shmem_rss_val, 0) AS int) AS rss_and_swap_val
 FROM rss_and_swap_join;
 
 -- If we have dalvik events enabled (for ART trace points) we can construct the java heap timeline.
@@ -89,6 +98,22 @@ DROP VIEW IF EXISTS java_heap_span;
 CREATE VIEW java_heap_span AS
 SELECT ts, dur, upid, java_heap_kb_val * 1024 AS java_heap_val
 FROM java_heap_kb_span;
+
+-- RSS + DMA
+-- Ideally, this would be an outer join except the span join with mixed
+-- parititon tables has very weird semantics. Use a left join as it's close enough
+-- in most cases.
+DROP TABLE IF EXISTS rss_and_swap_and_dma_join;
+CREATE VIRTUAL TABLE rss_and_swap_and_dma_join
+USING SPAN_LEFT_JOIN(rss_and_swap_span PARTITIONED upid, dma_span);
+
+DROP VIEW IF EXISTS rss_and_dma_span;
+CREATE VIEW rss_and_dma_span AS
+SELECT ts, dur, upid,
+  CAST(
+    IFNULL(rss_val, 0) +
+    IFNULL(dma_val, 0) AS int) AS rss_and_dma_val
+FROM rss_and_swap_and_dma_join;
 
 DROP TABLE IF EXISTS anon_rss_by_oom_span;
 CREATE VIRTUAL TABLE anon_rss_by_oom_span
@@ -109,3 +134,7 @@ USING SPAN_JOIN(anon_and_swap_span PARTITIONED upid, oom_score_span PARTITIONED 
 DROP TABLE IF EXISTS java_heap_by_oom_span;
 CREATE VIRTUAL TABLE java_heap_by_oom_span
 USING SPAN_JOIN(java_heap_span PARTITIONED upid, oom_score_span PARTITIONED upid);
+
+DROP TABLE IF EXISTS rss_and_dma_by_oom_span;
+CREATE VIRTUAL TABLE rss_and_dma_by_oom_span
+USING SPAN_JOIN(rss_and_dma_span PARTITIONED upid, oom_score_span PARTITIONED upid);

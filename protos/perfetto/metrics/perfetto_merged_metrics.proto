@@ -660,6 +660,12 @@ message AndroidMemoryMetric {
 
     // Available when ART trace events are available.
     optional Counter java_heap = 5;
+
+    // Populated by first combining anon + file + shmem + dma at every
+    // point in time and then computing the statistics on this summed value.
+    // Can by useful as a single number identifying "memory pressure" for apps
+    // which make heavy use of both DMA and anon allocations (e.g. camera apps).
+    optional Counter rss_and_dma = 6;
   }
 
   message Counter {

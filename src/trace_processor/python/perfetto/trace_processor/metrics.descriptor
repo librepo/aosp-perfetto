@@ -317,8 +317,8 @@ swap_bytes (R	swapBytes—
 ion_heaps_bytes (RionHeapsBytes/
 system_ion_heap_size (RsystemIonHeapSizeM
 	processes (2/.perfetto.protos.AndroidLmkReasonMetric.ProcessR	processes
-è
-0protos/perfetto/metrics/android/mem_metric.protoperfetto.protos"…
+›
+0protos/perfetto/metrics/android/mem_metric.protoperfetto.protos"ó
 AndroidMemoryMetric\
 process_metrics (23.perfetto.protos.AndroidMemoryMetric.ProcessMetricsRprocessMetrics˝
 ProcessMetrics!
@@ -327,13 +327,14 @@ swap_bytes (R	swapBytes—
 priority_breakdown (26.perfetto.protos.AndroidMemoryMetric.PriorityBreakdownRpriorityBreakdowná
 PriorityBreakdown
 priority (	RpriorityV
-counters (2:.perfetto.protos.AndroidMemoryMetric.ProcessMemoryCountersRcountersà
+counters (2:.perfetto.protos.AndroidMemoryMetric.ProcessMemoryCountersRcounters÷
 ProcessMemoryCountersG
 anon_rss (2,.perfetto.protos.AndroidMemoryMetric.CounterRanonRssG
 file_rss (2,.perfetto.protos.AndroidMemoryMetric.CounterRfileRss@
 swap (2,.perfetto.protos.AndroidMemoryMetric.CounterRswapP
 anon_and_swap (2,.perfetto.protos.AndroidMemoryMetric.CounterRanonAndSwapI
-	java_heap (2,.perfetto.protos.AndroidMemoryMetric.CounterRjavaHeap?
+	java_heap (2,.perfetto.protos.AndroidMemoryMetric.CounterRjavaHeapL
+rss_and_dma (2,.perfetto.protos.AndroidMemoryMetric.CounterR	rssAndDma?
 Counter
 min (Rmin
 max (Rmax

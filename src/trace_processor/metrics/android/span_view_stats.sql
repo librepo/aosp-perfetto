@@ -22,12 +22,15 @@ CREATE TABLE {{table_name}}_stats (
   avg_value REAL
 );
 
+-- We divide by 1e9 below when computing the average as we would get overflows
+-- in situations where we have very high memory usage (e.g. when computing rss + dma
+-- statistics)
 INSERT INTO {{table_name}}_stats
 SELECT
   process.name AS process_name,
   MIN(span.{{table_name}}_val) AS min_value,
   MAX(span.{{table_name}}_val) AS max_value,
-  SUM(span.{{table_name}}_val * span.dur) / SUM(span.dur) AS avg_value
+  SUM(span.{{table_name}}_val * span.dur / 1e9) / (SUM(span.dur) / 1e9) AS avg_value
 FROM {{table_name}}_span AS span JOIN process USING(upid)
 WHERE process.name IS NOT NULL
 GROUP BY 1
