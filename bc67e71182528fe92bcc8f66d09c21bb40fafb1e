@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8eaaba2_e6e13487",
+        "filename": "src/trace_processor/db/column.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1acc83_39a3b318",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0599d116_f7d47065",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-22T13:40:53Z",
       "side": 1,
       "message": "// comments here not /* */",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368f4f94_babfc33f",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0599d116_f7d47065",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e11899_207e5c1c",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f86f3ce_71a8a1e7",
+      "range": {
+        "startLine": 64,
+        "startChar": 59,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48e7116_073fe9ce",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-22T16:05:33Z",
       "side": 1,
       "message": "std::unordered_map and has some overhead in C++ (it has is a large minimum size) plus any map will involve heap allocation which isn\u0027t really ideal in this case where there are 3 elements in the map. Performance isn\u0027t a particular big deal here but it would be more normal to write this like:\n\n  ProfileType::FromString(const std::string\u0026 name) {\n    if (name \u003d\u003d \"graph\") {\n      return ProfileType::kGraph;\n    } else if (name \u003d\u003d \"balh\") {\n       // ...\n    } else {\n      return ProfileType::Unknown;\n    }\n  }",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 66
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1288f30a_6db88c8f",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "e48e7116_073fe9ce",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c7e2ed_6e605898",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae01e6a_5bc2e70a",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 77,
+        "endChar": 54
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93d0061a_be62a6ac",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-09-22T16:05:33Z",
       "side": 1,
       "message": "It might be better for this to live as a method on ProfileType :)",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 76
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a34d4ca_5afbcd6a",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93d0061a_be62a6ac",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b303f4_1bb31ab7",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4888255b_f92da58a",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 3
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a3af71_1c8cfbb9",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-09-22T13:40:53Z",
       "side": 1,
       "message": "I\u0027d extract this into a static function in the anonymous namespace and instead of using std::set, just do a big || statement.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 4
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edc62fc_ca4e0198",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done. I didn\u0027t make it `static` though because it\u0027s declared in an anonymous namespace and so it has internal linkage.",
+      "parentUuid": "43a3af71_1c8cfbb9",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e578ee48_02fd61d2",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae7823f_9f705962",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 21
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53dcf153_443475d8",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-09-22T13:40:53Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 293,
+        "startChar": 32,
+        "endLine": 299,
+        "endChar": 0
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e8422a4_8c68a5f2",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53dcf153_443475d8",
       "range": {
         "startLine": 293,
         "startChar": 32,
@@ -294,6 +534,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65103508_3128e477",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a6e568_ac4c6bca",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8545825e_58187bce",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done. I didn\u0027t add the `\u003d 0` to be consistent with other enum declarations.",
+      "parentUuid": "5bbff9d4_8694adda",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bb31131_2814867d",
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18b474c_29ec7f7b",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bb31131_2814867d",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ae44951_e209d84c",
@@ -330,6 +642,30 @@
       "writtenOn": "2021-09-22T13:40:53Z",
       "side": 1,
       "message": "Instead of this, create a Constraint using the FilterOp and tb.value and pass that directly to Filter instead of using le, gt functions.",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 0
+      },
+      "revId": "bc67e71182528fe92bcc8f66d09c21bb40fafb1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92364059_eb4fe102",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae44951_e209d84c",
       "range": {
         "startLine": 357,
         "startChar": 0,

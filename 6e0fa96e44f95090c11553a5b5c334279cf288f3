@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71219809_85162b07",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2228a5b_b1940ee6",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 63
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7279335_ed8193e8",
@@ -391,6 +415,30 @@
       "side": 1,
       "message": "I implemented this but it didn\u0027t come out very simple.",
       "parentUuid": "dc737ed9_e3b5104b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65ec92c_e161fa33",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T12:16:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fba4690_4219e01b",
       "range": {
         "startLine": 32,
         "startChar": 0,
