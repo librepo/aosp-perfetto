@@ -28,13 +28,42 @@ namespace trace_processor {
 
 namespace {
 
+ExperimentalFlamegraphGenerator::ProfileType extractProfileType(
+    const char* profile_type_key) {
+  if (std::strcmp(profile_type_key, "graph") == 0) {
+    return ExperimentalFlamegraphGenerator::ProfileType::kGraph;
+  }
+  if (std::strcmp(profile_type_key, "native") == 0) {
+    return ExperimentalFlamegraphGenerator::ProfileType::kNative;
+  }
+  if (std::strcmp(profile_type_key, "perf") == 0) {
+    return ExperimentalFlamegraphGenerator::ProfileType::kPerf;
+  }
+  PERFETTO_FATAL("Could not recognize profile type: %s.", profile_type_key);
+}
+
+bool ValidateTimestampOperator(int op) {
+  return op == SQLITE_INDEX_CONSTRAINT_EQ || op == SQLITE_INDEX_CONSTRAINT_GT ||
+         op == SQLITE_INDEX_CONSTRAINT_LE || op == SQLITE_INDEX_CONSTRAINT_LT ||
+         op == SQLITE_INDEX_CONSTRAINT_GE;
+}
+
+bool ValidateFilterOp(FilterOp filterOp) {
+  return filterOp == FilterOp::kEq || filterOp == FilterOp::kGt ||
+         filterOp == FilterOp::kLe || filterOp == FilterOp::kLt ||
+         filterOp == FilterOp::kGe;
+}
+
+// For filtering, this method uses the same constraints as
+// ExperimentalFlamegraphGenerator::ValidateConstraints` and should therefore
+// be kept in sync.
 ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
     const std::vector<Constraint>& cs) {
   using T = tables::ExperimentalFlamegraphNodesTable;
 
   auto ts_fn = [](const Constraint& c) {
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::ts) &&
-           c.op == FilterOp::kEq;
+           ValidateFilterOp(c.op);
   };
   auto upid_fn = [](const Constraint& c) {
     return c.col_idx == static_cast<uint32_t>(T::ColumnIndex::upid) &&
@@ -56,18 +85,37 @@ ExperimentalFlamegraphGenerator::InputValues GetFlamegraphInputValues(
 
   // We should always have valid iterators here because BestIndex should only
   // allow the constraint set to be chosen when we have an equality constraint
-  // on both ts and upid.
+  // on upid and a constraint on ts.
   PERFETTO_CHECK(ts_it != cs.end());
   PERFETTO_CHECK(upid_it != cs.end());
   PERFETTO_CHECK(profile_type_it != cs.end());
 
-  int64_t ts = ts_it->value.AsLong();
-  UniquePid upid = static_cast<UniquePid>(upid_it->value.AsLong());
-  std::string profile_type = profile_type_it->value.AsString();
+  ExperimentalFlamegraphGenerator::ProfileType profile_type =
+      extractProfileType(profile_type_it->value.AsString());
+
+  int64_t ts = -1;
+  std::vector<ExperimentalFlamegraphGenerator::TimeConstraints> time_bounds =
+      {};
+  for (; ts_it != cs.end(); ts_it++) {
+    if (ts_it->col_idx != static_cast<uint32_t>(T::ColumnIndex::ts)) {
+      continue;
+    }
+
+    if (profile_type == ExperimentalFlamegraphGenerator::ProfileType::kPerf) {
+      PERFETTO_CHECK(ts_it->op != FilterOp::kEq);
+      time_bounds.push_back(ExperimentalFlamegraphGenerator::TimeConstraints{
+          ts_it->op, ts_it->value.AsLong()});
+    } else {
+      PERFETTO_CHECK(ts_it->op == FilterOp::kEq);
+      ts = ts_it->value.AsLong();
+    }
+  }
+
+  auto upid = static_cast<UniquePid>(upid_it->value.AsLong());
   std::string focus_str =
       focus_str_it != cs.end() ? focus_str_it->value.AsString() : "";
-  return ExperimentalFlamegraphGenerator::InputValues{ts, upid, profile_type,
-                                                      focus_str};
+  return ExperimentalFlamegraphGenerator::InputValues{
+      profile_type, ts, std::move(time_bounds), upid, focus_str};
 }
 
 class Matcher {
@@ -219,6 +267,9 @@ ExperimentalFlamegraphGenerator::ExperimentalFlamegraphGenerator(
 
 ExperimentalFlamegraphGenerator::~ExperimentalFlamegraphGenerator() = default;
 
+// For filtering, this method uses the same constraints as
+// 'ExperimentalFlamegraphGenerator::GetFlamegraphInputValues` and should
+// therefore be kept in sync.
 util::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
     const QueryConstraints& qc) {
   using T = tables::ExperimentalFlamegraphNodesTable;
@@ -227,7 +278,7 @@ util::Status ExperimentalFlamegraphGenerator::ValidateConstraints(
 
   auto ts_fn = [](const QueryConstraints::Constraint& c) {
     return c.column == static_cast<int>(T::ColumnIndex::ts) &&
-           c.op == SQLITE_INDEX_CONSTRAINT_EQ;
+           ValidateTimestampOperator(c.op);
   };
   bool has_ts_cs = std::find_if(cs.begin(), cs.end(), ts_fn) != cs.end();
 
@@ -256,15 +307,18 @@ std::unique_ptr<Table> ExperimentalFlamegraphGenerator::ComputeTable(
   auto values = GetFlamegraphInputValues(cs);
 
   std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> table;
-  if (values.profile_type == "graph") {
+  if (values.profile_type ==
+      ExperimentalFlamegraphGenerator::ProfileType::kGraph) {
     auto* tracker = HeapGraphTracker::GetOrCreate(context_);
     table = tracker->BuildFlamegraph(values.ts, values.upid);
-  } else if (values.profile_type == "native") {
+  } else if (values.profile_type ==
+             ExperimentalFlamegraphGenerator::ProfileType::kNative) {
     table = BuildNativeHeapProfileFlamegraph(context_->storage.get(),
                                              values.upid, values.ts);
-  } else if (values.profile_type == "perf") {
-    table = BuildNativeCallStackSamplingFlamegraph(context_->storage.get(),
-                                                   values.upid, values.ts);
+  } else if (values.profile_type ==
+             ExperimentalFlamegraphGenerator::ProfileType::kPerf) {
+    table = BuildNativeCallStackSamplingFlamegraph(
+        context_->storage.get(), values.upid, values.time_constraints);
   }
   if (!values.focus_str.empty()) {
     table =

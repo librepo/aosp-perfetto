@@ -159,6 +159,7 @@ source_set("storage_minimal") {
     "util:proto_to_args_parser",
   ]
   public_deps = [
+    "../../gn:sqlite",  # flamegraph_construction_algorithms depends on sqlite3
     "../../include/perfetto/trace_processor:storage",
     "../../protos/perfetto/common:zero",
     "../../protos/perfetto/config:zero",
