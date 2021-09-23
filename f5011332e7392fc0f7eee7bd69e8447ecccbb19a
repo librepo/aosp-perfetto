@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed02f9c2_b1841a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-23T10:51:12Z",
+      "side": 1,
+      "message": "Woo, didn\u0027t see that other patch land, great! 😊\n\nI was just checking how smoothly the \"Saved configs\" UI works... I wonder if we should improve the feedback of pressing the \"load\" button before we enable it by default? Right now it\u0027s hard to tell if it does anything at all.\n\nI could imagine a simple ripple on button press, or something more advanced where we highlight the loaded config for some time, or similar.\n\nAnother (additional?) option: Populate the currently loaded config\u0027s name into the \"Title for config\" field. That would serve two purposes: (a) feedback that the config was loaded. (b) make it easier to update the saved config after editing it (by overriding the old saved config)\n\n(b) would also require us to make a change to the way the save button works though -- right now, if I save a config named \"test\" twice, I see two entries for \"test\", rather than the second save overriding the old \"test\" config.\n\nAnyway, this is what I noticed usability-wise. I\u0027d say (b) is probably not a launch blocker, but maybe the loading feedback is. Not sure if Hector has different opinions.\n\nAnother question: Do we already show a message to the user when the config couldn\u0027t be fully loaded because the data types changed, or similar? (Something like \"Older-version config loaded partially -- verify and save config again to update it\")",
+      "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
