@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure what are the drawbacks of adding this dependency.\n\nIt\u0027s here because I moved `TimeConstraints` in `experimental_flamegraph_generator.h`. As a result, I had to import `experimental_flamegraph_generator.h` in `flamegraph_construction_algorithms.h`. \n\n`experimental_flamegraph_generator.h` was transitively depending on `sqlite3.h`, so I had to add `sqlite` as a depency here.",
       "revId": "06d291757d18d3efee4c5d19d8e1089ace78e31e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efb7389_390d8494",
+        "filename": "src/trace_processor/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T14:11:35Z",
+      "side": 1,
+      "message": "Never mind. I was doing something incorrect.",
+      "parentUuid": "e11980d8_5ef26c42",
+      "revId": "06d291757d18d3efee4c5d19d8e1089ace78e31e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
