@@ -30,9 +30,11 @@ BuildNativeHeapProfileFlamegraph(TraceStorage* storage,
                                  int64_t timestamp);
 
 std::unique_ptr<tables::ExperimentalFlamegraphNodesTable>
-BuildNativeCallStackSamplingFlamegraph(TraceStorage* storage,
-                                       UniquePid upid,
-                                       int64_t timestamp);
+BuildNativeCallStackSamplingFlamegraph(
+    TraceStorage* storage,
+    UniquePid upid,
+    const std::vector<ExperimentalFlamegraphGenerator::TimeConstraints>&
+        time_bounds);
 }  // namespace trace_processor
 }  // namespace perfetto
 
