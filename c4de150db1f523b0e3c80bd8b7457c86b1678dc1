@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27758702_4871ffb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:21:31Z",
+      "side": 1,
+      "message": "Almost there - just a few more nits.",
+      "revId": "c4de150db1f523b0e3c80bd8b7457c86b1678dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552c87d8_30f1869e",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:21:31Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother with strncmp here. Just make profile_type_key a const std::string\u0026 and do a \u003d\u003d comparision",
+      "range": {
+        "startLine": 31,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "c4de150db1f523b0e3c80bd8b7457c86b1678dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d209330_cb2ecfbb",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:21:31Z",
+      "side": 1,
+      "message": "IsValidTimestampOp",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "c4de150db1f523b0e3c80bd8b7457c86b1678dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9096d5_4d88b0ef",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:21:31Z",
+      "side": 1,
+      "message": "IsValidFilterOp",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "c4de150db1f523b0e3c80bd8b7457c86b1678dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2673eff_138432cb",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:21:31Z",
+      "side": 1,
+      "message": "format of TODOs should be\n\nTODO(octaviant): message",
+      "range": {
+        "startLine": 139,
+        "startChar": 11,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "c4de150db1f523b0e3c80bd8b7457c86b1678dc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
