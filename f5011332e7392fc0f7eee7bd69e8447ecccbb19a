@@ -34,6 +34,24 @@
       "parentUuid": "ed02f9c2_b1841a43",
       "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748a25e7_6f8e2ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-23T13:30:29Z",
+      "side": 1,
+      "message": "Hm, I\u0027d say it\u0027s quite likely that we will refactor the UI for one of the probes further down the line and may decide that e.g. something that was just a boolean field before becomes more complicated in the process / structure of data changes (e.g. list of strings becomes set of strings, or list of strings becomes map of string to int, etc.). \n\nI agree that we could support backwards-compatibility in the deserializer -- then the question becomes -- for how long? What do we do after the second refactoring of a probe?",
+      "parentUuid": "60b18d13_314e7208",
+      "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
