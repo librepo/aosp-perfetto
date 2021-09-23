@@ -498,6 +498,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04908d7a_0df358df",
+        "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-09-23T14:49:02Z",
+      "side": 1,
+      "message": "It\u0027s not SQLite which does the filtering but the table code in trace processor.",
+      "parentUuid": "636f77e8_a4e6b85b",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 9
+      },
+      "revId": "6e0fa96e44f95090c11553a5b5c334279cf288f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "142b0b0c_13616b22",
         "filename": "src/trace_processor/importers/proto/flamegraph_construction_algorithms.cc",
         "patchSetId": 7
