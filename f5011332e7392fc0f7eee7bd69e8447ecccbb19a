@@ -16,6 +16,24 @@
       "message": "Woo, didn\u0027t see that other patch land, great! 😊\n\nI was just checking how smoothly the \"Saved configs\" UI works... I wonder if we should improve the feedback of pressing the \"load\" button before we enable it by default? Right now it\u0027s hard to tell if it does anything at all.\n\nI could imagine a simple ripple on button press, or something more advanced where we highlight the loaded config for some time, or similar.\n\nAnother (additional?) option: Populate the currently loaded config\u0027s name into the \"Title for config\" field. That would serve two purposes: (a) feedback that the config was loaded. (b) make it easier to update the saved config after editing it (by overriding the old saved config)\n\n(b) would also require us to make a change to the way the save button works though -- right now, if I save a config named \"test\" twice, I see two entries for \"test\", rather than the second save overriding the old \"test\" config.\n\nAnyway, this is what I noticed usability-wise. I\u0027d say (b) is probably not a launch blocker, but maybe the loading feedback is. Not sure if Hector has different opinions.\n\nAnother question: Do we already show a message to the user when the config couldn\u0027t be fully loaded because the data types changed, or similar? (Something like \"Older-version config loaded partially -- verify and save config again to update it\")",
       "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b18d13_314e7208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-23T12:50:49Z",
+      "side": 1,
+      "message": "I\u0027ll file bugs for load button feedback and duplicated names (disallowing duplicate names is probably a good idea anyway) and will send separate CLs.\n\nThe current version of code does not have a way to preserve the list of parsing errors, mostly due to the fact that I have not been able to figure out how to make it work without tons of boilerplate. I took another stab at it today and now I have an idea how to get a reasonable implementation.\n\nHowever, I\u0027m not sure whether doing this is right idea. Let me copy the comment I\u0027ve left on last CL about that:\n\n\u003e The scenarios where a key stored in local storage is not recognized in the new code are:\n\u003e 1. The corresponding knob in the UI has been removed, and therefore user would not be able to do anything about it anyway\n\u003e 2. The key was renamed during refactoring: this can be accomodated by changing the deserialization function to consider the old name as well (or we can just add a comment to the type \"do not rename these keys without a really good reason\" and avoid the problem completely)\n\nThough since this is a point that have been raised two times already I\u0027m open to writing a doc and have a discussion about it.",
+      "parentUuid": "ed02f9c2_b1841a43",
+      "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
