@@ -39,6 +39,30 @@
       },
       "revId": "300e4383bdc1207ced1b357e1c16f62e78a954c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df062321_e2685394",
+        "filename": "src/trace_processor/dynamic/experimental_flamegraph_generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-23T16:37:53Z",
+      "side": 1,
+      "message": "Thank you. In this particular method `ComputeTable` I can remove `ExperimentalFlamegraphGenerator::`, because it is defined in the header file. But I can not from the other methods.",
+      "parentUuid": "c293c80c_c2d2cd97",
+      "range": {
+        "startLine": 310,
+        "startChar": 6,
+        "endLine": 310,
+        "endChar": 37
+      },
+      "revId": "300e4383bdc1207ced1b357e1c16f62e78a954c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
