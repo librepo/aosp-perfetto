@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5f21cb_71b2bd36",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-23T12:57:25Z",
+      "side": 1,
+      "message": "do we expect this to be ever undefined?\nWould be nice if track and trackState weren\u0027t possibly undefined as it requires adding extra checks everywhere.",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 20
+      },
+      "revId": "ecb93b4a2f220b7079a4b2cc2fa700a79ef26cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57731430_aceade49",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-23T12:57:25Z",
+      "side": 1,
+      "message": "minor nit, in general I prefer early returns than nesting.\nBut also not a big deal, so not worth changing this if you have other CLs stashed on top.\nUp to you really.",
+      "range": {
+        "startLine": 289,
+        "startChar": 3,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "revId": "ecb93b4a2f220b7079a4b2cc2fa700a79ef26cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
