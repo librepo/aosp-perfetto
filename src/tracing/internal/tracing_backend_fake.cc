@@ -36,12 +36,18 @@ class UnsupportedProducerEndpoint : public ProducerEndpoint {
     // to connect successfully, but never start any sessions.
     auto weak_ptr = weak_ptr_factory_.GetWeakPtr();
     task_runner_->PostTask([weak_ptr] {
-      if (weak_ptr)
+      if (weak_ptr && weak_ptr->connected_)
         weak_ptr->producer_->OnConnect();
     });
   }
-  ~UnsupportedProducerEndpoint() override { producer_->OnDisconnect(); }
+  ~UnsupportedProducerEndpoint() override { Disconnect(); }
 
+  void Disconnect() override {
+    if (!connected_)
+      return;
+    connected_ = false;
+    producer_->OnDisconnect();
+  }
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string& /*name*/) override {}
 
@@ -51,7 +57,8 @@ class UnsupportedProducerEndpoint : public ProducerEndpoint {
 
   void CommitData(const CommitDataRequest&,
                   CommitDataCallback callback = {}) override {
-    callback();
+    if (connected_)
+      callback();
   }
 
   SharedMemory* shared_memory() const override { return nullptr; }
@@ -71,11 +78,15 @@ class UnsupportedProducerEndpoint : public ProducerEndpoint {
   void NotifyDataSourceStopped(DataSourceInstanceID) override {}
   void ActivateTriggers(const std::vector<std::string>&) override {}
 
-  void Sync(std::function<void()> callback) override { callback(); }
+  void Sync(std::function<void()> callback) override {
+    if (connected_)
+      callback();
+  }
 
  private:
   Producer* const producer_;
   base::TaskRunner* const task_runner_;
+  bool connected_ = true;
   base::WeakPtrFactory<UnsupportedProducerEndpoint> weak_ptr_factory_{
       this};  // Keep last.
 };
