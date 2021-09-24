@@ -247,7 +247,7 @@ class MockDataSource2 : public perfetto::DataSource<MockDataSource2> {
 class MockTracingMuxer : public perfetto::internal::TracingMuxer {
  public:
   struct DataSource {
-    const perfetto::DataSourceDescriptor dsd;
+    perfetto::DataSourceDescriptor dsd;
     perfetto::internal::DataSourceStaticState* static_state;
   };
 
@@ -262,6 +262,17 @@ class MockTracingMuxer : public perfetto::internal::TracingMuxer {
       perfetto::internal::DataSourceStaticState* static_state) override {
     data_sources.emplace_back(DataSource{dsd, static_state});
     return true;
+  }
+
+  void UpdateDataSourceDescriptor(
+      const perfetto::DataSourceDescriptor& dsd,
+      const perfetto::internal::DataSourceStaticState* static_state) override {
+    for (auto& rds : data_sources) {
+      if (rds.static_state == static_state) {
+        rds.dsd = dsd;
+        return;
+      }
+    }
   }
 
   std::unique_ptr<perfetto::TraceWriterBase> CreateTraceWriter(
