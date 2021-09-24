@@ -34,6 +34,8 @@
 #include "perfetto/tracing/internal/system_tracing_backend.h"
 #include "perfetto/tracing/tracing_policy.h"
 
+#include "protos/perfetto/config/trace_config.gen.h"
+
 namespace perfetto {
 
 namespace internal {
@@ -42,7 +44,8 @@ class TracingMuxerImpl;
 
 class TracingBackend;
 class Platform;
-class TracingSession;  // Declared below.
+class StartupTracingSession;  // Declared below.
+class TracingSession;         // Declared below.
 
 struct TracingError {
   enum ErrorCode : uint32_t {
@@ -176,6 +179,55 @@ class PERFETTO_EXPORT Tracing {
   // kInProcess mode. For the system mode use the 'bin/perfetto' cmdline client.
   static std::unique_ptr<TracingSession> NewTrace(
       BackendType = kUnspecifiedBackend);
+
+  // Start a new startup tracing session in the current process. Startup tracing
+  // can be used in anticipation of a session that will be started by the
+  // specified backend in the near future. The data source configs in the
+  // supplied TraceConfig have to (mostly) match those in the config that will
+  // later be provided by the backend.
+  //
+  // Note that startup tracing requires that either:
+  //  (a) the service backend already has an SMB set up, or
+  //  (b) the service backend to support producer-provided SMBs if the backend
+  //      is not yet connected or no SMB has been set up yet. If necessary, the
+  //      client library will briefly disconnect and reconnect the backend to
+  //      supply an SMB to the backend. If the service does not accept the SMB,
+  //      startup tracing will be aborted, but the service may still start the
+  //      corresponding tracing session later.
+  //
+  // Startup tracing is NOT supported with the in-process backend. For this
+  // backend, you can just start a regular tracing session and block until it is
+  // set up instead.
+  //
+  // The client library will start the data sources instances specified in the
+  // config with a placeholder target buffer. Once the backend starts a matching
+  // tracing session, the session will resume as normal. If no matching session
+  // is started after a timeout (or the backend doesn't accept the
+  // producer-provided SMB), the startup tracing session will be aborted
+  // and the data source instances stopped.
+  //
+  // TODO(eseckler): Describe how config matching works.
+  struct SetupStartupTracingArgs {
+    TraceConfig config;
+    BackendType backend = kUnspecifiedBackend;
+    uint32_t timeout_ms = 10000;
+
+    // If set, this callback is executed (on an internal Perfetto thread) when
+    // startup tracing was set up.
+    std::function<void(int /*num_data_sources_started*/)> on_setup;
+
+    // If set, this callback is executed (on an internal Perfetto thread) if any
+    // data sources were aborted, e.g. due to exceeding the timeout or as a
+    // response to Abort().
+    std::function<void()> on_aborted;
+
+    // If set, this callback is executed (on an internal Perfetto thread) after
+    // all data sources were adopted by a tracing session initiated by the
+    // backend.
+    std::function<void()> on_adopted;
+  };
+  static std::unique_ptr<StartupTracingSession> SetupStartupTracing(
+      const SetupStartupTracingArgs&);
 
  private:
   static void InitializeInternal(const TracingInitArgs&);
@@ -346,6 +398,18 @@ class PERFETTO_EXPORT TracingSession {
 
   // Synchronous version of QueryServiceState() for convenience.
   QueryServiceStateCallbackArgs QueryServiceStateBlocking();
+};
+
+class PERFETTO_EXPORT StartupTracingSession {
+ public:
+  // Note that destroying the StartupTracingSession object will not abort the
+  // startup session automatically. Call Abort() explicitly to do so.
+  virtual ~StartupTracingSession();
+
+  // Abort any active but still unbound data source instances that belong to
+  // this startup tracing session. Does not affect data source instances that
+  // were already bound to a service-controlled session.
+  virtual void Abort() = 0;
 };
 
 }  // namespace perfetto
