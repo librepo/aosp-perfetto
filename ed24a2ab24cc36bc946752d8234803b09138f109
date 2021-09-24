@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d5972ad_c44e1bfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Added a test for producer-provided SMB via reconnect.",
+      "parentUuid": "569b1b4e_db83853a",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "484d74d5_a0bd0039",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -111,6 +135,30 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "Can we use the latter to derive the former flag? (perhaps as an optional\u003c\u003e)",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66ab181_129f07f6",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d3a1ef_547c5311",
       "range": {
         "startLine": 84,
         "startChar": 1,
@@ -192,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c85f7b7_d6f16f9c",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Done - disconnect \u0026 reconnect it is. Also removed support for startup tracing with the in-process backend as discussed (the embedder can just StartBlocking() for such sessions instead).",
+      "parentUuid": "7b79ebb0_5b269774",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "688c70b1_88bada90",
@@ -205,6 +277,30 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "One alternative I guess could be:\n\n  struct StartupTracingArgs {\n    TraceConfig trace_config;\n    BackendType backend \u003d kUnspecifiedBackend;\n    std::function\u003cvoid()\u003e on_aborted;\n    std::function\u003cvoid()\u003e on_adopted;\n  }\n  \n  struct StartupTracingSession {\n    std::function\u003cvoid()\u003e abort;\n  }\n\n  bool SetupStartupTracing(const StartupTracingArgs\u0026 args,\n                           StartupTracingSession\u0026 result);\n                           \n                           \nThen again, dunno if we\u0027ll want to ever extend this too much.",
+      "range": {
+        "startLine": 219,
+        "startChar": 36,
+        "endLine": 219,
+        "endChar": 50
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc318a4_95fcb122",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688c70b1_88bada90",
       "range": {
         "startLine": 219,
         "startChar": 36,
@@ -311,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70bb3ad2_11848ab5",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Still to-do 😊",
+      "parentUuid": "4b016258_269b00e7",
+      "range": {
+        "startLine": 863,
+        "startChar": 5,
+        "endLine": 863,
+        "endChar": 10
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8db6e88d_e302f281",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 3
@@ -322,6 +442,30 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "I think we need to break here to avoid setting up more than one data source per call to SetupDataSource().",
+      "range": {
+        "startLine": 930,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 24
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ed590f_26cd850d",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db6e88d_e302f281",
       "range": {
         "startLine": 930,
         "startChar": 0,
@@ -345,6 +489,30 @@
       "writtenOn": "2021-07-23T14:24:04Z",
       "side": 1,
       "message": "Maybe not? But startup_tracing_active should become atomic at least.",
+      "range": {
+        "startLine": 1645,
+        "startChar": 22,
+        "endLine": 1645,
+        "endChar": 35
+      },
+      "revId": "ed24a2ab24cc36bc946752d8234803b09138f109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de000646_70507034",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Done. Also discovered that we were racing with a new service being created concurrently, so checking the backend id atomically as well now.",
+      "parentUuid": "c37b5484_43face47",
       "range": {
         "startLine": 1645,
         "startChar": 22,

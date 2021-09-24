@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28d829a_480f65b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-24T16:50:30Z",
+      "side": 1,
+      "message": "Sami, dunno if you\u0027re still available for this review or not 😄\n\nFigured you might want to see the API changes at least -- more testing still to come (let\u0027s see how many bugs remain, this was a pretty spotty implementation effort...) :P\n\nAlso beware, there\u0027s a lot of cleanup left to do 😊",
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
