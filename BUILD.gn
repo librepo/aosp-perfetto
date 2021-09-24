@@ -34,7 +34,7 @@ if (enable_perfetto_platform_services) {
   all_targets += [
     "src/perfetto_cmd:perfetto",
     "src/perfetto_cmd:trigger_perfetto",
-    "src/traced/service:traced",
+    "src/traced/service:perfetto_traced",
   ]
   if (enable_perfetto_traced_probes) {
     all_targets += [ "src/traced/probes:traced_probes" ]

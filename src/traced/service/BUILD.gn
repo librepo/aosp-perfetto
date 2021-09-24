@@ -17,7 +17,7 @@ import("../../../gn/test.gni")
 # The unprivileged trace daemon that listens for Producer and Consumer
 # connections, handles the coordination of the tracing sessions and owns the
 # log buffers.
-executable("traced") {
+executable("perfetto_traced") {
   deps = [
     # Both traced and traced_probes depend on "libprefetto" instead of directly
     # on lib. This is to reduce binary size on android builds. All the code is

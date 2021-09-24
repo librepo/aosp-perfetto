@@ -19,7 +19,7 @@ executable("stress_test") {
   sources = [ "stress_test.cc" ]
   data_deps = [
     "../../src/perfetto_cmd:perfetto",
-    "../../src/traced/service:traced",
+    "../../src/traced/service:perfetto_traced",
   ]
   deps = [
     ":stress_producer",
