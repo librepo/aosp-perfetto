@@ -24,6 +24,7 @@ namespace perfetto {
 
 class FakeProducerEndpoint : public TracingService::ProducerEndpoint {
  public:
+  void Disconnect() override {}
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string&) override {}
   void RegisterTraceWriter(uint32_t, uint32_t) override {}
