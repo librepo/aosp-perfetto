@@ -34,6 +34,7 @@ using ::testing::Property;
 
 class MockProducerEndpoint : public TracingService::ProducerEndpoint {
  public:
+  MOCK_METHOD0(Disconnect, void());
   MOCK_METHOD1(UnregisterDataSource, void(const std::string&));
   MOCK_METHOD1(NotifyFlushComplete, void(FlushRequestID));
   MOCK_METHOD1(NotifyDataSourceStarted, void(DataSourceInstanceID));

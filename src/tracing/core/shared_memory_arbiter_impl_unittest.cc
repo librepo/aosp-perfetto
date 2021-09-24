@@ -41,6 +41,7 @@ using testing::Mock;
 
 class MockProducerEndpoint : public TracingService::ProducerEndpoint {
  public:
+  void Disconnect() override {}
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string&) override {}
   void NotifyFlushComplete(FlushRequestID) override {}
