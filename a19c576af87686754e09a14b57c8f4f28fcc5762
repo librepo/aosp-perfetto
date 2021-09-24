@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c54c232_b5dbe844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "I\u0027m a bit stuck on a somewhat terrifying test failure that occurs only on non-debug builds with this seemingly unrelated change. Would be much appreciated if one of you could try to repro this failure which indicates memory corruption.\n\nperfetto_unittests --gtest_filter\u003dTracingIntegrationTest.WithIPCTransport\n\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from TracingIntegrationTest\n[ RUN      ] TracingIntegrationTest.WithIPCTransport\nmalloc(): invalid size (unsorted)\nAborted\n",
+      "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

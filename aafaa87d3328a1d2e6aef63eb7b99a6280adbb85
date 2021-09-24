@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0403a0_db71807c",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "5587edbc_701d4204",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 32
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f851c3a9_7e32a6b6",
@@ -201,6 +225,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ec6e98_5849616e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5f5d6f_74c38131",
+      "range": {
+        "startLine": 2457,
+        "startChar": 6,
+        "endLine": 2457,
+        "endChar": 12
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa96e6e_bce75601",
@@ -214,6 +262,30 @@
       "writtenOn": "2021-09-22T07:37:46Z",
       "side": 1,
       "message": "I think this should be the other way around: if we haven\u0027t registered the data source yet, we should do that regardless of whether the descriptor was updated or not (and it\u0027s not necessary to update it again after that).",
+      "range": {
+        "startLine": 1194,
+        "startChar": 36,
+        "endLine": 1194,
+        "endChar": 54
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af2c996_fff2afdd",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1194,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa96e6e_bce75601",
       "range": {
         "startLine": 1194,
         "startChar": 36,
@@ -247,6 +319,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11de5828_b3d6585f",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "7d0a5d62_302f1e13",
+      "range": {
+        "startLine": 359,
+        "startChar": 9,
+        "endLine": 359,
+        "endChar": 30
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52d9924e_57e1220a",
@@ -260,6 +356,30 @@
       "writtenOn": "2021-09-22T08:20:48Z",
       "side": 1,
       "message": "Is this always the reason? Seems like there are other states in which the service might reject the response, e.g. if no matching data source was found maybe?\n\nAlternative is to just do what UnregisterDataSource() does, i.e. ignore the response for now.",
+      "range": {
+        "startLine": 380,
+        "startChar": 52,
+        "endLine": 380,
+        "endChar": 68
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b774314d_e853531f",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "52d9924e_57e1220a",
       "range": {
         "startLine": 380,
         "startChar": 52,
@@ -305,6 +425,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39772db_91921662",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "13dec2d3_7b3c27e0",
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11bb779c_cef73c49",
@@ -318,6 +456,30 @@
       "writtenOn": "2021-09-22T07:37:46Z",
       "side": 1,
       "message": "nit: CreateDataSourceDescriptor",
+      "range": {
+        "startLine": 37,
+        "startChar": 28,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "aafaa87d3328a1d2e6aef63eb7b99a6280adbb85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d218d2_ed8b1030",
+        "filename": "src/tracing/test/mock_producer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-24T23:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bb779c_cef73c49",
       "range": {
         "startLine": 37,
         "startChar": 28,
