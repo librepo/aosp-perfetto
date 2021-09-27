@@ -52,6 +52,24 @@
       "parentUuid": "dc83c014_1ac01023",
       "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c25247ed_960d8e5e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-27T13:44:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50e2a976_8e7cd966",
+      "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
