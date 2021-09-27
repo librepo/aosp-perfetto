@@ -34,6 +34,24 @@
       "parentUuid": "3cc2c40a_f21245aa",
       "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e2a976_8e7cd966",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T13:36:50Z",
+      "side": 1,
+      "message": "long term it seems like it would be better to look at the resulting (protobuf) config then show this message if we don\u0027t have at least data source. Otherwise it seems inevitably that this will continue to get out of sync as we add more things to the record page. For now this is fine however.",
+      "parentUuid": "dc83c014_1ac01023",
+      "revId": "b3b9b465729dd7d7b104de9333464662d0b6eaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
