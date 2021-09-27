@@ -38,7 +38,6 @@ import {
   publishThreads
 } from '../frontend/publish';
 import {Router} from '../frontend/router';
-
 import {
   CounterAggregationController
 } from './aggregation/counter_aggregation_controller';
@@ -48,6 +47,9 @@ import {
 import {
   CpuByProcessAggregationController
 } from './aggregation/cpu_by_process_aggregation_controller';
+import {
+  FlamegraphAggregationController
+} from './aggregation/flamegraph_aggregation_controller';
 import {
   SliceAggregationController
 } from './aggregation/slice_aggregation_controller';
@@ -59,10 +61,6 @@ import {
   CpuProfileController,
   CpuProfileControllerArgs
 } from './cpu_profile_controller';
-import {
-  FlamegraphController,
-  FlamegraphControllerArgs
-} from './flamegraph_controller';
 import {
   FlowEventsController,
   FlowEventsControllerArgs
@@ -193,9 +191,10 @@ export class TraceController extends Controller<States> {
         childControllers.push(
             Child('cpuProfile', CpuProfileController, cpuProfileArgs));
 
-        const flamegraphArgs: FlamegraphControllerArgs = {engine};
-        childControllers.push(
-            Child('flamegraph', FlamegraphController, flamegraphArgs));
+        childControllers.push(Child(
+            'flamegraph',
+            FlamegraphAggregationController,
+            {engine, kind: 'flamegraph'}));
         childControllers.push(Child(
             'cpu_aggregation',
             CpuAggregationController,

@@ -19,9 +19,9 @@ import {toNs} from '../../common/time';
 import {Config, COUNTER_TRACK_KIND} from '../../tracks/counter/common';
 import {globals} from '../globals';
 
-import {AggregationController} from './aggregation_controller';
+import {TableAggregationController} from './table_aggregation_controller';
 
-export class CounterAggregationController extends AggregationController {
+export class CounterAggregationController extends TableAggregationController {
   async createAggregateView(engine: Engine, area: Area) {
     await engine.query(`drop view if exists ${this.kind};`);
 
