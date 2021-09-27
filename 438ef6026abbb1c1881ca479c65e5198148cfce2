@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "574e0a3b_374283d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-27T17:42:53Z",
+      "side": 1,
+      "message": "drive-by LGTM, I found this CL while looking for something else.\n\nOver time I did move various #include \u003cWindows.h\u003e out-of-line because I noticed windows.h tends to create problems.\nI forgot about these two but what you are doing here makes perfect sense.\n\nIf the declaration is somewhat problematic the other thing I did in other cases was creating a wrapper out-of-line function in perfetto headers and including windows.h only in the .cc file that implements it (like https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/file_utils.h;l\u003d68?q\u003df:perfetto%20closefile)\n\nBut OTOH these two API have been existing since forever and I think it\u0027s unlikely their signature will change ever",
+      "revId": "438ef6026abbb1c1881ca479c65e5198148cfce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
