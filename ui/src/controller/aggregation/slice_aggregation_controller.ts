@@ -31,7 +31,7 @@ import {
 } from '../../tracks/chrome_slices/common';
 import {globals} from '../globals';
 
-import {AggregationController} from './aggregation_controller';
+import {TableAggregationController} from './table_aggregation_controller';
 
 function addPivotTableOnAreaSelection(
     selectedTrackIds: number[], startSec: number, endSec: number) {
@@ -57,7 +57,7 @@ function addPivotTableOnAreaSelection(
       {pivotTableId: SLICE_AGGREGATION_PIVOT_TABLE_ID, action: 'QUERY'}));
 }
 
-export class SliceAggregationController extends AggregationController {
+export class SliceAggregationController extends TableAggregationController {
   async createAggregateView(engine: Engine, area: Area) {
     await engine.query(`drop view if exists ${this.kind};`);
 
