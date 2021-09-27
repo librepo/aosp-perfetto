@@ -43,6 +43,48 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1cf0ad20_01f653a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1154d686_6ac53448",
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d401b28_fba946c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c26f4fdf_7c004e7d",
+      "range": {
+        "startLine": 9,
+        "startChar": 78,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "59f37777_21b9c69d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df45efa3_570dd7fe",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "It\u0027s not needed. Thanks.",
+      "parentUuid": "2d985654_c45a2c7c",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbd6e778_e418b6d0",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-09-27T10:13:40Z",
       "side": 1,
       "message": "what needed to be ignored?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe34cec_bcc8636c",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "The method arguments are not used. I\u0027ll modify the comment.",
+      "parentUuid": "cbd6e778_e418b6d0",
       "range": {
         "startLine": 161,
         "startChar": 0,
@@ -121,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8088f55a_ff0f86d4",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c03f6c0_343e50d6",
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0c34de4_f9605d1a",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-09-27T10:13:40Z",
       "side": 1,
       "message": "nit: 2021 unless this is a file rename",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92c4626_5f755baf",
+        "filename": "ui/src/controller/aggregation/table_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0c34de4_f9605d1a",
       "range": {
         "startLine": 1,
         "startChar": 17,
