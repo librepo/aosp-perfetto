@@ -16,6 +16,363 @@
       "message": "Sami, dunno if you\u0027re still available for this review or not 😄\n\nFigured you might want to see the API changes at least -- more testing still to come (let\u0027s see how many bugs remain, this was a pretty spotty implementation effort...) :P\n\nAlso beware, there\u0027s a lot of cleanup left to do 😊",
       "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d27f62_719d115e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "\u003e Sami, dunno if you\u0027re still available for this review or not 😄\n\nGladly!\n \n\u003e Figured you might want to see the API changes at least -- more testing still to come (let\u0027s see how many bugs remain, this was a pretty spotty implementation effort...) :P\n\u003e \n\u003e Also beware, there\u0027s a lot of cleanup left to do 😊\n\nNo problem. I may have commented on some of the parts you\u0027re going to change, so feel free to ignore :)",
+      "parentUuid": "f28d829a_480f65b9",
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b1fe93_ce85ea20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "API looks pretty good I think? I left a comment about the blocking behavior -- maybe this should always be blocking, or at least have a blocking variant?",
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fc1856_44695eca",
+        "filename": "include/perfetto/tracing/internal/data_source_internal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "nit: Add a blank line above.",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 4
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919092d2_09097216",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Is this the value we use for Chrome? Would something closer to 30s be safer for long tail startups?",
+      "range": {
+        "startLine": 213,
+        "startChar": 26,
+        "endLine": 213,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98b00cc_26f77288",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Should we wrap this in a struct? Even if we don\u0027t add more parameters any time soon, it seems more readable that way.",
+      "range": {
+        "startLine": 217,
+        "startChar": 23,
+        "endLine": 217,
+        "endChar": 55
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c162e2d_73a5d680",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Should we add a comment reminder about what to do if these checks fail? (e.g., enable the kDrop policy in the trace config)",
+      "range": {
+        "startLine": 835,
+        "startChar": 4,
+        "endLine": 835,
+        "endChar": 18
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df47010a_c62c9e41",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "nit: was_ever_unbound_? I kept reading this as the initially-version :) Alternatively was_always_fully_bound_ if you want to avoid the negation.",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310fb558_ddf43ebc",
+        "filename": "src/tracing/internal/tracing_backend_fake.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Since you\u0027re here :) Should we remove the default args from the overrides here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 46,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14749f9b_a7d85c86",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "This could use a comment -- why do we need to skip shutting these services down? (Should TryShutdown() handle this instead?)",
+      "range": {
+        "startLine": 265,
+        "startChar": 19,
+        "endLine": 265,
+        "endChar": 32
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35daab80_f9baad0a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Can this ever end up not being found?",
+      "range": {
+        "startLine": 1088,
+        "startChar": 8,
+        "endLine": 1088,
+        "endChar": 18
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc20cb47_8dce5ef7",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Is it safe to hang on to `ds` between posted tasks?",
+      "range": {
+        "startLine": 1175,
+        "startChar": 47,
+        "endLine": 1175,
+        "endChar": 49
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77631bd_dda0622c",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "nit: missing \" \"",
+      "range": {
+        "startLine": 1244,
+        "startChar": 71,
+        "endLine": 1244,
+        "endChar": 72
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2717793_6ea9fab0",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1941,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "std::move()",
+      "range": {
+        "startLine": 1941,
+        "startChar": 27,
+        "endLine": 1941,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3389e7_1fb9e92a",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Also bail out if we\u0027re already aborting?",
+      "range": {
+        "startLine": 2011,
+        "startChar": 6,
+        "endLine": 2011,
+        "endChar": 12
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df42c53_ff1abc32",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "nit: is_producer_provided_smb_ or something to make this more flag-like (or combine into a tri-state enum with the other flag)",
+      "range": {
+        "startLine": 203,
+        "startChar": 9,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cfbeae_a0d05350",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4126,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-27T18:00:54Z",
+      "side": 1,
+      "message": "Should we add a blocking version of SetupStartupTracing (or a blocking flag) for this? Alternatively, maybe it should always be blocking?",
+      "range": {
+        "startLine": 4125,
+        "startChar": 23,
+        "endLine": 4126,
+        "endChar": 26
+      },
+      "revId": "10656b3d4d377ec9a748d6e6b3516c9e8ad7c577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
