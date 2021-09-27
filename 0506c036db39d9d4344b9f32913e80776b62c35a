@@ -33,6 +33,24 @@
       "message": "Is this method called anywhere?",
       "revId": "0506c036db39d9d4344b9f32913e80776b62c35a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce71d75_d6719ec4",
+        "filename": "ui/src/frontend/checkerboard.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T11:45:55Z",
+      "side": 1,
+      "message": "no that was a left over, thanks!",
+      "parentUuid": "55128978_1ed129ed",
+      "revId": "0506c036db39d9d4344b9f32913e80776b62c35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
