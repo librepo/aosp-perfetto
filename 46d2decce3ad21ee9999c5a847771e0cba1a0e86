@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26f4fdf_7c004e7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "nit: missing white space",
+      "range": {
+        "startLine": 9,
+        "startChar": 78,
+        "endLine": 9,
+        "endChar": 79
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1154d686_6ac53448",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "nit: wrap commit message to \u003c\u003d72 chars",
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "59f37777_21b9c69d",
@@ -14,6 +54,92 @@
       "writtenOn": "2021-09-27T09:55:54Z",
       "side": 1,
       "message": "Please take a look.",
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d985654_c45a2c7c",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "nit: is this still needed?",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd6e778_e418b6d0",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "what needed to be ignored?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 15
+      },
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c03f6c0_343e50d6",
+        "filename": "ui/src/controller/aggregation/flamegraph_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "Generally it\u0027s nice to make methods that return Promises async (although there are exceptions)",
+      "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c34de4_f9605d1a",
+        "filename": "ui/src/controller/aggregation/table_aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-27T10:13:40Z",
+      "side": 1,
+      "message": "nit: 2021 unless this is a file rename",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
       "revId": "46d2decce3ad21ee9999c5a847771e0cba1a0e86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
