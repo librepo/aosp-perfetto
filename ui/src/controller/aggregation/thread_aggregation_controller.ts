@@ -24,9 +24,9 @@ import {
 } from '../../tracks/thread_state/common';
 import {globals} from '../globals';
 
-import {AggregationController} from './aggregation_controller';
+import {TableAggregationController} from './table_aggregation_controller';
 
-export class ThreadAggregationController extends AggregationController {
+export class ThreadAggregationController extends TableAggregationController {
   private utids?: number[];
 
   setThreadStateUtids(tracks: string[]) {

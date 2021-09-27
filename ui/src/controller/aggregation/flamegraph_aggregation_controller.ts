@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Engine} from '../common/engine';
+import {AggregateData} from 'src/common/aggregation_data';
+import {Engine} from '../../common/engine';
 import {
   ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
   DEFAULT_VIEWING_OPTION,
@@ -23,19 +24,19 @@ import {
   OBJECTS_ALLOCATED_NOT_FREED_KEY,
   PERF_SAMPLES_KEY,
   SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY
-} from '../common/flamegraph_util';
-import {NUM, STR} from '../common/query_result';
-import {CallsiteInfo, FlamegraphState} from '../common/state';
-import {fromNs} from '../common/time';
-import {FlamegraphDetails} from '../frontend/globals';
-import {publishFlamegraphDetails} from '../frontend/publish';
+} from '../../common/flamegraph_util';
+import {NUM, STR} from '../../common/query_result';
+import {Area, CallsiteInfo, FlamegraphState} from '../../common/state';
+import {fromNs} from '../../common/time';
+import {FlamegraphDetails} from '../../frontend/globals';
+import {publishFlamegraphDetails} from '../../frontend/publish';
 
-import {Controller} from './controller';
-import {globals} from './globals';
+import {globals} from '../globals';
+import {
+  AggregationController,
+  AggregationControllerArgs
+} from './aggregation_controller';
 
-export interface FlamegraphControllerArgs {
-  engine: Engine;
-}
 const MIN_PIXEL_DISPLAYED = 1;
 
 class TablesCache {
@@ -72,109 +73,100 @@ class TablesCache {
   }
 }
 
-export class FlamegraphController extends Controller<'main'> {
+export class FlamegraphAggregationController extends AggregationController {
   private flamegraphDatasets: Map<string, CallsiteInfo[]> = new Map();
   private lastSelectedFlamegraphState?: FlamegraphState;
-  private requestingData = false;
-  private queuedRequest = false;
   private flamegraphDetails: FlamegraphDetails = {};
   private cache: TablesCache;
 
-  constructor(private args: FlamegraphControllerArgs) {
-    super('main');
+  constructor(protected args: AggregationControllerArgs) {
+    super(args);
     this.cache = new TablesCache(args.engine, 'grouped_callsites');
   }
 
   run() {
     const selection = globals.state.currentFlamegraphState;
 
-    if (!selection) return;
+    if (!selection || !this.shouldRequestData(selection)) return;
 
-    if (this.shouldRequestData(selection)) {
-      if (this.requestingData) {
-        this.queuedRequest = true;
-      } else {
-        this.requestingData = true;
-        const selectedFlamegraphState: FlamegraphState =
-            this.copyFlamegraphState(selection);
-
-        this.getFlamegraphMetadata(
-                selection.type,
-                selectedFlamegraphState.ts,
-                selectedFlamegraphState.upid)
-            .then(result => {
-              if (result !== undefined) {
-                Object.assign(this.flamegraphDetails, result);
-              }
-
-              // TODO(hjd): Clean this up.
-              if (this.lastSelectedFlamegraphState &&
-                  this.lastSelectedFlamegraphState.focusRegex !==
-                      selection.focusRegex) {
-                this.flamegraphDatasets.clear();
-              }
-
-              this.lastSelectedFlamegraphState =
-                  this.copyFlamegraphState(selection);
-
-              const expandedId = selectedFlamegraphState.expandedCallsite ?
-                  selectedFlamegraphState.expandedCallsite.id :
-                  -1;
-              const rootSize =
-                  selectedFlamegraphState.expandedCallsite === undefined ?
-                  undefined :
-                  selectedFlamegraphState.expandedCallsite.totalSize;
-
-              const key = `${selectedFlamegraphState.upid};${
-                  selectedFlamegraphState.ts}`;
-
-              this.getFlamegraphData(
-                      key,
-                      selectedFlamegraphState.viewingOption ?
-                          selectedFlamegraphState.viewingOption :
-                          DEFAULT_VIEWING_OPTION,
-                      selection.ts,
-                      selectedFlamegraphState.upid,
-                      selectedFlamegraphState.type,
-                      selectedFlamegraphState.focusRegex)
-                  .then(flamegraphData => {
-                    if (flamegraphData !== undefined && selection &&
-                        selection.kind === selectedFlamegraphState.kind &&
-                        selection.id === selectedFlamegraphState.id &&
-                        selection.ts === selectedFlamegraphState.ts) {
-                      const expandedFlamegraphData =
-                          expandCallsites(flamegraphData, expandedId);
-                      this.prepareAndMergeCallsites(
-                          expandedFlamegraphData,
-                          this.lastSelectedFlamegraphState!.viewingOption,
-                          rootSize,
-                          this.lastSelectedFlamegraphState!.expandedCallsite);
-                    }
-                  })
-                  .finally(() => {
-                    this.requestingData = false;
-                    if (this.queuedRequest) {
-                      this.queuedRequest = false;
-                      this.run();
-                    }
-                  });
-            });
-      }
+    if (this.requestingData) {
+      this.queuedRequest = true;
+      return;
     }
+    this.requestingData = true;
+    const selectedFlamegraphState = {...selection};
+
+    this.getFlamegraphMetadata(
+            selection.type,
+            selectedFlamegraphState.ts,
+            selectedFlamegraphState.upid)
+        .then(result => {
+          if (result !== undefined) {
+            Object.assign(this.flamegraphDetails, result);
+          }
+
+          // TODO(hjd): Clean this up.
+          if (this.lastSelectedFlamegraphState &&
+              this.lastSelectedFlamegraphState.focusRegex !==
+                  selection.focusRegex) {
+            this.flamegraphDatasets.clear();
+          }
+
+          this.lastSelectedFlamegraphState = {...selection};
+
+          const expandedId = selectedFlamegraphState.expandedCallsite ?
+              selectedFlamegraphState.expandedCallsite.id :
+              -1;
+          const rootSize =
+              selectedFlamegraphState.expandedCallsite === undefined ?
+              undefined :
+              selectedFlamegraphState.expandedCallsite.totalSize;
+
+          const key =
+              `${selectedFlamegraphState.upid};${selectedFlamegraphState.ts}`;
+
+          this.getFlamegraphData(
+                  key,
+                  selectedFlamegraphState.viewingOption ?
+                      selectedFlamegraphState.viewingOption :
+                      DEFAULT_VIEWING_OPTION,
+                  selection.ts,
+                  selectedFlamegraphState.upid,
+                  selectedFlamegraphState.type,
+                  selectedFlamegraphState.focusRegex)
+              .then(flamegraphData => {
+                if (flamegraphData !== undefined && selection &&
+                    selection.kind === selectedFlamegraphState.kind &&
+                    selection.id === selectedFlamegraphState.id &&
+                    selection.ts === selectedFlamegraphState.ts) {
+                  const expandedFlamegraphData =
+                      expandCallsites(flamegraphData, expandedId);
+                  this.prepareAndMergeCallsites(
+                      expandedFlamegraphData,
+                      this.lastSelectedFlamegraphState!.viewingOption,
+                      rootSize,
+                      this.lastSelectedFlamegraphState!.expandedCallsite);
+                }
+              })
+              .finally(() => {
+                this.requestingData = false;
+                if (this.queuedRequest) {
+                  this.queuedRequest = false;
+                  this.run();
+                }
+              });
+        });
   }
 
-  private copyFlamegraphState(flamegraphState: FlamegraphState):
-      FlamegraphState {
-    return {
-      kind: flamegraphState.kind,
-      id: flamegraphState.id,
-      upid: flamegraphState.upid,
-      ts: flamegraphState.ts,
-      type: flamegraphState.type,
-      expandedCallsite: flamegraphState.expandedCallsite,
-      viewingOption: flamegraphState.viewingOption,
-      focusRegex: flamegraphState.focusRegex,
-    };
+  //@ts-ignore - arguments to the method are for now unused
+  async getAggregateData(area: Area, areaChanged: boolean):
+      Promise<AggregateData> {
+    // TODO(octaviant) implement this
+    throw new Error('Method not implemented.');
+  }
+
+  getTabName(): string {
+    return 'Flamegraph';
   }
 
   private shouldRequestData(selection: FlamegraphState) {
@@ -197,14 +189,12 @@ export class FlamegraphController extends Controller<'main'> {
       flamegraphData: CallsiteInfo[],
       viewingOption: string|undefined = DEFAULT_VIEWING_OPTION,
       rootSize?: number, expandedCallsite?: CallsiteInfo) {
-    const mergedFlamegraphData = mergeCallsites(
+    this.flamegraphDetails.flamegraph = mergeCallsites(
         flamegraphData, this.getMinSizeDisplayed(flamegraphData, rootSize));
-    this.flamegraphDetails.flamegraph = mergedFlamegraphData;
     this.flamegraphDetails.expandedCallsite = expandedCallsite;
     this.flamegraphDetails.viewingOption = viewingOption;
     publishFlamegraphDetails(this.flamegraphDetails);
   }
-
 
   async getFlamegraphData(
       baseKey: string, viewingOption: string, ts: number, upid: number,
