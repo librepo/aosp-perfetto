@@ -19,9 +19,10 @@ import {toNs} from '../../common/time';
 import {Config, CPU_SLICE_TRACK_KIND} from '../../tracks/cpu_slices/common';
 import {globals} from '../globals';
 
-import {AggregationController} from './aggregation_controller';
+import {TableAggregationController} from './table_aggregation_controller';
 
-export class CpuByProcessAggregationController extends AggregationController {
+export class CpuByProcessAggregationController extends
+    TableAggregationController {
   async createAggregateView(engine: Engine, area: Area) {
     await engine.query(`drop view if exists ${this.kind};`);
 
