@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00da4e8d_48fd38d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T11:56:29Z",
+      "side": 1,
+      "message": "Nit: is it `maxWidth` instead of `minWidth` http://shortn/_akFBbtSBZL ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "fbef1a7b2de2f6bd8d430b9b241fd6e9a54575fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
