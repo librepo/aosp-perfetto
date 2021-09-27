@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13f7d26_76c06532",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-27T09:55:54Z",
+      "side": 0,
+      "message": "This change consists mostly of moving code. There are some exceptions though where I made minor refactorings:\n\n1.The `if statements in `isAreaEqual`.\n2.In `FlamegraphAggregationController.run`, I\u0027ve changed the conditionals to reduce nesting.\n3. I\u0027ve removed `copyFlamegraphState` and replaced it with `{ ... selection }`.\n4.Removed the variable `mergedFlamegraphData`.",
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
