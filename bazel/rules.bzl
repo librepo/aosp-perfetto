@@ -24,6 +24,7 @@ def default_cc_args():
         "deps": PERFETTO_CONFIG.deps.build_config,
         "copts": [
             "-Wno-pragma-system-header-outside-header",
+            "-Wno-frame-larger-than=",
         ],
         "includes": ["include"],
         "linkopts": select({
