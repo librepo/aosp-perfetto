@@ -946,6 +946,7 @@ export const ConfigTitleState = {
 };
 
 function Configurations(cssClass: string) {
+  const canSave = recordConfigStore.canSave(ConfigTitleState.getTitle());
   return m(
       `.record-section${cssClass}`,
       m('header', 'Save and load configurations'),
@@ -956,11 +957,14 @@ function Configurations(cssClass: string) {
             placeholder: 'Title for config',
             oninput() {
               ConfigTitleState.setTitle(this.value);
+              globals.rafScheduler.scheduleFullRedraw();
             }
           }),
           m('button',
             {
               class: 'config-button save',
+              disabled: !canSave,
+              title: canSave ? '' : 'Duplicate name, saving disabled',
               onclick: () => {
                 recordConfigStore.save(
                     globals.state.recordConfig, ConfigTitleState.getTitle());

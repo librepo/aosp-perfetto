@@ -311,7 +311,7 @@
     padding: 7px;
     width: 75px;
 
-    &:hover {
+    &:hover:enabled {
       box-shadow: 0 0 4px 0px #999;
     }
 
@@ -325,7 +325,15 @@
 
     &.save {
       width: 160px;
-      background-color: hsl(197, 50%, 67%);
+
+      &:enabled {
+        background-color: hsl(197, 50%, 67%);
+      }
+
+      &:not(:enabled) {
+        background-color: hsl(0, 0%, 83%);
+        color: hsl(0, 0%, 50%);
+      }
     }
   }
 
