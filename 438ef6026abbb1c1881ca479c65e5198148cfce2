@@ -16,6 +16,24 @@
       "message": "drive-by LGTM, I found this CL while looking for something else.\n\nOver time I did move various #include \u003cWindows.h\u003e out-of-line because I noticed windows.h tends to create problems.\nI forgot about these two but what you are doing here makes perfect sense.\n\nIf the declaration is somewhat problematic the other thing I did in other cases was creating a wrapper out-of-line function in perfetto headers and including windows.h only in the .cc file that implements it (like https://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/ext/base/file_utils.h;l\u003d68?q\u003df:perfetto%20closefile)\n\nBut OTOH these two API have been existing since forever and I think it\u0027s unlikely their signature will change ever",
       "revId": "438ef6026abbb1c1881ca479c65e5198148cfce2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a97b0ed_6eb95149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897755
+      },
+      "writtenOn": "2021-09-28T16:00:58Z",
+      "side": 1,
+      "message": "Thanks for the drive-by review. I thought about the out-of-line solution but I wasn\u0027t sure if the extra indirection would matter so I went for the performance-neutral fix since it was easy enough.\nThe Chromium prerequisite has landed so I\u0027ll try landing this now (assuming that I have commit privileges...)",
+      "parentUuid": "574e0a3b_374283d1",
+      "revId": "438ef6026abbb1c1881ca479c65e5198148cfce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
