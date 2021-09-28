@@ -338,6 +338,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f7211e4_ed361561",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2459,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-28T13:41:11Z",
+      "side": 1,
+      "message": "I think I\u0027m still a bit hazy on the second question here: what\u0027s the use case where we need these updated descriptors and who\u0027s reading them?",
+      "parentUuid": "6ff8391e_c4d1a376",
+      "revId": "4be02ce1188fab5c16fbf928f6140a84a0796b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9665b189_843c6b62",
         "filename": "src/tracing/internal/tracing_muxer_impl.cc",
         "patchSetId": 6
