@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331d24a2_918113eb",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-28T14:24:43Z",
+      "side": 1,
+      "message": "Yup, totally missed that. Fixed now",
+      "parentUuid": "59677ec0_07519466",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "f6dcb55bd62cfa86b021ce584cc25fd0e6f165d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f7c46d4_e0d82d6c",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-09-28T13:49:39Z",
       "side": 1,
       "message": "Do you need to handle removing the name from recordConfigName in if the user deletes a config with that name? here somewhere",
+      "revId": "f6dcb55bd62cfa86b021ce584cc25fd0e6f165d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93b7be5_73e73fae",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-28T14:24:43Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "6f7c46d4_e0d82d6c",
       "revId": "f6dcb55bd62cfa86b021ce584cc25fd0e6f165d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
