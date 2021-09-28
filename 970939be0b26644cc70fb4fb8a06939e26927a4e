@@ -45,6 +45,30 @@
       },
       "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d353b46_6b879c94",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-28T12:27:15Z",
+      "side": 0,
+      "message": "I\u0027ll wrap the logic with a `try{} finally {}`.",
+      "parentUuid": "68dd0f39_ab49344a",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
