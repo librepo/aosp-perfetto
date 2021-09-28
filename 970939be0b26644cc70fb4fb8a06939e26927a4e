@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24208ca0_8cfff886",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-09-28T13:33:58Z",
+      "side": 0,
+      "message": "The change in this file is unrelated to the rest of the change. This field was declared unnecessarily.",
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
