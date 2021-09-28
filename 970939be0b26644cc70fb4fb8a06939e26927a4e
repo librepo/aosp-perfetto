@@ -16,6 +16,24 @@
       "message": "The change in this file is unrelated to the rest of the change. This field was declared unnecessarily.",
       "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1332cb_e0babd06",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T13:42:31Z",
+      "side": 0,
+      "message": "Thanks!",
+      "parentUuid": "24208ca0_8cfff886",
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

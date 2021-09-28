@@ -16,6 +16,29 @@
       "message": "Please take a look.",
       "revId": "5a19edae7becf71d7c9d9a76fbd2a2767b4869d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0109874f_43bf4cdc",
+        "filename": "ui/src/frontend/keyboard_event_handler.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T13:42:31Z",
+      "side": 1,
+      "message": "Does this break the handling of instant events? (The little arrows that point upwards)",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 45
+      },
+      "revId": "5a19edae7becf71d7c9d9a76fbd2a2767b4869d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
