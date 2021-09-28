@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc601b6_d7538a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-28T14:05:40Z",
+      "side": 1,
+      "message": "Oh so \u0027git cl upload\u0027 just updated this CL instead of adding a dependent one\nI think it should be OK given that the changes are relatively small",
+      "revId": "2cd6c12597190936c0923f1828cc2eb340677b35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
