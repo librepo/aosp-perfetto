@@ -185,7 +185,7 @@ function findTimeRangeOfSelection(): {startTs: number, endTs: number} {
       endTs = startTs + slice.dur;
     } else if (slice.ts) {
       startTs = slice.ts + globals.state.traceTime.startSec;
-      endTs = startTs + INSTANT_FOCUS_DURATION_S;
+      endTs = globals.state.traceTime.endSec;
     }
   } else if (selection.kind === 'THREAD_STATE') {
     const threadState = globals.threadStateDetails;
