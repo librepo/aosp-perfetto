@@ -37,9 +37,11 @@ class NamedRecordConfig {
 
 export class RecordConfigStore {
   recordConfigs: NamedRecordConfig[];
+  recordConfigNames: Set<string>;
 
   constructor() {
     this.recordConfigs = [];
+    this.recordConfigNames = new Set();
     this.reloadFromLocalStorage();
   }
 
@@ -81,6 +83,7 @@ export class RecordConfigStore {
 
   private clearRecordConfigs(): void {
     this.recordConfigs = [];
+    this.recordConfigNames.clear();
     window.localStorage.setItem(
         LOCAL_STORAGE_RECORD_CONFIGS_KEY, JSON.stringify([]));
   }
@@ -90,6 +93,8 @@ export class RecordConfigStore {
         window.localStorage.getItem(LOCAL_STORAGE_RECORD_CONFIGS_KEY);
 
     if (configsLocalStorage) {
+      this.recordConfigNames.clear();
+
       try {
         const validConfigLocalStorage: NamedRecordConfig[] = [];
         const parsedConfigsLocalStorage = JSON.parse(configsLocalStorage);
@@ -104,6 +109,7 @@ export class RecordConfigStore {
           if (!NamedRecordConfig.isValid(parsedConfigsLocalStorage[i])) {
             continue;
           }
+          this.recordConfigNames.add(parsedConfigsLocalStorage[i].title);
           validConfigLocalStorage.push(new NamedRecordConfig(
               parsedConfigsLocalStorage[i].title,
               parsedConfigsLocalStorage[i].config,
@@ -120,6 +126,10 @@ export class RecordConfigStore {
     } else {
       this.clearRecordConfigs();
     }
+  }
+
+  canSave(title: string) {
+    return !this.recordConfigNames.has(title);
   }
 }
 
