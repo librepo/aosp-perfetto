@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e2863e_631acf04",
+        "filename": "ui/src/controller/aggregation/aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T11:26:06Z",
+      "side": 0,
+      "message": "thanks for fixing this!",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dd0f39_ab49344a",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T11:26:06Z",
+      "side": 0,
+      "message": "We have to ensure this always happens in the new code. The way failure works with async/await is that errors get turned into exceptions so:\n\n  async myFunction() {\n    try {\n      const result \u003d await functionThatReturnsPromise();\n      console.log(\"Result was \", result);\n    } catch (e) {\n      console.log(\"An error happened!\");\n    } finally {\n      console.log(\"Here we do whatever cleanup is needed\");\n    }\n  }\n  \nde-sugers to:\n\n  myFunction() {\n    functionThatReturnsPromise().then(result \u003d\u003e {\n      console.log(\"Result was \", result);\n    }).catch(e \u003d\u003e {\n      console.log(\"An error happened!\");\n    }).finally(() \u003d\u003e {\n      console.log(\"Here we do whatever cleanup is needed\");\n    });\n  }\n  \nAt the moment if\n  \n  const flamegraphData \u003d await this.getFlamegraphData(...);\n  \nthrows we won\u0027t do the clean up we need",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 21
+      },
+      "revId": "970939be0b26644cc70fb4fb8a06939e26927a4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
