@@ -329,6 +329,7 @@ export interface State {
    */
   recordConfig: RecordConfig;
   displayConfigAsPbtxt: boolean;
+  lastLoadedConfigTitle: string|null;
 
   /**
    * Open traces.
@@ -813,6 +814,7 @@ export function createEmptyState(): State {
 
     recordConfig: createEmptyRecordConfig(),
     displayConfigAsPbtxt: false,
+    lastLoadedConfigTitle: null,
 
     frontendLocalState: {
       omniboxState: {
