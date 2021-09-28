@@ -74,6 +74,30 @@
       },
       "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594640e4_fe8a9cfc",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-28T15:56:01Z",
+      "side": 1,
+      "message": "See Primiano\u0027s comment https://android-review.googlesource.com/c/platform/external/perfetto/+/1818477/comment/f851c3a9_7e32a6b6/\n\nIndex + 1 could be the same between two separate linkages of perfetto in the same process. And the static_state pointer could be the same between a load, unload, load of a perfetto dso. So to be pedantic we hash pointer and timestamp.",
+      "parentUuid": "05358c2b_26cfbbab",
+      "range": {
+        "startLine": 359,
+        "startChar": 13,
+        "endLine": 359,
+        "endChar": 15
+      },
+      "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
