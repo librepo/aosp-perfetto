@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67b589e_d09b0de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-28T20:12:34Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "533e65def7adf9b8a3a3e8cd11fa6eee85772a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f319d87_4453adef",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-28T20:12:34Z",
+      "side": 1,
+      "message": "Could you also please add a test here for this? I don\u0027t think it needs to use the MockTracingMuxer though -- I think QueryServiceState() below would be a good template.",
+      "range": {
+        "startLine": 267,
+        "startChar": 7,
+        "endLine": 267,
+        "endChar": 33
+      },
+      "revId": "533e65def7adf9b8a3a3e8cd11fa6eee85772a49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

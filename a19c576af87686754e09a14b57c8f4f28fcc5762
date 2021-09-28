@@ -98,6 +98,30 @@
       },
       "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f959d957_a02b5209",
+        "filename": "src/tracing/internal/tracing_muxer_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-09-28T20:12:34Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed that, makes sense! Would you still mind moving this to DataSourceStaticState since I think it belongs together with `index` there since they\u0027re both computed at registration time and never changed after that.",
+      "parentUuid": "594640e4_fe8a9cfc",
+      "range": {
+        "startLine": 359,
+        "startChar": 13,
+        "endLine": 359,
+        "endChar": 15
+      },
+      "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
