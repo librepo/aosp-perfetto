@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59677ec0_07519466",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T13:49:39Z",
+      "side": 1,
+      "message": "do you need to handle adding to recordConfigNames here somewhere?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "f6dcb55bd62cfa86b021ce584cc25fd0e6f165d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7c46d4_e0d82d6c",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-28T13:49:39Z",
+      "side": 1,
+      "message": "Do you need to handle removing the name from recordConfigName in if the user deletes a config with that name? here somewhere",
+      "revId": "f6dcb55bd62cfa86b021ce584cc25fd0e6f165d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
