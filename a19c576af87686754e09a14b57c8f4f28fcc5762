@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit stuck on a somewhat terrifying test failure that occurs only on non-debug builds with this seemingly unrelated change. Would be much appreciated if one of you could try to repro this failure which indicates memory corruption.\n\nperfetto_unittests --gtest_filter\u003dTracingIntegrationTest.WithIPCTransport\n\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 test from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 1 test from TracingIntegrationTest\n[ RUN      ] TracingIntegrationTest.WithIPCTransport\nmalloc(): invalid size (unsorted)\nAborted\n",
       "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf346c26_df7d229c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-09-28T01:25:48Z",
+      "side": 1,
+      "message": "Hmm, tried on another device and could not reproduce the bad build. Tried a second build directory on the same device with the same build args.gn and that also works. Must be some corrupt build directory. Epic diff between the two stripped/perfetto_unittests in my bad vs good build dirs:\n\n51,52c51,52\n\u003c 00000320: 0800 0000 0300 0000 474e 5500 c2b8 eeb5  ........GNU.....\n\u003c 00000330: dfe2 9ecf 0000 0000 0000 0000 0000 0000  ................\n---\n\u003e 00000320: 0800 0000 0300 0000 474e 5500 6381 0c6a  ........GNU.c..j\n\u003e 00000330: 6754 75c2 0000 0000 0000 0000 0000 0000  gTu.............\n751702c751702\n\u003c 00b78550: 07bf 7800 0000 e895 c6c5 ff49 89c6 4889  ..x........I..H.\n---\n\u003e 00b78550: 07bf 8000 0000 e895 c6c5 ff49 89c6 4889  ...........I..H.",
+      "parentUuid": "3c54c232_b5dbe844",
+      "revId": "a19c576af87686754e09a14b57c8f4f28fcc5762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
