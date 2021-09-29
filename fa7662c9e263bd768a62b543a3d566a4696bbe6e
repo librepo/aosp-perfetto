@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db395a2_4e126e0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-29T13:33:40Z",
+      "side": 1,
+      "message": "lgtm w/ one small tweak",
+      "revId": "fa7662c9e263bd768a62b543a3d566a4696bbe6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25743d3_29e48802",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-09-29T13:33:40Z",
+      "side": 1,
+      "message": "Could you bump this please (and add a note about what changed :)",
+      "revId": "fa7662c9e263bd768a62b543a3d566a4696bbe6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
