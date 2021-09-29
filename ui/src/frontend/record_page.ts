@@ -30,6 +30,7 @@ import {
   isChromeTarget,
   isCrOSTarget,
   MAX_TIME,
+  RecordConfig,
   RecordingTarget,
   RecordMode
 } from '../common/state';
@@ -37,7 +38,7 @@ import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
-import {recordConfigStore} from './record_config';
+import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   CodeSnippet,
   Dropdown,
@@ -899,19 +900,31 @@ function Instructions(cssClass: string) {
       recordingLog());
 }
 
+function loadConfigButton(config: RecordConfig): m.Vnode {
+  return m(
+      'button',
+      {
+        class: 'config-button load',
+        onclick: () => {
+          globals.dispatch(Actions.setRecordConfig({config}));
+          globals.rafScheduler.scheduleFullRedraw();
+        }
+      },
+      'load');
+}
+
 function displayRecordConfigs() {
-  return recordConfigStore.recordConfigs.map((item) => {
-    return m('.config', [
+  const result = [];
+  if (autosaveConfigStore.hasSavedConfig) {
+    result.push(m('.config', [
+      m('span.title-config', m('strong', 'Latest started recording')),
+      loadConfigButton(autosaveConfigStore.get()),
+    ]));
+  }
+  for (const item of recordConfigStore.recordConfigs) {
+    result.push(m('.config', [
       m('span.title-config', item.title),
-      m('button',
-        {
-          class: 'config-button load',
-          onclick: () => {
-            globals.dispatch(Actions.setRecordConfig({config: item.config}));
-            globals.rafScheduler.scheduleFullRedraw();
-          }
-        },
-        'load'),
+      loadConfigButton(item.config),
       m('button',
         {
           class: 'config-button delete',
@@ -921,15 +934,9 @@ function displayRecordConfigs() {
           }
         },
         'delete'),
-    ]);
-  });
-}
-
-function getSavedConfigList() {
-  if (recordConfigStore.recordConfigs.length === 0) {
-    return [];
+    ]));
   }
-  return displayRecordConfigs();
+  return result;
 }
 
 export const ConfigTitleState = {
@@ -970,7 +977,7 @@ function Configurations(cssClass: string) {
             },
             'Save current config')
         ]),
-      getSavedConfigList());
+      displayRecordConfigs());
 }
 
 function BufferUsageProgressBar() {
@@ -1171,6 +1178,7 @@ function StopCancelButtons() {
 function onStartRecordingPressed() {
   location.href = '#!/record/instructions';
   globals.rafScheduler.scheduleFullRedraw();
+  autosaveConfigStore.save(globals.state.recordConfig);
 
   const target = globals.state.recordingTarget;
   if (isAndroidTarget(target) || isChromeTarget(target)) {
