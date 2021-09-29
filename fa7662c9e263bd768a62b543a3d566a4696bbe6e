@@ -33,6 +33,24 @@
       "message": "Could you bump this please (and add a note about what changed :)",
       "revId": "fa7662c9e263bd768a62b543a3d566a4696bbe6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec4fde9_71d59ad2",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-09-29T13:48:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25743d3_29e48802",
+      "revId": "fa7662c9e263bd768a62b543a3d566a4696bbe6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
