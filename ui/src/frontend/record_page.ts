@@ -37,7 +37,7 @@ import {AdbOverWebUsb} from '../controller/adb';
 
 import {globals} from './globals';
 import {createPage, PageAttrs} from './pages';
-import {recordConfigStore} from './record_config';
+import {autosaveConfigStore, recordConfigStore} from './record_config';
 import {
   CodeSnippet,
   Dropdown,
@@ -1175,6 +1175,7 @@ function onStartRecordingPressed() {
   const target = globals.state.recordingTarget;
   if (isAndroidTarget(target) || isChromeTarget(target)) {
     globals.logging.logEvent('Record Trace', `Record trace (${target.os})`);
+    autosaveConfigStore.save(globals.state.recordConfig);
     globals.dispatch(Actions.startRecording({}));
   }
 }
