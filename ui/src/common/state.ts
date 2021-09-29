@@ -12,7 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {validateRecordConfig} from '../controller/validate_config';
+import {createEmptyRecordConfig} from '../controller/validate_config';
+import {autosaveConfigStore} from '../frontend/record_config';
+
+import {featureFlags} from './feature_flags';
 import {
   AggregationAttrs,
   PivotAttrs,
@@ -529,10 +532,6 @@ export interface RecordConfig {
   symbolizeKsyms: boolean;
 }
 
-export function createEmptyRecordConfig(): RecordConfig {
-  return validateRecordConfig({});
-}
-
 export function getDefaultRecordingTargets(): RecordingTarget[] {
   return [
     {os: 'Q', name: 'Android Q+'},
@@ -788,6 +787,14 @@ export function getBuiltinChromeCategoryList(): string[] {
   ];
 }
 
+const AUTOLOAD_STARTED_CONFIG_FLAG = featureFlags.register({
+  id: 'autoloadStartedConfig',
+  name: 'Automatically load started recording config',
+  description: 'Starting recording automatically saves its configuration. ' +
+      'This flag controls whether this config is automatically loaded.',
+  defaultValue: false,
+});
+
 export function createEmptyState(): State {
   return {
     version: STATE_VERSION,
@@ -811,7 +818,9 @@ export function createEmptyState(): State {
     pivotTableConfig: {},
     pivotTable: {},
 
-    recordConfig: createEmptyRecordConfig(),
+    recordConfig: AUTOLOAD_STARTED_CONFIG_FLAG.get() ?
+        autosaveConfigStore.get() :
+        createEmptyRecordConfig(),
     displayConfigAsPbtxt: false,
 
     frontendLocalState: {
