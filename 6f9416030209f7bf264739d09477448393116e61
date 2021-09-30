@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a162fbb_9ee894d2",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2021-09-30T17:33:29Z",
+      "side": 1,
+      "message": "Out of curiosity, does boot_complete mean that /data is mounted?",
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
