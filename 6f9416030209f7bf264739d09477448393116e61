@@ -34,6 +34,24 @@
       "parentUuid": "2a162fbb_9ee894d2",
       "revId": "6f9416030209f7bf264739d09477448393116e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b2c04f_8e4c2f19",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2021-09-30T18:23:17Z",
+      "side": 1,
+      "message": "Yes - this makes perfect sense.",
+      "parentUuid": "d3feda4c_4fe820ce",
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
