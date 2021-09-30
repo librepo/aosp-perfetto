@@ -6678,6 +6678,19 @@ message ChromeFrameReporter {
 
   // The id of layer_tree_host that the frame has been produced for.
   optional uint64 layer_tree_host_id = 11;
+
+  //Blink breakdown subsections that are reported in the trace file.
+  optional float handle_input_events = 12;
+  optional float animate = 13;
+  optional float style_update = 14;
+  optional float layout_update = 15;
+  optional float prepaint = 16;
+  optional float compositing_inputs = 17;
+  optional float compositing_assignments = 18;
+  optional float paint = 19;
+  optional float composite_commit = 20;
+  optional float update_layers = 21;
+  optional float begin_main_sent_to_started = 22;
 }
 
 // End of protos/perfetto/trace/track_event/chrome_frame_reporter.proto
@@ -6983,7 +6996,7 @@ message TaskExecution {
 // their default track association) can be emitted as part of a
 // TrackEventDefaults message.
 //
-// Next reserved id: 13 (up to 15). Next id: 47.
+// Next reserved id: 13 (up to 15). Next id: 48.
 message TrackEvent {
   // Names of categories of the event. In the client library, categories are a
   // way to turn groups of individual events on or off.
@@ -7124,8 +7137,7 @@ message TrackEvent {
   optional ChromeApplicationStateInfo chrome_application_state_info = 39;
   optional ChromeRendererSchedulerState chrome_renderer_scheduler_state = 40;
   optional ChromeWindowHandleEventInfo chrome_window_handle_event_info = 41;
-  optional ChromeContentSettingsEventInfo chrome_content_settings_event_info =
-      43;
+  optional ChromeContentSettingsEventInfo chrome_content_settings_event_info = 43;
 
   // This field is used only if the source location represents the function that
   // executes during this event.
