@@ -90,3 +90,33 @@ on property:persist.mm_events.enabled=true && property:persist.traced.enable=1
 
 on property:persist.mm_events.enabled=false
     stop mm_events
+
+#############################################################################
+#  perfetto_boottrace - Starts a perfetto trace on boot
+#############################################################################
+#
+# The two below triggers are there to make sure that perfetto_boottrace is
+# started only on boot.
+#
+# The service should be started when boottrace is set to 1 and enable is set to
+# 1: that can happen on boot (when the persistent properties are loaded), but
+# it can also happen later (when boottrace is set to 1 for the next boot).
+# To avoid starting the service in the second case, we can add a condition on
+# sys.boot_completed being empty. sys.boot_completed should NOT be part of the
+# trigger, because it may be reset on shutdown.
+
+on perfetto_maybe_boottrace && property:sys.boot_completed=""
+    setprop persist.debug.perfetto.boottrace ""
+    rm /data/misc/perfetto-traces/boottrace.perfetto-trace
+    wait /dev/socket/traced_consumer
+    start perfetto_boottrace
+
+on property:persist.debug.perfetto.boottrace=1 && property:persist.traced.enable=1
+    trigger perfetto_maybe_boottrace
+
+service perfetto_boottrace /system/bin/perfetto -c /data/misc/perfetto-configs/boottrace.pbtxt --txt -o /data/misc/perfetto-traces/boottrace.perfetto-trace
+    class late_start
+    disabled
+    oneshot
+    user shell
+    group nobody
