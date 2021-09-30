@@ -366,14 +366,16 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     auto backend = GetParam();
     if (!(supported_backends & backend))
       GTEST_SKIP();
-
-    static bool was_initialized;
-    if (!was_initialized) {
-      EXPECT_FALSE(perfetto::Tracing::IsInitialized());
-      was_initialized = true;
-    } else {
-      EXPECT_TRUE(perfetto::Tracing::IsInitialized());
-    }
+    /*
+        static bool was_initialized;
+        if (!was_initialized) {
+          EXPECT_FALSE(perfetto::Tracing::IsInitialized());
+          was_initialized = true;
+        } else {
+          EXPECT_FALSE(perfetto::Tracing::IsInitialized());
+        }
+    */
+    EXPECT_FALSE(perfetto::Tracing::IsInitialized());
 
     // Since the client API can only be initialized once per process, initialize
     // both the in-process and system backends for every test here. The actual
@@ -397,7 +399,11 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     perfetto::test::DisableReconnectLimit();
   }
 
-  void TearDown() override { instance = nullptr; }
+  void TearDown() override {
+    instance = nullptr;
+    sessions_.clear();
+    perfetto::Tracing::ResetForTesting();
+  }
 
   template <typename DataSourceType>
   TestDataSourceHandle* RegisterDataSource(std::string name) {

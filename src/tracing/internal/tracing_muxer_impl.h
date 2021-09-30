@@ -96,7 +96,10 @@ class TracingMuxerImpl : public TracingMuxer {
   // backends. TracingSessionID is global only within the scope of one service.
   using TracingSessionGlobalID = uint64_t;
 
+  ~TracingMuxerImpl() override;
+
   static void InitializeInstance(const TracingInitArgs&);
+  static void ResetForTesting();
 
   // TracingMuxer implementation.
   bool RegisterDataSource(const DataSourceDescriptor&,
@@ -178,6 +181,7 @@ class TracingMuxerImpl : public TracingMuxer {
     void RegisterDataSource(const DataSourceDescriptor&,
                             DataSourceFactory,
                             DataSourceStaticState*);
+    bool SweepDeadServices();
 
     // perfetto::Producer implementation.
     void OnConnect() override;
@@ -191,12 +195,11 @@ class TracingMuxerImpl : public TracingMuxer {
     void Flush(FlushRequestID, const DataSourceInstanceID*, size_t) override;
     void ClearIncrementalState(const DataSourceInstanceID*, size_t) override;
 
-    void SweepDeadServices();
-
     PERFETTO_THREAD_CHECKER(thread_checker_)
     TracingMuxerImpl* const muxer_;
     TracingBackendId const backend_id_;
     bool connected_ = false;
+    bool did_setup_tracing_ = false;
     uint32_t connection_id_ = 0;
 
     const uint32_t shmem_batch_commits_duration_ms_ = 0;
@@ -206,10 +209,10 @@ class TracingMuxerImpl : public TracingMuxer {
     // can register before the producer is fully connected.
     std::bitset<kMaxDataSources> registered_data_sources_{};
 
-    // A collection of disconnected service endpoints. Since trace writers on
-    // arbitrary threads might continue writing data to disconnected services,
-    // we keep the old services around and periodically try to clean up ones
-    // that no longer have any writers (see SweepDeadServices).
+    // A collection of disconnected producer service endpoints. Since trace
+    // writers on arbitrary threads might continue writing data to disconnected
+    // services, we keep the old services around and periodically try to clean up
+    // ones that no longer have any writers (see SweepDeadServices).
     std::list<std::shared_ptr<ProducerEndpoint>> dead_services_;
 
     // The currently active service endpoint is maintained as an atomic shared
@@ -258,7 +261,7 @@ class TracingMuxerImpl : public TracingMuxer {
     // Will eventually inform the |muxer_| when it is safe to remove |this|.
     void Disconnect();
 
-    TracingMuxerImpl* const muxer_;
+    TracingMuxerImpl* muxer_;
     BackendType const backend_type_;
     TracingBackendId const backend_id_;
     TracingSessionGlobalID const session_id_;
@@ -364,8 +367,10 @@ class TracingMuxerImpl : public TracingMuxer {
   };
 
   struct RegisteredBackend {
-    // Backends are supposed to have static lifetime.
+    // Backends are supposed to have static lifetime. However some backends
+    // (in-process, system) are owned by the muxer through `owned_backend`.
     TracingBackend* backend = nullptr;
+    std::unique_ptr<TracingBackend> owned_backend;
     TracingBackendId id = 0;
     BackendType type{};
 
@@ -383,6 +388,7 @@ class TracingMuxerImpl : public TracingMuxer {
   void InitializeConsumer(TracingSessionGlobalID session_id);
   void OnConsumerDisconnected(ConsumerImpl* consumer);
   void OnProducerDisconnected(ProducerImpl* producer);
+  void SweepDeadBackends();
 
   struct FindDataSourceRes {
     FindDataSourceRes() = default;
@@ -402,11 +408,30 @@ class TracingMuxerImpl : public TracingMuxer {
   std::vector<RegisteredInterceptor> interceptors_;
   TracingPolicy* policy_ = nullptr;
 
+  std::vector<std::unique_ptr<base::TaskRunner>> dead_task_runners_;
+
   std::atomic<TracingSessionGlobalID> next_tracing_session_id_{};
+  std::atomic<uint32_t> next_data_source_index_{};
 
   // Maximum number of times we will try to reconnect producer backend.
   // Should only be modified for testing purposes.
   std::atomic<uint32_t> max_producer_reconnections_{100u};
+
+  // When TracingMuxerImpl is reset, threads that use tracing
+  // may still have references (e.g., TraceWriter) pointing back to the muxer.
+  // Since we can't tell when those references go away, we migrate a part of
+  // TracingMuxerImpl's state to a (possible) future instance, so this state can
+  // be eventually cleaned up when these refences go away (see
+  // SweepDeadServices). If TracingMuxerImpl doesn't get initialized again for
+  // this process, this state is leaked (which is what also happens normally
+  // when TracinMuxerImpl doesn't get reset).
+  std::list<RegisteredBackend> dead_backends_;
+  struct ResetState {
+    uint32_t generation{};
+    std::list<std::shared_ptr<ProducerEndpoint>> dead_services;
+    std::vector<std::unique_ptr<base::TaskRunner>> dead_task_runners;
+  };
+  static ResetState* reset_state_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 };

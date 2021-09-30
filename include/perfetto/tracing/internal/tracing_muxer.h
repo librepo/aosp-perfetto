@@ -91,7 +91,7 @@ class PERFETTO_EXPORT TracingMuxer {
   Platform* const platform_ = nullptr;
 
   // Incremented every time a data source is destroyed. See tracing_tls.h.
-  std::atomic<uint32_t> generation_{};
+  static std::atomic<uint32_t> generation_;
 };
 
 }  // namespace internal

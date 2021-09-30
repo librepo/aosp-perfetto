@@ -157,12 +157,10 @@ class PERFETTO_EXPORT Tracing {
     // reference to the backends' GetInstance() is emitted and that allows the
     // linker GC to get rid of the entire set of dependencies.
     if (args.backends & kInProcessBackend) {
-      args_copy.in_process_backend_factory_ =
-          &internal::InProcessTracingBackend::GetInstance;
+      args_copy.in_process_backend_factory_ = &CreateInProcessBackend;
     }
     if (args.backends & kSystemBackend) {
-      args_copy.system_backend_factory_ =
-          &internal::SystemTracingBackend::GetInstance;
+      args_copy.system_backend_factory_ = &CreateSystemBackend;
     }
     InitializeInternal(args_copy);
   }
@@ -177,8 +175,21 @@ class PERFETTO_EXPORT Tracing {
   static std::unique_ptr<TracingSession> NewTrace(
       BackendType = kUnspecifiedBackend);
 
+  // Uninitialize Perfetto. Only exposed for testing scenarios where it can be
+  // guaranteed that no tracing sessions or other operations are happening when
+  // this call is made.
+  static void ResetForTesting();
+
  private:
   static void InitializeInternal(const TracingInitArgs&);
+
+  static inline TracingBackend* CreateInProcessBackend() {
+    return new internal::InProcessTracingBackend();
+  }
+
+  static inline TracingBackend* CreateSystemBackend() {
+    return new internal::SystemTracingBackend();
+  }
 
   Tracing() = delete;
 };

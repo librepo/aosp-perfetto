@@ -68,6 +68,8 @@ class NonReentrantTaskRunner : public base::TaskRunner {
                          std::unique_ptr<base::TaskRunner> task_runner)
       : muxer_(muxer), task_runner_(std::move(task_runner)) {}
 
+  ~NonReentrantTaskRunner() override { muxer_ = nullptr; }
+
   // base::TaskRunner implementation.
   void PostTask(std::function<void()> task) override {
     CallWithGuard([&] { task_runner_->PostTask(std::move(task)); });
@@ -97,6 +99,8 @@ class NonReentrantTaskRunner : public base::TaskRunner {
  private:
   template <typename T>
   void CallWithGuard(T lambda) const {
+    //if (PERFETTO_UNLIKELY(!muxer_))
+      //return;
     auto* root_tls = muxer_->GetOrCreateTracingTLS();
     if (PERFETTO_UNLIKELY(root_tls->is_in_trace_point)) {
       lambda();
@@ -106,7 +110,7 @@ class NonReentrantTaskRunner : public base::TaskRunner {
     lambda();
   }
 
-  TracingMuxer* const muxer_;
+  TracingMuxer* muxer_;
   std::unique_ptr<base::TaskRunner> task_runner_;
 };
 
@@ -128,6 +132,8 @@ uint64_t ComputeConfigHash(const DataSourceConfig& config) {
   return hasher.digest();
 }
 
+static TracingMuxerImpl* g_reset_instance{};
+
 }  // namespace
 
 // ----- Begin of TracingMuxerImpl::ProducerImpl
@@ -139,7 +145,16 @@ TracingMuxerImpl::ProducerImpl::ProducerImpl(
       backend_id_(backend_id),
       shmem_batch_commits_duration_ms_(shmem_batch_commits_duration_ms) {}
 
-TracingMuxerImpl::ProducerImpl::~ProducerImpl() = default;
+//TracingMuxerImpl::ProducerImpl::~ProducerImpl() = default;
+TracingMuxerImpl::ProducerImpl::~ProducerImpl() {
+  connected_ = false;
+  //service_->Disconnect();
+  //service_.reset();
+  //printf("%zu\n", dead_services_.size());
+  //dead_services_.clear();
+  //printf("dead services cleared\n");
+  //printf("service reset\n");
+}
 
 void TracingMuxerImpl::ProducerImpl::Initialize(
     std::unique_ptr<ProducerEndpoint> endpoint) {
@@ -149,10 +164,17 @@ void TracingMuxerImpl::ProducerImpl::Initialize(
 
   // Adopt the endpoint into a shared pointer so that we can safely share it
   // across threads that create trace writers. The custom deleter function
-  // ensures that the endpoint is always destroyed on the muxer's thread. (Note
-  // that |task_runner| is assumed to outlive tracing sessions on all threads.)
+  // ensures that the endpoint is always destroyed on the mxer's thread.
   auto* task_runner = muxer_->task_runner_.get();
   auto deleter = [task_runner](ProducerEndpoint* e) {
+    //if (instance_ == TracingMuxerFake::Get() || instance_->task_runner_->RunsTasksOnCurrentThread()) {
+    //  delete e;
+    //  return;
+    //}
+    if (task_runner->RunsTasksOnCurrentThread()) {
+      delete e;
+      return;
+    }
     task_runner->PostTask([e] { delete e; });
   };
   std::shared_ptr<ProducerEndpoint> service(endpoint.release(), deleter);
@@ -162,6 +184,25 @@ void TracingMuxerImpl::ProducerImpl::Initialize(
   std::atomic_store(&service_, std::move(service));
   // Don't try to use the service here since it may not have connected yet. See
   // OnConnect().
+}
+
+bool TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
+    auto* arbiter = endpoint->MaybeSharedMemoryArbiter();
+    return !arbiter || arbiter->TryShutdown();
+  };
+  for (auto it = dead_services_.begin(); it != dead_services_.end();) {
+    auto next_it = it;
+    next_it++;
+    if (is_unused(*it)) {
+      dead_services_.erase(it);
+    }
+    it = next_it;
+  }
+  return dead_services_.empty();
+  //if (dead_services_.empty())
+    //dead_task_runners_.clear();
 }
 
 void TracingMuxerImpl::ProducerImpl::OnConnect() {
@@ -174,23 +215,34 @@ void TracingMuxerImpl::ProducerImpl::OnConnect() {
 
 void TracingMuxerImpl::ProducerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  printf("was connected: %d\n", connected_);
+  if (!connected_ || !service_)
+    return;
   connected_ = false;
   // Active data sources for this producer will be stopped by
   // DestroyStoppedTraceWritersForCurrentThread() since the reconnected producer
   // will have a different connection id (even before it has finished
   // connecting).
   registered_data_sources_.reset();
+
   // Keep the old service around as a dead connection in case it has active
-  // trace writers. We can't clear |service_| here because other threads may be
-  // concurrently creating new trace writers. The reconnection below will
-  // atomically swap the new service in place of the old one.
-  dead_services_.push_back(service_);
+  // trace writers. We can't clear |producer->service_| here because other
+  // threads may be concurrently creating new trace writers. The reconnection
+  // below will atomically swap the new service in place of the old one.
+  printf("insert to dead services: %p\n", reinterpret_cast<void*>(service_.get()));
+  if (did_setup_tracing_) {
+    dead_services_.push_back(service_);
+  } else {
+    service_.reset();
+  }
+
   // Try reconnecting the producer.
   muxer_->OnProducerDisconnected(this);
 }
 
 void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  did_setup_tracing_ = true;
   service_->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
       shmem_batch_commits_duration_ms_);
 }
@@ -231,22 +283,6 @@ void TracingMuxerImpl::ProducerImpl::ClearIncrementalState(
   }
 }
 
-void TracingMuxerImpl::ProducerImpl::SweepDeadServices() {
-  PERFETTO_DCHECK_THREAD(thread_checker_);
-  auto is_unused = [](const std::shared_ptr<ProducerEndpoint>& endpoint) {
-    auto* arbiter = endpoint->MaybeSharedMemoryArbiter();
-    return !arbiter || arbiter->TryShutdown();
-  };
-  for (auto it = dead_services_.begin(); it != dead_services_.end();) {
-    auto next_it = it;
-    next_it++;
-    if (is_unused(*it)) {
-      dead_services_.erase(it);
-    }
-    it = next_it;
-  }
-}
-
 // ----- End of TracingMuxerImpl::ProducerImpl methods.
 
 // ----- Begin of TracingMuxerImpl::ConsumerImpl
@@ -259,7 +295,9 @@ TracingMuxerImpl::ConsumerImpl::ConsumerImpl(TracingMuxerImpl* muxer,
       backend_id_(backend_id),
       session_id_(session_id) {}
 
-TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() = default;
+TracingMuxerImpl::ConsumerImpl::~ConsumerImpl() {
+  muxer_ = nullptr;
+}
 
 void TracingMuxerImpl::ConsumerImpl::Initialize(
     std::unique_ptr<ConsumerEndpoint> endpoint) {
@@ -300,6 +338,8 @@ void TracingMuxerImpl::ConsumerImpl::OnConnect() {
 
 void TracingMuxerImpl::ConsumerImpl::OnDisconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  if (!muxer_)
+    return;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   if (!connected_ && backend_type_ == kSystemBackend) {
     PERFETTO_ELOG(
@@ -687,6 +727,12 @@ void TracingMuxerImpl::TracingSessionImpl::QueryServiceState(
 // static
 TracingMuxer* TracingMuxer::instance_ = TracingMuxerFake::Get();
 
+// static
+std::atomic<uint32_t> TracingMuxer::generation_{};
+
+// static
+TracingMuxerImpl::ResetState* TracingMuxerImpl::reset_state_{};
+
 // This is called by perfetto::Tracing::Initialize().
 // Can be called on any thread. Typically, but not necessarily, that will be
 // the embedder's main thread.
@@ -710,7 +756,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 
   policy_ = args.tracing_policy;
 
-  auto add_backend = [this, &args](TracingBackend* backend, BackendType type) {
+  auto add_backend = [this, &args](TracingBackend* backend, BackendType type,
+                                   bool owned) {
     if (!backend) {
       // We skip the log in release builds because the *_backend_fake.cc code
       // has already an ELOG before returning a nullptr.
@@ -721,6 +768,8 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
     backends_.emplace_back();
     RegisteredBackend& rb = backends_.back();
     rb.backend = backend;
+    if (owned)
+      rb.owned_backend.reset(backend);
     rb.id = backend_id;
     rb.type = type;
     rb.producer.reset(new ProducerImpl(this, backend_id,
@@ -737,17 +786,18 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
 
   if (args.backends & kSystemBackend) {
     PERFETTO_CHECK(args.system_backend_factory_);
-    add_backend(args.system_backend_factory_(), kSystemBackend);
+    add_backend(args.system_backend_factory_(), kSystemBackend, /*owned=*/false);
   }
 
   if (args.backends & kInProcessBackend) {
     PERFETTO_CHECK(args.in_process_backend_factory_);
-    add_backend(args.in_process_backend_factory_(), kInProcessBackend);
+    add_backend(args.in_process_backend_factory_(), kInProcessBackend,
+                /*owned=*/false);
   }
 
   if (args.backends & kCustomBackend) {
     PERFETTO_CHECK(args.custom_backend);
-    add_backend(args.custom_backend, kCustomBackend);
+    add_backend(args.custom_backend, kCustomBackend, /*owned=*/false);
   }
 
   if (args.backends & ~(kSystemBackend | kInProcessBackend | kCustomBackend)) {
@@ -758,7 +808,17 @@ void TracingMuxerImpl::Initialize(const TracingInitArgs& args) {
   // This backend simply fails any attempt to start a tracing session.
   // NOTE: This backend instance has to be added last.
   add_backend(internal::TracingBackendFake::GetInstance(),
-              BackendType::kUnspecifiedBackend);
+              BackendType::kUnspecifiedBackend, /*owned=*/false);
+#if 0
+  if (reset_state_) {
+    generation_.store(reset_state_->generation);
+    dead_services_ = std::move(reset_state_->dead_services);
+    dead_task_runners_ = std::move(reset_state_->dead_task_runners);
+    delete reset_state_;
+    reset_state_ = nullptr;
+    SweepDeadServices();
+  }
+#endif
 }
 
 // Can be called from any thread (but not concurrently).
@@ -770,8 +830,7 @@ bool TracingMuxerImpl::RegisterDataSource(
   if (static_state->index != kMaxDataSources)
     return true;
 
-  static std::atomic<uint32_t> last_id{};
-  uint32_t new_index = last_id++;
+  uint32_t new_index = next_data_source_index_++;
   if (new_index >= kMaxDataSources) {
     PERFETTO_DLOG(
         "RegisterDataSource failed: too many data sources already registered");
@@ -1485,6 +1544,22 @@ void TracingMuxerImpl::OnProducerDisconnected(ProducerImpl* producer) {
   TracingMuxer::generation_++;
 }
 
+void TracingMuxerImpl::SweepDeadBackends() {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  for (auto it = dead_backends_.begin(); it != dead_backends_.end();) {
+    printf("sweep...\n");
+    auto next_it = it;
+    next_it++;
+    if (it->producer->SweepDeadServices()) {
+      printf("sweep ok!\n");
+      dead_backends_.erase(it);
+    }
+    it = next_it;
+  }
+  if (dead_backends_.empty())
+    printf("all dead backends swept!\n");
+}
+
 TracingMuxerImpl::FindDataSourceRes TracingMuxerImpl::FindDataSource(
     TracingBackendId backend_id,
     DataSourceInstanceID instance_id) {
@@ -1613,10 +1688,109 @@ std::unique_ptr<TracingSession> TracingMuxerImpl::CreateTracingSession(
       new TracingSessionImpl(this, session_id, requested_backend_type));
 }
 
+// static
 void TracingMuxerImpl::InitializeInstance(const TracingInitArgs& args) {
   if (instance_ != TracingMuxerFake::Get())
     PERFETTO_FATAL("Tracing already initialized");
-  new TracingMuxerImpl(args);
+  if (g_reset_instance) {
+    auto* muxer = g_reset_instance;
+    instance_ = muxer;
+    g_reset_instance = nullptr;
+    muxer->task_runner_->PostTask([muxer, args] { muxer->Initialize(args); });
+  } else {
+    new TracingMuxerImpl(args);
+  }
+}
+
+TracingMuxerImpl::~TracingMuxerImpl() {
+#if 0
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_DCHECK(!reset_state_);
+
+  reset_state_ = new ResetState();
+  reset_state_->generation = generation_.load() + 1;
+  for (auto& backend : backends_)
+    reset_state_->dead_services.push_back(std::move(backend.producer->service_));
+  reset_state_->dead_services.splice(reset_state_->dead_services.end(), dead_services_);
+  reset_state_->dead_task_runners.push_back(std::move(task_runner_));
+  for (auto& task_runner : dead_task_runners_)
+    reset_state_->dead_task_runners.push_back(std::move(task_runner));
+
+  //for (auto& backend : backends_) {
+  //  // The in-process backend doesn't support disconnection.
+  //  if (backend.type == kInProcessBackend)
+  //    continue;
+  //  backend.producer->service_->Disconnect();
+  //}
+  printf("about to clear backends...\n");
+  backends_.clear();
+  printf("cleared backends\n");
+  for (auto& ds : data_sources_) {
+    ds.static_state->index = kMaxDataSources;
+    ds.static_state->valid_instances.store(0);
+    ds.static_state->incremental_state_generation = {};
+  }
+  instance_ = TracingMuxerFake::Get();
+  printf("fake instance installed\n");
+  TracingMuxer::generation_++;
+#endif
+}
+
+// static
+void TracingMuxerImpl::ResetForTesting() {
+  printf("about to reset...\n");
+  base::WaitableEvent reset_done;
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
+  muxer->task_runner_->PostTask([muxer, &reset_done] {
+    printf("about to clear backends...\n");
+    for (auto& backend : muxer->backends_) {
+      //backend.producer->dead_services_.push_back(std::move(backend.producer->service_));
+      if (backend.producer->did_setup_tracing_) {
+        backend.producer->dead_services_.push_back(backend.producer->service_);
+      } else {
+        backend.producer->service_.reset();
+      }
+      muxer->dead_backends_.push_back(std::move(backend));
+      //backend.producer->connected_ = false;
+      //backend.producer->service_->Disconnect();
+      //muxer->dead_services_.push_back(std::move(backend.producer->service_));
+    }
+    muxer->backends_.clear();
+    muxer->interceptors_.clear();
+    printf("cleared backends\n");
+
+    for (auto& ds : muxer->data_sources_) {
+      ds.static_state->index = kMaxDataSources;
+      ds.static_state->valid_instances.store(0);
+      ds.static_state->incremental_state_generation = {};
+    }
+    muxer->data_sources_.clear();
+    muxer->next_data_source_index_ = 0;
+    printf("sweeping\n");
+    muxer->SweepDeadBackends();
+
+    g_reset_instance = muxer;
+    instance_ = TracingMuxerFake::Get();
+    reset_done.Notify();
+  });
+  reset_done.Wait();
+  printf("reset done\n");
+
+#if 0
+  printf("about to reset...\n");
+  base::WaitableEvent reset_done;
+  auto* muxer = reinterpret_cast<TracingMuxerImpl*>(instance_);
+  //std::unique_ptr<base::TaskRunner> task_runner;
+  muxer->task_runner_->PostTask([muxer, &reset_done] {
+    // The task runner can't be deleted on the thread it's running on, so
+    // destroy it in the calling task instead.
+    //task_runner = std::move(muxer->task_runner_);
+    delete muxer;
+    reset_done.Notify();
+  });
+  reset_done.Wait();
+  printf("reset done\n");
+#endif
 }
 
 TracingMuxer::~TracingMuxer() = default;

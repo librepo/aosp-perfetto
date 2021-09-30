@@ -340,6 +340,9 @@ class DataSource : public DataSourceBase {
     //   guarantee on the global atomicity of the stop. In the worst case the
     //   service will reject the data commit if this arrives too late.
 
+    printf("generation %d vs %d\n",
+            tls_state_->root_tls->generation,
+            tracing_impl->generation(std::memory_order_relaxed));
     if (PERFETTO_UNLIKELY(
             tls_state_->root_tls->generation !=
             tracing_impl->generation(std::memory_order_relaxed))) {

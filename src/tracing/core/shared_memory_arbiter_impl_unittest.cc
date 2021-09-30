@@ -41,6 +41,7 @@ using testing::Mock;
 
 class MockProducerEndpoint : public TracingService::ProducerEndpoint {
  public:
+  void Disconnect() override {}
   void RegisterDataSource(const DataSourceDescriptor&) override {}
   void UnregisterDataSource(const std::string&) override {}
   void NotifyFlushComplete(FlushRequestID) override {}
@@ -230,6 +231,7 @@ class TraceWriterIdChecker : public FakeProducerEndpoint {
   TraceWriterIdChecker(std::function<void()> checkpoint)
       : checkpoint_(std::move(checkpoint)) {}
 
+  void Disconnect() override {}
   void RegisterTraceWriter(uint32_t id, uint32_t) override {
     EXPECT_GT(id, 0u);
     EXPECT_LE(id, kMaxWriterID);

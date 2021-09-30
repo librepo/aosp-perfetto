@@ -96,6 +96,7 @@ class TracingServiceImpl : public TracingService {
     ~ProducerEndpointImpl() override;
 
     // TracingService::ProducerEndpoint implementation.
+    void Disconnect() override;
     void RegisterDataSource(const DataSourceDescriptor&) override;
     void UnregisterDataSource(const std::string& name) override;
     void RegisterTraceWriter(uint32_t writer_id,
