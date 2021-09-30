@@ -208,6 +208,29 @@
       },
       "revId": "6f9416030209f7bf264739d09477448393116e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574c078f_cd399628",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2021-09-30T21:17:17Z",
+      "side": 1,
+      "message": "why user shell?",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
