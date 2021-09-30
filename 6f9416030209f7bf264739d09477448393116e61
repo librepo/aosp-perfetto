@@ -16,6 +16,24 @@
       "message": "Out of curiosity, does boot_complete mean that /data is mounted?",
       "revId": "6f9416030209f7bf264739d09477448393116e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3feda4c_4fe820ce",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-09-30T18:21:43Z",
+      "side": 1,
+      "message": "boot_complete is set to \"true\" when the boot is complete (/data is mounted earlier and persistent properties are read from /data).\n\nHere I\u0027m using boot_completed\u003d\"\" as a way to only start this service only on boot.\n\nIf the user later sets property:persist.debug.perfetto.boottrace\u003d1 (to trigger the service on next boot), we want to avoid the service being triggered immediately.\n\nI\u0027ve explained the reasoning a little in the commit message.\n\nDoes that make sense?\n\nThanks!",
+      "parentUuid": "2a162fbb_9ee894d2",
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
