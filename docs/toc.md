@@ -10,6 +10,9 @@
 * [Case studies](#)
   * [Debugging memory usage](case-studies/memory.md)
 
+* [Howto](#)
+    * [Android boot tracing](howto/android-boot-tracing.md)
+
 * [Data sources](#)
   * [Memory](#)
     * [Counters and events](data-sources/memory-counters.md)

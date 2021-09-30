@@ -90,3 +90,20 @@ on property:persist.mm_events.enabled=true && property:persist.traced.enable=1
 
 on property:persist.mm_events.enabled=false
     stop mm_events
+
+#############################################################################
+#  perfetto_boottrace - Starts a perfetto trace on boot
+#############################################################################
+
+on perfetto_maybe_boottrace && property:sys.boot_completed=""
+    start perfetto_boottrace
+
+on property:persist.debug.perfetto.boottrace=1 && property:persist.traced.enable=1
+    trigger perfetto_maybe_boottrace
+
+service perfetto_boottrace /system/bin/perfetto -c /data/misc/perfetto-configs/boottrace.pbtxt --txt -o /data/misc/perfetto-traces/boottrace.perfetto-trace
+    class late_start
+    disabled
+    oneshot
+    user shell
+    group nobody
