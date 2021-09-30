@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6641a573_13bed93a",
+        "filename": "docs/howto/android-boot-tracing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "we should have an example to copy-paste. 99% of users won\u0027t know what to put here.\n\n(we can add in a separate CL, but let\u0027s remember to do it)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d1b735_4614ef0c",
+        "filename": "docs/toc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "instead of adding a new section can we put this under case-studies ?\n\nI know that is not perfect but imho better than yet another category.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2a162fbb_9ee894d2",
@@ -50,6 +96,116 @@
       "side": 1,
       "message": "Yes - this makes perfect sense.",
       "parentUuid": "d3feda4c_4fe820ce",
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9d24f0_8fab61ce",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "Ack but can you add a comment, saying something like:\n\n# property:sys.boot_completed\u003d\"\" is to avoid triggering a spurious\n# trace before the reboot.\n\nI can see myself in 2y going \"this makes little sense, let\u0027s remove it\" 😊",
+      "parentUuid": "d3b2c04f_8e4c2f19",
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416ce500_8df370ee",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "out of curiosity why this layer of indirection?\n\nCan\u0027t the above be:\n\non property:persist.debug.perfetto.boottrace\u003d1 \u0026\u0026 property:persist.traced.enable\u003d1 \u0026\u0026 property:sys.boot_completed\u003d\"\"\n\n?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7296ca_bc69cad0",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "should this also unset the property, so if you forget you don\u0027t end up boot-tracing the device forever? (and also if something goes wrong won\u0027t get stuck in a boot loop?",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c91860f_51dc24d8",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "I think the action that triggers this should also do a \nrm -f /data/misc/perfetto-traces/boottrace.perfetto-trace\n\nFor security reasons perfetto doesn\u0027t try to overwrite output files, which can be surprising if you do two boot traces.",
+      "range": {
+        "startLine": 104,
+        "startChar": 104,
+        "endLine": 104,
+        "endChar": 155
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20587519_fdf0359a",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-09-30T18:35:09Z",
+      "side": 1,
+      "message": "out of curiosity why this and not main? \"main\" seems to happen a bit earlier?",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 20
+      },
       "revId": "6f9416030209f7bf264739d09477448393116e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
