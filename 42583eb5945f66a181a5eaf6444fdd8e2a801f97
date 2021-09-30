@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5511019a_4d01288d",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-09-30T17:08:01Z",
+      "side": 1,
+      "message": "Is the problem that this doesn\u0027t apply quickly enough, or that updateChromeCategories is set to true again later (if so, why?). I wonder if we should fix whatever causes this instead.\n\nWe\u0027re somewhat breaking the API here -- setting updateChromeCategories in the state to true later should cause an update, but with the change above it will never again.\n\nIf we really need to be doing this at most once, we could remove this dispatch as well.",
+      "range": {
+        "startLine": 638,
+        "startChar": 31,
+        "endLine": 638,
+        "endChar": 56
+      },
+      "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
