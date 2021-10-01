@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "906cc073_36b5efd5",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699df926_24e3fa59",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ed7c509_32046fcf",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-01T16:26:37Z",
       "side": 1,
       "message": "+ \"via `adb shell pkill -u shell perfetto`\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "194b774d_8e4b978d",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed7c509_32046fcf",
       "range": {
         "startLine": 50,
         "startChar": 45,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f6162e_85a6b254",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1925ae_b6d0b400",
+      "range": {
+        "startLine": 77,
+        "startChar": 68,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138cae32_a64e6345",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6903d884_7e0bf5cc",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Better, thanks!",
+      "parentUuid": "138cae32_a64e6345",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49432fb7_2aabc628",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-10-01T16:05:16Z",
       "side": 1,
       "message": "Out of curiosity, since you probably understand this the best now: when exactly does this end up starting traced \u0026 traced_probes, is it when the persistent sysprops are first loaded?\n\nReason I\u0027m asking is: does the \"class late_start\" under the daemons matter? Or would the daemons get started as soon as this prop is loaded, regardless of their class?\n\nAnd a follow-on question: are we always guaranteed that traced is started in response to this sysprop, by the time we get to this trigger?",
+      "range": {
+        "startLine": 107,
+        "startChar": 78,
+        "endLine": 107,
+        "endChar": 110
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e376bd_1196e2f0",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "This is started when the persistent properties are loaded.\n\nWe figured out below that class late_start doesn\u0027t really matter.\n\nAFAICT, since the class doesn\u0027t matter, traced should be started earlier, becasue:\n* It is earlier in the file (https://android.googlesource.com/platform/system/core/+/master/init/README.md#actions).\n* The persistent properties are set before ro.persistent_properties.ready is set to true.",
+      "parentUuid": "49432fb7_2aabc628",
       "range": {
         "startLine": 107,
         "startChar": 78,
@@ -187,6 +307,30 @@
       "side": 1,
       "message": "Hmm no I can see this going wrong in benchmark / labs and people forgetting about this.\nI\u0027d keep the clearing.",
       "parentUuid": "5fab53e5_1a4e82ec",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c40327f2_5b3b33bd",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "I\u0027m 50/50 on this (I had it like Ryan suggested originally). I\u0027m going to go with Primiano\u0027s suggestion.",
+      "parentUuid": "7450bb21_abf4be47",
       "range": {
         "startLine": 108,
         "startChar": 4,
@@ -268,6 +412,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacab25d_da6d3659",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "right, there\u0027s no -f in the init command.\n\nI\u0027m leaving it as it is (we\u0027ll have a warning message).\n\nAs I said earlier, perfetto_cmd is able to overwrite the file on its own (but only if the owner is set correctly).\n\nPlease let me know if you want me to change this.",
+      "parentUuid": "3bac08c3_db7c5027",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9811d647_0b12f954",
@@ -281,6 +449,30 @@
       "writtenOn": "2021-10-01T16:26:37Z",
       "side": 1,
       "message": "can you add a comment to explain this is to linearize with the consumer socket being in listen() mode.\nOtherwise I can see somebody refactoring this without thinking in future",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2b5d4c_dfac97f5",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9811d647_0b12f954",
       "range": {
         "startLine": 110,
         "startChar": 28,
@@ -314,6 +506,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35de58bf_4f8f4fe0",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff6c6d9_cee28b96",
+      "range": {
+        "startLine": 224,
+        "startChar": 59,
+        "endLine": 224,
+        "endChar": 60
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efefe96d_cda88988",
@@ -327,6 +543,30 @@
       "writtenOn": "2021-10-01T16:02:15Z",
       "side": 1,
       "message": "nit: can we consense this to something like\n```\n  if(__system_property_set(\"sys.trace.traced_started\", \"1\"))\n    PERFETTO_PLOG(\"Failed to set sys.trace.traced_started\");\n  }\n```\n\n(PLOG should also log the errno)\n\nAnd optionally clarify in the comment that this is only used for boot tracing atm (so it\u0027s fine even if the sysprop setting fails).",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 3
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025e3fa6_15328063",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "efefe96d_cda88988",
       "range": {
         "startLine": 225,
         "startChar": 0,

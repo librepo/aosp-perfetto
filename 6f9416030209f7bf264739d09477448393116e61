@@ -426,6 +426,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4d9f9a_90584121",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T16:55:29Z",
+      "side": 1,
+      "message": "Yep, removed it.",
+      "parentUuid": "183b4f81_6d052150",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "574c078f_cd399628",
