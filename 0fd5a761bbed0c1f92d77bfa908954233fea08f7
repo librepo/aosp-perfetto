@@ -16,6 +16,46 @@
       "message": "PTAL, this should help with Perfetto lifetime management in some Chrome test suites where some of the tests want in-process tracing while others need the actual tracing service.",
       "revId": "0fd5a761bbed0c1f92d77bfa908954233fea08f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5adc82_f11215a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-01T13:48:00Z",
+      "side": 1,
+      "message": "Nice, this makes a bunch of things easier to deal with 😊",
+      "revId": "0fd5a761bbed0c1f92d77bfa908954233fea08f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c533b917_934eb865",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-01T13:48:00Z",
+      "side": 1,
+      "message": "If we were to test specific data sources that have static state themselves, we\u0027d have to reset such state explicitly separately right?",
+      "range": {
+        "startLine": 1709,
+        "startChar": 11,
+        "endLine": 1709,
+        "endChar": 24
+      },
+      "revId": "0fd5a761bbed0c1f92d77bfa908954233fea08f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
