@@ -380,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "070292f5_c2b0eef2",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "I have a similar question - does the class of the service matter here, and if so, why was late_start chosen (I assume you copied from above).",
+      "parentUuid": "feeb5595_aa2c8b83",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "574c078f_cd399628",
         "filename": "perfetto.rc",
         "patchSetId": 2

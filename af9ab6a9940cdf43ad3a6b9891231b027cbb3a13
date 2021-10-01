@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac35a67e_7a9f9b2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "Optional: description: I\u0027d consider including a short sentence stating that this is a simple form of boot tracing, and that there are plans to expand this in the future (such as early kernel ftrace events and such).",
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138cae32_a64e6345",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "Nit: imho, this wording is a bit complicated. I\u0027d consider something along the lines of:\n\n# persist.debug.perfetto.boottrace\u003d1 can be manually set after boot (to record\n# a trace on the next reboot), and we don\u0027t want to immediately start a trace\n# when setting the debug property. So we turn \"ro.persistent_properties.ready\"\n# into a trigger, and then check whether we should start tracing when the trigger\n# fires.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 38
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fab53e5_1a4e82ec",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "I won\u0027t insist one way or another, but I\u0027d probably leave the sysprop set under the assumption that the user will want to trace a couple of reboots during a debugging/measuring session.\n\nSo it\u0027ll be on the user to remember to clear this after they\u0027re done.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9acf24_64a5a428",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "Sanity checking: this will proceed even if the file doesn\u0027t exist? At least the commandline rm returns a nonzero code if the file doesn\u0027t exist, and I don\u0027t know whether the init language expects every step to succeed before proceeding.",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efefe96d_cda88988",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:02:15Z",
+      "side": 1,
+      "message": "nit: can we consense this to something like\n```\n  if(__system_property_set(\"sys.trace.traced_started\", \"1\"))\n    PERFETTO_PLOG(\"Failed to set sys.trace.traced_started\");\n  }\n```\n\n(PLOG should also log the errno)\n\nAnd optionally clarify in the comment that this is only used for boot tracing atm (so it\u0027s fine even if the sysprop setting fails).",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 3
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
