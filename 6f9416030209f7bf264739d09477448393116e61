@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3b3184_6e2cdc78",
+        "filename": "docs/howto/android-boot-tracing.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6641a573_13bed93a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d1b735_4614ef0c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-30T18:35:09Z",
       "side": 1,
       "message": "instead of adding a new section can we put this under case-studies ?\n\nI know that is not perfect but imho better than yet another category.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f51b8ae_e563efbd",
+        "filename": "docs/toc.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d1b735_4614ef0c",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -164,6 +212,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b08665_a460f047",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "property:sys.boot_completed may be reset on reboot (https://cs.android.com/android/_/android/platform/system/core/+/0a671e24f516143426d4bd585ff76b8cfb88de7f:rootdir/init.rc;l\u003d1225;drc\u003d2163bbbd34fc725959d2075240cfd03dd1c189a3)\n\nWe don\u0027t want to _trigger_ on property:sys.boot_completed, we want to _trigger_ on property:persist.debug.perfetto.boottrace\u003d1 and start the service only if property:sys.boot_completed is still empty.\n\nIt\u0027s subtle, let me add a comment.\n\nAnd please, feel free to suggest alternative wording for the comment.",
+      "parentUuid": "416ce500_8df370ee",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f9e91c_0d78669a",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "I was undecided on this, but you\u0027re right, it\u0027s a little bit safer.\n\nDone.",
+      "parentUuid": "1c7296ca_bc69cad0",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c91860f_51dc24d8",
@@ -187,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d06411d_a60fe120",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "Good idea, done.\n\nBTW, the perfetto cmd seems to try and overwrite the file (https://cs.android.com/android/_/android/platform/external/perfetto/+/c10e58491f2a311709eca9b133cf8241c565781f:src/perfetto_cmd/perfetto_cmd.cc;l\u003d966;drc\u003dd26e648b7c82358ee79550dceaffb6b15cecf3ac), but it succeeds only if it\u0027s owned by shell.",
+      "parentUuid": "2c91860f_51dc24d8",
+      "range": {
+        "startLine": 104,
+        "startChar": 104,
+        "endLine": 104,
+        "endChar": 155
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20587519_fdf0359a",
@@ -200,6 +320,30 @@
       "writtenOn": "2021-09-30T18:35:09Z",
       "side": 1,
       "message": "out of curiosity why this and not main? \"main\" seems to happen a bit earlier?",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeb5595_aa2c8b83",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "Not sure I understand the comment, could you expand, please?",
+      "parentUuid": "20587519_fdf0359a",
       "range": {
         "startLine": 105,
         "startChar": 10,
@@ -247,6 +391,30 @@
       "side": 1,
       "message": "I think this is purely so that the resulting file is owned by shell (which is the user that will be used to adb pull the file).\nThis should be the same thing that happens when one does \"adb shell perfetto ...\".\n\nNote that selinux-wise perfetto has an exec-auto-trans rule and this should auto transition into the perfetto.te domain.\n\nIf the user here is set to nobody then we\u0027d end up with a file that has ACLS like\n\nnobody.nobody rw-------- which will be unpullable by adb, regardless of the selinux label.",
       "parentUuid": "574c078f_cd399628",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60aea5fe_c8bde304",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T11:30:30Z",
+      "side": 1,
+      "message": "Exactly, do you think there\u0027s a problem with that?",
+      "parentUuid": "a5c965be_a92ca4b3",
       "range": {
         "startLine": 108,
         "startChar": 9,
