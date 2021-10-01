@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49432fb7_2aabc628",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T16:05:16Z",
+      "side": 1,
+      "message": "Out of curiosity, since you probably understand this the best now: when exactly does this end up starting traced \u0026 traced_probes, is it when the persistent sysprops are first loaded?\n\nReason I\u0027m asking is: does the \"class late_start\" under the daemons matter? Or would the daemons get started as soon as this prop is loaded, regardless of their class?\n\nAnd a follow-on question: are we always guaranteed that traced is started in response to this sysprop, by the time we get to this trigger?",
+      "range": {
+        "startLine": 107,
+        "startChar": 78,
+        "endLine": 107,
+        "endChar": 110
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fab53e5_1a4e82ec",
         "filename": "perfetto.rc",
         "patchSetId": 4
