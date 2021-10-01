@@ -1860,11 +1860,13 @@ auto GetWriteLogMessageRefLambda = []() {
   };
 };
 
-void CheckLogMessagePresent(const std::vector<char>& raw_trace) {
+void CheckTypedArguments(
+    const std::vector<char>& raw_trace,
+    std::function<void(const perfetto::protos::gen::TrackEvent&)> checker) {
   perfetto::protos::gen::Trace parsed_trace;
   ASSERT_TRUE(parsed_trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
 
-  bool found_args = false;
+  bool found_begin_slice = false;
   for (const auto& packet : parsed_trace.packet()) {
     if (!packet.has_track_event())
       continue;
@@ -1874,13 +1876,20 @@ void CheckLogMessagePresent(const std::vector<char>& raw_trace) {
       continue;
     }
 
-    EXPECT_TRUE(track_event.has_log_message());
-    const auto& log = track_event.log_message();
-    EXPECT_EQ(1u, log.source_location_iid());
-    EXPECT_EQ(2u, log.body_iid());
-    found_args = true;
+    checker(track_event);
+    found_begin_slice = true;
   }
-  EXPECT_TRUE(found_args);
+  EXPECT_TRUE(found_begin_slice);
+}
+
+void CheckLogMessagePresent(const std::vector<char>& raw_trace) {
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_TRUE(track_event.has_log_message());
+                        const auto& log = track_event.log_message();
+                        EXPECT_EQ(1u, log.source_location_iid());
+                        EXPECT_EQ(2u, log.body_iid());
+                      });
 }
 
 }  // namespace
@@ -2098,6 +2107,45 @@ TEST_P(PerfettoApiTest, TrackEventArgs_RefLambda) {
   // Find untyped argument.
   EXPECT_THAT(ReadSlicesFromTrace(raw_trace),
               ElementsAre("B:foo.E(arg=(string)value)"));
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_Flow) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("foo", "E", perfetto::Flow(42));
+  TRACE_EVENT_END("foo");
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(
+      raw_trace, [](const perfetto::protos::gen::TrackEvent& track_event) {
+        EXPECT_THAT(track_event.flow_ids(), testing::ElementsAre(42));
+      });
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_TerminatingFlow) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  TRACE_EVENT_BEGIN("foo", "E", perfetto::TerminatingFlow(42));
+  TRACE_EVENT_END("foo");
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_THAT(track_event.terminating_flow_ids(),
+                                    testing::ElementsAre(42));
+                      });
 }
 
 struct InternedLogMessageBody
