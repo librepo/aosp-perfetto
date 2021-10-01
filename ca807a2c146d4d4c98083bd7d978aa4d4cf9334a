@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab37b924_b83c5d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-01T23:00:31Z",
+      "side": 1,
+      "message": "And PTAL at the final one :). ",
+      "revId": "ca807a2c146d4d4c98083bd7d978aa4d4cf9334a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
