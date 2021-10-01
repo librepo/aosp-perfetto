@@ -94,4 +94,17 @@ message ChromeFrameReporter {
 
   // The id of layer_tree_host that the frame has been produced for.
   optional uint64 layer_tree_host_id = 11;
+
+  //Blink breakdown subsections that are reported in the trace file.
+  optional uint64 handle_input_events = 12;
+  optional uint64 animate = 13;
+  optional uint64 style_update = 14;
+  optional uint64 layout_update = 15;
+  optional uint64 prepaint = 16;
+  optional uint64 compositing_inputs = 17;
+  optional uint64 compositing_assignments = 18;
+  optional uint64 paint = 19;
+  optional uint64 composite_commit = 20;
+  optional uint64 update_layers = 21;
+  optional uint64 begin_main_sent_to_started = 22;
 }
