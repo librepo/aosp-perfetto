@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7912858_09650d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T17:11:44Z",
+      "side": 1,
+      "message": "Init script LGTM. I didn\u0027t review the markdown since Primiano already made a pass over it.",
+      "revId": "547a4076cb7d8b04b72b31b0e04c1f3c991cafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6121a1f0_950e6847",
+        "filename": "perfetto.rc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-01T17:11:44Z",
+      "side": 1,
+      "message": "optional nit: no longer 2 triggers",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 18
+      },
+      "revId": "547a4076cb7d8b04b72b31b0e04c1f3c991cafee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
