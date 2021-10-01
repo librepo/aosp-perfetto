@@ -231,6 +231,30 @@
       },
       "revId": "6f9416030209f7bf264739d09477448393116e61",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c965be_a92ca4b3",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T08:05:47Z",
+      "side": 1,
+      "message": "I think this is purely so that the resulting file is owned by shell (which is the user that will be used to adb pull the file).\nThis should be the same thing that happens when one does \"adb shell perfetto ...\".\n\nNote that selinux-wise perfetto has an exec-auto-trans rule and this should auto transition into the perfetto.te domain.\n\nIf the user here is set to nobody then we\u0027d end up with a file that has ACLS like\n\nnobody.nobody rw-------- which will be unpullable by adb, regardless of the selinux label.",
+      "parentUuid": "574c078f_cd399628",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
