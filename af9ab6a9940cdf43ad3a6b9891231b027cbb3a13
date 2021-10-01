@@ -18,6 +18,92 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78922650_390df260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "LG with final comments. plz check that jeff is fine with \"shell\" as a user (although I can\u0027t think of many other ways around it)",
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699df926_24e3fa59",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "Go for 32768 \n\nMy rough estimation is ~1 MB/s and boot takes north of 30s",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed7c509_32046fcf",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "+ \"via `adb shell pkill -u shell perfetto`\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1925ae_b6d0b400",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "I\u0027d say \"which happens after /data has been mounted\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 68,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "138cae32_a64e6345",
@@ -89,6 +175,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7450bb21_abf4be47",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "Hmm no I can see this going wrong in benchmark / labs and people forgetting about this.\nI\u0027d keep the clearing.",
+      "parentUuid": "5fab53e5_1a4e82ec",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d9acf24_64a5a428",
         "filename": "perfetto.rc",
         "patchSetId": 4
@@ -129,6 +239,76 @@
         "startChar": 4,
         "endLine": 109,
         "endChar": 58
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bac08c3_db7c5027",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "This \"rm\" is not the /system/bin/rm it\u0027s an init action that will trigger a remove() internally in init[1], there is no -f here. \nThe alternative would be doing exec rm ... which will spawn a subshell, but that would slow down boot for little reason.\nIt logs an error it\u0027s not the end of the world IMHO\n\n[1] https://cs.android.com/android/platform/superproject/+/master:system/core/init/builtins.cpp;l\u003d851?q\u003df:init%20rm%20unlink%20wait_for_prop",
+      "parentUuid": "9673c8d4_9e3780a9",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9811d647_0b12f954",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "can you add a comment to explain this is to linearize with the consumer socket being in listen() mode.\nOtherwise I can see somebody refactoring this without thinking in future",
+      "range": {
+        "startLine": 110,
+        "startChar": 28,
+        "endLine": 110,
+        "endChar": 42
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff6c6d9_cee28b96",
+        "filename": "src/traced/service/service.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "Say explicitly that this is only used for boot-tracing (see $name_of_the_rule)",
+      "range": {
+        "startLine": 224,
+        "startChar": 59,
+        "endLine": 224,
+        "endChar": 60
       },
       "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

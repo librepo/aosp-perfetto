@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "183b4f81_6d052150",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-01T16:26:37Z",
+      "side": 1,
+      "message": "we just checked this is useless. It makes sense only for services that are auto-started by init, not for things where we have an explicement start statement.",
+      "parentUuid": "070292f5_c2b0eef2",
+      "range": {
+        "startLine": 105,
+        "startChar": 10,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "574c078f_cd399628",
         "filename": "perfetto.rc",
         "patchSetId": 2
