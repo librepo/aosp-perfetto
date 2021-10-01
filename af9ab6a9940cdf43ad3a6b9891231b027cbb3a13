@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9673c8d4_9e3780a9",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2021-10-01T16:10:47Z",
+      "side": 1,
+      "message": "My experience is that this generates an error message but does not stop the rest of the comments.  However, it might be nice to make this \u0027rm -f\u0027 to suppress the file-does-not-exist error message.",
+      "parentUuid": "3d9acf24_64a5a428",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 58
+      },
+      "revId": "af9ab6a9940cdf43ad3a6b9891231b027cbb3a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efefe96d_cda88988",
         "filename": "src/traced/service/service.cc",
         "patchSetId": 4
