@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54a3ea4_2cae3b82",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-01T14:32:18Z",
+      "side": 1,
+      "message": "As discussed offline, replaced the use of sys.boot_completed with ro.persistent_properties.ready",
+      "parentUuid": "79b08665_a460f047",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "6f9416030209f7bf264739d09477448393116e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c91860f_51dc24d8",
