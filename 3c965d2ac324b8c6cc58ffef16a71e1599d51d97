@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9c822a_7c92ec6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-04T20:03:26Z",
+      "side": 1,
+      "message": "LGTM as std::unordered_map says explicitly \n\"References and pointers to either key or data stored in the container are only invalidated by erasing that element, even when the corresponding iterator is invalidated.\"\n\n(which I didn\u0027t know)",
+      "revId": "3c965d2ac324b8c6cc58ffef16a71e1599d51d97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
