@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0027b10_6decaa10",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1137668
+      },
+      "writtenOn": "2021-10-04T16:34:56Z",
+      "side": 1,
+      "message": "Do we need backslashes like before?",
+      "revId": "bf487cf7d6c84e92e821b12d8bb15c1f1599e54d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
