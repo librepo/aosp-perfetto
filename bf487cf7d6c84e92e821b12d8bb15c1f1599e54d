@@ -16,6 +16,24 @@
       "message": "Do we need backslashes like before?",
       "revId": "bf487cf7d6c84e92e821b12d8bb15c1f1599e54d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6446dd64_71fb0925",
+        "filename": "docs/case-studies/android-boot-tracing.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-04T16:38:37Z",
+      "side": 1,
+      "message": "Now it\u0027s between backticks, the backslash should not be needed",
+      "parentUuid": "d0027b10_6decaa10",
+      "revId": "bf487cf7d6c84e92e821b12d8bb15c1f1599e54d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
