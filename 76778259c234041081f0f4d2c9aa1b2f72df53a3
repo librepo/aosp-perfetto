@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afd6693_679ca2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-04T13:35:25Z",
+      "side": 1,
+      "message": "Lalit, could you PTAL again?\n\nThe delta from the last patchset is the fix in the selection_controller.ts?",
+      "revId": "76778259c234041081f0f4d2c9aa1b2f72df53a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
