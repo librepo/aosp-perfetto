@@ -16,6 +16,207 @@
       "message": "Please take a look :).",
       "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e30a509_fd0a8c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5801d697_357ed017",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "nit: snake_case for C++",
+      "range": {
+        "startLine": 1292,
+        "startChar": 6,
+        "endLine": 1292,
+        "endChar": 24
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b57055_a51f3490",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "This one is a constant so I think we could only intern it once in the constructor (or even if we don\u0027t do that I don\u0027t think it is necessary to sprintf here).",
+      "range": {
+        "startLine": 1294,
+        "startChar": 0,
+        "endLine": 1296,
+        "endChar": 59
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc0569b_e01b0b63",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "So I think in these cases you don\u0027t want/need to set the value of the arg to (e.g.) may_writepage\u003d42 just to 42\n\nwhen we display the args it will end up looking like this:\n\n  Key:          Value:\n  order         order\u003d3\n  may_writepage may_writepage\u003d42\n  ...\n  \ninstead it should look like:\n\n  Key:          Value:\n  order         3\n  may_writepage 42\n  ...",
+      "range": {
+        "startLine": 1298,
+        "startChar": 0,
+        "endLine": 1307,
+        "endChar": 69
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476275ca_e0799af9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "Variadic::Integer",
+      "range": {
+        "startLine": 1311,
+        "startChar": 47,
+        "endLine": 1311,
+        "endChar": 63
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89e0def_b58e0d83",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1313,
+        "startChar": 21,
+        "endLine": 1313,
+        "endChar": 37
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35938c86_206edb1d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1315,
+        "startChar": 20,
+        "endLine": 1315,
+        "endChar": 37
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1aeacee_c370eaac",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "nit: could we name it \u0027mm_vmscan_direct_reclaim nr_reclaimed\u003d?\u0027 or something?\nThat way if we never see the end event at least the user will know we were stuck in a direct reclaim.",
+      "range": {
+        "startLine": 1317,
+        "startChar": 54,
+        "endLine": 1317,
+        "endChar": 67
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b392975_eb26f40d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-05T15:39:07Z",
+      "side": 1,
+      "message": "nit: snake_case",
+      "range": {
+        "startLine": 1327,
+        "startChar": 63,
+        "endLine": 1327,
+        "endChar": 79
+      },
+      "revId": "587e6ab5fdeaa8fbb8860fb9faf2e034d75a7b08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
