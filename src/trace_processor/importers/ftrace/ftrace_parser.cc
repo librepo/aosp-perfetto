@@ -56,6 +56,7 @@
 #include "protos/perfetto/trace/ftrace/systrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/task.pbzero.h"
 #include "protos/perfetto/trace/ftrace/thermal.pbzero.h"
+#include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 
@@ -125,6 +126,7 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       workqueue_id_(context_->storage->InternString("workqueue")),
       irq_id_(context_->storage->InternString("irq")),
       ret_arg_id_(context_->storage->InternString("ret")),
+      direct_reclaim_id_(context->storage->InternString("direct_reclaim")),
       vec_arg_id_(context->storage->InternString("vec")),
       gpu_mem_total_name_id_(context->storage->InternString("GPU Memory")),
       gpu_mem_total_unit_id_(context->storage->InternString(
@@ -496,6 +498,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kScmCallEndFieldNumber: {
         ParseScmCallEnd(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimBeginFieldNumber: {
+        ParseDirectReclaimBegin(ts, pid, data);
+        break;
+      }
+      case FtraceEvent::kMmVmscanDirectReclaimEndFieldNumber: {
+        ParseDirectReclaimEnd(ts, pid, data);
         break;
       }
       case FtraceEvent::kWorkqueueExecuteStartFieldNumber: {
@@ -1266,6 +1276,62 @@ void FtraceParser::ParseScmCallEnd(int64_t timestamp,
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->End(timestamp, track_id);
+}
+
+void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,
+                                           uint32_t pid,
+                                           ConstBytes blob) {
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::MmVmscanDirectReclaimBeginFtraceEvent::Decoder
+      directReclaimBegin(blob.data, blob.size);
+
+  char name[64];
+  sprintf(name, "mm_vmscan_direct_reclaim");
+  StringId name_id = context_->storage->InternString(name);
+
+  char order[64];
+  sprintf(order, "order=%d", directReclaimBegin.order());
+  StringId order_id = context_->storage->InternString(order);
+  char may_writepage[64];
+  sprintf(may_writepage, "may_writepage=%d",
+          directReclaimBegin.may_writepage());
+  StringId may_writepage_id = context_->storage->InternString(may_writepage);
+  char gfp_flags[64];
+  sprintf(gfp_flags, "gfp_flags=%u", directReclaimBegin.gfp_flags());
+  StringId gfp_flags_id = context_->storage->InternString(gfp_flags);
+
+  auto args_inserter = [this, &order_id, &may_writepage_id,
+                        &gfp_flags_id](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(direct_reclaim_id_, Variadic::String(order_id));
+    inserter->AddArg(direct_reclaim_id_, Variadic::String(may_writepage_id));
+    inserter->AddArg(direct_reclaim_id_, Variadic::String(gfp_flags_id));
+  };
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
+                                         uint32_t pid,
+                                         ConstBytes blob) {
+  protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob.data, blob.size);
+  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
+  TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+  protos::pbzero::MmVmscanDirectReclaimEndFtraceEvent::Decoder directReclaimEnd(
+      blob.data, blob.size);
+
+  const auto opt_slice_id = context_->slice_tracker->End(timestamp, track_id);
+  if (opt_slice_id) {
+    auto* slice_table = context_->storage->mutable_slice_table();
+    uint32_t row_idx = *slice_table->id().IndexOf(*opt_slice_id);
+
+    char str[128];
+    sprintf(str, "mm_vmscan_direct_reclaim nr_reclaimed=%llu",
+            directReclaimEnd.nr_reclaimed());
+    StringId name_id = context_->storage->InternString(str);
+
+    slice_table->mutable_name()->Set(row_idx, name_id);
+  }
 }
 
 void FtraceParser::ParseWorkqueueExecuteStart(
