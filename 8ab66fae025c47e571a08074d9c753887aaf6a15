@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28397084_fc0a4f09",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-05T14:21:14Z",
+      "side": 1,
+      "message": "This seems like the right place for the move (this is the template that handles the last arg).\n\nComment and TODO on the template it is in need of updating though.",
+      "parentUuid": "6d3bb783_e25d5137",
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de03ae8_1930350f",
         "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
         "patchSetId": 2
@@ -48,6 +66,23 @@
       "writtenOn": "2021-10-05T12:45:09Z",
       "side": 1,
       "message": "nit: space above template.",
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc0539d8_a31f855e",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-05T14:21:14Z",
+      "side": 1,
+      "message": "Maybe add a comment here that this is an intermediary lambda and thus the context isn\u0027t moved but passed by ref",
       "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
