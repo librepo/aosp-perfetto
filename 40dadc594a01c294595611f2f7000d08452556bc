@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ea06d41_8d9f3806",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-05T14:14:46Z",
+      "side": 1,
+      "message": "should we update this to use AddDebugAnnotation() and set another field using pbzero bindings to demonstrate how that is done?",
+      "revId": "40dadc594a01c294595611f2f7000d08452556bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "534db72a_869c4deb",
         "filename": "include/perfetto/tracing/event_context.h",
         "patchSetId": 2
