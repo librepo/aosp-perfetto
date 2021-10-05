@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f39e01_12f130db",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T15:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28397084_fc0a4f09",
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de03ae8_1930350f",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-10-05T12:45:09Z",
       "side": 1,
       "message": "nit: space above template.",
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c07476c_4eef101b",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T15:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de03ae8_1930350f",
       "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -87,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bacd3c_06723922",
+        "filename": "include/perfetto/tracing/internal/write_track_event_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T15:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc0539d8_a31f855e",
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa37feb_0de96da8",
@@ -100,6 +154,30 @@
       "writtenOn": "2021-10-05T12:45:09Z",
       "side": 1,
       "message": "Should some of these test the scoped version at least once?\n\n{\n  TRACE_EVENT(\"foo\", \"E\", GetWriteLogMessageRefLambda(), \"arg\", \"value\");\n}",
+      "range": {
+        "startLine": 1972,
+        "startChar": 1,
+        "endLine": 1973,
+        "endChar": 25
+      },
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27af46ad_da23bf8a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T15:21:21Z",
+      "side": 1,
+      "message": "Hm, I do want all TrackEventArgs_* tests to be consistent. I don\u0027t have a preference for it being TRACE_EVENT_BEGIN or TRACE_EVENT, though, so would be happy to change them if you want me to. \n\nWDYT?",
+      "parentUuid": "4fa37feb_0de96da8",
       "range": {
         "startLine": 1972,
         "startChar": 1,
