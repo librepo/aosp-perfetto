@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534db72a_869c4deb",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-05T11:27:52Z",
+      "side": 1,
+      "message": "Do we have such cases right now? Is it wise to expand the API before we have a firm use case for this? I believe there is no way to \"optionally\" emit an argument besides in the lambda. Or is the old AddDebugAnnotation method already used to do this?",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 22
+      },
+      "revId": "40dadc594a01c294595611f2f7000d08452556bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
