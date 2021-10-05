@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b2054c_ff6cfeb0",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T16:20:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46474c2_065d69e3",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8299160b_0fc97e08",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I think Sami typically checked this manually using one of the tests (or one of the tracing_module.cc?) and its compiled assembly.. Maybe we could do that again 😊",
       "parentUuid": "8299160b_0fc97e08",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9236862d_da124549",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T16:20:22Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d want to do this a bit later to avoid blocking this patch, as I do want to land the RunLoop::Quit fix and (even if we are not inlining things properly here) in the near future the usage will be limited to relatively obscure use cases.",
+      "parentUuid": "af3c1a57_918718bb",
       "range": {
         "startLine": 26,
         "startChar": 0,
