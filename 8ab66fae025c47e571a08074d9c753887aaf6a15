@@ -186,6 +186,30 @@
       },
       "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db562f05_76ba7c2b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-05T16:06:52Z",
+      "side": 1,
+      "message": "Umm I was more thinking of it as an explicit test that TRACE_EVENT works the same as TRACE_EVENT_BEGIN. Rather then switching all of them.\n\nUnder the hood TRACE_EVENT is just a call to TRACE_EVENT_BEGIN and TRACE_EVENT_END, but it sort of feels like tests should ensure that is true as well no?\n\nThere are various tests in this file that test both TRACE_EVENT_BEGIN and TRACE_EVENT side by side, if you don\u0027t want that for these particular tests I don\u0027t feel strongly was just a suggestion.",
+      "parentUuid": "27af46ad_da23bf8a",
+      "range": {
+        "startLine": 1972,
+        "startChar": 1,
+        "endLine": 1973,
+        "endChar": 25
+      },
+      "revId": "8ab66fae025c47e571a08074d9c753887aaf6a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
