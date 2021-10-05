@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70386179_6fe89401",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T16:05:52Z",
+      "side": 1,
+      "message": "I have played with similar (albeit simplified) code in godbolt and it was able to replace it with a simple call, yes.",
+      "parentUuid": "8299160b_0fc97e08",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e241dc8_23700448",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-05T12:51:18Z",
       "side": 1,
       "message": "We try to have our api_integrationtests also act as documentation of sorts, for this multiple flows it might make sense to emit multiple events so that its a valid trace with a valid flow that would appear in the UI so when people copy it they can see it worked.\n\n```\n{\nTRACE_EVENT(\"foo\", \"E\", perfetto::Flow(1), perfetto::Flow(2), perfetto::Flow(3));\nTRACE_EVENT(\"foo1End\", \"E\", perfetto::TerminatingFlow(1));\nTRACE_EVENT(\"foo2And3End\", \"E\", perfetto::TerminatingFlow(2), perfetto::TerminatingFlow(3));\n}\n```",
+      "range": {
+        "startLine": 2156,
+        "startChar": 0,
+        "endLine": 2159,
+        "endChar": 0
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a914d1_bef5c6c4",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T16:05:52Z",
+      "side": 1,
+      "message": "Thanks, done!",
+      "parentUuid": "4e241dc8_23700448",
       "range": {
         "startLine": 2156,
         "startChar": 0,
