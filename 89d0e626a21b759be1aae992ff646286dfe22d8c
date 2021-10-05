@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6672f1_2d585e1c",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-05T22:31:48Z",
+      "side": 1,
+      "message": "I looked at the dissembly of a test (with only TRACE_EVENT_BEGIN + perfetto::Flow) — https://pastebin.com/LTVAGJ5J. I\u0027m not very good at assembly, but seems to be correct!",
+      "parentUuid": "36a6f40a_8b6f5d52",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e241dc8_23700448",
