@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a46474c2_065d69e3",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-05T16:07:34Z",
+      "side": 1,
+      "message": "nit: A",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8299160b_0fc97e08",
         "filename": "include/perfetto/tracing/track_event_args.h",
         "patchSetId": 3
@@ -37,6 +60,30 @@
       "writtenOn": "2021-10-05T16:05:52Z",
       "side": 1,
       "message": "I have played with similar (albeit simplified) code in godbolt and it was able to replace it with a simple call, yes.",
+      "parentUuid": "8299160b_0fc97e08",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "89d0e626a21b759be1aae992ff646286dfe22d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3c1a57_918718bb",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-05T16:07:34Z",
+      "side": 1,
+      "message": "I think Sami typically checked this manually using one of the tests (or one of the tracing_module.cc?) and its compiled assembly.. Maybe we could do that again 😊",
       "parentUuid": "8299160b_0fc97e08",
       "range": {
         "startLine": 26,
