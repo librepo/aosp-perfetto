@@ -22,6 +22,30 @@
       },
       "revId": "2cac07b0f803fad494a397505b791a57f08a432d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73a00cb_647a248a",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-06T16:43:12Z",
+      "side": 0,
+      "message": "My understanding is:\n\nb/201984759 was caused by the `upid` for perf samples not being present in the map http://shortn/_DpDiAYr2Ar, which lines 1017-1020 are fixing by selecting that pid which then gets added into the map http://shortn/_iOiEvDNl8O.\n\nDo we need to extract any more information from this SQL query?",
+      "parentUuid": "a3d9a02a_d0bd7e6f",
+      "range": {
+        "startLine": 1048,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 58
+      },
+      "revId": "2cac07b0f803fad494a397505b791a57f08a432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
