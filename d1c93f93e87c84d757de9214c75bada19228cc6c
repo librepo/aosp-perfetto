@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5d59f8_7db72ee6",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-06T16:51:33Z",
+      "side": 1,
+      "message": "this file is auto-generated.\nThis should be done with a union of:\n\n1. Adding this bit to BUILD.extras (Which is copy-pasted here)\n2. change gen_bazel to do the     defines \u003d [\"EXTERNAL_DEPLOYMENT\"] below",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "d1c93f93e87c84d757de9214c75bada19228cc6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f32a8fe_517f8282",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-06T16:51:33Z",
+      "side": 1,
+      "message": "is it enough to do this only here? What about all the other static libraries (within perfetto) that this depends on? don\u0027t they need that define as well?\nI guess I don\u0027t know what this does fully.",
+      "range": {
+        "startLine": 3760,
+        "startChar": 0,
+        "endLine": 3760,
+        "endChar": 38
+      },
+      "revId": "d1c93f93e87c84d757de9214c75bada19228cc6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
