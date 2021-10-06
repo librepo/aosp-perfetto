@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d9a02a_d0bd7e6f",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-06T16:18:34Z",
+      "side": 0,
+      "message": "I think you still want to add a track group right? You just don\u0027t want to auto expand it. Or am I missing something?",
+      "range": {
+        "startLine": 1048,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 58
+      },
+      "revId": "2cac07b0f803fad494a397505b791a57f08a432d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
