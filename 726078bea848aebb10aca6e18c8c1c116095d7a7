@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380f796d_10d31374",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-06T17:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3c20a1_0edc1564",
+      "range": {
+        "startLine": 794,
+        "startChar": 9,
+        "endLine": 794,
+        "endChar": 52
+      },
+      "revId": "726078bea848aebb10aca6e18c8c1c116095d7a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197db5d1_042468c0",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-01T13:35:39Z",
       "side": 1,
       "message": "nit: we could try reducing the \"else\" branches here into a single default initialized config, e.g. something like:\n\n  // Start out with an empty config by default.\n  this.hasSavedConfig \u003d false;\n  this.config \u003d createEmptyRecordConfig();\n\n  // Try parsing the saved config and fall back to the default one if it fails.\n  const savedItem \u003d\n      window.localStorage.getItem(LOCAL_STORAGE_AUTOSAVE_CONFIG_KEY);\n  if (savedItem \u003d\u003d\u003d null)\n    return;\n\n  try {\n    ..\n    if (..) {\n      this.config \u003d validate..();\n      this.hasSavedConfig \u003d true;\n    }\n  } catch {}",
+      "revId": "726078bea848aebb10aca6e18c8c1c116095d7a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2824e16e_1ded7198",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-06T17:04:45Z",
+      "side": 1,
+      "message": "Yup, great suggestion",
+      "parentUuid": "197db5d1_042468c0",
       "revId": "726078bea848aebb10aca6e18c8c1c116095d7a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "835cb409_001b0fb3",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-06T17:04:45Z",
+      "side": 1,
+      "message": "Yeah reset button has been brought before, totally forgot about it. Added now",
+      "parentUuid": "7877b5d4_20b32147",
+      "range": {
+        "startLine": 917,
+        "startChar": 9,
+        "endLine": 917,
+        "endChar": 29
+      },
+      "revId": "726078bea848aebb10aca6e18c8c1c116095d7a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e89fb7b_034bcb32",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-01T13:35:39Z",
       "side": 1,
       "message": "Should we also disable this button after you click it, somehow?",
+      "range": {
+        "startLine": 922,
+        "startChar": 50,
+        "endLine": 922,
+        "endChar": 55
+      },
+      "revId": "726078bea848aebb10aca6e18c8c1c116095d7a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88df8dc5_cd84758e",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-06T17:04:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e89fb7b_034bcb32",
       "range": {
         "startLine": 922,
         "startChar": 50,
