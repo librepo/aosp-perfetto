@@ -37,6 +37,17 @@ package(default_visibility = ["//visibility:private"])
 
 licenses(["notice"])
 
+# For external deployment, invoke blaze as:
+#
+#     blaze build --define DEPLOYMENT=EXTERNAL_DEPLOYMENT
+#
+config_setting(
+    name = "external_deployment",
+    values = {
+        "define": "DEPLOYMENT=EXTERNAL_DEPLOYMENT",
+    },
+)
+
 exports_files(["NOTICE"])
 
 # ##############################################################################
@@ -3746,6 +3757,7 @@ perfetto_cc_library(
 # GN target: //src/trace_processor:trace_processor_shell
 perfetto_cc_binary(
     name = "trace_processor_shell",
+    defines = ["EXTERNAL_DEPLOYMENT"],
     srcs = [
         ":include_perfetto_base_base",
         ":include_perfetto_ext_base_base",
