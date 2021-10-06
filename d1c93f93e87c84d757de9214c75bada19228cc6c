@@ -45,6 +45,30 @@
       },
       "revId": "d1c93f93e87c84d757de9214c75bada19228cc6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77ba39d_33e7ce85",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-06T17:55:21Z",
+      "side": 1,
+      "message": "+1\n\nAlso this needs to be a part of gen_bazel - as Primiano said, this file is auto-generated.",
+      "parentUuid": "9f32a8fe_517f8282",
+      "range": {
+        "startLine": 3760,
+        "startChar": 0,
+        "endLine": 3760,
+        "endChar": 38
+      },
+      "revId": "d1c93f93e87c84d757de9214c75bada19228cc6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
