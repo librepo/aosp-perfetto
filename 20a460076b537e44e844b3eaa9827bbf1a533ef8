@@ -16,6 +16,24 @@
       "message": "Stephen, mind stamping this as well? Gerrit wants a second reviewer.",
       "revId": "20a460076b537e44e844b3eaa9827bbf1a533ef8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7138b41c_702539fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-06T13:39:19Z",
+      "side": 1,
+      "message": "Hmm going to be annoying if it always needs two reviewers. Perhaps that is changable?",
+      "parentUuid": "a0c7fc81_2a6417fb",
+      "revId": "20a460076b537e44e844b3eaa9827bbf1a533ef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
