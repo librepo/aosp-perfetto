@@ -178,6 +178,9 @@ void LogMessage(LogLev level,
 
 #if PERFETTO_ENABLE_LOG_RING_BUFFER()
 void MaybeSerializeLastLogsForCrashReporting() {
+  // Keep this function minimal. This is called from the watchdog thread with
+  // the watchdog mutex held and often when the system is in a sad state.
+
   // +1 to avoid that the NUL truncates the last msg.
   char buf[kLogRingBufSize + 1];
   g_log_ring_buffer.Read(buf, sizeof(buf));
