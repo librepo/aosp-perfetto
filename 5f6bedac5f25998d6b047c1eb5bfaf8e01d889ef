@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "380171c9_82965789",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Ha! I though about that option, but in the end a flat ring buffer seemed simpler to reason about (everything is a fixed-size for-loop, guaranteed to always terminate).\n\nOut of curiosity why do you think the 10 fixed-len solution would simplify things here? We still need the atomic / ringing anyways.\n\nthe only complexity is that \"FIND_FIRST_NUL\" (to avoid printing a half message) but IMHO doesn\u0027t seem a lot and this can fit more log lines with just 1KB of extra memory",
+      "parentUuid": "4160ad56_210c742e",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb4990f0_4a6dcc00",
         "filename": "src/base/log_ring_buffer.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-07T10:01:43Z",
       "side": 1,
       "message": "truncated",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ce30b8_456f0273",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4990f0_4a6dcc00",
       "range": {
         "startLine": 44,
         "startChar": 69,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c892af_87e63fcf",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e1abc1f_7b7fce0e",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b91468ef_af94aab4",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-07T10:01:43Z",
       "side": 1,
       "message": "If possible, I would put this right above the `wr_` definition and explain that, even if `wr_` overflows, we\u0027re fine because buf_ is a circular buffer.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7b586b_e1c9198b",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "IIRC static_assert must be a statement (Even if it\u0027s interrepeted at a different time) and cannot be part of a declaraion.\nWill add a comment to wr_ though.",
+      "parentUuid": "b91468ef_af94aab4",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ebca94_43c0fe21",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63707c26_bb551a38",
+      "range": {
+        "startLine": 78,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ee158a_0014d0f1",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-10-07T10:01:43Z",
       "side": 1,
       "message": "characters",
+      "range": {
+        "startLine": 90,
+        "startChar": 54,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c3180e_93ec83f6",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ee158a_0014d0f1",
       "range": {
         "startLine": 90,
         "startChar": 54,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d95448_8f02faef",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd92d0e5_9ae51f3e",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a798b5f9_b2a8e2ff",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-10-07T10:01:43Z",
       "side": 1,
       "message": "extra parentheses?",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e63899e_3c3b7898",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a798b5f9_b2a8e2ff",
       "range": {
         "startLine": 127,
         "startChar": 14,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e32f8e9_d2eecd23",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Yeah, fun thought to that  initially, then was too lazy for not wanting to add the #ifdef for clang\u0027s [[fallthrough]].\nDone now.",
+      "parentUuid": "d3a497f8_18a151ad",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd346880_b9fe0543",
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf67be21_9c0356df",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd346880_b9fe0543",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 92,
+        "endChar": 70
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d91e33a7_2196e2ac",
@@ -244,6 +484,30 @@
       "writtenOn": "2021-10-07T10:01:43Z",
       "side": 1,
       "message": "No need for this to be atomic: it\u0027s already guarded by `mutex`",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 19
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226a6e66_cc213e53",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:55:08Z",
+      "side": 1,
+      "message": "The reason why I made atomic was not because of synchronization, but only to prevent compiler optimizations (i.e. for the same reason why if you touch a flag in an interrupt handler, you want the flag to be volatile).\nI am never sure if the compiler will end up concluding, in its flow analysis, that \"there is no need to have this check, this variable cannot be altered in this flow\".\n\nBut then when I look at the examples in https://en.cppreference.com/w/cpp/thread/condition_variable they just use bool, so perhaps something in th e condition-variable wait lambda instructs the compiler to not assume single-flows. ¯\\_(ツ)_/¯\n\nGiven a test, made it just a bool.",
+      "parentUuid": "d91e33a7_2196e2ac",
       "range": {
         "startLine": 122,
         "startChar": 2,
