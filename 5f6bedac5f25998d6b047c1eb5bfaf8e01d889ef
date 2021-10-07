@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4990f0_4a6dcc00",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "truncated",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1abc1f_7b7fce0e",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "still",
+      "range": {
+        "startLine": 51,
+        "startChar": 37,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91468ef_af94aab4",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "If possible, I would put this right above the `wr_` definition and explain that, even if `wr_` overflows, we\u0027re fine because buf_ is a circular buffer.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63707c26_bb551a38",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "Append()s",
+      "range": {
+        "startLine": 78,
+        "startChar": 58,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ee158a_0014d0f1",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "characters",
+      "range": {
+        "startLine": 90,
+        "startChar": 54,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd92d0e5_9ae51f3e",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "oldest",
+      "range": {
+        "startLine": 91,
+        "startChar": 35,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a798b5f9_b2a8e2ff",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "extra parentheses?",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a497f8_18a151ad",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "How about\n\n```\ncase SKIP_CONSECUTIVE_NUL:\n    if (cur \u003d\u003d \u0027\\0\u0027)\n      break;\n    /* fallthrough */\ncase READBACK:\n```\n\nI find more readable, but I guess it\u0027s a matter of taste.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd346880_b9fe0543",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "truncate",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 92,
+        "endChar": 70
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91e33a7_2196e2ac",
+        "filename": "src/base/logging_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-07T10:01:43Z",
+      "side": 1,
+      "message": "No need for this to be atomic: it\u0027s already guarded by `mutex`",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 19
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
