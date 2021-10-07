@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63cd8485_3572c804",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T21:49:35Z",
+      "side": 1,
+      "message": "Ok you convinced me (although this introuced some different little challenges, but overall maybe a bit less).\nBut you will have on your conscience all those unused bytes  :P",
+      "parentUuid": "3ac15f6b_3e98c1e0",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb4990f0_4a6dcc00",
         "filename": "src/base/log_ring_buffer.h",
         "patchSetId": 2
