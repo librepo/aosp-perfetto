@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ac15f6b_3e98c1e0",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-07T17:25:06Z",
+      "side": 1,
+      "message": "I was thinking, loosely:\n* fixed-size slots avoid ever having to wrap a log string, so each memcpy in and out of the buffer can always cover the full message. There was also a smaller argument about not having to reglue the wrapped strings\n* And you\u0027d only need to do the LIFO logic on a slot index instead of an offset into the buffer.\n* 10 error/warning lines of scrollback should be sufficient (famous last words), so we don\u0027t need to go out of our way to maximise utilisation of this buffer.\n\nAlso, I don\u0027t have time to remember cpp atomics properly today, but at a glance: the buffer being made out of atomic chars looks weird. Shouldn\u0027t acquire-release on the ringbuf pointer be sufficient to guarantee visibility of intermediate writes to other threads?",
+      "parentUuid": "380171c9_82965789",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb4990f0_4a6dcc00",
         "filename": "src/base/log_ring_buffer.h",
         "patchSetId": 2
