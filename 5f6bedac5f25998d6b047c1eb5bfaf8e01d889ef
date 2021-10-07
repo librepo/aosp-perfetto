@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4160ad56_210c742e",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-07T11:14:39Z",
+      "side": 1,
+      "message": "Commenting on the design before getting into the specifics: do we truly need a densely-packed ringbuf reimplementation here?\n\nDo we lose that much if we instead make the ringbuf have ~10 fixed-size slots of a not-too-excessive length (128 bytes per entry?). Cons: wasted space for small log lines, as well as a fixed capacity in terms of entries. Still, I\u0027d consider a simpler solution.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb4990f0_4a6dcc00",
         "filename": "src/base/log_ring_buffer.h",
         "patchSetId": 2
