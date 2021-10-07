@@ -73,6 +73,30 @@
       },
       "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707a97fc_6faf2130",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1612058
+      },
+      "writtenOn": "2021-10-07T17:11:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure why, but it seems that without it, blaze in google3 will fail:\n\nERROR: /google/src/cloud/chenghaoyang/my_fig_workspace/google3/third_party/perfetto/BUILD:3750:19: Compiling third_party/perfetto/src/trace_processor/read_trace.cc failed: (Exit 1) clang failed: error executing command third_party/unsupported_toolchains/chromiumos/x86_64/wrappers/clang \u0027--target\u003dx86_64-cros-linux-gnu\u0027 -DCOMPILER_GCC3 -DCOMPILER_GCC4 -Dunix -DOS_LINUX \u0027-DGOOGLE_GLIBCXX_VERSION\u003d40901\u0027 ... (remaining 208 arguments skipped).  [forge_remote_host\u003dixol19]\nthird_party/perfetto/src/trace_processor/read_trace.cc:188:14: error: stack frame size of 34984 bytes in function \u0027perfetto::trace_processor::DecompressTrace\u0027 [-Werror,-Wframe-larger-than\u003d]\nutil::Status DecompressTrace(const uint8_t* data,\n             ^\n1 error generated.\nTarget //third_party/perfetto:trace_processor_shell failed to build",
+      "parentUuid": "2315b8a2_bdb3d5b6",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
