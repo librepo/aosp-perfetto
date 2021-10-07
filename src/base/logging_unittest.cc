@@ -23,6 +23,7 @@
 #include <thread>
 #include <vector>
 
+#include "perfetto/ext/base/crash_keys.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/base/log_ring_buffer.h"
 #include "test/gtest_and_gmock.h"
@@ -172,6 +173,39 @@ TEST(LogRingBufferTest, MultiThreadedWrites) {
   std::vector<std::string> actual_events = SplitString(buf, "\n");
   EXPECT_THAT(actual_events,
               testing::UnorderedElementsAreArray(expected_events));
+}
+
+TEST(CrashKeysTest, Basic) {
+  UnregisterAllCrashKeysForTesting();
+  CrashKey k1("key1");
+  CrashKey k2("key2");
+  CrashKey k3("key3");
+  CrashKey k4("key4");
+
+  RegisterCrashKey(&k1);
+  RegisterCrashKey(&k2);
+  k2.Set(42);
+
+  RegisterCrashKey(&k3);
+
+  k4.Set("value");
+  RegisterCrashKey(&k4);
+
+  char buf[1024];
+  memset(buf, 'x', sizeof(buf));
+  EXPECT_EQ(21u, SerializeCrashKeys(buf, sizeof(buf)));
+  EXPECT_STREQ(buf, "key2: 42\nkey4: value\n");
+
+  EXPECT_EQ(0u, SerializeCrashKeys(buf, 0));
+  EXPECT_STREQ(buf, "");
+
+  // Truncated output.
+  EXPECT_EQ(5u, SerializeCrashKeys(buf, 5 + 1));
+  EXPECT_STREQ(buf, "key2:");
+
+  EXPECT_EQ(0u, SerializeCrashKeys(buf, 1));
+  EXPECT_STREQ(buf, "");
+  UnregisterAllCrashKeysForTesting();
 }
 
 }  // namespace
