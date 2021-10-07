@@ -33,6 +33,46 @@
       "message": "I\u0027d defer to Primiano on this one - I\u0027m not sure what the affect of changing the flag here would be. Should we not restrict this to only apply in G3?",
       "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9952ce_7a7f9624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:57:26Z",
+      "side": 1,
+      "message": "LG with a minor note",
+      "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2315b8a2_bdb3d5b6",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T16:57:26Z",
+      "side": 1,
+      "message": "nit: don\u0027t think you need this",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
