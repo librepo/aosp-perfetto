@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155c0ad6_f9d83d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-07T12:55:35Z",
+      "side": 1,
+      "message": "lgtm -- Hector, I\u0027ll leave typescript nits to you 😊",
+      "revId": "0ea4e5b4f31ef19bcd1dc3c086f34a87903ed7dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3992d5b_6e9d1977",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-07T12:55:35Z",
+      "side": 1,
+      "message": "nit: the reset button padding looks a bit misshapen if you have an empty list (no stored configs) 😊",
+      "revId": "0ea4e5b4f31ef19bcd1dc3c086f34a87903ed7dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6560b19_38350fe7",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-07T12:55:35Z",
+      "side": 1,
+      "message": "uber-nit: you could make this an early return to reduce indentation below",
+      "revId": "0ea4e5b4f31ef19bcd1dc3c086f34a87903ed7dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3760733f_a5de27d6",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-07T12:55:35Z",
+      "side": 1,
+      "message": "Maybe: \"Load empty config\" or \"Clear current config\"?",
+      "revId": "0ea4e5b4f31ef19bcd1dc3c086f34a87903ed7dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
