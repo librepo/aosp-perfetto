@@ -17,13 +17,17 @@
 #ifndef INCLUDE_PERFETTO_EXT_BASE_WATCHDOG_POSIX_H_
 #define INCLUDE_PERFETTO_EXT_BASE_WATCHDOG_POSIX_H_
 
+#include "perfetto/base/time.h"
+#include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/thread_checker.h"
 
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
+#include <vector>
 
 namespace perfetto {
 namespace base {
@@ -41,6 +45,20 @@ bool ReadProcStat(int fd, ProcStat* out);
 // crashed.
 class Watchdog {
  public:
+  struct TimerData {
+    TimeMillis deadline{};  // Absolute deadline, CLOCK_MONOTONIC.
+    int thread_id = -1;     // The tid we'll dispatch the SIGABRT to on expiry.
+
+    TimerData() = default;
+    TimerData(TimeMillis d, int t) : deadline(d), thread_id(t) {}
+    bool operator<(const TimerData& x) const {
+      return std::tie(deadline, thread_id) < std::tie(x.deadline, x.thread_id);
+    }
+    bool operator==(const TimerData& x) const {
+      return std::tie(deadline, thread_id) == std::tie(x.deadline, x.thread_id);
+    }
+  };
+
   // Handle to the timer set to crash the program. If the handle is dropped,
   // the timer is removed so the program does not crash.
   class Timer {
@@ -51,11 +69,12 @@ class Watchdog {
    private:
     friend class Watchdog;
 
-    explicit Timer(uint32_t ms);
+    explicit Timer(Watchdog*, uint32_t ms);
     Timer(const Timer&) = delete;
     Timer& operator=(const Timer&) = delete;
 
-    Optional<timer_t> timerid_;
+    Watchdog* watchdog_ = nullptr;
+    TimerData timer_data_;
   };
   virtual ~Watchdog();
 
@@ -126,15 +145,21 @@ class Watchdog {
     std::unique_ptr<uint64_t[]> buffer_;
   };
 
-  explicit Watchdog(const Watchdog&) = delete;
+  Watchdog(const Watchdog&) = delete;
   Watchdog& operator=(const Watchdog&) = delete;
+  Watchdog(Watchdog&&) = delete;
+  Watchdog& operator=(Watchdog&&) = delete;
 
   // Main method for the watchdog thread.
   void ThreadMain();
 
   // Check each type of resource every |polling_interval_ms_| miillis.
-  void CheckMemory(uint64_t rss_bytes);
-  void CheckCpu(uint64_t cpu_time);
+  void CheckMemory_Locked(uint64_t rss_bytes);
+  void CheckCpu_Locked(uint64_t cpu_time);
+
+  void AddFatalTimer(TimerData);
+  void RemoveFatalTimer(TimerData);
+  void RearmTimerFd_Locked();
 
   // Computes the time interval spanned by a given ring buffer with respect
   // to |polling_interval_ms_|.
@@ -143,7 +168,8 @@ class Watchdog {
   const uint32_t polling_interval_ms_;
   std::atomic<bool> enabled_{false};
   std::thread thread_;
-  std::condition_variable exit_signal_;
+  EventFd exit_fd_;
+  ScopedPlatformHandle timer_fd_;
 
   // --- Begin lock-protected members ---
 
@@ -154,6 +180,13 @@ class Watchdog {
 
   uint32_t cpu_limit_percentage_ = 0;
   WindowedInterval cpu_window_time_ticks_;
+
+  // A list of outstanding timers created via CreateFatalTimer() and not yet
+  // destroyed. The vector is not sorted. In most cases there are only 1-2
+  // timers, we can afford O(N) operations.
+  // All the timers in the list share the same |timer_fd_|, which is keeped
+  // armed on the min(timers_) at all times.
+  std::vector<TimerData> timers_;
 
   // --- End lock-protected members ---
 };
