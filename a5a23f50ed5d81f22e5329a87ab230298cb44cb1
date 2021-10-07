@@ -97,6 +97,30 @@
       },
       "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6307c743_cf7ee143",
+        "filename": "bazel/rules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-07T17:24:24Z",
+      "side": 1,
+      "message": "ah nvm then.",
+      "parentUuid": "707a97fc_6faf2130",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "a5a23f50ed5d81f22e5329a87ab230298cb44cb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
