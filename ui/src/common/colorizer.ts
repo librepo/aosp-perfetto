@@ -47,7 +47,43 @@ export const GRAY_500: Color = {
   c: 'grey',
   h: 0,
   s: 0,
-  l: 62
+  l: 62,
+};
+export const GREEN_500: Color = {
+  c: 'green',
+  h: 122,
+  s: 39,
+  l: 49,
+};
+export const BLUE_500: Color = {
+  c: 'blue',
+  h: 199,
+  s: 98,
+  l: 48,
+};
+export const YELLOW_500: Color = {
+  c: 'yellow',
+  h: 54,
+  s: 100,
+  l: 62,
+};
+export const RED_500: Color = {
+  c: 'red',
+  h: 14,
+  s: 100,
+  l: 57,
+};
+export const LIGHT_GREEN_500: Color = {
+  c: 'green',
+  h: 76,
+  s: 48,
+  l: 68,
+};
+export const PINK_500: Color = {
+  c: 'pink',
+  h: 306,
+  s: 92,
+  l: 52,
 };
 
 function hash(s: string, max: number): number {
