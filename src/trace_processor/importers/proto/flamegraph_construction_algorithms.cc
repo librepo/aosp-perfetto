@@ -404,8 +404,9 @@ BuildNativeCallStackSamplingFlamegraph(
   }
   StringId profile_type = storage->InternString("perf");
   FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
-                                        base::nullopt, profile_type);
+      BuildFlamegraphTableTreeStructure(
+          storage, upid, upid_group,
+          /*HACK remove before push*/ time_constraints[0].value, profile_type);
   return BuildFlamegraphTableCallstackSizeAndCount(
       std::move(table_and_callsites.tbl),
       table_and_callsites.callsite_to_merged_callsite, filtered);

@@ -238,9 +238,10 @@ export interface PerfSamplesSelection {
 
 export interface FlamegraphState {
   kind: 'FLAMEGRAPH_STATE';
-  id: number;
-  upid: number;
-  ts: number;
+  id?: number;
+  upids: number[];
+  startNs: number;
+  endNs: number;
   type: string;
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;

@@ -18,6 +18,7 @@ import {QueryResponse} from 'src/common/queries';
 import {Actions} from '../common/actions';
 import {LogExists, LogExistsKey} from '../common/logs';
 import {DEFAULT_PIVOT_TABLE_ID} from '../common/pivot_table_common';
+import {toNs} from '../common/time';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
@@ -353,6 +354,14 @@ export class DetailsPanel implements m.ClassComponent {
           vnode: m(AggregationPanel, {kind: key, key, data: value})
         });
       }
+    }
+
+    if (globals.flamegraphDetails.hasAreaChanged) {
+      detailsPanels.push({
+        key: 'flamegraph_selection',
+        name: 'Flamegraph Selection',
+        vnode: m(FlamegraphDetailsPanel, {key: 'flamegraph'})
+      });
     }
 
     // Add this after all aggregation panels, to make it appear after 'Slices'
