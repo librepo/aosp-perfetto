@@ -27,6 +27,7 @@
 #include <memory>
 
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/crash_keys.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/base/log_ring_buffer.h"
 
@@ -180,17 +181,10 @@ void MaybeSerializeLastLogsForCrashReporting() {
   // Keep this function minimal. This is called from the watchdog thread with
   // the watchdog mutex held and often when the system is in a sad state.
 
-  char buf[kLogRingBufEntries * kLogRingBufMsgLen];
-  g_log_ring_buffer.Read(buf, sizeof(buf));
-
-  // TODO add crash keys here.
-
-  // MaybeSerializeLastLogsForCrashReporting() will be called in the same
-  // callstack of a PERFETTO_FATAL/CHECK. We use the stack to avoid dynamic
-  // allocations but don't want to use too much of that to reduce the chances
-  // of stack overflows if the stack is already too deep (if it happens, amen,
-  // we are going to crash anyways after all).
-  static_assert(sizeof(buf) <= 4096, "LogRingBuf too big");
+  char buf[4096]{};
+  size_t wr = 0;
+  wr += SerializeCrashKeys(buf + wr, sizeof(buf) - wr);
+  wr += g_log_ring_buffer.Read(buf + wr, sizeof(buf) - wr);
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   // android_set_abort_message() will cause debuggerd to report the message
