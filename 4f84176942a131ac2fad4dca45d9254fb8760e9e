@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97edf952_30b0ba05",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "Nit: this is stale now, correct?",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13df5c38_713f535a",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "You don\u0027t have to change this, but the wording here stood out as not direct enough (so something to keep in mind for next time). Note these fragments: \"the only reason ... is just because ... happens to\", it might as well just say:\n  \"This takes three arguments because it fits the only caller (logging.cc).\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2740cc9_0ebeb7c8",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be at least `std::memory_order_acq_rel`, especially if the new watchdog thread will be reading back this buffer (while writers will be on other threads).\n\n(I suppose the read path could have a barrier, but I don\u0027t really know how to use them within cpp.)",
+      "range": {
+        "startLine": 76,
+        "startChar": 50,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1455d596_5de8d60f",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "Probably has to be `std::memory_order_acquire`.",
+      "range": {
+        "startLine": 93,
+        "startChar": 54,
+        "endLine": 93,
+        "endChar": 74
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c408e10_ac9a8e9f",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "I\u0027d consider lifting this check to the start of the function, and bailing out if len\u003d\u003d0 (or even len\u003c\u003d1). Would make it easier to reason about the `std::min(len - dst_written ...` above as well.",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

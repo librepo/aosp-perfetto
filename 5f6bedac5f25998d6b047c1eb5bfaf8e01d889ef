@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07257623_5cafba1a",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-08T13:09:32Z",
+      "side": 1,
+      "message": "I didn\u0027t mean to strong-arm you into this, but I do like this version better. At least because I don\u0027t need to think about scanning for nulls one char at a time and how that\u0027d interact with partially-overwritten messages.",
+      "parentUuid": "63cd8485_3572c804",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb4990f0_4a6dcc00",
