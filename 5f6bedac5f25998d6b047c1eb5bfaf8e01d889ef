@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7e0c062_ecb9e3c8",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-08T10:28:29Z",
+      "side": 1,
+      "message": "I think you can have that above `wr_`\n\nFrom https://en.cppreference.com/w/cpp/language/static_assert\n\n\"A static assert declaration may appear at namespace and block scope (as a block declaration) and inside a class body (as a member declaration).\"",
+      "parentUuid": "0b7b586b_e1c9198b",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63707c26_bb551a38",
         "filename": "src/base/log_ring_buffer.h",
         "patchSetId": 2
