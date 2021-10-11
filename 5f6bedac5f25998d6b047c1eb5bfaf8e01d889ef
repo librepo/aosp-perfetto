@@ -285,6 +285,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "713b5e9b_8495f05d",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e0c062_ecb9e3c8",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 0
+      },
+      "revId": "5f6bedac5f25998d6b047c1eb5bfaf8e01d889ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63707c26_bb551a38",

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c795d9_3437ac05",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97edf952_30b0ba05",
+      "range": {
+        "startLine": 45,
+        "startChar": 19,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13df5c38_713f535a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-08T13:09:32Z",
       "side": 1,
       "message": "You don\u0027t have to change this, but the wording here stood out as not direct enough (so something to keep in mind for next time). Note these fragments: \"the only reason ... is just because ... happens to\", it might as well just say:\n  \"This takes three arguments because it fits the only caller (logging.cc).\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb40c40_a777d1ae",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13df5c38_713f535a",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -70,6 +118,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeda1a04_18221a20",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2740cc9_0ebeb7c8",
+      "range": {
+        "startLine": 76,
+        "startChar": 50,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1179a41_1d7b9147",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "It wouldn\u0027t be enough. If we wanted to be more race-free, Append() would have to release-store something *after* having written the log message, and that something would have to be acquire-load here. But it can\u0027t be the existing slot_ because that\u0027s needed to avoid clashing between two writers.\nSo it would really take two different counters, one for \"reserving a slot\" and the other for \"confirming the write\". But that wouldn\u0027t even be enough because two threads could acquire two slots and finish writing in the opposite order.\n\nA better model would be for each slot to have an atomic word with the strlen (or just a flag) which release-stored to 0 before starting the write and is updated only after the string.\n\n\nI think in a case or another there will be races. The good new is that  In the very worst case we\u0027ll still get messages  just in the wrong order (Although their content might be incomplete), so I don-t think it\u0027s worth bothering with that (unless they can lead to infinite loops or UB, but I can\u0027t find a way that can happen given everything is bound here)",
+      "parentUuid": "f2740cc9_0ebeb7c8",
+      "range": {
+        "startLine": 76,
+        "startChar": 50,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1455d596_5de8d60f",
@@ -93,6 +189,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caef20ab_db409cb7",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Added a comment, not really. Even if we paired it won\u0027t be enough, so not adding a placebo acquire/release pair. If we wanted to be race-free we should do way more than that.\nTwo Appen() could increment the slot in an order but finish in the opposite order.",
+      "parentUuid": "1455d596_5de8d60f",
+      "range": {
+        "startLine": 93,
+        "startChar": 54,
+        "endLine": 93,
+        "endChar": 74
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ef55be_d1553466",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "same rationale of above, this would be only a \"placebo acquire\".\n\nThe only reason why event_slot_ is atomic is to prevent that two concurrent Append clash on the same slot. It can\u0027t protect between races between Read and Append(), not alone.",
+      "parentUuid": "1455d596_5de8d60f",
+      "range": {
+        "startLine": 93,
+        "startChar": 54,
+        "endLine": 93,
+        "endChar": 74
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c408e10_ac9a8e9f",
@@ -106,6 +250,30 @@
       "writtenOn": "2021-10-08T13:09:32Z",
       "side": 1,
       "message": "I\u0027d consider lifting this check to the start of the function, and bailing out if len\u003d\u003d0 (or even len\u003c\u003d1). Would make it easier to reason about the `std::min(len - dst_written ...` above as well.",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 15
+      },
+      "revId": "4f84176942a131ac2fad4dca45d9254fb8760e9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a56913f_b2ae4d71",
+        "filename": "src/base/log_ring_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-11T15:30:16Z",
+      "side": 1,
+      "message": "Agree with the factoring out, but not the \u003c\u003d 1 (that makes the coder harder to think about, because I want to guarantee \\0).",
+      "parentUuid": "5c408e10_ac9a8e9f",
       "range": {
         "startLine": 116,
         "startChar": 8,
