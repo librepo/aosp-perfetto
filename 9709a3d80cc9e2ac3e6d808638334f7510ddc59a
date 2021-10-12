@@ -51,6 +51,24 @@
       "parentUuid": "66e162f2_f0d1b3f5",
       "revId": "9709a3d80cc9e2ac3e6d808638334f7510ddc59a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40c9b41_c50cadb5",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-10-12T13:15:11Z",
+      "side": 1,
+      "message": "Spoke offline, we indeed want this for the query-within-details-pane case as well, but it\u0027s beyond my ability to fix this today. Sending a follow-up patch to clarify the limitation in a TODO.",
+      "parentUuid": "f24f3041_329162a5",
+      "revId": "9709a3d80cc9e2ac3e6d808638334f7510ddc59a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
