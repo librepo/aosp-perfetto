@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8ad3a2_7e823f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit trickier given these all share the same trace writer.",
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624d727e_bba2e802",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "hmm wait you can\u0027t really tell \"incremental state invalidated\" on each tick.\nYou do that only on the oninvalidate, not on every tick (unless you are going to re-emit the rail descriptors on every tick, but that\u0027s uniseal)",
+      "range": {
+        "startLine": 202,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f954a2bd_068f0f15",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "imho this shouldn\u0027t be a dedicated function.\nthis should be done when emitting the rail descriptors when you detect you need an invalidation",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83a0341_5d857522",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "so this is the point where you should set the INCREMENTAL_STATE_CLEARED",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 4
+      },
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6a01dc_fbc79a0a",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "same here, although now you have a problem: if you use the same trae writer cannot do this twice, need to invalidate it only once.\n\nThe problem here is that the way the code is broken down now is unideal.\nIMHO the cleanest option is restrcture the Tick() to be something like\n\n\nIn the .h: must_emit_descriptors_ \u003d true at init\n\nthen in Tick()\n{\nif (must_emit_descriptors_) {\n  must_emit_descriptors_ \u003d false;\n  packet \u003d NewPacket()\n  packet.flags \u003d SEQ_INCREMENTAL_STATE_CLEARED\n  WritePowerRailsDescriptors();\n  WriteEnergyEstimationDescriptors();\n}\n\n  WriteBatteryCounters();\n  WritePowerRailsData();\n  WriteEnergyEstimationBreakdown();\n}\n\nvoid AndroidPowerDataSource::ClearIncrementalState() {\n  must_emit_descriptors_ \u003d true;\n}",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09df114e_8ba91ef4",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T18:28:21Z",
+      "side": 1,
+      "message": "imho this is not necessary",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 38
+      },
+      "revId": "26c1ce23a4448260b3d5583c6e5ce2904e210c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
