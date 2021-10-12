@@ -16,6 +16,23 @@
       "message": "+stephen FYI but this seems uncontroversial",
       "revId": "9709a3d80cc9e2ac3e6d808638334f7510ddc59a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e162f2_f0d1b3f5",
+        "filename": "ui/src/frontend/query_table.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-12T10:38:08Z",
+      "side": 1,
+      "message": "Does this work for you: https://screenshot.googleplex.com/V7iWqQz6L3TxYSL\n\nI see no X scrollable ability.\n\nI also tried the pivot table and it looks like it just keeps reducing the font to squeeze in more columns. Is that our desired behaviour? Or should X scrolling be the default for both?",
+      "revId": "9709a3d80cc9e2ac3e6d808638334f7510ddc59a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
