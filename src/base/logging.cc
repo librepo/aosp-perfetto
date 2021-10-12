@@ -29,6 +29,12 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "src/base/log_ring_buffer.h"
+
+#if PERFETTO_ENABLE_LOG_RING_BUFFER() && PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <android/set_abort_message.h>
+#endif
 
 namespace perfetto {
 namespace base {
@@ -56,6 +62,10 @@ void PERFETTO_EXPORT __attribute__((constructor)) InitDebugCrashReporter() {
 }
 #endif
 
+#if PERFETTO_ENABLE_LOG_RING_BUFFER()
+LogRingBuffer g_log_ring_buffer{};
+#endif
+
 }  // namespace
 
 void SetLogMessageCallback(LogMessageCallback callback) {
@@ -70,6 +80,7 @@ void LogMessage(LogLev level,
   char stack_buf[512];
   std::unique_ptr<char[]> large_buf;
   char* log_msg = &stack_buf[0];
+  size_t log_msg_len = 0;
 
   // By default use a stack allocated buffer because most log messages are quite
   // short. In rare cases they can be larger (e.g. --help). In those cases we
@@ -90,8 +101,12 @@ void LogMessage(LogLev level,
 
     // if res == max_len, vsnprintf saturated the input buffer. Retry with a
     // larger buffer in that case (within reasonable limits).
-    if (res < static_cast<int>(max_len) || max_len >= 128 * 1024)
+    if (res < static_cast<int>(max_len) || max_len >= 128 * 1024) {
+      // In case of saturation vsnprintf returns the len that "would have been
+      // written if the string was longer", not the actual written amount.
+      log_msg_len = std::min(static_cast<size_t>(res), max_len - 1);
       break;
+    }
     max_len *= 4;
     large_buf.reset(new char[max_len]);
     log_msg = &large_buf[0];
@@ -137,9 +152,9 @@ void LogMessage(LogLev level,
   size_t fname_max =
       sizeof(file_and_line) - line_str.len() - 2;  // 2 = ':' + '\0'.
   size_t fname_offset = fname_len <= fname_max ? 0 : fname_len - fname_max;
-  size_t len = SprintfTrunc(file_and_line, sizeof(file_and_line), "%s:%s",
-                            fname + fname_offset, line_str.c_str());
-  memset(&file_and_line[len], ' ', sizeof(file_and_line) - size_t(len));
+  size_t fl_len = SprintfTrunc(file_and_line, sizeof(file_and_line), "%s:%s",
+                               fname + fname_offset, line_str.c_str());
+  memset(&file_and_line[fl_len], ' ', sizeof(file_and_line) - size_t(fl_len));
   file_and_line[sizeof(file_and_line) - 1] = '\0';
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
@@ -164,7 +179,42 @@ void LogMessage(LogLev level,
   } else {
     fprintf(stderr, "%s%s %s\n", timestamp.c_str(), file_and_line, log_msg);
   }
+
+#if PERFETTO_ENABLE_LOG_RING_BUFFER()
+  // Append the message to the ring buffer for crash reporting postmortems.
+  StringView timestamp_sv = timestamp.string_view();
+  StringView file_and_line_sv(file_and_line, static_cast<size_t>(fl_len));
+  StringView log_msg_sv(log_msg, static_cast<size_t>(log_msg_len));
+  g_log_ring_buffer.Append(timestamp_sv, file_and_line_sv, log_msg_sv);
+#endif
 }
+
+#if PERFETTO_ENABLE_LOG_RING_BUFFER()
+void MaybeSerializeLastLogsForCrashReporting() {
+  char buf[kLogRingBufEntries * kLogRingBufMsgLen];
+  g_log_ring_buffer.Read(buf, sizeof(buf));
+
+  // MaybeSerializeLastLogsForCrashReporting() will be called in the same
+  // callstack of a PERFETTO_FATAL/CHECK. We use the stack to avoid dynamic
+  // allocations but don't want to use too much of that to reduce the chances
+  // of stack overflows if the stack is already too deep (if it happens, amen,
+  // we are going to crash anyways after all).
+  static_assert(sizeof(buf) <= 4096, "LogRingBuf too big");
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  // android_set_abort_message() will cause debuggerd to report the message
+  // in the tombstone and in the crash log in logcat.
+  // NOTE: android_set_abort_message() can be called only once. This should
+  // be called only when we are sure we are about to crash.
+  android_set_abort_message(buf);
+#else
+  // Print out the message on stderr on Linux/Mac/Win.
+  fputs("\n-----BEGIN PERFETTO PRE-CRASH LOG-----\n", stderr);
+  fputs(buf, stderr);
+  fputs("\n-----END PERFETTO PRE-CRASH LOG-----\n", stderr);
+#endif
+}
+#endif  // PERFETTO_ENABLE_LOG_RING_BUFFER
 
 }  // namespace base
 }  // namespace perfetto
