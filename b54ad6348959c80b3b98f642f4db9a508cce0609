@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03163c7f_2a00a72e",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T19:17:22Z",
+      "side": 1,
+      "message": "tbh given this is two statement now and has only one call site could be just inlined into the if (should){} above",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 66
+      },
+      "revId": "b54ad6348959c80b3b98f642f4db9a508cce0609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2fd79df_e5fdc75e",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-12T19:17:22Z",
+      "side": 1,
+      "message": "I think this needs SEQ_NEEDS_INCREMENTAL_STATE.\nThe way this code is organized is \"not nice\" but if you follow that, you can jump from this packed down into the else branch of line 339, in which case you still want the flag.\n\nalso since you are there can you add the timestamp here\n\nI think that this code has a bug so that the first packet that contains the uid-breakdown for the case !\u003d ALL_UIDS will have no timestamp",
+      "range": {
+        "startLine": 300,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "b54ad6348959c80b3b98f642f4db9a508cce0609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
