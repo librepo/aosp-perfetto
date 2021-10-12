@@ -355,6 +355,14 @@ export class DetailsPanel implements m.ClassComponent {
       }
     }
 
+    if (globals.flamegraphDetails.hasAreaChanged) {
+      detailsPanels.push({
+        key: 'flamegraph_selection',
+        name: 'Flamegraph Selection',
+        vnode: m(FlamegraphDetailsPanel, {key: 'flamegraph'})
+      });
+    }
+
     // Add this after all aggregation panels, to make it appear after 'Slices'
     if (globals.selectedFlows.length > 0) {
       detailsPanels.push({
