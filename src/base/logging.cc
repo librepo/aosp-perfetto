@@ -129,17 +129,16 @@ void LogMessage(LogLev level,
 
   // Formats file.cc:line as a space-padded fixed width string. If the file name
   // |fname| is too long, truncate it on the left-hand side.
-  char line_str[10];
-  size_t line_len =
-      static_cast<size_t>(snprintf(line_str, sizeof(line_str), "%d", line));
+  StackString<10> line_str("%d", line);
 
   // 24 will be the width of the file.cc:line column in the log event.
   char file_and_line[24];
   size_t fname_len = strlen(fname);
-  size_t fname_max = sizeof(file_and_line) - line_len - 2;  // 2 = ':' + '\0'.
+  size_t fname_max =
+      sizeof(file_and_line) - line_str.len() - 2;  // 2 = ':' + '\0'.
   size_t fname_offset = fname_len <= fname_max ? 0 : fname_len - fname_max;
-  int len = snprintf(file_and_line, sizeof(file_and_line), "%s:%s",
-                     fname + fname_offset, line_str);
+  size_t len = SprintfTrunc(file_and_line, sizeof(file_and_line), "%s:%s",
+                            fname + fname_offset, line_str.c_str());
   memset(&file_and_line[len], ' ', sizeof(file_and_line) - size_t(len));
   file_and_line[sizeof(file_and_line) - 1] = '\0';
 
@@ -153,18 +152,17 @@ void LogMessage(LogLev level,
   // about the actual time. We just need some reference clock that can be used
   // to correlated events across differrent processses (e.g. traced and
   // traced_probes). The wall time % 1000 is good enough.
-  char timestamp[32];
   uint32_t t_ms = static_cast<uint32_t>(GetWallTimeMs().count());
   uint32_t t_sec = t_ms / 1000;
   t_ms -= t_sec * 1000;
   t_sec = t_sec % 1000;
-  snprintf(timestamp, sizeof(timestamp), "[%03u.%03u] ", t_sec, t_ms);
+  StackString<32> timestamp("[%03u.%03u] ", t_sec, t_ms);
 
   if (use_colors) {
-    fprintf(stderr, "%s%s%s%s %s%s%s\n", kLightGray, timestamp, file_and_line,
-            kReset, color, log_msg, kReset);
+    fprintf(stderr, "%s%s%s%s %s%s%s\n", kLightGray, timestamp.c_str(),
+            file_and_line, kReset, color, log_msg, kReset);
   } else {
-    fprintf(stderr, "%s%s %s\n", timestamp, file_and_line, log_msg);
+    fprintf(stderr, "%s%s %s\n", timestamp.c_str(), file_and_line, log_msg);
   }
 }
 
