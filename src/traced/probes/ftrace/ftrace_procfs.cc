@@ -283,8 +283,8 @@ std::set<std::string> FtraceProcfs::AvailableClocks() {
 bool FtraceProcfs::WriteNumberToFile(const std::string& path, size_t value) {
   // 2^65 requires 20 digits to write.
   char buf[21];
-  int res = snprintf(buf, 21, "%zu", value);
-  if (res < 0 || res >= 21)
+  size_t res = base::SprintfTrunc(buf, sizeof(buf), "%zu", value);
+  if (res == 0 || res >= 21)
     return false;
   return WriteToFile(path, std::string(buf));
 }

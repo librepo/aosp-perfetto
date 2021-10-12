@@ -28,76 +28,91 @@ TEST(StringWriterTest, BasicCases) {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendChar('0');
     ASSERT_EQ(writer.GetStringView().ToStdString(), "0");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendInt(132545);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "132545");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendUnsignedInt(523);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "523");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedInt<'0', 3>(0);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "000");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedInt<'0', 1>(1);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "1");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedInt<'0', 3>(1);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "001");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedInt<'0', 0>(1);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "1");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedInt<' ', 5>(123);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "  123");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendPaddedUnsignedInt<' ', 5>(123);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "  123");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendDouble(123.25);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "123.250000");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendInt(std::numeric_limits<int64_t>::min());
     ASSERT_EQ(writer.GetStringView().ToStdString(), "-9223372036854775808");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendInt(std::numeric_limits<int64_t>::max());
     ASSERT_EQ(writer.GetStringView().ToStdString(), "9223372036854775807");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendUnsignedInt(std::numeric_limits<uint64_t>::max());
     ASSERT_EQ(writer.GetStringView().ToStdString(), "18446744073709551615");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendBool(true);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "true");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendBool(false);
     ASSERT_EQ(writer.GetStringView().ToStdString(), "false");
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
 
   constexpr char kTestStr[] = "test";
@@ -105,22 +120,26 @@ TEST(StringWriterTest, BasicCases) {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendLiteral(kTestStr);
     ASSERT_EQ(writer.GetStringView().ToStdString(), kTestStr);
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendString(kTestStr, sizeof(kTestStr) - 1);
     ASSERT_EQ(writer.GetStringView().ToStdString(), kTestStr);
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendString(kTestStr);
     ASSERT_EQ(writer.GetStringView().ToStdString(), kTestStr);
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
   {
     base::StringWriter writer(buffer, sizeof(buffer));
     writer.AppendChar('x', sizeof(buffer));
     ASSERT_EQ(writer.GetStringView().ToStdString(),
               std::string(sizeof(buffer), 'x').c_str());
+    ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
   }
 }
 
@@ -147,6 +166,7 @@ TEST(StringWriterTest, WriteAllTypes) {
 
   ASSERT_EQ(writer.GetStringView().ToStdString(),
             "01325455231000101001  123  456123.250000truetesttesttest");
+  ASSERT_EQ(writer.CreateStringCopy(), writer.GetStringView().ToStdString());
 }
 
 }  // namespace
