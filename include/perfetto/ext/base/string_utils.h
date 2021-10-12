@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_BASE_STRING_UTILS_H_
 
 #include <stdlib.h>
+#include <string.h>
 
 #include <cinttypes>
 #include <string>
@@ -124,6 +125,25 @@ std::string ReplaceAll(std::string str,
                        const std::string& replacement);
 std::string TrimLeading(const std::string& str);
 std::string Base64Encode(const void* raw, size_t size);
+
+// A BSD-style strlcpy without the return value.
+// Copies at most |dst_size|-1 characters. Unlike strncpy, it always \0
+// terminates |dst|, as long as |dst_size| is not 0.
+// Unlike strncpy and like strlcpy it does not zero-pad the rest of |dst|.
+// Returns nothing. The BSD strlcpy returns the size of |src|, which might
+// be > |dst_size|. Anecdotal experience suggests people assume the return value
+// is the number of bytes written in |dst|. That assumption can lead to
+// dangerous bugs.
+// In order to avoid being subtly uncompliant with strlcpy AND avoid misuse,
+// the choice here is to return nothing.
+void StringCopy(char* dst, const char* src, size_t dst_size);
+
+// Like snprintf() but returns the number of chars actually written NOT the ones
+// that would have been written if the string was larger.
+// It always null-terminates |dst| (even in case of errors), unless
+// |dst_size| == 0.
+size_t SprintfTrunc(char* dst, size_t dst_size, const char* fmt, ...)
+    PERFETTO_PRINTF_FORMAT(3, 4);
 
 }  // namespace base
 }  // namespace perfetto
