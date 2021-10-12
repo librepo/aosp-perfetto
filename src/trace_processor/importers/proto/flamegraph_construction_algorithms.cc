@@ -386,29 +386,106 @@ BuildNativeCallStackSamplingFlamegraph(
   // 4.Filter rows that correspond to the selected utids
   RowMap filtered_rm = RowMap(std::move(cs_rows));
   Table filtered = storage->perf_sample_table().Apply(std::move(filtered_rm));
+  if (filtered.row_count() == 0) {
+    return nullptr;
+  }
 
-  // 5.Filter rows by time constraints
+  // 5.Create intermediary flamegraph table.
+  StringId profile_type = storage->InternString("perf");
+  FlamegraphTableAndMergedCallsites table_and_callsites =
+      BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
+                                        base::nullopt, profile_type);
+
+  // 6.In the flamegraph table, add sizes and counts.
+  std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> flame =
+      BuildFlamegraphTableCallstackSizeAndCount(
+          std::move(table_and_callsites.tbl),
+          table_and_callsites.callsite_to_merged_callsite, filtered);
+
+  // 7.Filter rows of the flamegraph table by time constraints.
+  std::vector<Constraint> cs = {};
   for (const auto& tc : time_constraints) {
     if (!(tc.op == FilterOp::kGt || tc.op == FilterOp::kLt ||
           tc.op == FilterOp::kGe || tc.op == FilterOp::kLe)) {
       PERFETTO_FATAL("Filter operation %d not permitted for perf.", tc.op);
     }
-    Constraint cs = Constraint{
-        static_cast<uint32_t>(tables::PerfSampleTable::ColumnIndex::ts), tc.op,
-        SqlValue::Long(tc.value)};
-    filtered = filtered.Filter({cs});
+    cs.push_back(Constraint{
+        static_cast<uint32_t>(
+            tables::ExperimentalFlamegraphNodesTable::ColumnIndex::ts),
+        tc.op, SqlValue::Long(tc.value)});
+  }
+  if (cs.empty()) {
+    return flame;
   }
 
-  if (filtered.row_count() == 0) {
-    return nullptr;
+  // 8.Create final flamegraph table.
+  RowMap timestamp_rm = flame->FilterToRowMap({});
+  std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> filtered_flame(
+      new tables::ExperimentalFlamegraphNodesTable(
+          storage->mutable_string_pool(), nullptr));
+  std::vector<tables::ExperimentalFlamegraphNodesTable::Id> id_map(
+      flame->row_count());
+  for (auto it = timestamp_rm.IterateRows(); it; it.Next()) {
+    uint32_t flame_row = it.row();
+    int64_t ts = flame->ts()[flame_row];
+    bool respects_constraints = true;
+    for (Constraint c : cs) {
+      int64_t bound = c.value.long_value;
+      switch (c.op) {
+        case FilterOp::kGt:
+          if (ts <= bound)
+            respects_constraints = false;
+          break;
+        case FilterOp::kGe:
+          if (ts < bound)
+            respects_constraints = false;
+          break;
+        case FilterOp::kLt:
+          if (ts >= bound)
+            respects_constraints = false;
+          break;
+        case FilterOp::kLe:
+          if (ts > bound)
+            respects_constraints = false;
+          break;
+        case FilterOp::kEq:
+        case FilterOp::kNe:
+        case FilterOp::kIsNull:
+        case FilterOp::kIsNotNull:
+          PERFETTO_FATAL("Filter operation %d not permitted for perf.", c.op);
+      }
+    }
+    if (!respects_constraints)
+      continue;
+
+    tables::ExperimentalFlamegraphNodesTable::Row alloc_row{};
+    alloc_row.ts = ts;
+    alloc_row.upid = flame->upid()[flame_row];
+    alloc_row.profile_type = flame->profile_type()[flame_row];
+    alloc_row.focus_str = flame->focus_str()[flame_row];
+    alloc_row.depth = flame->depth()[flame_row];
+    alloc_row.name = flame->name()[flame_row];
+    alloc_row.map_name = flame->map_name()[flame_row];
+    alloc_row.count = flame->count()[flame_row];
+    alloc_row.cumulative_count = flame->cumulative_count()[flame_row];
+    alloc_row.size = flame->size()[flame_row];
+    alloc_row.cumulative_size = flame->cumulative_size()[flame_row];
+    alloc_row.parent_id = flame->parent_id()[flame_row];
+    alloc_row.source_file = flame->source_file()[flame_row];
+    alloc_row.line_number = flame->line_number()[flame_row];
+    alloc_row.upid_group = flame->upid_group()[flame_row];
+
+    tables::ExperimentalFlamegraphNodesTable::Id current_id =
+        filtered_flame->Insert(alloc_row).id;
+    id_map[flame->id()[flame_row].value] = current_id;
   }
-  StringId profile_type = storage->InternString("perf");
-  FlamegraphTableAndMergedCallsites table_and_callsites =
-      BuildFlamegraphTableTreeStructure(storage, upid, upid_group,
-                                        base::nullopt, profile_type);
-  return BuildFlamegraphTableCallstackSizeAndCount(
-      std::move(table_and_callsites.tbl),
-      table_and_callsites.callsite_to_merged_callsite, filtered);
+
+  for (uint32_t i = filtered_flame->row_count() - 1; i; i--) {
+    tables::ExperimentalFlamegraphNodesTable::Id mapped_parent =
+        id_map[filtered_flame->parent_id()[i]->value];
+    filtered_flame->mutable_parent_id()->Set(i, mapped_parent);
+  }
+  return filtered_flame;
 }
 
 }  // namespace trace_processor
