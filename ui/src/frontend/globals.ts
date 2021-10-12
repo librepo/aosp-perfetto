@@ -38,6 +38,7 @@ type QueryResultsStore = Map<string, {}|undefined>;
 type PivotTableHelperStore = Map<string, PivotTableHelper>;
 type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
+
 export interface SliceDetails {
   ts?: number;
   dur?: number;
@@ -100,14 +101,15 @@ export interface ThreadStateDetails {
 export interface FlamegraphDetails {
   type?: string;
   id?: number;
-  ts?: number;
-  tsNs?: number;
-  pid?: number;
-  upid?: number;
+  startNs?: number;
+  durNs?: number;
+  pids?: number[];
+  upids?: number[];
   flamegraph?: CallsiteInfo[];
   expandedCallsite?: CallsiteInfo;
   viewingOption?: string;
   expandedId?: number;
+  hasAreaChanged: boolean;
 }
 
 export interface CpuProfileDetails {
@@ -230,7 +232,7 @@ class Globals {
     this._visibleFlowCategories = new Map<string, boolean>();
     this._counterDetails = {};
     this._threadStateDetails = {};
-    this._flamegraphDetails = {};
+    this._flamegraphDetails = {hasAreaChanged: false};
     this._cpuProfileDetails = {};
   }
 
