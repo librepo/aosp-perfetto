@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fc6060_1c064980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-13T13:59:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "b54ad6348959c80b3b98f642f4db9a508cce0609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03163c7f_2a00a72e",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6ef4dc_c744a2c2",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-13T13:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03163c7f_2a00a72e",
+      "range": {
+        "startLine": 213,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 66
+      },
+      "revId": "b54ad6348959c80b3b98f642f4db9a508cce0609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2fd79df_e5fdc75e",
@@ -37,6 +78,30 @@
       "writtenOn": "2021-10-12T19:17:22Z",
       "side": 1,
       "message": "I think this needs SEQ_NEEDS_INCREMENTAL_STATE.\nThe way this code is organized is \"not nice\" but if you follow that, you can jump from this packed down into the else branch of line 339, in which case you still want the flag.\n\nalso since you are there can you add the timestamp here\n\nI think that this code has a bug so that the first packet that contains the uid-breakdown for the case !\u003d ALL_UIDS will have no timestamp",
+      "range": {
+        "startLine": 300,
+        "startChar": 3,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "b54ad6348959c80b3b98f642f4db9a508cce0609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a8fb9e_39013db5",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-13T13:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2fd79df_e5fdc75e",
       "range": {
         "startLine": 300,
         "startChar": 3,
