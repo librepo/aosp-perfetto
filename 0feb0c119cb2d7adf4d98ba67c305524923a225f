@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4034864_2f88b415",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "nah it\u0027s a side effect of having first kept the cdoe as it was (which was looking at the ret value) and then realized it made no sense to look at that.",
+      "parentUuid": "089df265_1e046851",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eb1aea2_e8bbe98e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T09:54:51Z",
       "side": 1,
       "message": "nit: I don\u0027t think this can ever happen since SprintfTrunc ensures n \u003c sizeof(sql)",
+      "range": {
+        "startLine": 374,
+        "startChar": 24,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76434a21_5aae6a4b",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb1aea2_e8bbe98e",
       "range": {
         "startLine": 374,
         "startChar": 24,

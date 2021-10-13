@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd58108_cd83637c",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Yeah agreed let me revert this and split in another CL.",
+      "parentUuid": "39db69fb_ba79f6ba",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "502e6ebd_3ef86bdb",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab7d557_d2489bfa",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Removed, it\u0027s an artifact of splitting cls.",
+      "parentUuid": "502e6ebd_3ef86bdb",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ca5895_0fb52be9",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-10-13T09:23:21Z",
       "side": 1,
       "message": "other potential misuse of snprintf",
+      "range": {
+        "startLine": 134,
+        "startChar": 26,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3252d760_0194fa9e",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "This is actually fine here, but in any case CLs on top will update all this.",
+      "parentUuid": "89ca5895_0fb52be9",
       "range": {
         "startLine": 134,
         "startChar": 26,
@@ -164,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52770cb9_a04e1706",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Moved to header, fair enoguh, it\u0027s few instructions.\n\nAbout restrict. I  doesnt\u0027 seem to make a diffrence here: https://godbolt.org/z/T1qTdn7fv",
+      "parentUuid": "e0949986_87eec23b",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 0
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758b55a4_78e8df6b",
@@ -187,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873d835c_d070956f",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758b55a4_78e8df6b",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 10
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d887a74f_4a859283",
@@ -200,6 +320,30 @@
       "writtenOn": "2021-10-13T09:23:21Z",
       "side": 1,
       "message": "Can we directly use snprintf, since we\u0027re not looking at the return value?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac038b7a_1388467e",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d887a74f_4a859283",
       "range": {
         "startLine": 122,
         "startChar": 4,
