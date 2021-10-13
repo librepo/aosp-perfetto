@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089df265_1e046851",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T09:54:51Z",
+      "side": 1,
+      "message": "nit: Did you want to use this here since you don\u0027t use the return value? I noticed in some similar situations you used snprintf directly",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb1aea2_e8bbe98e",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T09:54:51Z",
+      "side": 1,
+      "message": "nit: I don\u0027t think this can ever happen since SprintfTrunc ensures n \u003c sizeof(sql)",
+      "range": {
+        "startLine": 374,
+        "startChar": 24,
+        "endLine": 374,
+        "endChar": 63
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9731058_25adb32f",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T09:54:51Z",
+      "side": 1,
+      "message": "This side can\u0027t ever happen right? base::SprintfTrunc guarantees to return \u003c\u003d sizeof(buf) - 1",
+      "range": {
+        "startLine": 287,
+        "startChar": 16,
+        "endLine": 287,
+        "endChar": 27
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
