@@ -142,6 +142,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0949986_87eec23b",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-10-13T09:55:03Z",
+      "side": 1,
+      "message": "Alternative/additionally we could add `restrict` to both `src` and `dst` so that the compiler can unroll/vectorize this code (and maybe DCHECK that that\u0027s actually the case). Not sure how much data ends up going through this, so it might not matter too much either way.",
+      "parentUuid": "ae108fee_0277b2f7",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 0
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "758b55a4_78e8df6b",
         "filename": "src/base/string_utils_unittest.cc",
         "patchSetId": 5
