@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d266d832_f9df8b88",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T14:01:59Z",
+      "side": 1,
+      "message": "Yeah I can\u0027t really do CreateFormatted without adding extra copies, which would defeat the point.\n\nI did an attempt to create a Format() method but that ended up bloating the source (https://godbolt.org/z/MnWW8d8z4) and I don\u0027t see a good use-case for that.\n\nWill stick with ctor only for now to keep things simple.\n\nI cannot allow this class to have a mutable data() method because then somebody need to take care of updating len().",
+      "parentUuid": "8b04b373_de383d3c",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e7e0e6_2cf1d64e",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-10-13T09:50:08Z",
       "side": 1,
       "message": "If we have a default constructor for StackString (and a member function), we could use it also here.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103cda69_37034b3b",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T14:01:59Z",
+      "side": 1,
+      "message": "I ended up using here with the default constructor. Turned out i didn\u0027t to do the padding myself, printf can do that.",
+      "parentUuid": "68e7e0e6_2cf1d64e",
       "range": {
         "startLine": 135,
         "startChar": 7,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6eb65d8_1dab5b49",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T14:01:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3acff00_420e7d6e",
+      "range": {
+        "startLine": 414,
+        "startChar": 4,
+        "endLine": 414,
+        "endChar": 10
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da6350a4_c2ba6eae",
@@ -107,6 +179,30 @@
       "writtenOn": "2021-10-13T10:29:41Z",
       "side": 1,
       "message": "nit: c_str() would probably work here to avoid constructing a temporary std::string?",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed58829_ecfa163d",
+        "filename": "src/trace_processor/util/proto_to_json.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T14:01:59Z",
+      "side": 1,
+      "message": "good catch. Done.",
+      "parentUuid": "da6350a4_c2ba6eae",
       "range": {
         "startLine": 57,
         "startChar": 21,
