@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "410514f0_986d58f0",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T14:12:45Z",
+      "side": 1,
+      "message": "I thought CreateFormatted could create the whole string on the stack and avoid copies by using return value optimization, but it\u0027s also fine as it is, thanks.",
+      "parentUuid": "d266d832_f9df8b88",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e7e0e6_2cf1d64e",
