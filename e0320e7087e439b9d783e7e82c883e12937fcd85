@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39db69fb_ba79f6ba",
+        "filename": "include/perfetto/ext/base/thread_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "(Maybe in a separate CL?) How about\n\nbase::Optional\u003cstd::string\u003e GetThreadName();\n\ninstead?",
+      "range": {
+        "startLine": 33,
+        "startChar": 21,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502e6ebd_3ef86bdb",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "Is this intentional? I don\u0027t see any function from string_utils.h",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ca5895_0fb52be9",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "other potential misuse of snprintf",
+      "range": {
+        "startLine": 134,
+        "startChar": 26,
+        "endLine": 134,
+        "endChar": 34
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3794301c_3b5e167d",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "other potential misuse of snprintf",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae108fee_0277b2f7",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "This is so short, I would define this inline in the header file.\n\nI haven\u0027t tested it, but it could help the compiler.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 0
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758b55a4_78e8df6b",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "Nit: I would replace all the ASSERT_ with EXPECT_ in these two tests.",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 10
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d887a74f_4a859283",
+        "filename": "src/profiling/common/proc_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:23:21Z",
+      "side": 1,
+      "message": "Can we directly use snprintf, since we\u0027re not looking at the return value?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
