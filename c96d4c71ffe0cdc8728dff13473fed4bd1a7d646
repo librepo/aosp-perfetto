@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4418066b_ec4ba38d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T08:39:11Z",
+      "side": 1,
+      "message": "+lalitm who owns trace_processor.\n\nThe change sounds reasonable. Can I just ask somebody to smoke test of how much this regresses loading a large trace?\n\nParsing shced events is a really hot path in TP.\n\nLalit do we still have benchmarks around?",
+      "revId": "c96d4c71ffe0cdc8728dff13473fed4bd1a7d646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
