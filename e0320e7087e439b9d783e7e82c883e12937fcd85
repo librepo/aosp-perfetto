@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c64a68_194080f2",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:51:11Z",
+      "side": 1,
+      "message": "Ah, I see it\u0027s addressed in the followup cl.",
+      "parentUuid": "3794301c_3b5e167d",
+      "range": {
+        "startLine": 141,
+        "startChar": 12,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae108fee_0277b2f7",
