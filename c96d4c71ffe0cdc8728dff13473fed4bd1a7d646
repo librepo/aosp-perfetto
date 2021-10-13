@@ -33,6 +33,23 @@
       "message": "(forgot to +1, see comment in previous PS)",
       "revId": "c96d4c71ffe0cdc8728dff13473fed4bd1a7d646",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a70a27e_5ff45237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-13T13:39:57Z",
+      "side": 1,
+      "message": "There\u0027s no formal benchmark but I tested this on a large trace and it showed no regression so LGTM.",
+      "revId": "c96d4c71ffe0cdc8728dff13473fed4bd1a7d646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
