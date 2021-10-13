@@ -116,6 +116,30 @@
       },
       "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4e72b3_e53e0846",
+        "filename": "src/traced/probes/ftrace/ftrace_procfs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:50:50Z",
+      "side": 1,
+      "message": "Right. But also I removed that if completely. That if is guarding against things that cannot reasonably happen. removed altogether and switched back to snprintf.",
+      "parentUuid": "b9731058_25adb32f",
+      "range": {
+        "startLine": 287,
+        "startChar": 16,
+        "endLine": 287,
+        "endChar": 27
+      },
+      "revId": "0feb0c119cb2d7adf4d98ba67c305524923a225f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b49bda_02de22ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-13T12:50:50Z",
+      "side": 1,
+      "message": "thanks a lot for the comments folks. can somebody restamp this?",
+      "revId": "78cd82ba31233ce810618e07d349fd34efdb861d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
