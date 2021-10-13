@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f276f03e_2f1e15e1",
+        "filename": "src/base/string_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-10-13T12:33:53Z",
+      "side": 1,
+      "message": "Hmm, right, looks like vectorization isn\u0027t kicking in here at all. Oh well, not worth the effort. Thanks for trying though!\n\n  example.cpp:20:3: remark: loop not vectorized: could not determine number of loop iterations [-Rpass-analysis\u003dloop-vectorize]",
+      "parentUuid": "52770cb9_a04e1706",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 0
+      },
+      "revId": "e0320e7087e439b9d783e7e82c883e12937fcd85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758b55a4_78e8df6b",
