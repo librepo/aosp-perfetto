@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c9f4350_1d5669ee",
+        "filename": "include/perfetto/ext/base/string_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:50:08Z",
+      "side": 1,
+      "message": "I think StackString has the potential to be a more useful abstraction, if we provide a default constructor.\n\nWe can then have a static CreateFormatted\u003cN\u003e(fmt*, ...) function that returns a StackString.\n\nFormatOnStack could simply call a method Format(fmt*, ...)\n\nThis would enable (at least) one additional use below.\n\n(Disclaimer: I\u0027m biased against doing work in constructor for https://abseil.io/tips/42, although it doesn\u0027t apply here).",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 0
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e7e0e6_2cf1d64e",
+        "filename": "src/base/logging.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:50:08Z",
+      "side": 1,
+      "message": "If we have a default constructor for StackString (and a member function), we could use it also here.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3acff00_420e7d6e",
+        "filename": "src/base/string_utils_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-13T09:50:08Z",
+      "side": 1,
+      "message": "Nit: EXPECT, here and below",
+      "range": {
+        "startLine": 414,
+        "startChar": 4,
+        "endLine": 414,
+        "endChar": 10
+      },
+      "revId": "88107263393b9d7c540161da4515767762987fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
