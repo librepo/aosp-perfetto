@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46862df2_0e89099b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T16:33:31Z",
+      "side": 1,
+      "message": "Please bump state version :)",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 16
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88c1282_c5c02b43",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T16:33:31Z",
+      "side": 1,
+      "message": "I think you could inline this since it\u0027s not exported and only used in one place.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e3c7a2_036c6a76",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T16:33:31Z",
+      "side": 1,
+      "message": "see comment on use below",
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06479454_c6f68ea1",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T16:33:31Z",
+      "side": 1,
+      "message": "Design wise this seems a little unfortunate, you\u0027re calling three methods on the same object in a row. The methods have to be called in the correct order and some of them mutate the internal state of areaSelectionHandler. This makes is easy to use areaSelectionHandler incorrectly (see [1] for example). As an alternative maybe we could have a method more like:\n\n  class AreaSelectionHandler {\n    // Returns the current area and if that area has changed since the\n    // last call to getAreaChange.\n    getAreaChange(): [bool, Area] {\n      // ...\n    }\n  }\n\n  const [updated, area] \u003d handler.getAreaChange();\n  if (updated) {\n     // do something with area\n  }\n\nI\u0027m not attached to the exact signature or name, you can probably think of something better but with only one method it\u0027s harder to use it wrong.\n\n[1]: https://blog.ploeh.dk/2011/05/24/DesignSmellTemporalCoupling/",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9530b802_0edbb59c",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-13T16:33:31Z",
+      "side": 1,
+      "message": "nit: as is a keyword in typescript, we should probably not use it as a var name.",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 10
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
