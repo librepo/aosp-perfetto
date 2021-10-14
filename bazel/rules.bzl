@@ -19,12 +19,18 @@ load("@perfetto//bazel:proto_gen.bzl", "proto_descriptor_gen", "proto_gen")
 # | Base C++ rules.                                                            |
 # +----------------------------------------------------------------------------+
 
+def compatible_args():
+  return {
+      "compatible_with": ["//buildenv/target:non_prod"],
+    }
+
 def default_cc_args():
     return {
         "deps": PERFETTO_CONFIG.deps.build_config,
         "copts": [
             "-Wno-pragma-system-header-outside-header",
         ],
+        "compatible_with": ["//buildenv/target:non_prod"],
         "includes": ["include"],
         "linkopts": select({
             "@perfetto//bazel:os_linux": ["-ldl", "-lrt", "-lpthread"],
@@ -57,8 +63,9 @@ def perfetto_py_library(**kwargs):
 # +----------------------------------------------------------------------------+
 
 def perfetto_proto_library(**kwargs):
-    if not _rule_override("proto_library", **kwargs):
-        native.proto_library(**kwargs)
+    args = _merge_dicts(compatible_args(), kwargs)
+    if not _rule_override("proto_library", **args):
+        native.proto_library(**args)
 
 def perfetto_cc_proto_library(**kwargs):
     if not _rule_override("cc_proto_library", **kwargs):
@@ -106,6 +113,7 @@ def perfetto_cc_protozero_library(name, deps, **kwargs):
 
     proto_gen(
         name = name + "_src",
+        compatible_with = [ "//buildenv/target:non_prod" ],
         deps = _proto_deps,
         suffix = "pbzero",
         plugin = PERFETTO_CONFIG.root + ":protozero_plugin",
@@ -116,6 +124,7 @@ def perfetto_cc_protozero_library(name, deps, **kwargs):
 
     native.filegroup(
         name = name + "_h",
+        compatible_with = [ "//buildenv/target:non_prod" ],
         srcs = [":" + name + "_src"],
         output_group = "h",
     )
@@ -227,6 +236,7 @@ def perfetto_cc_protocpp_library(name, deps, **kwargs):
 def perfetto_proto_descriptor(name, deps, outs, **kwargs):
     proto_descriptor_gen(
         name = name,
+        compatible_with = [ "//buildenv/target:non_prod" ],
         deps = deps,
         outs = outs,
     )
@@ -247,6 +257,7 @@ def perfetto_cc_proto_descriptor(name, deps, outs, **kwargs):
         ],
         srcs = deps,
         outs = outs,
+        compatible_with = [ "//buildenv/target:non_prod" ],
     )
 
     perfetto_cc_library(

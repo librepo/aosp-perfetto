@@ -164,6 +164,7 @@ class BazelLabel(object):
     self.name = name
     self.type = type
     self.visibility = []
+    self.compatible_with = []
     self.srcs = []
     self.hdrs = []
     self.deps = []
@@ -185,8 +186,8 @@ class BazelLabel(object):
     res += '%s(\n' % self.type
     any_deps = len(self.deps) + len(self.external_deps) > 0
     ORD = [
-      'name','srcs', 'hdrs', 'visibility', 'deps', 'outs', 'cmd', 'tools',
-      'exec_tools'
+      'name', 'compatible_with', 'srcs', 'hdrs', 'visibility', 'deps', 'outs',
+      'cmd', 'tools', 'exec_tools'
     ]
     hasher = lambda x: sum((99,) + tuple(ord(c) for c in x))
     key_sorter = lambda kv: ORD.index(kv[0]) if kv[0] in ORD else hasher(kv[0])
@@ -386,6 +387,9 @@ def gen_target(gn_target):
     label.__dict__['linkstatic'] = True
   else:
     label.srcs = raw_srcs
+
+  if bazel_type == 'filegroup':
+    label.compatible_with = ['//buildenv/target:non_prod']
 
   if gn_target.name in public_targets:
     label.visibility = ['//visibility:public']

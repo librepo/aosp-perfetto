@@ -311,6 +311,9 @@ perfetto_cc_library(
 # GN target: //include/perfetto/base:base
 filegroup(
     name = "include_perfetto_base_base",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/base/build_config.h",
         "include/perfetto/base/compiler.h",
@@ -330,6 +333,9 @@ filegroup(
 # GN target: //include/perfetto/ext/base:base
 filegroup(
     name = "include_perfetto_ext_base_base",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/base/circular_queue.h",
         "include/perfetto/ext/base/container_annotations.h",
@@ -375,6 +381,9 @@ filegroup(
 # GN target: //include/perfetto/ext/ipc:ipc
 filegroup(
     name = "include_perfetto_ext_ipc_ipc",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/ipc/async_result.h",
         "include/perfetto/ext/ipc/basic_types.h",
@@ -392,6 +401,9 @@ filegroup(
 # GN target: //include/perfetto/ext/trace_processor/importers/memory_tracker:memory_tracker
 filegroup(
     name = "include_perfetto_ext_trace_processor_importers_memory_tracker_memory_tracker",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/trace_processor/importers/memory_tracker/graph.h",
         "include/perfetto/ext/trace_processor/importers/memory_tracker/graph_processor.h",
@@ -405,6 +417,9 @@ filegroup(
 # GN target: //include/perfetto/ext/trace_processor:export_json
 filegroup(
     name = "include_perfetto_ext_trace_processor_export_json",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/trace_processor/export_json.h",
     ],
@@ -413,6 +428,9 @@ filegroup(
 # GN target: //include/perfetto/ext/traced:sys_stats_counters
 filegroup(
     name = "include_perfetto_ext_traced_sys_stats_counters",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/traced/sys_stats_counters.h",
     ],
@@ -421,6 +439,9 @@ filegroup(
 # GN target: //include/perfetto/ext/traced:traced
 filegroup(
     name = "include_perfetto_ext_traced_traced",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/traced/data_source_types.h",
         "include/perfetto/ext/traced/traced.h",
@@ -430,6 +451,9 @@ filegroup(
 # GN target: //include/perfetto/ext/tracing/core:core
 filegroup(
     name = "include_perfetto_ext_tracing_core_core",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/tracing/core/basic_types.h",
         "include/perfetto/ext/tracing/core/commit_data_request.h",
@@ -450,6 +474,9 @@ filegroup(
 # GN target: //include/perfetto/ext/tracing/ipc:ipc
 filegroup(
     name = "include_perfetto_ext_tracing_ipc_ipc",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/ext/tracing/ipc/consumer_ipc_client.h",
         "include/perfetto/ext/tracing/ipc/default_socket.h",
@@ -461,6 +488,9 @@ filegroup(
 # GN target: //include/perfetto/profiling:pprof_builder
 filegroup(
     name = "include_perfetto_profiling_pprof_builder",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/profiling/pprof_builder.h",
     ],
@@ -469,6 +499,9 @@ filegroup(
 # GN target: //include/perfetto/protozero:protozero
 filegroup(
     name = "include_perfetto_protozero_protozero",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/protozero/contiguous_memory_range.h",
         "include/perfetto/protozero/copyable_ptr.h",
@@ -492,6 +525,9 @@ filegroup(
 # GN target: //include/perfetto/public:public
 filegroup(
     name = "include_perfetto_public_public",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/public/consumer_api.h",
     ],
@@ -500,6 +536,9 @@ filegroup(
 # GN target: //include/perfetto/trace_processor:basic_types
 filegroup(
     name = "include_perfetto_trace_processor_basic_types",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/trace_processor/basic_types.h",
         "include/perfetto/trace_processor/status.h",
@@ -509,6 +548,9 @@ filegroup(
 # GN target: //include/perfetto/trace_processor:storage
 filegroup(
     name = "include_perfetto_trace_processor_storage",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/trace_processor/trace_processor_storage.h",
     ],
@@ -517,6 +559,9 @@ filegroup(
 # GN target: //include/perfetto/trace_processor:trace_processor
 filegroup(
     name = "include_perfetto_trace_processor_trace_processor",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/trace_processor/iterator.h",
         "include/perfetto/trace_processor/read_trace.h",
@@ -527,6 +572,9 @@ filegroup(
 # GN target: //include/perfetto/tracing/core:core
 filegroup(
     name = "include_perfetto_tracing_core_core",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/tracing/core/chrome_config.h",
         "include/perfetto/tracing/core/data_source_config.h",
@@ -540,6 +588,9 @@ filegroup(
 # GN target: //include/perfetto/tracing/core:forward_decls
 filegroup(
     name = "include_perfetto_tracing_core_forward_decls",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/tracing/core/forward_decls.h",
     ],
@@ -548,6 +599,9 @@ filegroup(
 # GN target: //include/perfetto/tracing:tracing
 filegroup(
     name = "include_perfetto_tracing_tracing",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "include/perfetto/tracing/backend_type.h",
         "include/perfetto/tracing/buffer_exhausted_policy.h",
@@ -593,6 +647,9 @@ filegroup(
 # GN target: //src/android_internal:headers
 filegroup(
     name = "src_android_internal_headers",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/android_internal/atrace_hal.h",
         "src/android_internal/health_hal.h",
@@ -606,6 +663,9 @@ filegroup(
 # GN target: //src/android_internal:lazy_library_loader
 filegroup(
     name = "src_android_internal_lazy_library_loader",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/android_internal/lazy_library_loader.cc",
         "src/android_internal/lazy_library_loader.h",
@@ -615,6 +675,9 @@ filegroup(
 # GN target: //src/android_stats:android_stats
 filegroup(
     name = "src_android_stats_android_stats",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/android_stats/statsd_logging_helper.cc",
         "src/android_stats/statsd_logging_helper.h",
@@ -624,6 +687,9 @@ filegroup(
 # GN target: //src/android_stats:perfetto_atoms
 filegroup(
     name = "src_android_stats_perfetto_atoms",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/android_stats/perfetto_atoms.h",
     ],
@@ -700,6 +766,9 @@ genrule(
 # GN target: //src/ipc:client
 filegroup(
     name = "src_ipc_client",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/ipc/client_impl.cc",
         "src/ipc/client_impl.h",
@@ -710,6 +779,9 @@ filegroup(
 # GN target: //src/ipc:common
 filegroup(
     name = "src_ipc_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/ipc/buffered_frame_deserializer.cc",
         "src/ipc/buffered_frame_deserializer.h",
@@ -721,6 +793,9 @@ filegroup(
 # GN target: //src/ipc:host
 filegroup(
     name = "src_ipc_host",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/ipc/host_impl.cc",
         "src/ipc/host_impl.h",
@@ -730,6 +805,9 @@ filegroup(
 # GN target: //src/kallsyms:kallsyms
 filegroup(
     name = "src_kallsyms_kallsyms",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/kallsyms/kernel_symbol_map.cc",
         "src/kallsyms/kernel_symbol_map.h",
@@ -751,6 +829,9 @@ perfetto_cc_proto_descriptor(
 # GN target: //src/perfetto_cmd:perfetto_cmd
 filegroup(
     name = "src_perfetto_cmd_perfetto_cmd",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/perfetto_cmd/config.cc",
         "src/perfetto_cmd/config.h",
@@ -768,6 +849,9 @@ filegroup(
 # GN target: //src/perfetto_cmd:trigger_producer
 filegroup(
     name = "src_perfetto_cmd_trigger_producer",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/perfetto_cmd/trigger_producer.cc",
         "src/perfetto_cmd/trigger_producer.h",
@@ -777,6 +861,9 @@ filegroup(
 # GN target: //src/profiling/symbolizer:symbolize_database
 filegroup(
     name = "src_profiling_symbolizer_symbolize_database",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/profiling/symbolizer/symbolize_database.cc",
         "src/profiling/symbolizer/symbolize_database.h",
@@ -786,6 +873,9 @@ filegroup(
 # GN target: //src/profiling/symbolizer:symbolizer
 filegroup(
     name = "src_profiling_symbolizer_symbolizer",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/profiling/symbolizer/breakpad_parser.cc",
         "src/profiling/symbolizer/breakpad_parser.h",
@@ -808,6 +898,9 @@ filegroup(
 # GN target: //src/profiling:deobfuscator
 filegroup(
     name = "src_profiling_deobfuscator",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/profiling/deobfuscator.cc",
         "src/profiling/deobfuscator.h",
@@ -817,6 +910,9 @@ filegroup(
 # GN target: //src/protozero/filtering:bytecode_common
 filegroup(
     name = "src_protozero_filtering_bytecode_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/filtering/filter_bytecode_common.h",
     ],
@@ -825,6 +921,9 @@ filegroup(
 # GN target: //src/protozero/filtering:bytecode_generator
 filegroup(
     name = "src_protozero_filtering_bytecode_generator",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/filtering/filter_bytecode_generator.cc",
         "src/protozero/filtering/filter_bytecode_generator.h",
@@ -834,6 +933,9 @@ filegroup(
 # GN target: //src/protozero/filtering:bytecode_parser
 filegroup(
     name = "src_protozero_filtering_bytecode_parser",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/filtering/filter_bytecode_parser.cc",
         "src/protozero/filtering/filter_bytecode_parser.h",
@@ -843,6 +945,9 @@ filegroup(
 # GN target: //src/protozero/filtering:filter_util
 filegroup(
     name = "src_protozero_filtering_filter_util",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/filtering/filter_util.cc",
         "src/protozero/filtering/filter_util.h",
@@ -852,6 +957,9 @@ filegroup(
 # GN target: //src/protozero/filtering:message_filter
 filegroup(
     name = "src_protozero_filtering_message_filter",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/filtering/message_filter.cc",
         "src/protozero/filtering/message_filter.h",
@@ -862,6 +970,9 @@ filegroup(
 # GN target: //src/protozero:proto_ring_buffer
 filegroup(
     name = "src_protozero_proto_ring_buffer",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/protozero/proto_ring_buffer.cc",
         "src/protozero/proto_ring_buffer.h",
@@ -871,6 +982,9 @@ filegroup(
 # GN target: //src/trace_processor/analysis:analysis
 filegroup(
     name = "src_trace_processor_analysis_analysis",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/analysis/describe_slice.cc",
         "src/trace_processor/analysis/describe_slice.h",
@@ -906,6 +1020,9 @@ perfetto_cc_library(
 # GN target: //src/trace_processor/db:db
 filegroup(
     name = "src_trace_processor_db_db",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/db/column.cc",
         "src/trace_processor/db/column.h",
@@ -920,6 +1037,9 @@ filegroup(
 # GN target: //src/trace_processor/importers/common:common
 filegroup(
     name = "src_trace_processor_importers_common_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/importers/common/args_tracker.cc",
         "src/trace_processor/importers/common/args_tracker.h",
@@ -947,6 +1067,9 @@ filegroup(
 # GN target: //src/trace_processor/importers/memory_tracker:graph_processor
 filegroup(
     name = "src_trace_processor_importers_memory_tracker_graph_processor",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/importers/memory_tracker/graph.cc",
         "src/trace_processor/importers/memory_tracker/graph_processor.cc",
@@ -1107,6 +1230,9 @@ genrule(
 # GN target: //src/trace_processor/metrics:lib
 filegroup(
     name = "src_trace_processor_metrics_lib",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/metrics/metrics.cc",
         "src/trace_processor/metrics/metrics.h",
@@ -1116,6 +1242,9 @@ filegroup(
 # GN target: //src/trace_processor/rpc:httpd
 filegroup(
     name = "src_trace_processor_rpc_httpd",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/rpc/httpd.cc",
         "src/trace_processor/rpc/httpd.h",
@@ -1125,6 +1254,9 @@ filegroup(
 # GN target: //src/trace_processor/rpc:rpc
 filegroup(
     name = "src_trace_processor_rpc_rpc",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/rpc/query_result_serializer.cc",
         "src/trace_processor/rpc/query_result_serializer.h",
@@ -1136,6 +1268,9 @@ filegroup(
 # GN target: //src/trace_processor/sqlite:sqlite
 filegroup(
     name = "src_trace_processor_sqlite_sqlite",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/sqlite/db_sqlite_table.cc",
         "src/trace_processor/sqlite/db_sqlite_table.h",
@@ -1164,6 +1299,9 @@ filegroup(
 # GN target: //src/trace_processor/storage:storage
 filegroup(
     name = "src_trace_processor_storage_storage",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/storage/metadata.h",
         "src/trace_processor/storage/stats.h",
@@ -1175,6 +1313,9 @@ filegroup(
 # GN target: //src/trace_processor/tables:tables
 filegroup(
     name = "src_trace_processor_tables_tables",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/tables/android_tables.h",
         "src/trace_processor/tables/counter_tables.h",
@@ -1193,6 +1334,9 @@ filegroup(
 # GN target: //src/trace_processor/types:types
 filegroup(
     name = "src_trace_processor_types_types",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/types/destructible.cc",
         "src/trace_processor/types/destructible.h",
@@ -1211,6 +1355,9 @@ filegroup(
 # GN target: //src/trace_processor/util:descriptors
 filegroup(
     name = "src_trace_processor_util_descriptors",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/descriptors.cc",
         "src/trace_processor/util/descriptors.h",
@@ -1220,6 +1367,9 @@ filegroup(
 # GN target: //src/trace_processor/util:gzip
 filegroup(
     name = "src_trace_processor_util_gzip",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/gzip_utils.cc",
         "src/trace_processor/util/gzip_utils.h",
@@ -1229,6 +1379,9 @@ filegroup(
 # GN target: //src/trace_processor/util:interned_message_view
 filegroup(
     name = "src_trace_processor_util_interned_message_view",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/interned_message_view.h",
     ],
@@ -1237,6 +1390,9 @@ filegroup(
 # GN target: //src/trace_processor/util:proto_to_args_parser
 filegroup(
     name = "src_trace_processor_util_proto_to_args_parser",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/debug_annotation_parser.cc",
         "src/trace_processor/util/debug_annotation_parser.h",
@@ -1248,6 +1404,9 @@ filegroup(
 # GN target: //src/trace_processor/util:protozero_to_text
 filegroup(
     name = "src_trace_processor_util_protozero_to_text",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/protozero_to_text.cc",
         "src/trace_processor/util/protozero_to_text.h",
@@ -1257,6 +1416,9 @@ filegroup(
 # GN target: //src/trace_processor/util:trace_blob_view
 filegroup(
     name = "src_trace_processor_util_trace_blob_view",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/trace_blob_view.h",
     ],
@@ -1265,6 +1427,9 @@ filegroup(
 # GN target: //src/trace_processor/util:util
 filegroup(
     name = "src_trace_processor_util_util",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/util/status_macros.h",
     ],
@@ -1273,6 +1438,9 @@ filegroup(
 # GN target: //src/trace_processor:export_json
 filegroup(
     name = "src_trace_processor_export_json",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/export_json.cc",
         "src/trace_processor/export_json.h",
@@ -1282,6 +1450,9 @@ filegroup(
 # GN target: //src/trace_processor:ftrace_descriptors
 filegroup(
     name = "src_trace_processor_ftrace_descriptors",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/importers/ftrace/ftrace_descriptors.cc",
         "src/trace_processor/importers/ftrace/ftrace_descriptors.h",
@@ -1291,6 +1462,9 @@ filegroup(
 # GN target: //src/trace_processor:lib
 filegroup(
     name = "src_trace_processor_lib",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/dynamic/ancestor_generator.cc",
         "src/trace_processor/dynamic/ancestor_generator.h",
@@ -1326,6 +1500,9 @@ filegroup(
 # GN target: //src/trace_processor:metatrace
 filegroup(
     name = "src_trace_processor_metatrace",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/tp_metatrace.cc",
         "src/trace_processor/tp_metatrace.h",
@@ -1335,6 +1512,9 @@ filegroup(
 # GN target: //src/trace_processor:storage_full
 filegroup(
     name = "src_trace_processor_storage_full",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/importers/additional_modules.cc",
         "src/trace_processor/importers/additional_modules.h",
@@ -1408,6 +1588,9 @@ filegroup(
 # GN target: //src/trace_processor:storage_minimal
 filegroup(
     name = "src_trace_processor_storage_minimal",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/trace_processor/forwarding_trace_parser.cc",
         "src/trace_processor/forwarding_trace_parser.h",
@@ -1486,6 +1669,9 @@ filegroup(
 # GN target: //src/traced/probes/android_log:android_log
 filegroup(
     name = "src_traced_probes_android_log_android_log",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/android_log/android_log_data_source.cc",
         "src/traced/probes/android_log/android_log_data_source.h",
@@ -1495,6 +1681,9 @@ filegroup(
 # GN target: //src/traced/probes/common:common
 filegroup(
     name = "src_traced_probes_common_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/common/cpu_freq_info.cc",
         "src/traced/probes/common/cpu_freq_info.h",
@@ -1504,6 +1693,9 @@ filegroup(
 # GN target: //src/traced/probes/filesystem:filesystem
 filegroup(
     name = "src_traced_probes_filesystem_filesystem",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/filesystem/file_scanner.cc",
         "src/traced/probes/filesystem/file_scanner.h",
@@ -1523,6 +1715,9 @@ filegroup(
 # GN target: //src/traced/probes/ftrace/format_parser:format_parser
 filegroup(
     name = "src_traced_probes_ftrace_format_parser_format_parser",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/ftrace/format_parser/format_parser.cc",
         "src/traced/probes/ftrace/format_parser/format_parser.h",
@@ -1532,6 +1727,9 @@ filegroup(
 # GN target: //src/traced/probes/ftrace:ftrace
 filegroup(
     name = "src_traced_probes_ftrace_ftrace",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/ftrace/atrace_hal_wrapper.cc",
         "src/traced/probes/ftrace/atrace_hal_wrapper.h",
@@ -1570,6 +1768,9 @@ filegroup(
 # GN target: //src/traced/probes/ftrace:ftrace_procfs
 filegroup(
     name = "src_traced_probes_ftrace_ftrace_procfs",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/ftrace/ftrace_procfs.cc",
         "src/traced/probes/ftrace/ftrace_procfs.h",
@@ -1579,6 +1780,9 @@ filegroup(
 # GN target: //src/traced/probes/initial_display_state:initial_display_state
 filegroup(
     name = "src_traced_probes_initial_display_state_initial_display_state",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/initial_display_state/initial_display_state_data_source.cc",
         "src/traced/probes/initial_display_state/initial_display_state_data_source.h",
@@ -1588,6 +1792,9 @@ filegroup(
 # GN target: //src/traced/probes/metatrace:metatrace
 filegroup(
     name = "src_traced_probes_metatrace_metatrace",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/metatrace/metatrace_data_source.cc",
         "src/traced/probes/metatrace/metatrace_data_source.h",
@@ -1597,6 +1804,9 @@ filegroup(
 # GN target: //src/traced/probes/packages_list:packages_list
 filegroup(
     name = "src_traced_probes_packages_list_packages_list",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/packages_list/packages_list_data_source.cc",
         "src/traced/probes/packages_list/packages_list_data_source.h",
@@ -1606,6 +1816,9 @@ filegroup(
 # GN target: //src/traced/probes/packages_list:packages_list_parser
 filegroup(
     name = "src_traced_probes_packages_list_packages_list_parser",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/packages_list/packages_list_parser.cc",
         "src/traced/probes/packages_list/packages_list_parser.h",
@@ -1615,6 +1828,9 @@ filegroup(
 # GN target: //src/traced/probes/power:power
 filegroup(
     name = "src_traced_probes_power_power",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/power/android_power_data_source.cc",
         "src/traced/probes/power/android_power_data_source.h",
@@ -1624,6 +1840,9 @@ filegroup(
 # GN target: //src/traced/probes/ps:ps
 filegroup(
     name = "src_traced_probes_ps_ps",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/ps/process_stats_data_source.cc",
         "src/traced/probes/ps/process_stats_data_source.h",
@@ -1633,6 +1852,9 @@ filegroup(
 # GN target: //src/traced/probes/sys_stats:sys_stats
 filegroup(
     name = "src_traced_probes_sys_stats_sys_stats",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/sys_stats/sys_stats_data_source.cc",
         "src/traced/probes/sys_stats/sys_stats_data_source.h",
@@ -1642,6 +1864,9 @@ filegroup(
 # GN target: //src/traced/probes/system_info:system_info
 filegroup(
     name = "src_traced_probes_system_info_system_info",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/system_info/system_info_data_source.cc",
         "src/traced/probes/system_info/system_info_data_source.h",
@@ -1651,6 +1876,9 @@ filegroup(
 # GN target: //src/traced/probes:data_source
 filegroup(
     name = "src_traced_probes_data_source",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/probes_data_source.cc",
         "src/traced/probes/probes_data_source.h",
@@ -1660,6 +1888,9 @@ filegroup(
 # GN target: //src/traced/probes:probes
 filegroup(
     name = "src_traced_probes_probes",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/probes.cc",
     ],
@@ -1668,6 +1899,9 @@ filegroup(
 # GN target: //src/traced/probes:probes_src
 filegroup(
     name = "src_traced_probes_probes_src",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/probes/kmem_activity_trigger.cc",
         "src/traced/probes/kmem_activity_trigger.h",
@@ -1679,6 +1913,9 @@ filegroup(
 # GN target: //src/traced/service:service
 filegroup(
     name = "src_traced_service_service",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/traced/service/builtin_producer.cc",
         "src/traced/service/builtin_producer.h",
@@ -1689,6 +1926,9 @@ filegroup(
 # GN target: //src/tracing/consumer_api_deprecated:consumer_api_deprecated
 filegroup(
     name = "src_tracing_consumer_api_deprecated_consumer_api_deprecated",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/consumer_api_deprecated/consumer_api_deprecated.cc",
     ],
@@ -1697,6 +1937,9 @@ filegroup(
 # GN target: //src/tracing/core:core
 filegroup(
     name = "src_tracing_core_core",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/core/id_allocator.cc",
         "src/tracing/core/id_allocator.h",
@@ -1716,6 +1959,9 @@ filegroup(
 # GN target: //src/tracing/core:service
 filegroup(
     name = "src_tracing_core_service",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/core/metatrace_writer.cc",
         "src/tracing/core/metatrace_writer.h",
@@ -1731,6 +1977,9 @@ filegroup(
 # GN target: //src/tracing/ipc/consumer:consumer
 filegroup(
     name = "src_tracing_ipc_consumer_consumer",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.cc",
         "src/tracing/ipc/consumer/consumer_ipc_client_impl.h",
@@ -1740,6 +1989,9 @@ filegroup(
 # GN target: //src/tracing/ipc/producer:producer
 filegroup(
     name = "src_tracing_ipc_producer_producer",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
@@ -1749,6 +2001,9 @@ filegroup(
 # GN target: //src/tracing/ipc/service:service
 filegroup(
     name = "src_tracing_ipc_service_service",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/ipc/service/consumer_ipc_service.cc",
         "src/tracing/ipc/service/consumer_ipc_service.h",
@@ -1762,6 +2017,9 @@ filegroup(
 # GN target: //src/tracing/ipc:common
 filegroup(
     name = "src_tracing_ipc_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/ipc/default_socket.cc",
         "src/tracing/ipc/memfd.cc",
@@ -1776,6 +2034,9 @@ filegroup(
 # GN target: //src/tracing:client_api_without_backends
 filegroup(
     name = "src_tracing_client_api_without_backends",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/console_interceptor.cc",
         "src/tracing/data_source.cc",
@@ -1806,6 +2067,9 @@ filegroup(
 # GN target: //src/tracing:common
 filegroup(
     name = "src_tracing_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/trace_writer_base.cc",
     ],
@@ -1814,6 +2078,9 @@ filegroup(
 # GN target: //src/tracing:in_process_backend
 filegroup(
     name = "src_tracing_in_process_backend",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/internal/in_process_tracing_backend.cc",
     ],
@@ -1822,6 +2089,9 @@ filegroup(
 # GN target: //src/tracing:platform_impl
 filegroup(
     name = "src_tracing_platform_impl",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/platform_posix.cc",
         "src/tracing/platform_windows.cc",
@@ -1831,6 +2101,9 @@ filegroup(
 # GN target: //src/tracing:system_backend
 filegroup(
     name = "src_tracing_system_backend",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "src/tracing/internal/system_tracing_backend.cc",
     ],
@@ -1839,6 +2112,9 @@ filegroup(
 # GN target: //tools/trace_to_text:common
 filegroup(
     name = "tools_trace_to_text_common",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "tools/trace_to_text/deobfuscate_profile.cc",
         "tools/trace_to_text/deobfuscate_profile.h",
@@ -1860,6 +2136,9 @@ filegroup(
 # GN target: //tools/trace_to_text:full
 filegroup(
     name = "tools_trace_to_text_full",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "tools/trace_to_text/proto_full_utils.cc",
         "tools/trace_to_text/proto_full_utils.h",
@@ -1880,6 +2159,9 @@ perfetto_cc_proto_descriptor(
 # GN target: //tools/trace_to_text:pprofbuilder
 filegroup(
     name = "tools_trace_to_text_pprofbuilder",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "tools/trace_to_text/pprof_builder.cc",
     ],
@@ -1888,6 +2170,9 @@ filegroup(
 # GN target: //tools/trace_to_text:utils
 filegroup(
     name = "tools_trace_to_text_utils",
+    compatible_with = [
+        "//buildenv/target:non_prod",
+    ],
     srcs = [
         "tools/trace_to_text/utils.cc",
         "tools/trace_to_text/utils.h",
