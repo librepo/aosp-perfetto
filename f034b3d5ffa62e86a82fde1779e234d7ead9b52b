@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a94b87_4244a1c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-10-14T20:05:11Z",
+      "side": 1,
+      "message": "PTAL, a tweak to the reset function added recently.",
+      "revId": "f034b3d5ffa62e86a82fde1779e234d7ead9b52b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
