@@ -4,6 +4,7 @@ build_config_dir_ = "include/perfetto/base/build_configs/bazel"
 # This is pulled as a default dep by all targets.
 cc_library(
     name = "build_config_hdr",
+    compatible_with = [ "//buildenv/target:non_prod" ],
     hdrs = [build_config_dir_ + "/perfetto_build_flags.h"],
     includes = [build_config_dir_],
 )
