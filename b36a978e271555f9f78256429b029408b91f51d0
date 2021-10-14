@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38df5677_fbc93f17",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-14T13:56:51Z",
+      "side": 1,
+      "message": "Sorry, forgot again. Thank you.",
+      "parentUuid": "46862df2_0e89099b",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 16
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88c1282_c5c02b43",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-13T16:33:31Z",
       "side": 1,
       "message": "I think you could inline this since it\u0027s not exported and only used in one place.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb0711f_7b05e927",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-14T13:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e88c1282_c5c02b43",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471cc6a5_03972ce3",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-14T13:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66e3c7a2_036c6a76",
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06479454_c6f68ea1",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a90f9c_8a3df767",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-14T13:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06479454_c6f68ea1",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9530b802_0edbb59c",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-10-13T16:33:31Z",
       "side": 1,
       "message": "nit: as is a keyword in typescript, we should probably not use it as a var name.",
+      "range": {
+        "startLine": 451,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 10
+      },
+      "revId": "b36a978e271555f9f78256429b029408b91f51d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e8825a_90770c68",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-14T13:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9530b802_0edbb59c",
       "range": {
         "startLine": 451,
         "startChar": 8,
