@@ -16,6 +16,23 @@
       "message": "Hey folks, would you mind taking a look at this prototype?\n\nI tried to debug \"duplicate_flow_id\" error and this seemed like the best way forward. PLMK what you think here — if you think that it\u0027s a promising approach, I\u0027ll try to find some time to polish this a bit more.",
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a7baaf_72eaf287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T21:22:15Z",
+      "side": 1,
+      "message": "a quick initial comment. there is no need of another table. There is already the stats table for these sort of things and is quite easy to extend and add counters.\n\nSee https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/storage/stats.h?q\u003df:perfetto%20f:stats.h",
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
