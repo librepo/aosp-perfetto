@@ -22,6 +22,30 @@
       },
       "revId": "2015426608143bf93fafce4d6fdd81832b3a0b53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6279ab_28851c01",
+        "filename": "include/perfetto/ext/base/crash_keys.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T10:53:12Z",
+      "side": 1,
+      "message": "good idea, but I moved that in the Register().\nSo I can keep the Set() fast, being a relaxed atomic, eventually that might race and call Register, but only one thread will win the Register().",
+      "parentUuid": "059b87f0_c19fa65d",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "2015426608143bf93fafce4d6fdd81832b3a0b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
