@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c6b5b7e_a9a01f81",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-15T21:40:23Z",
+      "side": 1,
+      "message": "Yeah, I do remember that, but it\u0027s the best option for a quick prototype :). \n\nHowever, I really dislike the manual memory management aspect of sprintf, so I wanted to ask you WDYT about copying chromium\u0027s base::StringPrintf (which returns an std::string) into perfetto?\n https://source.chromium.org/chromium/chromium/src/+/main:base/strings/stringprintf.h;l\u003d19;drc\u003d8ef22c718cb3c3f4df280c180e4deb0be9766c5f",
+      "parentUuid": "2a3f44cf_9d292abf",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64f0a25e_3f404272",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 1
