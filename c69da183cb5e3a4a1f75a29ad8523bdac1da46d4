@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "c69da183cb5e3a4a1f75a29ad8523bdac1da46d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb7976d_2e679085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-10-15T13:36:27Z",
+      "side": 1,
+      "message": "Could we document the semantics of how LEFT / OUTER joins for mixed partitioning work in the absence of partitioned data?",
+      "revId": "c69da183cb5e3a4a1f75a29ad8523bdac1da46d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
