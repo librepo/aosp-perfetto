@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a9b2ce_f8da9104",
+        "filename": "include/perfetto/ext/base/crash_keys.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T09:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ad9ebc_ca905859",
+      "range": {
+        "startLine": 72,
+        "startChar": 20,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "e1ff02e9e283803e2daad3a388ea9390c5c37bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76b2d93b_d38ea61b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-15T08:24:04Z",
       "side": 1,
       "message": "Might want to register after setting the value so there\u0027s less chances for the reader to see a partially written crash key.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "e1ff02e9e283803e2daad3a388ea9390c5c37bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5819312_7f6bf7bc",
+        "filename": "include/perfetto/ext/base/crash_keys.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T09:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b2d93b_d38ea61b",
       "range": {
         "startLine": 94,
         "startChar": 4,
@@ -89,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "750a7f5f_186594b7",
+        "filename": "include/perfetto/ext/base/crash_keys.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T09:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb0b046_60b5b6cd",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 39
+      },
+      "revId": "e1ff02e9e283803e2daad3a388ea9390c5c37bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8927b1b_7741ce1f",
         "filename": "src/base/crash_keys.cc",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-15T08:24:04Z",
       "side": 1,
       "message": "I think this works, but as an alternative way that doesn\u0027t have have a max limit, CrashKey could have a CrashKey* next_ pointer and we\u0027d keep just the root of the linked list here. Up to you.",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "e1ff02e9e283803e2daad3a388ea9390c5c37bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f95dfac_f9c775ff",
+        "filename": "src/base/crash_keys.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-15T09:09:41Z",
+      "side": 1,
+      "message": "TBH I\u0027d keep it simpler for now rather than adventuring into lock-free linked list (although that shouldn\u0027t be too hard with one pointer). I doubt we\u0027ll ever need more than a handful of keys",
+      "parentUuid": "b8927b1b_7741ce1f",
       "range": {
         "startLine": 33,
         "startChar": 23,
