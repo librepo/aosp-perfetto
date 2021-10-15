@@ -554,6 +554,14 @@ class TraceStorage {
     return &heap_graph_reference_table_;
   }
 
+  const tables::HeapGraphValueTable& heap_graph_value_table() const {
+    return heap_graph_value_table_;
+  }
+
+  tables::HeapGraphValueTable* mutable_heap_graph_value_table() {
+    return &heap_graph_value_table_;
+  }
+
   const tables::GpuTrackTable& gpu_track_table() const {
     return gpu_track_table_;
   }
@@ -826,6 +834,7 @@ class TraceStorage {
   tables::HeapGraphClassTable heap_graph_class_table_{&string_pool_, nullptr};
   tables::HeapGraphReferenceTable heap_graph_reference_table_{&string_pool_,
                                                               nullptr};
+  tables::HeapGraphValueTable heap_graph_value_table_{&string_pool_, nullptr};
 
   tables::VulkanMemoryAllocationsTable vulkan_memory_allocations_table_{
       &string_pool_, nullptr};

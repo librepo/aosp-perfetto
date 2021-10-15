@@ -30,6 +30,11 @@ namespace trace_processor {
 
 namespace {
 
+// Iterates all the references owned by the object `id`.
+//
+// Calls bool(*fn)(uint32_t) with the row index of each reference owned by `id`
+// in the `storage.heap_graph_reference()` table. When `fn` returns false (or
+// when there are no more rows owned by `id`), stops the iteration.
 template <typename F>
 void ForReferenceSet(const TraceStorage& storage,
                      tables::HeapGraphObjectTable::Id id,
@@ -48,6 +53,32 @@ void ForReferenceSet(const TraceStorage& storage,
     if (cur_reference_set_id != *reference_set_id)
       break;
     if (!fn(reference_row))
+      break;
+  }
+}
+
+// Iterates all the values owned by the object `id`.
+//
+// Calls bool(*fn)(uint32_t) with the row index of each value owned by `id` in
+// the `storage.heap_graph_value()` table. When `fn` returns false (or when
+// there are no more rows owned by `id`), stops the iteration.
+template <typename F>
+void ForValueSet(const TraceStorage& storage,
+                 tables::HeapGraphObjectTable::Id id,
+                 F fn) {
+  uint32_t row = *storage.heap_graph_object_table().id().IndexOf(id);
+  base::Optional<uint32_t> value_set_id =
+      storage.heap_graph_object_table().value_set_id()[row];
+  if (!value_set_id)
+    return;
+  uint32_t cur_value_set_id;
+  for (uint32_t value_row = *value_set_id;
+       value_row < storage.heap_graph_value_table().row_count(); ++value_row) {
+    cur_value_set_id =
+        storage.heap_graph_value_table().value_set_id()[value_row];
+    if (cur_value_set_id != *value_set_id)
+      break;
+    if (!fn(value_row))
       break;
   }
 }
@@ -310,6 +341,7 @@ tables::HeapGraphObjectTable::Id HeapGraphTracker::GetOrInsertObject(
              sequence_state->current_ts,
              -1,
              /*reference_set_id=*/base::nullopt,
+             /*value_set_id=*/base::nullopt,
              /*reachable=*/0,
              {},
              /*root_type=*/base::nullopt,
@@ -380,8 +412,9 @@ void HeapGraphTracker::AddObject(uint32_t seq_id,
              {},
              {},
              /*deobfuscated_field_name=*/base::nullopt});
-    if (!obj.field_name_ids.empty()) {
-      sequence_state.references_for_field_name_id[obj.field_name_ids[i]]
+    if (!obj.reference_field_name_ids.empty()) {
+      sequence_state
+          .references_for_field_name_id[obj.reference_field_name_ids[i]]
           .push_back(ref_id_and_row.id);
     }
     any_references = true;
@@ -392,10 +425,31 @@ void HeapGraphTracker::AddObject(uint32_t seq_id,
     context_->storage->mutable_heap_graph_object_table()
         ->mutable_reference_set_id()
         ->Set(owner_row, reference_set_id);
-    if (obj.field_name_ids.empty()) {
+    if (obj.reference_field_name_ids.empty()) {
       sequence_state.deferred_reference_objects_for_type_[type_id].push_back(
           owner_id);
     }
+  }
+
+  if (!obj.values.empty()) {
+    uint32_t value_set_id =
+        context_->storage->heap_graph_value_table().row_count();
+    for (const auto& value : obj.values) {
+      context_->storage->mutable_heap_graph_value_table()->Insert(
+          {value_set_id,
+           value.integer,
+           owner_id,
+           {},
+           {},
+           /*deobfuscated_field_name=*/base::nullopt});
+    }
+    uint32_t owner_row =
+        *context_->storage->heap_graph_object_table().id().IndexOf(owner_id);
+    context_->storage->mutable_heap_graph_object_table()
+        ->mutable_value_set_id()
+        ->Set(owner_row, value_set_id);
+    sequence_state.deferred_value_objects_for_type_[type_id].push_back(
+        owner_id);
   }
 }
 
@@ -417,25 +471,30 @@ void HeapGraphTracker::AddInternedLocationName(uint32_t seq_id,
   sequence_state.interned_location_names.emplace(intern_id, strid);
 }
 
-void HeapGraphTracker::AddInternedType(uint32_t seq_id,
-                                       uint64_t intern_id,
-                                       StringPool::Id strid,
-                                       base::Optional<uint64_t> location_id,
-                                       uint64_t object_size,
-                                       std::vector<uint64_t> field_name_ids,
-                                       uint64_t superclass_id,
-                                       uint64_t classloader_id,
-                                       bool no_fields,
-                                       StringPool::Id kind) {
+void HeapGraphTracker::AddInternedType(
+    uint32_t seq_id,
+    uint64_t intern_id,
+    StringPool::Id strid,
+    base::Optional<uint64_t> location_id,
+    uint64_t object_size,
+    std::vector<uint64_t> reference_field_name_ids,
+    std::vector<uint64_t> value_field_name_ids,
+    uint64_t superclass_id,
+    uint64_t classloader_id,
+    bool no_reference_fields,
+    StringPool::Id kind) {
   SequenceState& sequence_state = GetOrCreateSequence(seq_id);
   sequence_state.interned_types[intern_id].name = strid;
   sequence_state.interned_types[intern_id].location_id = location_id;
   sequence_state.interned_types[intern_id].object_size = object_size;
-  sequence_state.interned_types[intern_id].field_name_ids =
-      std::move(field_name_ids);
+  sequence_state.interned_types[intern_id].reference_field_name_ids =
+      std::move(reference_field_name_ids);
+  sequence_state.interned_types[intern_id].value_field_name_ids =
+      std::move(value_field_name_ids);
   sequence_state.interned_types[intern_id].superclass_id = superclass_id;
   sequence_state.interned_types[intern_id].classloader_id = classloader_id;
-  sequence_state.interned_types[intern_id].no_fields = no_fields;
+  sequence_state.interned_types[intern_id].no_reference_fields =
+      no_reference_fields;
   sequence_state.interned_types[intern_id].kind = kind;
 }
 
@@ -463,7 +522,7 @@ void HeapGraphTracker::AddInternedFieldName(uint32_t seq_id,
       hgr->mutable_field_name()->Set(row, field_name);
       hgr->mutable_field_type_name()->Set(row, type_name);
 
-      field_to_rows_[field_name].emplace_back(row);
+      field_to_reference_rows_[field_name].emplace_back(row);
     }
   }
 }
@@ -557,7 +616,7 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
         sequence_state.deferred_reference_objects_for_type_.end()) {
       for (tables::HeapGraphObjectTable::Id obj_id : ref_obj_it->second) {
         const InternedType* current_type = &interned_type;
-        if (interned_type.no_fields) {
+        if (interned_type.no_reference_fields) {
           continue;
         }
         size_t field_offset_in_cls = 0;
@@ -565,9 +624,11 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
             *context_->storage, obj_id,
             [this, &current_type, &sequence_state,
              &field_offset_in_cls](uint32_t reference_row) {
-              while (current_type && field_offset_in_cls >=
-                                         current_type->field_name_ids.size()) {
-                size_t prev_type_size = current_type->field_name_ids.size();
+              while (current_type &&
+                     field_offset_in_cls >=
+                         current_type->reference_field_name_ids.size()) {
+                size_t prev_type_size =
+                    current_type->reference_field_name_ids.size();
                 current_type = GetSuperClass(&sequence_state, current_type);
                 field_offset_in_cls -= prev_type_size;
               }
@@ -577,7 +638,7 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
               }
 
               uint64_t field_id =
-                  current_type->field_name_ids[field_offset_in_cls++];
+                  current_type->reference_field_name_ids[field_offset_in_cls++];
               auto it = sequence_state.interned_fields.find(field_id);
               if (it == sequence_state.interned_fields.end()) {
                 PERFETTO_DLOG("Invalid field id.");
@@ -587,16 +648,60 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
                 return true;
               }
               const InternedField& field = it->second;
-              auto hgr =
+              auto* hgr =
                   context_->storage->mutable_heap_graph_reference_table();
               hgr->mutable_field_name()->Set(reference_row, field.name);
               hgr->mutable_field_type_name()->Set(reference_row,
                                                   field.type_name);
-              field_to_rows_[field.name].emplace_back(reference_row);
+              field_to_reference_rows_[field.name].emplace_back(reference_row);
               return true;
             });
       }
       sequence_state.deferred_reference_objects_for_type_.erase(ref_obj_it);
+    }
+
+    auto val_obj_it =
+        sequence_state.deferred_value_objects_for_type_.find(type_id);
+    if (val_obj_it != sequence_state.deferred_value_objects_for_type_.end()) {
+      for (tables::HeapGraphObjectTable::Id obj_id : val_obj_it->second) {
+        const InternedType* current_type = &interned_type;
+        size_t field_offset_in_cls = 0;
+        ForValueSet(
+            *context_->storage, obj_id,
+            [this, &current_type, &sequence_state,
+             &field_offset_in_cls](uint32_t value_row) {
+              while (current_type &&
+                     field_offset_in_cls >=
+                         current_type->value_field_name_ids.size()) {
+                size_t prev_type_size =
+                    current_type->value_field_name_ids.size();
+                current_type = GetSuperClass(&sequence_state, current_type);
+                field_offset_in_cls -= prev_type_size;
+              }
+
+              if (!current_type) {
+                return false;
+              }
+
+              uint64_t field_id =
+                  current_type->value_field_name_ids[field_offset_in_cls++];
+              auto it = sequence_state.interned_fields.find(field_id);
+              if (it == sequence_state.interned_fields.end()) {
+                PERFETTO_DLOG("Invalid field id.");
+                context_->storage->IncrementIndexedStats(
+                    stats::heap_graph_malformed_packet,
+                    static_cast<int>(sequence_state.current_upid));
+                return true;
+              }
+              const InternedField& field = it->second;
+              auto* hgv = context_->storage->mutable_heap_graph_value_table();
+              hgv->mutable_field_name()->Set(value_row, field.name);
+              hgv->mutable_field_type_name()->Set(value_row, field.type_name);
+              field_to_value_rows_[field.name].emplace_back(value_row);
+              return true;
+            });
+      }
+      sequence_state.deferred_value_objects_for_type_.erase(val_obj_it);
     }
 
     auto* hgc = context_->storage->mutable_heap_graph_class_table();
@@ -649,13 +754,9 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
     }
   }
 
-  if (!sequence_state.deferred_size_objects_for_type_.empty()) {
-    context_->storage->IncrementIndexedStats(
-        stats::heap_graph_malformed_packet,
-        static_cast<int>(sequence_state.current_upid));
-  }
-
-  if (!sequence_state.deferred_reference_objects_for_type_.empty()) {
+  if (!sequence_state.deferred_size_objects_for_type_.empty() ||
+      !sequence_state.deferred_reference_objects_for_type_.empty() ||
+      !sequence_state.deferred_value_objects_for_type_.empty()) {
     context_->storage->IncrementIndexedStats(
         stats::heap_graph_malformed_packet,
         static_cast<int>(sequence_state.current_upid));
