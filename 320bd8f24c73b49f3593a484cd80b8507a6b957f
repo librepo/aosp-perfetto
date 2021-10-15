@@ -33,6 +33,24 @@
       "message": "a quick initial comment. there is no need of another table. There is already the stats table for these sort of things and is quite easy to extend and add counters.\n\nSee https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/storage/stats.h?q\u003df:perfetto%20f:stats.h",
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f1ecde_421b19ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-15T21:27:48Z",
+      "side": 1,
+      "message": "The problem is that counters are not, hm, particularly useful in many situations as they don\u0027t tell me where in the trace the problem is occuring — e.g. here we have flow_duplicate_id, but it\u0027s not actionable without at least the slice id.\n\nThis new table is a list of strings, which can have more context and therefore are more useful. I do believe that we\u0027ll need to integrate this with the counter mechanism somehow; but as I\u0027m not really familiar with this beyond a cursory look, looking for ideas and suggestions here.",
+      "parentUuid": "77a7baaf_72eaf287",
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
