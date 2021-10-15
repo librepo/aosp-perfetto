@@ -33,6 +33,24 @@
       "message": "Could we document the semantics of how LEFT / OUTER joins for mixed partitioning work in the absence of partitioned data?",
       "revId": "c69da183cb5e3a4a1f75a29ad8523bdac1da46d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a29985_bbcd47df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-15T15:55:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb7976d_2e679085",
+      "revId": "c69da183cb5e3a4a1f75a29ad8523bdac1da46d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
