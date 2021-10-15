@@ -78,8 +78,19 @@ class HeapGraphTracker : public Destructible {
     uint64_t self_size = 0;
     uint64_t type_id = 0;
 
-    std::vector<uint64_t> field_name_ids;
+    // Ids of the name of the fields that contain references.
+    std::vector<uint64_t> reference_field_name_ids;
     std::vector<uint64_t> referred_objects;
+
+    struct FieldValue {
+      // Only integer values are supported for now.
+      base::Optional<int64_t> integer;
+    };
+
+    // Values of some fields. To match with the field name and type, the
+    // HeapGraphType value_field_id should be visited in order (from subclass to
+    // superclass).
+    std::vector<FieldValue> values;
   };
 
   struct SourceRoot {
@@ -103,10 +114,11 @@ class HeapGraphTracker : public Destructible {
                        StringPool::Id strid,
                        base::Optional<uint64_t> location_id,
                        uint64_t object_size,
-                       std::vector<uint64_t> field_name_ids,
+                       std::vector<uint64_t> reference_field_name_ids,
+                       std::vector<uint64_t> value_field_name_ids,
                        uint64_t superclass_id,
                        uint64_t classloader_id,
-                       bool no_fields,
+                       bool no_reference_fields,
                        StringPool::Id kind);
   void AddInternedFieldName(uint32_t seq_id,
                             uint64_t intern_id,
@@ -129,9 +141,18 @@ class HeapGraphTracker : public Destructible {
     return &it->second;
   }
 
-  const std::vector<int64_t>* RowsForField(StringPool::Id field_name) const {
-    auto it = field_to_rows_.find(field_name);
-    if (it == field_to_rows_.end())
+  const std::vector<int64_t>* RowsForReferenceField(
+      StringPool::Id field_name) const {
+    auto it = field_to_reference_rows_.find(field_name);
+    if (it == field_to_reference_rows_.end())
+      return nullptr;
+    return &it->second;
+  }
+
+  const std::vector<int64_t>* RowsForValueField(
+      StringPool::Id field_name) const {
+    auto it = field_to_value_rows_.find(field_name);
+    if (it == field_to_value_rows_.end())
       return nullptr;
     return &it->second;
   }
@@ -153,9 +174,10 @@ class HeapGraphTracker : public Destructible {
     StringPool::Id name;
     base::Optional<uint64_t> location_id;
     uint64_t object_size;
-    std::vector<uint64_t> field_name_ids;
+    std::vector<uint64_t> reference_field_name_ids;
+    std::vector<uint64_t> value_field_name_ids;
     uint64_t superclass_id;
-    bool no_fields;
+    bool no_reference_fields;
     uint64_t classloader_id;
     StringPool::Id kind;
   };
@@ -174,6 +196,9 @@ class HeapGraphTracker : public Destructible {
     std::map<tables::HeapGraphClassTable::Id,
              std::vector<tables::HeapGraphObjectTable::Id>>
         deferred_reference_objects_for_type_;
+    std::map<tables::HeapGraphClassTable::Id,
+             std::vector<tables::HeapGraphObjectTable::Id>>
+        deferred_value_objects_for_type_;
     base::Optional<uint64_t> prev_index;
     // For most objects, we need not store the size in the object's message
     // itself, because all instances of the type have the same type. In this
@@ -203,7 +228,8 @@ class HeapGraphTracker : public Destructible {
   std::map<std::pair<base::Optional<StringPool::Id>, StringPool::Id>,
            std::vector<tables::HeapGraphClassTable::Id>>
       class_to_rows_;
-  std::map<StringPool::Id, std::vector<int64_t>> field_to_rows_;
+  std::map<StringPool::Id, std::vector<int64_t>> field_to_reference_rows_;
+  std::map<StringPool::Id, std::vector<int64_t>> field_to_value_rows_;
 
   std::map<std::pair<base::Optional<StringPool::Id>, StringPool::Id>,
            StringPool::Id>

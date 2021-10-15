@@ -86,32 +86,37 @@ TEST(HeapGraphTrackerTest, BuildFlamegraph) {
   tracker.AddInternedLocationName(kSeqId, kLocation,
                                   context.storage->InternString("location"));
   tracker.AddInternedType(kSeqId, kX, x, kLocation, /*object_size=*/0,
-                          /*field_name_ids=*/{}, /*superclass_id=*/0,
-                          /*classloader_id=*/0, /*no_fields=*/false,
+                          /*reference_field_name_ids=*/{},
+                          /*value_field_name_ids=*/{}, /*superclass_id=*/0,
+                          /*classloader_id=*/0, /*no_reference_fields=*/false,
                           /*kind=*/normal_kind);
   tracker.AddInternedType(kSeqId, kY, y, kLocation, /*object_size=*/0,
-                          /*field_name_ids=*/{}, /*superclass_id=*/0,
-                          /*classloader_id=*/0, /*no_fields=*/false,
+                          /*reference_field_name_ids=*/{},
+                          /*value_field_name_ids=*/{}, /*superclass_id=*/0,
+                          /*classloader_id=*/0, /*no_reference_fields=*/false,
                           /*kind=*/normal_kind);
   tracker.AddInternedType(kSeqId, kA, a, kLocation, /*object_size=*/0,
-                          /*field_name_ids=*/{}, /*superclass_id=*/0,
-                          /*classloader_id=*/0, /*no_fields=*/false,
+                          /*reference_field_name_ids=*/{},
+                          /*value_field_name_ids=*/{}, /*superclass_id=*/0,
+                          /*classloader_id=*/0, /*no_reference_fields=*/false,
                           /*kind=*/normal_kind);
   tracker.AddInternedType(kSeqId, kB, b, kLocation, /*object_size=*/0,
-                          /*field_name_ids=*/{}, /*superclass_id=*/0,
-                          /*classloader_id=*/0, /*no_fields=*/false,
+                          /*reference_field_name_ids=*/{},
+                          /*value_field_name_ids=*/{}, /*superclass_id=*/0,
+                          /*classloader_id=*/0, /*no_reference_fields=*/false,
                           /*kind=*/normal_kind);
   tracker.AddInternedType(kSeqId, kWeakRef, weak_ref, kLocation,
                           /*object_size=*/0,
-                          /*field_name_ids=*/{}, /*superclass_id=*/0,
-                          /*classloader_id=*/0, /*no_fields=*/false,
+                          /*reference_field_name_ids=*/{},
+                          /*value_field_name_ids=*/{}, /*superclass_id=*/0,
+                          /*classloader_id=*/0, /*no_reference_fields=*/false,
                           /*kind=*/weak_ref_kind);
   {
     HeapGraphTracker::SourceObject obj;
     obj.object_id = 999;
     obj.self_size = 999;
     obj.type_id = kWeakRef;
-    obj.field_name_ids = {kField};
+    obj.reference_field_name_ids = {kField};
     obj.referred_objects = {5};
 
     tracker.AddObject(kSeqId, kPid, kTimestamp, std::move(obj));
@@ -122,7 +127,7 @@ TEST(HeapGraphTrackerTest, BuildFlamegraph) {
     obj.object_id = 1;
     obj.self_size = 1;
     obj.type_id = kX;
-    obj.field_name_ids = {kField, kField};
+    obj.reference_field_name_ids = {kField, kField};
     obj.referred_objects = {2, 3};
 
     tracker.AddObject(kSeqId, kPid, kTimestamp, std::move(obj));
@@ -141,7 +146,7 @@ TEST(HeapGraphTrackerTest, BuildFlamegraph) {
     obj.object_id = 3;
     obj.self_size = 3;
     obj.type_id = kY;
-    obj.field_name_ids = {kField, kField};
+    obj.reference_field_name_ids = {kField, kField};
     obj.referred_objects = {4, 5};
 
     tracker.AddObject(kSeqId, kPid, kTimestamp, std::move(obj));

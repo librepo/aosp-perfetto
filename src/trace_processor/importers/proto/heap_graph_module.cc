@@ -174,8 +174,9 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
     // grep-friendly: reference_field_id
     bool parse_error = ForEachVarInt<
         protos::pbzero::HeapGraphObject::kReferenceFieldIdFieldNumber>(
-        object,
-        [&obj](uint64_t value) { obj.field_name_ids.push_back(value); });
+        object, [&obj](uint64_t value) {
+          obj.reference_field_name_ids.push_back(value);
+        });
 
     if (!parse_error) {
       // grep-friendly: reference_object_id
@@ -188,13 +189,22 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
           });
     }
 
+    for (auto value_it = object.values(); value_it; ++value_it) {
+      protos::pbzero::HeapGraphValue::Decoder value_proto(*value_it);
+      HeapGraphTracker::SourceObject::FieldValue value;
+      if (value_proto.has_integer()) {
+        value.integer = value_proto.integer();
+      }
+      obj.values.push_back(value);
+    }
+
     if (parse_error) {
       context_->storage->IncrementIndexedStats(
           stats::heap_graph_malformed_packet, static_cast<int>(upid));
       break;
     }
-    if (!obj.field_name_ids.empty() &&
-        (obj.field_name_ids.size() != obj.referred_objects.size())) {
+    if (!obj.reference_field_name_ids.empty() &&
+        (obj.reference_field_name_ids.size() != obj.referred_objects.size())) {
       context_->storage->IncrementIndexedStats(
           stats::heap_graph_malformed_packet, static_cast<int>(upid));
       continue;
@@ -202,7 +212,8 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
     heap_graph_tracker->AddObject(seq_id, upid, ts, std::move(obj));
   }
   for (auto it = heap_graph.types(); it; ++it) {
-    std::vector<uint64_t> field_name_ids;
+    std::vector<uint64_t> reference_field_name_ids;
+    std::vector<uint64_t> value_field_name_ids;
     protos::pbzero::HeapGraphType::Decoder entry(*it);
     const char* str = reinterpret_cast<const char*>(entry.class_name().data);
     auto str_view = base::StringView(str, entry.class_name().size);
@@ -210,8 +221,18 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
     // grep-friendly: reference_field_id
     bool parse_error = ForEachVarInt<
         protos::pbzero::HeapGraphType::kReferenceFieldIdFieldNumber>(
-        entry,
-        [&field_name_ids](uint64_t value) { field_name_ids.push_back(value); });
+        entry, [&reference_field_name_ids](uint64_t value) {
+          reference_field_name_ids.push_back(value);
+        });
+
+    if (!parse_error) {
+      // grep-friendly: value_field_id
+      parse_error = ForEachVarInt<
+          protos::pbzero::HeapGraphType::kValueFieldIdFieldNumber>(
+          entry, [&value_field_name_ids](uint64_t value) {
+            value_field_name_ids.push_back(value);
+          });
+    }
 
     if (parse_error) {
       context_->storage->IncrementIndexedStats(
@@ -219,7 +240,7 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
       continue;
     }
 
-    bool no_fields =
+    bool no_reference_fields =
         entry.kind() == protos::pbzero::HeapGraphType::KIND_NOREFERENCES ||
         entry.kind() == protos::pbzero::HeapGraphType::KIND_ARRAY ||
         entry.kind() == protos::pbzero::HeapGraphType::KIND_STRING;
@@ -232,8 +253,9 @@ void HeapGraphModule::ParseHeapGraph(uint32_t seq_id,
 
     heap_graph_tracker->AddInternedType(
         seq_id, entry.id(), context_->storage->InternString(str_view),
-        location_id, entry.object_size(), std::move(field_name_ids),
-        entry.superclass_id(), entry.classloader_id(), no_fields, kind);
+        location_id, entry.object_size(), std::move(reference_field_name_ids),
+        std::move(value_field_name_ids), entry.superclass_id(),
+        entry.classloader_id(), no_reference_fields, kind);
   }
   for (auto it = heap_graph.field_names(); it; ++it) {
     protos::pbzero::InternedString::Decoder entry(*it);
@@ -352,7 +374,7 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
       }
 
       const std::vector<int64_t>* field_references =
-          heap_graph_tracker->RowsForField(*obfuscated_field_name_id);
+          heap_graph_tracker->RowsForReferenceField(*obfuscated_field_name_id);
       if (field_references) {
         auto interned_deobfuscated_name = context_->storage->InternString(
             base::StringView(merged_deobfuscated));
@@ -361,7 +383,21 @@ void HeapGraphModule::ParseDeobfuscationMapping(protozero::ConstBytes blob) {
               ->mutable_deobfuscated_field_name()
               ->Set(static_cast<uint32_t>(row), interned_deobfuscated_name);
         }
-      } else {
+      }
+
+      const std::vector<int64_t>* value_references =
+          heap_graph_tracker->RowsForValueField(*obfuscated_field_name_id);
+      if (value_references) {
+        auto interned_deobfuscated_name = context_->storage->InternString(
+            base::StringView(merged_deobfuscated));
+        for (int64_t row : *value_references) {
+          context_->storage->mutable_heap_graph_value_table()
+              ->mutable_deobfuscated_field_name()
+              ->Set(static_cast<uint32_t>(row), interned_deobfuscated_name);
+        }
+      }
+
+      if (!field_references && !value_references) {
         PERFETTO_DLOG("Field %s not found", merged_obfuscated.c_str());
       }
     }

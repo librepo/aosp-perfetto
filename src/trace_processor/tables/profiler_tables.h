@@ -325,6 +325,9 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_CLASS_DEF);
 // @param reference_set_id join key with heap_graph_reference containing all
 //        objects referred in this object's fields.
 //        {@joinable heap_graph_reference.reference_set_id}
+// @param value_set_id join key with heap_graph_value_long containing all
+//        objects referred in this object's fields.
+//        {@joinable heap_graph_value.value_set_id}
 // @param reachable bool whether this object is reachable from a GC root. If
 // false, this object is uncollected garbage.
 // @param type_id class this object is an instance of.
@@ -337,6 +340,7 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_CLASS_DEF);
   C(int64_t, graph_sample_ts)                                         \
   C(int64_t, self_size)                                               \
   C(base::Optional<uint32_t>, reference_set_id, Column::Flag::kDense) \
+  C(base::Optional<uint32_t>, value_set_id, Column::Flag::kDense)     \
   C(int32_t, reachable)                                               \
   C(HeapGraphClassTable::Id, type_id)                                 \
   C(base::Optional<StringPool::Id>, root_type)                        \
@@ -367,6 +371,29 @@ PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_OBJECT_DEF);
   C(base::Optional<StringPool::Id>, deobfuscated_field_name)
 
 PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_REFERENCE_DEF);
+
+// Values in objects' fields.
+//
+// This associates the object with values in some fields.
+// @param value_set_id join key to heap_graph_object.
+// @param integer if the field has an integer type, its value.
+// @param owner_id id of object that has this value_set_id.
+// @param field_name the field that refers to the object. E.g. Foo.name.
+// @param field_type_name the static type of the field. E.g. java.lang.String.
+// @param deobfuscated_field_name if field_name was obfuscated and a
+// deobfuscation mapping was provided for it, the deobfuscated name.
+// @tablegroup ART Heap Graphs
+#define PERFETTO_TP_HEAP_GRAPH_VALUE_DEF(NAME, PARENT, C)    \
+  NAME(HeapGraphValueTable, "heap_graph_value")              \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                          \
+  C(uint32_t, value_set_id, Column::Flag::kSorted)           \
+  C(base::Optional<int64_t>, integer)                        \
+  C(HeapGraphObjectTable::Id, owner_id)                      \
+  C(StringPool::Id, field_name)                              \
+  C(StringPool::Id, field_type_name)                         \
+  C(base::Optional<StringPool::Id>, deobfuscated_field_name)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_HEAP_GRAPH_VALUE_DEF);
 
 // @param arg_set_id {@joinable args.arg_set_id}
 #define PERFETTO_TP_VULKAN_MEMORY_ALLOCATIONS_DEF(NAME, PARENT, C) \
