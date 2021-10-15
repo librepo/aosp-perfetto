@@ -15,6 +15,7 @@
  */
 
 #include <limits>
+#include <sstream>
 
 #include <stdint.h>
 
@@ -47,6 +48,13 @@ void FlowTracker::Begin(TrackId track_id, FlowId flow_id) {
     return;
   }
   if (flow_to_slice_map_.count(flow_id) != 0) {
+    std::stringstream err;
+    err << "Failed to begin flow (flow_id=" << flow_id
+        << ", slice_id=" << open_slice_id->value << ")";
+    err << " - existing slice: " << flow_to_slice_map_[flow_id].value;
+    tables::TraceParsingErrorsTable::Row row(
+        context_->storage->InternString(base::StringView(err.str())));
+    context_->storage->mutable_trace_parsing_errors_table()->Insert(row);
     context_->storage->IncrementStats(stats::flow_duplicate_id);
     return;
   }

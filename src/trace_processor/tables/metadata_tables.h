@@ -135,6 +135,14 @@ PERFETTO_TP_TABLE(PERFETTO_TP_CPU_FREQ_TABLE_DEF);
 
 PERFETTO_TP_TABLE(PERFETTO_TP_CLOCK_SNAPSHOT_TABLE_DEF);
 
+// Contains detailed error messages encountered while parsing the trace.
+#define PERFETTO_TP_TRACE_PARSING_ERRORS_TABLE_DEF(NAME, PARENT, C) \
+  NAME(TraceParsingErrorsTable, "trace_parsing_errors")             \
+  PERFETTO_TP_ROOT_TABLE(PARENT, C)                                 \
+  C(StringPool::Id, error)
+
+PERFETTO_TP_TABLE(PERFETTO_TP_TRACE_PARSING_ERRORS_TABLE_DEF);
+
 }  // namespace tables
 }  // namespace trace_processor
 }  // namespace perfetto

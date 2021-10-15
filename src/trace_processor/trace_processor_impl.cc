@@ -878,6 +878,8 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterDbTable(storage->process_memory_snapshot_table());
   RegisterDbTable(storage->memory_snapshot_node_table());
   RegisterDbTable(storage->memory_snapshot_edge_table());
+
+  RegisterDbTable(storage->trace_parsing_errors_table());
 }
 
 TraceProcessorImpl::~TraceProcessorImpl() = default;

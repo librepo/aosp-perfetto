@@ -46,6 +46,7 @@ CpuFreqTable::~CpuFreqTable() = default;
 ThreadTable::~ThreadTable() = default;
 ProcessTable::~ProcessTable() = default;
 ClockSnapshotTable::~ClockSnapshotTable() = default;
+TraceParsingErrorsTable::~TraceParsingErrorsTable() = default;
 
 // profiler_tables.h
 StackProfileMappingTable::~StackProfileMappingTable() = default;

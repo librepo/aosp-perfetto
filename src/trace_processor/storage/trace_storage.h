@@ -626,6 +626,14 @@ class TraceStorage {
     return &actual_frame_timeline_slice_table_;
   }
 
+  const tables::TraceParsingErrorsTable& trace_parsing_errors_table() const {
+    return trace_parsing_errors_table_;
+  }
+
+  tables::TraceParsingErrorsTable* mutable_trace_parsing_errors_table() {
+    return &trace_parsing_errors_table_;
+  }
+
   const StringPool& string_pool() const { return string_pool_; }
   StringPool* mutable_string_pool() { return &string_pool_; }
 
@@ -847,6 +855,10 @@ class TraceStorage {
       &string_pool_, &slice_table_};
   tables::ActualFrameTimelineSliceTable actual_frame_timeline_slice_table_{
       &string_pool_, &slice_table_};
+
+  // Detailed errors encountered while parsing the trace.
+  tables::TraceParsingErrorsTable trace_parsing_errors_table_{&string_pool_,
+                                                              nullptr};
 
   // The below array allow us to map between enums and their string
   // representations.
