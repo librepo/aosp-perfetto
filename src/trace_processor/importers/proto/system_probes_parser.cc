@@ -241,6 +241,10 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     auto pid = static_cast<uint32_t>(proc.pid());
     auto ppid = static_cast<uint32_t>(proc.ppid());
 
+    if (proc.has_pid_in_namespace())
+      context_->process_tracker->UpdateNamespacedProcess(
+          ppid, pid, static_cast<uint32_t>(proc.pid_in_namespace()));
+
     // If the parent pid is kthreadd's pid, even though this pid is of a
     // "process", we want to treat it as being a child thread of kthreadd.
     if (ppid == kKthreaddPid) {
@@ -279,6 +283,11 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
       StringId thread_name_id = context_->storage->InternString(thd.name());
       context_->process_tracker->UpdateThreadName(
           tid, thread_name_id, ThreadNamePriority::kProcessTree);
+    }
+
+    if (thd.has_tid_in_namespace()) {
+      context_->process_tracker->UpdateNamespacedThread(
+          tgid, tid, static_cast<uint32_t>(thd.tid_in_namespace()));
     }
   }
 }

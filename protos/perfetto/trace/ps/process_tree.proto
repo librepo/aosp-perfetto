@@ -25,7 +25,7 @@ package perfetto.protos;
 message ProcessTree {
   // Representation of a thread.
   message Thread {
-    // The thread id (as per gettid())
+    // The thread id (as per gettid()) in the root PID namespace.
     optional int32 tid = 1;
 
     // Thread group id (i.e. the PID of the process, == TID of the main thread)
@@ -33,11 +33,18 @@ message ProcessTree {
 
     // The name of the thread.
     optional string name = 2;
+
+    // The thread id (as per gettid() called from the thread). If the thread
+    // runs in a PID namespace, this is the TID in the innermost PID namespace.
+    // Unset if the thread runs in the root PID namespace.
+    optional int32 tid_in_namespace = 4;
+    // TODO We probably also need to record namespace level here.
   }
 
   // Representation of a process.
   message Process {
-    // The UNIX process ID, aka thread group ID (as per getpid()).
+    // The UNIX process ID, aka thread group ID (as per getpid()) in the root
+    // PID namespace.
     optional int32 pid = 1;
 
     // The parent process ID, as per getppid().
@@ -54,6 +61,14 @@ message ProcessTree {
 
     // The uid for the process, as per /proc/pid/status.
     optional int32 uid = 5;
+
+    // The UNIX process ID, aka thread group ID (as per getpid() called from the
+    // process). If the process runs in a PID namespace, this is the PID in the
+    // innermost PID namespace. Unset if the process runs in the root PID
+    // namespace.
+    optional int32 pid_in_namespace = 6;
+
+    // TODO We probably also need to record namespace level here.
   }
 
   // List of processes and threads in the client. These lists are incremental

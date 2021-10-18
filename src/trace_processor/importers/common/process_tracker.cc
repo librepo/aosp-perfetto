@@ -220,6 +220,59 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   return utid;
 }
 
+void ProcessTracker::UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid) {
+  track_trusted_pids_.emplace_back(trusted_pid, uuid);
+}
+
+uint32_t ProcessTracker::GetTrustedPid(uint64_t uuid) {
+  auto it = find_if(
+      track_trusted_pids_.cbegin(), track_trusted_pids_.cend(),
+      [&](const std::pair<uint32_t, uint64_t>& e) { return e.second == uuid; });
+  if (it != track_trusted_pids_.cend())
+    return it->first;
+  return 0;
+}
+
+uint32_t ProcessTracker::ResolveRootTid(uint64_t track_uuid, uint32_t tid) {
+  auto trusted_pid = GetTrustedPid(track_uuid);
+  // trusted_pid is 0 if traced runs in a pid namespace. In this case, we can't
+  // resolve the child pid to root pid.
+  if (trusted_pid == 0)
+    return tid;
+
+  // The main thread running in the root pid namespace.
+  if (trusted_pid == tid)
+    return trusted_pid;
+
+  auto process = std::find_if(
+      namespaced_processes_.cbegin(), namespaced_processes_.cend(),
+      [&](const NamespacedProcess& proc) {
+        return proc.pid == trusted_pid && proc.pid_in_namespace == tid;
+      });
+  if (process != namespaced_processes_.cend())
+    return process->pid;
+
+  // TODO use UniquePid for trusted_pid?
+  // Find out all root tids with tgid == |trusted_pid|.
+  auto thread = std::find_if(
+      namespaced_threads_.cbegin(), namespaced_threads_.cend(),
+      [&](const NamespacedThread& thr) {
+        return thr.pid == trusted_pid && thr.tid_in_namespace == tid;
+      });
+  if (thread != namespaced_threads_.cend())
+    return thread->tid;
+
+  // TODO if not found, it can be that the process produces track events for
+  // another process. We can assume that both processes are in the same.
+  // This needs iterating over processes sharing with the same parent or
+  // grand-parent processes.
+  // TODO Decide where should we stop in this process.
+  // TBD.
+
+  // If resolution fails, return tid.
+  return tid;
+}
+
 UniquePid ProcessTracker::StartNewProcess(base::Optional<int64_t> timestamp,
                                           base::Optional<uint32_t> parent_tid,
                                           uint32_t pid,
@@ -472,6 +525,18 @@ ArgsTracker::BoundInserter ProcessTracker::AddArgsTo(UniquePid upid) {
 
 void ProcessTracker::NotifyEndOfFile() {
   args_tracker_.Flush();
+}
+
+void ProcessTracker::UpdateNamespacedProcess(uint32_t ppid,
+                                             uint32_t pid,
+                                             uint32_t pid_in_namespace) {
+  namespaced_processes_.push_back({ppid, pid, pid_in_namespace});
+}
+
+void ProcessTracker::UpdateNamespacedThread(uint32_t pid,
+                                            uint32_t tid,
+                                            uint32_t tid_in_namespace) {
+  namespaced_threads_.push_back({pid, tid, tid_in_namespace});
 }
 
 }  // namespace trace_processor

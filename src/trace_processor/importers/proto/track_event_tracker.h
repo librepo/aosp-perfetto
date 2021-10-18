@@ -106,6 +106,10 @@ class TrackEventTracker {
       uint64_t uuid,
       StringId event_name = kNullStringId);
 
+  base::Optional<TrackId> GetDescriptorTrack(
+      int32_t root_pid,
+      StringId event_name = kNullStringId);
+
   // Converts the given counter value to an absolute value in the unit of the
   // counter, applying incremental delta encoding or unit multipliers as
   // necessary. If the counter uses incremental encoding, |packet_sequence_id|

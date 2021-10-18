@@ -159,6 +159,15 @@ void TrackEventTracker::ReserveDescriptorChildTrack(uint64_t uuid,
 }
 
 base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
+    int32_t root_pid,
+    StringId event_name) {
+  auto it = descriptor_uuids_by_upid_.find(static_cast<uint32_t>(root_pid));
+  if (it != descriptor_uuids_by_upid_.end())
+    return GetDescriptorTrack(it->second, event_name);
+  return base::nullopt;
+}
+
+base::Optional<TrackId> TrackEventTracker::GetDescriptorTrack(
     uint64_t uuid,
     StringId event_name) {
   base::Optional<TrackId> track_id = GetDescriptorTrackImpl(uuid);
@@ -291,6 +300,17 @@ TrackEventTracker::ResolveDescriptorTrack(
   if (reservation_it == reserved_descriptor_tracks_.end())
     return base::nullopt;
 
+  auto reservation = reservation_it->second;
+  // TODO find a better way to resolve root PID/TID without const_cast.
+  if (reservation.tid) {
+    reservation.tid =
+        context_->process_tracker->ResolveRootTid(uuid, *reservation.tid);
+  }
+  if (reservation.pid) {
+    reservation.pid =
+        context_->process_tracker->ResolveRootTid(uuid, *reservation.pid);
+  }
+
   auto resolved_track = ResolveDescriptorTrackImpl(uuid, reservation_it->second,
                                                    descendent_uuids);
   resolved_descriptor_tracks_[uuid] = resolved_track;
@@ -394,7 +414,6 @@ TrackEventTracker::ResolveDescriptorTrackImpl(
       upid = context_->process_tracker->StartNewProcess(
           base::nullopt, base::nullopt, *reservation.pid, kNullStringId,
           ThreadNamePriority::kTrackDescriptor);
-
       descriptor_uuids_by_upid_[upid] = uuid;
     }
     return ResolvedDescriptorTrack::Process(upid, false /* is_counter */,
