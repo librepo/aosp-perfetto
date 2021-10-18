@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac9e4741_780bbca2",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T08:24:50Z",
+      "side": 1,
+      "message": "\u003e However, I really dislike the manual memory management aspect of sprintf, so I wanted to ask you WDYT about copying chromium\u0027s base::StringPrintf (which returns an std::string) into perfetto?\n\n\nI am quite opposed to that, for the following reasons:\n\n1. you say \"manual memory management\" but there is no memory to manage here, as all the code in TP takes a stringview and makes interning and copies (so memory is managed for you, you only need to \"manage\" memory for what it take to pass a temporary stringview to something that will consume/copy it within the same callstack).\n\n2. The only \"memory management\" here is \"an estimation on the upper bound of the string size\", which seems a no-brainer here. I don\u0027t see why this can\u0027t be solved just with a base::StackString\u003c128\u003e ( which is just a wrapper around char buf[128] + sprintf).\n\n3. The problem chromium\u0027s base::StringPrintf really solves is normalization of non-standard printf cases across OSes (like passing nullptr to %p and the like). We never had this problem in 3.5y of the codebase (by just avoiding anything other than %d %s and inttypes.h).\n\nSo I don\u0027t see a good reason why we should inflate the binary size (we already have problems in that regard [1]) for solving a problem we don-t have today.\n\nIf you really can\u0027t live with the \"make an assumption on the max len\" just have a 10 lines wrapper class that falls back on the heap when the stack is exceeded (sprintf returns the full length when it truncates, so it\u0027s easier to tell what the size should have been).\n\nBut before going there I would like to see a case where that is actually needed. I did rewrite sprintfs in the codebase last week (aosp/1853532) and I have yet to see a case where we can\u0027t possibly have a bound. Also you can\u0027t possibly have a bound on a string length it\u0027s a bit worrying as then it opens up for bugs like \"now we accidentally copy 2MB of strings around because we made it possible to not thing about the upper bound\"\n\n\n[1] see the recent discussion on go/perfetto-java-kt",
+      "parentUuid": "5c6b5b7e_a9a01f81",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64f0a25e_3f404272",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 1
