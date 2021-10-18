@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d68fb60_41e4cb78",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T16:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8806393_4829c64b",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 31
+      },
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "823ef3ad_84acb44e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-18T15:54:31Z",
       "side": 1,
       "message": "bikeshed: I don\u0027t like \"Local\" 😊 Local to what?\n\nMaybe \"ProcessScoped\"?\n\nAlternatively (and preferrably?), to align with Track -- Can we somehow make perfetto::Flow(id) set a process-scoped one, and perfetto::Flow::Global(id) set a global one?",
+      "range": {
+        "startLine": 34,
+        "startChar": 74,
+        "endLine": 34,
+        "endChar": 79
+      },
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c64857e_7d396054",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T16:53:53Z",
+      "side": 1,
+      "message": "I\u0027ve been thinking about this and I\u0027m not sure I like using just perfetto::Flow(id) because the id that we are passing there is not the id which is going to be written into the proto — highlighting that it\u0027s \"not global\" explicitly sounds like a good idea.\n\n(I\u0027m also looking into some error events in \"toplevel.flow\" due to this)",
+      "parentUuid": "823ef3ad_84acb44e",
       "range": {
         "startLine": 34,
         "startChar": 74,
@@ -99,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1e07b8_72f0cd0b",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T16:53:53Z",
+      "side": 1,
+      "message": "Yep, changed to FromPointer here.",
+      "parentUuid": "d03f5f7c_c52a4fc1",
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf5a710_ca02a77b",
@@ -112,6 +178,24 @@
       "writtenOn": "2021-10-18T12:44:38Z",
       "side": 1,
       "message": "When was this added to the SDK? We can\u0027t just remove things once we release them. Has there been a version snap? If not then we need to remove it before that happens.",
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3bc8a5_366d6bd4",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T16:53:53Z",
+      "side": 1,
+      "message": "It was landed last week, I believe: r.android.com/1843328.\n\nSeems that it hasn\u0027t made it into v20?",
+      "parentUuid": "7cf5a710_ca02a77b",
       "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
