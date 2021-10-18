@@ -2132,7 +2132,7 @@ TEST_P(PerfettoApiTest, TrackEventArgs_Flow) {
   auto* tracing_session = NewTraceWithCategories({"foo"});
   tracing_session->get()->StartBlocking();
 
-  TRACE_EVENT_BEGIN("foo", "E", perfetto::Flow(42));
+  TRACE_EVENT_BEGIN("foo", "E", perfetto::Flow::Global(42));
   TRACE_EVENT_END("foo");
 
   tracing_session->get()->StopBlocking();
@@ -2151,7 +2151,7 @@ TEST_P(PerfettoApiTest, TrackEventArgs_TerminatingFlow) {
   auto* tracing_session = NewTraceWithCategories({"foo"});
   tracing_session->get()->StartBlocking();
 
-  TRACE_EVENT_BEGIN("foo", "E", perfetto::TerminatingFlow(42));
+  TRACE_EVENT_BEGIN("foo", "E", perfetto::TerminatingFlow::Global(42));
   TRACE_EVENT_END("foo");
 
   tracing_session->get()->StopBlocking();
@@ -2172,11 +2172,14 @@ TEST_P(PerfettoApiTest, TrackEventArgs_MultipleFlows) {
   tracing_session->get()->StartBlocking();
 
   {
-    TRACE_EVENT("foo", "E1", perfetto::Flow(1), perfetto::Flow(2),
-                perfetto::Flow(3));
+    TRACE_EVENT("foo", "E1", perfetto::Flow::Global(1),
+                perfetto::Flow::Global(2), perfetto::Flow::Global(3));
   }
-  { TRACE_EVENT("foo", "E2", perfetto::Flow(1), perfetto::TerminatingFlow(2)); }
-  { TRACE_EVENT("foo", "E3", perfetto::TerminatingFlow(3)); }
+  {
+    TRACE_EVENT("foo", "E2", perfetto::Flow::Global(1),
+                perfetto::TerminatingFlow::Global(2));
+  }
+  { TRACE_EVENT("foo", "E3", perfetto::TerminatingFlow::Global(3)); }
 
   tracing_session->get()->StopBlocking();
 
@@ -2185,6 +2188,86 @@ TEST_P(PerfettoApiTest, TrackEventArgs_MultipleFlows) {
               ElementsAre("B:foo.E1(flow_ids=1,2,3)", "E",
                           "B:foo.E2(flow_ids=1)(terminating_flow_ids=2)", "E",
                           "B:foo.E3(terminating_flow_ids=3)"));
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_LocalFlow_Int64) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  { TRACE_EVENT("foo", "E1", perfetto::Flow::ProcessScoped(1)); }
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_EQ(track_event.flow_ids_size(), 1);
+                      });
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_LocalFlow_Ptr) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  {
+    int a;
+    int* ptr = &a;
+    TRACE_EVENT("foo", "E1", perfetto::Flow::FromPointer(ptr));
+  }
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_EQ(track_event.flow_ids_size(), 1);
+                      });
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_LocalTerminatingFlow_Int64) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  { TRACE_EVENT("foo", "E1", perfetto::TerminatingFlow::ProcessScoped(1)); }
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
+                      });
+}
+
+TEST_P(PerfettoApiTest, TrackEventArgs_LocalTerminatingFlow_Ptr) {
+  // Create a new trace session.
+  auto* tracing_session = NewTraceWithCategories({"foo"});
+  tracing_session->get()->StartBlocking();
+
+  {
+    int a;
+    int* ptr = &a;
+    TRACE_EVENT("foo", "E1", perfetto::TerminatingFlow::FromPointer(ptr));
+  }
+
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+
+  // Find typed argument.
+  CheckTypedArguments(raw_trace,
+                      [](const perfetto::protos::gen::TrackEvent& track_event) {
+                        EXPECT_EQ(track_event.terminating_flow_ids_size(), 1);
+                      });
 }
 
 struct InternedLogMessageBody
