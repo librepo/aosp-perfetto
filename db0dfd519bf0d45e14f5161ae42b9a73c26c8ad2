@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "823ef3ad_84acb44e",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-18T15:54:31Z",
+      "side": 1,
+      "message": "bikeshed: I don\u0027t like \"Local\" 😊 Local to what?\n\nMaybe \"ProcessScoped\"?\n\nAlternatively (and preferrably?), to align with Track -- Can we somehow make perfetto::Flow(id) set a process-scoped one, and perfetto::Flow::Global(id) set a global one?",
+      "range": {
+        "startLine": 34,
+        "startChar": 74,
+        "endLine": 34,
+        "endChar": 79
+      },
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f82d450f_777ce690",
         "filename": "include/perfetto/tracing/track_event_args.h",
         "patchSetId": 1
@@ -54,6 +77,24 @@
       "writtenOn": "2021-10-18T12:44:38Z",
       "side": 1,
       "message": "Do these functions get compiled out?\n\nAlso I\u0027m unsure if we really want the ptr overload, I get that its nice here, but no where else in perfetto do we accept a pointer. Perhaps this should be a chromium addition outside of the core UI if we think this reinterpret_cast seems reasonable, but I think that the perfetto SDK API should probably not have this.\n\nThough I\u0027m not super in the position to know what our opinion on this is, perhaps Eric or Primano would have stronger opinions, but so far we haven\u0027t introduced any pointer overloads so it seems like something to consider.",
+      "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03f5f7c_c52a4fc1",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-10-18T15:54:31Z",
+      "side": 1,
+      "message": "Regarding pointer:\n\nI think we should match perfetto::Track here, i.e. perfetto::Flow::FromPointer(..) would make sense to me. Pointers always imply process-scoping.",
+      "parentUuid": "f82d450f_777ce690",
       "revId": "db0dfd519bf0d45e14f5161ae42b9a73c26c8ad2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
