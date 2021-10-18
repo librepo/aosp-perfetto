@@ -265,6 +265,30 @@
       },
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c296cd9a_dba75051",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T19:49:17Z",
+      "side": 1,
+      "message": "\u003e That start sounds really as a gross hack. Do you really need the custom message at all? What for? Ho will owns the memory for that?\n\nLet\u0027s consider the duplicate_flow_id message: the useful error message there is \"Failed to open flow from slice %d using raw id %d as the slice %d is already open\" (existing stats table can be indexed only by one argument).\n\nThere we have a few options:\n- Just add a single argument to stats as the index (not very convenient).\n- Add custom table for each error type (glorious overkill + hard to add new ones)\n- Have a separate table with a list of error messages (hard to query and aggregate).\n\nThe existing stats table, with 1 int argument + custom error message actually feels like a sweet spot.\n\nRe: owning memory: we can store a list of std::strings in the StatsTable.\n \n\u003e If you want a set of error messages, just create a table for that and keep the last N.",
+      "parentUuid": "f348c77c_a9c77817",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
