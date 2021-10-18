@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed4bbe7_96961eab",
+        "filename": "include/perfetto/ext/base/watchdog_posix.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T19:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446e6a0a_eee7f7e8",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 10
+      },
+      "revId": "641e609827a9e17187b28265cf3d8e2661450b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc440cbc_e8183356",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-15T09:55:25Z",
       "side": 1,
       "message": "Is this better to do with or without the lock held?",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 34
+      },
+      "revId": "641e609827a9e17187b28265cf3d8e2661450b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935b9248_05e89bb8",
+        "filename": "src/base/watchdog_posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T19:53:58Z",
+      "side": 1,
+      "message": "Good idea. I reduced the lock regions.\nI just realized that, even with the old code, once every poll ms, postTask would have been blocked on the mutex because we were doing the ReadProcStat in it. moved outside the lock now.",
+      "parentUuid": "fc440cbc_e8183356",
       "range": {
         "startLine": 254,
         "startChar": 8,
