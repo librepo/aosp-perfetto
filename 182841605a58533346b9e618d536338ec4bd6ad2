@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7876de91_8241ac41",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "nit: missing space here and below",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65fb213_f68e5534",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "nit: you could consider writing this something like:\n\n    let changed \u003d false;\n    changed |\u003d !this.previousArea \u0026\u0026 !!selectedArea;\n    if (selectedArea \u0026\u0026 this.previousArea) {\n      changed |\u003d selectedArea.startSec !\u003d\u003d previousArea.startSec;\n      changed |\u003d selectedArea.endSec !\u003d\u003d previousArea.endSec;\n      changed |\u003d selectedArea.tracks.length !\u003d\u003d previousArea.tracks.length;\n      for (let i\u003d0; i\u003cselectedArea.tracks.length; ++i) {\n        changed |\u003d selectedArea.tracks !\u003d\u003d previousArea.tracks[i];\n      }\n    }\n  \nto reduce the amount of complexity/nesting.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fce571_7e5c84a7",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "nit: [changed, area]\n\nor else\n\nconst areaChange \u003d this.areaSelectionHandler.getAreaChange();\nconst [hasAreaChanged, area] \u003d areaChange;",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1032ca4_5bc5dc43",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "Can the area go from defined to undefined? If so I think the assert is incorrect.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e96a180_84560e75",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "this feels incorrect, shouldn\u0027t this be something like:\n\n  globals.flamegraphDetails.isAreaFlamegraph\n  \nor something? We don\u0027t only want to show the panel when the area changes but whenever area is selected.",
+      "range": {
+        "startLine": 250,
+        "startChar": 14,
+        "endLine": 250,
+        "endChar": 54
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a016adb_4ea42d18",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-18T14:22:15Z",
+      "side": 1,
+      "message": "What\u0027s the meaning for hasAreaChanged? (and could this have a comment explaining it). I\u0027m kind of confused how this could be true only when the area has changed because when would it get reset?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
