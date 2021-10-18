@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fdae36a_3d797612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T21:04:53Z",
+      "side": 1,
+      "message": "Ohh I see. All in all seems tolerable.\n\nwill leave the rest to lalit but seems less invastive than what I thought. It\u0027s still a hack but somewhat tolerable.",
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149ddb79_e04698d6",
+        "filename": "src/trace_processor/sqlite/stats_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T21:04:53Z",
+      "side": 1,
+      "message": "use kSqliteTransient, it should be fine.\n\nIn theory these things are static, you only append stats and the map preserves iterators and pointers.\n\nhowever, you can still call SetIndexedStats twice on the same index, which would overwrite the string",
+      "range": {
+        "startLine": 113,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 57
+      },
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b6dc08_9ada00ef",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T21:04:53Z",
+      "side": 1,
+      "message": "make this a const std::string* \u003d nullptr, otherwise each call will build an empty string",
+      "range": {
+        "startLine": 261,
+        "startChar": 23,
+        "endLine": 261,
+        "endChar": 52
+      },
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723e5529_12e0b79a",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T21:04:53Z",
+      "side": 1,
+      "message": "this is redundant right?",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 52
+      },
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
