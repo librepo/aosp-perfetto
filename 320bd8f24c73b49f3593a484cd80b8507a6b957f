@@ -241,6 +241,30 @@
       },
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f348c77c_a9c77817",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T19:34:36Z",
+      "side": 1,
+      "message": "That start sounds really as a gross hack. Do you really need the custom message at all? What for? Ho will owns the memory for that?\n\nIf you want a set of error messages, just create a table for that and keep the last N.",
+      "parentUuid": "35110c1d_54c066aa",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
