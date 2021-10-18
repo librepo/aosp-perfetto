@@ -217,6 +217,30 @@
       },
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35110c1d_54c066aa",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T19:26:36Z",
+      "side": 1,
+      "message": "\u003e \u003estats table already supports indexing, which means that if we switch stats::flow_duplicate_id from kSingle to kIndexed (using the affected slice_id as the index) we would be mostly there.\n\u003e \n\u003e It\u0027s a bit of a hack but works. Maybe won\u0027t work for everything but can move the problem away for a bit.\n\u003e \n\u003e Again my main concern is just having it (those debug messages) not explode (in terms of memory) when you have a long trace with many errors.\n\nYep, we do need to be careful here and make case-by-case decisions. I guess that \u003c\u003d 1 error (~4-6 pointers) per slice in the trace is a reasonable estimate?\n \n\u003e \u003eAdd to the mix already-existing (static) descriptions [1], which I think we can fairly easily expand to support custom descriptions as well and I think we\u0027ll get everything I want here.\n\u003e \n\u003e Not sure I follow what you mean here?\n\nAt the moment descriptions column is populated here [2], by querying stats::kDescriptions[key_]. We could have it query index_-\u003ecustom_message and emit it if exists and fall back tostats::kDescriptions[key_] if it doesn\u0027t. We\u0027d have to allow passing a string to SetIndexedStats and probably cap the number of custom error messages by e.g. ~100 per |key_|.\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/sqlite/stats_table.cc;l\u003d111;drc\u003d984c3018ecb2ff818e900fdb7c743fc00caf7efe",
+      "parentUuid": "e34b2a44_a9ce2402",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
