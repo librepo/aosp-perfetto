@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "607a09d1_f2d15f0a",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T17:35:20Z",
+      "side": 1,
+      "message": "Allocating a memory buffer on the stack is still memory management ;). \n\nbase::StackString is actually very nice, thanks!",
+      "parentUuid": "ac9e4741_780bbca2",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 70
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64f0a25e_3f404272",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 1
@@ -137,6 +161,30 @@
       "writtenOn": "2021-10-15T21:28:45Z",
       "side": 1,
       "message": "Ahh I see what you are doing here.  I misunderstood.\n\nOk here\u0027s my proposal:\n\n1. Let\u0027s not intern strings. there is 0 chance these erorrs will ever be the same, they\u0027ll just flood the string pool.\n\n2. I\u0027d just keep around the first (or last) 1000 errors or the like, to avoi exploding memory-wise when parsing a long trace that has a lot of errors.\n\nI\u0027d probably just keep a std::deque or a circular buffer in the storace, and then implement a read-only table similar to StatsTable (which will allow you to use non-pooled string)\n\nLalitm for thoughts on the latter.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79cec58_5e854639",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-18T17:35:20Z",
+      "side": 1,
+      "message": "Actually, thinking more about this, I actually believe that your original suggestion is a very good one ;).\n\nstats table already supports indexing, which means that if we switch stats::flow_duplicate_id from kSingle to kIndexed (using the affected slice_id as the index) we would be mostly there.\n\nAdd to the mix already-existing (static) descriptions [1], which I think we can fairly easily expand to support custom descriptions as well and I think we\u0027ll get everything I want here.\n\nWDYT?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/storage/stats.h;l\u003d244;drc\u003d09e840c057c0fb891c3d29168ddc656d40b56e86",
+      "parentUuid": "64f0a25e_3f404272",
       "range": {
         "startLine": 55,
         "startChar": 0,
