@@ -193,6 +193,30 @@
       },
       "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34b2a44_a9ce2402",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-18T19:18:57Z",
+      "side": 1,
+      "message": "\u003estats table already supports indexing, which means that if we switch stats::flow_duplicate_id from kSingle to kIndexed (using the affected slice_id as the index) we would be mostly there.\n\nIt\u0027s a bit of a hack but works. Maybe won\u0027t work for everything but can move the problem away for a bit.\n\nAgain my main concern is just having it (those debug messages) not explode (in terms of memory) when you have a long trace with many errors.\n\n\u003eAdd to the mix already-existing (static) descriptions [1], which I think we can fairly easily expand to support custom descriptions as well and I think we\u0027ll get everything I want here.\n\nNot sure I follow what you mean here?",
+      "parentUuid": "c79cec58_5e854639",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 73
+      },
+      "revId": "320bd8f24c73b49f3593a484cd80b8507a6b957f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
