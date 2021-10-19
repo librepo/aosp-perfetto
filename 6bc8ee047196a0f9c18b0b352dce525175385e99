@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8710242b_7de99353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-19T15:11:52Z",
+      "side": 1,
+      "message": "As a first time reader of the code it took me a while to understand what TypedProtoDecoderBase was doing. For now, I\u0027m suggesting to have a separate class (not generic!) to handle the resizing. Now, while reading the code, I have two keep in mind the interactions between size_, capacity_, num_fields_, fields_, heap_buf_. With a separate class, fields_ and heap_buf_ would be merged (and hopefully capacity_ could be well encapsulated, though I\u0027m not sure without trying).\n\nI agree that a generic container in base needs more design and users (although in the previous cl we had PacketBufferBase, which could be one) and is definitely out of scope for this cl.\n\n\u003e If I introduce a smallvector, then it needs to be reasonably encapsulated.\n\nI don\u0027t think this is a problem. SmallVector is a reasonably well understood abstraction (well..., at least by me!), it can be explained by a short class comment and I don\u0027t need to keep in mind the SmallVector internals while reading the rest of the class.\n\n\u003e That will make this class  harder to reason about (e.g. num_fields_ can point beyond the end of the vector.)\n\nI disagree. num_fields_ can **already** point beyond the end of the buffers (and we have two buffers to reason about now).\n\nIn any case, I\u0027m fine with the code as it is.\n\nMaybe I should take a stab at trying to see if I find a third potential user of smallvector...",
+      "parentUuid": "b046e573_39841605",
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4542443_c46df097",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 2
