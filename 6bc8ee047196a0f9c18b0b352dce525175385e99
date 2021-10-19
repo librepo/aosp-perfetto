@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc280bda_50c83a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-19T14:10:41Z",
+      "side": 1,
+      "message": "No matter if the storage is on stack or on heap, the layout of fields is the same, right?\n\nIf that\u0027s the case, here\u0027s an idea to simplify this code (untested):\n\nTypedProtoDecoderBase does two conceptually separate things:\n* handles a stack/heap continuous buffer.\n* redirects access to non repeated vs repeated fields to the appropriate place.\n\nI think that handling a stack/heap continuous buffer is a very generic job that can be done by a separate class (other projects call this smallvector, I believe). This doesn\u0027t even need to be generic to begin with (otherwise ExpandHeapStorage() would be inlined, defeating the whole point of the class), it can be a smallvector of `Field`s.",
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a397afc0_79bf81df",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-19T14:10:41Z",
+      "side": 1,
+      "message": "size_ could be bigger than num_fields here",
+      "range": {
+        "startLine": 251,
+        "startChar": 50,
+        "endLine": 251,
+        "endChar": 69
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
