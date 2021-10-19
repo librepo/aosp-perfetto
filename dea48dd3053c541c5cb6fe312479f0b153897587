@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd7b557_84c33979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-19T14:15:40Z",
+      "side": 1,
+      "message": "+1 to Daniele\u0027s comment in theory - in practice, this might end up being a lot of work to create a generic smallvector so I\u0027m fine to keep as is as well.",
+      "revId": "dea48dd3053c541c5cb6fe312479f0b153897587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a45b6f3_7ea5c188",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-19T14:15:40Z",
+      "side": 1,
+      "message": "nit: Extract this out of else.",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "dea48dd3053c541c5cb6fe312479f0b153897587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

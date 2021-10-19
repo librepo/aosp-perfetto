@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4542443_c46df097",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-19T14:15:40Z",
+      "side": 1,
+      "message": "Feels like it wouldn better to swap this around to stick to the early return pattern.",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 288,
+        "endChar": 6
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b7b6aa_7ea85741",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-19T14:15:40Z",
+      "side": 1,
+      "message": "Left over?",
+      "range": {
+        "startLine": 360,
+        "startChar": 48,
+        "endLine": 360,
+        "endChar": 61
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a397afc0_79bf81df",
         "filename": "src/protozero/proto_decoder.cc",
         "patchSetId": 2
