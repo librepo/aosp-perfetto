@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26415cbc_a3e5aedb",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2021-10-19T16:45:24Z",
+      "side": 1,
+      "message": "do these warnings show up in stdout?",
+      "revId": "59f08d534a11efc16d0ac643393054fb9a3cd86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
