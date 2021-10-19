@@ -222,6 +222,13 @@ class HeapGraphTracker : public Destructible {
                               const InternedType* current_type);
   bool IsTruncated(UniquePid upid, int64_t ts);
 
+  // Populates HeapGraphObject::native_size by walking the graph for
+  // `seq`.
+  //
+  // This should be called only once (it is not idempotent) per seq, after the
+  // all the other tables have been fully populated.
+  void PopulateNativeSize(const SequenceState& seq);
+
   TraceProcessorContext* const context_;
   std::map<uint32_t, SequenceState> sequence_state_;
 
