@@ -128,6 +128,24 @@
       "parentUuid": "c762875b_7c8e7647",
       "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5799e9_0d41b41d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-19T15:24:56Z",
+      "side": 1,
+      "message": "I think this is more complex then you needed for your use case.\n\nA simple check inside your \"checker\" would have been sufficient.\n\nSince CheckTypedArguments only checks begin events, it wouldn\u0027t have even checked an instant event so you could have just added the instant event right? Its not the thing under test.\n\nANd if you did want to check both you could have made it a normal TRACE_EVENT so it had a begin event and then just do an IF check inside for terminating flow in the terminating test case, and just on flow_ids for the non-terminated test cases.\n\nHowever since its done it seems fine to have more expressive power in the matcher.",
+      "parentUuid": "15f39f2d_ac81bd2f",
+      "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
