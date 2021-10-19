@@ -34,6 +34,24 @@
       "parentUuid": "26415cbc_a3e5aedb",
       "revId": "59f08d534a11efc16d0ac643393054fb9a3cd86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a81f18f_92c46cf3",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2021-10-19T17:12:38Z",
+      "side": 1,
+      "message": "\u003e no separation of stdout and stderr\nyikes, ack",
+      "parentUuid": "8f8f195f_867366a4",
+      "revId": "59f08d534a11efc16d0ac643393054fb9a3cd86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
