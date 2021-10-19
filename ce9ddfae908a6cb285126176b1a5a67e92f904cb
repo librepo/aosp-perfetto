@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73985971_ed68c3e9",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T15:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f177a8c_3a0b4a83",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e72cf6d_1bee3ac8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0be505d_f2a5ef52",
+        "filename": "include/perfetto/tracing/track_event_args.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T15:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e72cf6d_1bee3ac8",
+      "range": {
+        "startLine": 43,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c762875b_7c8e7647",
@@ -60,6 +108,24 @@
       "writtenOn": "2021-10-19T10:49:34Z",
       "side": 1,
       "message": "Again we try to make our API integration tests be valid examples which a user could copy and, and this foo wouldn\u0027t be visible (because it has no where to flow to).\n\nPerhaps add another TraceEvent or TRACE_EVENT_INSTANT (so you don\u0027t need to have more brackets) to flow to/from?\n\nHere and below.",
+      "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f39f2d_ac81bd2f",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2198,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T15:15:13Z",
+      "side": 1,
+      "message": "Done — had to refactor the logic around CheckTypedArguments.",
+      "parentUuid": "c762875b_7c8e7647",
       "revId": "ce9ddfae908a6cb285126176b1a5a67e92f904cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
