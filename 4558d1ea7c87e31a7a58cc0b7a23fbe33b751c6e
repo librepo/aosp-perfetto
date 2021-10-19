@@ -22,6 +22,30 @@
       },
       "revId": "4558d1ea7c87e31a7a58cc0b7a23fbe33b751c6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97f102d_8927c66f",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T16:58:34Z",
+      "side": 1,
+      "message": "No. It\u0027s because what I am after is the compiler eliding one of the two branches in the \" if (FIELD_ID \u003c PROTOZERO_DECODER_INITIAL_STACK_CAPACITY) \" at compile time.\n\nOne of the terms is a template argument (FIELD_ID). I never remember the rules of what the compiler sees when, but I don\u0027t want to rely too much on the compiler being too smart. Wouldn\u0027t be surprised if in some compiler a template argument vs constexpr comparison doesn\u0027t resolve at compile time because they get evaluated at different compilation stages.",
+      "parentUuid": "0456bee7_7f6a8560",
+      "range": {
+        "startLine": 417,
+        "startChar": 8,
+        "endLine": 417,
+        "endChar": 48
+      },
+      "revId": "4558d1ea7c87e31a7a58cc0b7a23fbe33b751c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
