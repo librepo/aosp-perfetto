@@ -214,6 +214,14 @@ BuildSuperclassMap(UniquePid upid, int64_t ts, TraceStorage* storage) {
   return superclass_map;
 }
 
+// Extract the size from `nar_size`, which is the value of a
+// libcore.util.NativeAllocationRegistry.size field: it encodes the size, but
+// uses the least significant bit to represent the source of the allocation.
+int64_t GetSizeFromNativeAllocationRegistry(int64_t nar_size) {
+  constexpr uint64_t kIsMalloced = 1;
+  return static_cast<int64_t>(static_cast<uint64_t>(nar_size) & ~kIsMalloced);
+}
+
 }  // namespace
 
 void MarkRoot(TraceStorage* storage,
@@ -340,6 +348,7 @@ tables::HeapGraphObjectTable::Id HeapGraphTracker::GetOrInsertObject(
             {sequence_state->current_upid,
              sequence_state->current_ts,
              -1,
+             0,
              /*reference_set_id=*/base::nullopt,
              /*value_set_id=*/base::nullopt,
              /*reachable=*/0,
@@ -780,7 +789,145 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
   }
 
   PopulateSuperClasses(sequence_state);
+  PopulateNativeSize(sequence_state);
   sequence_state_.erase(seq_id);
+}
+
+void HeapGraphTracker::PopulateNativeSize(const SequenceState& seq) {
+  //             +-------------------------------+  .referent   +--------+
+  //             |       sun.misc.Cleaner        | -----------> | Object |
+  //             +-------------------------------+              +--------+
+  //                |
+  //                | .thunk
+  //                v
+  // +----------------------------------------------------+
+  // | libcore.util.NativeAllocationRegistry$CleanerThunk |
+  // +----------------------------------------------------+
+  //   |
+  //   | .this$0
+  //   v
+  // +----------------------------------------------------+
+  // |       libcore.util.NativeAllocationRegistry        |
+  // |                       .size                        |
+  // +----------------------------------------------------+
+  //
+  // `.size` should be attributed as the native size of Object
+
+  const auto& class_tbl = context_->storage->heap_graph_class_table();
+  const auto& objects_tbl = context_->storage->heap_graph_object_table();
+  const auto& refs_tbl = context_->storage->heap_graph_reference_table();
+  const auto& values_tbl = context_->storage->heap_graph_value_table();
+
+  base::Optional<StringPool::Id> thunk_string_id =
+      context_->storage->string_pool().GetId("sun.misc.Cleaner.thunk");
+  base::Optional<StringPool::Id> referent_string_id =
+      context_->storage->string_pool().GetId(
+          "java.lang.ref.Reference.referent");
+  base::Optional<StringPool::Id> cleaner_thunk_string_id =
+      context_->storage->string_pool().GetId(
+          "libcore.util.NativeAllocationRegistry$CleanerThunk");
+  base::Optional<StringPool::Id> cleaner_thunk_this0_string_id =
+      context_->storage->string_pool().GetId(
+          "libcore.util.NativeAllocationRegistry$CleanerThunk.this$0");
+  base::Optional<StringPool::Id> native_allocation_registry_string_id =
+      context_->storage->string_pool().GetId(
+          "libcore.util.NativeAllocationRegistry");
+  base::Optional<StringPool::Id> size_string_id =
+      context_->storage->string_pool().GetId(
+          "libcore.util.NativeAllocationRegistry.size");
+
+  if (!thunk_string_id || !referent_string_id || !cleaner_thunk_string_id ||
+      !cleaner_thunk_this0_string_id || !native_allocation_registry_string_id ||
+      !size_string_id)
+    return;
+
+  struct Cleaner {
+    tables::HeapGraphObjectTable::Id referent;
+    tables::HeapGraphObjectTable::Id thunk;
+  };
+  std::vector<Cleaner> cleaners;
+
+  auto cleaner_classes =
+      class_tbl.FilterToRowMap({class_tbl.name().eq("sun.misc.Cleaner")});
+  for (auto class_it = cleaner_classes.IterateRows(); class_it;
+       class_it.Next()) {
+    auto class_id = class_tbl.id()[class_it.row()];
+    auto cleaner_objs = objects_tbl.FilterToRowMap(
+        {objects_tbl.type_id().eq(class_id.value),
+         objects_tbl.upid().eq(seq.current_upid),
+         objects_tbl.graph_sample_ts().eq(seq.current_ts)});
+    for (auto obj_it = cleaner_objs.IterateRows(); obj_it; obj_it.Next()) {
+      base::Optional<tables::HeapGraphObjectTable::Id> referent_id;
+      base::Optional<tables::HeapGraphObjectTable::Id> thunk_id;
+
+      ForReferenceSet(
+          *context_->storage, objects_tbl.id()[obj_it.row()],
+          [&](uint32_t ref_row) -> bool {
+            if (refs_tbl.field_name()[ref_row] == thunk_string_id) {
+              thunk_id = refs_tbl.owned_id()[ref_row];
+            } else if (refs_tbl.field_name()[ref_row] == referent_string_id) {
+              referent_id = refs_tbl.owned_id()[ref_row];
+            }
+            return true;
+          });
+      if (!referent_id || !thunk_id) {
+        continue;
+      }
+      cleaners.push_back(Cleaner{*referent_id, *thunk_id});
+    }
+  }
+
+  for (const auto& cleaner : cleaners) {
+    uint32_t thunk_row = *objects_tbl.id().IndexOf(cleaner.thunk);
+    auto thunk_class_id = objects_tbl.type_id()[thunk_row];
+    uint32_t thunk_class_row = *class_tbl.id().IndexOf(thunk_class_id);
+    if (class_tbl.name()[thunk_class_row] != cleaner_thunk_string_id) {
+      continue;
+    }
+
+    base::Optional<tables::HeapGraphObjectTable::Id> this0;
+
+    ForReferenceSet(
+        *context_->storage, cleaner.thunk, [&](uint32_t ref_row) -> bool {
+          if (refs_tbl.field_name()[ref_row] == cleaner_thunk_this0_string_id) {
+            this0 = refs_tbl.owned_id()[ref_row];
+          }
+          return true;
+        });
+
+    if (!this0) {
+      continue;
+    }
+
+    uint32_t this0_row = *objects_tbl.id().IndexOf(*this0);
+
+    auto this0_class_id = objects_tbl.type_id()[this0_row];
+    uint32_t this0_class_row = *class_tbl.id().IndexOf(this0_class_id);
+    if (class_tbl.name()[this0_class_row] !=
+        native_allocation_registry_string_id) {
+      continue;
+    }
+
+    base::Optional<int64_t> nar_size;
+
+    ForValueSet(*context_->storage, *this0, [&](uint32_t val_row) -> bool {
+      if (values_tbl.field_name()[val_row] == size_string_id) {
+        nar_size = values_tbl.integer()[val_row];
+      }
+      return true;
+    });
+
+    if (!nar_size) {
+      continue;
+    }
+    uint32_t referent_row = *objects_tbl.id().IndexOf(cleaner.referent);
+    int64_t native_size = GetSizeFromNativeAllocationRegistry(*nar_size);
+    int64_t total_native_size =
+        objects_tbl.native_size()[referent_row] + native_size;
+    context_->storage->mutable_heap_graph_object_table()
+        ->mutable_native_size()
+        ->Set(referent_row, total_native_size);
+  }
 }
 
 // TODO(fmayer): For Android S+ traces, use the superclass_id from the trace.
