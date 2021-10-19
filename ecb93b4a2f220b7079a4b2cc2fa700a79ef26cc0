@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e270d5b_4369b588",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-19T09:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "298e0998_996b2093",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 20
+      },
+      "revId": "ecb93b4a2f220b7079a4b2cc2fa700a79ef26cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57731430_aceade49",
