@@ -15,6 +15,7 @@
  */
 
 #include <limits>
+#include <sstream>
 
 #include <stdint.h>
 
@@ -46,11 +47,16 @@ void FlowTracker::Begin(TrackId track_id, FlowId flow_id) {
     context_->storage->IncrementStats(stats::flow_no_enclosing_slice);
     return;
   }
+  Begin(open_slice_id.value(), flow_id);
+}
+
+void FlowTracker::Begin(SliceId slice_id, FlowId flow_id) {
+  fprintf(stderr, "### Begin %d %lu\n", slice_id.value, flow_id);
   if (flow_to_slice_map_.count(flow_id) != 0) {
     context_->storage->IncrementStats(stats::flow_duplicate_id);
     return;
   }
-  flow_to_slice_map_[flow_id] = open_slice_id.value();
+  flow_to_slice_map_[flow_id] = slice_id;
 }
 
 void FlowTracker::Step(TrackId track_id, FlowId flow_id) {
@@ -60,13 +66,18 @@ void FlowTracker::Step(TrackId track_id, FlowId flow_id) {
     context_->storage->IncrementStats(stats::flow_no_enclosing_slice);
     return;
   }
+  Step(open_slice_id.value(), flow_id);
+}
+
+void FlowTracker::Step(SliceId slice_id, FlowId flow_id) {
+  fprintf(stderr, "### Step %d %lu\n", slice_id.value, flow_id);
   if (flow_to_slice_map_.count(flow_id) == 0) {
     context_->storage->IncrementStats(stats::flow_step_without_start);
     return;
   }
   SliceId slice_out_id = flow_to_slice_map_[flow_id];
-  InsertFlow(flow_id, slice_out_id, open_slice_id.value());
-  flow_to_slice_map_[flow_id] = open_slice_id.value();
+  InsertFlow(flow_id, slice_out_id, slice_id);
+  flow_to_slice_map_[flow_id] = slice_id;
 }
 
 void FlowTracker::End(TrackId track_id,
@@ -83,6 +94,11 @@ void FlowTracker::End(TrackId track_id,
     context_->storage->IncrementStats(stats::flow_no_enclosing_slice);
     return;
   }
+  End(open_slice_id.value(), flow_id, close_flow);
+}
+
+void FlowTracker::End(SliceId slice_id, FlowId flow_id, bool close_flow) {
+  fprintf(stderr, "### End %d %lu\n", slice_id.value, flow_id);
   if (flow_to_slice_map_.count(flow_id) == 0) {
     context_->storage->IncrementStats(stats::flow_end_without_start);
     return;
@@ -91,7 +107,7 @@ void FlowTracker::End(TrackId track_id,
   if (close_flow) {
     flow_to_slice_map_.erase(flow_to_slice_map_.find(flow_id));
   }
-  InsertFlow(flow_id, slice_out_id, open_slice_id.value());
+  InsertFlow(flow_id, slice_out_id, slice_id);
 }
 
 bool FlowTracker::IsActive(FlowId flow_id) const {
