@@ -16,6 +16,24 @@
       "message": "do these warnings show up in stdout?",
       "revId": "59f08d534a11efc16d0ac643393054fb9a3cd86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8f195f_867366a4",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T16:53:57Z",
+      "side": 1,
+      "message": "they do. I think the real issue is that adbd back then had no separation of stdout and stderr:\n\nadb shell \u0027echo foooo \u003e\u00262\u0027 \u003e /dev/null\n\nshows nothing (which is unexpected, because only stdout goes onto /dev/null but stderr should still show up and foo was on stderr.\n\nOn a recent device that works as expected, shows fooooo",
+      "parentUuid": "26415cbc_a3e5aedb",
+      "revId": "59f08d534a11efc16d0ac643393054fb9a3cd86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
