@@ -104,6 +104,24 @@
       "parentUuid": "02bd2422_879bd9f7",
       "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29372fa2_0c45aaf5",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-19T16:08:31Z",
+      "side": 1,
+      "message": "If that is the issue.\n\nShould we not just do\n\n```\ntracing_session-\u003eget()-\u003eFlushBlocking()\n```\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/include/perfetto/tracing/tracing.h;l\u003d252;drc\u003dmaster\n?\n\nSeems much clearer.",
+      "parentUuid": "99485b81_8f06eebb",
+      "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
