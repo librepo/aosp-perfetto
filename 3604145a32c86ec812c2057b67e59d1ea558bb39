@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9768ce4_1083c97c",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T16:02:50Z",
+      "side": 1,
+      "message": "Damn, I swear I removed them!",
+      "parentUuid": "61bfa885_483015e8",
+      "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6635421_9a58acf4",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1845fa_6eb3b5c2",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1939,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T16:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6635421_9a58acf4",
+      "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02bd2422_879bd9f7",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-19T15:24:56Z",
       "side": 1,
       "message": "Why do we need these flush now and not before?\n\nI believe if you wrap all three of these trace events in a block, the trace writer will go out of scope and do the flush for you.\n\nHere and in other tests.",
+      "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99485b81_8f06eebb",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-19T16:02:50Z",
+      "side": 1,
+      "message": "Because in the previous case we had an \"END\" event, which served as a flush mechanism of sorts (if you see, ReadSlicesFromTrace never test the final \"end\" event).",
+      "parentUuid": "02bd2422_879bd9f7",
       "revId": "3604145a32c86ec812c2057b67e59d1ea558bb39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
