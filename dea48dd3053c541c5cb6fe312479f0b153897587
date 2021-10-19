@@ -39,6 +39,30 @@
       },
       "revId": "dea48dd3053c541c5cb6fe312479f0b153897587",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc2efe3_4d44fbaf",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T14:40:01Z",
+      "side": 1,
+      "message": "I am being deliberately paranoid here because I am relying on the compiler to elide the other part of the if branch. I don\u0027t want to speculate too much on how far the compiler can reason (this would be able to reason about a compile-time if + early return... maybe it\u0027s fine but I\u0027m erring on the side of caution.",
+      "parentUuid": "4a45b6f3_7ea5c188",
+      "range": {
+        "startLine": 442,
+        "startChar": 12,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "dea48dd3053c541c5cb6fe312479f0b153897587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

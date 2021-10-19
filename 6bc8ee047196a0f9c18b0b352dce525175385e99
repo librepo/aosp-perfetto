@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b046e573_39841605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T14:40:01Z",
+      "side": 1,
+      "message": "\u003eNo matter if the storage is on stack or on heap, the layout of fields is the same, right?\n\nCorrect\n\n\u003e I think that handling a stack/heap continuous buffer is a very generic job that can be done by a separate class (other projects call this smallvector, I believe). This doesn\u0027t even need to be generic to begin with (otherwise ExpandHeapStorage() would be inlined, defeating the whole point of the class), it can be a smallvector of `Field`s.\n\nYeah but:\n\n There is no other need for that so far. That would make the code harder to reason about. If I introduce a smallvector, then it needs to be reasonably encapsulated. That will make this class  harder to reason about (e.g. num_fields_ can point beyond the end of the vector.)\n \n I am not completely opposed, but would liek to see other usages (and then refactor all of them) before introducing a generic class to handle it.\n \n My general rule is:\n - Wait for at least 3 use cases before introducing some common container in base/ (or wherever)\n - Once you do, then you must refactor all the use cases to prove the new common class actually serves all the use-cases.\n \n Otherwise that\u0027s just an extra layer to go through when reading the code.",
+      "parentUuid": "fc280bda_50c83a83",
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4542443_c46df097",
         "filename": "include/perfetto/protozero/proto_decoder.h",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-19T14:15:40Z",
       "side": 1,
       "message": "Feels like it wouldn better to swap this around to stick to the early return pattern.",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 288,
+        "endChar": 6
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e8d145_f169094b",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T14:40:01Z",
+      "side": 1,
+      "message": "uh? don\u0027t follow this one.",
+      "parentUuid": "e4542443_c46df097",
       "range": {
         "startLine": 286,
         "startChar": 39,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d62377b_0efd39a0",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T14:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b7b6aa_7ea85741",
+      "range": {
+        "startLine": 360,
+        "startChar": 48,
+        "endLine": 360,
+        "endChar": 61
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a397afc0_79bf81df",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-19T14:10:41Z",
       "side": 1,
       "message": "size_ could be bigger than num_fields here",
+      "range": {
+        "startLine": 251,
+        "startChar": 50,
+        "endLine": 251,
+        "endChar": 69
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29b0187_b27b0ff6",
+        "filename": "src/protozero/proto_decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T14:40:01Z",
+      "side": 1,
+      "message": "yeah just fixed this.",
+      "parentUuid": "a397afc0_79bf81df",
       "range": {
         "startLine": 251,
         "startChar": 50,
