@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56924c46_989ae4c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-19T11:03:35Z",
+      "side": 1,
+      "message": "This effectively goes against the effort done by protozero::PacketBufferBase to have a big inline buffer.\n\nDo you think we should revisit the size of protozero::PacketBufferBase instead?\n\nI just want to know your thoughts, the CL is fine as it is.",
+      "revId": "f654a42ce73085cfdf2c5204323320d3d55aca2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
