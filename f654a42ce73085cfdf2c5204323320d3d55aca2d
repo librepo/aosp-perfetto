@@ -16,6 +16,24 @@
       "message": "This effectively goes against the effort done by protozero::PacketBufferBase to have a big inline buffer.\n\nDo you think we should revisit the size of protozero::PacketBufferBase instead?\n\nI just want to know your thoughts, the CL is fine as it is.",
       "revId": "f654a42ce73085cfdf2c5204323320d3d55aca2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abb89d1_d4411184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-19T11:22:57Z",
+      "side": 1,
+      "message": "Discussed offline, not planning to change PackedVarint usage in traced_probes. This is mainly for trace_processor_shell (next CLs), + various drive bys I stumbled upon while lowering the stack limit.",
+      "parentUuid": "56924c46_989ae4c6",
+      "revId": "f654a42ce73085cfdf2c5204323320d3d55aca2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
