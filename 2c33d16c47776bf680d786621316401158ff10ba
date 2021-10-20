@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c17b9240_62032408",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-20T17:49:56Z",
+      "side": 1,
+      "message": "I\u0027m too used to the presubmit in Chrome which tells you that you are about to upload fprintf debugging.\n\nMaybe we should add one to Perfetto as well?",
+      "parentUuid": "b397709e_9cbd18fc",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c181a67_f1e629fb",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 1
@@ -99,6 +117,24 @@
       "writtenOn": "2021-10-20T10:32:35Z",
       "side": 1,
       "message": "Does anything use these TrackId based ones now?\n\nLooks like fuchsia does, and I see they use a correlation id not slice id so perhaps best to leave it, but not great that we now have separate functions here.\n\nI wonder if we could get this to work, perhaps we could call the old Begin, Step and End before the END call?\n\nYou only need slice ID for the end event. if MaybeParseFlowEvents gets called before the end event pops the slice stack, then it should be able to determine the proper slice_id.\n\nIt already handles a not existing slice_id, so perhaps we don\u0027t need all of these \"if (slice_id.has_value) { MaybeParseFlowEvents(); }\n\nThen we aren\u0027t creating new functions we don\u0027t really need.",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a4b61b_5c13c077",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-20T17:49:56Z",
+      "side": 1,
+      "message": "Yes, fuchsia as well as json and flow v1 parsers need the track version.\n\nThere are two problems here, as short-term and the long-term:\n- the short-term issue is that slice_id becomes available through context_-\u003eslice_tracker-\u003eEnd call, which closes the slice, so getting the slice id before closing the slice isn\u0027t easy (especially if we consider all error handling which might happen during \"close the slice\" operation).\n\n- In the longer-term, I actually believe that passing |slice_id| here is more correct and robust (as we don\u0027t need to do this strange slice id \u003d\u003e track id \u003d\u003e current slice id dance, which is especially exciting for the instant events).",
+      "parentUuid": "19de898c_01cc41f0",
       "revId": "2c33d16c47776bf680d786621316401158ff10ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
