@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4ff791_fa057c3b",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7876de91_8241ac41",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e65fb213_f68e5534",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-18T14:22:15Z",
       "side": 1,
       "message": "nit: you could consider writing this something like:\n\n    let changed \u003d false;\n    changed |\u003d !this.previousArea \u0026\u0026 !!selectedArea;\n    if (selectedArea \u0026\u0026 this.previousArea) {\n      changed |\u003d selectedArea.startSec !\u003d\u003d previousArea.startSec;\n      changed |\u003d selectedArea.endSec !\u003d\u003d previousArea.endSec;\n      changed |\u003d selectedArea.tracks.length !\u003d\u003d previousArea.tracks.length;\n      for (let i\u003d0; i\u003cselectedArea.tracks.length; ++i) {\n        changed |\u003d selectedArea.tracks !\u003d\u003d previousArea.tracks[i];\n      }\n    }\n  \nto reduce the amount of complexity/nesting.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6bb32a_829333eb",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "Thanks, that reduces the nesting. \n\nUnfortunately `a || \u003d b` wasn\u0027t accepted by clang_format http://shortn/_Pt98d5MCjG.\n\nNeither was `a || (a \u003d b)`:\n```\nunused expression, expected an assignment or function call (no-unused-expression)\n  39 |           (hasAreaChanged \u003d\n\t\t\t\tselectedArea.startSec !\u003d\u003d this.previousArea.startSec);\n```\n\nSo I used `a \u003d a || b`.",
+      "parentUuid": "e65fb213_f68e5534",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954bf2d4_dd91f29c",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fce571_7e5c84a7",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 20
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1032ca4_5bc5dc43",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-18T14:22:15Z",
       "side": 1,
       "message": "Can the area go from defined to undefined? If so I think the assert is incorrect.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a51b74_72b6c15e",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1032ca4_5bc5dc43",
       "range": {
         "startLine": 103,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3ad2ad9_d6e66058",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to `isInAreaSelection` to indicate the flamegraph is part of the selection.\n\n\"We don\u0027t only want to show the panel when the area changes but whenever area is selected.\"\n-\u003e this will happen also because of line 239(the flamegraph will only be shown when the area is selected);",
+      "parentUuid": "9e96a180_84560e75",
+      "range": {
+        "startLine": 250,
+        "startChar": 14,
+        "endLine": 250,
+        "endChar": 54
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a016adb_4ea42d18",
         "filename": "ui/src/frontend/globals.ts",
         "patchSetId": 13
@@ -129,6 +249,30 @@
       "writtenOn": "2021-10-18T14:22:15Z",
       "side": 1,
       "message": "What\u0027s the meaning for hasAreaChanged? (and could this have a comment explaining it). I\u0027m kind of confused how this could be true only when the area has changed because when would it get reset?",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775d7e10_e1866220",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-20T10:09:40Z",
+      "side": 1,
+      "message": "isInAreaSelection is true if a flamegraph is part of the current area selection.\n\nAdded a comment describing it.",
+      "parentUuid": "3a016adb_4ea42d18",
       "range": {
         "startLine": 112,
         "startChar": 2,
