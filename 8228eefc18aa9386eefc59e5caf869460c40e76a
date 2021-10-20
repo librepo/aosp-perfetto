@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9192179_293449b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-20T19:56:35Z",
+      "side": 1,
+      "message": "Updating description seems OK for indexed stats so no objection to this. Will take another pass when Primiano\u0027s comments are addressed.",
+      "revId": "8228eefc18aa9386eefc59e5caf869460c40e76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149ddb79_e04698d6",
