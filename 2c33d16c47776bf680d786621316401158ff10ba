@@ -16,6 +16,108 @@
       "message": "PTAL! \n\n(This is a missing piece needed to support better flows in the mojo trace events).",
       "revId": "2c33d16c47776bf680d786621316401158ff10ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfb0913_9280f393",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b397709e_9cbd18fc",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "nit: debug log removal. You should also maybe use PERFETTO_ELOG so if one of these days they slip in its at least consistent 😄",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c181a67_f1e629fb",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "nit: also here.",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb8db27_e88e25ed",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "nit: also here",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19de898c_01cc41f0",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "Does anything use these TrackId based ones now?\n\nLooks like fuchsia does, and I see they use a correlation id not slice id so perhaps best to leave it, but not great that we now have separate functions here.\n\nI wonder if we could get this to work, perhaps we could call the old Begin, Step and End before the END call?\n\nYou only need slice ID for the end event. if MaybeParseFlowEvents gets called before the end event pops the slice stack, then it should be able to determine the proper slice_id.\n\nIt already handles a not existing slice_id, so perhaps we don\u0027t need all of these \"if (slice_id.has_value) { MaybeParseFlowEvents(); }\n\nThen we aren\u0027t creating new functions we don\u0027t really need.",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92960655_f9cc87be",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-20T10:32:35Z",
+      "side": 1,
+      "message": "nit: also here",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
