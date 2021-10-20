@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5028f652_969e4d5e",
+        "filename": "ui/src/controller/area_selection_handler.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-20T12:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6bb32a_829333eb",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9fce571_7e5c84a7",
@@ -236,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad37f24_01b91ce0",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-20T12:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ad2ad9_d6e66058",
+      "range": {
+        "startLine": 250,
+        "startChar": 14,
+        "endLine": 250,
+        "endChar": 54
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a016adb_4ea42d18",
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "isInAreaSelection is true if a flamegraph is part of the current area selection.\n\nAdded a comment describing it.",
       "parentUuid": "3a016adb_4ea42d18",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "182841605a58533346b9e618d536338ec4bd6ad2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539b94f8_d127f357",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-10-20T12:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "775d7e10_e1866220",
       "range": {
         "startLine": 112,
         "startChar": 2,
