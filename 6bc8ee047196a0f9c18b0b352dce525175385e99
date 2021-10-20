@@ -101,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f135ac2c_540851bd",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-20T11:03:15Z",
+      "side": 1,
+      "message": "Nvm",
+      "parentUuid": "68e8d145_f169094b",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 288,
+        "endChar": 6
+      },
+      "revId": "6bc8ee047196a0f9c18b0b352dce525175385e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b7b6aa_7ea85741",
