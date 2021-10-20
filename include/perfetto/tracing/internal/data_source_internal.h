@@ -65,6 +65,10 @@ struct DataSourceState {
   // must target.
   BufferId buffer_id = 0;
 
+  // The overall TracingMuxerImpl instance id, which gets incremented by
+  // ResetForTesting.
+  uint32_t muxer_id = 0;
+
   // The index within TracingMuxerImpl.backends_. Practically it allows to
   // lookup the Producer object, and hence the IPC channel, for this data
   // source.
@@ -152,6 +156,7 @@ struct DataSourceInstanceThreadLocalState {
     incremental_state.reset();
     backend_id = 0;
     backend_connection_id = 0;
+    muxer_id = 0;
     buffer_id = 0;
     data_source_instance_id = 0;
     incremental_state_generation = 0;
@@ -163,6 +168,7 @@ struct DataSourceInstanceThreadLocalState {
   uint32_t incremental_state_generation;
   TracingBackendId backend_id;
   uint32_t backend_connection_id;
+  uint32_t muxer_id;
   BufferId buffer_id;
   uint64_t data_source_instance_id;
   bool is_intercepted;
