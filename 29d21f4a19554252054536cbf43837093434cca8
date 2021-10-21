@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54d6b25_a31c25e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-21T00:04:01Z",
+      "side": 1,
+      "message": "This should be done together with an update of https://cs.android.com/android/platform/superproject/+/master:frameworks/native/cmds/atrace/atrace.rc;l\u003d233?q\u003df:atrace.rc",
+      "revId": "29d21f4a19554252054536cbf43837093434cca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
