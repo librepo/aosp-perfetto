@@ -907,6 +907,8 @@ void FindPathFromRoot(TraceStorage* storage,
       // size to the relevant node in the resulting tree.
       output_tree_node->size +=
           storage->heap_graph_object_table().self_size()[row];
+      output_tree_node->native_size +=
+          storage->heap_graph_object_table().native_size()[row];
       output_tree_node->count++;
       std::set<tables::HeapGraphObjectTable::Id> children_set =
           GetChildren(*storage, n);
@@ -984,20 +986,27 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
     FindPathFromRoot(context_->storage.get(), root, &init_path);
   }
 
-  std::vector<int32_t> node_to_cumulative_size(init_path.nodes.size());
-  std::vector<int32_t> node_to_cumulative_count(init_path.nodes.size());
-  // i > 0 is to skip the artifical root node.
+  struct Cumulative {
+    int32_t size = 0;
+    int32_t count = 0;
+    int32_t native_size = 0;
+  };
+  std::vector<Cumulative> node_to_cumulative(init_path.nodes.size());
+  // i > 0 is to skip the artificial root node.
   for (size_t i = init_path.nodes.size() - 1; i > 0; --i) {
     const PathFromRoot::Node& node = init_path.nodes[i];
 
-    node_to_cumulative_size[i] += node.size;
-    node_to_cumulative_count[i] += node.count;
-    node_to_cumulative_size[node.parent_id] += node_to_cumulative_size[i];
-    node_to_cumulative_count[node.parent_id] += node_to_cumulative_count[i];
+    node_to_cumulative[i].size += node.size;
+    node_to_cumulative[i].count += node.count;
+    node_to_cumulative[i].native_size += node.native_size;
+    node_to_cumulative[node.parent_id].size += node_to_cumulative[i].size;
+    node_to_cumulative[node.parent_id].count += node_to_cumulative[i].count;
+    node_to_cumulative[node.parent_id].native_size +=
+        node_to_cumulative[i].native_size;
   }
 
   std::vector<FlamegraphId> node_to_id(init_path.nodes.size());
-  // i = 1 is to skip the artifical root node.
+  // i = 1 is to skip the artificial root node.
   for (size_t i = 1; i < init_path.nodes.size(); ++i) {
     const PathFromRoot::Node& node = init_path.nodes[i];
     PERFETTO_CHECK(node.parent_id < i);
@@ -1015,10 +1024,13 @@ HeapGraphTracker::BuildFlamegraph(const int64_t current_ts,
     alloc_row.map_name = java_mapping;
     alloc_row.count = static_cast<int64_t>(node.count);
     alloc_row.cumulative_count =
-        static_cast<int64_t>(node_to_cumulative_count[i]);
+        static_cast<int64_t>(node_to_cumulative[i].count);
     alloc_row.size = static_cast<int64_t>(node.size);
     alloc_row.cumulative_size =
-        static_cast<int64_t>(node_to_cumulative_size[i]);
+        static_cast<int64_t>(node_to_cumulative[i].size);
+    alloc_row.native_size = static_cast<int64_t>(node.native_size);
+    alloc_row.cumulative_native_size =
+        static_cast<int64_t>(node_to_cumulative[i].native_size);
     alloc_row.parent_id = parent_id;
     node_to_id[i] = tbl->Insert(alloc_row).id;
   }
