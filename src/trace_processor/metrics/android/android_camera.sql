@@ -90,7 +90,7 @@ CREATE VIEW rss_and_dma_all_camera_stats AS
 SELECT
   MIN(rss_and_dma_val) AS min_value,
   MAX(rss_and_dma_val) AS max_value,
-  SUM(rss_and_dma_val * dur) / SUM(dur) AS avg_value
+  CAST(SUM(rss_and_dma_val * dur / 1000) / SUM(dur / 1000) as int64) AS avg_value
 FROM rss_and_dma_all_camera_span;
 
 DROP VIEW IF EXISTS android_camera_event;
