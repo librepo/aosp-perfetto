@@ -1,0 +1,168 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#include "perfetto/ext/base/http/http_server.h"
+
+#include "perfetto/ext/base/string_view.h"
+
+namespace perfetto {
+namespace base {
+
+namespace {
+// 32 MiB payload + 128K for HTTP headers.
+constexpr size_t kMaxRequestSize = (32 * 1024 + 128) * 1024;
+}
+
+HttpServer::HttpServer(TaskRunner* task_runner) : task_runner_(task_runner) {}
+HttpServer::~HttpServer() = default;
+
+void HttpServer::Start(int port) {
+  std::string ipv4_addr = "127.0.0.1:" + std::to_string(port);
+  std::string ipv6_addr = "[::1]:" + std::to_string(port);
+
+  sock4_ = UnixSocket::Listen(ipv4_addr, this, task_runner_,
+                                    SockFamily::kInet,
+                                    SockType::kStream);
+  bool ipv4_listening = sock4_ && sock4_->is_listening();
+  if (!ipv4_listening) {
+    PERFETTO_PLOG("Failed to listen on IPv4 socket");
+    sock4_.reset();
+  }
+
+  sock6_ = UnixSocket::Listen(ipv6_addr, this, task_runner_,
+                                    SockFamily::kInet6,
+                                    SockType::kStream);
+  bool ipv6_listening = sock6_ && sock6_->is_listening();
+  if (!ipv6_listening) {
+    PERFETTO_PLOG("Failed to listen on IPv6 socket");
+    sock6_.reset();
+  }
+}
+
+void HttpServer::OnNewIncomingConnection(
+    base::UnixSocket*,  // The listening socket, irrelevant here.
+    std::unique_ptr<base::UnixSocket> sock) {
+  PERFETTO_LOG("[HTTP] New connection");
+  clients_.emplace_back(std::move(sock));
+}
+
+void HttpServer::OnConnect(base::UnixSocket*, bool) {}
+
+void HttpServer::OnDisconnect(base::UnixSocket* sock) {
+  PERFETTO_LOG("[HTTP] Client disconnected");
+  for (auto it = clients_.begin(); it != clients_.end(); ++it) {
+    if (it->sock.get() == sock) {
+      clients_.erase(it);
+      return;
+    }
+  }
+  PERFETTO_DFATAL("[HTTP] untracked client in OnDisconnect()");
+}
+
+
+void HttpServer::OnDataAvailable(base::UnixSocket* sock) {
+  Client* client = nullptr;
+  for (auto it = clients_.begin(); it != clients_.end() && !client; ++it)
+    client = (it->sock.get() == sock) ? &*it : nullptr;
+  PERFETTO_CHECK(client);
+
+  char* rxbuf = reinterpret_cast<char*>(client->rxbuf.Get());
+  for (;;) {
+    size_t avail = client->rxbuf_avail();
+    PERFETTO_CHECK(avail <= kMaxRequestSize);
+    if (avail == 0)
+      return ShutdownBadRequest(sock, "Request body too big");
+    size_t rsize = sock->Receive(&rxbuf[client->rxbuf_used], avail);
+    client->rxbuf_used += rsize;
+    if (rsize == 0 || client->rxbuf_avail() == 0)
+      break;
+  }
+
+  // At this point |rxbuf| can contain a partial HTTP request, a full one or
+  // more (in case of HTTP Keepalive pipelining).
+  for (;;) {
+    active_client_ = client;
+    size_t bytes_consumed = ParseOneHttpRequest(client);
+    active_client_ = nullptr;
+    if (bytes_consumed == 0)
+      break;
+    memmove(rxbuf, &rxbuf[bytes_consumed], client->rxbuf_used - bytes_consumed);
+    client->rxbuf_used -= bytes_consumed;
+  }
+}
+
+
+// Parses the HTTP request and invokes HandleRequest(). It returns the size of
+// the HTTP header + body that has been processed or 0 if there isn't enough
+// data for a full HTTP request in the buffer.
+size_t HttpServer::ParseOneHttpRequest(Client* client) {
+  auto* rxbuf = reinterpret_cast<char*>(client->rxbuf.Get());
+  base::StringView buf_view(rxbuf, client->rxbuf_used);
+  size_t pos = 0;
+  size_t body_offset = 0;
+  size_t body_size = 0;
+  bool has_parsed_first_line = false;
+  HttpRequest http_req;
+
+  // This loop parses the HTTP request headers and sets the |body_offset|.
+  for (;;) {
+    size_t next = buf_view.find("\r\n", pos);
+    size_t col;
+    if (next == std::string::npos)
+      break;
+
+    if (!has_parsed_first_line) {
+      // Parse the "GET /xxx HTTP/1.1" line.
+      has_parsed_first_line = true;
+      size_t space = buf_view.find(' ');
+      if (space == std::string::npos || space + 2 >= client->rxbuf_used) {
+        ShutdownBadRequest(client->sock.get(), "Malformed HTTP request");
+        return 0;
+      }
+      http_req.method = buf_view.substr(0, space);
+      size_t uri_size = buf_view.find(' ', space + 1) - space - 1;
+      http_req.uri = buf_view.substr(space + 1, uri_size);
+    } else if (next == pos) {
+      // The CR-LF marker that separates headers from body.
+      body_offset = next + 2;
+      break;
+    } else if ((col = buf_view.find(':', pos)) < next) {
+      // Parse HTTP headers. They look like: "Content-Length: 1234".
+      auto hdr_name = buf_view.substr(pos, col - pos);
+      auto hdr_value = buf_view.substr(col + 2, next - col - 2);
+      if (hdr_name.CaseInsensitiveEq("content-length")) {
+        body_size = static_cast<size_t>(atoi(hdr_value.ToStdString().c_str()));
+      } else if (hdr_name.CaseInsensitiveEq("origin")) {
+        http_req.origin = hdr_value;
+      } else if (hdr_name.CaseInsensitiveEq("x-seq-id")) {
+        http_req.id = atoi(hdr_value.ToStdString().c_str());
+      }
+    }
+    pos = next + 2;
+  }
+
+  // If we have a full header but not yet the full body, return and try again
+  // next time we receive some more data.
+  size_t http_req_size = body_offset + body_size;
+  if (!body_offset || client->rxbuf_used < http_req_size)
+    return 0;
+
+  http_req.body = base::StringView(&rxbuf[body_offset], body_size);
+  HandleRequest(client, http_req);
+  return http_req_size;
+}
+
+}  // namespace base
+}  // namespace perfetto
