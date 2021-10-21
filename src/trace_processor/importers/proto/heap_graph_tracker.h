@@ -48,6 +48,7 @@ struct PathFromRoot {
     size_t parent_id = 0;
     int64_t size = 0;
     int64_t count = 0;
+    int64_t native_size = 0;
     StringId class_name_id = {};
     std::map<StringId, size_t> children;
   };
