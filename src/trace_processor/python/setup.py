@@ -5,7 +5,7 @@ setup(
     packages=['perfetto', 'perfetto.trace_processor'],
     package_data={'perfetto.trace_processor': ['*.descriptor']},
     include_package_data=True,
-    version='0.2.9',
+    version='0.3.0',
     license='apache-2.0',
     description='Python API for Perfetto\'s Trace Processor',
     author='Perfetto',
