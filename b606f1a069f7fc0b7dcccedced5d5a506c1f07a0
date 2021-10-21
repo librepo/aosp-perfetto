@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ae398d_d5b94724",
+        "filename": "src/trace_processor/metrics/android/android_camera.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-21T14:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a360dde7_d648619b",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 49
+      },
+      "revId": "b606f1a069f7fc0b7dcccedced5d5a506c1f07a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72f60e62_7079aa91",
@@ -60,6 +84,54 @@
       "writtenOn": "2021-10-21T13:52:25Z",
       "side": 1,
       "message": "here and later: 1e3 to make this a double.",
+      "range": {
+        "startLine": 93,
+        "startChar": 35,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "b606f1a069f7fc0b7dcccedced5d5a506c1f07a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33dc9fc2_71151363",
+        "filename": "src/trace_processor/metrics/android/android_camera.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-21T14:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f60e62_7079aa91",
+      "range": {
+        "startLine": 92,
+        "startChar": 36,
+        "endLine": 93,
+        "endChar": 81
+      },
+      "revId": "b606f1a069f7fc0b7dcccedced5d5a506c1f07a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31ec2ba_fa592744",
+        "filename": "src/trace_processor/metrics/android/android_camera.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-21T14:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1042d929_38462f95",
       "range": {
         "startLine": 93,
         "startChar": 35,
