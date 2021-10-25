@@ -212,6 +212,7 @@ export class FlamegraphController extends Controller<'main'> {
     let totalColumnName: 'cumulativeSize'|'cumulativeAllocSize'|
         'cumulativeCount'|'cumulativeAllocCount' = 'cumulativeSize';
     let selfColumnName: 'size'|'count' = 'size';
+    let considerNativeSize: boolean = false;
     // TODO(fmayer): Improve performance so this is no longer necessary.
     // Alternatively consider collapsing frames of the same label.
     const maxDepth = 100;
@@ -237,8 +238,14 @@ export class FlamegraphController extends Controller<'main'> {
         totalColumnName = 'cumulativeAllocCount';
         selfColumnName = 'count';
         break;
-      case PERF_SAMPLES_KEY:
       case SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY:
+        considerNativeSize = true;
+        orderBy = `where cumulative_size > 0 and depth < ${
+            maxDepth} order by depth, parent_id,
+            cumulative_size desc, name`;
+        totalColumnName = 'cumulativeSize';
+        selfColumnName = 'size';
+      case PERF_SAMPLES_KEY:
         orderBy = `where cumulative_size > 0 and depth < ${
             maxDepth} order by depth, parent_id,
             cumulative_size desc, name`;
@@ -255,12 +262,14 @@ export class FlamegraphController extends Controller<'main'> {
         IFNULL(IFNULL(DEMANGLE(name), name), '[NULL]') as name,
         IFNULL(parent_id, -1) as parentHash,
         depth,
-        cumulative_size as cumulativeSize,
+        (cumulative_size + cumulative_native_size) as cumulativeSize,
         cumulative_alloc_size as cumulativeAllocSize,
+        cumulative_native_size as cumulativeNativeSize,
         cumulative_count as cumulativeCount,
         cumulative_alloc_count as cumulativeAllocCount,
         map_name as mapping,
-        size,
+        (size + native_size) as size,
+        native_size as nativeSize,
         count,
         IFNULL(source_file, '') as sourceFile,
         IFNULL(line_number, -1) as lineNumber
@@ -275,12 +284,14 @@ export class FlamegraphController extends Controller<'main'> {
       depth: NUM,
       cumulativeSize: NUM,
       cumulativeAllocSize: NUM,
+      cumulativeNativeSize: NUM,
       cumulativeCount: NUM,
       cumulativeAllocCount: NUM,
       mapping: STR,
       sourceFile: STR,
       lineNumber: NUM,
       size: NUM,
+      nativeSize: NUM,
       count: NUM,
     });
     for (let i = 0; it.valid(); ++i, it.next()) {
@@ -290,6 +301,8 @@ export class FlamegraphController extends Controller<'main'> {
       const depth = it.depth;
       const totalSize = it[totalColumnName];
       const selfSize = it[selfColumnName];
+      const selfJNISize = considerNativeSize ? it.nativeSize : 0;
+      const totalJNISize = considerNativeSize ? it.cumulativeNativeSize : 0;
       const mapping = it.mapping;
       const highlighted = focusRegex !== '' &&
           name.toLocaleLowerCase().includes(focusRegex.toLocaleLowerCase());
@@ -319,6 +332,8 @@ export class FlamegraphController extends Controller<'main'> {
         parentId,
         name,
         selfSize,
+        selfJNISize,
+        totalJNISize,
         mapping,
         merged: false,
         highlighted,
@@ -345,17 +360,19 @@ export class FlamegraphController extends Controller<'main'> {
     if (type === 'perf') {
       return this.cache.getTableName(
           `select id, name, map_name, parent_id, depth, cumulative_size,
-          cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count, source_file, line_number
+          cumulative_alloc_size, cumulative_native_size, cumulative_count,
+          cumulative_alloc_count, size, alloc_size, native_size,
+          count, alloc_count, source_file, line_number
           from experimental_flamegraph
           where profile_type = "${type}" and ts <= ${ts} and upid = ${upid} 
           ${focusRegexConditional}`);
     }
     return this.cache.getTableName(
         `select id, name, map_name, parent_id, depth, cumulative_size,
-          cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count, source_file, line_number
-          from experimental_flamegraph(${ts}, ${upid}, '${type}') ${
+         cumulative_alloc_size, cumulative_native_size, cumulative_count,
+         cumulative_alloc_count, size, alloc_size, native_size, count,
+         alloc_count, source_file, line_number
+         from experimental_flamegraph(${ts}, ${upid}, '${type}') ${
             focusRegexConditional}`);
   }
 

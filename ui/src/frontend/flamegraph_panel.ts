@@ -66,6 +66,14 @@ const RENDER_SELF_AND_TOTAL: NodeRendering = {
   selfSize: 'Self',
   totalSize: 'Total',
 };
+const RENDER_SELF_AND_TOTAL_JAVA: NodeRendering = {
+  selfSize: 'Self',
+  totalSize: 'Total',
+  selfJavaSize: 'Self (Java)',
+  totalJavaSize: 'Total (Java)',
+  selfJNISize: 'Self (Native)',
+  totalJNISize: 'Total (Native)',
+};
 const RENDER_OBJ_COUNT: NodeRendering = {
   selfSize: 'Self objects',
   totalSize: 'Subtree objects',
@@ -188,7 +196,7 @@ export class FlamegraphDetailsPanel extends Panel<FlamegraphDetailsPanelAttrs> {
         if (viewingOption === OBJECTS_ALLOCATED_NOT_FREED_KEY) {
           return RENDER_OBJ_COUNT;
         } else {
-          return RENDER_SELF_AND_TOTAL;
+          return RENDER_SELF_AND_TOTAL_JAVA;
         }
       case ProfileType.NATIVE_HEAP_PROFILE:
       case ProfileType.PERF_SAMPLE:
