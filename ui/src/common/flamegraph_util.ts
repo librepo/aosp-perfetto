@@ -78,6 +78,7 @@ export function mergeCallsites(data: CallsiteInfo[], minSizeDisplayed: number) {
                 getCallsitesParentHash(nextCallsite, mergedCallsites) &&
             nextCallsite.totalSize <= minSizeDisplayed) {
           copiedCallsite.totalSize += nextCallsite.totalSize;
+          copiedCallsite.totalJNISize += nextCallsite.totalJNISize;
           mergedCallsites.set(nextCallsite.id, copiedCallsite.id);
           mergedAny = true;
         }
@@ -103,6 +104,8 @@ function copyCallsite(callsite: CallsiteInfo): CallsiteInfo {
     totalSize: callsite.totalSize,
     mapping: callsite.mapping,
     selfSize: callsite.selfSize,
+    selfJNISize: callsite.selfJNISize,
+    totalJNISize: callsite.totalJNISize,
     merged: callsite.merged,
     highlighted: callsite.highlighted,
     location: callsite.location
