@@ -88,6 +88,38 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
   }
 }
 
+export interface CompactProbeAttrs {
+  title: string;
+  isEnabled: Getter<boolean>;
+  setEnabled: Setter<boolean>;
+}
+
+// More compact version of a probe toggle that omits description and picture,
+// as well as uses less vertical padding.
+export class CompactProbe implements m.ClassComponent<CompactProbeAttrs> {
+  view({attrs}: m.CVnode<CompactProbeAttrs>) {
+    const onToggle = (enabled: boolean) => {
+      const traceCfg = produce(globals.state.recordConfig, draft => {
+        attrs.setEnabled(draft, enabled);
+      });
+      globals.dispatch(Actions.setRecordConfig({config: traceCfg}));
+    };
+
+    const enabled = attrs.isEnabled(globals.state.recordConfig);
+
+    return m(
+        `.compact-probe${enabled ? '.enabled' : ''}`,
+        m('label',
+          m(`input[type=checkbox]`, {
+            checked: enabled,
+            oninput: (e: InputEvent) => {
+              onToggle((e.target as HTMLInputElement).checked);
+            },
+          }),
+          m('span', attrs.title)));
+  }
+}
+
 // +-------------------------------------------------------------+
 // | Toggle: an on/off switch.
 // +-------------------------------------------------------------+
