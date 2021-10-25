@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb0ce33_9539225a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T16:40:14Z",
+      "side": 1,
+      "message": "Nit: spacing before and after \u0027|\u0027 seems to be the convention.",
+      "revId": "e937b13750a0e527fcdf8042150c550f63f1b44d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
