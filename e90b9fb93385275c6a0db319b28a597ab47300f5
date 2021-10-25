@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad43684_28dca49e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 0,
+      "message": "Why do you move this from `state`? I see both `RecordConfig` and `createEmptyState` are defined in `state` so maybe it makes sense to keep it there?",
+      "revId": "e90b9fb93385275c6a0db319b28a597ab47300f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

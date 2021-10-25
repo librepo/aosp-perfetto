@@ -16,6 +16,91 @@
       "message": "Octavian, since Hector is on vacation for a while, would you be able to take a look at CL for any TypeScript/code architecture concerns?",
       "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb4b934_9bac6b9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 1,
+      "message": "Look good. A few nits and questions, mostly because I\u0027m unfamiliar with the feature.",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df7020eb_7d2eb324",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 1,
+      "message": "Here, why not use `||` instead of `??` ?\n\nIt will catch all falsy values and it\u0027s used in many places of the codebase(it seems `??` is not used anywhere else).",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001af85b_cd3c71a9",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 1,
+      "message": "Nit: `starting a recording` (otherwise `its` will refer to an antecedent that\u0027s not present I think).",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171c1826_d3a3a1bb",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 1,
+      "message": "Since our application is writing this config to storage, should we not expect it to be valid?\n\nI\u0027m thinking that the format of the config should be an application invariant and the application should crash if it is invalid, instead of hiding the issue.\n(we could possibly have versioning on this if necessary)",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6562fe_b51db621",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-25T11:25:10Z",
+      "side": 1,
+      "message": "Nit: could we use a more specific name than `result`?",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
