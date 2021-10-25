@@ -16,6 +16,24 @@
       "message": "Why do you move this from `state`? I see both `RecordConfig` and `createEmptyState` are defined in `state` so maybe it makes sense to keep it there?",
       "revId": "e90b9fb93385275c6a0db319b28a597ab47300f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c584772_2c5813be",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-25T12:48:38Z",
+      "side": 0,
+      "message": "The problem is that I have to use this function from another place, and keeping it where it is introduces module import cycle (ui/tsc/common/state.js -\u003e ui/tsc/frontend/record_config.js -\u003e ui/tsc/common/state.js) that BSODs the UI (modules actually fail to load)",
+      "parentUuid": "0ad43684_28dca49e",
+      "revId": "e90b9fb93385275c6a0db319b28a597ab47300f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
