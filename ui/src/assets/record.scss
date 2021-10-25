@@ -393,14 +393,15 @@
     visibility: hidden;
   }
 
-  .probe {
+  // Common code for regular and compact probe selectors
+  @mixin generic-probe($padding) {
     display: grid;
     grid-template-rows: 40px 1fr;
     grid-template-columns: 220px 1fr;
     grid-template-areas: "label label" "img descr";
     transition: color 0.2s ease;
-    padding-top: var(--record-section-padding);
-    padding-bottom: var(--record-section-padding);
+    padding-top: $padding;
+    padding-bottom: $padding;
 
     &:nth-of-type(2n) {
       background-color: #f9f9f9;
@@ -511,7 +512,15 @@
         opacity: 1;
       }
     }
-  }  // probe
+  }  // generic-probe
+
+  .probe {
+    @include generic-probe(var(--record-section-padding));
+  }
+
+  .compact-probe {
+    @include generic-probe(10px);
+  }
 
   .toggle {
     transition: color 0.2s ease;
