@@ -35,11 +35,20 @@ const NODE_HEIGHT = 18;
 
 export const FLAMEGRAPH_HOVERED_COLOR = 'hsl(224, 45%, 55%)';
 
-export function findRootSize(data: CallsiteInfo[]) {
-  let totalSize = 0;
+interface RootSize {
+  size: number;
+  JNISize: number;
+}
+
+function findRootSize(data: CallsiteInfo[]) : RootSize {
+  let totalSize: RootSize = {
+    size: 0,
+    JNISize: 0,
+  }
   let i = 0;
   while (i < data.length && data[i].depth === 0) {
-    totalSize += data[i].totalSize;
+    totalSize.size += data[i].totalSize;
+    totalSize.JNISize += data[i].totalJNISize;
     i++;
   }
   return totalSize;
@@ -48,6 +57,10 @@ export function findRootSize(data: CallsiteInfo[]) {
 export interface NodeRendering {
   totalSize?: string;
   selfSize?: string;
+  totalJavaSize?: string;
+  selfJavaSize?: string;
+  totalJNISize?: string;
+  selfJNISize?: string;
 }
 
 export class Flamegraph {
@@ -55,7 +68,10 @@ export class Flamegraph {
   private flamegraphData: CallsiteInfo[];
   private highlightSomeNodes = false;
   private maxDepth = -1;
-  private totalSize = -1;
+  private totalSize: RootSize = {
+    size: -1,
+    JNISize: -1,
+  };
   // Initialised on first draw() call
   private labelCharWidth = 0;
   private labelFontStyle = '12px Roboto Mono';
@@ -149,7 +165,7 @@ export class Flamegraph {
     // calculate it's own position in graph.
     const nodesMap = new Map<number, Node>();
     let currentY = y;
-    nodesMap.set(-1, {width, nextXForChildren: x, size: this.totalSize, x});
+    nodesMap.set(-1, {width, nextXForChildren: x, size: this.totalSize.size, x});
 
     // Initialize data needed for click/hover behavior.
     this.graphData = new Map();
@@ -158,10 +174,22 @@ export class Flamegraph {
     // Draw root node.
     ctx.fillStyle = this.generateColor('root', false, false);
     ctx.fillRect(x, currentY, width, NODE_HEIGHT - 1);
+    let breakdown = '';
+    if (this.totalSize.JNISize != 0) {
+      breakdown = ` (Java: ${
+          this.displaySize(
+              this.totalSize.size - this.totalSize.JNISize,
+              unit,
+              unit === 'B' ? 1024 : 1000)} Native: ${
+          this.displaySize(
+              this.totalSize.JNISize, unit, unit === 'B' ? 1024 : 1000)})`;
+    }
     const text = cropText(
         `root: ${
             this.displaySize(
-                this.totalSize, unit, unit === 'B' ? 1024 : 1000)}`,
+                this.totalSize.size,
+                unit,
+                unit === 'B' ? 1024 : 1000)}${breakdown}`,
         this.labelCharWidth,
         width - 2);
     ctx.fillStyle = 'black';
@@ -189,7 +217,7 @@ export class Flamegraph {
           isClicked && value.depth < this.clickedCallsite!.depth;
 
       const parent = value.parentId;
-      const parentSize = parent === -1 ? this.totalSize : parentNode.size;
+      const parentSize = parent === -1 ? this.totalSize.size : parentNode.size;
       // Calculate node's width based on its proportion in parent.
       const width =
           (isFullWidth ? 1 : value.totalSize / parentSize) * parentNode.width;
@@ -285,7 +313,7 @@ export class Flamegraph {
 
       if (this.nodeRendering.totalSize !== undefined) {
         const percentage =
-            this.hoveredCallsite.totalSize / this.totalSize * 100;
+            this.hoveredCallsite.totalSize / this.totalSize.size * 100;
         const totalSizeText = `${this.nodeRendering.totalSize}: ${
             this.displaySize(
                 this.hoveredCallsite.totalSize,
@@ -295,13 +323,69 @@ export class Flamegraph {
             textWidth, this.addToTooltip(totalSizeText, width, ctx, lines));
       }
 
+      if (this.nodeRendering.totalJavaSize !== undefined &&
+          this.hoveredCallsite.totalJNISize > 0) {
+        const percentage = (this.hoveredCallsite.totalSize -
+                            this.hoveredCallsite.totalJNISize) /
+            this.totalSize.size * 100;
+        const totalSizeText = `${this.nodeRendering.totalJavaSize}: ${
+            this.displaySize(
+                (this.hoveredCallsite.totalSize -
+                 this.hoveredCallsite.totalJNISize),
+                unit,
+                unit === 'B' ? 1024 : 1000)} (${percentage.toFixed(2)}%)`;
+        textWidth = Math.max(
+            textWidth, this.addToTooltip(totalSizeText, width, ctx, lines));
+      }
+
+      if (this.nodeRendering.totalJNISize !== undefined &&
+          this.hoveredCallsite.totalJNISize > 0) {
+        const percentage =
+            this.hoveredCallsite.totalJNISize / this.totalSize.size * 100;
+        const totalSizeText = `${this.nodeRendering.totalJNISize}: ${
+            this.displaySize(
+                this.hoveredCallsite.totalJNISize,
+                unit,
+                unit === 'B' ? 1024 : 1000)} (${percentage.toFixed(2)}%)`;
+        textWidth = Math.max(
+            textWidth, this.addToTooltip(totalSizeText, width, ctx, lines));
+      }
+
       if (this.nodeRendering.selfSize !== undefined &&
           this.hoveredCallsite.selfSize > 0) {
         const selfPercentage =
-            this.hoveredCallsite.selfSize / this.totalSize * 100;
+            this.hoveredCallsite.selfSize / this.totalSize.size * 100;
         const selfSizeText = `${this.nodeRendering.selfSize}: ${
             this.displaySize(
                 this.hoveredCallsite.selfSize,
+                unit,
+                unit === 'B' ? 1024 : 1000)} (${selfPercentage.toFixed(2)}%)`;
+        textWidth = Math.max(
+            textWidth, this.addToTooltip(selfSizeText, width, ctx, lines));
+      }
+
+      if (this.nodeRendering.selfJavaSize !== undefined &&
+          this.hoveredCallsite.selfJNISize > 0) {
+        const selfPercentage =
+            (this.hoveredCallsite.selfSize - this.hoveredCallsite.selfJNISize) /
+            this.totalSize.size * 100;
+        const selfSizeText = `${this.nodeRendering.selfJavaSize}: ${
+            this.displaySize(
+                (this.hoveredCallsite.selfSize -
+                 this.hoveredCallsite.selfJNISize),
+                unit,
+                unit === 'B' ? 1024 : 1000)} (${selfPercentage.toFixed(2)}%)`;
+        textWidth = Math.max(
+            textWidth, this.addToTooltip(selfSizeText, width, ctx, lines));
+      }
+
+      if (this.nodeRendering.selfJNISize !== undefined &&
+          this.hoveredCallsite.selfJNISize > 0) {
+        const selfPercentage =
+            this.hoveredCallsite.selfJNISize / this.totalSize.size * 100;
+        const selfSizeText = `${this.nodeRendering.selfJNISize}: ${
+            this.displaySize(
+                this.hoveredCallsite.selfJNISize,
                 unit,
                 unit === 'B' ? 1024 : 1000)} (${selfPercentage.toFixed(2)}%)`;
         textWidth = Math.max(
