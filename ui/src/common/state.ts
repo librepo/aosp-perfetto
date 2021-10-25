@@ -100,6 +100,8 @@ export interface CallsiteInfo {
   name?: string;
   totalSize: number;
   selfSize: number;
+  totalJNISize: number; // Already included in totalSize
+  selfJNISize: number; // Already included in selfSize
   mapping: string;
   merged: boolean;
   highlighted: boolean;
