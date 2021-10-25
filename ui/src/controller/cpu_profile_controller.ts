@@ -163,6 +163,8 @@ export class CpuProfileController extends Controller<'main'> {
         parentId: 0,
         name: it.name,
         selfSize: 0,
+        selfJNISize: 0,
+        totalJNISize: 0,
         mapping: it.mapping,
         merged: false,
         highlighted: false
