@@ -24,6 +24,8 @@ test('zeroCallsitesMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -35,6 +37,8 @@ test('zeroCallsitesMerged', () => {
       depth: 0,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -46,6 +50,8 @@ test('zeroCallsitesMerged', () => {
       depth: 1,
       totalSize: 4,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -57,6 +63,8 @@ test('zeroCallsitesMerged', () => {
       depth: 1,
       totalSize: 4,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -78,6 +86,8 @@ test('zeroCallsitesMerged2', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -89,6 +99,8 @@ test('zeroCallsitesMerged2', () => {
       depth: 0,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -100,6 +112,8 @@ test('zeroCallsitesMerged2', () => {
       depth: 1,
       totalSize: 6,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -111,6 +125,8 @@ test('zeroCallsitesMerged2', () => {
       depth: 1,
       totalSize: 4,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -122,6 +138,8 @@ test('zeroCallsitesMerged2', () => {
       depth: 1,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -143,6 +161,8 @@ test('twoCallsitesMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -154,6 +174,8 @@ test('twoCallsitesMerged', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -165,6 +187,8 @@ test('twoCallsitesMerged', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -181,6 +205,8 @@ test('twoCallsitesMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -192,6 +218,8 @@ test('twoCallsitesMerged', () => {
       depth: 1,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -208,6 +236,8 @@ test('manyCallsitesMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -219,6 +249,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -230,6 +262,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 3,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -241,6 +275,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -252,6 +288,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -263,6 +301,8 @@ test('manyCallsitesMerged', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -274,6 +314,8 @@ test('manyCallsitesMerged', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -285,6 +327,8 @@ test('manyCallsitesMerged', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -299,6 +343,8 @@ test('manyCallsitesMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -310,6 +356,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -321,6 +369,8 @@ test('manyCallsitesMerged', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -332,6 +382,8 @@ test('manyCallsitesMerged', () => {
       depth: 2,
       totalSize: 3,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -355,6 +407,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 0,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -366,6 +420,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 0,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -377,6 +433,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 3,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -388,6 +446,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -399,6 +459,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -410,6 +472,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -421,6 +485,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -432,6 +498,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -446,6 +514,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 0,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -457,6 +527,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 0,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -468,6 +540,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -479,6 +553,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 1,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -490,6 +566,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -501,6 +579,8 @@ test('manyCallsitesMergedWithoutChildren', () => {
       depth: 2,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -525,6 +605,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 0,
       totalSize: 20,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -536,6 +618,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -547,6 +631,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 1,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -558,6 +644,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -569,6 +657,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 3,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -583,6 +673,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 0,
       totalSize: 20,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -594,6 +686,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -605,6 +699,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 4,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -616,6 +712,8 @@ test('smallCallsitesNotNextToEachOtherInArray', () => {
       depth: 1,
       totalSize: 8,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -640,6 +738,8 @@ test('smallCallsitesNotMerged', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -651,6 +751,8 @@ test('smallCallsitesNotMerged', () => {
       depth: 1,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -662,6 +764,8 @@ test('smallCallsitesNotMerged', () => {
       depth: 1,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -682,6 +786,8 @@ test('mergingRootCallsites', () => {
       depth: 0,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -693,6 +799,8 @@ test('mergingRootCallsites', () => {
       depth: 0,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -709,6 +817,57 @@ test('mergingRootCallsites', () => {
       depth: 0,
       totalSize: 12,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
+      mapping: 'x',
+      merged: true,
+      highlighted: false
+    },
+  ]);
+});
+
+test('mergingJNISize', () => {
+  const callsites: CallsiteInfo[] = [
+    {
+      id: 1,
+      parentId: -1,
+      name: 'A',
+      depth: 0,
+      totalSize: 10,
+      selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 4,
+      mapping: 'x',
+      merged: false,
+      highlighted: false
+    },
+    {
+      id: 2,
+      parentId: -1,
+      name: 'B',
+      depth: 0,
+      totalSize: 2,
+      selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 1,
+      mapping: 'x',
+      merged: false,
+      highlighted: false
+    },
+  ];
+
+  const mergedCallsites = mergeCallsites(callsites, 20);
+
+  expect(mergedCallsites).toEqual([
+    {
+      id: 1,
+      parentId: -1,
+      name: '[merged]',
+      depth: 0,
+      totalSize: 12,
+      selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 5,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -725,6 +884,8 @@ test('largerFlamegraph', () => {
       depth: 0,
       totalSize: 60,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -736,6 +897,8 @@ test('largerFlamegraph', () => {
       depth: 0,
       totalSize: 40,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -747,6 +910,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 25,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -758,6 +923,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 15,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -769,6 +936,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -780,6 +949,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -791,6 +962,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 30,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -802,6 +975,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -813,6 +988,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 20,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -824,6 +1001,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -835,6 +1014,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 3,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -846,6 +1027,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -857,6 +1040,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -868,6 +1053,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -879,6 +1066,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -890,6 +1079,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -901,6 +1092,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -912,6 +1105,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 5,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -923,6 +1118,8 @@ test('largerFlamegraph', () => {
       depth: 3,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -934,6 +1131,8 @@ test('largerFlamegraph', () => {
       depth: 3,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -948,6 +1147,8 @@ test('largerFlamegraph', () => {
       depth: 0,
       totalSize: 60,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -959,6 +1160,8 @@ test('largerFlamegraph', () => {
       depth: 0,
       totalSize: 40,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -970,6 +1173,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 25,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -981,6 +1186,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 35,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -992,6 +1199,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 30,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -1003,6 +1212,8 @@ test('largerFlamegraph', () => {
       depth: 1,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -1014,6 +1225,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 20,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -1025,6 +1238,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 25,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -1036,6 +1251,8 @@ test('largerFlamegraph', () => {
       depth: 2,
       totalSize: 25,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: true,
       highlighted: false
@@ -1047,6 +1264,8 @@ test('largerFlamegraph', () => {
       depth: 3,
       totalSize: 10,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
@@ -1058,6 +1277,8 @@ test('largerFlamegraph', () => {
       depth: 3,
       totalSize: 2,
       selfSize: 0,
+      selfJNISize: 0,
+      totalJNISize: 0,
       mapping: 'x',
       merged: false,
       highlighted: false
