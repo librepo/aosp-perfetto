@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2e6e2a_cf5bde95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-25T09:12:45Z",
+      "side": 1,
+      "message": "This entire description seems wrong now.\n\nI\u0027d make this something like:\n\n```\nbazel: allow overriding filegroup and genrule\n\nAdds support for overriding more rules in internal google builds.\nThis is to propagate non_prod rules internally to all sub-targets\nthat come from AOSP.\n\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 66
+      },
+      "revId": "98973811be26844a4bf76cae1f9dfa3041e715d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce99633_a9f2e4e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-25T09:12:45Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "98973811be26844a4bf76cae1f9dfa3041e715d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
