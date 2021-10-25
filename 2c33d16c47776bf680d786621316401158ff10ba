@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d935917_0c8a62f7",
+        "filename": "src/trace_processor/importers/common/flow_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-25T13:26:58Z",
+      "side": 1,
+      "message": "I don\u0027t think anyone would be opposed if you are offering a patch 😄",
+      "parentUuid": "c17b9240_62032408",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c181a67_f1e629fb",
         "filename": "src/trace_processor/importers/common/flow_tracker.cc",
         "patchSetId": 1
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "(also note that TrackId versions call into SliceId versions, so overall it\u0027s still the single place)",
       "parentUuid": "a8a4b61b_5c13c077",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8871f0_f3adbc91",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-25T13:26:58Z",
+      "side": 1,
+      "message": "Yeah I did notice the call in which is good, I\u0027m less sure about the argument about slice_id being more correct, slice_id is very much an internal thing, and we want to just \"tie\" two things together. Currently they are always slices, but why not sched slices (which have tracks)? \n\nIts really the idea that we want to tie two things together by ID.\n\nRight but can\u0027t we just call this before calling End()? And then we\u0027ll get the slice_id from the open slice stack?",
+      "parentUuid": "23861b99_5ac96980",
       "revId": "2c33d16c47776bf680d786621316401158ff10ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
