@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244845c5_1e210c67",
+        "filename": "test/cts/heapprofd_java_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-25T09:19:16Z",
+      "side": 1,
+      "message": "Instead of doing this here can you just update the kDefaultTestTimeoutMs in tesT_helper.h and update the comment, saying that in a low-end mediatek device this takes more than 10s?\n\nIf this fails here, I expect it to hit timeouts even elsewhere.",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "21344f8d0854cb9b8c2ec5c61f442ab203fd79e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
