@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d4ec29_4aaa9445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-25T08:51:48Z",
+      "side": 1,
+      "message": "Octavian, since Hector is on vacation for a while, would you be able to take a look at CL for any TypeScript/code architecture concerns?",
+      "revId": "e2bb351f03c05a5d49b99175baf21497c8bdcea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
