@@ -681,9 +681,10 @@ export class RecordController extends Controller<'main'> implements Consumer {
     this.consumerPort.enableTracing({traceConfig});
   }
 
-  stopRecordTrace() {
+  async stopRecordTrace() {
     if (this.bufferUpdateInterval) clearInterval(this.bufferUpdateInterval);
     this.consumerPort.disableTracing({});
+    await this.adb.disconnect();
   }
 
   scheduleBufferUpdateRequests() {
