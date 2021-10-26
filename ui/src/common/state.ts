@@ -71,7 +71,8 @@ export const MAX_TIME = 180;
 // 9: Add a field to track last loaded recording profile name
 // 10: Change last loaded profile tracking type to accommodate auto-save.
 // "[...]HeapProfileFlamegraph[...]" -> "[...]Flamegraph[...]".
-export const STATE_VERSION = 10;
+// 11: FlamegraphState changed to support area selection.
+export const STATE_VERSION = 11;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -242,9 +243,9 @@ export interface PerfSamplesSelection {
 
 export interface FlamegraphState {
   kind: 'FLAMEGRAPH_STATE';
-  id: number;
-  upid: number;
-  ts: number;
+  upids: number[];
+  startNs: number;
+  endNs: number;
   type: string;
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
