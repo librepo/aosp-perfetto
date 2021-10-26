@@ -17,6 +17,7 @@
 #include "src/perfetto_cmd/perfetto_cmd.h"
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/scoped_file.h"
 
 #include <fcntl.h>
 #include <stdio.h>
@@ -46,6 +47,7 @@
 #include "perfetto/ext/base/ctrl_c_handler.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/getopt.h"
+#include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/thread_utils.h"
 #include "perfetto/ext/base/utils.h"
@@ -64,6 +66,7 @@
 #include "src/perfetto_cmd/packet_writer.h"
 #include "src/perfetto_cmd/pbtxt_to_pb.h"
 #include "src/perfetto_cmd/trigger_producer.h"
+#include "src/perfetto_cmd/unit_parser.h"
 
 #include "protos/perfetto/common/tracing_service_state.gen.h"
 
@@ -182,7 +185,13 @@ Usage: %s
   --background     -d      : Exits immediately and continues in the background.
                              Prints the PID of the bg process. The printed PID
                              can used to gracefully terminate the tracing
-                             session by ussuing a `kill -TERM $PRINTED_PID`.
+                             session by issuing a `kill -TERM $PRINTED_PID`.
+  --wait-for-all-ds=TIME   : (Only valid with --background) Waits for an
+                             acknowledgement from all the data sources that
+                             recording has started (up to TIME[ms,s,m,h]) before
+                             exiting from the parent process. Exit code from
+                             parent is zero if the acknowledgement is received
+                             within TIME, non-zero otherwise.
   --config         -c      : /path/to/trace/config/file or - for stdin
   --out            -o      : /path/to/out/trace/file or - for stdout
   --txt                    : Parse config as pbtxt. Not for production use.
@@ -250,12 +259,14 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     OPT_QUERY,
     OPT_QUERY_RAW,
     OPT_VERSION,
+    OPT_WAIT_FOR_ALL_DS,
   };
   static const option long_options[] = {
       {"help", no_argument, nullptr, 'h'},
       {"config", required_argument, nullptr, 'c'},
       {"out", required_argument, nullptr, 'o'},
       {"background", no_argument, nullptr, 'd'},
+      {"wait-for-all-ds", required_argument, nullptr, OPT_WAIT_FOR_ALL_DS},
       {"time", required_argument, nullptr, 't'},
       {"buffer", required_argument, nullptr, 'b'},
       {"size", required_argument, nullptr, 's'},
@@ -333,6 +344,16 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
       background_ = true;
       continue;
     }
+
+    if (option == OPT_WAIT_FOR_ALL_DS) {
+      wait_for_all_data_sources_ms_ = ConvertTimeToMs(std::string(optarg));
+      if (!wait_for_all_data_sources_ms_) {
+        PERFETTO_ELOG("--wait-for-all-ds %s cannot be parsed", optarg);
+        return 1;
+      }
+      continue;
+    }
+
     if (option == 't') {
       has_config_options = true;
       config_options.time = std::string(optarg);
@@ -488,9 +509,14 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     return 1;
   }
 
-  if (bugreport_ &&
-      (is_attach() || is_detach() || query_service_ || has_config_options)) {
+  if (bugreport_ && (is_attach() || is_detach() || query_service_ ||
+                     has_config_options || wait_for_all_data_sources_ms_)) {
     PERFETTO_ELOG("--save-for-bugreport cannot take any other argument");
+    return 1;
+  }
+
+  if (wait_for_all_data_sources_ms_ && !background_) {
+    PERFETTO_ELOG("--wait-for-all-ds requires --background");
     return 1;
   }
 
@@ -691,10 +717,102 @@ base::Optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
   }
 
   if (background_) {
-    base::Daemonize();
+    if (wait_for_all_data_sources_ms_) {
+      background_condition_channel_ =
+          base::Pipe::Create(base::Pipe::kRdNonBlock);
+    }
+
+    base::Daemonize([this] {
+      background_condition_channel_.wr.reset();
+
+      if (wait_for_all_data_sources_ms_) {
+        return WaitForBackgroundReport();
+      }
+
+      return 0;
+    });
+    background_condition_channel_.rd.reset();
   }
 
   return base::nullopt;  // Continues in ConnectToServiceAndRun() below.
+}
+
+void PerfettoCmd::SignalBackgroundOk() {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  if (!background_condition_channel_.wr) {
+    return;
+  }
+  char header[1] = {0};
+  PERFETTO_EINTR(
+      write(background_condition_channel_.wr.get(), header, sizeof header));
+  background_condition_channel_.wr.reset();
+#endif  //! PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+}
+
+void PerfettoCmd::SignalBackgroundError(base::StringView error) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  if (!background_condition_channel_.wr) {
+    return;
+  }
+  char header[1] = {1};
+  PERFETTO_EINTR(
+      write(background_condition_channel_.wr.get(), header, sizeof header));
+  PERFETTO_EINTR(write(background_condition_channel_.wr.get(), error.data(),
+                       std::min(error.size(), static_cast<size_t>(1024))));
+  background_condition_channel_.wr.reset();
+#endif  //! PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+}
+
+int PerfettoCmd::WaitForBackgroundReport() {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  if (!wait_for_all_data_sources_ms_) {
+    return 0;
+  }
+  base::ScopedPlatformHandle fd = std::move(background_condition_channel_.rd);
+  if (!fd) {
+    return 0;
+  }
+
+  char buf[1024];
+  size_t size_read = 0;
+  pollfd pollfds[1] = {{fd.get(), POLLIN, 0}};
+
+  for (;;) {
+    int ret =
+        PERFETTO_EINTR(poll(pollfds, sizeof(pollfds) / sizeof(pollfds[0]),
+                            static_cast<int>(*wait_for_all_data_sources_ms_)));
+    if (ret < 0) {
+      fprintf(stderr, "Poll error\n");
+      return 3;
+    }
+    if (ret == 0) {
+      fprintf(stderr, "Timeout waiting for all data sources to start\n");
+      return 2;
+    }
+    ssize_t read_ret = PERFETTO_EINTR(
+        read(fd.get(), buf + size_read, sizeof buf - 1 - size_read));
+    if (read_ret < 0) {
+      fprintf(stderr, "Error while waiting for data sources to start\n");
+      return 3;
+    }
+    if (read_ret == 0) {
+      break;
+    }
+    size_read += static_cast<size_t>(read_ret);
+  }
+
+  if (size_read == 0) {
+    fprintf(stderr, "Child process didn't report anything\n");
+  }
+
+  if (buf[0] != 0) {
+    buf[size_read] = '\0';
+    fprintf(stderr, "Error in child process: %s\n", &buf[1]);
+    return 1;
+  }
+#endif  //! PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+
+  return 0;
 }
 
 int PerfettoCmd::ConnectToServiceAndRun() {
@@ -716,10 +834,12 @@ int PerfettoCmd::ConnectToServiceAndRun() {
     task_runner_.Run();
     if (finished_with_success) {
       LogUploadEvent(PerfettoStatsdAtom::kTriggerSuccess);
+      SignalBackgroundOk();
     } else {
       LogUploadEvent(PerfettoStatsdAtom::kTriggerFailure);
       LogTriggerEvents(PerfettoTriggerAtom::kCmdTriggerFail,
                        triggers_to_activate_);
+      SignalBackgroundError("Failed to active triggers");
     }
     return finished_with_success ? 0 : 1;
   }  // if (triggers_to_activate_)
@@ -728,6 +848,7 @@ int PerfettoCmd::ConnectToServiceAndRun() {
     consumer_endpoint_ =
         ConsumerIPCClient::Connect(GetConsumerSocket(), this, &task_runner_);
     task_runner_.Run();
+    SignalBackgroundError("Service disconnected");
     return 1;  // We can legitimately get here if the service disconnects.
   }            // if (query_service || bugreport_)
 
@@ -765,6 +886,7 @@ int PerfettoCmd::ConnectToServiceAndRun() {
     // TODO(lalitm): remove this once we're ready on server side.
     LogUploadEvent(PerfettoStatsdAtom::kHitGuardrails);
     LogUploadEvent(err_atom.value());
+    SignalBackgroundError("Rate limiter error");
     return 1;
   }
 
@@ -785,13 +907,23 @@ int PerfettoCmd::ConnectToServiceAndRun() {
   SetupCtrlCSignalHandler();
   task_runner_.Run();
 
-  return limiter_->OnTraceDone(args, update_guardrail_state_, bytes_written_)
-             ? 0
-             : 1;
+  bool trace_done =
+      limiter_->OnTraceDone(args, update_guardrail_state_, bytes_written_);
+  if (!trace_done) {
+    SignalBackgroundError("OnTraceDone failure");
+    return 1;
+  }
+  return 0;
 }
 
 void PerfettoCmd::OnConnect() {
   LogUploadEvent(PerfettoStatsdAtom::kOnConnect);
+
+  if (wait_for_all_data_sources_ms_) {
+    consumer_endpoint_->ObserveEvents(
+        perfetto::ObservableEvents::TYPE_ALL_DATA_SOURCES_STARTED);
+  }
+
   if (query_service_) {
     consumer_endpoint_->QueryServiceState(
         [this](bool success, const TracingServiceState& svc_state) {
@@ -1073,7 +1205,11 @@ void PerfettoCmd::PrintServiceState(bool success,
 }
 
 void PerfettoCmd::OnObservableEvents(
-    const ObservableEvents& /*observable_events*/) {}
+    const ObservableEvents& observable_events) {
+  if (observable_events.all_data_sources_started()) {
+    SignalBackgroundOk();
+  }
+}
 
 void PerfettoCmd::LogUploadEvent(PerfettoStatsdAtom atom) {
   if (!statsd_logging_)

@@ -26,7 +26,9 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/event_fd.h"
 #include "perfetto/ext/base/optional.h"
+#include "perfetto/ext/base/pipe.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/tracing/core/consumer.h"
 #include "perfetto/ext/tracing/ipc/consumer_ipc_client.h"
@@ -86,6 +88,22 @@ class PerfettoCmd : public Consumer {
   // within OnTraceDataTimeoutMs of when we expected to.
   void CheckTraceDataTimeout();
 
+  // Used to implement the --background --wait-for-all-ds flag.
+  //
+  // Wait for the child process to signal (success or an error) or for a
+  // timeout.
+  int WaitForBackgroundReport();
+
+  // Used to implement the --background --wait-for-all-ds flag.
+  //
+  // Signal the parent process (if there is one) that it can exit (successfully
+  // or with an error message).
+  //
+  // Only the first time these functions are called in significant. Further
+  // calls will have no effect.
+  void SignalBackgroundOk();
+  void SignalBackgroundError(base::StringView error);
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   static base::ScopedFile CreateUnlinkedTmpFile();
   void SaveTraceIntoDropboxAndIncidentOrCrash();
@@ -106,6 +124,7 @@ class PerfettoCmd : public Consumer {
   std::vector<std::string> triggers_to_activate_;
   std::string trace_out_path_;
   base::EventFd ctrl_c_evt_;
+  base::Pipe background_condition_channel_;
   bool save_to_incidentd_ = false;
   bool statsd_logging_ = false;
   bool update_guardrail_state_ = false;
@@ -118,6 +137,7 @@ class PerfettoCmd : public Consumer {
   bool query_service_output_raw_ = false;
   bool bugreport_ = false;
   bool background_ = false;
+  base::Optional<uint64_t> wait_for_all_data_sources_ms_;
   bool ignore_guardrails_ = false;
   bool upload_flag_ = false;
   std::string uuid_;
