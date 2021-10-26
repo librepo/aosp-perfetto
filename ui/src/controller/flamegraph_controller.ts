@@ -388,30 +388,19 @@ export class FlamegraphController extends Controller<'main'> {
       focusRegexConditional = `${linkingWord} focus_str = '${focusRegex}'`;
     }
 
-    /*
-     * TODO(octaviant) this branching should be eliminated for simplicity.
-     */
-    if (type === 'perf') {
-      let upidConditional = `upid = ${upids[0]}`;
-      if (upids.length > 1) {
-        upidConditional =
-            `upid_group = '${FlamegraphController.serializeUpidGroup(upids)}'`;
-      }
-      return this.cache.getTableName(
-          `select id, name, map_name, parent_id, depth, cumulative_size,
-          cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count, source_file, line_number
-          from experimental_flamegraph
-          where profile_type = '${type}' and ${startNs} <= ts and ts <= ${
-              endNs} and ${upidConditional}
-          ${focusRegexConditional}`);
+    let upidConditional = `upid = ${upids[0]}`;
+    if (type === 'perf' && upids.length > 1) {
+      upidConditional =
+          `upid_group = '${FlamegraphController.serializeUpidGroup(upids)}'`;
     }
     return this.cache.getTableName(
         `select id, name, map_name, parent_id, depth, cumulative_size,
-          cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
-          size, alloc_size, count, alloc_count, source_file, line_number
-          from experimental_flamegraph(${endNs}, ${upids[0]}, '${type}') ${
-            focusRegexConditional}`);
+        cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
+        size, alloc_size, count, alloc_count, source_file, line_number
+        from experimental_flamegraph
+        where profile_type = '${type}' and ${startNs} <= ts and ts <= ${
+            endNs} and ${upidConditional}
+        ${focusRegexConditional}`);
   }
 
   getMinSizeDisplayed(flamegraphData: CallsiteInfo[], rootSize?: number):
