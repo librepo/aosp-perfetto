@@ -81,6 +81,10 @@ export class AdbOverWebUsb implements Adb {
     protocolCode: 1    // Adb protocol
   };
 
+  isConnected() {
+    return this.state !== AdbState.DISCONNECTED;
+  }
+
   async findDevice() {
     if (!('usb' in navigator)) {
       throw new Error('WebUSB not supported by the browser (requires HTTPS)');
@@ -141,6 +145,9 @@ export class AdbOverWebUsb implements Adb {
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
+
+    await this.dev.releaseInterface(
+        this.findInterfaceAndEndpoint().usbInterfaceNumber);
     this.dev = undefined;
   }
 
