@@ -16,6 +16,75 @@
       "message": "Please take a look.",
       "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe27569_f5641d0e",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:34:57Z",
+      "side": 1,
+      "message": "this seems to be just polluting logs with no good value. Remove.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 38
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61eaa1d_140b3fd7",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:34:57Z",
+      "side": 1,
+      "message": "repeting this search seems error-pront.\nCan we cache the usbInterfaceNumber in a field when we connect?",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04e3daf_952d89fe",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:34:57Z",
+      "side": 1,
+      "message": "Hmm I am bit confused here.\nYou make this async, and (rightly) await the disconnect().\n\nBut then the only caller of this stopRecordTrace() (this file on line 674) does still not await this. \n\nHow does this make a difference? You are still letting the promise die.",
+      "range": {
+        "startLine": 684,
+        "startChar": 2,
+        "endLine": 684,
+        "endChar": 7
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
