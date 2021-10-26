@@ -16,6 +16,7 @@ import {extractDurationFromTraceConfig} from '../base/trace_config_utils';
 import {extractTraceConfig} from '../base/trace_config_utils';
 import {isAdbTarget} from '../common/state';
 
+import {AdbState} from './adb';
 import {Adb} from './adb_interfaces';
 import {ReadBuffersResponse} from './consumer_port_types';
 import {globals} from './globals';
@@ -90,7 +91,7 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
   }
 
   private deviceDisconnected() {
-    return !this.device || !this.device.opened;
+    return !this.device || !this.device.opened || !this.adb.isConnected();
   }
 
   setDurationStatus(enableTracingProto: Uint8Array) {

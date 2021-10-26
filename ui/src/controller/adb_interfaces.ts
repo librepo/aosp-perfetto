@@ -22,6 +22,8 @@ export interface Adb {
   shellOutputAsString(cmd: string): Promise<string>;
   // Opens a connection to a UNIX socket.
   socket(path: string): Promise<AdbStream>;
+  // Checks connection status
+  isConnected(): boolean;
 }
 
 export interface AdbStream {
@@ -54,6 +56,10 @@ export class MockAdb implements Adb {
 
   socket(_: string): Promise<AdbStream> {
     return Promise.resolve(new MockAdbStream());
+  }
+
+  isConnected(): boolean {
+    return false;
   }
 }
 

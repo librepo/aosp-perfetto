@@ -81,6 +81,10 @@ export class AdbOverWebUsb implements Adb {
     protocolCode: 1    // Adb protocol
   };
 
+  isConnected() {
+    return this.state !== AdbState.DISCONNECTED;
+  }
+
   async findDevice() {
     if (!('usb' in navigator)) {
       throw new Error('WebUSB not supported by the browser (requires HTTPS)');
@@ -97,6 +101,9 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async connect(device: USBDevice): Promise<void> {
+    // const disc = () => this.disconnect();
+    // setTimeout(function () {disc();}, 20000);
+
     // If we are already connected, we are also already authenticated, so we can
     // skip doing the authentication again.
     if (this.state === AdbState.CONNECTED) {
@@ -124,6 +131,7 @@ export class AdbOverWebUsb implements Adb {
     console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
 
     await this.dev.selectConfiguration(configValue);
+    await this.dev.reset();
     await this.dev.claimInterface(usbInterfaceNumber);
 
     await this.startAuthentication();
@@ -135,12 +143,20 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async disconnect(): Promise<void> {
+    if (this.state === AdbState.DISCONNECTED) {
+      console.log('Already disconnected!');
+      return;
+    }
+    console.log('Will Disconnect');
     this.state = AdbState.DISCONNECTED;
 
     if (!this.dev) return;
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
+    const {usbInterfaceNumber} = this.findInterfaceAndEndpoint();
+
+    await this.dev.releaseInterface(usbInterfaceNumber);
     this.dev = undefined;
   }
 
