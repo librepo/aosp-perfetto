@@ -22,6 +22,7 @@ export interface JsonObject {
 
 class ObjectValidator {
   raw: JsonObject;
+  invalidKeys: string[] = [];
 
   constructor(raw: JsonObject) {
     this.raw = raw;
@@ -33,9 +34,11 @@ class ObjectValidator {
     }
 
     const val = this.raw[key];
+    delete this.raw[key];
     if (typeof val === 'number') {
       return val;
     } else {
+      this.invalidKeys.push(key);
       return def;
     }
   }
@@ -46,9 +49,11 @@ class ObjectValidator {
     }
 
     const val = this.raw[key];
+    delete this.raw[key];
     if (typeof val === 'string') {
       return val;
     } else {
+      this.invalidKeys.push(key);
       return def;
     }
   }
@@ -59,14 +64,17 @@ class ObjectValidator {
     }
 
     const val = this.raw[key];
+    delete this.raw[key];
     if (Array.isArray(val)) {
       for (let i = 0; i < val.length; i++) {
         if (typeof val[i] !== 'string') {
+          this.invalidKeys.push(key);
           return def;
         }
       }
       return val as string[];
     } else {
+      this.invalidKeys.push(key);
       return def;
     }
   }
@@ -77,9 +85,11 @@ class ObjectValidator {
     }
 
     const val = this.raw[key];
+    delete this.raw[key];
     if (typeof val === 'boolean') {
       return val;
     } else {
+      this.invalidKeys.push(key);
       return def;
     }
   }
@@ -90,7 +100,9 @@ class ObjectValidator {
     }
 
     const mode = this.raw[key];
+    delete this.raw[key];
     if (typeof mode !== 'string') {
+      this.invalidKeys.push(key);
       return def;
     }
 
@@ -101,15 +113,22 @@ class ObjectValidator {
     } else if (mode === 'LONG_TRACE') {
       return mode;
     } else {
+      this.invalidKeys.push(key);
       return def;
     }
   }
 }
 
-export function validateRecordConfig(config: JsonObject): RecordConfig {
+export interface ValidationResult {
+  validConfig: RecordConfig;
+  invalidKeys: string[];
+  extraKeys: string[];
+}
+
+export function validateRecordConfig(config: JsonObject): ValidationResult {
   const v = new ObjectValidator(config);
 
-  return {
+  const validConfig: RecordConfig = {
     mode: v.recordMode('mode', 'STOP_WHEN_FULL'),
     durationMs: v.number('durationMs', 10000.0),
     maxFileSizeMb: v.number('maxFileSizeMb', 100),
@@ -184,8 +203,14 @@ export function validateRecordConfig(config: JsonObject): RecordConfig {
         v.stringArray('chromeHighOverheadCategoriesSelected'),
     symbolizeKsyms: v.boolean('symbolizeKsyms'),
   };
+
+  return {
+    validConfig,
+    invalidKeys: v.invalidKeys,
+    extraKeys: Object.keys(config)
+  };
 }
 
 export function createEmptyRecordConfig(): RecordConfig {
-  return validateRecordConfig({});
+  return validateRecordConfig({}).validConfig;
 }

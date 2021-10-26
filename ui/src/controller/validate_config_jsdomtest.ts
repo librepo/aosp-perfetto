@@ -12,20 +12,37 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {RecordConfig} from '../common/state';
-import {validateRecordConfig} from './validate_config';
+import {
+  createEmptyRecordConfig,
+  validateRecordConfig,
+  ValidationResult
+} from './validate_config';
 
 test('validateRecordConfig does not keep invalid keys', () => {
   const key = 'Invalid key';
-  const config: RecordConfig =
+  const config: ValidationResult =
       validateRecordConfig({[key]: 'Some random value'});
 
-  expect((config as object).hasOwnProperty(key)).toEqual(false);
+  expect((config.validConfig as object).hasOwnProperty(key)).toEqual(false);
+
+  // Information about an extra key is available in validation result.
+  expect(config.extraKeys.includes(key)).toEqual(true);
 });
 
 test('validateRecordConfig keeps provided values', () => {
   const value = 31337;
-  const config: RecordConfig = validateRecordConfig({'durationMs': value});
+  const config: ValidationResult = validateRecordConfig({'durationMs': value});
 
-  expect(config.durationMs).toEqual(value);
+  expect(config.validConfig.durationMs).toEqual(value);
 });
+
+test(
+    'validateRecordConfig tracks invalid keys while using default values',
+    () => {
+      const config: ValidationResult = validateRecordConfig(
+          {'durationMs': 'a string, this should not be a string'});
+      const defaultConfig = createEmptyRecordConfig();
+
+      expect(config.validConfig.durationMs).toEqual(defaultConfig.durationMs);
+      expect(config.invalidKeys.includes('durationMs')).toEqual(true);
+    });

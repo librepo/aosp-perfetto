@@ -29,7 +29,8 @@ class NamedRecordConfig {
 
   constructor(title: string, config: RecordConfig, key: string) {
     this.title = title;
-    this.config = validateRecordConfig(config as unknown as JsonObject);
+    this.config =
+        validateRecordConfig(config as unknown as JsonObject).validConfig;
     this.key = key;
   }
 
@@ -164,7 +165,7 @@ export class AutosaveConfigStore {
     }
     const parsed = JSON.parse(savedItem);
     if (parsed !== null && typeof parsed === 'object') {
-      this.config = validateRecordConfig(parsed as JsonObject);
+      this.config = validateRecordConfig(parsed as JsonObject).validConfig;
       this.hasSavedConfig = true;
     }
   }
