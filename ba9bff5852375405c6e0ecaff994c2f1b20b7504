@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fc3996_18e44540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:29:49Z",
+      "side": 1,
+      "message": "Thanks. I like the visual effect but I think we can reduce quite some complexity.",
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e4b438_70bcccfe",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:29:49Z",
+      "side": 1,
+      "message": "imho there is no need to use a mixing here. This will double the amount of css generated in the .css, for no good reason.\n\nIMHO this is achievable by doing:\n\n1. Keep .probe as it was\n2. Add an extra \u0026.compact to override padding, something like:\n\nhttps://jsfiddle.net/p4evjsgq/",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b445d8f_efed1639",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:29:49Z",
+      "side": 1,
+      "message": "just add a \n  compact: boolean|undefined;\nto Probe? Seems a bit overkill to add a new class.",
+      "range": {
+        "startLine": 655,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 20
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c5e392_c42e5411",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T15:29:49Z",
+      "side": 1,
+      "message": "seems quite some duplication for little reason.\nJust add a compact attribute and use that to inject the extra class in .probe, so the m() becomes \".probe .compact\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
