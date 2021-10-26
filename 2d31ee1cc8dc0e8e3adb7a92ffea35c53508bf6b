@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a2a733_22d7c37e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-26T11:28:19Z",
+      "side": 1,
+      "message": "LGTM as a change but I don\u0027t have any opinion. fmayer: if you disagree, shout now.",
+      "revId": "2d31ee1cc8dc0e8e3adb7a92ffea35c53508bf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
