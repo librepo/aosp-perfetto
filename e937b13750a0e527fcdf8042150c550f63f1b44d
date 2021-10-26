@@ -16,6 +16,24 @@
       "message": "Nit: spacing before and after \u0027|\u0027 seems to be the convention.",
       "revId": "e937b13750a0e527fcdf8042150c550f63f1b44d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58292cf6_c1c4c826",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-26T06:49:55Z",
+      "side": 1,
+      "message": "Tried that, `git cl format --js` gets rid of it so I\u0027m going to leave it as it is.",
+      "parentUuid": "2fb0ce33_9539225a",
+      "revId": "e937b13750a0e527fcdf8042150c550f63f1b44d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
