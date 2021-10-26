@@ -152,6 +152,8 @@ export class AdbConsumerPort extends AdbBaseConsumerPort {
       }
     } catch (e) {
       this.sendErrorMessage(e.message);
+    } finally {
+      this.adb.disconnect();
     }
   }
 
