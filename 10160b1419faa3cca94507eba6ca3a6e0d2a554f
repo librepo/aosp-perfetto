@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1197c7c6_533f639b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-26T14:26:52Z",
+      "side": 1,
+      "message": "LGTM but I\u0027d wait to see what the design of the proto ends up being before committing to adding the new value table.",
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cd1592_073fd039",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-26T14:26:52Z",
+      "side": 1,
+      "message": "Do we want to push empty values here?",
+      "range": {
+        "startLine": 193,
+        "startChar": 69,
+        "endLine": 198,
+        "endChar": 34
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0829dcb1_f0c049b3",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-26T14:26:52Z",
+      "side": 1,
+      "message": "Seems a bit dangerous to call this just integer - see later comment.",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b576bc2_ec2662d1",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-10-26T14:26:52Z",
+      "side": 1,
+      "message": "This could cause problems in other languages - code gen tools read these header files (e.g. to generate our docs graphs).",
+      "range": {
+        "startLine": 390,
+        "startChar": 29,
+        "endLine": 390,
+        "endChar": 36
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
