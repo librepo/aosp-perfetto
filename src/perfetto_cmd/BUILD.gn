@@ -74,6 +74,8 @@ source_set("perfetto_cmd") {
     "perfetto_cmd.h",
     "rate_limiter.cc",
     "rate_limiter.h",
+    "unit_parser.cc",
+    "unit_parser.h",
   ]
   if (is_android) {
     deps += [ "../android_internal:lazy_library_loader" ]
@@ -141,5 +143,6 @@ perfetto_unittest_source_set("unittests") {
     "packet_writer_unittest.cc",
     "pbtxt_to_pb_unittest.cc",
     "rate_limiter_unittest.cc",
+    "unit_parser_unittest.cc",
   ]
 }

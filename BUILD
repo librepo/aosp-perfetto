@@ -769,6 +769,8 @@ perfetto_filegroup(
         "src/perfetto_cmd/perfetto_cmd.h",
         "src/perfetto_cmd/rate_limiter.cc",
         "src/perfetto_cmd/rate_limiter.h",
+        "src/perfetto_cmd/unit_parser.cc",
+        "src/perfetto_cmd/unit_parser.h",
     ],
 )
 

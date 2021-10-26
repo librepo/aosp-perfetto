@@ -7113,6 +7113,7 @@ filegroup {
         "src/perfetto_cmd/perfetto_cmd.cc",
         "src/perfetto_cmd/perfetto_cmd_android.cc",
         "src/perfetto_cmd/rate_limiter.cc",
+        "src/perfetto_cmd/unit_parser.cc",
     ],
 }
 
@@ -7176,6 +7177,7 @@ filegroup {
         "src/perfetto_cmd/packet_writer_unittest.cc",
         "src/perfetto_cmd/pbtxt_to_pb_unittest.cc",
         "src/perfetto_cmd/rate_limiter_unittest.cc",
+        "src/perfetto_cmd/unit_parser_unittest.cc",
     ],
 }
 
