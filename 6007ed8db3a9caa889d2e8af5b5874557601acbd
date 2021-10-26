@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a258e3_6f614703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Overall looks good to me, some minor comments.",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e11876f7_28caa0d0",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Nit: `break` at the end of a non-empty case is the convention.\n\nOtherwise, Typescript reports `TS7029: Fallthrough case in switch.`.",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa057b5e_c0e21484",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Nit: Would `jniSize` be a better name? (because it\u0027s a field).",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6864f368_b5966875",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Nit: This was here before, but a for loop would reduce the number of lines:\n`for (let i \u003d 0; i \u003c data.length \u0026\u0026 data[i].depth \u003d\u003d\u003d 0; ++i) {`",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab85708_ed40c411",
+        "filename": "ui/src/frontend/flamegraph.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Nit: Would it be easier to read if you put a comma between `Java` and `Native`, like:\n```\nJava: 5MB, Native: 1MB\n```",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e4a03d8_d009ab23",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-26T10:23:20Z",
+      "side": 1,
+      "message": "Nit: empty lines before and after this definition.",
+      "revId": "6007ed8db3a9caa889d2e8af5b5874557601acbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
