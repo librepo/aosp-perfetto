@@ -39,6 +39,30 @@
       },
       "revId": "fd3811934f4d55d967e0e728fd0164cbab6b6f8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912d0d5f_7a407a1b",
+        "filename": "protos/perfetto/trace/profiling/heap_graph.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-26T12:19:43Z",
+      "side": 1,
+      "message": "\u003e can we pick a slightly different name?\nMy fear is that calling a field \"integer\" will cause some trouble when compiling the codegen protos in one of the many languages people use in the various CIs.\n\nGood idea, thanks. I changed it to `integer_value` (since it can represent smaller types, potentially).\n\n\u003e But also, does this mean that we are going to dump field values into the heap graph? Not dumping the values, but only dumping name, type and size was a \"deliberate omission\"\n\nUnfortunately, to understand native allocations, we need some field values (only one). ART decides (by having a hardcoded list) which fields values need to be  included (aosp/1859267).",
+      "parentUuid": "53a5e5ea_074d47d6",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "fd3811934f4d55d967e0e728fd0164cbab6b6f8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
