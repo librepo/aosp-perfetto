@@ -77,7 +77,8 @@ export class PermalinkController extends Controller<'main'> {
             // This permalink state only contains a RecordConfig. Show the
             // recording page with the config, but keep other state as-is.
             const validConfig =
-                validateRecordConfig(stateOrConfig as unknown as JsonObject);
+                validateRecordConfig(stateOrConfig as unknown as JsonObject)
+                    .valid;
             globals.dispatch(Actions.setRecordConfig({config: validConfig}));
             Router.navigate('#!/record');
             return;

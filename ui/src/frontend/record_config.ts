@@ -12,33 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {RecordConfig} from '../common/state';
+import {NamedRecordConfig, RecordConfig} from '../common/state';
 import {
   createEmptyRecordConfig,
   JsonObject,
+  validateNamedRecordConfig,
   validateRecordConfig
 } from '../controller/validate_config';
 
 const LOCAL_STORAGE_RECORD_CONFIGS_KEY = 'recordConfigs';
 const LOCAL_STORAGE_AUTOSAVE_CONFIG_KEY = 'autosaveConfig';
-
-class NamedRecordConfig {
-  title: string;
-  config: RecordConfig;
-  key: string;
-
-  constructor(title: string, config: RecordConfig, key: string) {
-    this.title = title;
-    this.config = validateRecordConfig(config as unknown as JsonObject);
-    this.key = key;
-  }
-
-  static isValid(jsonObject: object): jsonObject is NamedRecordConfig {
-    return (jsonObject as NamedRecordConfig).title !== undefined &&
-        (jsonObject as NamedRecordConfig).config !== undefined &&
-        (jsonObject as NamedRecordConfig).key !== undefined;
-  }
-}
 
 export class RecordConfigStore {
   recordConfigs: NamedRecordConfig[];
@@ -56,8 +39,11 @@ export class RecordConfigStore {
     this.reloadFromLocalStorage();
 
     const savedTitle = title ? title : new Date().toJSON();
-    const config =
-        new NamedRecordConfig(savedTitle, recordConfig, new Date().toJSON());
+    const config: NamedRecordConfig = {
+      title: savedTitle,
+      config: recordConfig,
+      key: new Date().toJSON()
+    };
 
     this.recordConfigs.push(config);
     this.recordConfigNames.add(savedTitle);
@@ -115,14 +101,11 @@ export class RecordConfigStore {
         }
 
         for (let i = 0; i < parsedConfigsLocalStorage.length; ++i) {
-          if (!NamedRecordConfig.isValid(parsedConfigsLocalStorage[i])) {
-            continue;
+          const namedConfig =
+              validateNamedRecordConfig(parsedConfigsLocalStorage[i]);
+          if (namedConfig !== null) {
+            validConfigLocalStorage.push(namedConfig);
           }
-          this.recordConfigNames.add(parsedConfigsLocalStorage[i].title);
-          validConfigLocalStorage.push(new NamedRecordConfig(
-              parsedConfigsLocalStorage[i].title,
-              parsedConfigsLocalStorage[i].config,
-              parsedConfigsLocalStorage[i].key));
         }
 
         this.recordConfigs = validConfigLocalStorage;
@@ -164,7 +147,7 @@ export class AutosaveConfigStore {
     }
     const parsed = JSON.parse(savedItem);
     if (parsed !== null && typeof parsed === 'object') {
-      this.config = validateRecordConfig(parsed as JsonObject);
+      this.config = validateRecordConfig(parsed as JsonObject).valid;
       this.hasSavedConfig = true;
     }
   }

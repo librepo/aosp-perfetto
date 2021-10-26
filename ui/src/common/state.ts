@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {createEmptyRecordConfig} from '../controller/validate_config';
+import {
+  createEmptyRecordConfig,
+} from '../controller/validate_config';
 import {autosaveConfigStore} from '../frontend/record_config';
 
 import {featureFlags} from './feature_flags';
@@ -542,6 +544,12 @@ export interface RecordConfig {
   navigationAndLoading: boolean;
 
   symbolizeKsyms: boolean;
+}
+
+export interface NamedRecordConfig {
+  title: string;
+  config: RecordConfig;
+  key: string;
 }
 
 export function getDefaultRecordingTargets(): RecordingTarget[] {
