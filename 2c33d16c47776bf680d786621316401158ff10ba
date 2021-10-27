@@ -213,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b9472f4_9ade8dab",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-10-27T16:20:35Z",
+      "side": 1,
+      "message": "Yeah that is a fair point, though there is already talk with the GPU team to reduce this restriction (so that it can be slice_ids coming from derived metrics computed at trace import time). However this is likely to go into a separate table. So perhaps this flow_tracker should really be called a slice_flow_tracker.\n\nFair enough, would be good to only have one method here (i.e. get fuchsia to switch) however I don\u0027t think we need to block on that so maybe file a TODO to ask them and consider removing the trackID methods.",
+      "parentUuid": "02273680_021a02f0",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92960655_f9cc87be",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
