@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea47660d_220d0467",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T16:33:46Z",
+      "side": 1,
+      "message": "Replied in the other comment.",
+      "parentUuid": "1a995a04_59976ea2",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a04e3daf_952d89fe",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "\u003e 1.Either I don\u0027t wait for the disconnect.\n\nWhat\u0027s the side effect of not waiting ? Can\u0027t think of one otehr than \"if you click extremely quickly on record again, the two async resolution might overlap\"\n\nor there\u0027s more?",
       "parentUuid": "0fb526e3_842bd944",
+      "range": {
+        "startLine": 684,
+        "startChar": 2,
+        "endLine": 684,
+        "endChar": 7
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899fa915_b8e3719f",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T16:33:46Z",
+      "side": 1,
+      "message": "Moved to \u0027onTraceComplete\u0027.\n\nI\u0027m not sure which side effects can occur here.\n\n```\nCan\u0027t think of one otehr than \"if you click extremely quickly on record again, the two async resolution might overlap\"\n```\n\nThis is pretty unlikely, no? Because you get redirected to the viewer page when the recording is over. You have to first navigate back and then click \u0027Record\u0027. I tried a few times and didn\u0027t see anything unexpected.",
+      "parentUuid": "23f2f9b5_53fe9807",
       "range": {
         "startLine": 684,
         "startChar": 2,

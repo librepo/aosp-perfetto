@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e372960_ae374df3",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T16:33:46Z",
+      "side": 1,
+      "message": "I was thinking that will create coupling between the 2 fields, because now when one is written, the other must be also.\n\nBut agreed, adding this interface makes things more verbose.",
+      "parentUuid": "77af69c8_634ad867",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9f65b6b_924bb0fb",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-27T12:42:24Z",
       "side": 1,
       "message": "don\u0027t yo need to wait that tracing is actually disabled and the data is fetched before disconnecting? Shouldn\u0027t this happen onTraceComplete or on error?",
+      "range": {
+        "startLine": 687,
+        "startChar": 13,
+        "endLine": 687,
+        "endChar": 23
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd7ec73_0e085d67",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T16:33:46Z",
+      "side": 1,
+      "message": "Actually, yes, I can move it to `onTraceComplete`.\n\nIf I\u0027m reading this correctly, `disconnect` is already used in the error case: http://shortn/_8J4FS3oSWc.\nIf I unplug the USB, that code gets executed.",
+      "parentUuid": "b9f65b6b_924bb0fb",
       "range": {
         "startLine": 687,
         "startChar": 13,
