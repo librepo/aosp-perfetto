@@ -137,7 +137,6 @@ export interface QueryResult {
   // we don't want to accumulate everything in memory. OTOH UI tracks want to
   // keep the data around so they can redraw them on each animation frame. For
   // now we keep everything in memory in the QueryResultImpl object.
-  // iter<T extends Row>(spec: T): RowIterator<T>;
   iter<T extends Row>(spec: T): RowIterator<T>;
 
   // Like iter() for queries that expect only one row. It embeds the valid()
@@ -706,25 +705,25 @@ class WaitableQueryResultImpl implements QueryResult, WritableQueryResult,
 
   // QueryResult implementation. Proxies all calls to the impl object.
   iter<T extends Row>(spec: T) {
-     return this.impl.iter(spec);
+    return this.impl.iter(spec);
   }
   firstRow<T extends Row>(spec: T) {
-     return this.impl.firstRow(spec);
+    return this.impl.firstRow(spec);
   }
   waitAllRows() {
-     return this.impl.waitAllRows();
+    return this.impl.waitAllRows();
   }
   isComplete() {
-     return this.impl.isComplete();
+    return this.impl.isComplete();
   }
   numRows() {
-     return this.impl.numRows();
+    return this.impl.numRows();
   }
   columns() {
     return this.impl.columns();
   }
   error() {
-     return this.impl.error();
+    return this.impl.error();
   }
 
   // WritableQueryResult implementation.
