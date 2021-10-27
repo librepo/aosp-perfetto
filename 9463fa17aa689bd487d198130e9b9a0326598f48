@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7881b3e4_b9190a72",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T09:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe27569_f5641d0e",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 38
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e61eaa1d_140b3fd7",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db24a9ee_f58525a5",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T09:44:34Z",
+      "side": 1,
+      "message": "I can wrap the device in an interface that has extra information.",
+      "parentUuid": "e61eaa1d_140b3fd7",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a04e3daf_952d89fe",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 5
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-26T15:34:57Z",
       "side": 1,
       "message": "Hmm I am bit confused here.\nYou make this async, and (rightly) await the disconnect().\n\nBut then the only caller of this stopRecordTrace() (this file on line 674) does still not await this. \n\nHow does this make a difference? You are still letting the promise die.",
+      "range": {
+        "startLine": 684,
+        "startChar": 2,
+        "endLine": 684,
+        "endChar": 7
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb526e3_842bd944",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-10-27T09:44:34Z",
+      "side": 1,
+      "message": "Ah sorry, I didn\u0027t look at this thoroughly enough.\n\nSo it seems there are 2 options:\n\n1.Either I don\u0027t wait for the disconnect.\n\n2.Wait for the disconnect but add some logic like http://shortn/_k8hasCYoGR in the `controller.run` method.\n\n\nI think option 1 is better because:\na) Option 2 makes the code hard to read.\n\nb) The other pieces of code interacting with the device that I see such as http://shortn/_Lgege0wcxX are asynchronous from the controller and would come later in the event loop.",
+      "parentUuid": "a04e3daf_952d89fe",
       "range": {
         "startLine": 684,
         "startChar": 2,
