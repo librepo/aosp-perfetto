@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a995a04_59976ea2",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T12:42:24Z",
+      "side": 1,
+      "message": "why? if you need only the ubINterfaceNumber, cache only that?",
+      "parentUuid": "db24a9ee_f58525a5",
+      "range": {
+        "startLine": 156,
+        "startChar": 7,
+        "endLine": 156,
+        "endChar": 58
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a04e3daf_952d89fe",
         "filename": "ui/src/controller/record_controller.ts",
         "patchSetId": 5
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Ah sorry, I didn\u0027t look at this thoroughly enough.\n\nSo it seems there are 2 options:\n\n1.Either I don\u0027t wait for the disconnect.\n\n2.Wait for the disconnect but add some logic like http://shortn/_k8hasCYoGR in the `controller.run` method.\n\n\nI think option 1 is better because:\na) Option 2 makes the code hard to read.\n\nb) The other pieces of code interacting with the device that I see such as http://shortn/_Lgege0wcxX are asynchronous from the controller and would come later in the event loop.",
       "parentUuid": "a04e3daf_952d89fe",
+      "range": {
+        "startLine": 684,
+        "startChar": 2,
+        "endLine": 684,
+        "endChar": 7
+      },
+      "revId": "9463fa17aa689bd487d198130e9b9a0326598f48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f2f9b5_53fe9807",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T12:42:24Z",
+      "side": 1,
+      "message": "\u003e 1.Either I don\u0027t wait for the disconnect.\n\nWhat\u0027s the side effect of not waiting ? Can\u0027t think of one otehr than \"if you click extremely quickly on record again, the two async resolution might overlap\"\n\nor there\u0027s more?",
+      "parentUuid": "0fb526e3_842bd944",
       "range": {
         "startLine": 684,
         "startChar": 2,

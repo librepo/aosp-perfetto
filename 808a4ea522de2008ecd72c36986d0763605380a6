@@ -16,6 +16,52 @@
       "message": "Please take a look.",
       "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77af69c8_634ad867",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T12:42:24Z",
+      "side": 1,
+      "message": "why this wrapped? why don\u0027t you just put the usbInterfaceNumer as a field here?\nSeems an extra layer for no good reasons.",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f65b6b_924bb0fb",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T12:42:24Z",
+      "side": 1,
+      "message": "don\u0027t yo need to wait that tracing is actually disabled and the data is fetched before disconnecting? Shouldn\u0027t this happen onTraceComplete or on error?",
+      "range": {
+        "startLine": 687,
+        "startChar": 13,
+        "endLine": 687,
+        "endChar": 23
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
