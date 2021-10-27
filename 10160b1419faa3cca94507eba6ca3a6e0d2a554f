@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "798964ca_abcc8dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T17:36:38Z",
+      "side": 1,
+      "message": "Thanks. As anticipated we agreed on a different design so I\u0027m dropping this particular CL.",
+      "parentUuid": "1197c7c6_533f639b",
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49cd1592_073fd039",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-26T14:26:52Z",
       "side": 1,
       "message": "Do we want to push empty values here?",
+      "range": {
+        "startLine": 193,
+        "startChar": 69,
+        "endLine": 198,
+        "endChar": 34
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f9c5d9_391be1c2",
+        "filename": "src/trace_processor/importers/proto/heap_graph_module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T17:36:38Z",
+      "side": 1,
+      "message": "Yes we did, the indexes in the values array needed to be in sync with the indexes of the value_field_ids in the types (like it was done for references)",
+      "parentUuid": "49cd1592_073fd039",
       "range": {
         "startLine": 193,
         "startChar": 69,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db18faae_e20658e5",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T17:36:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0829dcb1_f0c049b3",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b576bc2_ec2662d1",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-10-26T14:26:52Z",
       "side": 1,
       "message": "This could cause problems in other languages - code gen tools read these header files (e.g. to generate our docs graphs).",
+      "range": {
+        "startLine": 390,
+        "startChar": 29,
+        "endLine": 390,
+        "endChar": 36
+      },
+      "revId": "10160b1419faa3cca94507eba6ca3a6e0d2a554f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89ad20c_9b7ee924",
+        "filename": "src/trace_processor/tables/profiler_tables.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T17:36:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9b576bc2_ec2662d1",
       "range": {
         "startLine": 390,
         "startChar": 29,
