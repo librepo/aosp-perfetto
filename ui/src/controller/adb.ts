@@ -39,6 +39,11 @@ enum AuthCmd {
   RSAPUBLICKEY = 3,
 }
 
+interface UsbDevWrapper {
+  dev: USBDevice;
+  usbInterfaceNumber: number;
+}
+
 const DEVICE_NOT_SET_ERROR = 'Device not set.';
 
 // This class is a basic TypeScript implementation of adb that only supports
@@ -72,7 +77,7 @@ export class AdbOverWebUsb implements Adb {
   useChecksum = true;
 
   private lastStreamId = 0;
-  private dev: USBDevice|undefined;
+  private devWrapper: UsbDevWrapper|undefined;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
   private filter = {
@@ -80,6 +85,10 @@ export class AdbOverWebUsb implements Adb {
     subclassCode: 66,  // Android vendor specific subclass
     protocolCode: 1    // Adb protocol
   };
+
+  isConnected() {
+    return this.state !== AdbState.DISCONNECTED;
+  }
 
   async findDevice() {
     if (!('usb' in navigator)) {
@@ -100,7 +109,7 @@ export class AdbOverWebUsb implements Adb {
     // If we are already connected, we are also already authenticated, so we can
     // skip doing the authentication again.
     if (this.state === AdbState.CONNECTED) {
-      if (this.dev === device && device.opened) {
+      if (this.devWrapper && this.devWrapper.dev === device && device.opened) {
         this.onConnected();
         this.onConnected = () => {};
         return;
@@ -109,22 +118,22 @@ export class AdbOverWebUsb implements Adb {
       await this.disconnect();
     }
 
-    this.dev = device;
     this.useChecksum = true;
     this.key = await AdbOverWebUsb.initKey();
 
-    await this.dev.open();
+    await device.open();
 
     const {configValue, usbInterfaceNumber, endpoints} =
-        this.findInterfaceAndEndpoint();
+        this.findInterfaceAndEndpoint(device);
+    this.devWrapper = {dev: device, usbInterfaceNumber};
 
     this.usbReadEndpoint = this.findEndpointNumber(endpoints, 'in');
     this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints, 'out');
 
     console.assert(this.usbReadEndpoint >= 0 && this.usbWriteEpEndpoint >= 0);
 
-    await this.dev.selectConfiguration(configValue);
-    await this.dev.claimInterface(usbInterfaceNumber);
+    await this.devWrapper.dev.selectConfiguration(configValue);
+    await this.devWrapper.dev.claimInterface(usbInterfaceNumber);
 
     await this.startAuthentication();
 
@@ -135,13 +144,19 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async disconnect(): Promise<void> {
+    if (this.state === AdbState.DISCONNECTED) {
+      return;
+    }
     this.state = AdbState.DISCONNECTED;
 
-    if (!this.dev) return;
+    if (!this.devWrapper) return;
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
-    this.dev = undefined;
+
+    await this.devWrapper.dev.releaseInterface(
+        this.devWrapper.usbInterfaceNumber);
+    this.devWrapper = undefined;
   }
 
   async startAuthentication() {
@@ -152,9 +167,9 @@ export class AdbOverWebUsb implements Adb {
     await this.send('CNXN', VERSION, this.maxPayload, 'host:1:UsbADB');
   }
 
-  findInterfaceAndEndpoint() {
-    if (!this.dev) throw Error(DEVICE_NOT_SET_ERROR);
-    for (const config of this.dev.configurations) {
+  findInterfaceAndEndpoint(device: USBDevice) {
+    if (!device) throw Error(DEVICE_NOT_SET_ERROR);
+    for (const config of device.configurations) {
       for (const interface_ of config.interfaces) {
         for (const alt of interface_.alternates) {
           if (alt.interfaceClass === this.filter.classCode &&
@@ -362,13 +377,13 @@ export class AdbOverWebUsb implements Adb {
 
   sendRaw(buf: Uint8Array): Promise<USBOutTransferResult> {
     console.assert(buf.length <= this.maxPayload);
-    if (!this.dev) throw Error(DEVICE_NOT_SET_ERROR);
-    return this.dev.transferOut(this.usbWriteEpEndpoint, buf.buffer);
+    if (!this.devWrapper) throw Error(DEVICE_NOT_SET_ERROR);
+    return this.devWrapper.dev.transferOut(this.usbWriteEpEndpoint, buf.buffer);
   }
 
   recvRaw(dataLen: number): Promise<USBInTransferResult> {
-    if (!this.dev) throw Error(DEVICE_NOT_SET_ERROR);
-    return this.dev.transferIn(this.usbReadEndpoint, dataLen);
+    if (!this.devWrapper) throw Error(DEVICE_NOT_SET_ERROR);
+    return this.devWrapper.dev.transferIn(this.usbReadEndpoint, dataLen);
   }
 }
 

@@ -605,7 +605,7 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> implements Consumer {
   private app: App;
   private config: RecordConfig|null = null;
-  private extensionPort: MessagePort;
+  private readonly extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
@@ -684,6 +684,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
   stopRecordTrace() {
     if (this.bufferUpdateInterval) clearInterval(this.bufferUpdateInterval);
     this.consumerPort.disableTracing({});
+    this.adb.disconnect();
   }
 
   scheduleBufferUpdateRequests() {
