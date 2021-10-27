@@ -72,7 +72,8 @@ export class AdbOverWebUsb implements Adb {
   useChecksum = true;
 
   private lastStreamId = 0;
-  private dev: USBDevice|undefined;
+  private dev?: USBDevice;
+  private usbInterfaceNumber?: number;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
   private filter = {
@@ -80,6 +81,10 @@ export class AdbOverWebUsb implements Adb {
     subclassCode: 66,  // Android vendor specific subclass
     protocolCode: 1    // Adb protocol
   };
+
+  isConnected() {
+    return this.state !== AdbState.DISCONNECTED;
+  }
 
   async findDevice() {
     if (!('usb' in navigator)) {
@@ -117,6 +122,7 @@ export class AdbOverWebUsb implements Adb {
 
     const {configValue, usbInterfaceNumber, endpoints} =
         this.findInterfaceAndEndpoint();
+    this.usbInterfaceNumber = usbInterfaceNumber;
 
     this.usbReadEndpoint = this.findEndpointNumber(endpoints, 'in');
     this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints, 'out');
@@ -135,13 +141,20 @@ export class AdbOverWebUsb implements Adb {
   }
 
   async disconnect(): Promise<void> {
+    if (this.state === AdbState.DISCONNECTED) {
+      return;
+    }
     this.state = AdbState.DISCONNECTED;
 
     if (!this.dev) return;
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
+
+    await this.dev.releaseInterface(
+        this.findInterfaceAndEndpoint().usbInterfaceNumber);
     this.dev = undefined;
+    this.usbInterfaceNumber = undefined;
   }
 
   async startAuthentication() {
