@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1231aa32_52a47308",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-27T13:56:00Z",
+      "side": 1,
+      "message": "Right, makes sense, thanks!\nI keep forgetting that attributes can be just overridden by using more specific class",
+      "parentUuid": "01e4b438_70bcccfe",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 33
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b445d8f_efed1639",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13325cd_88a7a8c9",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-27T13:56:00Z",
+      "side": 1,
+      "message": "Went with `compact?: boolean` instead as otherwise it would have to be added to every usage of ProbeAttrs",
+      "parentUuid": "0b445d8f_efed1639",
+      "range": {
+        "startLine": 655,
+        "startChar": 8,
+        "endLine": 655,
+        "endChar": 20
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67c5e392_c42e5411",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-26T15:29:49Z",
       "side": 1,
       "message": "seems quite some duplication for little reason.\nJust add a compact attribute and use that to inject the extra class in .probe, so the m() becomes \".probe .compact\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "ba9bff5852375405c6e0ecaff994c2f1b20b7504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9f210a_1d15c149",
+        "filename": "ui/src/frontend/record_widgets.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-27T13:56:00Z",
+      "side": 1,
+      "message": "Done. I did keep a function CompactProbe to avoid setting a bunch of parameters in the same way in lots of places though.",
+      "parentUuid": "67c5e392_c42e5411",
       "range": {
         "startLine": 91,
         "startChar": 0,
