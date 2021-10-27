@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9760cb43_1eaed05f",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T18:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "132b6250_51994e99",
+      "range": {
+        "startLine": 292,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "62b6d8eb26a206a18be5cf4d9f1fca9808a12ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "505ae80c_b333835c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-27T18:07:00Z",
       "side": 1,
       "message": "nit: not needed.",
+      "range": {
+        "startLine": 713,
+        "startChar": 60,
+        "endLine": 713,
+        "endChar": 75
+      },
+      "revId": "62b6d8eb26a206a18be5cf4d9f1fca9808a12ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2cb000_3db4509c",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T18:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505ae80c_b333835c",
       "range": {
         "startLine": 713,
         "startChar": 60,
@@ -100,6 +148,54 @@
       "writtenOn": "2021-10-27T18:07:00Z",
       "side": 1,
       "message": "Would it be an error for the thunk not to exist while the cleaner does? If so, is it worth making that a stat?",
+      "range": {
+        "startLine": 772,
+        "startChar": 27,
+        "endLine": 772,
+        "endChar": 35
+      },
+      "revId": "62b6d8eb26a206a18be5cf4d9f1fca9808a12ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7172e900_f037eafb",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T18:22:58Z",
+      "side": 1,
+      "message": "We\u0027re trying not to take a snapshot while the GC is running, but I\u0027ve observed some of these fields being null.\n\nI still think skipping is the right think to do. Again, AHAT does the same thing:\n\nhttps://cs.android.com/android/platform/superproject/+/master:art/tools/ahat/src/main/com/android/ahat/heapdump/AhatClassInstance.java;l\u003d307;drc\u003d3bc7238ded3e123ff7f7211d92c88b2731fec3d7",
+      "parentUuid": "c38b1820_1baa6e57",
+      "range": {
+        "startLine": 772,
+        "startChar": 11,
+        "endLine": 772,
+        "endChar": 22
+      },
+      "revId": "62b6d8eb26a206a18be5cf4d9f1fca9808a12ef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a640b960_230e8d39",
+        "filename": "src/trace_processor/importers/proto/heap_graph_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-27T18:22:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure it would be an error.\n\nAHAT simply skips it in this case\n\nhttps://cs.android.com/android/platform/superproject/+/master:art/tools/ahat/src/main/com/android/ahat/heapdump/AhatClassInstance.java;l\u003d307;drc\u003d3bc7238ded3e123ff7f7211d92c88b2731fec3d7\n\nand this code is doing the same.",
+      "parentUuid": "55d98ce8_8f617dd6",
       "range": {
         "startLine": 772,
         "startChar": 27,
