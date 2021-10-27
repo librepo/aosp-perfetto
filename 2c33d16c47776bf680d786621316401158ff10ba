@@ -195,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02273680_021a02f0",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-27T16:04:58Z",
+      "side": 1,
+      "message": "Hm, the flow table uses SliceIds for slice_in and slice_out, right? Then I\u0027d say that FlowTracker can\u0027t really avoid dealing with SliceIds (if we end up adding support for sched slices, it will probably have to be a separate column in the flow table, right?).\n\nRe: just calling this before the End() — the things get really tricky with instant events — the problem is that due to V1 flows (and probably fuschia) the \"last open event on the track\" needs to include the instant events as well for us to be able to associate flow events with it – and avoiding these complications is the main reason why I believe that passing SliceId here explicitly is more correct.",
+      "parentUuid": "6e8871f0_f3adbc91",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92960655_f9cc87be",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
