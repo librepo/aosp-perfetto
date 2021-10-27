@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6bf993_ecba2656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T16:15:21Z",
+      "side": 1,
+      "message": "LGTM with a question (but fine anyways)",
+      "revId": "7372dc5cd76b62a429fa84d8c865e66ac07a8158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699982bc_c32b6d81",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-27T16:15:21Z",
+      "side": 1,
+      "message": "out of curiosity, why these can\u0027t be just:\n\nProbe({\n  title: \u0027Task sched\u0027,\n  compact: true,\n}\n\n\nwhy do you need the compactprobe?",
+      "range": {
+        "startLine": 657,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 0
+      },
+      "revId": "7372dc5cd76b62a429fa84d8c865e66ac07a8158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
