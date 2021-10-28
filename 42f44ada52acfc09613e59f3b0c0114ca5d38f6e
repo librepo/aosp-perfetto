@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3021ac_d4aa6f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-10-28T10:15:36Z",
+      "side": 1,
+      "message": "BT LE audio unit test failures: permission denied in setting a thread to RT priority. Should not be related to this CL.",
+      "revId": "42f44ada52acfc09613e59f3b0c0114ca5d38f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
