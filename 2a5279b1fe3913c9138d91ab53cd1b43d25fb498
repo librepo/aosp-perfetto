@@ -22,6 +22,30 @@
       },
       "revId": "2a5279b1fe3913c9138d91ab53cd1b43d25fb498",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6134055c_84295689",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-10-28T08:55:55Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion.",
+      "parentUuid": "31ac1eeb_ba3ffac7",
+      "range": {
+        "startLine": 1402,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 16
+      },
+      "revId": "2a5279b1fe3913c9138d91ab53cd1b43d25fb498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
