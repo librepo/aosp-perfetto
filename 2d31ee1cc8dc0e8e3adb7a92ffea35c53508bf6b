@@ -50,6 +50,24 @@
       "message": "Is there a reason we don\u0027t just fix the name? It shouldn\u0027t be used outside of trace processor.",
       "revId": "2d31ee1cc8dc0e8e3adb7a92ffea35c53508bf6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f616a3d3_374d9ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-10-28T19:42:53Z",
+      "side": 1,
+      "message": "Right\n\nI don\u0027t think we have an ABI problem because we don\u0027t store/send these message in textproto form.\n\nThe only concern left at this point is the source code compatibility because the proto is defined in the perfetto but used in the ART repo. If I create two CLs and mark them as \"submit together\" are we guaranteed that nobody will try to mix old perfetto with new art (or viceversa) at build time?\n\nIf you think this is not a problem, I\u0027ll be happy to make the change.",
+      "parentUuid": "9abd3b5d_4a2dc567",
+      "revId": "2d31ee1cc8dc0e8e3adb7a92ffea35c53508bf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
