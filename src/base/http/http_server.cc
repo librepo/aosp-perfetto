@@ -1,0 +1,456 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#include "perfetto/ext/base/http/http_server.h"
+
+#include <vector>
+
+#include "perfetto/ext/base/endian.h"
+#include "perfetto/ext/base/http/base64.h"
+#include "perfetto/ext/base/http/sha1.h"
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+
+namespace perfetto {
+namespace base {
+
+// TODO implement origin checks for websocket. // DNS
+
+namespace {
+// 32 MiB payload + 128K for HTTP headers.
+constexpr size_t kMaxRequestSize = (32 * 1024 + 128) * 1024;
+
+enum WebsocketOpcode : uint8_t {
+  kOpcodeContinuation = 0x0,
+  kOpcodeText = 0x1,
+  kOpcodeBinary = 0x2,
+  kOpcodeDataUnused = 0x3,
+  kOpcodeClose = 0x8,
+  kOpcodePing = 0x9,
+  kOpcodePong = 0xA,
+  kOpcodeControlUnused = 0xB,
+};
+
+}  // namespace
+
+HttpServer::HttpServer(TaskRunner* task_runner, HttpRequestHandler* req_handler)
+    : task_runner_(task_runner), req_handler_(req_handler) {}
+HttpServer::~HttpServer() = default;
+
+void HttpServer::Start(int port) {
+  std::string ipv4_addr = "127.0.0.1:" + std::to_string(port);
+  std::string ipv6_addr = "[::1]:" + std::to_string(port);
+
+  sock4_ = UnixSocket::Listen(ipv4_addr, this, task_runner_, SockFamily::kInet,
+                              SockType::kStream);
+  bool ipv4_listening = sock4_ && sock4_->is_listening();
+  if (!ipv4_listening) {
+    PERFETTO_PLOG("Failed to listen on IPv4 socket");
+    sock4_.reset();
+  }
+
+  sock6_ = UnixSocket::Listen(ipv6_addr, this, task_runner_, SockFamily::kInet6,
+                              SockType::kStream);
+  bool ipv6_listening = sock6_ && sock6_->is_listening();
+  if (!ipv6_listening) {
+    PERFETTO_PLOG("Failed to listen on IPv6 socket");
+    sock6_.reset();
+  }
+}
+
+void HttpServer::OnNewIncomingConnection(
+    UnixSocket*,  // The listening socket, irrelevant here.
+    std::unique_ptr<UnixSocket> sock) {
+  PERFETTO_LOG("[HTTP] New connection");
+  clients_.emplace_back(std::move(sock));
+}
+
+void HttpServer::OnConnect(UnixSocket*, bool) {}
+
+void HttpServer::OnDisconnect(UnixSocket* sock) {
+  PERFETTO_LOG("[HTTP] Client disconnected");
+  for (auto it = clients_.begin(); it != clients_.end(); ++it) {
+    if (it->sock.get() == sock) {
+      clients_.erase(it);
+      return;
+    }
+  }
+  PERFETTO_DFATAL("[HTTP] Untracked client in OnDisconnect()");
+}
+
+void HttpServer::OnDataAvailable(UnixSocket* sock) {
+  HttpServerConnection* conn = nullptr;
+  for (auto it = clients_.begin(); it != clients_.end() && !conn; ++it)
+    conn = (it->sock.get() == sock) ? &*it : nullptr;
+  PERFETTO_CHECK(conn);
+
+  char* rxbuf = reinterpret_cast<char*>(conn->rxbuf.Get());
+  for (;;) {
+    size_t avail = conn->rxbuf_avail();
+    PERFETTO_CHECK(avail <= kMaxRequestSize);
+    if (avail == 0) {
+      conn->SendResponseAndClose("413 Payload Too Large");
+      return;
+    }
+    size_t rsize = sock->Receive(&rxbuf[conn->rxbuf_used], avail);
+    conn->rxbuf_used += rsize;
+    if (rsize == 0 || conn->rxbuf_avail() == 0)
+      break;
+  }
+
+  // At this point |rxbuf| can contain a partial HTTP request, a full one or
+  // more (in case of HTTP Keepalive pipelining).
+  for (;;) {
+    size_t bytes_consumed;
+
+    if (conn->is_websocket()) {
+      bytes_consumed = ParseOneWebsocketFrame(conn);
+    } else {
+      bytes_consumed = ParseOneHttpRequest(conn);
+    }
+
+    if (bytes_consumed == 0)
+      break;
+    memmove(rxbuf, &rxbuf[bytes_consumed], conn->rxbuf_used - bytes_consumed);
+    conn->rxbuf_used -= bytes_consumed;
+  }
+}
+
+// Parses the HTTP request and invokes HandleRequest(). It returns the size of
+// the HTTP header + body that has been processed or 0 if there isn't enough
+// data for a full HTTP request in the buffer.
+size_t HttpServer::ParseOneHttpRequest(HttpServerConnection* conn) {
+  auto* rxbuf = reinterpret_cast<char*>(conn->rxbuf.Get());
+  StringView buf_view(rxbuf, conn->rxbuf_used);
+  size_t pos = 0;
+  size_t body_offset = 0;
+  size_t body_size = 0;
+  bool has_parsed_first_line = false;
+  HttpRequest http_req(conn);
+
+  // This loop parses the HTTP request headers and sets the |body_offset|.
+  for (;;) {
+    size_t next = buf_view.find("\r\n", pos);
+    size_t col;
+    if (next == std::string::npos)
+      break;
+
+    if (!has_parsed_first_line) {
+      // Parse the "GET /xxx HTTP/1.1" line.
+      has_parsed_first_line = true;
+      size_t space = buf_view.find(' ');
+      if (space == std::string::npos || space + 2 >= conn->rxbuf_used) {
+        conn->SendResponseAndClose("400 Bad Request");
+        return 0;
+      }
+      http_req.method = buf_view.substr(0, space);
+      size_t uri_size = buf_view.find(' ', space + 1) - space - 1;
+      http_req.uri = buf_view.substr(space + 1, uri_size);
+    } else if (next == pos) {
+      // The CR-LF marker that separates headers from body.
+      body_offset = next + 2;
+      break;
+    } else if ((col = buf_view.find(':', pos)) < next) {
+      // Parse HTTP headers. They look like: "Content-Length: 1234".
+      auto hdr_name = buf_view.substr(pos, col - pos);
+      auto hdr_value = buf_view.substr(col + 2, next - col - 2);
+      if (http_req.num_headers < http_req.headers.size()) {
+        http_req.headers[http_req.num_headers++] = {hdr_name, hdr_value};
+      } else {
+        PERFETTO_ELOG("[HTTP] Too many HTTP headers");
+      }
+
+      if (hdr_name.CaseInsensitiveEq("content-length")) {
+        body_size = static_cast<size_t>(atoi(hdr_value.ToStdString().c_str()));
+      } else if (hdr_name.CaseInsensitiveEq("origin")) {
+        http_req.origin = hdr_value;
+      } else if (hdr_name.CaseInsensitiveEq("connection") &&
+                 hdr_value.CaseInsensitiveEq("upgrade")) {
+        http_req.is_websocket_handshake = true;
+      }
+    }
+    pos = next + 2;
+  }
+
+  // If we have a full header but not yet the full body, return and try again
+  // next time we receive some more data.
+  size_t http_req_size = body_offset + body_size;
+  if (!body_offset || conn->rxbuf_used < http_req_size)
+    return 0;
+
+  http_req.body = StringView(&rxbuf[body_offset], body_size);
+
+  req_handler_->OnHttpRequest(http_req);
+
+  // The handler is expected to send a response. If not, bail with a HTTP 500.
+  if (!conn->headers_sent_)
+    conn->SendResponseAndClose("500 Internal Server Error");
+
+  return http_req_size;
+}
+
+void HttpServerConnection::UpgradeToWebsocket(const HttpRequest& req) {
+  PERFETTO_CHECK(req.is_websocket_handshake);
+  auto ws_ver = req.GetHeader("sec-webSocket-version").value_or(StringView());
+  auto ws_key = req.GetHeader("sec-webSocket-key").value_or(StringView());
+
+  if (!ws_ver.CaseInsensitiveEq("13"))
+    return SendResponseAndClose("505 HTTP Version Not Supported", {});
+
+  if (ws_key.size() != 24) {
+    // The nonce must be a base64 encoded 16 bytes value (24 after base64).
+    return SendResponseAndClose("400 Bad Request", {});
+  }
+
+  StackString<128> signed_nonce("%.*s258EAFA5-E914-47DA-95CA-C5AB0DC85B11",
+                                static_cast<int>(ws_key.size()), ws_key.data());
+  auto digest = SHA1Hash(signed_nonce.c_str(), signed_nonce.len());
+  std::string digest_b64 = Base64Encode(digest.data(), digest.size());
+
+  StackString<128> accept_hdr("Sec-WebSocket-Accept: %s", digest_b64.c_str());
+
+  PERFETTO_DLOG("key: %zu |%.*s|", ws_key.size(),
+                static_cast<int>(ws_key.size()), ws_key.data());
+
+  std::initializer_list<const char*> headers = {
+      "Upgrade: websocket",   //
+      "Connection: Upgrade",  //
+      accept_hdr.c_str(),     //
+  };
+  PERFETTO_DLOG("[HTTP] Handshaking WebSocket for %.*s",
+                static_cast<int>(req.uri.size()), req.uri.data());
+  for (const char* hdr : headers)
+    PERFETTO_DLOG("> %s", hdr);
+
+  SendResponseHeaders("101 Switching Protocols", headers,
+                      HttpServerConnection::kOmitContentLength);
+
+  is_websocket_ = true;
+}
+
+size_t HttpServer::ParseOneWebsocketFrame(HttpServerConnection* conn) {
+  auto* rxbuf = reinterpret_cast<uint8_t*>(conn->rxbuf.Get());
+  const size_t frame_size = conn->rxbuf_used;
+  uint8_t* rd = rxbuf;
+  uint8_t* const end = rxbuf + frame_size;
+
+  auto avail = [&] {
+    PERFETTO_CHECK(rd <= end);
+    return static_cast<size_t>(end - rd);
+  };
+
+  // Frame format:
+  //   0                   1                   2                   3
+  //   0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+  //  +-+-+-+-+-------+-+-------------+-------------------------------+
+  //  |F|R|R|R| opcode|M| Payload len |    Extended payload length    |
+  //  |I|S|S|S|  (4)  |A|     (7)     |             (16/64)           |
+  //  |N|V|V|V|       |S|             |   (if payload len==126/127)   |
+  //  | |1|2|3|       |K|             |                               |
+  //  +-+-+-+-+-------+-+-------------+ - - - - - - - - - - - - - - - +
+  //  |     Extended payload length continued, if payload len == 127  |
+  //  + - - - - - - - - - - - - - - - +-------------------------------+
+  //  |                               |Masking-key, if MASK set to 1  |
+  //  +-------------------------------+-------------------------------+
+  //  | Masking-key (continued)       |          Payload Data         |
+  //  +-------------------------------- - - - - - - - - - - - - - - - +
+  //  :                     Payload Data continued ...                :
+  //  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+  //  |                     Payload Data continued ...                |
+  //  +---------------------------------------------------------------+
+
+  if (avail() < 2)
+    return 0;  // Can't even decode the frame header. Wait for more data.
+
+  uint8_t h0 = *(rd++);
+  uint8_t h1 = *(rd++);
+  const bool fin = !!(h0 & 0x80);  // This bit is set if this frame is the last
+                                   // data to complete this message.
+  const uint8_t opcode = h0 & 0x0F;
+
+  const bool has_mask = !!(h1 & 0x80);
+  uint64_t payload_len = (h1 & 0x7F);
+  uint8_t extended_payload_size = 0;
+  if (payload_len == 126) {
+    extended_payload_size = 2;
+  } else if (payload_len == 127) {
+    extended_payload_size = 8;
+  }
+
+  if (extended_payload_size > 0) {
+    if (avail() < extended_payload_size)
+      return 0;  // Not enough data to read the extended header.
+    payload_len = 0;
+    for (uint8_t i = 0; i < extended_payload_size; ++i) {
+      payload_len <<= 8;
+      payload_len |= *(rd++);
+    }
+  }
+
+  PERFETTO_CHECK(payload_len < kMaxRequestSize);  // TODO do something.
+  PERFETTO_CHECK(has_mask);                       // TODO do something.
+
+  uint8_t masking_key[4];
+  if (avail() < sizeof(masking_key))
+    return 0;  // Not enough data to read the masking key.
+  memcpy(masking_key, rd, sizeof(masking_key));
+  rd += sizeof(masking_key);
+
+  // PERFETTO_DLOG("[HTTP] Websocket fin:%d opcode=%u, payload_len=%" PRIu64
+  PERFETTO_LOG("[HTTP] Websocket fin:%d opcode=%u, payload_len=%" PRIu64
+               "(avail=%zu), mask=%02x%02x%02x%02x",
+               fin, opcode, payload_len, avail(), masking_key[0],
+               masking_key[1], masking_key[2], masking_key[3]);
+
+  // TODO handle fragmentation.
+  if (avail() < payload_len)
+    return 0;  // Not enouh data to read the payload.
+  uint8_t* const payload_start = rd;
+
+  // Unmask the payload.
+  for (uint32_t i = 0; i < payload_len; ++i)
+    payload_start[i] ^= masking_key[i % sizeof(masking_key)];
+
+  if (opcode == kOpcodePing) {
+    PERFETTO_DLOG("[HTTP] Websocket PING");
+    conn->SendWebsocketFrame(kOpcodePong, payload_start, payload_len);
+  } else if (opcode == kOpcodeBinary || opcode == kOpcodeText ||
+             opcode == kOpcodeContinuation) {
+    // TODO document fragmentation.
+    WebsocketMessage msg(conn);
+    msg.payload_is_text = opcode == kOpcodeText;
+    msg.payload =
+        StringView(reinterpret_cast<const char*>(payload_start), payload_len);
+    req_handler_->OnWebsocketMessage(msg);
+  } else if (opcode == kOpcodeClose) {
+    conn->Close();
+  } else {
+    PERFETTO_LOG("Unsupported WebSocket opcode: %d", opcode);
+  }
+  return static_cast<size_t>(rd - rxbuf) + payload_len;
+}
+
+void HttpServerConnection::SendResponseHeaders(
+    const char* http_code,
+    std::initializer_list<const char*> headers,
+    size_t content_length) {
+  PERFETTO_CHECK(!headers_sent_);
+  PERFETTO_CHECK(!is_websocket_);
+  headers_sent_ = true;
+  std::vector<char> resp_hdr;
+  resp_hdr.reserve(512);
+
+  auto append = [&resp_hdr](const char* str) {
+    resp_hdr.insert(resp_hdr.end(), str, str + strlen(str));
+  };
+
+  append("HTTP/1.1 ");
+  append(http_code);
+  append("\r\n");
+  for (const char* hdr : headers) {
+    if (strlen(hdr) == 0)
+      continue;
+    append(hdr);
+    append("\r\n");
+  }
+  content_len_headers_ = content_length;
+  if (content_length != kOmitContentLength) {
+    append("Content-Length: ");
+    append(std::to_string(content_length).c_str());
+    append("\r\n");
+  }
+  append("\r\n");  // End-of-headers marker.
+  sock->Send(resp_hdr.data(),
+             resp_hdr.size());  // Send response headers.
+}
+
+void HttpServerConnection::SendResponseBody(const void* data, size_t len) {
+  PERFETTO_CHECK(!is_websocket_);
+  if (data == nullptr) {
+    PERFETTO_DCHECK(len == 0);
+    return;
+  }
+  content_len_actual_ += len;
+  PERFETTO_CHECK(content_len_actual_ <= content_len_headers_ ||
+                 content_len_headers_ == kOmitContentLength);
+  sock->Send(data, len);
+}
+
+void HttpServerConnection::Close() {
+  sock->Shutdown(/*notify=*/true);
+}
+
+void HttpServerConnection::SendResponseAndClose(
+    const char* http_code,
+    std::initializer_list<const char*> headers,
+    const void* content,
+    size_t content_length) {
+  SendResponseHeaders(http_code, headers, content_length);
+  SendResponseBody(content, content_length);
+  Close();
+}
+
+void HttpServerConnection::SendWebsocketMessage(const void* data, size_t len) {
+  SendWebsocketFrame(kOpcodeBinary, data, len);
+}
+
+void HttpServerConnection::SendWebsocketFrame(uint8_t opcode,
+                                              const void* payload,
+                                              size_t payload_len) {
+  PERFETTO_CHECK(is_websocket_);
+
+  uint8_t hdr[10]{};
+  uint32_t hdr_len = 0;
+
+  hdr[0] = opcode | 0x80 /* FIN=1, no fragmentation */;
+  if (payload_len < 126) {
+    hdr_len = 2;
+    hdr[1] = static_cast<uint8_t>(payload_len);
+  } else if (payload_len < 0xffff) {
+    hdr_len = 4;
+    hdr[1] = 126;  // Special value: Header extends for 2 bytes.
+    uint16_t len_be = HostToBE16(static_cast<uint16_t>(payload_len));
+    memcpy(&hdr[2], &len_be, sizeof(len_be));
+  } else {
+    hdr_len = 10;
+    hdr[1] = 127;  // Special value: Header extends for 4 bytes.
+    uint64_t len_be = HostToBE64(payload_len);
+    memcpy(&hdr[2], &len_be, sizeof(len_be));
+  }
+
+  sock->Send(hdr, hdr_len);
+  if (payload && payload_len > 0)
+    sock->Send(payload, payload_len);
+}
+
+HttpServerConnection::HttpServerConnection(std::unique_ptr<UnixSocket> s)
+    : sock(std::move(s)), rxbuf(PagedMemory::Allocate(kMaxRequestSize)) {}
+
+HttpServerConnection::~HttpServerConnection() = default;
+
+Optional<StringView> HttpRequest::GetHeader(StringView name) const {
+  for (size_t i = 0; i < num_headers; i++) {
+    if (headers[i].name.CaseInsensitiveEq(name))
+      return headers[i].value;
+  }
+  return nullopt;
+}
+
+HttpRequestHandler::~HttpRequestHandler() = default;
+void HttpRequestHandler::OnWebsocketMessage(const WebsocketMessage&) {}
+void HttpRequestHandler::OnWebsocketClose(HttpServerConnection*) {}
+
+}  // namespace base
+}  // namespace perfetto
