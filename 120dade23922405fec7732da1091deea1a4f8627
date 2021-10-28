@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "982a8a59_5803fc1c",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-28T09:48:07Z",
+      "side": 1,
+      "message": "Keeping it as it is",
+      "parentUuid": "b548690d_93c9e6c2",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 28
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9bf43de_9c426502",
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "I came with this by asking myself \"how do other products call this?\"\n\nhttps://screenshot.googleplex.com/6w4m977W9VCqCzj\nhttps://screenshot.googleplex.com/39uvhvyWhntGCNg\nhttps://screenshot.googleplex.com/6qe2PfQWF25YE6r\nhttps://screenshot.googleplex.com/BKLCApejDAWMkWn\n\n\nOther products seem to use \"shortcuts\". I am fine with whatever but maybe we should be consistent.",
       "parentUuid": "e69baf20_27506a02",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c9aa17_760721df",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-28T09:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9bf43de_9c426502",
       "range": {
         "startLine": 263,
         "startChar": 12,
