@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ac1eeb_ba3ffac7",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-28T08:38:46Z",
+      "side": 1,
+      "message": "can we make this something like:\n\n\nconst probes \u003d [];\n\nif (isCros(target) || isLinux(target)) {\n  probes.push(cpu, power, memory)\n} else if (isCHrome) {\n  probes.push(chromeProbe)\n} else {\n  probes.push(....)\n}\n\nreturn m(\u0027ul\u0027), probes);",
+      "range": {
+        "startLine": 1402,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 16
+      },
+      "revId": "2a5279b1fe3913c9138d91ab53cd1b43d25fb498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
