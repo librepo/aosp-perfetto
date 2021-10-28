@@ -68,6 +68,24 @@
       "parentUuid": "9abd3b5d_4a2dc567",
       "revId": "2d31ee1cc8dc0e8e3adb7a92ffea35c53508bf6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc0f735_b0576ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2021-10-28T19:54:10Z",
+      "side": 1,
+      "message": "oh. i didn\u0027t think this through, afaik art now has its own copy of perfetto headers (for APEX reasons), so this might not be worth it. you\u0027d have to\n\n1. change in perfetto.\n2. update perfetto prebuilts which include headers (ask dsrbecky) in ART and change the use there atomically.",
+      "parentUuid": "f616a3d3_374d9ff5",
+      "revId": "2d31ee1cc8dc0e8e3adb7a92ffea35c53508bf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
