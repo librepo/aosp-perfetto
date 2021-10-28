@@ -18,6 +18,46 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b42c6e2_7ead8f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-28T09:10:09Z",
+      "side": 1,
+      "message": "Thanks for putting this together!",
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb77f825_c1311965",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-28T09:10:09Z",
+      "side": 1,
+      "message": "Do you think that it\u0027s worth swapping \"Example Traces\" and \"Support\" sections as well?\n\nIn my experience, most of the folks (at least Chrome ones) who open Perfetto UI for the first time already have a trace from some source, so \"Example Traces\" section is of limited value to them and an argument can be made that Controls / Documentation / Bugs are more useful for them than the examples.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 28
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9bf43de_9c426502",
@@ -31,6 +71,30 @@
       "writtenOn": "2021-10-28T08:41:02Z",
       "side": 1,
       "message": "since you are here can you call this \"Keyboard shortcuts\" ?",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69baf20_27506a02",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-28T09:10:09Z",
+      "side": 1,
+      "message": "Maybe \"Keyboard controls\"? (as technically \"shortcut\" implies that it\u0027s a shorter alternative and there doesn\u0027t seem to be a keyboard-free alternative to scrolling, for example).",
+      "parentUuid": "d9bf43de_9c426502",
       "range": {
         "startLine": 263,
         "startChar": 12,
