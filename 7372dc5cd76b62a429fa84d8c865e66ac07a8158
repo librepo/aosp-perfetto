@@ -39,6 +39,30 @@
       },
       "revId": "7372dc5cd76b62a429fa84d8c865e66ac07a8158",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d17532_50ef3d07",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-10-28T05:58:16Z",
+      "side": 1,
+      "message": "In order to avoid putting \"img: null, descr: \u0027\u0027\" on every single compact probe instance. These arguments could be made optional, but that would make the code for rendering a regular probe having to provide default values for absent fields.\n\nHonestly I don\u0027t think that alternative would\u0027ve been worse, but it\u0027s just separate function came up to mind when writing the code first and that\u0027s why I stuck with it.",
+      "parentUuid": "699982bc_c32b6d81",
+      "range": {
+        "startLine": 657,
+        "startChar": 5,
+        "endLine": 659,
+        "endChar": 0
+      },
+      "revId": "7372dc5cd76b62a429fa84d8c865e66ac07a8158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
