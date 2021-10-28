@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891a637a_d04b9920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-28T08:41:02Z",
+      "side": 1,
+      "message": "I quite like this. LGTM with a minor comment.",
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bf43de_9c426502",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-10-28T08:41:02Z",
+      "side": 1,
+      "message": "since you are here can you call this \"Keyboard shortcuts\" ?",
+      "range": {
+        "startLine": 263,
+        "startChar": 12,
+        "endLine": 263,
+        "endChar": 20
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
