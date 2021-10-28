@@ -106,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9327930_defda72a",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-10-28T11:45:34Z",
+      "side": 1,
+      "message": "\u003e Support is something that you probably use once in a lifetime.\n\nNot quite sure whether it\u0027s true, especially nowadays when \"flags\" are listed under \"support\".\n\nAlso I don\u0027t have a good intuition on how frequently \"example traces\" are used — in my mind, it\u0027s something that is used either when folks first stumble upon ui.perfetto.dev or when folks are working on a new UI feature.",
+      "parentUuid": "982a8a59_5803fc1c",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 28
+      },
+      "revId": "120dade23922405fec7732da1091deea1a4f8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9bf43de_9c426502",
