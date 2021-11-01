@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39015a07_e2cf01f9",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T13:22:17Z",
+      "side": 1,
+      "message": "So the idea is that there has to be a separate method to check for a string without sensible default value (title and key for named recording profiles in this case), and throwing an exception is the cleanest way I can see to handle that situation. The idea is that user has to know whether the parser can fail or not, and in the former case wrap it into try-catch block when calling runParser.\n\nIn the particular scenario of named record configs, throws are OK because the only place we call it we use try-catch block.",
+      "parentUuid": "f26194c7_a271f833",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff3f265_a2a2995f",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-01T12:50:47Z",
       "side": 1,
       "message": "nit: from the name, I\u0027d have expected this to be a boolean field -- maybe instead \"result\" / \"object\" or similar?",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 7
+      },
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5897800_0881620e",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T13:22:17Z",
+      "side": 1,
+      "message": "Renamed to \"result\"",
+      "parentUuid": "8ff3f265_a2a2995f",
       "range": {
         "startLine": 165,
         "startChar": 2,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58f8fcc_1329b764",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T13:22:17Z",
+      "side": 1,
+      "message": "Yeah good point, added this together with short explanation of what the function does",
+      "parentUuid": "0a63fd4a_095155b8",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0e2c956_68571187",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf93e0bb_47b5b982",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T13:22:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e2c956_68571187",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be3ecdfc_25618cde",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-11-01T12:50:47Z",
       "side": 1,
       "message": "should we still log the error somewhere?",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28d423c_8759beac",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T13:22:17Z",
+      "side": 1,
+      "message": "Yeah, I guess that might be useful for troubleshooting potential problems with corrupted profiles - added a log call with the object",
+      "parentUuid": "be3ecdfc_25618cde",
       "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
