@@ -25,6 +25,7 @@
 #include <iterator>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/base/time.h"
 #include "perfetto/ext/base/utils.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
@@ -130,6 +131,13 @@ std::set<GroupAndName> FtraceConfigMuxer::GetFtraceEvents(
       events.insert(GroupAndName(group, name));
     }
   }
+
+  // If we're going to use a non-BOOTTIME clock, make sure that we enable
+  // print events so we can read the boottime sync snapshot in trace processor.
+  if (current_state_.ftrace_clock != protos::pbzero::FTRACE_CLOCK_UNSPECIFIED) {
+    InsertEvent("ftrace", "print", &events);
+  }
+
   if (RequiresAtrace(request)) {
     InsertEvent("ftrace", "print", &events);
 
@@ -561,7 +569,7 @@ bool FtraceConfigMuxer::ActivateConfig(FtraceConfigId id) {
       return false;
     }
   }
-
+  MaybeSnapshotFtraceClock();
   active_configs_.insert(id);
   return true;
 }
@@ -765,6 +773,17 @@ void FtraceConfigMuxer::DisableAtrace() {
   }
 
   PERFETTO_DLOG("...done");
+}
+
+void FtraceConfigMuxer::MaybeSnapshotFtraceClock() {
+  if (current_state_.ftrace_clock == protos::pbzero::FTRACE_CLOCK_UNSPECIFIED)
+    return;
+
+  std::string boot_ts = std::to_string(base::GetBootTimeNs().count());
+  std::string mono_ts = std::to_string(base::GetWallTimeNs().count());
+  std::string sync_marker =
+      "perfetto_clock_sync: boot_ts=" + boot_ts + " mono_ts=" + mono_ts;
+  ftrace_->WriteTraceMarker(sync_marker);
 }
 
 }  // namespace perfetto
