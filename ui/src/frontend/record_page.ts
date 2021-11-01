@@ -912,7 +912,9 @@ function displayRecordConfigs() {
       loadConfigButton(autosaveConfigStore.get(), {type: 'AUTOMATIC'}),
     ]));
   }
-  for (const item of recordConfigStore.recordConfigs) {
+  for (const validated of recordConfigStore.recordConfigs) {
+    const item = validated.valid;
+    // TODO: also render some information about parsing errors
     configs.push(m('.config', [
       m('span.title-config', item.title),
       loadConfigButton(item.config, {type: 'NAMED', name: item.title}),
