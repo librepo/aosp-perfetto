@@ -124,14 +124,15 @@ class TraceSorter {
         TimestampedTracePiece(timestamp, packet_idx_++, std::move(data)));
   }
 
-  inline void PushFtraceEvent(uint32_t cpu,
-                              int64_t timestamp,
-                              TraceBlobView event,
-                              PacketSequenceState* state) {
+  inline void PushFtraceEvent(
+      uint32_t cpu,
+      int64_t timestamp,
+      TraceBlobView event,
+      std::shared_ptr<PacketSequenceStateGeneration> generation) {
     auto* queue = GetQueue(cpu + 1);
-    queue->Append(TimestampedTracePiece(
-        timestamp, packet_idx_++,
-        FtraceEventData{std::move(event), state->current_generation()}));
+    queue->Append(
+        TimestampedTracePiece(timestamp, packet_idx_++,
+                              FtraceEventData{std::move(event), generation}));
     UpdateGlobalTs(queue);
   }
   inline void PushInlineFtraceEvent(uint32_t cpu,
