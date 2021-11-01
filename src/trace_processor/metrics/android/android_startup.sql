@@ -566,13 +566,24 @@ FROM launches;
 
 DROP VIEW IF EXISTS android_startup_event;
 CREATE VIEW android_startup_event AS
-SELECT
-  'slice' as track_type,
-  'Android App Startups' as track_name,
-  l.ts as ts,
-  l.dur as dur,
-  l.package as slice_name
-FROM launches l;
+SELECT * FROM
+(
+  SELECT
+    'slice' as track_type,
+    'Android App Startups' as track_name,
+    l.ts as ts,
+    l.dur as dur,
+    l.package as slice_name
+  FROM launches l
+  UNION
+    SELECT
+    'slice' as track_type,
+    'FOO' as track_name,
+    l.ts as ts,
+    l.dur as dur,
+    l.package as slice_name
+  FROM launches l
+);
 
 DROP VIEW IF EXISTS android_startup_output;
 CREATE VIEW android_startup_output AS
