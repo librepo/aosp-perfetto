@@ -17,11 +17,16 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_TOKENIZER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_TOKENIZER_H_
 
-#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include <stdint.h>
+#include <memory>
+
 #include "src/trace_processor/importers/common/clock_tracker.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/trace_blob_view.h"
+
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -33,13 +38,27 @@ class FtraceTokenizer {
   explicit FtraceTokenizer(TraceProcessorContext* context)
       : context_(context) {}
 
-  base::Status TokenizeFtraceBundle(TraceBlobView bundle, PacketSequenceState*);
+  base::Status TokenizeFtraceBundle(TraceBlobView bundle,
+                                    PacketSequenceState*,
+                                    uint32_t packet_sequence_id);
 
  private:
-  void TokenizeFtraceEvent(uint32_t cpu,
-                           ClockTracker::ClockId,
-                           TraceBlobView event,
-                           PacketSequenceState*);
+  struct PendingBundle {
+    TraceBlobView view;
+    std::shared_ptr<PacketSequenceStateGeneration> generation;
+    uint32_t packet_sequence_id;
+  };
+
+  base::Status TokenizeFtraceBundle(
+      TraceBlobView bundle,
+      const protos::pbzero::FtraceEventBundle::Decoder& decoder,
+      std::shared_ptr<PacketSequenceStateGeneration> generation,
+      uint32_t packet_sequence_id);
+  void TokenizeFtraceEvent(
+      uint32_t cpu,
+      ClockTracker::ClockId,
+      TraceBlobView event,
+      std::shared_ptr<PacketSequenceStateGeneration> generation);
   void TokenizeFtraceCompactSched(uint32_t cpu,
                                   ClockTracker::ClockId,
                                   protozero::ConstBytes);
@@ -53,6 +72,14 @@ class FtraceTokenizer {
       ClockTracker::ClockId,
       const protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact,
       const std::vector<StringId>& string_table);
+
+  base::Status TokenizeClockSyncPendingBundles();
+  bool ScanFtraceClockSyncPrintEvent(
+      const protos::pbzero::FtraceEventBundle::Decoder&,
+      uint32_t packet_sequence_id);
+
+  std::vector<PendingBundle> ftrace_clock_sync_pending_bundles_;
+  bool seen_ftrace_clock_sync_ = false;
 
   TraceProcessorContext* context_;
 };

@@ -17,13 +17,16 @@
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_sorter.h"
+#include "src/trace_processor/util/status_macros.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 
@@ -40,6 +43,8 @@ using protos::pbzero::FtraceEventBundle;
 
 namespace {
 
+static constexpr uint32_t kGlobalSequenceScopedClockId = 64;
+
 PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
     TraceProcessorContext* context,
     ClockTracker::ClockId clock_id,
@@ -53,11 +58,33 @@ PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
-base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
-                                                   PacketSequenceState* state) {
+base::Status FtraceTokenizer::TokenizeFtraceBundle(
+    TraceBlobView bundle,
+    PacketSequenceState* state,
+    uint32_t packet_sequence_id) {
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
+  // Scan the ftrace events for the print packet
+  int64_t clock = decoder.ftrace_clock();
+  if (clock == FtraceClock::FTRACE_CLOCK_GLOBAL && !seen_ftrace_clock_sync_) {
+    if (!ScanFtraceClockSyncPrintEvent(decoder, packet_sequence_id)) {
+      ftrace_clock_sync_pending_bundles_.push_back(PendingBundle{
+          std::move(bundle), state->current_generation(), packet_sequence_id});
+      return base::OkStatus();
+    }
+    seen_ftrace_clock_sync_ = true;
+    RETURN_IF_ERROR(TokenizeClockSyncPendingBundles());
+  }
+  return TokenizeFtraceBundle(std::move(bundle), decoder,
+                              state->current_generation(), packet_sequence_id);
+}
+
+base::Status FtraceTokenizer::TokenizeFtraceBundle(
+    TraceBlobView bundle,
+    const protos::pbzero::FtraceEventBundle::Decoder& decoder,
+    std::shared_ptr<PacketSequenceStateGeneration> generation,
+    uint32_t packet_sequence_id) {
   if (PERFETTO_UNLIKELY(!decoder.has_cpu())) {
     PERFETTO_ELOG("CPU field not found in FtraceEventBundle");
     context_->storage->IncrementStats(stats::ftrace_bundle_tokenizer_errors);
@@ -71,7 +98,8 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
       clock_id = BuiltinClock::BUILTIN_CLOCK_BOOTTIME;
       break;
     case FtraceClock::FTRACE_CLOCK_GLOBAL:
-      clock_id = BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+      clock_id = ClockTracker::SeqScopedClockIdToGlobal(
+          packet_sequence_id, kGlobalSequenceScopedClockId);
       break;
     case FtraceClock::FTRACE_CLOCK_LOCAL:
       return util::ErrStatus("Unable to parse ftrace packets with local clock");
@@ -86,16 +114,18 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
 
   for (auto it = decoder.event(); it; ++it) {
     size_t off = bundle.offset_of(it->data());
-    TokenizeFtraceEvent(cpu, clock_id, bundle.slice(off, it->size()), state);
+    TokenizeFtraceEvent(cpu, clock_id, bundle.slice(off, it->size()),
+                        generation);
   }
-  return base::OkStatus();
+  return util::OkStatus();
 }
 
 PERFETTO_ALWAYS_INLINE
-void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
-                                          ClockTracker::ClockId clock_id,
-                                          TraceBlobView event,
-                                          PacketSequenceState* state) {
+void FtraceTokenizer::TokenizeFtraceEvent(
+    uint32_t cpu,
+    ClockTracker::ClockId clock_id,
+    TraceBlobView event,
+    std::shared_ptr<PacketSequenceStateGeneration> generation) {
   constexpr auto kTimestampFieldNumber =
       protos::pbzero::FtraceEvent::kTimestampFieldNumber;
   constexpr auto kTimestampFieldTag = MakeTagVarInt(kTimestampFieldNumber);
@@ -134,7 +164,8 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
       ResolveTraceTime(context_, clock_id, int64_timestamp);
   if (!timestamp)
     return;
-  context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event), state);
+  context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event),
+                                    std::move(generation));
 }
 
 PERFETTO_ALWAYS_INLINE
@@ -248,6 +279,70 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
       !timestamp_it && !pid_it && !tcpu_it && !prio_it && !comm_it;
   if (parse_error || !sizes_match)
     context_->storage->IncrementStats(stats::compact_sched_has_parse_errors);
+}
+
+base::Status FtraceTokenizer::TokenizeClockSyncPendingBundles() {
+  for (auto& bundle : ftrace_clock_sync_pending_bundles_) {
+    protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.view.data(),
+                                                       bundle.view.length());
+    RETURN_IF_ERROR(TokenizeFtraceBundle(std::move(bundle.view), decoder,
+                                         bundle.generation,
+                                         bundle.packet_sequence_id));
+  }
+  ftrace_clock_sync_pending_bundles_.clear();
+  return base::OkStatus();
+}
+
+bool FtraceTokenizer::ScanFtraceClockSyncPrintEvent(
+    const protos::pbzero::FtraceEventBundle::Decoder& decoder,
+    uint32_t packet_sequence_id) {
+  constexpr auto kPrintFieldNumber =
+      protos::pbzero::FtraceEvent::kPrintFieldNumber;
+  constexpr auto kTimestampFieldNumber =
+      protos::pbzero::FtraceEvent::kTimestampFieldNumber;
+  static constexpr char kMonoTsField[] = "mono_ts=";
+
+  for (auto it = decoder.event(); it; ++it) {
+    ProtoDecoder event(*it);
+    auto print_field = event.FindField(kPrintFieldNumber);
+    if (!print_field)
+      continue;
+
+    protos::pbzero::PrintFtraceEvent::Decoder print(print_field.as_bytes());
+    base::StringView buf(print.buf());
+    if (!buf.StartsWith("perfetto_clock_sync"))
+      continue;
+
+    size_t mono_ts_idx = buf.find(kMonoTsField);
+    if (mono_ts_idx == base::StringView::npos)
+      continue;
+
+    size_t newline_idx = buf.find("\n");
+    if (newline_idx == base::StringView::npos)
+      continue;
+
+    size_t start_idx = mono_ts_idx + strlen(kMonoTsField);
+    std::string mono_ts_str =
+        buf.substr(start_idx, newline_idx - start_idx).ToStdString();
+    base::Optional<int64_t> opt_mono_ts =
+        base::CStringToInt64(mono_ts_str.c_str());
+    if (!opt_mono_ts)
+      continue;
+
+    auto ts_field = event.FindField(kTimestampFieldNumber);
+    if (!ts_field)
+      continue;
+    int64_t global_ts = ts_field.as_int64();
+
+    ClockTracker::ClockId global_id = ClockTracker::SeqScopedClockIdToGlobal(
+        packet_sequence_id, kGlobalSequenceScopedClockId);
+    context_->clock_tracker->AddSnapshot(
+        {ClockTracker::ClockValue(global_id, global_ts),
+         ClockTracker::ClockValue(BuiltinClock::BUILTIN_CLOCK_MONOTONIC,
+                                  *opt_mono_ts)});
+    return true;
+  }
+  return false;
 }
 
 }  // namespace trace_processor
