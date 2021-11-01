@@ -18,11 +18,15 @@
 
 #include <vector>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/data_source_config.h"
@@ -133,6 +137,33 @@ struct AndroidPowerDataSource::DynamicLibLoader {
   }
 };
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+using ScopedDir = base::ScopedResource<DIR*, closedir, nullptr>;
+
+static std::vector<std::string> GetSysfsBatteryDirs() {
+  static const char* kSysPowerSupplyDirName = "/sys/class/power_supply/";
+  static const char* kPowerSupplyTypeBattery = "Battery";
+  ScopedDir power_supply_dir(opendir(kSysPowerSupplyDirName));
+  std::vector<std::string> battery_dirs;
+  if (!power_supply_dir.get())
+    return battery_dirs;
+  for (auto* ent = readdir(power_supply_dir.get()); ent;
+       ent = readdir(power_supply_dir.get())) {
+    std::string dir_name = std::string(kSysPowerSupplyDirName) + ent->d_name;
+    std::string buf;
+    if (!base::ReadFile(dir_name + "/type", &buf) ||
+        base::StripSuffix(buf, "\n") != kPowerSupplyTypeBattery)
+      continue;
+    buf.clear();
+    if (!base::ReadFile(dir_name + "/present", &buf) ||
+        base::StripSuffix(buf, "\n") != "1")
+      continue;
+    battery_dirs.push_back(dir_name);
+  }
+  return battery_dirs;
+}
+#endif
+
 AndroidPowerDataSource::AndroidPowerDataSource(
     DataSourceConfig cfg,
     base::TaskRunner* task_runner,
@@ -222,6 +253,7 @@ void AndroidPowerDataSource::WriteBatteryCounters() {
   packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
   auto* counters_proto = packet->set_battery();
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   for (size_t i = 0; i < counters_enabled_.size(); i++) {
     if (!counters_enabled_.test(i))
       continue;
@@ -252,6 +284,47 @@ void AndroidPowerDataSource::WriteBatteryCounters() {
         break;
     }
   }
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+  static base::NoDestructor<std::vector<std::string> > battery_dirs(
+      GetSysfsBatteryDirs());
+  for (const auto& dir : battery_dirs.ref()) {
+    for (size_t i = 0; i < counters_enabled_.size(); i++) {
+      if (!counters_enabled_.test(i))
+        continue;
+      auto counter = static_cast<android_internal::BatteryCounter>(i);
+      std::string buf;
+
+      switch (counter) {
+        case android_internal::BatteryCounter::kUnspecified:
+          PERFETTO_DFATAL("Unspecified counter");
+          break;
+
+        case android_internal::BatteryCounter::kCharge:
+          if (base::ReadFile(dir + "/charge_now", &buf)) {
+            counters_proto->set_charge_counter_uah(
+                strtol(buf.c_str(), nullptr, 10));
+          }
+          break;
+
+        case android_internal::BatteryCounter::kCapacityPercent:
+          if (base::ReadFile(dir + "/capacity", &buf)) {
+            counters_proto->set_capacity_percent(
+                static_cast<float>(strtol(buf.c_str(), nullptr, 10)));
+          }
+          break;
+
+        case android_internal::BatteryCounter::kCurrent:
+        case android_internal::BatteryCounter::kCurrentAvg:
+          if (base::ReadFile(dir + "/current_now", &buf)) {
+            counters_proto->set_current_avg_ua(
+                strtol(buf.c_str(), nullptr, 10));
+          }
+          break;
+      }
+      counters_proto = packet->set_battery();
+    }
+  }
+#endif
 }
 
 void AndroidPowerDataSource::WritePowerRailsData() {
