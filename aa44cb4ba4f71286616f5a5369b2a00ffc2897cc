@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2594e4_631e782c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-11-01T10:02:10Z",
+      "side": 1,
+      "message": "Thanks! lgtm.",
+      "revId": "aa44cb4ba4f71286616f5a5369b2a00ffc2897cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc80dfc6_7481d3ac",
+        "filename": "protos/perfetto/common/data_source_descriptor.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-11-01T10:02:10Z",
+      "side": 1,
+      "message": "Let\u0027s also mention when this was added like with the fields below.",
+      "revId": "aa44cb4ba4f71286616f5a5369b2a00ffc2897cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1457ca80_11b97340",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2021-11-01T10:02:10Z",
+      "side": 1,
+      "message": "Please mention the update functionality was added in Android T",
+      "range": {
+        "startLine": 32,
+        "startChar": 42,
+        "endLine": 32,
+        "endChar": 49
+      },
+      "revId": "aa44cb4ba4f71286616f5a5369b2a00ffc2897cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
