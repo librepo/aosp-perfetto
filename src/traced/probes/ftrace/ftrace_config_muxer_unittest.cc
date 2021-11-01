@@ -34,6 +34,7 @@ using testing::MatchesRegex;
 using testing::NiceMock;
 using testing::Not;
 using testing::Return;
+using testing::StartsWith;
 
 namespace perfetto {
 namespace {
@@ -254,6 +255,8 @@ TEST_F(FtraceConfigMuxerTest, AddSameNameEvents) {
   FtraceConfig config = CreateFtraceConfig({"group_one/foo", "group_two/foo"});
 
   FtraceConfigMuxer model(&ftrace, mock_table.get(), {});
+  ON_CALL(ftrace, ReadFileIntoString("/root/trace_clock"))
+      .WillByDefault(Return("local global [boot]"));
 
   static constexpr int kEventId1 = 1;
   Event event1;
@@ -356,6 +359,8 @@ TEST_F(FtraceConfigMuxerTest, TwoWildcardGroups) {
   FtraceConfig config = CreateFtraceConfig({"group_one/*", "group_two/*"});
 
   FtraceConfigMuxer model(&ftrace, mock_table.get(), {});
+  ON_CALL(ftrace, ReadFileIntoString("/root/trace_clock"))
+      .WillByDefault(Return("local global [boot]"));
 
   std::set<std::string> event_names = {"foo"};
   ON_CALL(ftrace, GetEventNamesForGroup("events/group_one"))
@@ -936,6 +941,41 @@ TEST_F(FtraceConfigMuxerTest, CompactSchedConfigWithInvalidFormat) {
   EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
               Contains(FtraceConfigMuxerTest::kFakeSchedSwitchEventId));
   EXPECT_FALSE(ds_config->compact_sched.enabled);
+}
+
+TEST_F(FtraceConfigMuxerTest, GlobalClockSnapshotsBootClock) {
+  MockFtraceProcfs ftrace;
+
+  FtraceConfigMuxer model(&ftrace, table_.get(), {});
+
+  ON_CALL(ftrace, ReadFileIntoString("/root/trace_clock"))
+      .WillByDefault(Return("[local] global"));
+  EXPECT_CALL(ftrace, ReadFileIntoString("/root/trace_clock"))
+      .Times(AnyNumber());
+
+  EXPECT_CALL(ftrace, ReadOneCharFromFile("/root/tracing_on"))
+      .Times(2)
+      .WillRepeatedly(Return('0'));
+  EXPECT_CALL(ftrace, WriteToFile("/root/buffer_size_kb", _));
+  EXPECT_CALL(ftrace, WriteToFile("/root/trace_clock", "global"));
+  EXPECT_CALL(ftrace, WriteToFile("/root/tracing_on", "1"));
+  EXPECT_CALL(ftrace,
+              WriteToFile("/root/events/sched/sched_switch/enable", "1"));
+
+  FtraceConfig config = CreateFtraceConfig({"sched_switch"});
+  FtraceConfigId id = model.SetupConfig(config);
+  ASSERT_TRUE(id);
+
+  // Print will be enabled for sync snapshots.
+  EXPECT_CALL(ftrace, WriteToFile("/root/trace_marker",
+                                  StartsWith("perfetto_clock_sync: boot_ts=")));
+  ASSERT_TRUE(model.ActivateConfig(id));
+
+  const FtraceDataSourceConfig* ds_config = model.GetDataSourceConfig(id);
+  ASSERT_TRUE(ds_config);
+  EXPECT_THAT(ds_config->event_filter.GetEnabledEvents(),
+              ElementsAreArray({FtraceConfigMuxerTest::kFakeSchedSwitchEventId,
+                                FtraceConfigMuxerTest::kFakePrintEventId}));
 }
 
 }  // namespace
