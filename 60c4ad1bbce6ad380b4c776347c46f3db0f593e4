@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79061db0_a5e88158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:53:58Z",
+      "side": 1,
+      "message": "nice, thanks!",
+      "revId": "60c4ad1bbce6ad380b4c776347c46f3db0f593e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da007ef1_face56eb",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:53:58Z",
+      "side": 1,
+      "message": "Let\u0027s copy the \"We reload ..\" comment here too for consistency 😊",
+      "revId": "60c4ad1bbce6ad380b4c776347c46f3db0f593e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
