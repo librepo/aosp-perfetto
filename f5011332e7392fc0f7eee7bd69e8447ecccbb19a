@@ -52,6 +52,24 @@
       "parentUuid": "60b18d13_314e7208",
       "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b788483_d5b06cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-01T16:00:36Z",
+      "side": 1,
+      "message": "With the parsing errors being explicitly visible and feedback for profile loading showing some feedback do you think there are any other blockers to submitting this?",
+      "parentUuid": "748a25e7_6f8e2ced",
+      "revId": "f5011332e7392fc0f7eee7bd69e8447ecccbb19a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
