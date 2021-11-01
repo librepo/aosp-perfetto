@@ -16,6 +16,23 @@
       "message": "Please take a look. Thanks.",
       "revId": "21475eeabc6c48ed82dabfc598f48245f05dae1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9fb46be_b54ebdff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T11:37:34Z",
+      "side": 1,
+      "message": "I assume you\u0027ve got a patch to update the internal protos in the works as well? 😊",
+      "revId": "21475eeabc6c48ed82dabfc598f48245f05dae1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
