@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6504786_072482e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "lgtm % nits! I see Hector is still out this week, so let me cc him and Octavian in case they\u0027d like to double check the typescript later.",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26194c7_a271f833",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "These throws are OK because the UI can\u0027t persist an item without these keys right?",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff3f265_a2a2995f",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "nit: from the name, I\u0027d have expected this to be a boolean field -- maybe instead \"result\" / \"object\" or similar?",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 7
+      },
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a63fd4a_095155b8",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "maybe add a comment to the exported methods that they will modify the input",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e2c956_68571187",
+        "filename": "ui/src/controller/validate_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "maybe add a comment somewhere that the validator will remove all keys that were parsed successfully, thus remaining keys are unknown/extra.",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3ecdfc_25618cde",
+        "filename": "ui/src/frontend/record_config.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-01T12:50:47Z",
+      "side": 1,
+      "message": "should we still log the error somewhere?",
+      "revId": "0dcb5228eedf3d4aab772f2bcf07bd511a039075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
