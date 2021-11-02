@@ -14,6 +14,8 @@
 
 import {_TextDecoder, _TextEncoder} from 'custom_utils';
 
+import {assertExists} from '../base/logging';
+
 import {Adb, AdbMsg, AdbStream, CmdType} from './adb_interfaces';
 
 const textEncoder = new _TextEncoder();
@@ -72,7 +74,8 @@ export class AdbOverWebUsb implements Adb {
   useChecksum = true;
 
   private lastStreamId = 0;
-  private dev: USBDevice|undefined;
+  private dev?: USBDevice;
+  private usbInterfaceNumber?: number;
   private usbReadEndpoint = -1;
   private usbWriteEpEndpoint = -1;
   private filter = {
@@ -80,6 +83,10 @@ export class AdbOverWebUsb implements Adb {
     subclassCode: 66,  // Android vendor specific subclass
     protocolCode: 1    // Adb protocol
   };
+
+  isConnected() {
+    return this.state !== AdbState.DISCONNECTED;
+  }
 
   async findDevice() {
     if (!('usb' in navigator)) {
@@ -117,6 +124,7 @@ export class AdbOverWebUsb implements Adb {
 
     const {configValue, usbInterfaceNumber, endpoints} =
         this.findInterfaceAndEndpoint();
+    this.usbInterfaceNumber = usbInterfaceNumber;
 
     this.usbReadEndpoint = this.findEndpointNumber(endpoints, 'in');
     this.usbWriteEpEndpoint = this.findEndpointNumber(endpoints, 'out');
@@ -141,7 +149,10 @@ export class AdbOverWebUsb implements Adb {
 
     new Map(this.streams).forEach((stream, _id) => stream.setClosed());
     console.assert(this.streams.size === 0);
+
+    await this.dev.releaseInterface(assertExists(this.usbInterfaceNumber));
     this.dev = undefined;
+    this.usbInterfaceNumber = undefined;
   }
 
   async startAuthentication() {
@@ -184,15 +195,26 @@ export class AdbOverWebUsb implements Adb {
   }
 
   receiveDeviceMessages() {
-    this.recv()
+    const self = this;
+    new Promise((resolve, reject) => {
+      // When connected, we either receive a message/error or we timeout.
+      // If we don't timeout and there is no error, we will keep holding the
+      // device interface and won't allow adb to access it.
+      // https://wicg.github.io/webusb/#abusing-a-device
+      // "Lastly, since USB devices are unable to distinguish requests from
+      // multiple sources, operating systems only allow a USB interface to have
+      // a single owning user-space or kernel-space driver."
+      self.recv().then(resolve, reject);
+      if (self.state === AdbState.CONNECTED) setTimeout(reject, 3000);
+    })
         .then(msg => {
-          this.onMessage(msg);
+          this.onMessage(msg as AdbMsg);
           this.receiveDeviceMessages();
         })
         .catch(e => {
           // Ignore error with "DEVICE_NOT_SET_ERROR" message since it is always
           // thrown after the device disconnects.
-          if (e.message !== DEVICE_NOT_SET_ERROR) {
+          if (e && e.message !== DEVICE_NOT_SET_ERROR) {
             console.error(`Exception in recv: ${e.name}. error: ${e.message}`);
           }
           this.disconnect();
@@ -216,12 +238,16 @@ export class AdbOverWebUsb implements Adb {
                ].indexOf(msg.cmd) >= 0) {
       const stream = this.streams.get(msg.arg1);
       if (!stream) {
-        console.warn(`Received message ${msg} for unknown stream ${msg.arg1}`);
+        console.warn(`Received message ${
+            JSON.stringify(msg)} for unknown stream ${msg.arg1}`);
         return;
       }
       stream.onMessage(msg);
     } else {
-      console.error(`Unexpected message `, msg, ` in state ${this.state}`);
+      console.error(
+          `Unexpected message `,
+          JSON.stringify(msg),
+          ` in state ${this.state}`);
     }
   }
 
