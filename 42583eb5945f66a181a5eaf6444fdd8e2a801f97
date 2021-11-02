@@ -22,6 +22,30 @@
       },
       "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbccb06_fcf86a0a",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-02T09:27:24Z",
+      "side": 1,
+      "message": "We are \"breaking\" the API, but:\n1. The result is still the same. If a code sets a flag to update categories from the extension, and they already have been updated they\u0027re not going to change anyway.\n2. The reason that this code is currently only requests Chrome categories when the Chrome target is selected, and it\u0027s done through this state property and corresponding action. I\u0027ve spent some time trying to disentangle that, and it\u0027s quite complicated. Given that this solution works I\u0027m not sure it makes sense to spend more time digging into it.\n\nThe fact that the actions are not applied instantly in WAI in my understanding: the state is updated between two threads and the updates are happening asynchronously. I don\u0027t think there\u0027s an easy way to change that for a particular flag.",
+      "parentUuid": "5511019a_4d01288d",
+      "range": {
+        "startLine": 638,
+        "startChar": 31,
+        "endLine": 638,
+        "endChar": 56
+      },
+      "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
