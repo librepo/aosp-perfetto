@@ -70,6 +70,30 @@
       },
       "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f762c6fc_494f2a2b",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-02T10:33:43Z",
+      "side": 1,
+      "message": "Marking unresolved for the rename 😊",
+      "parentUuid": "8dea3239_ffa9252c",
+      "range": {
+        "startLine": 638,
+        "startChar": 31,
+        "endLine": 638,
+        "endChar": 56
+      },
+      "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
