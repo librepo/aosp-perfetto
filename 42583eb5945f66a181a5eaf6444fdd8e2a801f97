@@ -94,6 +94,30 @@
       },
       "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8f6133_079ac188",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-02T10:45:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f762c6fc_494f2a2b",
+      "range": {
+        "startLine": 638,
+        "startChar": 31,
+        "endLine": 638,
+        "endChar": 56
+      },
+      "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
