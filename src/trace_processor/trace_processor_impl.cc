@@ -637,6 +637,38 @@ void CreateUnwrapMetricProtoFunction(sqlite3* db) {
   }
 }
 
+void AndroidSdkLevel(sqlite3_context* ctx, int argc, sqlite3_value**) {
+  if (argc != 0) {
+    sqlite3_result_error(ctx, "ANDROID_SDK_LEVEL: no args allowed", -1);
+    return;
+  }
+
+  MetadataTracker* metadata =
+      static_cast<MetadataTracker*>(sqlite3_user_data(ctx));
+  SqlValue value = metadata->GetMetadata(metadata::android_sdk_level);
+  if (value.is_null()) {
+    sqlite3_result_null(ctx);
+    return;
+  }
+
+  if (value.type != SqlValue::Type::kLong) {
+    sqlite3_result_error(ctx, "ANDROID_SDK_LEVEL: level is not an int", -1);
+    return;
+  }
+
+  sqlite3_result_int64(ctx, value.AsLong());
+}
+
+void CreateAndroidSdkLevelFunction(MetadataTracker* mt, sqlite3* db) {
+  auto ret = sqlite3_create_function_v2(
+      db, "ANDROID_SDK_LEVEL", 0, SQLITE_UTF8 | SQLITE_DETERMINISTIC, mt,
+      &AndroidSdkLevel, nullptr, nullptr, nullptr);
+  if (ret != SQLITE_OK) {
+    PERFETTO_FATAL("Error initializing ANDROID_SDK_LEVEL: %s",
+                   sqlite3_errmsg(db));
+  }
+}
+
 std::vector<std::string> SanitizeMetricMountPaths(
     const std::vector<std::string>& mount_paths) {
   std::vector<std::string> sanitized;
@@ -757,6 +789,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   CreateSourceGeqFunction(db);
   CreateValueAtMaxTsFunction(db);
   CreateUnwrapMetricProtoFunction(db);
+  CreateAndroidSdkLevelFunction(context_.metadata_tracker.get(), db);
 
   SetupMetrics(this, *db_, &sql_metrics_, cfg.skip_builtin_metric_paths);
 

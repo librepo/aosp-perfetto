@@ -659,7 +659,9 @@ void RunMetric(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
       fn_ctx->metrics->begin(), fn_ctx->metrics->end(),
       [path](const SqlMetricFile& metric) { return metric.path == path; });
   if (metric_it == fn_ctx->metrics->end()) {
-    sqlite3_result_error(ctx, "RUN_METRIC: Unknown filename provided", -1);
+    base::StackString<256> err("RUN_METRIC: Unknown filename provided %s",
+                               path);
+    sqlite3_result_error(ctx, err.c_str(), -1);
     return;
   }
   const auto& sql = metric_it->sql;

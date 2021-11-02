@@ -1071,6 +1071,8 @@ perfetto_genrule(
         "src/trace_processor/metrics/android/span_view_stats.sql",
         "src/trace_processor/metrics/android/startup/hsc.sql",
         "src/trace_processor/metrics/android/startup/launches.sql",
+        "src/trace_processor/metrics/android/startup/launches_maxsdk28.sql",
+        "src/trace_processor/metrics/android/startup/launches_minsdk29.sql",
         "src/trace_processor/metrics/android/thread_counter_span_view.sql",
         "src/trace_processor/metrics/android/unsymbolized_frames.sql",
         "src/trace_processor/metrics/chrome/actual_power_by_category.sql",
