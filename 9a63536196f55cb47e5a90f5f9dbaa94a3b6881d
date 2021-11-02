@@ -33,6 +33,23 @@
       "message": "We\u0027re going to need to update `tools/install-build-deps` right after this is merged (I can do it, but please remind me).\n\nLike we did in http://android-review.googlesource.com/1877237 after http://android-review.googlesource.com/1824203\n\nI don\u0027t know of a way of avoid breaking perfetto standalone build, without referencing a commit that\u0027s not on the master branch.",
       "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab6f250_9b030fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T15:27:18Z",
+      "side": 1,
+      "message": "+ primiano for owners approval",
+      "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
