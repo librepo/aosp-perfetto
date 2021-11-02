@@ -50,6 +50,24 @@
       "message": "+ primiano for owners approval",
       "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d47c46_ec38ee68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T17:27:01Z",
+      "side": 1,
+      "message": "Yeah in cases like this it\u0027s impossible because you can\u0027t know the sh1 upfront\nWe just let them break the CI and we fix it ourselves immediately after.\n\nThis is really because libunwindstack / profilers are the only place where we violated our NDK-cleanliness.",
+      "parentUuid": "fa9a15b7_a1bc43f9",
+      "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
