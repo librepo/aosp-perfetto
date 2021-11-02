@@ -36,6 +36,7 @@
 #include "perfetto/protozero/message.h"
 #include "perfetto/protozero/message_handle.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
+#include "src/traced/probes/ftrace/ftrace_clock_snapshot.h"
 #include "src/traced/probes/ftrace/ftrace_metadata.h"
 #include "src/traced/probes/ftrace/proto_translation_table.h"
 
@@ -68,6 +69,7 @@ class CpuReader {
   CpuReader(size_t cpu,
             const ProtoTranslationTable* table,
             LazyKernelSymbolizer* symbolizer,
+            const FtraceClockSnapshot*,
             base::ScopedFile trace_fd);
   ~CpuReader();
 
@@ -241,6 +243,7 @@ class CpuReader {
                                         const size_t pages_read,
                                         const ProtoTranslationTable* table,
                                         LazyKernelSymbolizer* symbolizer,
+                                        const FtraceClockSnapshot*,
                                         protos::pbzero::FtraceClock);
 
   void set_ftrace_clock(protos::pbzero::FtraceClock clock) {
@@ -264,7 +267,9 @@ class CpuReader {
   const size_t cpu_;
   const ProtoTranslationTable* const table_;
   LazyKernelSymbolizer* const symbolizer_;
+  const FtraceClockSnapshot* const ftrace_clock_snapshot_;
   base::ScopedFile trace_fd_;
+  base::ScopedFile cpu_stats_fd_;
   protos::pbzero::FtraceClock ftrace_clock_{};
 };
 

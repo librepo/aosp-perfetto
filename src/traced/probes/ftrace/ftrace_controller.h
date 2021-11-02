@@ -111,13 +111,17 @@ class FtraceController {
   void StartIfNeeded();
   void StopIfNeeded();
 
+  void MaybeSnapshotFtraceClock();
+
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
   base::PagedMemory parsing_mem_;
+  base::ScopedFile cpu_zero_stats_fd_;
   std::unique_ptr<LazyKernelSymbolizer> symbolizer_;
   std::unique_ptr<FtraceProcfs> ftrace_procfs_;
   std::unique_ptr<ProtoTranslationTable> table_;
   std::unique_ptr<FtraceConfigMuxer> ftrace_config_muxer_;
+  std::unique_ptr<FtraceClockSnapshot> ftrace_clock_snapshot_;
   int generation_ = 0;
   bool atrace_running_ = false;
   std::vector<PerCpuState> per_cpu_;  // empty if tracing isn't active
