@@ -16,6 +16,23 @@
       "message": "Isabelle moved teams 1y ago (which is a good reminder for us to update OWNERS, sry about that).\n\n+ daniele ",
       "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9a15b7_a1bc43f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T15:26:56Z",
+      "side": 1,
+      "message": "We\u0027re going to need to update `tools/install-build-deps` right after this is merged (I can do it, but please remind me).\n\nLike we did in http://android-review.googlesource.com/1877237 after http://android-review.googlesource.com/1824203\n\nI don\u0027t know of a way of avoid breaking perfetto standalone build, without referencing a commit that\u0027s not on the master branch.",
+      "revId": "9a63536196f55cb47e5a90f5f9dbaa94a3b6881d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
