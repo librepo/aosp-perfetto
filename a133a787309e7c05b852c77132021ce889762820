@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03ec8ec_3b2f7290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T17:54:39Z",
+      "side": 1,
+      "message": "LGTM althogh if you unnest the 2xint64 snapshot (see comment in other cl) this will need a little tweak.\n\nAlso, in another cl, would be nice to check in a trace capture from a O device with the previous CL applied, and add a test in TP.",
+      "revId": "a133a787309e7c05b852c77132021ce889762820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866bab3d_0b4c6624",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T17:54:39Z",
+      "side": 1,
+      "message": "this is really kFtraceGlobalClockIdForOldKernels \u003d 64;",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "a133a787309e7c05b852c77132021ce889762820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
