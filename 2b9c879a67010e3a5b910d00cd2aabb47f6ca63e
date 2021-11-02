@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d744005_45b12e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T14:33:26Z",
+      "side": 1,
+      "message": "Also I think this should have been  a different method.\nIf you use the SDK against an older verison of the service, this will register a new data source every time you try to update the descriptor.\n\nInstead if we had a dedicated IPC entrypoint it would do nothing (which is strictly better than registering a new one IMHO)",
+      "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45545786_6b791041",
