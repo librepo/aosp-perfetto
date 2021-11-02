@@ -46,6 +46,30 @@
       },
       "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dea3239_ffa9252c",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-02T10:33:22Z",
+      "side": 1,
+      "message": "Fair enough, and nowadays the category set returned by chrome is constant. Let\u0027s change this the naming here a bit though to reflect the change in behavior -- I\u0027d propose renaming \"update(d)\" to \"fetch(ed)\". WDYT?\n\nWe may have to revisit this at some point later again, when we also want to support getting category sets from other targets (e.g. ADB-connected devices).",
+      "parentUuid": "bcbccb06_fcf86a0a",
+      "range": {
+        "startLine": 638,
+        "startChar": 31,
+        "endLine": 638,
+        "endChar": 56
+      },
+      "revId": "42583eb5945f66a181a5eaf6444fdd8e2a801f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
