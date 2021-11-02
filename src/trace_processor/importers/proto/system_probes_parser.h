@@ -32,6 +32,7 @@ class TraceProcessorContext;
 class SystemProbesParser {
  public:
   using ConstBytes = protozero::ConstBytes;
+  using ConstChars = protozero::ConstChars;
 
   explicit SystemProbesParser(TraceProcessorContext*);
 
@@ -42,6 +43,7 @@ class SystemProbesParser {
   void ParseCpuInfo(ConstBytes);
 
  private:
+  void ParseAndroidBuildFingerprint(ConstChars);
   void ParseThreadStats(int64_t timestamp, uint32_t pid, ConstBytes);
   inline bool IsValidCpuFreqIndex(uint32_t freq) const;
 
