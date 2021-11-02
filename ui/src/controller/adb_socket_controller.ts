@@ -345,7 +345,8 @@ export class AdbSocketConsumerPort extends AdbBaseConsumerPort {
         if (msgInvokeMethodReply && msgInvokeMethodReply.replyProto) {
           if (!msgInvokeMethodReply.success) {
             console.error(
-                'Unsuccessful method invocation: ', msgInvokeMethodReply);
+                'Unsuccessful method invocation: ',
+                JSON.stringify(msgInvokeMethodReply));
             return;
           }
           this.decodeResponse(

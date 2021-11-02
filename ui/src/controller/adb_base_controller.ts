@@ -90,7 +90,7 @@ export abstract class AdbBaseConsumerPort extends RpcConsumerPort {
   }
 
   private deviceDisconnected() {
-    return !this.device || !this.device.opened;
+    return !this.device || !this.device.opened || !this.adb.isConnected();
   }
 
   setDurationStatus(enableTracingProto: Uint8Array) {
