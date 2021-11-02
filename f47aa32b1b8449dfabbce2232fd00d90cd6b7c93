@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f93f746_4c66ef76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T15:49:47Z",
+      "side": 1,
+      "message": "Changed as discussed offline - PTAL thanks!",
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a1e24e_dd300fd5",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T15:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd0894b_e0c118b9",
+      "range": {
+        "startLine": 780,
+        "startChar": 10,
+        "endLine": 780,
+        "endChar": 11
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd868043_9c84082f",
@@ -81,6 +105,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0f9a4b_96e821d4",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T15:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd868043_9c84082f",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 72
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34fe1e7_5aeca384",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T15:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd868043_9c84082f",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 72
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6788728_ca3334bf",
@@ -94,6 +166,30 @@
       "writtenOn": "2021-11-02T11:49:58Z",
       "side": 1,
       "message": "just\n\nadb shell \u0027test -f /sys/kernel/tracing \u0026\u0026 echo 0 \u003e /sys/kernel/tracing/tracing_on || echo 0 \u003e /sys/kernel/debug/tracing/tracing_on\u0027",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7496c8b3_4aa381c6",
+        "filename": "tools/tmux",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T15:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6788728_ca3334bf",
       "range": {
         "startLine": 59,
         "startChar": 0,
