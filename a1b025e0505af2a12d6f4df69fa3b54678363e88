@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee6082f_b27e6d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "Thanks! A couple of comments",
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a21d865_ff0bd5c0",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "nit: no need as it\u0027s already part of the header, because it\u0027s in the signature (but not big deal)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c5c060_5a4cda6e",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "ignore_result(parent_cb)",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 18
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39833830_583652a6",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "make this just --wait and remove the arg. Hardcode it to 30s. Otherwise it\u0027s too hard to use.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 24
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34ddd9c_dd6b2763",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "ditto (remember to switch to no_argument)\n\nAlso maybe I\u0027d make this\n\n--background-wait (and make it imply --background), so we can have one command do deal with it. So if you assign a letter (\u0027D\u0027) you can just do perfetto -D .... to do what most people want",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 23
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bf9d86_371b88eb",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "WaitOnBgProcessPipe? \"background report\" is a bit too cryptic imho",
+      "range": {
+        "startLine": 729,
+        "startChar": 15,
+        "endLine": 729,
+        "endChar": 38
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54b926c_0db28d5c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "I\u0027d probably fold this into the other and just have one\n\nNotifyBgParentProc(bool success, base::StringView error \u003d {}) {\n\n}",
+      "range": {
+        "startLine": 740,
+        "startChar": 18,
+        "endLine": 740,
+        "endChar": 36
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4306c93_6d1d71db",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "I\u0027d probably just write one byte fron an enum (kSuccess\u003d0, kTimeout\u003d1, kRateLimiterError\u003d2 and so on).\n\nThere are a bunch of problems here due to the fact that that a pipe is not message-oriented, but is more like a SOCK_STREAM:\n\n1. Here you\u0027d have to use base::WriteAll really\n2. On the receiving side, you need to know when you are done receiving the error.\n3. So you really should write here \"\u003c0|1 for success\u003e\u003cerror length\u003e\u003cerror\u003e\" and wait for N bytes on the other end.\n\nBut all this is overkill, so one byte should do it.",
+      "range": {
+        "startLine": 758,
+        "startChar": 1,
+        "endLine": 762,
+        "endChar": 43
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96bfcd9_bd942494",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "I think these should really be CHECK()s",
+      "range": {
+        "startLine": 768,
+        "startChar": 2,
+        "endLine": 775,
+        "endChar": 0
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac016f5_1c1ab233",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "base::ArraySize(pollfds) from utils.h",
+      "range": {
+        "startLine": 782,
+        "startChar": 37,
+        "endLine": 782,
+        "endChar": 73
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0777e2bd_e127014a",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "just PERFETTO_CHECK(ret \u003e\u003d 0)",
+      "range": {
+        "startLine": 784,
+        "startChar": 2,
+        "endLine": 787,
+        "endChar": 5
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141abcd8_96599ba7",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "just read one byte and report the nueric error.\nWe don\u0027t need the text of the error. In 99% of the cases those errors won\u0027t happen.",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 812,
+        "endChar": 3
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60baffaf_91985e98",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "RateLimiter failure (but then see my other comment, I think these shoudl just be an enum)",
+      "range": {
+        "startLine": 913,
+        "startChar": 27,
+        "endLine": 913,
+        "endChar": 38
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f967d2_bdbb1f2e",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191e61a7_87aece88",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "just --wait",
+      "range": {
+        "startLine": 91,
+        "startChar": 40,
+        "endLine": 91,
+        "endChar": 57
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adc46b1_ad70446f",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 97,
+        "startChar": 40,
+        "endLine": 97,
+        "endChar": 57
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0273d1_8e259d11",
+        "filename": "src/perfetto_cmd/perfetto_cmd.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:27:06Z",
+      "side": 1,
+      "message": "NotifyXXX? Signal makes me think of kill() / signal handlers.",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 13
+      },
+      "revId": "a1b025e0505af2a12d6f4df69fa3b54678363e88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
