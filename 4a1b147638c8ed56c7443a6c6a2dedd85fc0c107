@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8098bebb_ce3206ed",
+        "filename": "include/perfetto/ext/base/android_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T12:40:49Z",
+      "side": 1,
+      "message": "I was thinking about not including android_utils.cc in the non android builds",
+      "parentUuid": "979f4380_5278c8ae",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99d3e69_a353116f",
