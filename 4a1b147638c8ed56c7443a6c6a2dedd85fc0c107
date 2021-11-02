@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f227de1_57b28137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T09:37:29Z",
+      "side": 1,
+      "message": "LGTM with some minor comments. THanks for this!",
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e37bcb7_415a2fa9",
+        "filename": "include/perfetto/ext/base/android_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T09:37:29Z",
+      "side": 1,
+      "message": "weak comment, but I am not too strong:\nmaybe this entire header should be behind a #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID), and so the .cc file.\n\nThe downside is that the callsites need to do the same (but then I\u0027d argue they should think about that if they want some androd-specific behaviour).\n\nBut as a matter of facts all the call sites today are already behind a #if.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99d3e69_a353116f",
+        "filename": "src/base/android_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T09:37:29Z",
+      "side": 1,
+      "message": "nit: static_cast ?",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53916581_65e5c5a5",
+        "filename": "src/base/android_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T09:37:29Z",
+      "side": 1,
+      "message": "just for the sake of paranoy, can you add a \"\u0026\u0026 len \u003c sizeof(value_buf))?\nWon\u0027t be too surprised if 6 years ago some OEM had some bug in the implementation of this.",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
