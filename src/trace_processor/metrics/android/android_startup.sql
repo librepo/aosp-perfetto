@@ -22,6 +22,18 @@ SELECT RUN_METRIC('android/process_metadata.sql');
 -- Create the base CPU span join table.
 SELECT RUN_METRIC('android/android_cpu_agg.sql');
 
+SELECT DEFINE_EXPR("CREATE_STARTUP_SLICE", 1, "
+  AndroidStartupMetric_Slice(
+    'dur', $0,
+    'dur_ms', $0 / 1e6
+  )
+");
+
+SELECT DEFINE_VALUE("ANDROID_SDK_VERSION", "
+  SELECT int_value FROM metadata
+  WHERE name = 'android_sdk_version'
+");
+
 -- Create a span join safe launches view; since both views
 -- being span joined have an "id" column, we need to rename
 -- the id column for launches to disambiguate the two.
@@ -38,6 +50,12 @@ USING SPAN_JOIN(
   launches_span_join_safe,
   cpu_freq_sched_per_thread PARTITIONED cpu
 );
+
+SELECT
+  CREATE_STARTUP_SLICE(slice_proto.dur_ms)
+FROM slice_proto;
+
+SELECT ANDROID_SDK_VERSION();
 
 SELECT RUN_METRIC('android/cpu_info.sql');
 
