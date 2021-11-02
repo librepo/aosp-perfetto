@@ -231,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40372bcc_9a0d3432",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-02T14:08:07Z",
+      "side": 1,
+      "message": "Just wanted to mention that, in the past, the proposed solution to \"flows should be able to tie together different kinds of events, not just slices\" was that \"slice\" and \"sched\" and all the other tables should be \"child\" tables of a new \"event\" table. As a consequence, you\u0027d then be able to replace \"slice_id\" here everywhere with \"event_id\", because both slices and sched events (and debug slices etc., hopefully?) would have such an ID 😊\n\n+Lalit as well",
+      "parentUuid": "6b9472f4_9ade8dab",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92960655_f9cc87be",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
