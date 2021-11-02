@@ -150,6 +150,7 @@ class FtraceConfigMuxer {
   void SetupBufferSize(const FtraceConfig& request);
   void UpdateAtrace(const FtraceConfig& request);
   void DisableAtrace();
+  void MaybeSnapshotFtraceClock();
 
   // This processes the config to get the exact events.
   // group/* -> Will read the fs and add all events in group.

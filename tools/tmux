@@ -56,7 +56,14 @@ function tmux_ensure_bash() {
 
 function reset_tracing() {
   if is_android "$OUT"; then
-    adb shell 'echo 0 > /d/tracing/tracing_on'
+    # Newer versions of Android don't have debugfs mounted at all
+    # anymore so use /sys/kernel/tracing if /d/tracing doesn't exist
+    local dtracing_code=$(adb shell 'ls /d/tracing' 2> /dev/null; echo $?)
+    if [[ $dtracing_code == 0 ]]; then
+        adb shell 'echo 0 > /d/tracing/tracing_on'
+    else
+        adb shell 'echo 0 > /sys/kernel/tracing/tracing_on'
+    fi
   elif ! is_mac; then
     # shellcheck disable=SC2016
     local script='
