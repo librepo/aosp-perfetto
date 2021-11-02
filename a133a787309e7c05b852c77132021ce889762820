@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060f8f2a_c9561cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T20:25:08Z",
+      "side": 1,
+      "message": "Yup makes sense - needed to do this for startup metric validation anyway but will also add a more general timestamp parsing one.",
+      "parentUuid": "f03ec8ec_3b2f7290",
+      "revId": "a133a787309e7c05b852c77132021ce889762820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "866bab3d_0b4c6624",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-02T17:54:39Z",
       "side": 1,
       "message": "this is really kFtraceGlobalClockIdForOldKernels \u003d 64;",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 54
+      },
+      "revId": "a133a787309e7c05b852c77132021ce889762820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a83452_fd8f7045",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T20:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866bab3d_0b4c6624",
       "range": {
         "startLine": 43,
         "startChar": 26,
