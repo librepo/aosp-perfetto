@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979f4380_5278c8ae",
+        "filename": "include/perfetto/ext/base/android_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T10:31:16Z",
+      "side": 1,
+      "message": "Note about \"using the build system to limit only to android\"\n\nWe can\u0027t really do this (in general) since we have the amalgamated build. The one perfetto.cc source need to work on all platforms, so all files need to be in there.\n\nWhen we start shipping the amalgamated perfetto.cc we removed all (well... most) the per-os build system conditionals and rewrote everything as \"#if OS_xxx\" in the .cc files",
+      "parentUuid": "fec704e5_dcff45f8",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99d3e69_a353116f",
