@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c4d40e_ab36faee",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb805b4f_89050f17",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "908e7439_c7c77f4e",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-02T17:49:23Z",
       "side": 1,
       "message": "can you say explicitly \"the \u0027now ts:\u0027 field in tracefs/per_cpu/cpuX/stat\u0027",
+      "range": {
+        "startLine": 35,
+        "startChar": 50,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64acfb5_8a28833c",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908e7439_c7c77f4e",
       "range": {
         "startLine": 35,
         "startChar": 50,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b36120b_56e52581",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89831fb2_f48b8aba",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a8f91a_2533a559",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-11-02T17:49:23Z",
       "side": 1,
       "message": "instead of having a nested event that wastes 5 bytes to write 2 int64, can we just inline them?",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c98fda_71025854",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a8f91a_2533a559",
       "range": {
         "startLine": 97,
         "startChar": 11,
@@ -173,6 +269,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5446500_9f236b51",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Leftover.",
+      "parentUuid": "8b5b9f1a_e20789da",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a56ca173_0f6b9a7a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Leftover.",
+      "parentUuid": "252543ca_fda047d9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecfbe33_33b96686",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-11-02T17:49:23Z",
       "side": 1,
       "message": "should this be nested under the if (ftrace_clock) above ?",
+      "range": {
+        "startLine": 389,
+        "startChar": 3,
+        "endLine": 389,
+        "endChar": 73
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "024057bb_70fd382a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "It doesn\u0027t change correctness as |ftrace_clock_snapshot| is set only if |ftrace_clock| is set. Maybe we should DCHECK?",
+      "parentUuid": "0ecfbe33_33b96686",
       "range": {
         "startLine": 389,
         "startChar": 3,
@@ -219,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7feccee7_febcfd8a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb82d4f_a1dbfbab",
+      "range": {
+        "startLine": 272,
+        "startChar": 19,
+        "endLine": 272,
+        "endChar": 32
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d43b955_730b816f",
@@ -236,6 +428,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2dfe93_6291830d",
+        "filename": "src/traced/probes/ftrace/ftrace_clock_snapshot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d43b955_730b816f",
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0d8296b_b9eb83a9",
@@ -249,6 +459,30 @@
       "writtenOn": "2021-11-02T17:49:23Z",
       "side": 1,
       "message": "this seems unused (probably cause you moved to controller.cc)",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41382f44_a39f60ac",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0d8296b_b9eb83a9",
       "range": {
         "startLine": 153,
         "startChar": 7,
@@ -282,6 +516,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5198c7_40ae4aa1",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "320972b8_02ebf3be",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84e4043_97efef55",
@@ -305,6 +563,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ea832d_7fdf2001",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84e4043_97efef55",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff73d9b_82da2fe1",
@@ -318,6 +600,30 @@
       "writtenOn": "2021-11-02T17:49:23Z",
       "side": 1,
       "message": "I\u0027d do this first before calling ReadFtraceNow, so the two clocks are as close as possible.\nIf you do this in this order, you are skewed by the cost of string parsing",
+      "range": {
+        "startLine": 470,
+        "startChar": 2,
+        "endLine": 470,
+        "endChar": 69
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a521e74a_6f4d5601",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T18:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff73d9b_82da2fe1",
       "range": {
         "startLine": 470,
         "startChar": 2,
