@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17fa6da_a780abf8",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T18:12:51Z",
+      "side": 1,
+      "message": "You\u0027re right, done, thanks.",
+      "parentUuid": "45599647_99428bcc",
+      "range": {
+        "startLine": 706,
+        "startChar": 49,
+        "endLine": 706,
+        "endChar": 72
+      },
+      "revId": "c3501797890fc894240cc8ea5f39f9668cecb01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488275e6_e8f94dd8",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-02T17:34:58Z",
       "side": 1,
       "message": "this should really be a char. If something goes wrong in future (e.g. somebody mixes the pipe and forgets to prefix the char) the code will be harder to debug.\nIf you say that this is a BgProcessStatus and recv on it, the compiler will still assume that the only possible values are 0,1,2 (the ones defined in the enum) which is not the case if you assume some bug on the pipe writing code.",
+      "range": {
+        "startLine": 743,
+        "startChar": 2,
+        "endLine": 743,
+        "endChar": 17
+      },
+      "revId": "c3501797890fc894240cc8ea5f39f9668cecb01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bf9b1b_4041d24c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T18:12:51Z",
+      "side": 1,
+      "message": "The compiler can\u0027t assume that the only values are 0,1,2. BgProcessStatus is an unscoped fixed size enum, which is basically a char.",
+      "parentUuid": "488275e6_e8f94dd8",
       "range": {
         "startLine": 743,
         "startChar": 2,
