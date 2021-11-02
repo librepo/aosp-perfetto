@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3160c679_7fd81d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T12:20:59Z",
+      "side": 1,
+      "message": "Actually taking this back.\nWe discussed offline. This won\u0027t work with ring buffer traces and is problematic for TP.\n\nWe figured the best way would be reading the \"now ts:\" in per_cpu/cpu*/stat and reporting that into each bundle, here-ish:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/traced/probes/ftrace/cpu_reader.cc?q\u003d%22bundle-%3Eset_ftrace_clock(ftrace_clock)%22\n\n",
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd0894b_e0c118b9",
