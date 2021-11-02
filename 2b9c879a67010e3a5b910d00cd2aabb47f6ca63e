@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45545786_6b791041",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T14:31:57Z",
+      "side": 1,
+      "message": "hmm If somebody does\n\nRegister(name\u003d\"foo\", id\u003d1);\nRegister(name\u003d\"bar\", id\u003d1);\n\nThis will end up registering two DS with the same ID but different name. Seems unideal?",
+      "range": {
+        "startLine": 2370,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 3
+      },
+      "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
