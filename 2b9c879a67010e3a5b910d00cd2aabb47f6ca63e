@@ -39,6 +39,30 @@
       },
       "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccf1bcc_448db561",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2021-11-02T15:57:10Z",
+      "side": 1,
+      "message": "My understanding is that the descriptor name is not something that should ever change. This was done out an abundance of caution to avoid incorrectly updating a descriptor, but it\u0027s probably not necessary.",
+      "parentUuid": "45545786_6b791041",
+      "range": {
+        "startLine": 2370,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 3
+      },
+      "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
