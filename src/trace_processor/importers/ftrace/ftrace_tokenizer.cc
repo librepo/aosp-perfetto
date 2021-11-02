@@ -40,6 +40,8 @@ using protos::pbzero::FtraceEventBundle;
 
 namespace {
 
+static constexpr uint32_t kGlobalSequenceScopedClockId = 64;
+
 PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
     TraceProcessorContext* context,
     ClockTracker::ClockId clock_id,
@@ -53,8 +55,10 @@ PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
-base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
-                                                   PacketSequenceState* state) {
+base::Status FtraceTokenizer::TokenizeFtraceBundle(
+    TraceBlobView bundle,
+    PacketSequenceState* state,
+    uint32_t packet_sequence_id) {
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
@@ -71,13 +75,20 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
       clock_id = BuiltinClock::BUILTIN_CLOCK_BOOTTIME;
       break;
     case FtraceClock::FTRACE_CLOCK_GLOBAL:
-      clock_id = BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+      clock_id = ClockTracker::SeqScopedClockIdToGlobal(
+          packet_sequence_id, kGlobalSequenceScopedClockId);
       break;
     case FtraceClock::FTRACE_CLOCK_LOCAL:
-      return util::ErrStatus("Unable to parse ftrace packets with local clock");
+      return base::ErrStatus("Unable to parse ftrace packets with local clock");
     default:
-      return util::ErrStatus(
+      return base::ErrStatus(
           "Unable to parse ftrace packets with unknown clock");
+  }
+
+  if (decoder.has_ftrace_clock_snapshot()) {
+    PERFETTO_DCHECK(clock_id != BuiltinClock::BUILTIN_CLOCK_BOOTTIME);
+    ParseFtraceClockSnapshot(decoder.ftrace_clock_snapshot(),
+                             packet_sequence_id);
   }
 
   if (decoder.has_compact_sched()) {
@@ -248,6 +259,27 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
       !timestamp_it && !pid_it && !tcpu_it && !prio_it && !comm_it;
   if (parse_error || !sizes_match)
     context_->storage->IncrementStats(stats::compact_sched_has_parse_errors);
+}
+
+void FtraceTokenizer::ParseFtraceClockSnapshot(protozero::ConstBytes snapshot,
+                                               uint32_t packet_sequence_id) {
+  using FtraceClockSnapshot =
+      protos::pbzero::FtraceEventBundle::FtraceClockSnapshot;
+
+  FtraceClockSnapshot::Decoder decoder(snapshot);
+
+  // If we've already seen a snapshot at this timestamp, don't unnecessarily
+  // add another entry to the clock tracker.
+  if (latest_ftrace_clock_snapshot_ts_ == decoder.ftrace_timestamp())
+    return;
+  latest_ftrace_clock_snapshot_ts_ = decoder.ftrace_timestamp();
+
+  ClockTracker::ClockId global_id = ClockTracker::SeqScopedClockIdToGlobal(
+      packet_sequence_id, kGlobalSequenceScopedClockId);
+  context_->clock_tracker->AddSnapshot(
+      {ClockTracker::ClockValue(global_id, decoder.ftrace_timestamp()),
+       ClockTracker::ClockValue(BuiltinClock::BUILTIN_CLOCK_BOOTTIME,
+                                decoder.boot_timestamp())});
 }
 
 }  // namespace trace_processor
