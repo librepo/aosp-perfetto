@@ -249,6 +249,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46cf0a0a_98be04d3",
+        "filename": "src/trace_processor/importers/common/flow_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-02T17:25:08Z",
+      "side": 1,
+      "message": "Right there was a plan to unify this but over time, there\u0027s not been a super big need for this (though with the pivot table + this problem now this might change).\n\nTech-wise, everything in trace processor is set up to do this. The only potential problem would be the perf cost!",
+      "parentUuid": "40372bcc_9a0d3432",
+      "revId": "2c33d16c47776bf680d786621316401158ff10ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92960655_f9cc87be",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 1
