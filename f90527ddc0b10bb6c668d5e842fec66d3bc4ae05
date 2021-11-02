@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "f90527ddc0b10bb6c668d5e842fec66d3bc4ae05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76065733_9434fd04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T14:55:01Z",
+      "side": 1,
+      "message": "Discussed offline. Adding the clock to each bundle in the other CL will simplify this.",
+      "revId": "f90527ddc0b10bb6c668d5e842fec66d3bc4ae05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
