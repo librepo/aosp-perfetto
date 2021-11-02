@@ -17,13 +17,16 @@
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/trace_sorter.h"
+#include "src/trace_processor/util/status_macros.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/trace/ftrace/ftrace.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 
@@ -40,6 +43,8 @@ using protos::pbzero::FtraceEventBundle;
 
 namespace {
 
+static constexpr uint32_t kGlobalSequenceScopedClockId = 64;
+
 PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
     TraceProcessorContext* context,
     ClockTracker::ClockId clock_id,
@@ -53,8 +58,10 @@ PERFETTO_ALWAYS_INLINE base::Optional<int64_t> ResolveTraceTime(
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
-base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
-                                                   PacketSequenceState* state) {
+base::Status FtraceTokenizer::TokenizeFtraceBundle(
+    TraceBlobView bundle,
+    PacketSequenceState* state,
+    uint32_t packet_sequence_id) {
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
@@ -71,7 +78,8 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
       clock_id = BuiltinClock::BUILTIN_CLOCK_BOOTTIME;
       break;
     case FtraceClock::FTRACE_CLOCK_GLOBAL:
-      clock_id = BuiltinClock::BUILTIN_CLOCK_MONOTONIC;
+      clock_id = ClockTracker::SeqScopedClockIdToGlobal(
+          packet_sequence_id, kGlobalSequenceScopedClockId);
       break;
     case FtraceClock::FTRACE_CLOCK_LOCAL:
       return util::ErrStatus("Unable to parse ftrace packets with local clock");
@@ -80,15 +88,22 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(TraceBlobView bundle,
           "Unable to parse ftrace packets with unknown clock");
   }
 
+  if (decoder.has_ftrace_clock_snapshot()) {
+    PERFETTO_DCHECK(clock_id != BuiltinClock::BUILTIN_CLOCK_BOOTTIME);
+    ParseFtraceClockSnapshot(decoder.ftrace_clock_snapshot(),
+                             packet_sequence_id);
+  }
+
   if (decoder.has_compact_sched()) {
     TokenizeFtraceCompactSched(cpu, clock_id, decoder.compact_sched());
   }
 
   for (auto it = decoder.event(); it; ++it) {
     size_t off = bundle.offset_of(it->data());
-    TokenizeFtraceEvent(cpu, clock_id, bundle.slice(off, it->size()), state);
+    TokenizeFtraceEvent(cpu, clock_id, bundle.slice(off, it->size()),
+                        state->current_generation());
   }
-  return base::OkStatus();
+  return util::OkStatus();
 }
 
 PERFETTO_ALWAYS_INLINE
@@ -248,6 +263,27 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
       !timestamp_it && !pid_it && !tcpu_it && !prio_it && !comm_it;
   if (parse_error || !sizes_match)
     context_->storage->IncrementStats(stats::compact_sched_has_parse_errors);
+}
+
+void FtraceTokenizer::ParseFtraceClockSnapshot(protozero::ConstBytes snapshot,
+                                               uint32_t packet_sequence_id) {
+  using FtraceClockSnapshot =
+      protos::pbzero::FtraceEventBundle::FtraceClockSnapshot;
+
+  FtraceClockSnapshot::Decoder decoder(snapshot);
+
+  // If we've already seen a snapshot at this timestamp, don't unnecessarily
+  // add another entry to the clock tracker.
+  if (latest_ftrace_clock_snapshot_ts_ == decoder.ftrace_timestamp())
+    return;
+  latest_ftrace_clock_snapshot_ts_ = decoder.ftrace_timestamp();
+
+  ClockTracker::ClockId global_id = ClockTracker::SeqScopedClockIdToGlobal(
+      packet_sequence_id, kGlobalSequenceScopedClockId);
+  context_->clock_tracker->AddSnapshot(
+      {ClockTracker::ClockValue(global_id, decoder.ftrace_timestamp()),
+       ClockTracker::ClockValue(BuiltinClock::BUILTIN_CLOCK_BOOTTIME,
+                                decoder.boot_timestamp())});
 }
 
 }  // namespace trace_processor
