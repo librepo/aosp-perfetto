@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff8a58bb_6e5f40b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T11:49:58Z",
+      "side": 1,
+      "message": "Thanks, makes a lot of sense. LGTM with minor comments",
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd0894b_e0c118b9",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T11:49:58Z",
+      "side": 1,
+      "message": "add a comment saying // UNSPECIFIED \u003d\u003d CLOCK_BOOTTIME, no need for sync marker.",
+      "range": {
+        "startLine": 780,
+        "startChar": 10,
+        "endLine": 780,
+        "endChar": 11
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd868043_9c84082f",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T11:49:58Z",
+      "side": 1,
+      "message": "can this be just:\n\nbase::StackString\u003c128\u003e sync_marker(\"perfetto_clock__sync: boot\u003d%\" PRId64 \", mono\u003d..., base::GetTIme.count(), ...) ?\n\nIt\u0027s way less code (in term of instructions generated) and less heap allocations",
+      "range": {
+        "startLine": 781,
+        "startChar": 0,
+        "endLine": 785,
+        "endChar": 72
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6788728_ca3334bf",
+        "filename": "tools/tmux",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T11:49:58Z",
+      "side": 1,
+      "message": "just\n\nadb shell \u0027test -f /sys/kernel/tracing \u0026\u0026 echo 0 \u003e /sys/kernel/tracing/tracing_on || echo 0 \u003e /sys/kernel/debug/tracing/tracing_on\u0027",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "8e78b3174a75bdc6db006d287439e58f94118005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
