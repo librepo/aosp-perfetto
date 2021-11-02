@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec704e5_dcff45f8",
+        "filename": "include/perfetto/ext/base/android_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T10:16:59Z",
+      "side": 1,
+      "message": "Done. I was undecided among:\n\n* the previous implementation\n* what you suggested\n* using the build system to limit only to android\n\nI\u0027m fine with what you suggested.",
+      "parentUuid": "8e37bcb7_415a2fa9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c99d3e69_a353116f",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10a7da7_9896e119",
+        "filename": "src/base/android_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T10:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c99d3e69_a353116f",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53916581_65e5c5a5",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-02T09:37:29Z",
       "side": 1,
       "message": "just for the sake of paranoy, can you add a \"\u0026\u0026 len \u003c sizeof(value_buf))?\nWon\u0027t be too surprised if 6 years ago some OEM had some bug in the implementation of this.",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "4a1b147638c8ed56c7443a6c6a2dedd85fc0c107",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a25c1d6_d3655dff",
+        "filename": "src/base/android_utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-02T10:16:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53916581_65e5c5a5",
       "range": {
         "startLine": 50,
         "startChar": 13,
