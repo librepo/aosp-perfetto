@@ -364,6 +364,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9117ea85_83424cca",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T19:34:27Z",
+      "side": 1,
+      "message": "I know but makes it easier to read and reason about the code",
+      "parentUuid": "024057bb_70fd382a",
+      "range": {
+        "startLine": 389,
+        "startChar": 3,
+        "endLine": 389,
+        "endChar": 73
+      },
+      "revId": "f47aa32b1b8449dfabbce2232fd00d90cd6b7c93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb82d4f_a1dbfbab",

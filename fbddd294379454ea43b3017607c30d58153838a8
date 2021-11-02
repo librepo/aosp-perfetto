@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23066b5_e2767f37",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T19:34:27Z",
+      "side": 1,
+      "message": "no need to change this but for a char sizeof() is enough",
+      "range": {
+        "startLine": 106,
+        "startChar": 47,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "fbddd294379454ea43b3017607c30d58153838a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1734e92b_49624dcc",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-02T19:34:27Z",
+      "side": 1,
+      "message": "{} to zero-initialize",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "fbddd294379454ea43b3017607c30d58153838a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
