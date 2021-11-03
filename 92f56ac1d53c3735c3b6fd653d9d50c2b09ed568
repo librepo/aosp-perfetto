@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fd1a0c_01b705a8",
+        "filename": "test/trace_processor/parsing/android_multiuser_switch.textproto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-03T23:23:30Z",
+      "side": 1,
+      "message": "Here\u0027s how the updated textproto trace looks: https://ui.perfetto.dev/#!/?s\u003d9c66b2e49dc3755a0fb9ffcb73171b0278b1451fac7864f4f6748f44a11f09e",
+      "revId": "92f56ac1d53c3735c3b6fd653d9d50c2b09ed568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
