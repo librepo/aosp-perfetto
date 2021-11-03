@@ -181,6 +181,7 @@ const SECTIONS: Section[] = [
     appendOpenedTraceTitle: true,
     items: [
       {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
+      {t: 'Toggle all tracks', a: toggleAllTracks, i: 'expand'},
       {
         t: 'Share',
         a: shareTrace,
@@ -548,6 +549,20 @@ function navigateInfo(e: Event) {
 function navigateViewer(e: Event) {
   e.preventDefault();
   Router.navigate('#!/viewer');
+}
+
+function toggleAllTracks(e: Event) {
+  e.preventDefault();
+
+  let newCollapsed = true;
+  for (const [_, track] of Object.entries(globals.state.trackGroups)) {
+    if (track.collapsed) {
+      newCollapsed = false;
+      break;
+    }
+  }
+
+  globals.dispatch(Actions.toggleAllTrackGroups({collapsed: newCollapsed}));
 }
 
 function shareTrace(e: Event) {
