@@ -20,6 +20,7 @@ package perfetto.protos;
 
 import "protos/perfetto/metrics/metrics.proto";
 import "protos/perfetto/metrics/chrome/blink_gc_metric.proto";
+import "protos/perfetto/metrics/chrome/dropped_frames.proto";
 import "protos/perfetto/metrics/chrome/frame_times.proto";
 import "protos/perfetto/metrics/chrome/media_metric.proto";
 import "protos/perfetto/metrics/chrome/reported_by_page.proto";
@@ -35,4 +36,5 @@ extend TraceMetrics {
   optional BlinkGcMetric blink_gc_metric = 1005;
   optional MediaMetric media_metric = 1006;
   optional TouchJank touch_jank = 1007;
+  optional DroppedFrames dropped_frames = 1008;
 }
