@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5b4d2d_2185202f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-03T15:21:45Z",
+      "side": 1,
+      "message": "One day I will learn to use them properly -_-",
+      "parentUuid": "c283ecb7_06c9bedf",
+      "revId": "38e1c36cdce855ec4697b39dbebc70b372d1ddf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc63431d_11236f10",
@@ -64,6 +82,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abeb3a41_db2a158c",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-03T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc63431d_11236f10",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "38e1c36cdce855ec4697b39dbebc70b372d1ddf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47220659_99ff022e",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-03T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d6c300_f2237eaf",
+      "range": {
+        "startLine": 42,
+        "startChar": 59,
+        "endLine": 42,
+        "endChar": 60
+      },
+      "revId": "38e1c36cdce855ec4697b39dbebc70b372d1ddf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f416780b_386c728f",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-11-03T15:03:14Z",
       "side": 1,
       "message": "nit: the",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "38e1c36cdce855ec4697b39dbebc70b372d1ddf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df81499_28d85269",
+        "filename": "docs/visualization/perfetto-ui-release-process.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-03T15:21:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f416780b_386c728f",
       "range": {
         "startLine": 43,
         "startChar": 2,
