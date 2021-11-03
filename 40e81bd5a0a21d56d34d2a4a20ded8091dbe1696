@@ -22,6 +22,30 @@
       },
       "revId": "40e81bd5a0a21d56d34d2a4a20ded8091dbe1696",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3cce87_4fe0f632",
+        "filename": "protos/perfetto/trace/track_event/chrome_process_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-03T13:26:07Z",
+      "side": 1,
+      "message": "I like the second version more, moved to ProcessDescriptor and added a comment",
+      "parentUuid": "896050ea_7c0cca0e",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "40e81bd5a0a21d56d34d2a4a20ded8091dbe1696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
