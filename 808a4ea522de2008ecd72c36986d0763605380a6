@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f67c5a_281b8b44",
+        "filename": "ui/src/controller/adb.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-03T16:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e372960_ae374df3",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9f65b6b_924bb0fb",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Actually, yes, I can move it to `onTraceComplete`.\n\nIf I\u0027m reading this correctly, `disconnect` is already used in the error case: http://shortn/_8J4FS3oSWc.\nIf I unplug the USB, that code gets executed.",
       "parentUuid": "b9f65b6b_924bb0fb",
+      "range": {
+        "startLine": 687,
+        "startChar": 13,
+        "endLine": 687,
+        "endChar": 23
+      },
+      "revId": "808a4ea522de2008ecd72c36986d0763605380a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f7b40f_48db5db9",
+        "filename": "ui/src/controller/record_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-03T16:26:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd7ec73_0e085d67",
       "range": {
         "startLine": 687,
         "startChar": 13,
