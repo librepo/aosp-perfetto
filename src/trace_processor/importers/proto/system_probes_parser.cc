@@ -44,6 +44,48 @@ namespace {
 // pid == 2 on Linux and Android.
 const uint32_t kKthreaddPid = 2;
 const char kKthreaddName[] = "kthreadd";
+
+base::Optional<int> VersionStringToSdkLevel(const std::string& version) {
+  // Documentation for this mapping can be found at
+  // https://source.android.com/compatibility/cdd.
+  if (version == "12") {
+    return 31;
+  } else if (version == "11") {
+    return 30;
+  } else if (version == "10") {
+    return 29;
+  } else if (version == "9") {
+    return 28;
+  } else if (version == "8.1") {
+    return 27;
+  } else if (version == "8.0") {
+    return 26;
+  } else if (version == "7.1") {
+    return 25;
+  } else if (version == "7.0") {
+    return 24;
+  } else if (version == "6.0") {
+    return 23;
+  } else if (version == "5.1" || version == "5.1.1") {
+    return 22;
+  } else if (version == "5.0" || version == "5.0.1" || version == "5.0.2") {
+    return 21;
+  }
+
+  size_t dot = version.find('.');
+  std::string major_str =
+      dot == std::string::npos ? version : version.substr(0, dot);
+  auto opt_major = base::CStringToUInt32(major_str.c_str());
+
+  // Make any future version of Android also have API level 31 until
+  // they are released.
+  if (opt_major && *opt_major >= 12)
+    return 31;
+
+  // If we reached this point, we don't know how to parse this version
+  // so just return null.
+  return base::nullopt;
+}
 }  // namespace
 
 SystemProbesParser::SystemProbesParser(TraceProcessorContext* context)
@@ -122,7 +164,8 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
   for (auto it = sys_stats.devfreq(); it; ++it) {
     protos::pbzero::SysStats::DevfreqValue::Decoder vm(*it);
     auto key = static_cast<base::StringView>(vm.key());
-    // Append " Frequency" to align names with FtraceParser::ParseClockSetRate
+    // Append " Frequency" to align names with
+    // FtraceParser::ParseClockSetRate
     base::StringView devfreq_subtitle("Frequency");
     base::StackString<255> counter_name(
         "%.*s %.*s", int(key.size()), key.data(), int(devfreq_subtitle.size()),
@@ -242,7 +285,8 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     auto ppid = static_cast<uint32_t>(proc.ppid());
 
     // If the parent pid is kthreadd's pid, even though this pid is of a
-    // "process", we want to treat it as being a child thread of kthreadd.
+    // "process", we want to treat it as being a child thread of
+    // kthreadd.
     if (ppid == kKthreaddPid) {
       context_->process_tracker->SetProcessMetadata(
           kKthreaddPid, base::nullopt, kKthreaddName, base::StringView());
@@ -442,10 +486,7 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
   }
 
   if (packet.has_android_build_fingerprint()) {
-    context_->metadata_tracker->SetMetadata(
-        metadata::android_build_fingerprint,
-        Variadic::String(context_->storage->InternString(
-            packet.android_build_fingerprint())));
+    ParseAndroidBuildFingerprint(packet.android_build_fingerprint());
   }
 
   int64_t hz = packet.hz();
@@ -453,9 +494,36 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
     ms_per_tick_ = 1000u / static_cast<uint64_t>(hz);
 }
 
+void SystemProbesParser::ParseAndroidBuildFingerprint(ConstChars fingerprint) {
+  context_->metadata_tracker->SetMetadata(
+      metadata::android_build_fingerprint,
+      Variadic::String(context_->storage->InternString(fingerprint)));
+
+  // Try to parse the SDK version from the fingerprint.
+  // Examples of fingerprints:
+  // google/shamu/shamu:7.0/NBD92F/3753956:userdebug/dev-keys
+  // google/coral/coral:12/SP1A.210812.015/7679548:userdebug/dev-keys
+  std::string str_fingerpint = fingerprint.ToStdString();
+  size_t colon = str_fingerpint.find(':');
+  if (colon == std::string::npos)
+    return;
+
+  size_t slash = str_fingerpint.find('/', colon);
+  if (slash == std::string::npos)
+    return;
+
+  std::string version = str_fingerpint.substr(colon + 1, slash - (colon + 1));
+  auto opt_sdk_level = VersionStringToSdkLevel(version);
+  if (!opt_sdk_level)
+    return;
+
+  context_->metadata_tracker->SetMetadata(metadata::android_sdk_level,
+                                          Variadic::Integer(*opt_sdk_level));
+}
+
 void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
-  // invalid_freq is used as the guard in thread_time_in_state_cpu_freq_ids_,
-  // see IsValidCpuFreqIndex.
+  // invalid_freq is used as the guard in
+  // thread_time_in_state_cpu_freq_ids_, see IsValidCpuFreqIndex.
   uint32_t invalid_freq = 0;
   thread_time_in_state_cpu_freqs_.push_back(invalid_freq);
 
