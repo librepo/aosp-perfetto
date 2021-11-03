@@ -14,6 +14,9 @@
 -- limitations under the License.
 --
 
+-- Create the base tables and views containing the launch spans.
+SELECT RUN_METRIC('android/startup/launches.sql');
+
 -- Collect the important timestamps for Multiuser events.
 DROP VIEW IF EXISTS multiuser_events;
 CREATE VIEW multiuser_events AS
@@ -24,13 +27,12 @@ FROM
   (
     SELECT slice.ts AS user_start_time_ns
     FROM slice
-    WHERE (slice.name LIKE "onBeforeStartUser%")
-    -- TODO: Use a signal based on SysUi so that it covers all switching, not just starting.
+    WHERE (slice.name = 'UserDetailView.Adapter#onClick')
   ),
   (
-    SELECT slice.ts + slice.dur AS launcher_end_time_ns
-    FROM slice
-    WHERE (slice.name = "launching: com.google.android.apps.nexuslauncher")
+    SELECT ts_end AS launcher_end_time_ns
+    FROM launches
+    WHERE (package = 'com.android.launcher3' or package = 'com.google.android.apps.nexuslauncher')
   );
 
 -- Calculation of the duration of the Multiuser event of interest.
