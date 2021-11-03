@@ -27,6 +27,7 @@
 
 namespace perfetto {
 
+class BatteryInfo;
 class TraceWriter;
 namespace base {
 class TaskRunner;
@@ -73,6 +74,7 @@ class AndroidPowerDataSource : public ProbesDataSource {
   base::TaskRunner* const task_runner_;
   std::unique_ptr<TraceWriter> writer_;
   std::unique_ptr<DynamicLibLoader> lib_;
+  std::unique_ptr<BatteryInfo> battery_info_;
   base::WeakPtrFactory<AndroidPowerDataSource> weak_factory_;  // Keep last.
 };
 
