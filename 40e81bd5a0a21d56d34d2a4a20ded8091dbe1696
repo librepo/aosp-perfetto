@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896050ea_7c0cca0e",
+        "filename": "protos/perfetto/trace/track_event/chrome_process_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-03T12:56:09Z",
+      "side": 1,
+      "message": "Hm I wonder if we should make this less generic, e.g. actually have two specific fields here:\n - \"repeated string frame_titles\" (with a comment that it specifies titles of top-level frames hosted by a renderer process).\n - \"repeated string subframe_titles\" (specifies titles of sub-frames hosted by a renderer process)\n\nIf we keep it generic, we could move it to ProcessDescriptor instead, but then let\u0027s also add a comment about what a \"label\" actually is (e.g. to further describe properties of the work performed by the process), and maybe name some examples (e.g. titles of frames hosted in a Chrome renderer process).",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 31
+      },
+      "revId": "40e81bd5a0a21d56d34d2a4a20ded8091dbe1696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
