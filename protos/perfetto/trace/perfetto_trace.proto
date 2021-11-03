@@ -8746,6 +8746,9 @@ message ChromeProcessDescriptor {
   //   recorded in both traces and crashes. It is possible to have collisions,
   //   though very rare.
   optional uint64 crash_trace_id = 5;
+
+  // Process can have several labels in addition to a name.
+  repeated string process_label = 6;
 }
 
 // End of protos/perfetto/trace/track_event/chrome_process_descriptor.proto
