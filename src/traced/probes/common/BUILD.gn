@@ -20,6 +20,8 @@ source_set("common") {
     "../../../base",
   ]
   sources = [
+    "battery_info.cc",
+    "battery_info.h",
     "cpu_freq_info.cc",
     "cpu_freq_info.h",
   ]
@@ -34,7 +36,10 @@ perfetto_unittest_source_set("unittests") {
     "../../../../gn:gtest_and_gmock",
     "../../../../src/tracing/test:test_support",
   ]
-  sources = [ "cpu_freq_info_unittest.cc" ]
+  sources = [
+    "battery_info_unittest.cc",
+    "cpu_freq_info_unittest.cc",
+  ]
 }
 
 perfetto_unittest_source_set("test_support") {

@@ -18,17 +18,22 @@
 
 #include <vector>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "src/android_internal/health_hal.h"
 #include "src/android_internal/lazy_library_loader.h"
 #include "src/android_internal/power_stats.h"
+#include "src/traced/probes/common/battery_info.h"
 
 #include "protos/perfetto/common/android_energy_consumer_descriptor.pbzero.h"
 #include "protos/perfetto/config/power/android_power_config.pbzero.h"
@@ -185,6 +190,9 @@ AndroidPowerDataSource::~AndroidPowerDataSource() = default;
 
 void AndroidPowerDataSource::Start() {
   lib_.reset(new DynamicLibLoader());
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+  battery_info_.reset(new BatteryInfo());
+#endif
   Tick();
 }
 
@@ -222,6 +230,7 @@ void AndroidPowerDataSource::WriteBatteryCounters() {
   packet->set_timestamp(static_cast<uint64_t>(base::GetBootTimeNs().count()));
   auto* counters_proto = packet->set_battery();
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
   for (size_t i = 0; i < counters_enabled_.size(); i++) {
     if (!counters_enabled_.test(i))
       continue;
@@ -252,6 +261,50 @@ void AndroidPowerDataSource::WriteBatteryCounters() {
         break;
     }
   }
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX)
+  // Query battery counters from sysfs. Report the battery counters for each
+  // battery.
+  for (size_t battery_idx = 0; battery_idx < battery_info_->num_batteries();
+       battery_idx++) {
+    for (size_t i = 0; i < counters_enabled_.size(); i++) {
+      if (!counters_enabled_.test(i))
+        continue;
+      auto counter = static_cast<android_internal::BatteryCounter>(i);
+      base::Optional<int64_t> value;
+
+      switch (counter) {
+        case android_internal::BatteryCounter::kUnspecified:
+          PERFETTO_DFATAL("Unspecified counter");
+          break;
+
+        case android_internal::BatteryCounter::kCharge:
+          value = battery_info_->GetChargeCounterUah(battery_idx);
+          if (value)
+            counters_proto->set_charge_counter_uah(*value);
+          break;
+
+        case android_internal::BatteryCounter::kCapacityPercent:
+          value = battery_info_->GetCapacityPercent(battery_idx);
+          if (value)
+            counters_proto->set_capacity_percent(static_cast<float>(*value));
+          break;
+
+        case android_internal::BatteryCounter::kCurrent:
+          value = battery_info_->GetCurrentNowUa(battery_idx);
+          if (value)
+            counters_proto->set_current_ua(*value);
+          break;
+
+        case android_internal::BatteryCounter::kCurrentAvg:
+          value = battery_info_->GetAverageCurrentUa(battery_idx);
+          if (value)
+            counters_proto->set_current_ua(*value);
+          break;
+      }
+      counters_proto = packet->set_battery();
+    }
+  }
+#endif
 }
 
 void AndroidPowerDataSource::WritePowerRailsData() {
