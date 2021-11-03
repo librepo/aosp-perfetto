@@ -605,7 +605,7 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> implements Consumer {
   private app: App;
   private config: RecordConfig|null = null;
-  private extensionPort: MessagePort;
+  private readonly extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
@@ -706,6 +706,9 @@ export class RecordController extends Controller<'main'> implements Consumer {
       // TODO(nicomazz): handle this as intended by consumer_port.proto.
       console.assert(data.slices.length === 1);
       if (data.slices[0].data) this.traceBuffer.push(data.slices[0].data);
+      // The line underneath is 'misusing' the format ReadBuffersResponse.
+      // The boolean field 'lastSliceForPacket' is used as 'lastPacketInTrace'
+      // See http://shortn/_53WB8A1aIr.
       if (data.slices[0].lastSliceForPacket) this.onTraceComplete();
     } else if (isEnableTracingResponse(data)) {
       this.readBuffers();
@@ -723,7 +726,13 @@ export class RecordController extends Controller<'main'> implements Consumer {
     }
   }
 
-  onTraceComplete() {
+  async onTraceComplete() {
+    // When we finish tracing, we disconnect the adb device interface.
+    // Otherwise, we will keep holding the device interface and won't allow adb
+    // to access it. https://wicg.github.io/webusb/#abusing-a-device "Lastly,
+    // since USB devices are unable to distinguish requests from multiple
+    // sources, operating systems only allow a USB interface to have a single
+    // owning user-space or kernel-space driver."
     this.consumerPort.freeBuffers({});
     globals.dispatch(Actions.setRecordingStatus({status: undefined}));
     if (globals.state.recordingCancelled) {
@@ -733,6 +742,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
       return;
     }
     const trace = this.generateTrace();
+
     globals.dispatch(Actions.openTraceFromBuffer({
       title: 'Recorded trace',
       buffer: trace.buffer,
