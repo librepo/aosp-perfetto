@@ -63,6 +63,30 @@
       },
       "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbaf11b_c2dae56d",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:40:12Z",
+      "side": 1,
+      "message": "For posterity, addressing this in aosp/1879855 .",
+      "parentUuid": "bccf1bcc_448db561",
+      "range": {
+        "startLine": 2370,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 3
+      },
+      "revId": "2b9c879a67010e3a5b910d00cd2aabb47f6ca63e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
