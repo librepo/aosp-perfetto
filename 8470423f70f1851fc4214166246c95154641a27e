@@ -169,6 +169,30 @@
       },
       "revId": "8470423f70f1851fc4214166246c95154641a27e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205a16b3_866ea5af",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2021-11-04T11:58:48Z",
+      "side": 1,
+      "message": "really? 😞\n\nI thought that it could tell if a variable was checked in the same scope. bit sad, but fair enough.",
+      "parentUuid": "a72b3034_b264bfaa",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
