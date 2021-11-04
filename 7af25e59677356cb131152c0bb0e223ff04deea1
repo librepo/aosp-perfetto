@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2136b5fa_270e5bab",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2021-11-04T10:25:04Z",
+      "side": 1,
+      "message": "Maybe saying \"show preceding flows\" would be enough?\n\n\"Show\" seems to be a bit clearer than \"include\" (as \"include\" doesn\u0027t make it clear where the flows are going to be included).\n\n\"Preceding\" flows are also defined as the flows reached by a transitive closure of \"go to parent\" and \"go over incoming flow\" operations, so \"preceding\" seems to include \"preceding\" already.",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "7af25e59677356cb131152c0bb0e223ff04deea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
