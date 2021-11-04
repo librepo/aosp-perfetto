@@ -39,6 +39,30 @@
       },
       "revId": "afd282747bed8cb9cfeaf7c2d0249b79e366cbbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6d2579_47eb852b",
+        "filename": "tools/gen_merged_protos",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1903226
+      },
+      "writtenOn": "2021-11-04T20:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "410d4d95_2a9b87ce",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "afd282747bed8cb9cfeaf7c2d0249b79e366cbbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
