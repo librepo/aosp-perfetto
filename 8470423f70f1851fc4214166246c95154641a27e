@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab755c8d_d45af527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T08:48:37Z",
+      "side": 1,
+      "message": "There are a couple of things I\u0027m not quite sure of:\n\n1. Whether the logic of computeDuration method (that takes care of events that did not end) is necessary for thread_dur. Looking at slices that did not end in a trace I\u0027ve recorded, thread_dur is not even available.\n2. Can thread_dur and thread_ts appear in non-Chrome tracks? I\u0027ve looked at some in example Android trace and haven\u0027t found them; if they\u0027re not present, changes to slice_details_panel.ts can be cleaned up",
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
