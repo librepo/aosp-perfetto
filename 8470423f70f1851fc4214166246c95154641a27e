@@ -50,6 +50,24 @@
       "message": "Looks like a diff test fails: https://ci.perfetto.dev/#!/logs/20211104084145--cls-1879848-1--ui-clang-x86_64-release",
       "revId": "8470423f70f1851fc4214166246c95154641a27e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dae7ee_4a2b2baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T10:46:54Z",
+      "side": 1,
+      "message": "Yeah, the panel contents have changed. I\u0027ll fix that once we\u0027re sure that the logic is correct",
+      "parentUuid": "5ceee2d4_3b69a5a5",
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
