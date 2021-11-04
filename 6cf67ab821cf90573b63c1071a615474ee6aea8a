@@ -50,6 +50,24 @@
       "message": "It\u0027s a historical mistake that we didn\u0027t include chrome_ as a prefix for all of these metrics - can you change this name to chrome_dropped_frames? Also can you add a comment saying that all these other metrics\u0027 names should be changed and TODO for me to do that?",
       "revId": "6cf67ab821cf90573b63c1071a615474ee6aea8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b7bf0f_e4f9a5aa",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2021-11-04T21:37:01Z",
+      "side": 1,
+      "message": "Done. The metric has been renamed to \u0027chrome_dropped_frames\u0027 and a TODO comment was added.\n\nThe prefix was not added to the proto filename due to the consideration that the proto file is already under a folder named \u0027metrics/chrome/\u0027, but please let me know in case it is preferable to rename the proto file as well.",
+      "parentUuid": "be657173_48e2b46f",
+      "revId": "6cf67ab821cf90573b63c1071a615474ee6aea8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
