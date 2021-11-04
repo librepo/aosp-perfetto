@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee177af6_e9c13ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:45:01Z",
+      "side": 1,
+      "message": "LGTM with a final comment",
+      "revId": "1fe06a361a72c20a7cbdd6d749ac70aed071f83c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5896618_39bb5995",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:45:01Z",
+      "side": 1,
+      "message": "add href\u003d# so it\u0027s a valid link target and it gets a hand cursor (also shows up as a TAB target)",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "1fe06a361a72c20a7cbdd6d749ac70aed071f83c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
