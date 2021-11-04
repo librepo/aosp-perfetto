@@ -33,6 +33,24 @@
       "message": "Primiano: it looks like the Perfetto CI complaint is due to a flake. Could you help kick it to retry? I don\u0027t see a magic button for this (this is my first change around these parts). Thanks for your help.",
       "revId": "56e6c6cc522f19eb88bc433319ed264e31913319",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f5a8226_ef5a56d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T11:09:51Z",
+      "side": 1,
+      "message": "Oops sorry about that. somebody is on the UI flake. bypassed the CI for now.",
+      "parentUuid": "392281a8_4050bddb",
+      "revId": "56e6c6cc522f19eb88bc433319ed264e31913319",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
