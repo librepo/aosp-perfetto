@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1433271f_8a248534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T11:48:07Z",
+      "side": 1,
+      "message": "Thanks! Regenerating the screenshots",
+      "parentUuid": "beb982de_f10ca9f0",
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5becfa0_bb3a03b0",
@@ -119,6 +137,30 @@
       "writtenOn": "2021-11-04T11:28:10Z",
       "side": 1,
       "message": "perhaps above we go.\n\nbool has_thread_info \u003d sliceInfo.thread_dur ....;\n\nThen here we can just do\n\n```\nhas_thread_info ? \u0027\u0027 : m(\u0027tr\u0027,\n  m(\u0027th\u0027, \u0027Thread duration\u0027),\n  ...\n```\n\nWhich I think will keep the same indenting level and make this more readable.",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72b3034_b264bfaa",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T11:48:07Z",
+      "side": 1,
+      "message": "Can\u0027t do that, unfortunately - the checks are also required to satisfy the typechecker: thread_dur and thread_ts can be undefined, and computeDuration expects number values. Abstracting that check into a variable makes it opaque to typechecker that starts to complain about invalid type of arguments to computeDuration",
+      "parentUuid": "e5becfa0_bb3a03b0",
       "range": {
         "startLine": 69,
         "startChar": 13,
