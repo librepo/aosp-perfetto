@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160e85be_8adb2dbc",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3648,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:14:07Z",
+      "side": 0,
+      "message": "moved this to the inner RegisterDataSource method.",
+      "range": {
+        "startLine": 3645,
+        "startChar": 0,
+        "endLine": 3648,
+        "endChar": 3
+      },
+      "revId": "73ec14e90e3723ec3a0a5c93e691e6afcd273158",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
