@@ -193,6 +193,30 @@
       },
       "revId": "8470423f70f1851fc4214166246c95154641a27e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ae3043_4a35b212",
+        "filename": "ui/src/frontend/slice_details_panel.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T12:12:46Z",
+      "side": 1,
+      "message": "Yup: https://www.typescriptlang.org/play?#code/GYVwdgxgLglg9mABAcwKZQMpQE4zMgCgA9EAuRAbwE8zEBnHPZRAH0TBABtOBfASnINc+SgChEExNnQhsSIgDoaAXlXsunRAH5EAcgAmqYLtqKqAblE9Ro0JFgIU6LMOQAmYrWq0hTVuu5+QUYRCnFJCAQGRABbGDo6Jhc-ZUQzRFVUjm5LSSkZOVj4xPxkkR0DIxNyM0trIA\n\nCan I have re+2? :)",
+      "parentUuid": "205a16b3_866ea5af",
+      "range": {
+        "startLine": 69,
+        "startChar": 13,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "8470423f70f1851fc4214166246c95154641a27e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
