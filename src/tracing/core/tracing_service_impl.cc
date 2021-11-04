@@ -2353,18 +2353,22 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
 
   PERFETTO_DCHECK(!desc.name().empty());
 
-  // If this producer has already registered a matching descriptor name and id,
-  // just update the descriptor.
-  if (desc.id() != 0) {
-    auto range = data_sources_.equal_range(desc.name());
-    for (auto it = range.first; it != range.second; ++it) {
-      if (it->second.producer_id == producer_id &&
-          it->second.descriptor.name() == desc.name() &&
-          it->second.descriptor.id() == desc.id()) {
-        it->second.descriptor = desc;
-        // TODO(jbates): maybe notify consumers of the updated descriptor.
-        return;
-      }
+  ProducerEndpointImpl* producer = GetProducer(producer_id);
+  if (!producer) {
+    PERFETTO_DFATAL("Producer not found.");
+    return;
+  }
+
+  // Check that the producer doesn't register two data sources with the same ID.
+  // Note that we tolerate |id| == 0 because until Android T / v22 the |id|
+  // field didn't exist.
+  for (const auto& kv : data_sources_) {
+    if (desc.id() && kv.second.producer_id == producer_id &&
+        kv.second.descriptor.id() == desc.id()) {
+      PERFETTO_ELOG("A data source with ID %" PRIu64
+                    " is already registered for producer %d",
+                    desc.id(), producer_id);
+      return;
     }
   }
 
@@ -2375,12 +2379,6 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
   // data source is enabled by any of them.
   if (tracing_sessions_.empty())
     return;
-
-  ProducerEndpointImpl* producer = GetProducer(producer_id);
-  if (!producer) {
-    PERFETTO_DFATAL("Producer not found.");
-    return;
-  }
 
   for (auto& iter : tracing_sessions_) {
     TracingSession& tracing_session = iter.second;
@@ -2406,6 +2404,37 @@ void TracingServiceImpl::RegisterDataSource(ProducerID producer_id,
         StartDataSourceInstance(producer, &tracing_session, ds_inst);
     }
   }
+}
+
+void TracingServiceImpl::UpdateDataSource(
+    ProducerID producer_id,
+    const DataSourceDescriptor& new_desc) {
+  if (new_desc.id() == 0) {
+    PERFETTO_ELOG("UpdateDataSource() must have a non-zero id");
+    return;
+  }
+
+  // If this producer has already registered a matching descriptor name and id,
+  // just update the descriptor.
+  RegisteredDataSource* data_source = nullptr;
+  auto range = data_sources_.equal_range(new_desc.name());
+  for (auto it = range.first; it != range.second; ++it) {
+    if (it->second.producer_id == producer_id &&
+        it->second.descriptor.id() == new_desc.id()) {
+      data_source = &it->second;
+      break;
+    }
+  }
+
+  if (!data_source) {
+    PERFETTO_ELOG(
+        "UpdateDataSource() failed, could not find an existing data source "
+        "with name=\"%s\", id=%" PRIu64,
+        new_desc.name().c_str(), new_desc.id());
+    return;
+  }
+
+  data_source->descriptor = new_desc;
 }
 
 void TracingServiceImpl::StopDataSourceInstance(ProducerEndpointImpl* producer,
@@ -3648,6 +3677,12 @@ void TracingServiceImpl::ProducerEndpointImpl::RegisterDataSource(
   }
 
   service_->RegisterDataSource(id_, desc);
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::UpdateDataSource(
+    const DataSourceDescriptor& desc) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  service_->UpdateDataSource(id_, desc);
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::UnregisterDataSource(
