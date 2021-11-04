@@ -113,15 +113,6 @@ export function scrollToTrackAndTs(
  * the trace_processor. Due to concepts like Async tracks and TrackGroups this
  * is not always a one to one mapping.
  */
-export function findUiTrackId(traceTrackId: number) {
-  for (const [uiTrackId, trackState] of Object.entries(globals.state.tracks)) {
-    const config = trackState.config as {trackId: number};
-    if (config.trackId === traceTrackId) return uiTrackId;
-    const multiple = trackState.config as {trackIds: number[]};
-    if (multiple.trackIds !== undefined &&
-        multiple.trackIds.includes(traceTrackId)) {
-      return uiTrackId;
-    }
-  }
-  return null;
+export function findUiTrackId(traceTrackId: number): string|undefined {
+  return globals.state.uiTrackIdByTraceTrackId.get(traceTrackId);
 }

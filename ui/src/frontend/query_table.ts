@@ -58,7 +58,7 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     const sliceEnd = sliceStart + sliceDur;
     const trackId = row.track_id as number;
     const uiTrackId = findUiTrackId(trackId);
-    if (uiTrackId === null) return;
+    if (uiTrackId === undefined) return;
     verticalScrollToTrack(uiTrackId, true);
     horizontalScrollAndZoomToRange(sliceStart, sliceEnd);
     let sliceId: number|undefined;
