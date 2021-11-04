@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2912c6e3_f2615f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-04T19:43:16Z",
+      "side": 1,
+      "message": "+primiano: FYI",
+      "revId": "afd282747bed8cb9cfeaf7c2d0249b79e366cbbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410d4d95_2a9b87ce",
+        "filename": "tools/gen_merged_protos",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-04T19:43:16Z",
+      "side": 1,
+      "message": "Please regenerate the perfetto_trace.proto file by running this script.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "afd282747bed8cb9cfeaf7c2d0249b79e366cbbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
