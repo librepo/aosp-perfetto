@@ -141,6 +141,7 @@ interface SectionItem {
   t: string;
   a: string|((e: Event) => void);
   i: string;
+  id: string;
   isPending?: () => boolean;
   isVisible?: () => boolean;
   internalUserOnly?: boolean;
@@ -163,13 +164,24 @@ const SECTIONS: Section[] = [
     summary: 'Open or record a new trace',
     expanded: true,
     items: [
-      {t: 'Open trace file', a: popupFileSelectionDialog, i: 'folder_open'},
+      {
+        t: 'Open trace file',
+        a: popupFileSelectionDialog,
+        i: 'folder_open',
+        id: 'open_trace_file'
+      },
       {
         t: 'Open with legacy UI',
         a: popupFileSelectionDialogOldUI,
-        i: 'filter_none'
+        i: 'filter_none',
+        id: 'open_legacy_ui'
       },
-      {t: 'Record new trace', a: navigateRecord, i: 'fiber_smart_record'},
+      {
+        t: 'Record new trace',
+        a: navigateRecord,
+        i: 'fiber_smart_record',
+        id: 'record_new_trace'
+      },
     ],
   },
 
@@ -180,11 +192,17 @@ const SECTIONS: Section[] = [
     hideIfNoTraceLoaded: true,
     appendOpenedTraceTitle: true,
     items: [
-      {t: 'Show timeline', a: navigateViewer, i: 'line_style'},
+      {
+        t: 'Show timeline',
+        a: navigateViewer,
+        i: 'line_style',
+        id: 'show_timeline'
+      },
       {
         t: 'Share',
         a: shareTrace,
         i: 'share',
+        id: 'share',
         internalUserOnly: true,
         isPending: () => globals.getConversionJobStatus('create_permalink') ===
             ConversionJobStatus.InProgress,
@@ -193,11 +211,17 @@ const SECTIONS: Section[] = [
         t: 'Download',
         a: downloadTrace,
         i: 'file_download',
+        id: 'download',
         checkDownloadDisabled: true,
       },
-      {t: 'Query (SQL)', a: navigateAnalyze, i: 'control_camera'},
-      {t: 'Metrics', a: navigateMetrics, i: 'speed'},
-      {t: 'Info and stats', a: navigateInfo, i: 'info'},
+      {
+        t: 'Query (SQL)',
+        a: navigateAnalyze,
+        i: 'control_camera',
+        id: 'sql_queries'
+      },
+      {t: 'Metrics', a: navigateMetrics, i: 'speed', id: 'metrics'},
+      {t: 'Info and stats', a: navigateInfo, i: 'info', id: 'info_and_stats'},
     ],
   },
 
@@ -211,6 +235,7 @@ const SECTIONS: Section[] = [
         t: 'Switch to legacy UI',
         a: openCurrentTraceWithOldUI,
         i: 'filter_none',
+        id: 'legacy_ui',
         isPending: () => globals.getConversionJobStatus('open_in_legacy') ===
             ConversionJobStatus.InProgress,
       },
@@ -218,6 +243,7 @@ const SECTIONS: Section[] = [
         t: 'Convert to .json',
         a: convertTraceToJson,
         i: 'file_download',
+        id: 'convert_to_json',
         isPending: () => globals.getConversionJobStatus('convert_json') ===
             ConversionJobStatus.InProgress,
         checkDownloadDisabled: true,
@@ -227,6 +253,7 @@ const SECTIONS: Section[] = [
         t: 'Convert to .systrace',
         a: convertTraceToSystrace,
         i: 'file_download',
+        id: 'convert_to_systrace',
         isVisible: () => globals.hasFtrace,
         isPending: () => globals.getConversionJobStatus('convert_systrace') ===
             ConversionJobStatus.InProgress,
@@ -244,12 +271,14 @@ const SECTIONS: Section[] = [
       {
         t: 'Open Android example',
         a: openTraceUrl(EXAMPLE_ANDROID_TRACE_URL),
-        i: 'description'
+        i: 'description',
+        id: 'android_example'
       },
       {
         t: 'Open Chrome example',
         a: openTraceUrl(EXAMPLE_CHROME_TRACE_URL),
-        i: 'description'
+        i: 'description',
+        id: 'chrome_example'
       },
     ],
   },
@@ -263,17 +292,20 @@ const SECTIONS: Section[] = [
         t: 'Keyboard shortcuts',
         a: openHelp,
         i: 'help',
+        id: 'keyboard_shortcuts'
       },
       {
         t: 'Documentation',
         a: 'https://perfetto.dev',
         i: 'find_in_page',
+        id: 'documentation',
       },
-      {t: 'Flags', a: navigateFlags, i: 'emoji_flags'},
+      {t: 'Flags', a: navigateFlags, i: 'emoji_flags', id: 'flags'},
       {
         t: 'Report a bug',
         a: 'https://goto.google.com/perfetto-ui-bug',
         i: 'bug_report',
+        id: 'report_bug'
       },
     ],
   },
@@ -286,36 +318,43 @@ const SECTIONS: Section[] = [
         t: 'Show Debug Track',
         a: showDebugTrack(),
         i: 'view_day',
+        id: 'debug_track'
       },
       {
         t: 'All Processes',
         a: createCannedQuery(ALL_PROCESSES_QUERY),
         i: 'search',
+        id: 'all_processes'
       },
       {
         t: 'CPU Time by process',
         a: createCannedQuery(CPU_TIME_FOR_PROCESSES),
         i: 'search',
+        id: 'cpu_time_by_process'
       },
       {
         t: 'Cycles by p-state by CPU',
         a: createCannedQuery(CYCLES_PER_P_STATE_PER_CPU),
         i: 'search',
+        id: 'cpu_time_by_pstate'
       },
       {
         t: 'CPU Time by CPU by process',
         a: createCannedQuery(CPU_TIME_BY_CPU_BY_PROCESS),
         i: 'search',
+        id: 'cpu_time_by_cpu_by_process'
       },
       {
         t: 'Heap Graph: Bytes per type',
         a: createCannedQuery(HEAP_GRAPH_BYTES_PER_TYPE),
         i: 'search',
+        id: 'heap_graph_bytes'
       },
       {
         t: 'Debug SQL performance',
         a: createCannedQuery(SQL_STATS),
         i: 'bug_report',
+        id: 'debug_sql'
       },
     ],
   },
@@ -794,6 +833,7 @@ export class Sidebar implements m.ClassComponent {
           href: typeof item.a === 'string' ? item.a : '#',
           target: typeof item.a === 'string' ? '_blank' : null,
           disabled: false,
+          id: item.id
         };
         if (item.isPending && item.isPending()) {
           attrs.onclick = e => e.preventDefault();
@@ -811,6 +851,7 @@ export class Sidebar implements m.ClassComponent {
             href: '#',
             target: null,
             disabled: true,
+            id: ''
           };
         }
         vdomItems.push(m(
