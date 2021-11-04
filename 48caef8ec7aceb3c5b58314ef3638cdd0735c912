@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfb34af_505fdad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "Thanks. Overall makes sense but can we instead move everything to a dedicated data source with a dedicated name (\"linux.sysfs_power\")?",
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ca8471_6466461f",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "TBH not a fan of constants used only once. Can you just inline those in the code? It makes the code below more readable imho",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d42df1b_9c55ec2f",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "why this gets renamed from \"battery_dir\" to \"power_supply\"?",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec2a345_e482a017",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "just base::ScopedDir",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415d0ad6_43404eee",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "just !power_supply_dir",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0419685_9daee23d",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "can this just be a const char*?",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbb555f_729a50b9",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "does this need to be virtual?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7902b42b_233105b8",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T13:33:15Z",
+      "side": 1,
+      "message": "instead of adding this to android_power_data_source can we create a \n\nlinux_power_sysfs_data_source.cc ?\n\nYou can move most of the logic into that new file.",
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
