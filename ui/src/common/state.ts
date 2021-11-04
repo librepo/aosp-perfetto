@@ -365,6 +365,7 @@ export interface State {
   traceUuid?: string;
   trackGroups: ObjectById<TrackGroupState>;
   tracks: ObjectById<TrackState>;
+  uiTrackIdByTraceTrackId: Map<number, string>;
   areas: ObjectById<AreaById>;
   aggregatePreferences: ObjectById<AggregationState>;
   visibleTracks: string[];
@@ -831,6 +832,7 @@ export function createEmptyState(): State {
     engines: {},
     traceTime: {...defaultTraceTime},
     tracks: {},
+    uiTrackIdByTraceTrackId: new Map<number, string>(),
     aggregatePreferences: {},
     trackGroups: {},
     visibleTracks: [],
