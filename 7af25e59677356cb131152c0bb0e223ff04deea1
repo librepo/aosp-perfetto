@@ -22,6 +22,30 @@
       },
       "revId": "7af25e59677356cb131152c0bb0e223ff04deea1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804c1b1a_bb174035",
+        "filename": "ui/src/controller/flow_events_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T10:41:44Z",
+      "side": 1,
+      "message": "Yeah, I agree with replacing \"Include\" with \"Show\"\nI think just leaving \"Show preceding flows\" might be confusing though: some preceding flows are already shown in the UI. Changed to \"indirect\", since \"directly connected flows\" is a terminology that\u0027s used for going through flow arrows only",
+      "parentUuid": "2136b5fa_270e5bab",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "7af25e59677356cb131152c0bb0e223ff04deea1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
