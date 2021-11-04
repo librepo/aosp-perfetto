@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996d7af3_911e2835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-04T11:16:09Z",
+      "side": 1,
+      "message": "Thanks for taking care of this.\ncode LG but UI-wise I feel that an entry in the sidebar is too much, we can\u0027t grow that list for every tiny ui feature.\nCan we add some  tiny circle button here https://screenshot.googleplex.com/84e22gVAeucpzUq",
+      "revId": "025ca80b48e1caeb90c534b54c006423d8a110ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
