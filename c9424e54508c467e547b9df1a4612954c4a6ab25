@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bba94f_76c6d46c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T15:26:23Z",
+      "side": 1,
+      "message": "Yup, sorry - meant to update the message before sending to review but forgot to do that",
+      "parentUuid": "b44ad8c5_d9ad6d9c",
+      "revId": "c9424e54508c467e547b9df1a4612954c4a6ab25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe589d05_04e9312d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-04T14:57:19Z",
       "side": 1,
       "message": "I think you need to increment STATE_VERSION.",
+      "revId": "c9424e54508c467e547b9df1a4612954c4a6ab25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6384cb99_54dcbef6",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-04T15:26:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe589d05_04e9312d",
       "revId": "c9424e54508c467e547b9df1a4612954c4a6ab25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
