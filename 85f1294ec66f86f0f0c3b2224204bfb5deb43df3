@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29bf6046_13d9202b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-05T17:56:51Z",
+      "side": 1,
+      "message": "High-level question: should the labels just be in the args table via the arg_set_id that is already present?\n\nEither way, I\u0027m happy as long as Lalit is 😊",
+      "revId": "85f1294ec66f86f0f0c3b2224204bfb5deb43df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af0d30a9_8e69fdef",
         "filename": "src/trace_processor/tables/metadata_tables.h",
         "patchSetId": 2
