@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d9f754_29f23b08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903390
+      },
+      "writtenOn": "2021-11-05T02:08:03Z",
+      "side": 1,
+      "message": "Assuming it\u0027s a clean re-land.",
+      "revId": "b90c4e44e3347e0b7e8366dec9cbf0d73fb9af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
