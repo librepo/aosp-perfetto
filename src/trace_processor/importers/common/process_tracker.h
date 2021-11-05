@@ -51,7 +51,7 @@ class ProcessTracker {
   virtual ~ProcessTracker();
 
   using UniqueProcessIterator =
-      std::multimap<uint32_t, UniquePid>::const_iterator;
+      std::unordered_multimap<uint32_t, UniquePid>::const_iterator;
   using UniqueProcessBounds =
       std::pair<UniqueProcessIterator, UniqueProcessIterator>;
 
@@ -189,11 +189,11 @@ class ProcessTracker {
 
   // Each tid can have multiple UniqueTid entries, a new UniqueTid is assigned
   // each time a thread is seen in the trace.
-  std::map<uint32_t /* tid */, std::vector<UniqueTid>> tids_;
+  std::unordered_map<uint32_t /* tid */, std::vector<UniqueTid>> tids_;
 
   // Each pid can have multiple UniquePid entries, a new UniquePid is assigned
   // each time a process is seen in the trace.
-  std::map<uint32_t /* pid (aka tgid) */, UniquePid> pids_;
+  std::unordered_map<uint32_t /* pid (aka tgid) */, UniquePid> pids_;
 
   // Pending thread associations. The meaning of a pair<ThreadA, ThreadB> in
   // this vector is: we know that A and B belong to the same process, but we
