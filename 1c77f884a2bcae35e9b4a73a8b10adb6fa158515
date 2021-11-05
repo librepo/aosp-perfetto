@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14bd4d5_6aa50ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-05T10:25:03Z",
+      "side": 1,
+      "message": "I wish there was a more standard way of doing this without implementing all this custom logic in out repo, but you seems to have done a lot of research on this.\n\nThanks!",
+      "revId": "1c77f884a2bcae35e9b4a73a8b10adb6fa158515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66223bf_13e274f9",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-05T10:25:03Z",
+      "side": 1,
+      "message": "How about\n\ntest_data_synced \u003d subprocess.call(\n      [cur_python_interpreter, TEST_DATA_SCRIPT, \u0027status\u0027, \u0027--quiet\u0027]) \u003d\u003d 0\n      \n?\n\nI haven\u0027t tested it",
+      "range": {
+        "startLine": 616,
+        "startChar": 2,
+        "endLine": 618,
+        "endChar": 47
+      },
+      "revId": "1c77f884a2bcae35e9b4a73a8b10adb6fa158515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
