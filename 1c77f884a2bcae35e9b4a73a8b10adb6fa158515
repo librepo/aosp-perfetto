@@ -39,6 +39,30 @@
       },
       "revId": "1c77f884a2bcae35e9b4a73a8b10adb6fa158515",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914bd587_7e911f23",
+        "filename": "tools/install-build-deps",
+        "patchSetId": 5
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-05T11:12:11Z",
+      "side": 1,
+      "message": "Ah fun. initially I had something similar to that (but I used getstatusoutput() ) and I sis backtrack because it was always spawning a shell (as if shell\u003dTrue).\nBut you are right, call here takes popenargs and works like a charm. Done.",
+      "parentUuid": "a66223bf_13e274f9",
+      "range": {
+        "startLine": 616,
+        "startChar": 2,
+        "endLine": 618,
+        "endChar": 47
+      },
+      "revId": "1c77f884a2bcae35e9b4a73a8b10adb6fa158515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
