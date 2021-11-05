@@ -22,6 +22,9 @@ import {
   Typed
 } from './consumer_port_types';
 import {Consumer, RpcConsumerPort} from './record_controller_interfaces';
+import Port = chrome.runtime.Port;
+import {globals} from '../frontend/globals';
+import {Actions} from '../common/actions';
 
 export interface ChromeExtensionError extends Typed {
   error: string;
@@ -60,23 +63,34 @@ export function isGetCategoriesResponse(obj: unknown):
   return hasProperty(obj, 'categories') && Array.isArray(obj.categories);
 }
 
-// This class acts as a proxy from the record controller (running in a worker),
-// to the frontend. This is needed because we can't directly talk with the
-// extension from a web-worker, so we use a MessagePort to communicate with the
-// frontend, that will consecutively forward it to the extension.
-
 // Rationale for the binaryEncode / binaryDecode calls below:
 // Messages to/from extensions need to be JSON serializable. ArrayBuffers are
 // not supported. For this reason here we use binaryEncode/Decode.
 // See https://developer.chrome.com/extensions/messaging#simple
 
 export class ChromeExtensionConsumerPort extends RpcConsumerPort {
-  private extensionPort: MessagePort;
+  private readonly extensionPort?: Port;
 
-  constructor(extensionPort: MessagePort, consumer: Consumer) {
+  constructor(consumer: Consumer) {
     super(consumer);
-    this.extensionPort = extensionPort;
-    this.extensionPort.onmessage = this.onExtensionMessage.bind(this);
+
+    if (this.extensionPort) {
+      this.extensionPort.onDisconnect.addListener(_ => {
+        globals.dispatch(Actions.setExtensionPort({extensionPort: undefined}));
+        // tslint:disable-next-line: no-unused-expression
+        void chrome.runtime.lastError;  // Needed to not receive an error log.
+      });
+      // This forwards the messages from the extension to the controller.
+      this.extensionPort.onMessage.addListener(
+          (message: {data: ChromeExtensionMessage}, _: chrome.runtime.Port) => {
+            this.onExtensionMessage(message);
+          });
+    }
+
+    if (this.extensionPort) {
+      this.extensionPort.postMessage({method: 'GetCategories'});
+    }
+    globals.dispatch(Actions.setFetchChromeCategories({fetch: false}));
   }
 
   onExtensionMessage(message: {data: ChromeExtensionMessage}) {
@@ -86,6 +100,10 @@ export class ChromeExtensionConsumerPort extends RpcConsumerPort {
     }
     if (isStatus(message.data)) {
       this.sendStatus(message.data.status);
+      return;
+    }
+    if (isGetCategoriesResponse(message.data)) {
+      globals.dispatch(Actions.setChromeCategories(message.data));
       return;
     }
 
@@ -98,8 +116,10 @@ export class ChromeExtensionConsumerPort extends RpcConsumerPort {
   }
 
   handleCommand(method: string, requestData: Uint8Array): void {
-    const reqEncoded = binaryEncode(requestData);
-    this.extensionPort.postMessage({method, requestData: reqEncoded});
+    if (this.extensionPort) {
+      this.extensionPort.postMessage(
+          {method, requestData: binaryEncode(requestData)});
+    }
   }
 
   getRecordedTraceSuffix(): string {

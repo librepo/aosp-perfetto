@@ -60,6 +60,7 @@ import {
   TrackState,
   VisibleState,
 } from './state';
+import Port = chrome.runtime.Port;
 
 type StateDraft = Draft<State>;
 
@@ -704,8 +705,8 @@ export const StateActions = {
     state.recordingCancelled = true;
   },
 
-  setExtensionAvailable(state: StateDraft, args: {available: boolean}): void {
-    state.extensionInstalled = args.available;
+  setExtensionPort(state: StateDraft, args: {extensionPort?: Port}): void {
+    state.extensionPort = args.extensionPort;
   },
 
   updateBufferUsage(state: StateDraft, args: {percentage: number}): void {

@@ -25,6 +25,7 @@ import {
   SubQueryAttrs,
   TableAttrs
 } from './pivot_table_common';
+import Port = chrome.runtime.Port;
 
 /**
  * A plain js object, holding objects of type |Class| keyed by string id.
@@ -415,7 +416,7 @@ export interface State {
    */
   recordingInProgress: boolean;
   recordingCancelled: boolean;
-  extensionInstalled: boolean;
+  extensionPort?: Port;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;
