@@ -301,6 +301,12 @@ void ProcessTracker::SetProcessNameIfUnset(UniquePid upid,
     process_table->mutable_name()->Set(upid, process_name_id);
 }
 
+void ProcessTracker::SetProcessLabels(UniquePid upid,
+                                      StringId process_labels_id) {
+  auto* process_table = context_->storage->mutable_process_table();
+  process_table->mutable_labels()->Set(upid, process_labels_id);
+}
+
 void ProcessTracker::SetStartTsIfUnset(UniquePid upid,
                                        int64_t start_ts_nanoseconds) {
   auto* process_table = context_->storage->mutable_process_table();

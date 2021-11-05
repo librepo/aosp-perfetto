@@ -87,6 +87,7 @@ PERFETTO_TP_TABLE(PERFETTO_TP_THREAD_TABLE_DEF);
   PERFETTO_TP_ROOT_TABLE(PARENT, C)                    \
   C(uint32_t, pid)                                     \
   C(StringPool::Id, name)                              \
+  C(StringPool::Id, labels)                            \
   C(base::Optional<int64_t>, start_ts)                 \
   C(base::Optional<int64_t>, end_ts)                   \
   C(base::Optional<uint32_t>, parent_upid)             \

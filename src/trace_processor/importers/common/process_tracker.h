@@ -120,6 +120,9 @@ class ProcessTracker {
   // have a name yet.
   virtual void SetProcessNameIfUnset(UniquePid upid, StringId process_name_id);
 
+  // Sets the given labels to the process identified by |upid|.
+  virtual void SetProcessLabels(UniquePid upid, StringId process_labels_id);
+
   // Sets the start timestamp to the process identified by |upid| if it doesn't
   // have a timestamp yet.
   void SetStartTsIfUnset(UniquePid upid, int64_t start_ts_nanoseconds);
