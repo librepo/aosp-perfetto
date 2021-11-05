@@ -16,6 +16,24 @@
       "message": "Assuming it\u0027s a clean re-land.",
       "revId": "b90c4e44e3347e0b7e8366dec9cbf0d73fb9af62",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1224c738_0d3cb9b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903226
+      },
+      "writtenOn": "2021-11-05T06:55:38Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "89d9f754_29f23b08",
+      "revId": "b90c4e44e3347e0b7e8366dec9cbf0d73fb9af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
