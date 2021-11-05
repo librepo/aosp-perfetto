@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016618ec_080dd5ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-05T23:56:39Z",
+      "side": 1,
+      "message": "I repo synced to fix the merge conflict. But now it appears that the generator is broken.\n\nWhen I run\n`tools/ninja -C out/linux`\nI get an error\n`Build deps are stale. Please run tools/install-build-deps`\nbut running `tools/install-build-deps` doesn\u0027t help. In fact, it just gives its own warning about \n`WARNING: The following files diverged locally and will NOT be overwritten if you continue`\nwith no obvious way how to fix this. It does this even from m/master with no local changes.\n",
+      "revId": "94dab7fecb5243e4300f05f8c5a2a70ba55e272b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
