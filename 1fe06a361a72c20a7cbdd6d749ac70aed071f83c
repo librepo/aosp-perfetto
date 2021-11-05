@@ -39,6 +39,30 @@
       },
       "revId": "1fe06a361a72c20a7cbdd6d749ac70aed071f83c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acea93bd_e2e93432",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-05T08:38:06Z",
+      "side": 1,
+      "message": "Changed it to \u003cbutton\u003e instead, which probably is a better fit",
+      "parentUuid": "a5896618_39bb5995",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "1fe06a361a72c20a7cbdd6d749ac70aed071f83c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
