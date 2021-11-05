@@ -60,6 +60,7 @@ import {
   TrackState,
   VisibleState,
 } from './state';
+import Port = chrome.runtime.Port;
 
 type StateDraft = Draft<State>;
 
@@ -100,7 +101,7 @@ function clearTraceState(state: StateDraft) {
   const nextId = state.nextId;
   const recordConfig = state.recordConfig;
   const recordingTarget = state.recordingTarget;
-  const fetchChromeCategories = state.fetchChromeCategories;
+  // const fetchChromeCategories = state.fetchChromeCategories;
   const extensionInstalled = state.extensionInstalled;
   const availableAdbDevices = state.availableAdbDevices;
   const chromeCategories = state.chromeCategories;
@@ -110,7 +111,7 @@ function clearTraceState(state: StateDraft) {
   state.nextId = nextId;
   state.recordConfig = recordConfig;
   state.recordingTarget = recordingTarget;
-  state.fetchChromeCategories = fetchChromeCategories;
+  // state.fetchChromeCategories = fetchChromeCategories;
   state.extensionInstalled = extensionInstalled;
   state.availableAdbDevices = availableAdbDevices;
   state.chromeCategories = chromeCategories;
@@ -704,8 +705,8 @@ export const StateActions = {
     state.recordingCancelled = true;
   },
 
-  setExtensionAvailable(state: StateDraft, args: {available: boolean}): void {
-    state.extensionInstalled = args.available;
+  setExtensionPort(state: StateDraft, args: {extensionPort?: Port}): void {
+    state.extensionPort = args.extensionPort;
   },
 
   updateBufferUsage(state: StateDraft, args: {percentage: number}): void {
@@ -716,9 +717,9 @@ export const StateActions = {
     state.recordingTarget = args.target;
   },
 
-  setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
-    state.fetchChromeCategories = args.fetch;
-  },
+  // setFetchChromeCategories(state: StateDraft, args: {fetch: boolean}): void {
+  //   state.fetchChromeCategories = args.fetch;
+  // },
 
   setAvailableAdbDevices(
       state: StateDraft, args: {devices: AdbRecordingTarget[]}): void {

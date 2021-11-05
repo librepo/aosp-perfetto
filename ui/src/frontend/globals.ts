@@ -25,6 +25,9 @@ import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {CallsiteInfo, createEmptyState, State} from '../common/state';
 import {fromNs, toNs} from '../common/time';
+import {
+  ChromeExtensionConsumerPort
+} from '../controller/chrome_proxy_record_controller';
 
 import {Analytics, initAnalytics} from './analytics';
 import {FrontendLocalState} from './frontend_local_state';
@@ -191,6 +194,8 @@ class Globals {
   private _hasFtrace?: boolean = undefined;
   private _jobStatus?: Map<ConversionJobName, ConversionJobStatus> = undefined;
   private _router?: Router = undefined;
+  private _chromeExtensionConsumerPort?: ChromeExtensionConsumerPort =
+      undefined;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
@@ -423,6 +428,14 @@ class Globals {
 
   set hasFtrace(value: boolean) {
     this._hasFtrace = value;
+  }
+
+  get chromeExtensionConsumerPort(): ChromeExtensionConsumerPort|undefined {
+    return this._chromeExtensionConsumerPort;
+  }
+
+  set chromeExtensionConsumerPort(port: ChromeExtensionConsumerPort|undefined) {
+    this._chromeExtensionConsumerPort = port;
   }
 
   getConversionJobStatus(name: ConversionJobName): ConversionJobStatus {

@@ -415,13 +415,12 @@ export interface State {
    */
   recordingInProgress: boolean;
   recordingCancelled: boolean;
-  extensionInstalled: boolean;
   recordingTarget: RecordingTarget;
   availableAdbDevices: AdbRecordingTarget[];
   lastRecordingError?: string;
   recordingStatus?: string;
 
-  fetchChromeCategories: boolean;
+  // fetchChromeCategories: boolean;
   chromeCategories: string[]|undefined;
   analyzePageQuery?: string;
 }
@@ -891,7 +890,7 @@ export function createEmptyState(): State {
     recordingTarget: recordTargetStore.getValidTarget(),
     availableAdbDevices: [],
 
-    fetchChromeCategories: false,
+    // fetchChromeCategories: false,
     chromeCategories: undefined,
   };
 }

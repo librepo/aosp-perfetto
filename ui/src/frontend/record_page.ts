@@ -16,6 +16,7 @@
 import {produce} from 'immer';
 import * as m from 'mithril';
 
+import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
 import {MeminfoCounters, VmstatCounters} from '../common/protos';
@@ -37,6 +38,9 @@ import {
   RecordMode
 } from '../common/state';
 import {AdbOverWebUsb} from '../controller/adb';
+import {
+  ChromeExtensionConsumerPort
+} from '../controller/chrome_proxy_record_controller';
 import {createEmptyRecordConfig} from '../controller/validate_config';
 
 import {globals} from './globals';
@@ -860,7 +864,7 @@ function onTargetChange(target: string) {
       getDefaultRecordingTargets()[0];
 
   if (isChromeTarget(recordingTarget)) {
-    globals.dispatch(Actions.setFetchChromeCategories({fetch: true}));
+    assertExists(globals.chromeExtensionConsumerPort).getCategories();
   }
 
   globals.dispatch(Actions.setRecordingTarget({target: recordingTarget}));
@@ -1123,10 +1127,10 @@ function RecordingNotes() {
       notes.push(msgLinux);
       break;
     case 'C':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
+      if (!globals.chromeExtensionConsumerPort) notes.push(msgChrome);
       break;
     case 'CrOS':
-      if (!globals.state.extensionInstalled) notes.push(msgChrome);
+      if (!globals.chromeExtensionConsumerPort) notes.push(msgChrome);
       break;
     default:
   }
@@ -1203,7 +1207,7 @@ function recordingButtons() {
         globals.state.recordConfig.mode !== 'LONG_TRACE') {
       buttons.push(start);
     }
-  } else if (isChromeTarget(target) && state.extensionInstalled) {
+  } else if (isChromeTarget(target) && globals.chromeExtensionConsumerPort) {
     buttons.push(start);
   }
   return m('.button', buttons);
