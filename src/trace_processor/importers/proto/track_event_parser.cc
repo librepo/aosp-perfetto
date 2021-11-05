@@ -1463,6 +1463,18 @@ UniquePid TrackEventParser::ParseProcessDescriptor(
     // Don't override system-provided names.
     context_->process_tracker->SetProcessNameIfUnset(upid, name_id);
   }
+  std::string process_labels;
+  for (auto it = decoder.process_labels(); it; it++) {
+    if (!process_labels.empty()) {
+      process_labels.append(", ");
+    }
+    process_labels.append(it->as_std_string());
+  }
+  if (!process_labels.empty()) {
+    context_->process_tracker->SetProcessLabels(
+        upid,
+        context_->storage->InternString(base::StringView(process_labels)));
+  }
   return upid;
 }
 
