@@ -12,9 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {globals} from '../controller/globals';
-
 import {Child, Controller, ControllerInitializerAny} from './controller';
+import {globals} from './globals';
 import {PermalinkController} from './permalink_controller';
 import {RecordController} from './record_controller';
 import {TraceController} from './trace_controller';
@@ -23,14 +22,8 @@ import {TraceController} from './trace_controller';
 // the other controllers (e.g., track and query controllers) according to the
 // global state.
 export class AppController extends Controller<'main'> {
-  // extensionPort is needed for the RecordController to communicate with the
-  // extension through the frontend. This is because the controller is running
-  // on a worker, and isn't able to directly send messages to the extension.
-  private extensionPort: MessagePort;
-
-  constructor(extensionPort: MessagePort) {
+  constructor() {
     super('main');
-    this.extensionPort = extensionPort;
   }
 
   // This is the root method that is called every time the controller tree is
@@ -41,10 +34,7 @@ export class AppController extends Controller<'main'> {
   run() {
     const childControllers: ControllerInitializerAny[] = [
       Child('permalink', PermalinkController, {}),
-      Child(
-          'record',
-          RecordController,
-          {app: globals, extensionPort: this.extensionPort}),
+      Child('record', RecordController, {app: globals})
     ];
     for (const engineCfg of Object.values(globals.state.engines)) {
       childControllers.push(Child(engineCfg.id, TraceController, engineCfg.id));

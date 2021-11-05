@@ -46,6 +46,7 @@ import {
   RecordConfig,
   RecordingTarget
 } from '../common/state';
+import {globals as frontendGlobals} from '../frontend/globals';
 import {publishBufferUsage, publishTrackData} from '../frontend/publish';
 
 import {AdbOverWebUsb} from './adb';
@@ -605,14 +606,14 @@ export function toPbtxt(configBuffer: Uint8Array): string {
 export class RecordController extends Controller<'main'> implements Consumer {
   private app: App;
   private config: RecordConfig|null = null;
-  private extensionPort: MessagePort;
+  // private extensionPort: MessagePort;
   private recordingInProgress = false;
   private consumerPort: ConsumerPort;
   private traceBuffer: Uint8Array[] = [];
   private bufferUpdateInterval: ReturnType<typeof setTimeout>|undefined;
   private adb = new AdbOverWebUsb();
   private recordedTraceSuffix = TRACE_SUFFIX;
-  private fetchedCategories = false;
+  // private fetchedCategories = false;
 
   // We have a different controller for each targetOS. The correct one will be
   // created when needed, and stored here. When the key is a string, it is the
@@ -620,23 +621,27 @@ export class RecordController extends Controller<'main'> implements Consumer {
   // char, it is the 'targetOS'
   private controllerPromises = new Map<string, Promise<RpcConsumerPort>>();
 
-  constructor(args: {app: App, extensionPort: MessagePort}) {
+  constructor(args: {app: App /*, extensionPort: MessagePort*/}) {
     super('main');
     this.app = args.app;
     this.consumerPort = ConsumerPort.create(this.rpcImpl.bind(this));
-    this.extensionPort = args.extensionPort;
   }
 
   run() {
     // TODO(eseckler): Use ConsumerPort's QueryServiceState instead
     // of posting a custom extension message to retrieve the category list.
-    if (this.app.state.fetchChromeCategories && !this.fetchedCategories) {
-      this.fetchedCategories = true;
-      if (this.app.state.extensionInstalled) {
-        this.extensionPort.postMessage({method: 'GetCategories'});
-      }
-      globals.dispatch(Actions.setFetchChromeCategories({fetch: false}));
+    // if (this.app.state.fetchChromeCategories && !this.fetchedCategories) {
+    //   this.fetchedCategories = true;
+    //   if (this.app.state.extensionInstalled) {
+    //     this.extensionPort.postMessage({method: 'GetCategories'});
+    //   }
+    //   globals.dispatch(Actions.setFetchChromeCategories({fetch: false}));
+    // }
+    if (!frontendGlobals.chromeExtensionConsumerPort) {
+      frontendGlobals.chromeExtensionConsumerPort =
+          new ChromeExtensionConsumerPort(this);
     }
+
     if (this.app.state.recordConfig === this.config &&
         this.app.state.recordingInProgress === this.recordingInProgress) {
       return;
@@ -799,8 +804,7 @@ export class RecordController extends Controller<'main'> implements Consumer {
         new Promise<RpcConsumerPort>(async (resolve, _) => {
           let controller: RpcConsumerPort|undefined = undefined;
           if (isChromeTarget(target)) {
-            controller =
-                new ChromeExtensionConsumerPort(this.extensionPort, this);
+            controller = frontendGlobals.chromeExtensionConsumerPort;
           } else if (isAdbTarget(target)) {
             this.onStatus(`Please allow USB debugging on device.
                  If you press cancel, reload the page.`);

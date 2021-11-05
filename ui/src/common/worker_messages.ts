@@ -35,10 +35,7 @@ export interface ControllerWorkerInitMessage {
   // the frontend <> controller interaction happens.
   controllerPort: MessagePort;
 
-  // For controller <> Chrome extension communication.
-  extensionPort: MessagePort;
-
   // For reporting errors back to the frontend. This is a dedicated port to
-  // reduce depdencies on the business logic behind the other ports.
+  // reduce dependencies on the business logic behind the other ports.
   errorReportingPort: MessagePort;
 }
