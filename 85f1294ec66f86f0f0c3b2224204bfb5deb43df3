@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb2a9831_cd7ef358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2021-11-05T17:59:06Z",
+      "side": 1,
+      "message": "FWIW making labels just be an array in args would also allow them to be provided by multiple different data sources (i.e. not just via track descriptors).",
+      "parentUuid": "29bf6046_13d9202b",
+      "revId": "85f1294ec66f86f0f0c3b2224204bfb5deb43df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af0d30a9_8e69fdef",
         "filename": "src/trace_processor/tables/metadata_tables.h",
         "patchSetId": 2
