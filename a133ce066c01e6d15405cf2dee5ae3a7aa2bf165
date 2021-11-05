@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819f6198_eb94a85e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T00:31:46Z",
+      "side": 1,
+      "message": "Small nits but otherwise LG.",
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4474773e_98d490a8",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T00:31:46Z",
+      "side": 1,
+      "message": "nit: Script",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fee9937_d3c3e871",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T00:31:46Z",
+      "side": 1,
+      "message": "Every caller of this function passes scan_new_files\u003dtrue - is it worth just inlining this?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786fc19a_35985eb5",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T00:31:46Z",
+      "side": 1,
+      "message": "Why do we scan_new_files here? We\u0027re not using them AFAIK.",
+      "range": {
+        "startLine": 152,
+        "startChar": 30,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
