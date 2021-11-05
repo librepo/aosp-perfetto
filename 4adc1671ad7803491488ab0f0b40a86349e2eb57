@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "4adc1671ad7803491488ab0f0b40a86349e2eb57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb632321_b5114857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-05T01:21:43Z",
+      "side": 1,
+      "message": "LGTM but can you plz update the CHANGELOG (here or in another patchset)",
+      "revId": "4adc1671ad7803491488ab0f0b40a86349e2eb57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
