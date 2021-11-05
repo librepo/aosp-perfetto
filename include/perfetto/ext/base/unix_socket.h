@@ -322,7 +322,7 @@ class PERFETTO_EXPORT UnixSocket {
   }
 
   inline bool Send(const std::string& msg) {
-    return Send(msg.c_str(), msg.size() + 1, -1);
+    return Send(msg.data(), msg.size(), -1);
   }
 
   // Returns the number of bytes (<= |len|) written in |msg| or 0 if there
