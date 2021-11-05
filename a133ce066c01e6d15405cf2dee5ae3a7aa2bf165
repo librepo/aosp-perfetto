@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283bda5d_d95e4113",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-05T01:26:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4474773e_98d490a8",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fee9937_d3c3e871",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46b9c4ea_958132fa",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-05T01:26:46Z",
+      "side": 1,
+      "message": "Actually that was not intended, well caught.",
+      "parentUuid": "0fee9937_d3c3e871",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786fc19a_35985eb5",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-05T00:31:46Z",
       "side": 1,
       "message": "Why do we scan_new_files here? We\u0027re not using them AFAIK.",
+      "range": {
+        "startLine": 152,
+        "startChar": 30,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "a133ce066c01e6d15405cf2dee5ae3a7aa2bf165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364ba753_d77cad67",
+        "filename": "tools/test_data",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-05T01:26:46Z",
+      "side": 1,
+      "message": "Yes precisely, this was supposed to be the False part.\nI must have screwed up with some copy/paste in the end, as usual",
+      "parentUuid": "786fc19a_35985eb5",
       "range": {
         "startLine": 152,
         "startChar": 30,
