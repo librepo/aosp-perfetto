@@ -122,7 +122,8 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
   for (auto it = sys_stats.devfreq(); it; ++it) {
     protos::pbzero::SysStats::DevfreqValue::Decoder vm(*it);
     auto key = static_cast<base::StringView>(vm.key());
-    // Append " Frequency" to align names with FtraceParser::ParseClockSetRate
+    // Append " Frequency" to align names with
+    // FtraceParser::ParseClockSetRate
     base::StringView devfreq_subtitle("Frequency");
     base::StackString<255> counter_name(
         "%.*s %.*s", int(key.size()), key.data(), int(devfreq_subtitle.size()),
@@ -242,7 +243,8 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     auto ppid = static_cast<uint32_t>(proc.ppid());
 
     // If the parent pid is kthreadd's pid, even though this pid is of a
-    // "process", we want to treat it as being a child thread of kthreadd.
+    // "process", we want to treat it as being a child thread of
+    // kthreadd.
     if (ppid == kKthreaddPid) {
       context_->process_tracker->SetProcessMetadata(
           kKthreaddPid, base::nullopt, kKthreaddName, base::StringView());
@@ -448,14 +450,20 @@ void SystemProbesParser::ParseSystemInfo(ConstBytes blob) {
             packet.android_build_fingerprint())));
   }
 
+  if (packet.has_android_sdk_version()) {
+    context_->metadata_tracker->SetMetadata(
+        metadata::android_sdk_level,
+        Variadic::Integer(static_cast<int64_t>(packet.android_sdk_version())));
+  }
+
   int64_t hz = packet.hz();
   if (hz > 0)
     ms_per_tick_ = 1000u / static_cast<uint64_t>(hz);
 }
 
 void SystemProbesParser::ParseCpuInfo(ConstBytes blob) {
-  // invalid_freq is used as the guard in thread_time_in_state_cpu_freq_ids_,
-  // see IsValidCpuFreqIndex.
+  // invalid_freq is used as the guard in
+  // thread_time_in_state_cpu_freq_ids_, see IsValidCpuFreqIndex.
   uint32_t invalid_freq = 0;
   thread_time_in_state_cpu_freqs_.push_back(invalid_freq);
 
