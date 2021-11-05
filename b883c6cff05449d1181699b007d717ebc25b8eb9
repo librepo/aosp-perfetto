@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "983fb92a_3df00880",
+        "filename": "protos/perfetto/metrics/chrome/dropped_frames.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2021-11-05T02:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5755032_dfe00d37",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "b883c6cff05449d1181699b007d717ebc25b8eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "696ac10e_d15451f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-04T21:54:13Z",
       "side": 1,
       "message": "While this is in the chrome folder, this proto ends up in the global proto package for all Perfetto protos so I\u0027d prefer if we added a Chrome prefix here as well.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "b883c6cff05449d1181699b007d717ebc25b8eb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6112f13_90c27930",
+        "filename": "protos/perfetto/metrics/chrome/dropped_frames.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903245
+      },
+      "writtenOn": "2021-11-05T02:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696ac10e_d15451f6",
       "range": {
         "startLine": 27,
         "startChar": 8,
