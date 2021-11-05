@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c70dd2_8e3f0ed0",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T19:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31277b4c_4df1019d",
+      "range": {
+        "startLine": 177,
+        "startChar": 59,
+        "endLine": 178,
+        "endChar": 13
+      },
+      "revId": "45de7d636d0a2bb8a2845209cee6be9146c26f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bba860f_7961ddbf",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-05T18:34:21Z",
       "side": 1,
       "message": "Are we removing it from the map? I\u0027m not seeing that (maybe I\u0027m missing something)",
+      "range": {
+        "startLine": 181,
+        "startChar": 28,
+        "endLine": 181,
+        "endChar": 66
+      },
+      "revId": "45de7d636d0a2bb8a2845209cee6be9146c26f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd93a61c_364aaca8",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T19:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bba860f_7961ddbf",
       "range": {
         "startLine": 181,
         "startChar": 28,
