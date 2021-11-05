@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4111f5a2_f1dd3eb7",
+        "filename": "tools/batch_trace_processor/main.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T16:50:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4049af5d_9f5c8d73",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "91c3320e4bca995b8d02c21d94852940399866c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef58e9e_667dddf6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-05T15:50:44Z",
       "side": 1,
       "message": "Is there some implicit contract on the result of the queries?",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 26
+      },
+      "revId": "91c3320e4bca995b8d02c21d94852940399866c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "949a4565_3a0e1245",
+        "filename": "tools/batch_trace_processor/main.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T16:50:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef58e9e_667dddf6",
       "range": {
         "startLine": 78,
         "startChar": 20,
