@@ -33,6 +33,24 @@
       "message": "LGTM but can you plz update the CHANGELOG (here or in another patchset)",
       "revId": "4adc1671ad7803491488ab0f0b40a86349e2eb57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c88842c_664ca8bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-05T17:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb632321_b5114857",
+      "revId": "4adc1671ad7803491488ab0f0b40a86349e2eb57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
