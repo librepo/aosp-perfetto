@@ -55,6 +55,7 @@ class Httpd : public base::HttpRequestHandler {
  private:
   // HttpRequestHandler implementation.
   void OnHttpRequest(const base::HttpRequest&) override;
+  void OnWebsocketMessage(const base::WebsocketMessage&) override;
 
   void ServeHelpPage(const base::HttpRequest&);
 
@@ -70,13 +71,19 @@ base::HttpServerConnection* g_cur_conn;
 void SendRpcChunk(const void* data, uint32_t len) {
   if (data == nullptr) {
     // Unrecoverable RPC error case.
+    if (!g_cur_conn->is_websocket())
+      g_cur_conn->SendResponseBody("0\r\n\r\n", 5);
     g_cur_conn->Close();
     return;
   }
-  base::StackString<32> chunk_hdr("%x\r\n", len);
-  g_cur_conn->SendResponseBody(chunk_hdr.c_str(), chunk_hdr.len());
-  g_cur_conn->SendResponseBody(data, len);
-  g_cur_conn->SendResponseBody("\r\n", 2);
+  if (g_cur_conn->is_websocket()) {
+    g_cur_conn->SendWebsocketMessage(data, len);
+  } else {
+    base::StackString<32> chunk_hdr("%x\r\n", len);
+    g_cur_conn->SendResponseBody(chunk_hdr.c_str(), chunk_hdr.len());
+    g_cur_conn->SendResponseBody(data, len);
+    g_cur_conn->SendResponseBody("\r\n", 2);
+  }
 }
 
 Httpd::Httpd(std::unique_ptr<TraceProcessor> preloaded_instance)
@@ -163,6 +170,11 @@ void Httpd::OnHttpRequest(const base::HttpRequest& req) {
     auto status = trace_processor_rpc_.GetStatus();
     return conn.SendResponseAndClose("200 OK", headers, status.data(),
                                      status.size());
+  }
+
+  if (req.uri == "/websocket" && req.is_websocket_handshake) {
+    // Will trigger OnWebsocketMessage() when is received.
+    return conn.UpgradeToWebsocket(req);
   }
 
   // --- Everything below this line is a legacy endpoint not used by the UI.
@@ -269,6 +281,17 @@ void Httpd::OnHttpRequest(const base::HttpRequest& req) {
   }
 
   return conn.SendResponseAndClose("404 Not Found", headers);
+}
+
+void Httpd::OnWebsocketMessage(const base::WebsocketMessage& msg) {
+  PERFETTO_CHECK(g_cur_conn == nullptr);
+  g_cur_conn = msg.conn;
+  trace_processor_rpc_.SetRpcResponseFunction(SendRpcChunk);
+  // OnRpcRequest() will call SendRpcChunk() one or more times.
+  const base::StringView& frag = msg.payload_fragment;
+  trace_processor_rpc_.OnRpcRequest(frag.data(), frag.size());
+  trace_processor_rpc_.SetRpcResponseFunction(nullptr);
+  g_cur_conn = nullptr;
 }
 
 }  // namespace
