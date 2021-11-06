@@ -21,6 +21,7 @@
 
 #include <atomic>
 #include <functional>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -45,6 +46,12 @@ class TraceProcessorImpl : public TraceProcessor,
                            public TraceProcessorStorageImpl {
  public:
   explicit TraceProcessorImpl(const Config&);
+
+  TraceProcessorImpl(const TraceProcessorImpl&) = delete;
+  TraceProcessorImpl& operator=(const TraceProcessorImpl&) = delete;
+
+  TraceProcessorImpl(TraceProcessorImpl&&) = delete;
+  TraceProcessorImpl& operator=(TraceProcessorImpl&&) = delete;
 
   ~TraceProcessorImpl() override;
 
@@ -104,7 +111,16 @@ class TraceProcessorImpl : public TraceProcessor,
   }
 
   bool IsRootMetricField(const std::string& metric_name);
+
+  // Keep this first: we need this to be destroyed after we clean up
+  // everything else.
   ScopedDb db_;
+
+  // A map of functions spawned by CREATE_FUNCTION invocations. We
+  // store this here as we need to finalize these statements *before*
+  // we destroy the database.
+  std::map<std::pair<std::string, int>, ScopedStmt> create_function_stmts_;
+
   std::unique_ptr<QueryCache> query_cache_;
 
   DescriptorPool pool_;
