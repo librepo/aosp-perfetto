@@ -47,6 +47,7 @@ struct HttpRequest {
   StringView uri;
   StringView origin;
   StringView body;
+  bool is_websocket_handshake = false;
 
  private:
   friend class HttpServer;
@@ -58,6 +59,20 @@ struct HttpRequest {
   static constexpr uint32_t kMaxHeaders = 32;
   std::array<Header, kMaxHeaders> headers{};
   size_t num_headers = 0;
+};
+
+struct WebsocketMessage {
+  explicit WebsocketMessage(HttpServerConnection* c) : conn(c) {}
+
+  HttpServerConnection* conn;
+
+  // TODO these hold onto rxbuf. Explain lifetime.
+
+  // Note: message boundaries are not respected in case of fragmentation.
+  // This websocket implementation preserves only the byte stream, not the
+  // atomicity of messages (like SOCK_STREAM, unlike SOCK_DGRAM/SEQPACKET).
+  // See comments in HttpServer::ParseOneWebsocketFrame() in the .cc file.
+  StringView payload_fragment;
 };
 
 class HttpServerConnection {
@@ -81,6 +96,15 @@ class HttpServerConnection {
                             const void* content = nullptr,
                             size_t content_length = 0);
 
+  // Only valid for connections upgraded to websockets.
+  void UpgradeToWebsocket(const HttpRequest&);
+  void SendWebsocketMessage(const void* data, size_t len);
+  void SendWebsocketFrame(uint8_t opcode,
+                          const void* payload,
+                          size_t payload_len);
+
+  bool is_websocket() const { return is_websocket_; }
+
  private:
   friend class HttpServer;
 
@@ -89,6 +113,7 @@ class HttpServerConnection {
   std::unique_ptr<UnixSocket> sock;
   PagedMemory rxbuf;
   size_t rxbuf_used = 0;
+  bool is_websocket_ = false;
   bool headers_sent_ = false;
   size_t content_len_headers_ = 0;
   size_t content_len_actual_ = 0;
@@ -98,6 +123,7 @@ class HttpRequestHandler {
  public:
   virtual ~HttpRequestHandler();
   virtual void OnHttpRequest(const HttpRequest&) = 0;
+  virtual void OnWebsocketMessage(const WebsocketMessage&);
   virtual void OnHttpConnectionClosed(HttpServerConnection*);
 };
 
@@ -109,6 +135,7 @@ class HttpServer : public UnixSocket::EventListener {
 
  private:
   size_t ParseOneHttpRequest(HttpServerConnection* client);
+  size_t ParseOneWebsocketFrame(HttpServerConnection* client);
 
   // UnixSocket::EventListener implementation.
   void OnNewIncomingConnection(UnixSocket*,
