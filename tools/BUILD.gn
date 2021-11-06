@@ -22,6 +22,7 @@ group("tools") {
   testonly = true
   deps = [
     ":copy_protoc",
+    "adb_websocket_bridge",
     "compact_reencode",
     "ftrace_proto_gen",
     "proto_filter",
