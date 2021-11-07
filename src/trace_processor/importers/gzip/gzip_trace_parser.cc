@@ -42,9 +42,8 @@ GzipTraceParser::GzipTraceParser(std::unique_ptr<ChunkedTraceReader> reader)
 
 GzipTraceParser::~GzipTraceParser() = default;
 
-util::Status GzipTraceParser::Parse(std::unique_ptr<uint8_t[]> data,
-                                    size_t size) {
-  return ParseUnowned(data.get(), size);
+util::Status GzipTraceParser::Parse(TraceBlob blob) {
+  return ParseUnowned(blob.data(), blob.size());
 }
 
 util::Status GzipTraceParser::ParseUnowned(const uint8_t* data, size_t size) {
@@ -98,7 +97,8 @@ util::Status GzipTraceParser::ParseUnowned(const uint8_t* data, size_t size) {
     bytes_written_ += result.bytes_written;
 
     if (bytes_written_ == kUncompressedBufferSize || ret == ResultCode::kEof)
-      RETURN_IF_ERROR(inner_->Parse(std::move(buffer_), bytes_written_));
+      RETURN_IF_ERROR(inner_->Parse(TraceBlob(
+          TraceBlob::TakeOwnership(), std::move(buffer_), bytes_written_)));
   }
   return util::OkStatus();
 }

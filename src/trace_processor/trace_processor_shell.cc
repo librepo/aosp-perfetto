@@ -943,9 +943,9 @@ util::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
   if (symbolizer) {
     profiling::SymbolizeDatabase(
         g_tp, symbolizer.get(), [](const std::string& trace_proto) {
-          std::unique_ptr<uint8_t[]> buf(new uint8_t[trace_proto.size()]);
-          memcpy(buf.get(), trace_proto.data(), trace_proto.size());
-          auto status = g_tp->Parse(std::move(buf), trace_proto.size());
+          TraceBlob blob(TraceBlob::Allocate(), trace_proto.size());
+          memcpy(blob.data(), trace_proto.data(), trace_proto.size());
+          auto status = g_tp->Parse(std::move(blob));
           if (!status.ok()) {
             PERFETTO_DFATAL_OR_ELOG("Failed to parse: %s",
                                     status.message().c_str());
@@ -959,9 +959,9 @@ util::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
   if (!maybe_map.empty()) {
     profiling::ReadProguardMapsToDeobfuscationPackets(
         maybe_map, [](const std::string& trace_proto) {
-          std::unique_ptr<uint8_t[]> buf(new uint8_t[trace_proto.size()]);
-          memcpy(buf.get(), trace_proto.data(), trace_proto.size());
-          auto status = g_tp->Parse(std::move(buf), trace_proto.size());
+          TraceBlob blob(TraceBlob::Allocate(), trace_proto.size());
+          memcpy(blob.data(), trace_proto.data(), trace_proto.size());
+          auto status = g_tp->Parse(std::move(blob));
           if (!status.ok()) {
             PERFETTO_DFATAL_OR_ELOG("Failed to parse: %s",
                                     status.message().c_str());
