@@ -24,6 +24,7 @@
 
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
+#include "perfetto/trace_processor/trace_blob.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -38,7 +39,7 @@ class ChunkedTraceReader {
   // caller to match line/protos boundaries. The parser class has to deal with
   // intermediate buffering lines/protos that span across different chunks.
   // The buffer size is guaranteed to be > 0.
-  virtual util::Status Parse(std::unique_ptr<uint8_t[]>, size_t) = 0;
+  virtual util::Status Parse(TraceBlob) = 0;
 
   // Called after the last Parse() call.
   virtual void NotifyEndOfFile() = 0;

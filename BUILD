@@ -525,6 +525,7 @@ perfetto_filegroup(
     srcs = [
         "include/perfetto/trace_processor/iterator.h",
         "include/perfetto/trace_processor/read_trace.h",
+        "include/perfetto/trace_processor/trace_blob.h",
         "include/perfetto/trace_processor/trace_processor.h",
     ],
 )
@@ -1331,6 +1332,7 @@ perfetto_filegroup(
         "src/trace_processor/iterator_impl.cc",
         "src/trace_processor/iterator_impl.h",
         "src/trace_processor/read_trace.cc",
+        "src/trace_processor/trace_blob.cc",
         "src/trace_processor/trace_processor.cc",
         "src/trace_processor/trace_processor_impl.cc",
         "src/trace_processor/trace_processor_impl.h",

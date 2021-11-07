@@ -16,6 +16,7 @@ source_set("trace_processor") {
   sources = [
     "iterator.h",
     "read_trace.h",
+    "trace_blob.h",
     "trace_processor.h",
   ]
   public_deps = [

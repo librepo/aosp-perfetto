@@ -278,9 +278,9 @@ util::Status Rpc::Parse(const uint8_t* data, size_t len) {
     return util::OkStatus();
 
   // TraceProcessor needs take ownership of the memory chunk.
-  std::unique_ptr<uint8_t[]> data_copy(new uint8_t[len]);
-  memcpy(data_copy.get(), data, len);
-  return trace_processor_->Parse(std::move(data_copy), len);
+  TraceBlob blob(TraceBlob::Allocate(), len);
+  memcpy(blob.data(), data, len);
+  return trace_processor_->Parse(std::move(blob));
 }
 
 void Rpc::NotifyEndOfFile() {
