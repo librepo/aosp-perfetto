@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eb54e4_8df0c0a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-08T09:57:35Z",
+      "side": 1,
+      "message": "I did not realize that processes have associated arg sets as well, I was assuming that these are only for slices. It definitely makes sense to use args in this case, changed code to do that.",
+      "parentUuid": "fb2a9831_cd7ef358",
+      "revId": "85f1294ec66f86f0f0c3b2224204bfb5deb43df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0d30a9_8e69fdef",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8c5ed9_895094c1",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-08T09:57:35Z",
+      "side": 1,
+      "message": "n/a",
+      "parentUuid": "af0d30a9_8e69fdef",
+      "range": {
+        "startLine": 83,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 75
+      },
+      "revId": "85f1294ec66f86f0f0c3b2224204bfb5deb43df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e764d88e_1a7f5462",
@@ -72,6 +114,30 @@
       "writtenOn": "2021-11-05T16:58:24Z",
       "side": 1,
       "message": "base::Optional\u003cStringPool::Id\u003e - doesn\u0027t change any actual code generated but a bit clearer for documenting.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 4
+      },
+      "revId": "85f1294ec66f86f0f0c3b2224204bfb5deb43df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d62114_c4847122",
+        "filename": "src/trace_processor/tables/metadata_tables.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-08T09:57:35Z",
+      "side": 1,
+      "message": "n/a",
+      "parentUuid": "e764d88e_1a7f5462",
       "range": {
         "startLine": 90,
         "startChar": 0,
