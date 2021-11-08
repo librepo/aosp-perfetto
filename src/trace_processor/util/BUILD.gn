@@ -63,6 +63,7 @@ source_set("protozero_to_text") {
 
 source_set("trace_blob_view") {
   sources = [ "trace_blob_view.h" ]
+  public_deps = [ "../../../include/perfetto/trace_processor" ]
   deps = [
     "../../../gn:default_deps",
     "../../base",
