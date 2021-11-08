@@ -25,8 +25,18 @@
 #include <string>
 #include <vector>
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+
+// TODO(primiano): implement file mmap on Windows.
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#define TRACE_PROCESSOR_HAS_MMAP() 1
+#else
+#define TRACE_PROCESSOR_HAS_MMAP() 0
+#endif
 
 namespace perfetto {
 namespace trace_processor {
