@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8de439_4cc1d11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:56:51Z",
+      "side": 1,
+      "message": "LG with a nit",
+      "revId": "2ada9dae056610327f7b26f663ae3f2187b32f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b6f787_d7a6fa0b",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:56:51Z",
+      "side": 1,
+      "message": "Why are we putting this here? Surely this is an implementation detail which belongs in cc file?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "2ada9dae056610327f7b26f663ae3f2187b32f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
