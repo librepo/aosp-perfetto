@@ -1,8 +1,10 @@
 Unreleased:
   Tracing service and probes:
-    *
+    * Changed compiler flags, assume recent x86_64 CPUs (-msse4 -mavx).
+      This behavior affects only standalone builds and can be changed by setting
+      enable_perfetto_x64_cpu_opt=false in the GN args.
   Trace Processor:
-    *
+    * Changed compiler flags, assume recent x86_64 CPUs (see above).
   UI:
     *
   SDK:

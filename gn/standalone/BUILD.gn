@@ -232,6 +232,18 @@ config("default") {
     ]
   } else if (current_cpu == "arm64") {
     cflags += [ "-fno-omit-frame-pointer" ]
+  } else if (current_cpu == "x64") {
+    # For perf profiling. Anecdotaly the loss of one register doesn't affect
+    # meaninfgully performance given the large register file on Intel 64-bit.
+    cflags += [ "-fno-omit-frame-pointer" ]
+    if (enable_perfetto_x64_cpu_opt) {
+      # When updating these flags, the CheckCpuOptimizations() in utils.cc must
+      # be updated accordingly.
+      cflags += [
+        "-msse4",
+        "-mavx",
+      ]
+    }
   }
 
   if (is_linux) {
