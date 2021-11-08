@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80eb9c2_2e81b7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T12:39:55Z",
+      "side": 1,
+      "message": "PTAL as discussed. I am looking at the fuchsia parser meanwhile, I screwed something there, don\u0027t worry about the test red-ness, it\u0027s because of that",
+      "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
