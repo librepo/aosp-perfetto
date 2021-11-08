@@ -18,6 +18,7 @@
 
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/trace_processor/trace_blob.h"
 #include "protos/perfetto/common/descriptor.pbzero.h"
 #include "protos/perfetto/trace/track_event/source_location.pbzero.h"
 #include "src/protozero/test/example_proto/test_messages.pbzero.h"
@@ -334,7 +335,8 @@ TEST_F(ProtoToArgsParserTest, LookingUpInternedStateParsingOverride) {
   for (size_t i = 0; i < binary_data.size(); ++i) {
     buffer.get()[i] = binary_data[i];
   }
-  TraceBlobView blob(std::move(buffer), 0, binary_data.size());
+  TraceBlobView blob(TraceBlob(TraceBlob::TakeOwnership(), std::move(buffer),
+                               binary_data.size()));
   AddInternedSourceLocation(kIid, std::move(blob));
 
   DescriptorPool pool;

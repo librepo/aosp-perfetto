@@ -17,6 +17,7 @@
 #include "perfetto/trace_processor/trace_processor_storage.h"
 
 #include "src/trace_processor/trace_processor_storage_impl.h"
+#include "src/trace_processor/util/trace_blob_view.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -29,6 +30,12 @@ std::unique_ptr<TraceProcessorStorage> TraceProcessorStorage::CreateInstance(
 }
 
 TraceProcessorStorage::~TraceProcessorStorage() = default;
+
+util::Status TraceProcessorStorage::Parse(std::unique_ptr<uint8_t[]> buf,
+                                          size_t size) {
+  return Parse(TraceBlobView(
+      TraceBlob(TraceBlob::TakeOwnership(), std::move(buf), size)));
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto
