@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1b885a_25fa2006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101576
+      },
+      "writtenOn": "2021-11-08T14:30:05Z",
+      "side": 1,
+      "message": "Hi Primiano. This one fixes a consistent fail/pass for a test on Fuchsia. WDYT?",
+      "revId": "16f4d7392972c0b5992427375a5b78a637efa43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
