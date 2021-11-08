@@ -8382,6 +8382,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_traced_probes_common_common",
     srcs: [
+        "src/traced/probes/common/battery_info.cc",
         "src/traced/probes/common/cpu_freq_info.cc",
     ],
 }
@@ -8398,6 +8399,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_traced_probes_common_unittests",
     srcs: [
+        "src/traced/probes/common/battery_info_unittest.cc",
         "src/traced/probes/common/cpu_freq_info_unittest.cc",
     ],
 }
@@ -8674,6 +8676,7 @@ filegroup {
     name: "perfetto_src_traced_probes_power_power",
     srcs: [
         "src/traced/probes/power/android_power_data_source.cc",
+        "src/traced/probes/power/linux_power_sysfs_data_source.cc",
     ],
 }
 

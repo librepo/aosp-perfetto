@@ -28,5 +28,7 @@ source_set("power") {
   sources = [
     "android_power_data_source.cc",
     "android_power_data_source.h",
+    "linux_power_sysfs_data_source.cc",
+    "linux_power_sysfs_data_source.h",
   ]
 }
