@@ -16,6 +16,46 @@
       "message": "PTANL",
       "revId": "5203cbddfa08ac6e0501f701fc6a8fdeba2bc909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d28347_26d78f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T18:48:25Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "5203cbddfa08ac6e0501f701fc6a8fdeba2bc909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96ec773_ca36d983",
+        "filename": "src/trace_processor/read_trace.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T18:48:25Z",
+      "side": 1,
+      "message": "nit: should this is TRACE_PROCESSOR_NO_MMAP to prevent clashes with other things in the same process?",
+      "range": {
+        "startLine": 121,
+        "startChar": 26,
+        "endLine": 121,
+        "endChar": 33
+      },
+      "revId": "5203cbddfa08ac6e0501f701fc6a8fdeba2bc909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
