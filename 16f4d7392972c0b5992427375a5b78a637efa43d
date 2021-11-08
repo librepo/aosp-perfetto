@@ -16,6 +16,23 @@
       "message": "Hi Primiano. This one fixes a consistent fail/pass for a test on Fuchsia. WDYT?",
       "revId": "16f4d7392972c0b5992427375a5b78a637efa43d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5baaa5_fe1f435d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T20:33:30Z",
+      "side": 1,
+      "message": "To be honest I\u0027d claim that Fuchsia should really fix their getopt implementation, as this is way more error-prone if somebody has a legacy codebase which happens to (accidentally or not) rely on the canonical behavior that everybody else seems to have [1,2,3,4]. Is there a strong reason for diverging from the libc implementation of glibc, Android bionic, Freebsd, MacOS ?\n\n\n[1] https://code.woboq.org/userspace/glibc/posix/getopt.c.html#479\n[2] https://cs.android.com/android/platform/superproject/+/master:bionic/libc/upstream-freebsd/lib/libc/stdlib/getopt_long.c;l\u003d69?q\u003df:bionic%20getopt%20\u0026sq\u003d\n[3] https://github.com/freebsd/freebsd-src/blob/373ffc62c158e52cde86a5b934ab4a51307f9f2e/contrib/file/src/getopt_long.c#L188\n[4] https://opensource.apple.com/source/Libc/Libc-825.24/stdlib/FreeBSD/getopt_long.c.auto.html",
+      "revId": "16f4d7392972c0b5992427375a5b78a637efa43d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
