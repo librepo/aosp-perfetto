@@ -91,6 +91,7 @@ Sample config:
 data_sources: {
     config {
         name: "android.power"
+        # name: "linux.sysfs_power" for Linux or Chrome OS
         android_power_config {
             battery_poll_ms: 250
             battery_counters: BATTERY_COUNTER_CAPACITY_PERCENT
