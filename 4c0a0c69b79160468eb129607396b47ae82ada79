@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4d5452_a40c7f8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T17:37:01Z",
+      "side": 1,
+      "message": "Yes it does. Seems like the CI is happy with the change now?",
+      "parentUuid": "52b436b2_64364536",
+      "revId": "4c0a0c69b79160468eb129607396b47ae82ada79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a48324f8_5aefbab2",
