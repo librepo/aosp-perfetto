@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b436b2_64364536",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1871615
+      },
+      "writtenOn": "2021-11-08T17:25:05Z",
+      "side": 1,
+      "message": "So aosp/1880050 broke the chrome_rendering_desktop  tests https://ci.perfetto.dev/#!/logs/20211105024244--cls-1880050-4--ui-clang-x86_64-release\n\nDoes rebaselining in docker change the ui_routing tests as well?",
+      "parentUuid": "643549e7_386b7fd1",
+      "revId": "4c0a0c69b79160468eb129607396b47ae82ada79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a48324f8_5aefbab2",
