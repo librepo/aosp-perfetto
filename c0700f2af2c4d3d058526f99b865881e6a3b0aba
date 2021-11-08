@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8ff358_facce0ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T22:22:42Z",
+      "side": 1,
+      "message": "+chinglin, if we land this I think we should disable the GN arg it in CrOS ebuild, not sure if all the CrOS devices support AVX and SSE4.",
+      "revId": "c0700f2af2c4d3d058526f99b865881e6a3b0aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
