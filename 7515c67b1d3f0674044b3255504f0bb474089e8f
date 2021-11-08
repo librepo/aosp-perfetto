@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc97fa6a_5af19160",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T18:22:06Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t know why I didn\u0027t do that in the first place. Makes sense. Done.",
+      "parentUuid": "ff573f5c_23ed66a6",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87555fbb_af81211d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-08T12:53:47Z",
       "side": 1,
       "message": "AFAIK we\u0027re not exposing TraceBlobkView in a header so how will library users be able to use this call?",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa9743a_50596464",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T18:22:06Z",
+      "side": 1,
+      "message": "Discussed offline. moved TBV to the public headers.",
+      "parentUuid": "87555fbb_af81211d",
       "range": {
         "startLine": 49,
         "startChar": 29,

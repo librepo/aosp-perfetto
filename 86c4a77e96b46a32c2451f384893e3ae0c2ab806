@@ -39,6 +39,30 @@
       },
       "revId": "86c4a77e96b46a32c2451f384893e3ae0c2ab806",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b84295_e84160a3",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-08T18:22:06Z",
+      "side": 1,
+      "message": "Can\u0027t do that here. IF you look two lines down this involves 2 copies from two different buffers.\nSo I need to allocate a large buffer and then copy and stitch two different things together.",
+      "parentUuid": "111a2b62_e0b66591",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 71
+      },
+      "revId": "86c4a77e96b46a32c2451f384893e3ae0c2ab806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
