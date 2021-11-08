@@ -70,8 +70,7 @@ FuchsiaTraceTokenizer::FuchsiaTraceTokenizer(TraceProcessorContext* context)
 
 FuchsiaTraceTokenizer::~FuchsiaTraceTokenizer() = default;
 
-util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
-                                          size_t size) {
+util::Status FuchsiaTraceTokenizer::Parse(TraceBlobView blob) {
   // The relevant internal state is |leftover_bytes_|. Each call to Parse should
   // maintain the following properties, unless a fatal error occurs in which
   // case it should return false and no assumptions should be made about the
@@ -92,11 +91,11 @@ util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
   size_t byte_offset = 0;
 
   // Look for a record starting with the leftover bytes.
-  if (leftover_bytes_.size() + size < 8) {
+  if (leftover_bytes_.size() + blob.size() < 8) {
     // Even with the new bytes, we can't even read the header of the next
     // record, so just add the new bytes to |leftover_bytes_| and return.
-    leftover_bytes_.insert(leftover_bytes_.end(), data.get() + byte_offset,
-                           data.get() + size);
+    leftover_bytes_.insert(leftover_bytes_.end(), blob.data() + byte_offset,
+                           blob.data() + blob.size());
     return util::OkStatus();
   }
   if (!leftover_bytes_.empty()) {
@@ -106,10 +105,10 @@ util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
       // Copy bytes into |leftover_bytes_| so that the whole header is present,
       // and update |byte_offset| and |size| accordingly.
       size_t needed_bytes = 8 - leftover_bytes_.size();
-      leftover_bytes_.insert(leftover_bytes_.end(), data.get() + byte_offset,
-                             data.get() + needed_bytes);
+      leftover_bytes_.insert(leftover_bytes_.end(), blob.data() + byte_offset,
+                             blob.data() + needed_bytes);
       byte_offset += needed_bytes;
-      size -= needed_bytes;
+      blob = blob.slice(blob.data(), blob.size() - needed_bytes);
     }
     // Read the record length from the header.
     uint64_t header =
@@ -125,28 +124,28 @@ util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
     PERFETTO_DCHECK(leftover_bytes_.size() <= record_len_bytes);
     size_t missing_bytes = record_len_bytes - leftover_bytes_.size();
 
-    if (missing_bytes <= size) {
+    if (missing_bytes <= blob.size()) {
       // We have enough bytes to complete the partial record. Create a new
       // buffer for that record.
-      std::unique_ptr<uint8_t[]> buf(new uint8_t[record_len_bytes]);
-      memcpy(&buf[0], leftover_bytes_.data(), leftover_bytes_.size());
-      memcpy(&buf[leftover_bytes_.size()], &data[byte_offset], missing_bytes);
+      TraceBlob record(TraceBlob::Allocate(), record_len_bytes);
+      memcpy(record.data(), leftover_bytes_.data(), leftover_bytes_.size());
+      memcpy(record.data() + leftover_bytes_.size(), blob.data() + byte_offset,
+             missing_bytes);
       byte_offset += missing_bytes;
-      size -= missing_bytes;
+      blob = blob.slice(blob.data(), blob.size() - missing_bytes);
       leftover_bytes_.clear();
-
-      TraceBlobView leftover_record(std::move(buf), 0, record_len_bytes);
-      ParseRecord(std::move(leftover_record));
+      ParseRecord(TraceBlobView(std::move(record)));
     } else {
       // There are not enough bytes for the full record. Add all the bytes we
       // have to leftover_bytes_ and wait for more.
-      leftover_bytes_.insert(leftover_bytes_.end(), data.get() + byte_offset,
-                             data.get() + byte_offset + size);
+      leftover_bytes_.insert(leftover_bytes_.end(), blob.data() + byte_offset,
+                             blob.data() + byte_offset + blob.size());
       return util::OkStatus();
     }
   }
 
-  TraceBlobView full_view(std::move(data), byte_offset, size);
+  const size_t size = blob.size();
+  TraceBlobView full_view = blob.slice(blob.data() + byte_offset, size);
 
   // |record_offset| is a number of bytes past |byte_offset| where the record
   // under consideration starts. As a result, it must always be in the range [0,
@@ -165,7 +164,7 @@ util::Status FuchsiaTraceTokenizer::Parse(std::unique_ptr<uint8_t[]> data,
       break;
 
     TraceBlobView record =
-        full_view.slice(byte_offset + record_offset, record_len_bytes);
+        full_view.slice(full_view.data() + record_offset, record_len_bytes);
     ParseRecord(std::move(record));
 
     record_offset += record_len_bytes;

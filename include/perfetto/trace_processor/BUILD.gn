@@ -25,7 +25,10 @@ source_set("trace_processor") {
 }
 
 source_set("storage") {
-  sources = [ "trace_processor_storage.h" ]
+  sources = [
+    "trace_blob.h",
+    "trace_processor_storage.h",
+  ]
   public_deps = [ ":basic_types" ]
 }
 
