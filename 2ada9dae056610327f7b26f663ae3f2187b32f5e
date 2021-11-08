@@ -63,6 +63,30 @@
       },
       "revId": "2ada9dae056610327f7b26f663ae3f2187b32f5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed193066_8c4ea46a",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T14:34:20Z",
+      "side": 1,
+      "message": "Then I\u0027d put this in trace_blob.h at least - it has some context there wheras here it feels a bit random.",
+      "parentUuid": "ff5ee573_5756b86d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "2ada9dae056610327f7b26f663ae3f2187b32f5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
