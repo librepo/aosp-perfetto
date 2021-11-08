@@ -563,6 +563,9 @@ button.query-ctrl {
     };
   }
   &[collapsed=false] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     background-color: var(--expanded-transparent);
     color: white;
     font-weight: bold;
@@ -604,6 +607,9 @@ button.query-ctrl {
     &.selected {
       background-color: #ebeef9;
     }
+  }
+  .track-content {
+    @include track_shell_title();
   }
 }
 
