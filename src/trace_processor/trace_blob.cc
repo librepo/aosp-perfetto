@@ -22,6 +22,10 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 
+#if TRACE_PROCESSOR_HAS_MMAP()
+#include <sys/mman.h>
+#endif
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -33,11 +37,28 @@ TraceBlob::TraceBlob(Allocate, size_t size)
 TraceBlob::TraceBlob(TakeOwnership, std::unique_ptr<uint8_t[]> buf, size_t size)
     : TraceBlob(Ownership::kHeapBuf, buf.release(), size) {}
 
+TraceBlob::TraceBlob(FromMmap, void* data, size_t size)
+    : TraceBlob(Ownership::kMmaped, static_cast<uint8_t*>(data), size) {
+#if TRACE_PROCESSOR_HAS_MMAP()
+  PERFETTO_CHECK(data_ && data_ != MAP_FAILED);
+#else
+  PERFETTO_FATAL("mmap not supported");
+#endif
+}
+
 TraceBlob::~TraceBlob() {
   PERFETTO_CHECK(refcount_ == 0);
   switch (ownership_) {
     case Ownership::kHeapBuf:
       delete[] data_;
+      break;
+
+    case Ownership::kMmaped:
+#if TRACE_PROCESSOR_HAS_MMAP()
+      PERFETTO_CHECK(munmap(data_, size_) == 0);
+#else
+      PERFETTO_FATAL("mmap not supported");
+#endif
       break;
 
     case Ownership::kNull:

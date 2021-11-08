@@ -42,14 +42,15 @@ namespace trace_processor {
 // sub-offsets of) the same TraceBlob.
 // The neat thing about TraceBlob is that it deals transparently with owned
 // memory (in the case of Allocate and TakeOwnership) and memory-mapped memory.
-// TODO(primiano): introduce full mmap support in next CL.
 class PERFETTO_EXPORT TraceBlob {
  public:
   // We use these enums as markers for the ctor to make the semantic of the ctor
   // explicit and more readable at the call site.
   enum class Allocate {};
   enum class TakeOwnership {};
+  enum class FromMmap {};
 
+  TraceBlob(FromMmap, void* data, size_t size);
   TraceBlob(Allocate, size_t size);
   TraceBlob(TakeOwnership, std::unique_ptr<uint8_t[]>, size_t size);
   ~TraceBlob();
@@ -83,7 +84,7 @@ class PERFETTO_EXPORT TraceBlob {
   }
 
  private:
-  enum class Ownership { kNull = 0, kHeapBuf };
+  enum class Ownership { kNull = 0, kHeapBuf, kMmaped };
 
   TraceBlob(Ownership ownership, uint8_t* data, size_t size)
       : ownership_(ownership), data_(data), size_(size) {}
