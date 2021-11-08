@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d586fd_9bd5d1fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ebfb34af_505fdad6",
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4ca8471_6466461f",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-04T13:33:15Z",
       "side": 1,
       "message": "TBH not a fan of constants used only once. Can you just inline those in the code? It makes the code below more readable imho",
+      "range": {
+        "startLine": 33,
+        "startChar": 22,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6dc0159_7954c98b",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ca8471_6466461f",
       "range": {
         "startLine": 33,
         "startChar": 22,
@@ -87,6 +129,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaaf1e63_1e9db4f6",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Use power_supply for consistency:\nUse power_supply_dir to make imply that it refers to the /sys/class/power_supply dir, not the subdir for a battery power supply under it.",
+      "parentUuid": "6d42df1b_9c55ec2f",
+      "range": {
+        "startLine": 49,
+        "startChar": 48,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d103521_60caa396",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec2a345_e482a017",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "415d0ad6_43404eee",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-11-04T13:33:15Z",
       "side": 1,
       "message": "just !power_supply_dir",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5447e25_5a1bffb5",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415d0ad6_43404eee",
       "range": {
         "startLine": 51,
         "startChar": 6,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a735a090_60b5b533",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0419685_9daee23d",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcbb555f_729a50b9",
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3902b6_d83543d9",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to. Made it nonvirtual.",
+      "parentUuid": "dcbb555f_729a50b9",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 9
+      },
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7902b42b_233105b8",
@@ -169,6 +331,24 @@
       "writtenOn": "2021-11-04T13:33:15Z",
       "side": 1,
       "message": "instead of adding this to android_power_data_source can we create a \n\nlinux_power_sysfs_data_source.cc ?\n\nYou can move most of the logic into that new file.",
+      "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e83e98_934b8deb",
+        "filename": "src/traced/probes/power/android_power_data_source.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2021-11-08T08:38:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7902b42b_233105b8",
       "revId": "48caef8ec7aceb3c5b58314ef3638cdd0735c912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
