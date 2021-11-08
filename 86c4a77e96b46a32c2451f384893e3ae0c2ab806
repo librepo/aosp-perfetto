@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfc09b7_d955fcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:53:47Z",
+      "side": 1,
+      "message": "LG with a few comments.",
+      "revId": "86c4a77e96b46a32c2451f384893e3ae0c2ab806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111a2b62_e0b66591",
+        "filename": "src/trace_processor/importers/proto/proto_trace_tokenizer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:53:47Z",
+      "side": 1,
+      "message": "TraceBlob::Copy?",
+      "range": {
+        "startLine": 88,
+        "startChar": 23,
+        "endLine": 90,
+        "endChar": 71
+      },
+      "revId": "86c4a77e96b46a32c2451f384893e3ae0c2ab806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

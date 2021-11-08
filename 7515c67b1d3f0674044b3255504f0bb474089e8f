@@ -16,6 +16,52 @@
       "message": "PTAL as discussed. I am looking at the fuchsia parser meanwhile, I screwed something there, don\u0027t worry about the test red-ness, it\u0027s because of that",
       "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff573f5c_23ed66a6",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:53:47Z",
+      "side": 1,
+      "message": "Why not make these static factory functions instead? Feels like a more common and clearer pattern.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87555fbb_af81211d",
+        "filename": "include/perfetto/trace_processor/trace_processor_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-08T12:53:47Z",
+      "side": 1,
+      "message": "AFAIK we\u0027re not exposing TraceBlobkView in a header so how will library users be able to use this call?",
+      "range": {
+        "startLine": 49,
+        "startChar": 29,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "7515c67b1d3f0674044b3255504f0bb474089e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
