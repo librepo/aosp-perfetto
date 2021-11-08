@@ -32,7 +32,7 @@ namespace trace_processor {
 // the binary record after arbitrary reordering.
 class FuchsiaRecord {
  public:
-  FuchsiaRecord(TraceBlobView record_view)
+  explicit FuchsiaRecord(TraceBlobView record_view)
       : record_view_(std::move(record_view)) {}
 
   struct StringTableEntry {
