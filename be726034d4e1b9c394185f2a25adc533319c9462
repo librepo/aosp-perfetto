@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "be726034d4e1b9c394185f2a25adc533319c9462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c477747_1365b2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T15:16:35Z",
+      "side": 1,
+      "message": "LGTM but something is failing on bazel",
+      "revId": "be726034d4e1b9c394185f2a25adc533319c9462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
