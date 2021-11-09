@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c8b1a8_5faf393d",
+        "filename": "include/perfetto/protozero/field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-09T22:13:51Z",
+      "side": 1,
+      "message": "Should we add a static_assert for this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86f7c96_4a0ba628",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-09T22:13:51Z",
+      "side": 1,
+      "message": "We should update the comment on the header.",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
