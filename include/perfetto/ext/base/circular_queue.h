@@ -258,7 +258,7 @@ class CircularQueue {
     PERFETTO_CHECK(new_capacity > capacity_);
     size_t malloc_size = new_capacity * sizeof(T);
     PERFETTO_CHECK(malloc_size > new_capacity);
-    auto* new_vec = static_cast<T*>(malloc(malloc_size));
+    auto* new_vec = static_cast<T*>(aligned_alloc(alignof(T), malloc_size));
 
     // Move all elements in the expanded array.
     size_t new_size = 0;
