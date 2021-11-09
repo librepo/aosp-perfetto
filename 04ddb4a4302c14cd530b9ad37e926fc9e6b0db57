@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0297c2_c1a28c65",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T12:11:47Z",
+      "side": 1,
+      "message": "FYI you don\u0027t need any OS_WIN here, all the code below should compile (by looking at the traced one) even if won\u0027t run thre.\nNot a big deal but removes #ifdef to follow in the code, up to you",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "04ddb4a4302c14cd530b9ad37e926fc9e6b0db57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ae4fdf_23abdead",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T12:11:47Z",
+      "side": 1,
+      "message": "add a comment saying this is for tracebox, to synchronize with traced_probes being registered before continuing",
+      "revId": "04ddb4a4302c14cd530b9ad37e926fc9e6b0db57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
