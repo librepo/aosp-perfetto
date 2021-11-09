@@ -122,6 +122,10 @@ void ProbesProducer::OnConnect() {
       proto_desc.set_handles_incremental_state_clear(true);
     endpoint_->RegisterDataSource(proto_desc);
   }
+
+  if (all_data_sources_registered_cb_) {
+    endpoint_->Sync(all_data_sources_registered_cb_);
+  }
 }
 
 void ProbesProducer::OnDisconnect() {
