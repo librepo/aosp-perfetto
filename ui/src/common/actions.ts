@@ -16,6 +16,7 @@ import {Draft} from 'immer';
 
 import {assertExists, assertTrue} from '../base/logging';
 import {randomColor} from '../common/colorizer';
+import {TRACKS_V2_FLAG} from '../controller/track_decider';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames/common';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices/common';
 import {COUNTER_TRACK_KIND} from '../tracks/counter/common';
@@ -254,7 +255,8 @@ export const StateActions = {
         this.addTrack(state, {
           id: trackId,
           engineId: args.engineId,
-          kind: DEBUG_SLICE_TRACK_KIND,
+          kind: TRACKS_V2_FLAG.get() ? 'DebugSliceTrackV2' :
+                                       DEBUG_SLICE_TRACK_KIND,
           name: args.name,
           trackKindPriority: TrackKindPriority.ORDINARY,
           trackGroup: SCROLLING_TRACK_GROUP,
