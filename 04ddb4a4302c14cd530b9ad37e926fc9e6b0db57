@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab5457d_086e1b22",
+        "filename": "src/traced/probes/probes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-09T12:28:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0297c2_c1a28c65",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "04ddb4a4302c14cd530b9ad37e926fc9e6b0db57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ae4fdf_23abdead",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-09T12:11:47Z",
       "side": 1,
       "message": "add a comment saying this is for tracebox, to synchronize with traced_probes being registered before continuing",
+      "revId": "04ddb4a4302c14cd530b9ad37e926fc9e6b0db57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac69b4b9_4d642547",
+        "filename": "src/traced/probes/probes_producer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2021-11-09T12:28:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3ae4fdf_23abdead",
       "revId": "04ddb4a4302c14cd530b9ad37e926fc9e6b0db57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
