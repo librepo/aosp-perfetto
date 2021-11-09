@@ -53,7 +53,9 @@ struct ConstChars {
 // one-shot TypedProtoDecoder.
 // If the field is not valid the accessors consistently return zero-integers or
 // null strings.
-class Field {
+// The alignas is to help the compiler to emit faster instructions via XMM regs.
+// sizeof(Field) is already 16 bytes wide.
+class alignas(16) Field {
  public:
   bool valid() const { return id_ != 0; }
   uint16_t id() const { return id_; }
