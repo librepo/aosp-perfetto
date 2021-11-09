@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "6eb457b77c60aa687688be47fa9a8edee1b973f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a78098c_3abc2ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T23:24:24Z",
+      "side": 1,
+      "message": "so the main reason why that was 32 was so that sizeof(Record) is precisely 32 byte. This will overflow and cuase some padding.\n\nMaybe we could use milliseconds instead? dunno maybe it\u0027s okay anyways. not a big deal",
+      "revId": "6eb457b77c60aa687688be47fa9a8edee1b973f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
