@@ -33,6 +33,7 @@ void ArgsTracker::AddArg(Column* arg_set_id,
                          StringId key,
                          Variadic value,
                          UpdatePolicy update_policy) {
+  g_counts.args++;
   args_.emplace_back();
 
   auto* rid_arg = &args_.back();

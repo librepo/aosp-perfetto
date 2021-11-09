@@ -28,6 +28,7 @@
 #include "perfetto/ext/base/optional.h"
 #include "perfetto/ext/base/paged_memory.h"
 #include "perfetto/protozero/proto_utils.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
 
 namespace perfetto {
@@ -120,6 +121,7 @@ class StringPool {
 
     auto hash = str.Hash();
     auto id_it = string_index_.find(hash);
+    g_counts.string_insertions_attempts++;
     if (id_it != string_index_.end()) {
       PERFETTO_DCHECK(Get(id_it->second) == str);
       return id_it->second;

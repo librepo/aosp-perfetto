@@ -40,6 +40,7 @@ void TraceSorter::Queue::Sort() {
   PERFETTO_DCHECK(needs_sorting());
   PERFETTO_DCHECK(sort_start_idx_ < events_.size());
 
+  g_counts.sorting_calls++;
   // If sort_min_ts_ has been set, it will no long be max_int, and so will be
   // smaller than max_ts_.
   PERFETTO_DCHECK(sort_min_ts_ < max_ts_);
@@ -80,6 +81,7 @@ void TraceSorter::Queue::Sort() {
 // With Android traces (that have 8 CPUs) this function accounts for ~1-3% cpu
 // time in a profiler.
 void TraceSorter::SortAndExtractEventsUntilPacket(uint64_t limit_packet_idx) {
+  g_counts.extractions++;
   constexpr int64_t kTsMax = std::numeric_limits<int64_t>::max();
   size_t iterations = 0;
   for (;; iterations++) {

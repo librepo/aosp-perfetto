@@ -279,7 +279,7 @@ PERFETTO_ALWAYS_INLINE
 util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                             const TimestampedTracePiece& ttp) {
   int64_t ts = ttp.timestamp;
-
+  g_counts.ftrace_events++;
   // On the first ftrace packet, check the metadata table for the
   // ts of the event which is specified in the config. If it exists we can use
   // it to filter out ftrace packets which happen earlier than it.
@@ -726,6 +726,7 @@ PERFETTO_ALWAYS_INLINE
 void FtraceParser::ParseSchedSwitch(uint32_t cpu,
                                     int64_t timestamp,
                                     ConstBytes blob) {
+  g_counts.sched_switch++;
   protos::pbzero::SchedSwitchFtraceEvent::Decoder ss(blob.data, blob.size);
   uint32_t prev_pid = static_cast<uint32_t>(ss.prev_pid());
   uint32_t next_pid = static_cast<uint32_t>(ss.next_pid());
@@ -745,6 +746,7 @@ void FtraceParser::ParseSchedWakeup(int64_t timestamp, ConstBytes blob) {
 }
 
 void FtraceParser::ParseSchedWaking(int64_t timestamp, ConstBytes blob) {
+  g_counts.sched_waking++;
   protos::pbzero::SchedWakingFtraceEvent::Decoder sw(blob.data, blob.size);
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
   StringId name_id = context_->storage->InternString(sw.comm());

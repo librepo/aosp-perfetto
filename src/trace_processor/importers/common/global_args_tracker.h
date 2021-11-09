@@ -117,10 +117,14 @@ class GlobalArgsTracker {
 
     auto* arg_table = context_->storage->mutable_arg_table();
 
+    g_counts.arg_set_lookups++;
+
     ArgSetHash digest = hash.digest();
     auto it = arg_row_for_hash_.find(digest);
     if (it != arg_row_for_hash_.end())
       return arg_table->arg_set_id()[it->second];
+
+    g_counts.arg_set_insertions++;
 
     // The +1 ensures that nothing has an id == kInvalidArgSetId == 0.
     ArgSetId id = static_cast<uint32_t>(arg_row_for_hash_.size()) + 1;

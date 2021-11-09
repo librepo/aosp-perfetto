@@ -128,6 +128,7 @@ class TraceSorter {
                               int64_t timestamp,
                               TraceBlobView event,
                               PacketSequenceState* state) {
+    g_counts.ftrace_events_noncompact++;
     auto* queue = GetQueue(cpu + 1);
     queue->Append(TimestampedTracePiece(
         timestamp, packet_idx_++,
@@ -137,6 +138,7 @@ class TraceSorter {
   inline void PushInlineFtraceEvent(uint32_t cpu,
                                     int64_t timestamp,
                                     InlineSchedSwitch inline_sched_switch) {
+    g_counts.ftrace_events_compact++;
     // TODO(rsavitski): if a trace has a mix of normal & "compact" events (being
     // pushed through this function), the ftrace batches will no longer be fully
     // sorted by timestamp. In such situations, we will have to sort at the end

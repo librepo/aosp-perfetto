@@ -56,6 +56,7 @@ ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 util::Status ProtoTraceReader::Parse(TraceBlobView blob) {
+  g_counts.blobs++;
   return tokenizer_.Tokenize(std::move(blob), [this](TraceBlobView packet) {
     return ParsePacket(std::move(packet));
   });
@@ -73,6 +74,7 @@ util::Status ProtoTraceReader::ParseExtensionDescriptor(ConstBytes descriptor) {
 }
 
 util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
+  g_counts.packets++;
   protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
   if (PERFETTO_UNLIKELY(decoder.bytes_left())) {
     return util::ErrStatus(

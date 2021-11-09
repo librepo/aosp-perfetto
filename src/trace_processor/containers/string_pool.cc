@@ -59,6 +59,7 @@ StringPool& StringPool::operator=(StringPool&&) = default;
 StringPool::Id StringPool::InsertString(base::StringView str, uint64_t hash) {
   // Try and find enough space in the current block for the string and the
   // metadata (varint-encoded size + the string data + the null terminator).
+  g_counts.string_insertions++;
   bool success;
   uint32_t offset;
   std::tie(success, offset) = blocks_.back().TryInsert(str);
@@ -88,6 +89,7 @@ StringPool::Id StringPool::InsertString(base::StringView str, uint64_t hash) {
 
 StringPool::Id StringPool::InsertLargeString(base::StringView str,
                                              uint64_t hash) {
+  g_counts.string_insertions_large++;
   large_strings_.emplace_back(new std::string(str.begin(), str.size()));
   // Compute id from the index and add a mapping from the hash to the id.
   Id string_id = Id::LargeString(large_strings_.size() - 1);

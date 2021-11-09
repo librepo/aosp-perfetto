@@ -128,6 +128,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
                                                uint32_t next_pid,
                                                int32_t next_prio,
                                                StringId next_comm_id) {
+  g_counts.sched_switch_compact++;
   // At this stage all events should be globally timestamp ordered.
   if (ts < context_->event_tracker->max_timestamp()) {
     PERFETTO_ELOG(
@@ -267,6 +268,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                int32_t target_cpu,
                                                int32_t prio,
                                                StringId comm_id) {
+  g_counts.sched_waking_compact++;
   // At this stage all events should be globally timestamp ordered.
   if (ts < context_->event_tracker->max_timestamp()) {
     PERFETTO_ELOG(

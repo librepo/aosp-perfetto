@@ -32,6 +32,31 @@
 namespace perfetto {
 namespace trace_processor {
 
+
+struct Counts {
+  int blobs;
+  int packets;
+  int sorting_calls;
+  int extractions;
+  int args;
+  int arg_set_lookups;
+  int arg_set_insertions;
+  int string_insertions_attempts;
+  int string_insertions;
+  int string_insertions_large;
+  int string_lookups;
+  int ftrace_packets;
+  int ftrace_events;
+  int ftrace_events_compact;
+  int ftrace_events_noncompact;
+  int sched_switch;
+  int sched_waking;
+  int sched_switch_compact;
+  int sched_waking_compact;
+};
+
+extern Counts g_counts;
+
 // All metrics protos are in this directory. When loading metric extensions, the
 // protos are mounted onto a virtual path inside this directory.
 constexpr char kMetricProtoRoot[] = "protos/perfetto/metrics/";

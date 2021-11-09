@@ -59,6 +59,7 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
     TraceBlobView bundle,
     PacketSequenceState* state,
     uint32_t packet_sequence_id) {
+  g_counts.ftrace_packets++;
   protos::pbzero::FtraceEventBundle::Decoder decoder(bundle.data(),
                                                      bundle.length());
 
@@ -204,6 +205,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
     if (!timestamp)
       return;
     context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    g_counts.ftrace_events_compact++;
   }
 
   // Check that all packed buffers were decoded correctly, and fully.

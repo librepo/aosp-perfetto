@@ -1285,6 +1285,45 @@ util::Status TraceProcessorMain(int argc, char** argv) {
     PERFETTO_ILOG("Trace loaded: %.2f MB (%.1f MB/s)", size_mb,
                   size_mb / t_load_s);
 
+    PERFETTO_LOG(R"(
+blobs: %d,
+packets: %d,
+sorting_calls: %d,
+extractions: %d,
+args: %d,
+arg_set_lookups: %d,
+arg_set_insertions: %d,
+ftrace_packets: %d,
+ftrace_events: %d,
+ftrace_events_compact: %d,
+ftrace_events_noncompact: %d,
+sched_switch: %d,
+sched_waking: %d,
+sched_switch_compact: %d,
+sched_waking_compact: %d,
+string_insertions_attempts: %d,
+string_insertions: %d,
+string_insertions_large: %d,
+)",
+g_counts.blobs,
+g_counts.packets,
+g_counts.sorting_calls,
+g_counts.extractions,
+g_counts.args,
+g_counts.arg_set_lookups,
+g_counts.arg_set_insertions,
+g_counts.ftrace_packets,
+g_counts.ftrace_events,
+g_counts.ftrace_events_compact,
+g_counts.ftrace_events_noncompact,
+g_counts.sched_switch,
+g_counts.sched_waking,
+g_counts.sched_switch_compact,
+g_counts.sched_waking_compact,
+g_counts.string_insertions_attempts,
+g_counts.string_insertions,
+g_counts.string_insertions_large
+);
     RETURN_IF_ERROR(PrintStats());
   }
 
