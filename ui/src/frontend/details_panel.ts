@@ -24,6 +24,7 @@ import {ChromeSliceDetailsPanel} from './chrome_slice_panel';
 import {CounterDetailsPanel} from './counter_panel';
 import {CpuProfileDetailsPanel} from './cpu_profile_panel';
 import {DragGestureHandler} from './drag_gesture_handler';
+import {FavoriteSlicesPanel} from './favorite_slices_panel';
 import {FlamegraphDetailsPanel} from './flamegraph_panel';
 import {
   FlowEventsAreaSelectedPanel,
@@ -363,6 +364,12 @@ export class DetailsPanel implements m.ClassComponent {
         vnode: m(FlowEventsAreaSelectedPanel)
       });
     }
+
+    detailsPanels.push({
+      key: 'favorite_slices',
+      name: 'Favorite slices',
+      vnode: m(FavoriteSlicesPanel)
+    });
 
     const currentTabDetails =
         detailsPanels.filter(tab => tab.key === globals.state.currentTab)[0];

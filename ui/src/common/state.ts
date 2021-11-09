@@ -76,8 +76,9 @@ export const MAX_TIME = 180;
 // 11: Rename updateChromeCategories to fetchChromeCategories.
 // 12: Add a field to cache mapping from UI track ID to trace track ID in order
 //     to speed up flow arrows rendering.
+// 13: Add a field to keep a set of favorite slices.
 // "[...]HeapProfileFlamegraph[...]" -> "[...]Flamegraph[...]".
-export const STATE_VERSION = 12;
+export const STATE_VERSION = 13;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -412,6 +413,7 @@ export interface State {
 
   searchIndex: number;
   currentTab?: string;
+  favoriteSlices: Set<number>;
 
   /**
    * Trace recording
@@ -897,6 +899,7 @@ export function createEmptyState(): State {
 
     fetchChromeCategories: false,
     chromeCategories: undefined,
+    favoriteSlices: new Set(),
   };
 }
 
