@@ -93,6 +93,30 @@
       },
       "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2c0098_a7856f19",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-09T23:10:30Z",
+      "side": 1,
+      "message": "This comment: \n  // Number of active |fields_| entries. This is initially equal to\n  // min(num_fields_, INITIAL_STACK_CAPACITY) and after ExpandHeapStorage() it\n  // becomes \u003d\u003d |num_fields_|. If the message has non-packed repeated fields, it\n  // can grow further, up to |capacity_|.",
+      "parentUuid": "0d3db234_2af49308",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
