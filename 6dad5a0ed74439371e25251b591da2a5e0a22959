@@ -22,6 +22,30 @@
       },
       "revId": "6dad5a0ed74439371e25251b591da2a5e0a22959",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6230224f_5ba0cbb2",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-09T02:02:29Z",
+      "side": 0,
+      "message": "I thought this TODO was referring to the start-point only, so I think with the follow-up CL you linked to the TODO no longer applies. I\u0027ll restore it for now though since I\u0027m no longer changing this line.",
+      "parentUuid": "eb735529_be2c0859",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 92
+      },
+      "revId": "6dad5a0ed74439371e25251b591da2a5e0a22959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

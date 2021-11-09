@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39b89dc_2ae3cbe5",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-09T02:02:29Z",
+      "side": 1,
+      "message": "It did break the test, but that\u0027s also because app-launch depends on other trace slices as well. I updated the textproto to fix it. Here\u0027s how the updated textproto trace looks: https://ui.perfetto.dev/#!/?s\u003d9c66b2e49dc3755a0fb9ffcb73171b0278b1451fac7864f4f6748f44a11f09e",
+      "parentUuid": "c25302f8_c32bece6",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "92f56ac1d53c3735c3b6fd653d9d50c2b09ed568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f4023ef_894a4cca",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T01:24:33Z",
       "side": 1,
       "message": "OR",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "92f56ac1d53c3735c3b6fd653d9d50c2b09ed568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87858acf_b2ece52f",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-09T02:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4023ef_894a4cca",
       "range": {
         "startLine": 35,
         "startChar": 45,
