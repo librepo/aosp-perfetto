@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84243688_e01907d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T09:09:51Z",
+      "side": 1,
+      "message": "THanks, sorry for the delay. some further comments.\n\nI\u0027d probably keep it simpler and remove most of the config. We ended up never needing the battery_counters, everybody enables all of them all the time, they are quite cheap (we should remove them from the android config as well)",
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b101aac7_266be8db",
+        "filename": "src/traced/probes/common/battery_info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T09:09:51Z",
+      "side": 1,
+      "message": "all this should probably live in the anonymous namespace of linux_power_sysfs_data_source.cc",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27bdaa9_7f1045da",
+        "filename": "src/traced/probes/common/battery_info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T09:09:51Z",
+      "side": 1,
+      "message": "Why this is a separated header in common/?\nIt seems it\u0027s used only by the linux power data source.\nCan you fold into that file?",
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62d72dd_a06769d2",
+        "filename": "src/traced/probes/power/linux_power_sysfs_data_source.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T09:09:51Z",
+      "side": 1,
+      "message": "imho we should have a dedicated config.\nWe don\u0027t need anything as fancy, I think the only argument should be the battery_poll_ms and we should leave all the rest as default.\n\nI would probably do:\n\n1. In this CL, don\u0027t have any config at all (just the data source name to enable/disable), hardcode a battery_poll_ms.\n\n2. In a followup, if you want, add a dedicated config proto with the poll ms",
+      "range": {
+        "startLine": 55,
+        "startChar": 39,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "1d53f3943b07a06b450661990efe6e63292234d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
