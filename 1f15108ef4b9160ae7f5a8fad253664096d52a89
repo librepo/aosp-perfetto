@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6d768f_e4bee820",
+        "filename": "include/perfetto/protozero/field.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T23:08:32Z",
+      "side": 1,
+      "message": "we have one already below\n---\n\n// The Field struct is used in a lot of perf-sensitive contexts.\nstatic_assert(sizeof(Field) \u003d\u003d 16, \"Field struct too big\");\n\n---",
+      "parentUuid": "62c8b1a8_5faf393d",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 42
+      },
+      "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86f7c96_4a0ba628",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T22:13:51Z",
       "side": 1,
       "message": "We should update the comment on the header.",
+      "range": {
+        "startLine": 363,
+        "startChar": 8,
+        "endLine": 363,
+        "endChar": 50
+      },
+      "revId": "1f15108ef4b9160ae7f5a8fad253664096d52a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3db234_2af49308",
+        "filename": "include/perfetto/protozero/proto_decoder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-09T23:08:32Z",
+      "side": 1,
+      "message": "uh which one? Nothing mentions capacity_ (nor any code reasons on that other than the expansion code).\nIs really an impl detail.",
+      "parentUuid": "b86f7c96_4a0ba628",
       "range": {
         "startLine": 363,
         "startChar": 8,
