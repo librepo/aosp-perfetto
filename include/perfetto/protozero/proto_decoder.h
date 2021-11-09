@@ -29,6 +29,10 @@
 
 namespace protozero {
 
+struct FreeDeleter {
+  inline void operator()(void* ptr) const { free(ptr); }
+};
+
 // A generic protobuf decoder. Doesn't require any knowledge about the proto
 // schema. It tokenizes fields, retrieves their ID and type and exposes
 // accessors to retrieve its values.
@@ -357,7 +361,10 @@ class PERFETTO_EXPORT TypedProtoDecoderBase : public ProtoDecoder {
       : ProtoDecoder(buffer, length),
         fields_(storage),
         num_fields_(num_fields),
-        size_(std::min(num_fields, capacity)),
+        // The reason for "capacity -1" is to avoid hitting the expansion path
+        // in TypedProtoDecoderBase::ParseAllFields() when we are just setting
+        // fields < INITIAL_STACK_CAPACITY (which is the most common case).
+        size_(std::min(num_fields, capacity - 1)),
         capacity_(capacity) {
     // The reason why Field needs to be trivially de/constructible is to avoid
     // implicit initializers on all the ~1000 entries. We need it to initialize
@@ -368,6 +375,7 @@ class PERFETTO_EXPORT TypedProtoDecoderBase : public ProtoDecoder {
                       std::is_trivial<Field>::value,
                   "Field must be a trivial aggregate type");
     memset(fields_, 0, sizeof(Field) * capacity_);
+    PERFETTO_DCHECK(capacity > 0);
   }
 
   void ParseAllFields();
@@ -378,7 +386,7 @@ class PERFETTO_EXPORT TypedProtoDecoderBase : public ProtoDecoder {
 
   // Used only in presence of a large number of repeated fields, when the
   // default on-stack storage is exhausted.
-  std::unique_ptr<Field[]> heap_storage_;
+  std::unique_ptr<Field[], FreeDeleter> heap_storage_;
 
   // Points to the storage, either on-stack (default, provided by the template
   // specialization) or |heap_storage_| after ExpandHeapStorage() is called, in
@@ -398,7 +406,7 @@ class PERFETTO_EXPORT TypedProtoDecoderBase : public ProtoDecoder {
   uint32_t num_fields_;
 
   // Number of active |fields_| entries. This is initially equal to
-  // min(num_fields_, INITIAL_STACK_CAPACITY) and after ExpandHeapStorage() it
+  // min(num_fields_, INITIAL_STACK_CAPACITY - 1) and after ExpandHeapStorage()
   // becomes == |num_fields_|. If the message has non-packed repeated fields, it
   // can grow further, up to |capacity_|.
   // |size_| is always <= |capacity_|. But |num_fields_| can be > |size_|.
