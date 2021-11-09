@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec7a0dc_da36581c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-09T15:24:59Z",
+      "side": 1,
+      "message": "Seems like it might be a bit limiting into the future to make max 512 bytes for TTP but since it makes such a big diff to perf, let\u0027s do it!",
+      "revId": "2560e1fea1b1a0f6ceab755885e69a1d550b2b37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
