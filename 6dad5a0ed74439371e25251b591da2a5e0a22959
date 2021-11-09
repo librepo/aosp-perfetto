@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb735529_be2c0859",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-09T01:24:33Z",
+      "side": 0,
+      "message": "This TODO still applies. It\u0027s going on the launching, which isn\u0027t a good enough end-point since it doesn\u0027t cover non-starting types of switching.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 92
+      },
+      "revId": "6dad5a0ed74439371e25251b591da2a5e0a22959",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

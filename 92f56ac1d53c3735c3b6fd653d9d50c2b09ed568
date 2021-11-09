@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25302f8_c32bece6",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-09T01:24:33Z",
+      "side": 1,
+      "message": "Let\u0027s instead leave this for a followup cl (aosp/1883493), so that this doesn\u0027t stop working for other entry points.\n\nAlso, hopefully your cl actually breaks a test (let\u0027s check) because of this change, whereas hopefully aosp/1883493 should update the test to pass.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "92f56ac1d53c3735c3b6fd653d9d50c2b09ed568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4023ef_894a4cca",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2021-11-09T01:24:33Z",
+      "side": 1,
+      "message": "OR",
+      "range": {
+        "startLine": 35,
+        "startChar": 45,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "92f56ac1d53c3735c3b6fd653d9d50c2b09ed568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c6fd1a0c_01b705a8",
