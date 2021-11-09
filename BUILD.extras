@@ -9,8 +9,8 @@ perfetto_build_config_cc_library(
 )
 
 perfetto_cc_library(
-    name = "cc_merged_sql_metrics",
-    hdrs = ["src/trace_processor/metrics/sql_metrics.h"],
+    name = "cc_amalgamated_sql_metrics",
+    hdrs = ["src/trace_processor/metrics/sql/amalgamated_sql_metrics.h"],
 )
 
 perfetto_py_binary(
