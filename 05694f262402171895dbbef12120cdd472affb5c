@@ -33,6 +33,29 @@
       "message": "Note that the tracepoints themselves are still being added (ag/q/topic:multiuser_metric_tracepoints_start).",
       "revId": "05694f262402171895dbbef12120cdd472affb5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ee38cb_84b60444",
+        "filename": "src/trace_processor/metrics/android/android_multiuser_populator.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-09T02:08:33Z",
+      "side": 1,
+      "message": "QS should also report UserDetailView.Adapter#onClick for user creation",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "05694f262402171895dbbef12120cdd472affb5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
