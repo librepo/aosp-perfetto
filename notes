@@ -1,0 +1,9 @@
+I propose a new UI primiative to efficently support many planned UI features: EventSubset.
+We target the following UI features, single item selection, area selection, multiple item selection, search, arrow key slice navigation, aggregation, pivot tables.
+Some of these features are implemented (single item selection), some are partially implemented  (search, pivot tables), and some are not implemented at all (arrow key navigation, multiple item selection).
+
+
+An EventSubset represents a subset of all the renderable events in the trace.
+
+- Iterate
+- Filter 
