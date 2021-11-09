@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd820828_560a1e48",
+        "filename": "src/trace_processor/sqlite/create_function.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-11-09T10:48:40Z",
+      "side": 1,
+      "message": "I am wondering if we want to do this instead of failing (or failing when the definition is not identical to the past one). What incentives are to redefine a method? Won\u0027t that lead to order-dependence?",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 349,
+        "endChar": 46
+      },
+      "revId": "069fac3a2f2f42b3aeb59e241f001031b97096c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b048d5a_976b6d0f",
+        "filename": "src/trace_processor/sqlite/create_function.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2021-11-09T10:48:40Z",
+      "side": 1,
+      "message": "Is this name, argc? Add a comment?",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "069fac3a2f2f42b3aeb59e241f001031b97096c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
