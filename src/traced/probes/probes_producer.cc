@@ -248,6 +248,18 @@ std::unique_ptr<ProbesDataSource> ProbesProducer::CreateFtraceDataSource(
   const BufferID buffer_id = static_cast<BufferID>(config.target_buffer());
   FtraceConfig ftrace_config;
   ftrace_config.ParseFromString(config.ftrace_config_raw());
+
+  if (!ftrace_config_compat_) {
+    ftrace_config_compat_ = FtraceConfigCompat::Create();
+
+    if (!ftrace_config_compat_) {
+      PERFETTO_ELOG("Failed to create FtraceConfigCompat");
+      return nullptr;
+    }
+  }
+  // Ensure the ftrace config is backwards compatible
+  ftrace_config_compat_->UpdateConfig(ftrace_config);
+
   std::unique_ptr<FtraceDataSource> data_source(new FtraceDataSource(
       ftrace_->GetWeakPtr(), session_id, std::move(ftrace_config),
       endpoint_->CreateTraceWriter(buffer_id)));
