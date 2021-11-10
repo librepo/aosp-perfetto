@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5ddaec_4b8b3768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2021-11-10T14:20:16Z",
+      "side": 1,
+      "message": "Need yet another stamp because of a rebase.",
+      "revId": "00ca67ca57df78d44fac76ee22e1092f3ba0c4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
