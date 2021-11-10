@@ -141,6 +141,8 @@ source_set("ftrace") {
     "event_info_constants.h",
     "ftrace_config_muxer.cc",
     "ftrace_config_muxer.h",
+    "ftrace_config_compat.cc",
+    "ftrace_config_compat.h",
     "ftrace_config_utils.cc",
     "ftrace_config_utils.h",
     "ftrace_controller.cc",

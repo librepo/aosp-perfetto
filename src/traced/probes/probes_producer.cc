@@ -156,12 +156,14 @@ void ProbesProducer::SetupDataSource(DataSourceInstanceID instance_id,
                                      const DataSourceConfig& config) {
   PERFETTO_DLOG("SetupDataSource(id=%" PRIu64 ", name=%s)", instance_id,
                 config.name().c_str());
+  PERFETTO_ELOG("In setup data source");
   PERFETTO_DCHECK(data_sources_.count(instance_id) == 0);
   TracingSessionID session_id = config.tracing_session_id();
   PERFETTO_CHECK(session_id > 0);
 
   std::unique_ptr<ProbesDataSource> data_source;
   if (config.name() == FtraceDataSource::descriptor.name) {
+    PERFETTO_ELOG("Data source is a ftrace datasource");
     data_source = CreateFtraceDataSource(session_id, config);
   } else if (config.name() == InodeFileDataSource::descriptor.name) {
     data_source = CreateInodeFileDataSource(session_id, config);
@@ -242,6 +244,18 @@ std::unique_ptr<ProbesDataSource> ProbesProducer::CreateFtraceDataSource(
   const BufferID buffer_id = static_cast<BufferID>(config.target_buffer());
   FtraceConfig ftrace_config;
   ftrace_config.ParseFromString(config.ftrace_config_raw());
+
+  if (!ftrace_config_compat_) {
+    ftrace_config_compat_ = FtraceConfigCompat::Create();
+
+    if (!ftrace_config_compat_) {
+      PERFETTO_ELOG("Failed to create FtraceConfigCompat");
+      return nullptr;
+    }
+  }
+  // Ensure the ftrace config is backwards compatible
+  ftrace_config_compat_->CheckConfig(ftrace_config);
+
   std::unique_ptr<FtraceDataSource> data_source(new FtraceDataSource(
       ftrace_->GetWeakPtr(), session_id, std::move(ftrace_config),
       endpoint_->CreateTraceWriter(buffer_id)));

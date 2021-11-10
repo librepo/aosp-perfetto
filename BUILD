@@ -1555,6 +1555,8 @@ filegroup(
         "src/traced/probes/ftrace/event_info.h",
         "src/traced/probes/ftrace/event_info_constants.cc",
         "src/traced/probes/ftrace/event_info_constants.h",
+        "src/traced/probes/ftrace/ftrace_config_compat.cc",
+        "src/traced/probes/ftrace/ftrace_config_compat.h",
         "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "src/traced/probes/ftrace/ftrace_config_muxer.h",
         "src/traced/probes/ftrace/ftrace_config_utils.cc",
