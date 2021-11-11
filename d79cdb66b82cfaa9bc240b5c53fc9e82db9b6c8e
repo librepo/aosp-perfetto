@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786244d9_25a8fc12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2021-11-11T22:00:23Z",
+      "side": 1,
+      "message": "LGTM, but I didn\u0027t check the remove_extent part very throughly. Do tell if you want a closer second look.",
+      "revId": "d79cdb66b82cfaa9bc240b5c53fc9e82db9b6c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
