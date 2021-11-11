@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daa92b9_9f97bcb2",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-11T11:13:23Z",
+      "side": 1,
+      "message": "can you just make it 100% so it\u0027s round?",
+      "range": {
+        "startLine": 312,
+        "startChar": 19,
+        "endLine": 312,
+        "endChar": 23
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fa1cbc_cbb17ec8",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-11T11:13:23Z",
+      "side": 1,
+      "message": "box-shadow: 0 0 3px 0px #aaa;\n\nthe current shadow is imho a bit too strong",
+      "range": {
+        "startLine": 320,
+        "startChar": 22,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9897584a_14179005",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2021-11-11T11:13:23Z",
+      "side": 1,
+      "message": "can you make this:\nborder: 1px solid #eee ?",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 30
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
