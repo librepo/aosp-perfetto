@@ -91,6 +91,30 @@
       },
       "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1eee477_62f8987c",
+        "filename": "test/trace_processor/parsing/android_multiuser_switch.textproto",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1321491
+      },
+      "writtenOn": "2021-11-11T22:57:05Z",
+      "side": 1,
+      "message": "It\u0027s the kernel PID\n\n\u003e \"Kernel pid (do not confuse with userspace pid aka tgid)\"\n\nSee: https://perfetto.dev/docs/reference/trace-packet-proto#FtraceEvent\n\nThe number in buf is the userspace pid aka tgid. See: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/importers/systrace/systrace_parser.h;l\u003d41-79;drc\u003d371f7a0ba9f4a138ca9aabedd329d3580cf144f1",
+      "parentUuid": "13461787_99c6a307",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 15
+      },
+      "revId": "4fe87b97abde417a0355297e5bb032960fc03ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
