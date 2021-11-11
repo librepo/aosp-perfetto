@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d381bc7d_c2253533",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-11T14:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1daa92b9_9f97bcb2",
+      "range": {
+        "startLine": 312,
+        "startChar": 19,
+        "endLine": 312,
+        "endChar": 23
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fa1cbc_cbb17ec8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2778c013_e4ff3037",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-11T14:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41fa1cbc_cbb17ec8",
+      "range": {
+        "startLine": 320,
+        "startChar": 22,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9897584a_14179005",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-11T11:13:23Z",
       "side": 1,
       "message": "can you make this:\nborder: 1px solid #eee ?",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 30
+      },
+      "revId": "646cf2920ed71787c10255033f001908a0f63687",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c5899e_b41118fb",
+        "filename": "ui/src/assets/record.scss",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1057009
+      },
+      "writtenOn": "2021-11-11T14:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9897584a_14179005",
       "range": {
         "startLine": 365,
         "startChar": 5,
