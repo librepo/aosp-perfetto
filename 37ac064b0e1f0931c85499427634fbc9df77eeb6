@@ -16,6 +16,23 @@
       "message": "Demo of the UI with this change:\n\nAfter:\n\nhttps://storage.googleapis.com/perfetto-ci-artifacts/20211111150001--cls-1869188-13--ui-clang-x86_64-release/ui/index.html#!/?url\u003dhttps%3A%2F%2Fstorage.googleapis.com%2Fperfetto-ui-data%2Fad3a6896-c9a5-4dec-8fc6-66d95ee622f4\n\nBefore:\n\nhttps://ui.perfetto.dev/#!/?url\u003dhttps%3A%2F%2Fstorage.googleapis.com%2Fperfetto-ui-data%2Fad3a6896-c9a5-4dec-8fc6-66d95ee622f4\n\nThe trace was collected from a recent AOSP build.\n\nTo highlight the native size blocks, \"[native]\" can be set in the focus textbox.",
       "revId": "37ac064b0e1f0931c85499427634fbc9df77eeb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71976edd_7274ecf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2021-11-11T15:49:33Z",
+      "side": 1,
+      "message": "great! thanks :)",
+      "revId": "37ac064b0e1f0931c85499427634fbc9df77eeb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
